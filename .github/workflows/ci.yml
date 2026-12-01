@@ -48,14 +48,14 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           cache: false
           rustflags: ""
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: shellcheck .github/scripts/*.sh
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: "1.27.3"
           cache: false
@@ -88,7 +88,7 @@ jobs:
           fetch-depth: 0
       # No caches: a pull request's saves are restorable only by that
       # pull request, so they almost never hit and only evict others.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           cache: false
           rustflags: ""
@@ -142,7 +142,7 @@ jobs:
       # Open MPI, and Microsoft MPI on Windows, with the `mpiexec` a
       # probe starts its processes with.
       - name: Install MPI
-        uses: mpi4py/setup-mpi@v1.4.4
+        uses: mpi4py/setup-mpi@v1.4.5
         with:
           mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
 
