@@ -1,0 +1,146 @@
+// kPng is basn0g08.png from upstream's test/dataset, byte-identical to Willem
+// van Schaik's PngSuite (2017jul19), whose terms read: "Permission to use,
+// copy, modify and distribute these images for any purpose and without fee is
+// hereby granted."  It is 32x32 8-bit gray; upstream's basn0g08.png.txt lists
+// its pixels, a triangle wave over the row-major index with period 510.
+// kJpeg was written for this test: an 8x16 baseline gray JPEG of two DC-only
+// blocks with a quantization table of ones, 64 above 192.
+#include <imaGL/imaGL.h>
+
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+#include <ios>
+#include <sstream>
+#include <string>
+
+namespace {
+
+const unsigned char kPng[] = {
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
+    0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x20,
+    0x08, 0x00, 0x00, 0x00, 0x00, 0x56, 0x11, 0x25, 0x28, 0x00, 0x00, 0x00,
+    0x04, 0x67, 0x41, 0x4d, 0x41, 0x00, 0x01, 0x86, 0xa0, 0x31, 0xe8, 0x96,
+    0x5f, 0x00, 0x00, 0x00, 0x41, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63,
+    0x64, 0x60, 0x24, 0x00, 0x14, 0x08, 0xc8, 0xb3, 0x0c, 0x05, 0x05, 0x8c,
+    0x0f, 0x08, 0x29, 0xf8, 0xf7, 0x1f, 0x3f, 0x60, 0x79, 0x30, 0x1c, 0x14,
+    0x30, 0xca, 0x11, 0x90, 0x67, 0x64, 0xa2, 0x79, 0x5c, 0x0c, 0x06, 0x05,
+    0x8c, 0x8f, 0xf0, 0xca, 0xfe, 0xff, 0xcf, 0xf8, 0x87, 0xe6, 0x71, 0x31,
+    0x18, 0x14, 0x30, 0xca, 0xe0, 0x95, 0x65, 0x64, 0x04, 0x00, 0x50, 0xe5,
+    0xfe, 0x71, 0x35, 0xe2, 0xd8, 0x59, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45,
+    0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
+};
+
+const unsigned char kJpeg[] = {
+    0xff, 0xd8, 0xff, 0xdb, 0x00, 0x43, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0xff,
+    0xc0, 0x00, 0x0b, 0x08, 0x00, 0x10, 0x00, 0x08, 0x01, 0x01, 0x11, 0x00,
+    0xff, 0xc4, 0x00, 0x15, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0a, 0x0b, 0xff,
+    0xc4, 0x00, 0x14, 0x10, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xda, 0x00,
+    0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0x1f, 0xf3, 0x00, 0x1f, 0xff,
+    0xd9,
+};
+
+int failures = 0;
+
+void check(bool ok, const char* what) {
+  if (!ok) {
+    std::fprintf(stderr, "FAIL: %s\n", what);
+    ++failures;
+  }
+}
+
+std::istringstream stream(const void* data, std::size_t size) {
+  return std::istringstream(std::string(static_cast<const char*>(data), size),
+                            std::ios::in | std::ios::binary);
+}
+
+const unsigned char* bytes(const imaGL::CImaGL& img) {
+  return reinterpret_cast<const unsigned char*>(img.pixels());
+}
+
+int triangle(int i) {
+  int t = i % 510;
+  return t <= 255 ? t : 510 - t;
+}
+
+// imaGL stores rows bottom-up, so buffer row 0 is the image's last row.
+void check_jpeg(const imaGL::CImaGL& img, const char* what) {
+  check(img.width() == 8 && img.height() == 16, what);
+  check(img.pixelformat() == imaGL::CImaGL::EPixelFormat::R, what);
+  check(img.pixeltype() == imaGL::CImaGL::EPixelType::UByte, what);
+  check(img.pixelsize() == 1, what);
+  bool blocks = true;
+  for (int i = 0; i < 128; ++i)
+    blocks = blocks && bytes(img)[i] == (i < 64 ? 192 : 64);
+  check(blocks, what);
+}
+
+}  // namespace
+
+int main() {
+  using imaGL::CImaGL;
+  using namespace imaGL::string_literals;
+
+  {
+    std::istringstream is = stream(kPng, sizeof kPng);
+    CImaGL img(is, "PNG "_FF);
+    check(img.width() == 32 && img.height() == 32, "png size");
+    check(img.pixelformat() == CImaGL::EPixelFormat::R, "png format");
+    check(img.pixeltype() == CImaGL::EPixelType::UByte, "png type");
+    check(img.pixelsize() == 1 && img.nb_comp() == 1, "png pixel size");
+    const unsigned char* p = bytes(img);
+    check(p[0] == 28 && p[31] == 3, "png last image row");
+    check(p[992] == 0 && p[1023] == 31, "png first image row");
+    bool all = true;
+    for (int row = 0; row < 32; ++row)
+      for (int col = 0; col < 32; ++col)
+        all = all && p[(31 - row) * 32 + col] == triangle(row * 32 + col);
+    check(all, "png pixels");
+    check(img.long_component_at(8, 0, 0) == 226, "png long_component_at");
+  }
+
+  {
+    std::istringstream is = stream(kJpeg, sizeof kJpeg);
+    check_jpeg(CImaGL(is, "JPEG"_FF), "jpeg");
+  }
+
+  {
+    // No format given: the PNG loader rejects the data, the JPEG loader reads it.
+    std::istringstream is = stream(kJpeg, sizeof kJpeg);
+    check_jpeg(CImaGL(is), "guessed jpeg");
+  }
+
+  {
+    const char garbage[] = "this is not an image";
+    std::istringstream is = stream(garbage, sizeof garbage - 1);
+    try {
+      CImaGL img(is, "PNG "_FF);
+      check(false, "garbage loaded as png");
+    } catch (const imaGL::bad_format& e) {
+      check(std::strcmp(e.what(), "This data is not a PNG file") == 0,
+            "bad_format message");
+    }
+  }
+
+  {
+    std::istringstream is = stream(kPng, sizeof kPng);
+    try {
+      CImaGL img(is, "GIF "_FF);
+      check(false, "loaded with no GIF loader");
+    } catch (const imaGL::loader_not_found& e) {
+      check(std::strcmp(e.what(), "Loader for type GIF  not found!") == 0,
+            "loader_not_found message");
+    }
+  }
+
+  if (failures != 0) return 1;
+  std::puts("imagl: ok");
+  return 0;
+}

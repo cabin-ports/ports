@@ -1,0 +1,42 @@
+[package.upstream]
+url = "https://github.com/Woazim/imaGL/archive/refs/tags/v0.2.1.tar.gz"
+checksum = "sha256:b0109b1d0cadf3054ad959ed4a0420b61202f8143f5a7ad766c1e449603d30d8"
+format = "tar.gz"
+strip-prefix = "imaGL-0.2.1"
+
+[package]
+name = "cabin-ports/imagl"
+version = "0.2.1"
+# LICENSE is the LGPL-3.0 text and imaGL.h's banner says "LGPL v3"; neither
+# grants "or any later version".
+license = "LGPL-3.0-only"
+include = ["LICENSE", "imaGL"]
+
+[dependencies]
+"cabin-ports/libjpeg" = "^9.6"
+"cabin-ports/libpng" = "^1.6"
+
+# The STATIC_LIB build of imaGL/CMakeLists.txt, with the PNG and JPEG support
+# upstream enables by default (CMakeLists.txt:12-13) and the library's own
+# defines (imaGL/CMakeLists.txt:7, 16, 21, 28).  IMAGL_STATIC is public too:
+# without it imaGL.h:23-47 declares CImaGL __declspec(dllimport) for MSVC
+# consumers.  Not ported: the shared library, upstream's default, and builds
+# without PNG or JPEG support.
+[target.imagl]
+type = "library"
+sources = [
+  "imaGL/imaGL.cpp",
+  "imaGL/loader_factory.cpp",
+  "imaGL/loader_jpeg.cpp",
+  "imaGL/loader_png.cpp",
+]
+include-dirs = ["imaGL/public"]
+defines = ["IMAGL_STATIC", "ImaGL_EXPORTS", "_HAS_JPEG", "_HAS_PNG"]
+interface-defines = ["IMAGL_STATIC"]
+# imaGL/CMakeLists.txt:30-31 requires C++20.
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+deps = ["cabin-ports/libjpeg", "cabin-ports/libpng"]
+# Upstream's case-sensitive library name (imaGL/CMakeLists.txt:6, 11); its
+# static build appends "s" to the archive name (CMakeLists.txt:73).
+links = "imaGL"
