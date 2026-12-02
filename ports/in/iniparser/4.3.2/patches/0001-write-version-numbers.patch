@@ -1,0 +1,21 @@
+--- a/src/version.h
++++ b/src/version.h
+@@ -12,15 +12,15 @@
+ /**
+  * Version incremented when incompatible API changes are made.
+  */
+-#define INIPARSER_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
++#define INIPARSER_VERSION_MAJOR 4
+ /**
+  * Version incremented when functionality is added in a backward compatible
+  * manner.
+  */
+-#define INIPARSER_VERSION_MINOR @PROJECT_VERSION_MINOR@
++#define INIPARSER_VERSION_MINOR 3
+ /**
+  * Version incremented when bugs are fixed in a backward compatible manner.
+  */
+-#define INIPARSER_VERSION_PATCH @PROJECT_VERSION_PATCH@
++#define INIPARSER_VERSION_PATCH 2
+ 
+ 
