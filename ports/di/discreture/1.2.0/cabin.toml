@@ -1,0 +1,30 @@
+[package.upstream]
+url = "https://github.com/mraggi/discreture/archive/refs/tags/1.2.tar.gz"
+checksum = "sha256:4e3e551a3298c430a7d344265570e75dd0b4185982c39e0f8d0ff96fd9fd97c2"
+format = "tar.gz"
+strip-prefix = "discreture-1.2"
+
+[package]
+name = "cabin-ports/discreture"
+version = "1.2.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+[dependencies]
+"cabin-ports/boost-container" = "=1.92.0"
+"cabin-ports/boost-iterator" = "=1.92.0"
+
+# C++14 is upstream's stated standard (README.md:11, CMakeLists.txt:34-35).
+# Consumers write <discreture.hpp>.
+[target.discreture]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++14"
+deps = [
+  { name = "cabin-ports/boost-container", public = true },
+  { name = "cabin-ports/boost-iterator", public = true },
+]
+
+# Parallel.hpp starts std::thread.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
