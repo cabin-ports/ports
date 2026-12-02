@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/mayanklahiri/easyexif/archive/v1.0.tar.gz"
+checksum = "sha256:e4251ae76a172bfd676e9e24a5a27b970a81d1731296822ef1afaeb4857f045a"
+format = "tar.gz"
+strip-prefix = "easyexif-1.0"
+
+[package]
+name = "cabin-ports/easyexif"
+version = "1.0.0"
+license = "BSD-2-Clause"
+include = ["CONTRIBUTORS", "LICENSE", "exif.cpp", "exif.h"]
+
+# Standards: upstream builds with -std=c++11 (Makefile:2); the library
+# compiles as C++14, the floor of Cabin's cl.
+# Not ported: demo.cpp and the test images.
+[target.easyexif]
+type = "library"
+sources = ["exif.cpp"]
+include-dirs = ["."]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "easyexif"
