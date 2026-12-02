@@ -1,0 +1,137 @@
+[package.upstream]
+url = "https://github.com/kode54/dumb/archive/refs/tags/2.0.3.tar.gz"
+checksum = "sha256:99bfac926aeb8d476562303312d9f47fd05b43803050cd889b44da34a9b2a4f9"
+format = "tar.gz"
+strip-prefix = "dumb-2.0.3"
+
+[package]
+name = "cabin-ports/dumb"
+# The 2.0.3 tag; include/dumb.h there still reports 2.0.2 (DUMB_VERSION_STR).
+version = "2.0.3"
+# LicenseRef-DUMB: LICENSE.  BSD-3-Clause: the libvorbis LPC routines
+# (src/helpers/lpc.c, include/internal/lpc.h) and Speex's
+# include/internal/stack_alloc.h.  TU-Berlin-1.0: the Degener and Bormann
+# notice in src/helpers/lpc.c.
+license = "LicenseRef-DUMB AND BSD-3-Clause AND TU-Berlin-1.0"
+include = ["LICENSE", "include", "src"]
+# Upstream sets no standard for the library; C11 is the oldest Cabin can
+# request from MSVC.
+c-standard = "c11"
+# Upstream states no interface standard; measured: include/dumb.h passes
+# -std=c11 and -std=c++11 with -pedantic-errors under Clang and GCC, and
+# fails c99 under GCC (_Static_assert, :136) and c++98 (long long, :121).
+interface-c-standard = "c11"
+interface-cxx-standard = "c++11"
+
+# The library of upstream's CMake build (CMakeLists.txt:71-157, 187), with
+# its definitions (:29-30).  Not ported: the Allegro 4 binding (aldmb) and
+# the dumbout and dumbplay examples.
+[target.dumb]
+type = "library"
+sources = [
+  "src/core/unload.c",
+  "src/core/rendsig.c",
+  "src/core/rendduh.c",
+  "src/core/register.c",
+  "src/core/readduh.c",
+  "src/core/rawsig.c",
+  "src/core/makeduh.c",
+  "src/core/loadduh.c",
+  "src/core/dumbfile.c",
+  "src/core/duhtag.c",
+  "src/core/duhlen.c",
+  "src/core/atexit.c",
+  "src/helpers/stdfile.c",
+  "src/helpers/silence.c",
+  "src/helpers/sampbuf.c",
+  "src/helpers/riff.c",
+  "src/helpers/resample.c",
+  "src/helpers/memfile.c",
+  "src/helpers/clickrem.c",
+  "src/helpers/barray.c",
+  "src/helpers/tarray.c",
+  "src/it/xmeffect.c",
+  "src/it/readxm2.c",
+  "src/it/readxm.c",
+  "src/it/readstm2.c",
+  "src/it/readstm.c",
+  "src/it/reads3m2.c",
+  "src/it/reads3m.c",
+  "src/it/readriff.c",
+  "src/it/readptm.c",
+  "src/it/readpsm.c",
+  "src/it/readoldpsm.c",
+  "src/it/readokt2.c",
+  "src/it/readokt.c",
+  "src/it/readmtm.c",
+  "src/it/readmod2.c",
+  "src/it/readmod.c",
+  "src/it/readdsmf.c",
+  "src/it/readasy.c",
+  "src/it/readamf2.c",
+  "src/it/readamf.c",
+  "src/it/readam.c",
+  "src/it/read6692.c",
+  "src/it/read669.c",
+  "src/it/ptmeffect.c",
+  "src/it/loadxm2.c",
+  "src/it/loadxm.c",
+  "src/it/loadstm2.c",
+  "src/it/loadstm.c",
+  "src/it/loads3m2.c",
+  "src/it/loads3m.c",
+  "src/it/loadriff2.c",
+  "src/it/loadriff.c",
+  "src/it/loadptm2.c",
+  "src/it/loadptm.c",
+  "src/it/loadpsm2.c",
+  "src/it/loadpsm.c",
+  "src/it/loadoldpsm2.c",
+  "src/it/loadoldpsm.c",
+  "src/it/loadokt2.c",
+  "src/it/loadokt.c",
+  "src/it/loadmtm2.c",
+  "src/it/loadmtm.c",
+  "src/it/loadmod2.c",
+  "src/it/loadmod.c",
+  "src/it/loadasy2.c",
+  "src/it/loadasy.c",
+  "src/it/loadamf2.c",
+  "src/it/loadamf.c",
+  "src/it/load6692.c",
+  "src/it/load669.c",
+  "src/it/itunload.c",
+  "src/it/itrender.c",
+  "src/it/itread2.c",
+  "src/it/itread.c",
+  "src/it/itorder.c",
+  "src/it/itmisc.c",
+  "src/it/itload2.c",
+  "src/it/itload.c",
+  "src/it/readany.c",
+  "src/it/loadany2.c",
+  "src/it/loadany.c",
+  "src/it/readany2.c",
+  "src/helpers/resampler.c",
+  "src/helpers/lpc.c",
+]
+include-dirs = ["include"]
+defines = ["_FILE_OFFSET_BITS=64", "DUMB_DECLARE_DEPRECATED"]
+links = "dumb"
+
+# Upstream defines _USE_SSE where the compiler accepts -msse
+# (CMakeLists.txt:44-53): not cl, but x86-64 GCC and Clang, for which SSE
+# is the baseline.
+# Not reproduced on 32-bit x86, where upstream also adds -msse.
+[target.'cfg(all(arch = "x86_64", not(env = "msvc")))'.profile]
+defines = ["_USE_SSE"]
+
+# include/internal/stack_alloc.h:38-46, which src/helpers/lpc.c includes for
+# alloca(), takes <malloc.h> under WIN32, which CMake's MSVC flags define and
+# cl does not.
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
+
+# libm (CMakeLists.txt:226).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
