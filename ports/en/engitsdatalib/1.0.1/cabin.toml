@@ -119,6 +119,8 @@ include = [
 # (ensure_forceinline is defined nowhere); edl/bmap.h, edl/tmdimlist.h and
 # edl/tmdimvar.h compile only after edl/list.h, and edl/lsqinterpolation.h
 # and edl/pointcloudsurface.h only after edl/geometrytools.h.
+# With cl, Profile::size() returns -1 (measured: check-windows), as
+# edl/profile.h:22 times only where __cplusplus >= 201103L.
 [target.engitsdatalib]
 type = "library"
 sources = [
@@ -135,12 +137,9 @@ sources = [
   "edl/varcontainer.cpp",
 ]
 include-dirs = ["."]
+# C++17 per README.md:5 and CMakeLists.txt:139.
 cxx-standard = "c++17"
-# C++17 per README.md:5 and CMakeLists.txt:139.  The range stops there:
-# edl/smallsquarematrix.h:52 names constructors with a template-id, which
-# C++20 made ill-formed (g++ 16 -std=c++20: "template-id not allowed for
-# constructor in C++20"; measured).
-interface-cxx-standard = { min = "c++17", max = "c++17" }
+interface-cxx-standard = "c++17"
 # Upstream's PUBLIC defines for a static build with default options
 # (CMakeLists.txt:141-149, :163); it sets _USE_MATH_DEFINES on Windows and
 # ENGITSDATALIB_STATIC_DEFINE for MSVC, and neither has an effect elsewhere.
