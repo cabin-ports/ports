@@ -1,0 +1,28 @@
+diff --git a/include/krpc_cnano/pb.h b/include/krpc_cnano/pb.h
+new file mode 100644
+index 0000000..2472c62
+--- /dev/null
++++ b/include/krpc_cnano/pb.h
+@@ -0,0 +1 @@
++#include <pb.h>
+diff --git a/include/krpc_cnano/pb_common.h b/include/krpc_cnano/pb_common.h
+new file mode 100644
+index 0000000..8af2913
+--- /dev/null
++++ b/include/krpc_cnano/pb_common.h
+@@ -0,0 +1 @@
++#include <pb_common.h>
+diff --git a/include/krpc_cnano/pb_decode.h b/include/krpc_cnano/pb_decode.h
+new file mode 100644
+index 0000000..0508755
+--- /dev/null
++++ b/include/krpc_cnano/pb_decode.h
+@@ -0,0 +1 @@
++#include <pb_decode.h>
+diff --git a/include/krpc_cnano/pb_encode.h b/include/krpc_cnano/pb_encode.h
+new file mode 100644
+index 0000000..a2ad86e
+--- /dev/null
++++ b/include/krpc_cnano/pb_encode.h
+@@ -0,0 +1 @@
++#include <pb_encode.h>
