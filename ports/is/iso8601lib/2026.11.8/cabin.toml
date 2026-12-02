@@ -1,0 +1,39 @@
+[package.upstream]
+url = "https://github.com/TimSC/iso8601lib/archive/8e74a7ff1b0e37be1f9b8e7cd0a9eed088232686.tar.gz"
+checksum = "sha256:f5604f853d211d2118ea68b30401406b356616cdf534b2298afc353bd3fde3b5"
+format = "tar.gz"
+strip-prefix = "iso8601lib-8e74a7ff1b0e37be1f9b8e7cd0a9eed088232686"
+
+[package]
+name = "cabin-ports/iso8601lib"
+# Upstream has no tag or declared version: the version is the date of the pinned commit (2026-11-08).
+version = "2026.11.8"
+license = "MIT"
+include = ["LICENSE", "README.md", "iso8601.c", "iso8601.h"]
+# Upstream states no language standard; iso8601.c needs C99 (// comments,
+# round and isfinite), and C11 is the oldest standard Cabin can lower for
+# MSVC.  The header's floors are measured: it compiled as C89 and as C++98
+# with gcc 16 and clang, with the include directory passed as -isystem.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# Upstream's static library (CMakeLists.txt:10) is named iso8601lib and
+# installs iso8601.h at the include root (CMakeLists.txt:25, 29).
+# CMakeLists.txt:21 defines ISO8601LIB_EXPORT, which only switches the header
+# to a generated export header whose ISO8601LIB_API is empty for a static
+# library; the header's own empty fallback (iso8601.h:12-18) is the same.
+[target.iso8601lib]
+type = "library"
+sources = ["iso8601.c"]
+include-dirs = ["."]
+links = "iso8601lib"
+
+# glibc declares timegm and gmtime_r under the GNU dialect upstream's build
+# uses; Cabin's strict -std=c11 does not (iso8601.c:80, 99).
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# iso8601.c calls round (:529-602); upstream's Makefile links libm (:4).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
