@@ -1,0 +1,12 @@
+--- a/include/jsrl/jsrl_format.hpp
++++ b/include/jsrl/jsrl_format.hpp
+@@ -28,7 +28,8 @@
+  *  Requires C++20 or later for std::format support.
+  */
+ 
+-#if __cplusplus < 202002L
++// Changed for cabin-ports on 2026-12-02: also accept _MSVC_LANG, which cl sets without /Zc:__cplusplus.
++#if __cplusplus < 202002L && !(defined(_MSVC_LANG) && _MSVC_LANG >= 202002L)
+ #  error "jsrl_format.hpp requires C++20 or later"
+ #elif !__has_include(<format>)
+ #  error "jsrl_format.hpp requires a standard library that provides <format>"

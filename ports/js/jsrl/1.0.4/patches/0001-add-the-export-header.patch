@@ -1,0 +1,51 @@
+--- /dev/null
++++ b/include/jsrl/jsrl_export.hpp
+@@ -0,0 +1,48 @@
++
++#ifndef JSRL_EXPORT_H
++#define JSRL_EXPORT_H
++
++#ifdef JSRL_STATIC_DEFINE
++#  define JSRL_EXPORT
++#  define JSRL_NO_EXPORT
++#else
++#  ifndef JSRL_EXPORT
++#    ifdef jsrl_EXPORTS
++        /* We are building this library */
++#      define JSRL_EXPORT 
++#    else
++        /* We are using this library */
++#      define JSRL_EXPORT 
++#    endif
++#  endif
++
++#  ifndef JSRL_NO_EXPORT
++#    define JSRL_NO_EXPORT 
++#  endif
++#endif
++
++/* CMake writes __declspec(deprecated) where WIN32 is set. */
++#ifndef JSRL_DEPRECATED
++#  ifdef _WIN32
++#    define JSRL_DEPRECATED __declspec(deprecated)
++#  else
++#    define JSRL_DEPRECATED __attribute__ ((__deprecated__))
++#  endif
++#endif
++
++#ifndef JSRL_DEPRECATED_EXPORT
++#  define JSRL_DEPRECATED_EXPORT JSRL_EXPORT JSRL_DEPRECATED
++#endif
++
++#ifndef JSRL_DEPRECATED_NO_EXPORT
++#  define JSRL_DEPRECATED_NO_EXPORT JSRL_NO_EXPORT JSRL_DEPRECATED
++#endif
++
++/* NOLINTNEXTLINE(readability-avoid-unconditional-preprocessor-if) */
++#if 0 /* DEFINE_NO_DEPRECATED */
++#  ifndef JSRL_NO_DEPRECATED
++#    define JSRL_NO_DEPRECATED
++#  endif
++#endif
++
++#endif /* JSRL_EXPORT_H */
