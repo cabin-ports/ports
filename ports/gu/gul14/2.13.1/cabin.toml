@@ -1,0 +1,57 @@
+[package.upstream]
+url = "https://github.com/gul-cpp/gul14/archive/refs/tags/v2.13.1.tar.gz"
+checksum = "sha256:705c913fd2b14b711476f6cd2d7b12717e4bf59f05ea77e78f88529910e32a46"
+format = "tar.gz"
+strip-prefix = "gul14-2.13.1"
+# Upstream's Meson build generates src/version.cc from version.cc.in
+# (src/meson.build:83-88): the copy step places the template and patch 0001
+# fills in what Meson writes from this archive, which has no git checkout:
+# version_git "unknown" (src/meson.build:19-31, :74-77) and version_api "2.13"
+# (meson.build:16-17).
+patches = ["patches/0001-fill-in-version-strings.patch"]
+[[package.upstream.copy]]
+from = "src/version.cc.in"
+to = "src/version.cc"
+
+[package]
+name = "cabin-ports/gul14"
+version = "2.13.1"
+# CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:252-313.
+license = "LGPL-2.1-or-later AND BSL-1.0 AND MIT AND CC0-1.0 AND CC-BY-SA-3.0"
+include = ["license.txt", "data/doxygen.h", "include", "src", "patches"]
+
+# Upstream's static library (src/meson.build:117-120, :131-134) from the nine
+# sources it lists (:3-13) plus the generated version.cc; consumers write
+# `#include <gul14/gul.h>`.  C++14 is upstream's floor (meson.build:6).
+# Not ported: the shared library, the tests, the examples and the Debian
+# packaging.  Not reproduced: position-independent code (Meson's b_staticpic
+# default for src/meson.build:117; Cabin drops a dependency's raw compiler
+# flags), so the archive is not built for linking into a shared object.
+[target.gul14]
+type = "library"
+sources = [
+  "src/case_ascii.cc",
+  "src/cat.cc",
+  "src/escape.cc",
+  "src/replace.cc",
+  "src/string_util.cc",
+  "src/ThreadPool.cc",
+  "src/to_number.cc",
+  "src/Trigger.cc",
+  "src/trim.cc",
+  "src/version.cc",
+]
+include-dirs = ["include"]
+# include/gul14/internal.h makes GUL_EXPORT __declspec(dllimport) on MSVC
+# unless it is defined; upstream passes it to consumers (src/meson.build:119,
+# :133).
+defines = ["GUL_USING_STATIC_LIB_OR_OBJECTS"]
+interface-defines = ["GUL_USING_STATIC_LIB_OR_OBJECTS"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+links = "gul14"
+
+# ThreadPool.cc uses std::thread (upstream: dependency('threads'),
+# src/meson.build:106).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
