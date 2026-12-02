@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/unterumarmung/fixed_string/archive/refs/tags/v0.1.1.tar.gz"
+checksum = "sha256:358509cb08c0ff99083c9e1e1c5caf8dbfdafdd8760b72681a4eefff8c414159"
+format = "tar.gz"
+strip-prefix = "fixed_string-0.1.1"
+
+[package]
+name = "cabin-ports/fixed-string"
+version = "0.1.1"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# Header-only; consumers include <fixed_string.hpp>.  C++17 is the standard
+# README.md states.
+#
+# Limitations of 0.1.1 (measured: GCC 16.2 and Apple clang, -std=c++17): calling
+# the const find fails to compile, since it calls the non-const private sv();
+# back() returns the terminator (prints 0 for "abc").
+[target.fixed-string]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
