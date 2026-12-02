@@ -11,6 +11,18 @@ strip-prefix = "KaHIP-3.30"
 from = "interface/kaHIP_interface.h"
 to = "include/kaHIP_interface.h"
 
+# cl opens no path of 260 characters or more: on check-windows this source,
+# 137 characters below the package root, came to exactly 260 and failed with
+# C1083 (measured).  The copies sit one directory up; the longest remaining
+# source path is 131 characters.
+[[package.upstream.copy]]
+from = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts/most_balanced_minimum_cuts.cpp"
+to = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.cpp"
+
+[[package.upstream.copy]]
+from = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts/most_balanced_minimum_cuts.h"
+to = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.h"
+
 [package]
 name = "cabin-ports/kahip"
 version = "3.30.0"
@@ -116,7 +128,7 @@ sources = [
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/complete_boundary.cpp",
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/boundary_bfs.cpp",
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/flow_solving_kernel/cut_flow_problem_solver.cpp",
-  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts/most_balanced_minimum_cuts.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.cpp",
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/two_way_flow_refinement.cpp",
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/partial_boundary.cpp",
   "lib/partition/uncoarsening/refinement/quotient_graph_refinement/quotient_graph_refinement.cpp",
