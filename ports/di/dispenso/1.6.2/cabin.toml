@@ -1,0 +1,115 @@
+[package.upstream]
+url = "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.6.2.tar.gz"
+checksum = "sha256:9641511a6b14a77f68817f1a6e72fa9e55bc3ef2628a10011dcab07c6ba10539"
+format = "tar.gz"
+strip-prefix = "dispenso-1.6.2"
+
+# The library's files, without dispenso/third-party, upstream's bundled
+# copy of concurrentqueue 1.0.5: the dependency below supplies it, as
+# upstream's DISPENSO_USE_SYSTEM_CONCURRENTQUEUE build does
+# (dispenso/CMakeLists.txt:57-68).
+[package]
+name = "cabin-ports/dispenso"
+version = "1.6.2"
+license = "MIT"
+include = [
+  "LICENSE",
+  "dispenso/async_request.h",
+  "dispenso/chase_lev_deque.h",
+  "dispenso/completion_event.h",
+  "dispenso/concurrent_object_arena.h",
+  "dispenso/concurrent_vector.h",
+  "dispenso/cpu_set.cpp",
+  "dispenso/cpu_set.h",
+  "dispenso/detail",
+  "dispenso/dispenso.h",
+  "dispenso/distributed_rw_lock.h",
+  "dispenso/for_each.h",
+  "dispenso/future.h",
+  "dispenso/graph.cpp",
+  "dispenso/graph.h",
+  "dispenso/graph_executor.cpp",
+  "dispenso/graph_executor.h",
+  "dispenso/latch.h",
+  "dispenso/mpmc_ring_buffer.h",
+  "dispenso/once_function.h",
+  "dispenso/parallel_for.h",
+  "dispenso/parallel_invoke.h",
+  "dispenso/pipeline.h",
+  "dispenso/platform.h",
+  "dispenso/pool_allocator.cpp",
+  "dispenso/pool_allocator.h",
+  "dispenso/priority.cpp",
+  "dispenso/priority.h",
+  "dispenso/resource_pool.h",
+  "dispenso/rw_lock.h",
+  "dispenso/schedulable.cpp",
+  "dispenso/schedulable.h",
+  "dispenso/small_buffer_allocator.cpp",
+  "dispenso/small_buffer_allocator.h",
+  "dispenso/small_vector.h",
+  "dispenso/spsc_ring_buffer.h",
+  "dispenso/task_set.cpp",
+  "dispenso/task_set.h",
+  "dispenso/thread_id.cpp",
+  "dispenso/thread_id.h",
+  "dispenso/thread_pool.cpp",
+  "dispenso/thread_pool.h",
+  "dispenso/thread_pool_wake.cpp",
+  "dispenso/timed_task.cpp",
+  "dispenso/timed_task.h",
+  "dispenso/timing.cpp",
+  "dispenso/timing.h",
+  "dispenso/tsan_annotations.cpp",
+  "dispenso/tsan_annotations.h",
+  "dispenso/util.h",
+  "dispenso/utils",
+]
+
+[dependencies]
+"cabin-ports/concurrentqueue" = "=1.0.5"
+
+# Upstream's static library.  Not ported: its shared library, the default of
+# its standalone build (CMakeLists.txt:47-52); the experimental fast_math
+# sublibrary, off by default (CMakeLists.txt:86); and the libatomic link it
+# adds where its probe finds std::atomic<int64_t> needs one
+# (dispenso/CMakeLists.txt:96-113).
+[target.dispenso]
+type = "library"
+sources = [
+  "dispenso/cpu_set.cpp",
+  "dispenso/detail/per_thread_info.cpp",
+  "dispenso/detail/quanta.cpp",
+  "dispenso/graph.cpp",
+  "dispenso/graph_executor.cpp",
+  "dispenso/pool_allocator.cpp",
+  "dispenso/priority.cpp",
+  "dispenso/schedulable.cpp",
+  "dispenso/small_buffer_allocator.cpp",
+  "dispenso/task_set.cpp",
+  "dispenso/thread_id.cpp",
+  "dispenso/thread_pool.cpp",
+  "dispenso/thread_pool_wake.cpp",
+  "dispenso/timed_task.cpp",
+  "dispenso/timing.cpp",
+  "dispenso/tsan_annotations.cpp",
+]
+include-dirs = ["."]
+# C++14 is upstream's stated floor (README.md:20) and the standard its build
+# compiles with and requires of consumers (CMakeLists.txt:67,
+# dispenso/CMakeLists.txt:89).
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+# Upstream defines NOMINMAX for the library and its consumers on Windows
+# (dispenso/CMakeLists.txt:46-48); it is inert elsewhere.
+defines = ["NOMINMAX"]
+interface-defines = ["NOMINMAX"]
+links = "dispenso"
+deps = [{ name = "cabin-ports/concurrentqueue", public = true }]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+# WaitOnAddress and timeBeginPeriod (dispenso/CMakeLists.txt:115-117).
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["synchronization", "winmm"]
