@@ -1,0 +1,69 @@
+[package.upstream]
+url = "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.12.1.tar.gz"
+checksum = "sha256:b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce"
+format = "tar.gz"
+strip-prefix = "HdrHistogram_c-0.12.1"
+
+[package]
+name = "cabin-ports/hdrhistogram-c"
+version = "0.12.1"
+# LICENSE.txt releases the code to the public domain under CC0 and says that
+# users who prefer the "BSD" license can consume it under the BSD 2-Clause
+# License, which is "*also* provided"; COPYING.txt is the CC0 1.0 legal code.
+license = "CC0-1.0 OR BSD-2-Clause"
+include = ["COPYING.txt", "LICENSE.txt", "include", "src"]
+# CMakeLists.txt:37 sets C99 with extensions off; C11 is the oldest Cabin can
+# lower for MSVC.  The interface is C11 because hdr_time.h:22 uses struct
+# timespec, which ISO C99 does not define.  Upstream states no C++ standard for
+# consumers (its C++11 is for its tests); C++98 is measured (every public header, -isystem, g++ 16 and
+# clang++ 23).
+c-standard = "c11"
+interface-c-standard = "c11"
+interface-cxx-standard = "c++98"
+
+# Upstream's default build (HDR_LOG_REQUIRED=ON, CMakeLists.txt:35) requires
+# zlib; without it upstream swaps in the *_no_op.c sources, which Cabin cannot
+# express as a feature, so the log codec is always built.
+[dependencies]
+"cabin-ports/zlib" = "^1.3"
+
+# The static form of upstream's hdr_histogram_static library
+# (src/CMakeLists.txt, hdr_histogram_add_library), the library target
+# with the log sources and HDR_PACKED_LOG_ENABLED.
+# Not ported: the shared library, tests, examples, and the
+# HDR_HISTOGRAM_CORE_ONLY and HDR_HISTOGRAM_DISABLE_AVX2 options.
+[target.hdr_histogram_static]
+type = "library"
+sources = [
+  "src/hdr_encoding.c",
+  "src/hdr_histogram.c",
+  "src/hdr_histogram_log.c",
+  "src/hdr_interval_recorder.c",
+  "src/hdr_packed_histogram.c",
+  "src/hdr_thread.c",
+  "src/hdr_time.c",
+  "src/hdr_writer_reader_phaser.c",
+]
+include-dirs = ["include"]
+defines = ["HDR_PACKED_LOG_ENABLED"]
+deps = ["cabin-ports/zlib"]
+links = "hdr_histogram_static"
+
+# CMakeLists.txt:54 defines _GNU_SOURCE on Unix and links Threads and, where
+# found, libm (src/CMakeLists.txt:93-95).
+[target.'cfg(family = "unix")'.profile]
+defines = ["_GNU_SOURCE"]
+link-libs = ["m", "pthread"]
+
+# Upstream links libatomic only where the 64-bit __atomic builtins do not link
+# (src/CMakeLists.txt:6-26); approximated by architecture, as highway does.
+[target.'cfg(all(os = "linux", not(any(arch = "x86", arch = "x86_64", arch = "aarch64"))))'.profile]
+link-libs = ["atomic"]
+
+# librt is linked where it exists (src/CMakeLists.txt:94).
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["rt"]
+
+# src/CMakeLists.txt:96.
+[target.'cfg(family = "windows")'.profile]
+link-libs = ["ws2_32"]
