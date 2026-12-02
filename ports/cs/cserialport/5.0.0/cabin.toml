@@ -1,0 +1,48 @@
+[package.upstream]
+url = "https://github.com/itas109/CSerialPort/archive/refs/tags/v5.0.0.tar.gz"
+checksum = "sha256:26bdfaf948a85e38eda7bbffdcee4502cfb33e69e73564f3e6b1853d0bfa811b"
+format = "tar.gz"
+strip-prefix = "CSerialPort-5.0.0"
+
+[package]
+name = "cabin-ports/cserialport"
+version = "5.0.0"
+# LICENSE is the LGPL-3.0 with a linking exception whose text is SPDX's
+# LGPL-3.0-linking-exception.
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+include = ["LICENSE", "include", "src"]
+
+# libcserialport from cmake/cserialport_src.cmake with the default
+# asynchronous mode: the common sources, SerialPortAsyncBase.cpp, and the
+# Windows or Unix pair.  Not ported: the native synchronous mode
+# (CSERIALPORT_ENABLE_NATIVE_SYNC, off by default) and the bindings.
+[target.cserialport]
+type = "library"
+sources = [
+  "src/SerialPort.cpp",
+  "src/SerialPortAsyncBase.cpp",
+  "src/SerialPortBase.cpp",
+  "src/SerialPortInfo.cpp",
+  "src/SerialPortInfoBase.cpp",
+]
+include-dirs = ["include"]
+defines = ["BUILDING_LIBCSERIALPORT"]
+# CMakeLists.txt:17-19 sets C++11; Cabin's MSVC lowering starts at c++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "cserialport"
+
+[target.'cfg(family = "windows")'.sources]
+cserialport = ["src/SerialPortInfoWinBase.cpp", "src/SerialPortWinBase.cpp"]
+
+[target.'cfg(family = "unix")'.sources]
+cserialport = ["src/SerialPortInfoUnixBase.cpp", "src/SerialPortUnixBase.cpp"]
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["user32", "advapi32", "setupapi"]
+
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["IOKit", "Foundation"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
