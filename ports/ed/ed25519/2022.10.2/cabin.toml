@@ -1,0 +1,53 @@
+[package.upstream]
+url = "https://github.com/orlp/ed25519/archive/b1f19fab4aebe607805620d25a5e42566ce46a0e.tar.gz"
+checksum = "sha256:aedb26c46d3dc3b721ab37c5248d5c923142e4d56009a9605c470383f32ce77a"
+format = "tar.gz"
+strip-prefix = "ed25519-b1f19fab4aebe607805620d25a5e42566ce46a0e"
+
+[[package.upstream.copy]]
+from = "src/ed25519.h"
+to = "include/ed25519.h"
+
+[package]
+name = "cabin-ports/ed25519"
+# Upstream has no tags or releases: 2022.10.2 is the date of the pinned
+# commit (master's head, 2022-10-02); src/ is unchanged since 2017-02-10.
+version = "2022.10.2"
+# license.txt is Zlib.  src/sha512.c is a copy of LibTomCrypt's SHA-512
+# whose header grants LibTomCrypt's terms (WTFPL, as cabin-ports/libtomcrypt).
+license = "Zlib AND WTFPL"
+include = ["include", "license.txt", "readme.md", "src"]
+
+# readme.md "Usage" compiles every .c file in src/.  src/sha512.c defines
+# sha512_init, sha512_update and sha512_final: no option uses another SHA-512.
+# A consumer that also links cabin-ports/libtomcrypt 1.18.2 and uses its SHA-512
+# fails to link (measured, macOS ld): duplicate symbol '_sha512_init'.
+# Not ported: the ED25519_NO_SEED option and the DLL build; this is a static
+# library with ed25519_create_seed enabled.
+[target.ed25519]
+type = "library"
+sources = [
+  "src/add_scalar.c",
+  "src/fe.c",
+  "src/ge.c",
+  "src/key_exchange.c",
+  "src/keypair.c",
+  "src/sc.c",
+  "src/seed.c",
+  "src/sha512.c",
+  "src/sign.c",
+  "src/verify.c",
+]
+# Only ed25519.h is public; the other src/ headers stay private.
+include-dirs = ["include"]
+# readme.md states "pure ANSI C" (the interface floors; tests/main.c builds
+# as C89 and tests/main.cc as C++98), but add_scalar.c has a // comment, so
+# the library takes C11, the oldest standard Cabin can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "ed25519"
+
+# seed.c calls CryptGenRandom, which lives in advapi32.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32"]
