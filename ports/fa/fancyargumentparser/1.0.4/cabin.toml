@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/simfeo/FancyArgumentParser/archive/refs/tags/v1.0.4.tar.gz"
+checksum = "sha256:9809e3c25876590d077778c395adc21c85331f8f016eb71d6abfb1721b132a0b"
+format = "tar.gz"
+strip-prefix = "FancyArgumentParser-1.0.4"
+
+[package]
+name = "cabin-ports/fancyargumentparser"
+version = "1.0.4"
+license = "MIT"
+# Not ported: argparse.ixx, upstream's C++20 module wrapper of the same header,
+# as Cabin builds no modules; the tests and CI files.
+include = ["LICENSE", "argparse.h"]
+
+# The header is included as "argparse.h".  C++11 is upstream's stated floor
+# (README.md, Requirements).  Its default namespace argparse clashes with
+# cabin-ports/argparse in one translation unit (measured with clang++
+# -std=c++17: "redefinition of 'Argument'"); defining ARGPARSE_NAMESPACE_NAME
+# renames it.
+[target.fancyargumentparser]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++11"
