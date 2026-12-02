@@ -1,0 +1,11 @@
+--- a/src/version.cc
++++ b/src/version.cc
+@@ -25,5 +25,6 @@
+ // The "@ string @" sequences are replaced with the actual strings by the meson build
+ // system and written into the build directory as version.cc. That file is compiled and
+ // linked if specified.
+-char const* gul14::version_git{ "@GIT_FULL_API_VERSION@" };
+-char const* gul14::version_api{ "@LIBGUL_API_VERSION@" };
++// Changed for cabin-ports on 2026-12-02: filled in the strings the Meson build substitutes.
++char const* gul14::version_git{ "unknown" };
++char const* gul14::version_api{ "2.13" };
