@@ -1,0 +1,56 @@
+[package.upstream]
+url = "https://github.com/spnda/fastgltf/archive/refs/tags/v1.0.2.tar.gz"
+checksum = "sha256:a0c5eb24f39e1fc5f54f104ca30648856f8618a6d8eaf3fcc15f1c0ac65de073"
+format = "tar.gz"
+strip-prefix = "fastgltf-1.0.2"
+
+[package]
+name = "cabin-ports/fastgltf"
+version = "1.0.2"
+# include/fastgltf/math.hpp:995-996 credits euclideanspace.com for the
+# quaternion-from-matrix formula; its copyright significance is uncertain.
+license = "MIT AND Apache-2.0 WITH LLVM-exception"
+include = ["LICENSE.md", "include", "src"]
+
+# Upstream accepts simdjson 5.0.0 and simdutf 9.0.0 or later
+# (cmake/dependencies.cmake:72, :110).
+[dependencies]
+"cabin-ports/simdjson" = "=5.1.1"
+"cabin-ports/simdutf" = "=9.3.3"
+
+# C++20 is upstream's stated standard (CMakeLists.txt:47, :103;
+# include/fastgltf/util.hpp:56-57).  Not ported: the C++ module target
+# (src/fastgltf.ixx) and FASTGLTF_USE_64BIT_FLOAT, which makes the public
+# types double precision.
+[target.fastgltf]
+type = "library"
+sources = [
+  "src/base64.cpp",
+  "src/crc32.cpp",
+  "src/exporter.cpp",
+  "src/io.cpp",
+  "src/parser.cpp",
+  "src/uri.cpp",
+  "src/validate.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "fastgltf"
+deps = ["cabin-ports/simdjson", "cabin-ports/simdutf"]
+
+# Upstream's default FASTGLTF_WINDOWS_MEMORY_MAP build with MSVC sets these on
+# src/io.cpp alone (CMakeLists.txt:115-121).  Setting them package-wide is
+# equivalent: they configure <windows.h> and simdjson's padded_memory_map, which
+# needs <windows.h> first, and src/io.cpp is the only source including <windows.h>.
+[target.'cfg(any(cxx = "msvc", cxx = "clang-cl"))'.profile]
+defines = [
+  "SIMDJSON_ENABLE_MEMORY_FILE_MAPPING_ON_WINDOWS=1",
+  "_WIN32_WINNT=0x0A00",
+  "WINVER=0x0A00",
+  "NTDDI_VERSION=0x0A000006",
+]
+link-libs = ["onecore"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["android"]
