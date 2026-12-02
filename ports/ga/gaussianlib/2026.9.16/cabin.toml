@@ -1,0 +1,18 @@
+[package.upstream]
+url = "https://github.com/LukasBanana/GaussianLib/archive/5f8551a35ae851c2a75ee1e9a62ebe145d45ccea.tar.gz"
+checksum = "sha256:d1b63b6bd7a67a163792142a384f277f61bbeb8a82e2f2d9afd075b887cb9811"
+format = "tar.gz"
+strip-prefix = "GaussianLib-5f8551a35ae851c2a75ee1e9a62ebe145d45ccea"
+
+[package]
+name = "cabin-ports/gaussianlib"
+# Upstream has no tags or declared version: the date of commit 5f8551a3 (2026-09-16), master's head.
+version = "2026.9.16"
+license = "BSD-3-Clause"
+include = ["LICENSE.txt", "include"]
+
+# C++11 is upstream's stated standard (CMakeLists.txt:7).
+[target.gaussianlib]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
