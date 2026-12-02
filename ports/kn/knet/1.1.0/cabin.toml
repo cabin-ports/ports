@@ -1,0 +1,106 @@
+[package.upstream]
+url = "https://github.com/kibaamor/knet/archive/refs/tags/v1.1.0.tar.gz"
+checksum = "sha256:2f7e9d7b9b3603030cae5e64201afb74bdba16a665720b863bfda72f4ef7bb27"
+format = "tar.gz"
+strip-prefix = "knet-1.1.0"
+# The patch fills in knetcfg.h, which the copy step places at its installed
+# path as CMake's configure_file would (src/CMakeLists.txt:1-4): the three
+# version macros, from project(knet VERSION 1.1.0) (CMakeLists.txt:3).
+# MIT License notice (LICENSE) of include/knet/knetcfg.h.in, whose lines the
+# patch carries (the License's condition that copies include it):
+# Copyright (c) 2020 Kiba Amor
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-add-the-generated-knetcfg-header.patch"]
+
+[[package.upstream.copy]]
+from = "include/knet/knetcfg.h.in"
+to = "include/knet/knetcfg.h"
+
+[package]
+name = "cabin-ports/knet"
+version = "1.1.0"
+# src/internal/kplatform.h:64-71 credits Android's libutils Compat.h
+# (Apache-2.0) for TEMP_FAILURE_RETRY and copies that macro (decltype for
+# typeof).
+license = "MIT AND Apache-2.0"
+include = ["LICENSE", "include", "patches", "src"]
+# Upstream requires C++11 (README.md:5, CMakeLists.txt:38); C++14 is the
+# oldest standard Cabin can request from MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# Not ported: the examples and tests.
+# Not reproduced: the hardening flags of upstream's Debug and RelWithDebInfo
+# builds, -D_FORTIFY_SOURCE=2, -D_GLIBCXX_ASSERTIONS,
+# -fasynchronous-unwind-tables and -fstack-protector-all (CMakeLists.txt:43;
+# Cabin drops a dependency's raw compiler flags).
+[target.knet]
+type = "library"
+sources = [
+  "src/internal/kpoller.cpp",
+  "src/internal/ksocket.cpp",
+  "src/kacceptor.cpp",
+  "src/kaddress.cpp",
+  "src/kasync_worker.cpp",
+  "src/kconn.cpp",
+  "src/kconn_factory.cpp",
+  "src/kconnector.cpp",
+  "src/kutils.cpp",
+  "src/kworker.cpp",
+]
+include-dirs = ["include"]
+links = "knet"
+
+[target.'cfg(family = "unix")'.sources]
+knet = [
+  "src/acceptor/kacceptor_unix.cpp",
+  "src/internal/socket/ksocket_unix.cpp",
+]
+
+[target.'cfg(family = "windows")'.sources]
+knet = [
+  "src/acceptor/kacceptor_win.cpp",
+  "src/internal/socket/ksocket_win.cpp",
+]
+
+# Upstream's compile options define _GNU_SOURCE for GCC-like compilers
+# (CMakeLists.txt:40), UNICODE and _UNICODE on Windows (:44), and
+# KNET_ENABLE_LOG and KNET_SOCKET_STAT by default (src/CMakeLists.txt:52-63).
+# It links ws2_32 on Windows, and threads and CMAKE_DL_LIBS elsewhere
+# (src/CMakeLists.txt:38-43).
+[target.'cfg(any(family = "unix", family = "windows"))'.profile]
+defines = ["KNET_ENABLE_LOG", "KNET_SOCKET_STAT"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["_GNU_SOURCE"]
+link-libs = ["pthread"]
+
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["dl"]
+
+[target.'cfg(family = "windows")'.profile]
+defines = ["UNICODE", "_UNICODE"]
+link-libs = ["ws2_32"]
+
+# Upstream defines KNET_ENABLE_ASSERT in Debug and RelWithDebInfo, its
+# default build type (src/CMakeLists.txt:48-49); Cabin's release profile
+# is neither, so only dev defines it.
+[target.'cfg(any(family = "unix", family = "windows"))'.profile.dev]
+defines = ["KNET_ENABLE_ASSERT"]

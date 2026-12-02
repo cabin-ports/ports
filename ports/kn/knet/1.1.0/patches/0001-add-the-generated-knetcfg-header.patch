@@ -1,0 +1,12 @@
+diff --git a/include/knet/knetcfg.h b/include/knet/knetcfg.h
+--- a/include/knet/knetcfg.h
++++ b/include/knet/knetcfg.h
+@@ -1,5 +1,5 @@
+ #pragma once
+ 
+-#define KNET_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+-#define KNET_VERSION_MINOR @PROJECT_VERSION_MINOR@
+-#define KNET_VERSION_PATCH @PROJECT_VERSION_PATCH@
++#define KNET_VERSION_MAJOR 1
++#define KNET_VERSION_MINOR 1
++#define KNET_VERSION_PATCH 0
