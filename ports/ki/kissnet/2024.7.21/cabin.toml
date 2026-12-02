@@ -1,0 +1,29 @@
+[package.upstream]
+# Upstream's only tag, v0.1, is a 2020 pre-release 86 commits behind and does
+# not name this tree; this is master's head, versioned YYYY.M.D by its commit
+# date (2024-07-21).
+url = "https://github.com/Ybalrid/kissnet/archive/d37730a8fbe71a3cb6537190fe3f53eea4070602.tar.gz"
+checksum = "sha256:2b4872e6ba908d498a5ea4983cd7ad7085eaaf64da2f67d46d8654fff46dbb03"
+format = "tar.gz"
+strip-prefix = "kissnet-d37730a8fbe71a3cb6537190fe3f53eea4070602"
+
+[package]
+name = "cabin-ports/kissnet"
+version = "2024.7.21"
+# kissnet.hpp:145 credits rxi/dyad for the Windows inet_ntop; its copyright significance is uncertain.
+license = "MIT"
+include = ["CONTRIBUTORS.md", "LICENSE", "kissnet.hpp"]
+
+# The INTERFACE target kissnet (CMakeLists.txt:19-24) with C++17 as it states.
+# KISSNET_NO_EXCEP, KISSNET_USE_OPENSSL (TLS; needs OpenSSL linked by the
+# consumer) and KISSNET_WSA_DEBUG are consumer switches.  Not ported: kissnet.cpp
+# (a sample program), the examples and upstream's tests.
+[target.kissnet]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++17"
+interface-c-standard = "none"
+
+# Ws2_32 comes from a #pragma comment(lib) in kissnet.hpp, which only cl honors.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
