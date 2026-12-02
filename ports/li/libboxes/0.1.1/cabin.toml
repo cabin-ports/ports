@@ -1,0 +1,32 @@
+[package.upstream]
+url = "https://gitlab.com/twdev_projects/boxes/-/archive/v0.1.1/boxes-v0.1.1.tar.gz"
+checksum = "sha256:a9943a47abd820b7847e1f7abd15fc733c028379542815f8038192a0e4902cd0"
+format = "tar.gz"
+strip-prefix = "boxes-v0.1.1"
+
+[package]
+name = "cabin-ports/libboxes"
+version = "0.1.1"
+license = "BSD-3-Clause"
+include = ["LICENSE.md", "include", "src"]
+
+# libm is linked wherever upstream's find_library finds it (CMakeLists.txt:9-14).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# The C++20 standard is upstream's (CMakeLists.txt:34, cxx_std_20).
+# Limitation: bloom_filter.hpp (and boxes.hpp, which includes it) defines
+# calcSize and calcHashes without `inline`, so including it from two
+# translation units of one program fails to link with duplicate symbols
+# (measured: macOS clang).
+[target.boxes]
+type = "library"
+sources = ["src/hashes.cpp"]
+include-dirs = ["include"]
+deps = [{ name = "cabin-ports/xxhash", public = true }]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "boxes"
+
+[dependencies]
+"cabin-ports/xxhash" = "^0.8.2"
