@@ -1,0 +1,10 @@
+--- a/libs/dimcli/cli.h
++++ b/libs/dimcli/cli.h
+@@ -124,6 +124,7 @@
+ *
+ ***/
+ 
++#include <algorithm>
+ #include <cassert>
+ #include <cmath>
+ #include <cstddef>
