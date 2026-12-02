@@ -1,0 +1,18 @@
+[package.upstream]
+url = "https://github.com/SSARCandy/ini-cpp/archive/refs/tags/v2.1.0.tar.gz"
+checksum = "sha256:480996bf50b9a1b8aa6938e6420202915c9c786cf7073583c1889988fd732b3c"
+format = "tar.gz"
+strip-prefix = "ini-cpp-2.1.0"
+
+[package]
+name = "cabin-ports/ini-cpp"
+version = "2.1.0"
+license = "BSD-3-Clause"
+include = ["LICENSE.txt", "ini"]
+
+# Consumers write #include <ini/ini.h> (README.md).
+[target.ini-cpp]
+type = "header-only"
+include-dirs = ["."]
+# C++17 as ini/ini.h and CMakeLists.txt (CMAKE_CXX_STANDARD 17 REQUIRED) state.
+interface-cxx-standard = "c++17"
