@@ -1,0 +1,31 @@
+[package.upstream]
+url = "https://github.com/codeplea/genann/archive/refs/tags/v1.1.1.tar.gz"
+checksum = "sha256:66971187438de20c33ddd49d8d610e6d77c96f64d5345cdfbfc8efa913b71ced"
+format = "tar.gz"
+strip-prefix = "genann-1.1.1"
+
+[package]
+name = "cabin-ports/genann"
+version = "1.1.1"
+license = "Zlib"
+# genann.h is the only header, so the package root is the include directory.
+include = ["LICENSE", "genann.c", "genann.h"]
+# Upstream's library is genann.c alone (README.md:26); its Makefile builds only
+# the test and the examples, which are not ported.
+[target.genann]
+type = "library"
+sources = ["genann.c"]
+include-dirs = ["."]
+links = "genann"
+# Upstream states C99 (README.md:14); C11 is the oldest standard Cabin can
+# lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# Upstream states no C++ standard; c++98 is measured: a translation unit that
+# includes genann.h, with the directory passed as -isystem, compiles at
+# -std=c++98 -pedantic-errors on gcc 16 and Apple clang.
+interface-cxx-standard = "c++98"
+
+# genann.c calls exp() and tanh(); upstream's Makefile sets LDLIBS = -lm.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
