@@ -1,0 +1,35 @@
+[package.upstream]
+url = "https://github.com/vahancho/erkir/archive/refs/tags/v2.1.4.tar.gz"
+checksum = "sha256:ed31c49233b9f10d675070fc690d683aa1c2fe0b29bf2c38ac41b4380486d1f3"
+format = "tar.gz"
+strip-prefix = "erkir-2.1.4"
+
+[package]
+name = "cabin-ports/erkir"
+version = "2.1.4"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+# Upstream states C++11 (CMakeLists.txt:3-5, README.md:17); C++14 is the
+# oldest Cabin can lower for MSVC.  The headers install flat, so consumers
+# include "sphericalpoint.h" etc. (src/CMakeLists.txt:54).
+# Not ported: the shared-library build and the tests.
+[target.erkir]
+type = "library"
+sources = [
+  "src/cartesianpoint.cpp",
+  "src/coordinate.cpp",
+  "src/datum.cpp",
+  "src/ellipsoidalpoint.cpp",
+  "src/point.cpp",
+  "src/sphericalpoint.cpp",
+  "src/vector3d.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "erkir"
+# Windows only (src/CMakeLists.txt:39-41): export.h reads MAKEDLL on Windows, and
+# without it a static library's consumers would see dllimport.
+defines = ["MAKEDLL"]
+interface-defines = ["MAKEDLL"]
