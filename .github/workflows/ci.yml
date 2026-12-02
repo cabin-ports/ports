@@ -215,6 +215,30 @@ jobs:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
         run: cargo run --locked -- --dry-run --port boost-mpi --port boost-graph-parallel --port boost-property-map-parallel --work-dir "$RUNNER_TEMP/work" --cabin "$RUNNER_TEMP/cabin/bin/cabin"
 
+  # PROBE, removed before merge: Boost.Compute's kernel probe on the
+  # macOS image (tests/kernel/cabin.toml asks for it there for now).
+  probe-opencl-macos:
+    needs: pin
+    runs-on: macos-26
+    env:
+      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        with:
+          cache: false
+          rustflags: ""
+      - name: Install the pinned cabin
+        env:
+          CABIN_REV: ${{ needs.pin.outputs.cabin-rev }}
+        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+      - name: Build Boost.Compute and run its probes
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
+        run: cargo run --locked -- --dry-run --port boost-compute --work-dir "$RUNNER_TEMP/work" --cabin "$RUNNER_TEMP/cabin/bin/cabin"
+
   # The required check: green only when every job it needs succeeded.
   # Its steps carry no `if:`; a skipped step would read as green.
   required:
