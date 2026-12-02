@@ -1,0 +1,152 @@
+[package.upstream]
+url = "https://github.com/enGits/enGitsDataLib/archive/refs/tags/v1.0.1.tar.gz"
+checksum = "sha256:3af81b46f6997462913081168d346ebe9a690c05cc41064ac384bb5d8f5ce55c"
+format = "tar.gz"
+strip-prefix = "enGitsDataLib-1.0.1"
+# Patch 0001 includes cabin-ports/doctest in place of the bundled
+# edl/doctest.h, as upstream's own overlay patch does
+# (ports/engitsdatalib/use-system-doctest.patch).  It also skips
+# engitsdatalib_export.h, which upstream's MSVC build generates
+# (CMakeLists.txt:159-165) and the archive does not ship, under
+# ENGITSDATALIB_STATIC_DEFINE, with which that header leaves
+# ENGITSDATALIB_EXPORT empty.
+# MIT License notice of edl/edl.h, edl/tools.h and edl/edl.cpp, whose lines
+# 0001 carries (the License's condition that copies include it), from LICENSE:
+# Copyright (c) 2015 enGits GmbH
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-use-cabin-ports-doctest.patch"]
+
+[package]
+name = "cabin-ports/engitsdatalib"
+version = "1.0.1"
+# edl/edl.h:186-187 credits cppreference's numeric_limits/epsilon example for
+# almostEqual; its copyright significance is uncertain.
+license = "MIT"
+include = [
+  "LICENSE",
+  "LICENSES",
+  "README.md",
+  "edl/amr.h",
+  "edl/bmap.h",
+  "edl/containertricks.h",
+  "edl/csvreader.cpp",
+  "edl/csvreader.h",
+  "edl/edl.cpp",
+  "edl/edl.h",
+  "edl/edlerror.cpp",
+  "edl/edlerror.h",
+  "edl/fastremovelist.h",
+  "edl/geometrytools.h",
+  "edl/interpolation.h",
+  "edl/interpolationcurve.cpp",
+  "edl/interpolationcurve.h",
+  "edl/linsolve.h",
+  "edl/list.cpp",
+  "edl/list.h",
+  "edl/lsqgrad.h",
+  "edl/lsqinterpolation.h",
+  "edl/mathvector.h",
+  "edl/mathvector_methods.h",
+  "edl/mathvector_operators.h",
+  "edl/mathvector_structs.h",
+  "edl/multidimvector.h",
+  "edl/octree.h",
+  "edl/optimise.h",
+  "edl/pmap.h",
+  "edl/pointcloudsurface.h",
+  "edl/profile.cpp",
+  "edl/profile.h",
+  "edl/quicktimer.h",
+  "edl/searchtree.h",
+  "edl/shortdeltavector.h",
+  "edl/shortptrvector.h",
+  "edl/shortvector.h",
+  "edl/smallsquarematrix.h",
+  "edl/sparsetwodimarray.cpp",
+  "edl/sparsetwodimarray.h",
+  "edl/stringtools.h",
+  "edl/teelogger.cpp",
+  "edl/teelogger.h",
+  "edl/tgraph.h",
+  "edl/timewindow.cpp",
+  "edl/timewindow.h",
+  "edl/tkeylist.h",
+  "edl/tlist.h",
+  "edl/tlist2d.h",
+  "edl/tlsqgrad.h",
+  "edl/tmappedvar.h",
+  "edl/tmdimindex.h",
+  "edl/tmdimlist.h",
+  "edl/tmdimvar.h",
+  "edl/tools.h",
+  "edl/tqueue.h",
+  "edl/tsdimvar.h",
+  "edl/tsparsetwodimarray.h",
+  "edl/unit.cpp",
+  "edl/unit.h",
+  "edl/varcontainer.cpp",
+  "edl/varcontainer.h",
+  "edl/weightedset.h",
+  "patches",
+]
+
+[dependencies]
+"cabin-ports/doctest" = "=2.5.3"
+
+# Upstream's engitsdatalib library (CMakeLists.txt:118-137), static as with
+# CREATE_STATIC_LIBRARY.  Not ported: the shared library (upstream's
+# default) and the A_SINGLE_PRECISION option (REAL_FLOAT).
+# A program must not define doctest's implementation, which edl/edl.cpp
+# defines (measured: duplicate symbols once edl.cpp's object links).
+# Measured, as with the bundled doctest: edl/pmap.h does not compile
+# (ensure_forceinline is defined nowhere); edl/bmap.h, edl/tmdimlist.h and
+# edl/tmdimvar.h compile only after edl/list.h, and edl/lsqinterpolation.h
+# and edl/pointcloudsurface.h only after edl/geometrytools.h.
+# With cl, Profile::size() returns -1 (measured: check-windows), as
+# edl/profile.h:22 times only where __cplusplus >= 201103L.
+[target.engitsdatalib]
+type = "library"
+sources = [
+  "edl/csvreader.cpp",
+  "edl/edl.cpp",
+  "edl/edlerror.cpp",
+  "edl/interpolationcurve.cpp",
+  "edl/list.cpp",
+  "edl/profile.cpp",
+  "edl/sparsetwodimarray.cpp",
+  "edl/teelogger.cpp",
+  "edl/timewindow.cpp",
+  "edl/unit.cpp",
+  "edl/varcontainer.cpp",
+]
+include-dirs = ["."]
+# C++17 per README.md:5 and CMakeLists.txt:139.
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+# Upstream's PUBLIC defines for a static build with default options
+# (CMakeLists.txt:141-149, :163); it sets _USE_MATH_DEFINES on Windows and
+# ENGITSDATALIB_STATIC_DEFINE for MSVC, and neither has an effect elsewhere.
+# Not set: EDL_DEBUG (Debug builds only), PLATFORM_LITTLE_ENDIAN, which no
+# source reads, and PLATFORM_BIG_ENDIAN, which upstream sets on big-endian
+# hosts.
+defines = ["ENGITSDATALIB_STATIC_DEFINE", "WITH_VAR3", "_USE_MATH_DEFINES"]
+interface-defines = ["ENGITSDATALIB_STATIC_DEFINE", "WITH_VAR3", "_USE_MATH_DEFINES"]
+links = "engitsdatalib"
+deps = [{ name = "cabin-ports/doctest", public = true }]

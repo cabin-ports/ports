@@ -1,0 +1,36 @@
+--- a/edl/edl.cpp
++++ b/edl/edl.cpp
+@@ -10,7 +10,7 @@
+ 
+ #include "edl/edl.h"
+ #define DOCTEST_CONFIG_IMPLEMENT
+-#include "edl/doctest.h"
++#include <doctest/doctest.h>
+ 
+ namespace EDL_NAMESPACE
+ {
+--- a/edl/edl.h
++++ b/edl/edl.h
+@@ -32,9 +32,9 @@
+ #include <map>
+ #include <string>
+ 
+-#include "edl/doctest.h"
++#include <doctest/doctest.h>
+ 
+-#if defined(_WIN32) && defined(_MSC_VER)
++#if defined(_WIN32) && defined(_MSC_VER) && !defined(ENGITSDATALIB_STATIC_DEFINE)
+ #include "engitsdatalib_export.h"
+ #else
+ #define ENGITSDATALIB_EXPORT
+--- a/edl/tools.h
++++ b/edl/tools.h
+@@ -18,7 +18,7 @@
+ #include <cstddef>
+ #include <vector>
+ 
+-#include "doctest.h"
++#include <doctest/doctest.h>
+ 
+ namespace EDL_NAMESPACE
+ {
