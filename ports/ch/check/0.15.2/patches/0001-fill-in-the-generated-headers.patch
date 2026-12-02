@@ -1,0 +1,58 @@
+--- a/include/check.h
++++ b/include/check.h
+@@ -123,11 +123,12 @@
+ #define CK_DLL_EXP
+ #endif
+ 
++/* Changed for cabin-ports on 2026-12-02: filled in as CMake's configure_file would, testing for fork with the preprocessor. */
+ /* check version numbers */
+ 
+-#define CHECK_MAJOR_VERSION (@CHECK_MAJOR_VERSION@)
+-#define CHECK_MINOR_VERSION (@CHECK_MINOR_VERSION@)
+-#define CHECK_MICRO_VERSION (@CHECK_MICRO_VERSION@)
++#define CHECK_MAJOR_VERSION (0)
++#define CHECK_MINOR_VERSION (15)
++#define CHECK_MICRO_VERSION (2)
+ 
+ CK_DLL_EXP extern int CK_EXPORT check_major_version;
+ CK_DLL_EXP extern int CK_EXPORT check_minor_version;
+@@ -501,7 +502,7 @@
+  * the function as noreturn causes gcc to make assumptions
+  * which are not valid, as longjmp() is like a return.
+  */
+-#if @HAVE_FORK@
++#if !defined(_WIN32)
+ CK_DLL_EXP void CK_EXPORT _ck_assert_failed(const char *file, int line,
+                                             const char *expr, const char *msg,
+                                             ...) CK_ATTRIBUTE_NORETURN CK_ATTRIBUTE_FORMAT(printf, 4, 5);
+@@ -1836,7 +1837,7 @@
+                                      either "silent", "minimal", "normal",
+                                      or "verbose". If the environment variable
+                                      is not set, then CK_NORMAL will be used.*/
+-#if @ENABLE_SUBUNIT@
++#if 0
+     CK_SUBUNIT,                 /**< Run as a subunit child process */
+ #endif
+     CK_LAST                     /**< Not a valid option */
+--- a/include/check_stdint.h
++++ b/include/check_stdint.h
+@@ -24,11 +24,12 @@
+ #ifndef _CHECK_CHECK_STDINT_H
+ #define _CHECK_CHECK_STDINT_H 1
+ #ifndef _GENERATED_STDINT_H
+-#define _GENERATED_STDINT_H "@PROJECT_NAME@ @PROJECT_VERSION@"
++#define _GENERATED_STDINT_H "Check 0.15.2"
+ /* generated using CMake @CMAKE_VERSION@ from file cmake/check_stdint.h.in */
+ 
+ /* Imported CMake variables created during build. */
+-#cmakedefine HAVE_STDINT_H 1
++/* Changed for cabin-ports on 2026-12-02: filled in as CMake's configure_file would. */
++#define HAVE_STDINT_H 1
+ 
+ #ifdef HAVE_STDINT_H
+ #define _STDINT_HAVE_STDINT_H 1
+--- /dev/null
++++ b/cabin/config.h
+@@ -0,0 +1,2 @@
++/* Stands in for the config.h CMake generates from cmake/config.h.in:
++   cabin.toml defines the configure results the sources read. */

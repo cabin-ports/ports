@@ -1,0 +1,206 @@
+[package.upstream]
+url = "https://github.com/libcheck/check/archive/refs/tags/0.15.2.tar.gz"
+checksum = "sha256:998d355294bb94072f40584272cf4424571c396c631620ce463f6ea97aa67d2e"
+format = "tar.gz"
+strip-prefix = "check-0.15.2"
+# The copy steps place the public headers CMake generates from
+# src/check.h.in and cmake/check_stdint.h.in, and patch 0001 fills them in
+# as its configure_file does (src/CMakeLists.txt:47, CMakeLists.txt:428),
+# testing for _WIN32 where check.h.in reads the HAVE_FORK result and with
+# the subunit print mode off.  0001 also adds cabin/config.h without
+# definitions for the config.h CMake generates, which check_pack.c and
+# lib/libcompat.h include: the profiles below define the configure results
+# the sources read.
+# LGPL-2.1 section 1 notices of src/check.h.in and cmake/check_stdint.h.in,
+# whose lines 0001 carries (the License's condition that copies keep them),
+# in that order:
+# Check: a unit test framework for C
+# Copyright (C) 2001, 2002 Arien Malec
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public
+# License as published by the Free Software Foundation; either
+# version 2.1 of the License, or (at your option) any later version.
+#
+# This library is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with this library; if not, write to the
+# Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,
+# MA 02110-1301, USA.
+#
+# Check: a unit test framework for C
+#
+# Copyright (C) 2013 Branden Archer
+# Copyright (C) 2019 Mikko Johannes Koivunalho
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public
+# License as published by the Free Software Foundation; either
+# version 2.1 of the License, or (at your option) any later version.
+#
+# This library is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with this library; if not, write to the
+# Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+# Boston, MA 02111-1307, USA.
+patches = ["patches/0001-fill-in-the-generated-headers.patch"]
+
+[[package.upstream.copy]]
+from = "src/check.h.in"
+to = "include/check.h"
+
+[[package.upstream.copy]]
+from = "cmake/check_stdint.h.in"
+to = "include/check_stdint.h"
+
+[package]
+name = "cabin-ports/check"
+version = "0.15.2"
+# include/check.h:44-50 and lib/libcompat.h:28-34 credit Stack Overflow
+# answer 1936745 for GCC_VERSION_AT_LEAST; its copyright significance is
+# uncertain.
+license = "LGPL-2.1-or-later"
+include = [
+  "COPYING.LESSER",
+  "cabin/config.h",
+  "include",
+  "lib/alarm.c",
+  "lib/clock_gettime.c",
+  "lib/fpclassify.c",
+  "lib/getline.c",
+  "lib/gettimeofday.c",
+  "lib/libcompat.c",
+  "lib/libcompat.h",
+  "lib/localtime_r.c",
+  "lib/pthread_mutex.c",
+  "lib/strsignal.c",
+  "lib/timer_create.c",
+  "lib/timer_delete.c",
+  "lib/timer_settime.c",
+  "patches",
+  "src",
+]
+
+# libcheck as src/CMakeLists.txt builds it, static, with the lib/ sources it
+# adds where a configure check finds a function missing (the tables below),
+# and lib/libcompat.c, which src/Makefile.am:42 also links into it.
+# Not ported: the shared library, checkmk, and the subunit print mode
+# (CK_SUBUNIT), which upstream enables only where it finds libsubunit.
+[target.check]
+type = "library"
+sources = [
+  "lib/fpclassify.c",
+  "lib/libcompat.c",
+  "src/check.c",
+  "src/check_error.c",
+  "src/check_list.c",
+  "src/check_log.c",
+  "src/check_msg.c",
+  "src/check_pack.c",
+  "src/check_print.c",
+  "src/check_run.c",
+  "src/check_str.c",
+]
+include-dirs = ["include"]
+# Upstream builds C99 with GNU extensions (CMakeLists.txt:81-84); C11 is the
+# oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "check"
+
+# Where check_library_exists finds no clock_gettime in librt
+# (CMakeLists.txt:390).  As in upstream's build, lib/clock_gettime.c then
+# replaces the system's clock_gettime in a program that links check: on
+# macOS it returns the time since boot for every clock, CLOCK_REALTIME
+# included (measured).
+[target.'cfg(not(any(os = "linux", os = "freebsd", os = "netbsd")))'.sources]
+check = [
+  "lib/clock_gettime.c",
+  "lib/timer_create.c",
+  "lib/timer_delete.c",
+  "lib/timer_settime.c",
+]
+
+[target.'cfg(os = "windows")'.sources]
+check = [
+  "lib/alarm.c",
+  "lib/getline.c",
+  "lib/gettimeofday.c",
+  "lib/localtime_r.c",
+  "lib/pthread_mutex.c",
+  "lib/strsignal.c",
+]
+
+[profile]
+defines = [
+  "ENABLE_SUBUNIT=0",
+  "HAVE_DECL_STRDUP=1",
+  "HAVE_GETPID=1",
+  "HAVE_MALLOC=1",
+  "HAVE_REALLOC=1",
+  "HAVE_SNPRINTF=1",
+  "HAVE_STDARG_H=1",
+  "HAVE_STDINT_H=1",
+  "HAVE_VSNPRINTF=1",
+]
+include-dirs = ["cabin"]
+
+# glibc declares sigaction, localtime_r and getline in upstream's gnu99
+# build, and in Cabin's strict C11 only under _DEFAULT_SOURCE.  CMake adds
+# -pthread where pthread.h exists (CMakeLists.txt:247-253).
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_DECL_ALARM=1",
+  "HAVE_DECL_LOCALTIME_R=1",
+  "HAVE_DECL_STRSIGNAL=1",
+  "HAVE_FORK=1",
+  "HAVE_GETTIMEOFDAY=1",
+  "HAVE_MKSTEMP=1",
+  "HAVE_PTHREAD=1",
+  "HAVE_SIGACTION=1",
+  "HAVE_SYS_TIME_H=1",
+  "HAVE_UNISTD_H=1",
+  "_DEFAULT_SOURCE",
+]
+link-libs = ["m", "pthread"]
+
+[target.'cfg(any(os = "linux", os = "freebsd", os = "netbsd"))'.profile]
+defines = ["HAVE_LIBRT=1"]
+link-libs = ["rt"]
+
+# Apple's headers have neither timer_t nor struct itimerspec, for which
+# config.h and CMakeLists.txt:299-306 stand in.
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = ["STRUCT_ITIMERSPEC_DEFINITION_MISSING=1", "timer_t=int"]
+
+# MSVC's results, with config.h's stand-ins for the types it lacks
+# (CMakeLists.txt:341-380) and its Windows version.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "HAVE_DECL_ALARM=0",
+  "HAVE_FORK=0",
+  "HAVE_INIT_ONCE_BEGIN_INITIALIZE=1",
+  "HAVE_INIT_ONCE_COMPLETE=1",
+  "HAVE_MKSTEMP=0",
+  "HAVE__GETPID=1",
+  "HAVE__STRDUP=1",
+  "STRUCT_ITIMERSPEC_DEFINITION_MISSING=1",
+  "WINVER=0x0600",
+  "_WIN32_WINNT=0x0600",
+  "clockid_t=int",
+  "timer_t=int",
+]
+
+[target.'cfg(all(os = "windows", any(arch = "x86_64", arch = "aarch64")))'.profile]
+defines = ["ssize_t=int64_t"]
+
+[target.'cfg(all(os = "windows", not(any(arch = "x86_64", arch = "aarch64"))))'.profile]
+defines = ["ssize_t=long"]
