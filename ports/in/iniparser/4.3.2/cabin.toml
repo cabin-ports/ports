@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/ndevilla/iniparser/archive/refs/tags/v4.3.2.tar.gz"
+checksum = "sha256:e9eb6be555c30fbef87e5a07333fcff6ef8c5bbbdc5710321bbad7ebae0612a7"
+format = "tar.gz"
+strip-prefix = "iniparser-4.3.2"
+
+# CMake writes src/version.h from cmake/version.h.in with the project version
+# (CMakeLists.txt:8, :43-46); patch 0001 writes its three numbers into the copy.
+# MIT License notice of cmake/version.h.in, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright (c) 2000-2024 by Nicolas Devillard and many contributors
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-write-version-numbers.patch"]
+
+[[package.upstream.copy]]
+from = "cmake/version.h.in"
+to = "src/version.h"
+
+[package]
+name = "cabin-ports/iniparser"
+version = "4.3.2"
+license = "MIT"
+include = ["AUTHORS", "LICENSE", "patches", "src"]
+
+# The static library of CMakeLists.txt:55-63 (libiniparser.a, :88-92).  Not
+# reproduced: position-independent code (CMakeLists.txt:112-118; Cabin drops a
+# dependency's raw compiler flags), so the archive is not built for linking into
+# a shared object.  Not ported: the shared library, the tests, the examples and
+# the documentation.
+[target.iniparser]
+type = "library"
+sources = ["src/dictionary.c", "src/iniparser.c"]
+include-dirs = ["src"]
+# Upstream states no standard.  c11 is the oldest C standard cl accepts; the
+# interface floors are measured (all public headers, -isystem, gcc 16 and clang).
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "iniparser"
+
+# glibc sets _POSIX_C_SOURCE under the GNU dialect upstream's build uses;
+# Cabin's strict -std=c11 does not (iniparser.h:26-27).
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L"]
