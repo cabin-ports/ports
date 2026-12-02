@@ -1,0 +1,17 @@
+[package.upstream]
+url = "https://github.com/gistrec/geo-utils-cpp/archive/refs/tags/v1.2.2.tar.gz"
+checksum = "sha256:2ecc7726c73d7565e7820feafd944fc3d1800f586ca79e8b8b7fdb67a7ae2274"
+format = "tar.gz"
+strip-prefix = "geo-utils-cpp-1.2.2"
+
+[package]
+name = "cabin-ports/geo-utils-cpp"
+version = "1.2.2"
+license = "Apache-2.0"
+include = ["LICENSE", "NOTICE", "include"]
+
+# C++17 is the standard README.md states ("The library needs only C++17").
+[target.geo-utils-cpp]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
