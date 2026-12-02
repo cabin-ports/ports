@@ -1,0 +1,38 @@
+[package.upstream]
+url = "https://github.com/gdabah/distorm/archive/refs/tags/3.5.2b.tar.gz"
+checksum = "sha256:dabfb5915b72b4e3179a951b8d16e81a3b4f68820d83fda1484e80f2fd0412a5"
+format = "tar.gz"
+strip-prefix = "distorm-3.5.2b"
+
+[package]
+name = "cabin-ports/distorm"
+# Upstream tag 3.5.2b adds STAC and CLAC to 3.5.2; its sources still declare 3.5.2
+# (src/config.h:16).
+version = "3.5.2"
+# include/distorm.h:39-49 credits MSVC 2017 for the fixed-width typedefs; its copyright significance is
+# uncertain.
+license = "BSD-3-Clause"
+c-standard = "c11"
+include = ["COPYING", "include", "src"]
+
+# distorm.h:26-29 defines SUPPORT_64BIT_OFFSET unless DISTORM_STATIC or DISTORM_DYNAMIC is
+# defined, for the library and its consumers alike, so no define is needed.
+# make/linux/Makefile:8 builds with -std=c99 (c11 is the oldest standard cl accepts) and names
+# the library libdistorm3.
+# Not ported: the shared and macOS fat library builds, the Python bindings, and the DISTORM_LIGHT and
+# 32-bit-offset configurations (src/config.h:24-44).
+[target.distorm3]
+type = "library"
+links = "distorm3"
+sources = [
+  "src/decoder.c",
+  "src/distorm.c",
+  "src/instructions.c",
+  "src/insts.c",
+  "src/mnemonics.c",
+  "src/operands.c",
+  "src/prefix.c",
+  "src/textdefs.c",
+]
+include-dirs = ["include"]
+interface-c-standard = "c99"
