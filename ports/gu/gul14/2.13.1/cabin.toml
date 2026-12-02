@@ -17,6 +17,8 @@ to = "src/version.cc"
 name = "cabin-ports/gul14"
 version = "2.13.1"
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:252-313.
+# hexdump.h:141 credits a Stack Overflow answer by epatel for the hexdump
+# layout; its copyright significance is uncertain.
 license = "LGPL-2.1-or-later AND BSL-1.0 AND MIT AND CC0-1.0 AND CC-BY-SA-3.0"
 include = ["license.txt", "data/doxygen.h", "include", "src", "patches"]
 
