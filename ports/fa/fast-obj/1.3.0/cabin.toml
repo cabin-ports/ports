@@ -1,0 +1,26 @@
+[package.upstream]
+# Version 1.3.0 is tag v1.3 (fast_obj.h:33-34 FAST_OBJ_VERSION_MAJOR 1, MINOR 3).
+url = "https://github.com/thisistherk/fast_obj/archive/refs/tags/v1.3.tar.gz"
+checksum = "sha256:f0f175edbe60db2099b3d8266ff0085b21862a17d9a1dc00fd195258c5b622b1"
+format = "tar.gz"
+strip-prefix = "fast_obj-1.3"
+
+[package]
+name = "cabin-ports/fast-obj"
+version = "1.3.0"
+license = "MIT"
+include = ["LICENSE", "fast_obj.c", "fast_obj.h"]
+c-standard = "c11"
+# README.md:4 states C89 compatibility and no C++ standard; the C++ floor is
+# measured: the header compiles with -std=c++98 -pedantic-errors (Apple clang).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# fast_obj.c only defines FAST_OBJ_IMPLEMENTATION before including the header;
+# upstream builds it as the static library fast_obj_lib (CMakeLists.txt:10).
+# Not ported: the header-only INTERFACE target and the test program.
+[target.fast_obj_lib]
+type = "library"
+sources = ["fast_obj.c"]
+include-dirs = ["."]
+links = "fast_obj_lib"
