@@ -1,0 +1,11 @@
+--- a/include/fmem.h
++++ b/include/fmem.h
+@@ -3,7 +3,7 @@
+ 
+ #include <stdio.h>
+ 
+-@EXPORT_MACROS@
++#define FMEM_API
+ 
+ struct fmem_reserved {
+     char reserved[32];
