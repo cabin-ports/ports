@@ -1,0 +1,54 @@
+[package.upstream]
+url = "https://github.com/electronicarts/EAThread/archive/a77e2276a3fe1489a7c6206c3f77ea10f7a5daf7.tar.gz"
+checksum = "sha256:b5ee6b49e4196e04bec32ce204ea9554000fa9a5998f285e42999e0d6dbc036f"
+format = "tar.gz"
+strip-prefix = "EAThread-a77e2276a3fe1489a7c6206c3f77ea10f7a5daf7"
+
+[package]
+name = "cabin-ports/eathread"
+# Upstream has no tags; include/eathread/internal/config.h at master a77e2276 declares "1.32.09".
+version = "1.32.9"
+license = "BSD-3-Clause AND Zlib"
+include = ["3RDPARTYLICENSES.TXT", "LICENSE", "include", "source"]
+
+[dependencies]
+"cabin-ports/eabase" = "=2.9.12"
+
+# CMakeLists.txt:22-23 builds the top-level source/*.cpp, which include their
+# platform's source/<platform>/ files.  C++17 is how
+# scripts/Cmake/CommonCppFlags.cmake compiles the library with GCC and Clang.
+# Upstream states no consumer standard; C++14 is measured (MakeThread in
+# include/eathread/eathread_thread.h deduces its return type).
+#
+# Not ported: the _DEBUG that CommonCppFlags.cmake:82-83 adds to GCC and
+# Clang Debug builds, which turns on EAThread's assertions.  Their switch,
+# EAT_ASSERT_ENABLED, changes public structs
+# (include/eathread/eathread_mutex.h:101), so the library cannot set it alone.
+[target.eathread]
+type = "library"
+sources = [
+  "source/eathread.cpp",
+  "source/eathread_barrier.cpp",
+  "source/eathread_callstack.cpp",
+  "source/eathread_condition.cpp",
+  "source/eathread_futex.cpp",
+  "source/eathread_mutex.cpp",
+  "source/eathread_pool.cpp",
+  "source/eathread_rwmutex.cpp",
+  "source/eathread_rwmutex_ip.cpp",
+  "source/eathread_semaphore.cpp",
+  "source/eathread_storage.cpp",
+  "source/eathread_thread.cpp",
+  "source/version.cpp",
+]
+include-dirs = ["include"]
+defines = ["_CHAR16T", "_CRT_SECURE_NO_WARNINGS"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++14"
+links = "EAThread"
+deps = [{ name = "cabin-ports/eabase", public = true }]
+
+# The library starts threads with pthread_create; upstream links
+# Threads::Threads only into its test (test/CMakeLists.txt:107-114).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
