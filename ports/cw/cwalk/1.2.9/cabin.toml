@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/likle/cwalk/archive/refs/tags/v1.2.9.tar.gz"
+checksum = "sha256:54f160031687ec90a414e0656cf6266445207cb91b720dacf7a7c415d6bc7108"
+format = "tar.gz"
+strip-prefix = "cwalk-1.2.9"
+
+[package]
+name = "cabin-ports/cwalk"
+version = "1.2.9"
+license = "MIT"
+include = ["LICENSE.md", "include", "src"]
+# Upstream builds C11 (CMakeLists.txt:19).
+c-standard = "c11"
+interface-c-standard = "c11"
+
+# The static library, which needs no define (include/cwalk.h:20-28 makes
+# CWK_SHARED and CWK_EXPORTS matter only to a shared build).  Not ported: the
+# shared library and the warning flags.
+[target.cwalk]
+type = "library"
+sources = ["src/cwalk.c"]
+include-dirs = ["include"]
+links = "cwalk"
