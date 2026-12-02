@@ -1,0 +1,73 @@
+[package.upstream]
+url = "https://github.com/gul-cpp/gul17/archive/refs/tags/v26.10.0.tar.gz"
+checksum = "sha256:d8163c6a14a58c5bb064866747b74ab08faa3fe095f7d93986e0cbfa47a029b7"
+format = "tar.gz"
+strip-prefix = "gul17-26.10.0"
+# Patch 0001 fills in the version string that src/meson.build:36-40 substitutes
+# into version.cc.in (the project version from LIBNO).
+# MIT License notice of src/version.cc.in, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright 2018-2024 Deutsches Elektronen-Synchrotron (DESY), Hamburg
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy of this
+# software and associated documentation files (the "Software"), to deal in the Software
+# without restriction, including without limitation the rights to use, copy, modify,
+# merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to the following
+# conditions:
+#
+# The above copyright notice and this permission notice shall be included in all copies
+# or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+# PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+# HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+# CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+# THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-fill-in-version-cc.patch"]
+
+[[package.upstream.copy]]
+from = "src/version.cc.in"
+to = "src/version.cc"
+
+[package]
+name = "cabin-ports/gul17"
+version = "26.10.0"
+# CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:225-286;
+# span.h is BSL-1.0, expected.h otherwise CC0-1.0.  hexdump.h:144 credits a
+# Stack Overflow answer by epatel for the hexdump layout; its copyright
+# significance is uncertain.
+license = "MIT AND BSL-1.0 AND CC0-1.0 AND CC-BY-SA-3.0"
+include = ["LICENSE.md", "debian/copyright", "include", "patches", "src"]
+cxx-standard = "c++17"
+
+# Sources as src/meson.build:3-13 lists them, plus the generated version.cc
+# (:57-58).  C++17 is upstream's stated standard (meson.build:7).  Not
+# reproduced: position-independent code (Meson's default for static
+# libraries, src/meson.build:57; Cabin drops a dependency's raw compiler
+# flags), so the archive is not built for linking into a shared object.  Not
+# ported: the shared library, the tests, examples, tools and documentation.
+[target.gul17]
+type = "library"
+sources = [
+  "src/ThreadPool.cc",
+  "src/Trigger.cc",
+  "src/case_ascii.cc",
+  "src/cat.cc",
+  "src/escape.cc",
+  "src/replace.cc",
+  "src/string_util.cc",
+  "src/to_number.cc",
+  "src/trim.cc",
+  "src/version.cc",
+]
+include-dirs = ["include"]
+defines = ["GUL_USING_STATIC_LIB_OR_OBJECTS"]
+interface-defines = ["GUL_USING_STATIC_LIB_OR_OBJECTS"]
+interface-cxx-standard = "c++17"
+links = "gul17"
+
+# src/meson.build:52 depends on Threads for ThreadPool.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
