@@ -29,39 +29,20 @@ int main() {
   using drekar_launch_process_cpp::CWaitForExit;
 #ifdef _WIN32
   {
-    CWaitForExit w;
-    CHECK(w.CallbackWaitForExit(on_exit));
-    // The destructor's close message is lost, and its join then hangs, if it
-    // precedes the window, so a missing window exits without unwinding.
-    HWND h = nullptr;
-    for (int i = 0; i < 500 && !h; ++i) {
-      HWND f = nullptr;
-      while (!h && (f = FindWindowExA(HWND_MESSAGE, f, "drekar_message_window",
-                                      nullptr)) != nullptr) {
-        DWORD pid = 0;
-        GetWindowThreadProcessId(f, &pid);
-        if (pid == GetCurrentProcessId()) h = f;
-      }
-      if (!h) std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    }
-    if (!h) {
-      std::puts("message window not created");
+    std::thread([] {
+      std::this_thread::sleep_for(std::chrono::seconds(5));
+      std::puts("MEASURE: destructor still blocked after 5 s");
       std::fflush(stdout);
-      std::_Exit(1);
+      std::_Exit(3);
+    }).detach();
+    {
+      CWaitForExit w;
+      w.CallbackWaitForExit(on_exit);
     }
-    CHECK(calls == 0);
-    // Close the window directly: the destructor's own read of the window
-    // handle is not synchronized with the worker thread.
-    if (!PostMessageA(h, WM_CLOSE, 0, 0)) std::_Exit(1);
-    for (int i = 0; i < 500 && calls == 0; ++i)
-      std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    if (calls == 0) {
-      std::puts("callback not called after WM_CLOSE");
-      std::fflush(stdout);
-      std::_Exit(1);
-    }
-  }  // the destructor joins the finished thread
-  CHECK(calls == 1);
+    std::puts("MEASURE: destructor returned");
+    std::fflush(stdout);
+    return 4;
+  }
 #else
   {
     CWaitForExit w;
