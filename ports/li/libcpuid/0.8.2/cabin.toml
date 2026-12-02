@@ -1,0 +1,76 @@
+[package.upstream]
+url = "https://github.com/anrieff/libcpuid/archive/refs/tags/v0.8.2.tar.gz"
+checksum = "sha256:f23e212e22ca22942cca87b18decdbce8a76d2b004c344a0789d0d26d14930d6"
+format = "tar.gz"
+strip-prefix = "libcpuid-0.8.2"
+
+[package]
+name = "cabin-ports/libcpuid"
+version = "0.8.2"
+# libcpuid/libcpuid_util.c:285 credits an Electrical Engineering Stack Exchange
+# answer for the affinity mask bit helpers; its copyright significance is
+# uncertain.
+# libcpuid/libcpuid_util.c:312 credits Linux's include/linux/bitops.h for
+# get_count_order; its copyright significance is uncertain.
+# libcpuid/cpuid_main.c:171 credits BlueshiftEngine's PlatformWinThread.cpp for
+# the Windows processor group loop; its copyright significance is uncertain.
+# libcpuid/cpuid_main.c:1242 credits Linux's store_cpu_topology() for the ARM
+# topology decoding; its copyright significance is uncertain.
+# libcpuid/rdtsc.c:392 credits Linux's native_calibrate_tsc() for the crystal
+# clock estimate; its copyright significance is uncertain.
+license = "BSD-2-Clause"
+include = ["AUTHORS", "COPYING", "Readme.md", "libcpuid"]
+
+# The cpuid library as libcpuid/CMakeLists.txt builds it, with its private
+# VERSION definition (:38) and _GNU_SOURCE on Unix (:20-22).  Not ported: the
+# shared library, CMake's default except with MSVC, the cpuid_tool program and
+# the ARM kernel modules of drivers/.
+[target.cpuid]
+type = "library"
+sources = [
+  "libcpuid/cpuid_main.c",
+  "libcpuid/recog_amd.c",
+  "libcpuid/recog_arm.c",
+  "libcpuid/recog_centaur.c",
+  "libcpuid/recog_intel.c",
+  "libcpuid/rdtsc.c",
+  "libcpuid/libcpuid_util.c",
+  "libcpuid/rdmsr.c",
+  "libcpuid/asm-bits.c",
+  "libcpuid/rdcpuid.c",
+]
+include-dirs = ["libcpuid"]
+defines = ['VERSION="0.8.2"']
+# Upstream builds C99 (CMakeLists.txt:27); C11 is the oldest standard Cabin
+# can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "cpuid"
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["_GNU_SOURCE"]
+
+# The results of CMakeLists.txt:37-46's getauxval and elf_aux_info checks on
+# current glibc, musl and FreeBSD.
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_GETAUXVAL"]
+
+[target.'cfg(os = "freebsd")'.profile]
+defines = ["HAVE_ELF_AUX_INFO"]
+
+# CMakeLists.txt:30-32: the affinity code calls pthread_*affinity_np there.
+[target.'cfg(any(os = "dragonfly", os = "netbsd"))'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(family = "windows")'.sources]
+cpuid = ["libcpuid/msrdriver.c"]
+
+# x64 cl has no inline assembly (asm-bits.h:63-66); 32-bit cl and MinGW,
+# where env reads "gnu", use it instead.
+[target.'cfg(all(os = "windows", env = "msvc", arch = "x86_64"))'.sources]
+cpuid = ["libcpuid/masm-x64.asm"]
+
+# rdmsr.c's driver service calls and rdtsc.c's registry reads, which
+# upstream's MSVC builds get from the default libraries.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32"]
