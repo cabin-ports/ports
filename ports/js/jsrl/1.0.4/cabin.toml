@@ -1,0 +1,67 @@
+[package.upstream]
+url = "https://github.com/adobe/jsrl/archive/refs/tags/1.0.4.tar.gz"
+checksum = "sha256:6d530713ba00f8c762f55393c96c14a0d6eb9b6f8744aa87125e63af88ff1885"
+format = "tar.gz"
+strip-prefix = "jsrl-1.0.4"
+# Patch 0001 adds a header that stands in for the jsrl_export.hpp CMake's
+# generate_export_header writes (CMakeLists.txt:51-54, 57-60) for the static
+# build, defining JSRL_EXPORT, the only macro the sources use, empty.  Patch
+# 0002 lets the C++20 check of jsrl_format.hpp:31 also accept _MSVC_LANG: cl
+# reports __cplusplus as 199711L without /Zc:__cplusplus, which Cabin cannot
+# pass to consumers.
+patches = [
+  "patches/0001-add-the-export-header.patch",
+  "patches/0002-accept-msvc-lang-in-the-format-header.patch",
+]
+
+# Upstream installs these five headers and jsrl_export.hpp into include/jsrl/
+# (CMakeLists.txt:95-102); copying them keeps jsrl_impl_util.hpp, which stays
+# in src/, off consumers' include path.
+[[package.upstream.copy]]
+from = "src/jsrl.hpp"
+to = "include/jsrl/jsrl.hpp"
+
+[[package.upstream.copy]]
+from = "src/jsrl_format.hpp"
+to = "include/jsrl/jsrl_format.hpp"
+
+[[package.upstream.copy]]
+from = "src/jsrl_general_number.hpp"
+to = "include/jsrl/jsrl_general_number.hpp"
+
+[[package.upstream.copy]]
+from = "src/jsrl_mod.hpp"
+to = "include/jsrl/jsrl_mod.hpp"
+
+[[package.upstream.copy]]
+from = "src/jsrlpp.hpp"
+to = "include/jsrl/jsrlpp.hpp"
+
+[package]
+name = "cabin-ports/jsrl"
+version = "1.0.4"
+license = "Apache-2.0"
+include = ["COPYRIGHT", "LICENSE", "include", "patches", "src"]
+
+# The sources include "jsrl_export.hpp" by bare name; upstream installs it
+# only as <jsrl/jsrl_export.hpp>.
+[profile]
+include-dirs = ["include/jsrl"]
+
+# Not ported: the CMake package files, the tests and -fvisibility=hidden
+# (CMakeLists.txt:46-47), which only narrows a shared object's exports.
+[target.jsrl]
+type = "library"
+sources = [
+  "src/jsrl.cpp",
+  "src/jsrl_general_number.cpp",
+  "src/jsrl_impl_util.cpp",
+  "src/jsrlpp.cpp",
+]
+include-dirs = ["include"]
+defines = ["JSRL_STATIC_DEFINE"]
+interface-defines = ["JSRL_STATIC_DEFINE"]
+# CMakeLists.txt:10-13 and :71.
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "jsrl"

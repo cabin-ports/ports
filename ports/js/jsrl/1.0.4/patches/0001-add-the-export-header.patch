@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/include/jsrl/jsrl_export.hpp
+@@ -0,0 +1,6 @@
++#ifndef JSRL_EXPORT_H
++#define JSRL_EXPORT_H
++
++#define JSRL_EXPORT
++
++#endif
