@@ -132,6 +132,12 @@ defines = ["_USE_SSE"]
 [target.'cfg(os = "windows")'.profile]
 defines = ["WIN32"]
 
+# glibc's <stdlib.h> does not declare alloca() under strict C11, and
+# stack_alloc.h:41 takes <alloca.h> under HAVE_ALLOCA_H (check-linux:
+# lpc.c:59: undefined reference to `alloca').
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_ALLOCA_H"]
+
 # libm (CMakeLists.txt:226).
 [target.'cfg(family = "unix")'.profile]
 link-libs = ["m"]
