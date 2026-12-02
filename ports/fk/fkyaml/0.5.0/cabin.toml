@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/fktn-k/fkYAML/archive/refs/tags/v0.5.0.tar.gz"
+checksum = "sha256:eaab648ff79d4688a8fb41f36a83211e56df3287e1d7ccfb2d09c5daed318143"
+format = "tar.gz"
+strip-prefix = "fkYAML-0.5.0"
+
+[package]
+name = "cabin-ports/fkyaml"
+version = "0.5.0"
+# include/fkYAML/node.hpp:2108 credits boost::hash_combine for its hash_combine
+# function; its copyright significance is uncertain.
+license = "MIT"
+include = [
+  "LICENSE.txt",
+  "include",
+]
+
+[target.fkyaml]
+type = "header-only"
+include-dirs = ["include"]
+# C++11, as upstream states (CMakeLists.txt:92).
+interface-cxx-standard = "c++11"
