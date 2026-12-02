@@ -1,0 +1,539 @@
+--- a/src/aabb.c
++++ b/src/aabb.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "aabb.h"
+ 
+--- a/src/arena_allocator.c
++++ b/src/arena_allocator.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "arena_allocator.h"
+ 
+--- a/src/bitset.c
++++ b/src/bitset.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "bitset.h"
+ 
+--- a/src/block_allocator.c
++++ b/src/block_allocator.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "block_allocator.h"
+ 
+--- a/src/body.c
++++ b/src/body.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ 
+--- a/src/broad_phase.c
++++ b/src/broad_phase.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "broad_phase.h"
+ 
+--- a/src/capsule.c
++++ b/src/capsule.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "math_internal.h"
+ #include "shape.h"
+--- a/src/compound.c
++++ b/src/compound.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "compound.h"
+ 
+--- a/src/constraint_graph.c
++++ b/src/constraint_graph.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "constraint_graph.h"
+ 
+--- a/src/contact.c
++++ b/src/contact.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "contact.h"
+ 
+--- a/src/contact_solver.c
++++ b/src/contact_solver.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "contact_solver.h"
+ 
+--- a/src/convex_manifold.c
++++ b/src/convex_manifold.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "algorithm.h"
+ #include "manifold.h"
+--- a/src/core.c
++++ b/src/core.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #if defined( B3_COMPILER_MSVC )
+ // CRTDBG requires these to be included first
+--- a/src/distance.c
++++ b/src/distance.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/distance_joint.c
++++ b/src/distance_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/dynamic_tree.c
++++ b/src/dynamic_tree.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "aabb.h"
+ #include "core.h"
+--- a/src/height_field.c
++++ b/src/height_field.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "aabb.h"
+ #include "algorithm.h"
+--- a/src/hull.c
++++ b/src/hull.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/id_pool.c
++++ b/src/id_pool.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "id_pool.h"
+ 
+--- a/src/island.c
++++ b/src/island.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "island.h"
+ 
+--- a/src/joint.c
++++ b/src/joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "joint.h"
+ 
+--- a/src/manifold.c
++++ b/src/manifold.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/math_functions.c
++++ b/src/math_functions.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "box3d/math_functions.h"
+ 
+--- a/src/mesh.c
++++ b/src/mesh.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/mesh_contact.c
++++ b/src/mesh_contact.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "contact.h"
+ #include "manifold.h"
+--- a/src/motor_joint.c
++++ b/src/motor_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/mover.c
++++ b/src/mover.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "math_internal.h"
+ 
+--- a/src/parallel_for.c
++++ b/src/parallel_for.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "parallel_for.h"
+ 
+--- a/src/parallel_joint.c
++++ b/src/parallel_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/physics_world.c
++++ b/src/physics_world.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "physics_world.h"
+ 
+--- a/src/prismatic_joint.c
++++ b/src/prismatic_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/recording.c
++++ b/src/recording.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #if defined( _MSC_VER ) && !defined( _CRT_SECURE_NO_WARNINGS )
+ #define _CRT_SECURE_NO_WARNINGS
+--- a/src/recording_replay.c
++++ b/src/recording_replay.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #if defined( _MSC_VER ) && !defined( _CRT_SECURE_NO_WARNINGS )
+ #define _CRT_SECURE_NO_WARNINGS
+--- a/src/revolute_joint.c
++++ b/src/revolute_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "joint.h"
+--- a/src/scheduler.c
++++ b/src/scheduler.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "platform.h"
+ #include "core.h"
+--- a/src/sensor.c
++++ b/src/sensor.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "sensor.h"
+ 
+--- a/src/shape.c
++++ b/src/shape.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "shape.h"
+ 
+--- a/src/simd.c
++++ b/src/simd.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/solver.c
++++ b/src/solver.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "solver.h"
+ 
+--- a/src/solver_set.c
++++ b/src/solver_set.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "solver_set.h"
+ 
+--- a/src/sphere.c
++++ b/src/sphere.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Dirk Gregorius contributed portions of this code
+ 
+--- a/src/spherical_joint.c
++++ b/src/spherical_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/table.c
++++ b/src/table.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "table.h"
+ 
+--- a/src/timer.c
++++ b/src/timer.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ // Required on Linux to expose pthread_setname_np. Must be defined before any
+ // system header is included.
+--- a/src/triangle_manifold.c
++++ b/src/triangle_manifold.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "algorithm.h"
+ #include "contact.h"
+--- a/src/types.c
++++ b/src/types.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "box3d/types.h"
+ 
+--- a/src/weld_joint.c
++++ b/src/weld_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "joint.h"
+--- a/src/wheel_joint.c
++++ b/src/wheel_joint.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2025 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #include "body.h"
+ #include "core.h"
+--- a/src/world_snapshot.c
++++ b/src/world_snapshot.c
+@@ -1,5 +1,8 @@
+ // SPDX-FileCopyrightText: 2026 Erin Catto
+ // SPDX-License-Identifier: MIT
++#if defined( __clang__ )
++#pragma STDC FP_CONTRACT OFF
++#endif
+ 
+ #if defined( _MSC_VER ) && !defined( _CRT_SECURE_NO_WARNINGS )
+ #define _CRT_SECURE_NO_WARNINGS
