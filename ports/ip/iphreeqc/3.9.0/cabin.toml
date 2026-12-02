@@ -11,10 +11,10 @@ name = "cabin-ports/iphreeqc"
 version = "3.9.0"
 # LicenseRef-USGS-PHREEQC-User-Rights-Notice: doc/NOTICE.  BSD-3-Clause: the
 # LLNL SUNDIALS files of src/phreeqcpp (cvode, cvdense, dense, smalldense,
-# nvector, nvector_serial, sundialsmath and sundialstypes).
-# src/phreeqcpp/Phreeqc.h:2119-2120 credits a Stack Overflow thread for
-# c99_snprintf and c99_vsnprintf; its copyright significance is uncertain.
-license = "LicenseRef-USGS-PHREEQC-User-Rights-Notice AND BSD-3-Clause"
+# nvector, nvector_serial, sundialsmath and sundialstypes).  CC-BY-SA-3.0: the
+# Stack Overflow code in src/phreeqcpp/Phreeqc.h's c99_vsnprintf and
+# c99_snprintf (:2139-2161), which only MSVC older than 19.0 compiles.
+license = "LicenseRef-USGS-PHREEQC-User-Rights-Notice AND BSD-3-Clause AND CC-BY-SA-3.0"
 include = [
   "doc/NOTICE",
   "src/CSelectedOutput.cpp",
