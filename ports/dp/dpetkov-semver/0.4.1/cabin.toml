@@ -1,0 +1,26 @@
+[package.upstream]
+url = "https://github.com/DavidPetkovsek/semver/archive/refs/tags/v0.4.1.tar.gz"
+checksum = "sha256:4da7a92ffa01551e5e851b46b1cca3b9b8753bab0543923a898dd6c0f48c1e30"
+format = "tar.gz"
+strip-prefix = "semver-0.4.1"
+
+[package]
+name = "cabin-ports/dpetkov-semver"
+version = "0.4.1"
+license = "BSD-2-Clause"
+include = ["LICENSE", "include", "private-include", "src"]
+# C++20, as upstream states (CMakeLists.txt:14-16).
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+
+# The static library, CMake's SEMVER_BUILD_SHARED=OFF.  Not ported: the
+# shared library, CMake's default.
+[target.semver]
+type = "library"
+sources = ["src/semver.cpp"]
+include-dirs = ["include"]
+links = "semver"
+
+# semver.cpp includes <detail.hpp> from private-include/.
+[profile]
+include-dirs = ["private-include"]
