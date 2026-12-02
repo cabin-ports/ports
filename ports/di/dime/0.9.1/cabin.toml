@@ -1,0 +1,124 @@
+[package.upstream]
+url = "https://github.com/coin3d/dime/releases/download/dime-0.9.1/dime-0.9.1-src.tar.gz"
+checksum = "sha256:ded4c45b4a13a876d87bb36a0fba40d3456ccda3add739791da117e9603f0325"
+format = "tar.gz"
+strip-prefix = "dime"
+
+[package]
+name = "cabin-ports/dime"
+version = "0.9.1"
+# src/entities/Entity.cpp:483-484 credits Autodesk's DXF Parser R10 for
+# dimeEntity::arbitraryAxis; its copyright significance is uncertain.
+license = "BSD-3-Clause"
+include = ["AUTHORS", "COPYING", "include", "src"]
+
+# Upstream's static library (CMakeLists.txt): every src/**/*.cpp, with
+# DIME_INTERNAL for its own compiles and DIME_NOT_DLL for its consumers,
+# which include/dime/Basic.h reads only on Windows, where it requires that
+# or DIME_DLL.  Not ported: the shared library, the dxf2vrml and dxfsphere
+# tools, and DIME_FIXBIG, which widens some entity fields to 32 bits and
+# which upstream's build files never define.  Not reproduced: the
+# position-independent code CMake enables on Linux (CMakeLists.txt:116;
+# Cabin drops a dependency's raw compiler flags), so the archive is not
+# built for linking into a shared object there.
+# Upstream states no standard; src/Input.cpp declares register variables,
+# which C++17 removed, and C++14 is the oldest standard cl accepts.  The
+# interface floor, C++98, is measured with clang and GCC -pedantic-errors
+# over every public header.
+[target.dime]
+type = "library"
+sources = [
+  "src/Base.cpp",
+  "src/Basic.cpp",
+  "src/Input.cpp",
+  "src/Layer.cpp",
+  "src/Model.cpp",
+  "src/Output.cpp",
+  "src/RecordHolder.cpp",
+  "src/State.cpp",
+  "src/classes/Class.cpp",
+  "src/classes/UnknownClass.cpp",
+  "src/convert/3dfaceconvert.cpp",
+  "src/convert/arcconvert.cpp",
+  "src/convert/circleconvert.cpp",
+  "src/convert/convert.cpp",
+  "src/convert/ellipseconvert.cpp",
+  "src/convert/layerdata.cpp",
+  "src/convert/lineconvert.cpp",
+  "src/convert/linesegment.cpp",
+  "src/convert/lwpolylineconvert.cpp",
+  "src/convert/pointconvert.cpp",
+  "src/convert/polylineconvert.cpp",
+  "src/convert/solidconvert.cpp",
+  "src/convert/traceconvert.cpp",
+  "src/entities/3DFace.cpp",
+  "src/entities/Arc.cpp",
+  "src/entities/Block.cpp",
+  "src/entities/Circle.cpp",
+  "src/entities/Ellipse.cpp",
+  "src/entities/Entity.cpp",
+  "src/entities/ExtrusionEntity.cpp",
+  "src/entities/FaceEntity.cpp",
+  "src/entities/Insert.cpp",
+  "src/entities/LWPolyline.cpp",
+  "src/entities/Line.cpp",
+  "src/entities/Point.cpp",
+  "src/entities/Polyline.cpp",
+  "src/entities/Solid.cpp",
+  "src/entities/Spline.cpp",
+  "src/entities/Text.cpp",
+  "src/entities/Trace.cpp",
+  "src/entities/UnknownEntity.cpp",
+  "src/entities/Vertex.cpp",
+  "src/objects/Object.cpp",
+  "src/objects/UnknownObject.cpp",
+  "src/records/DoubleRecord.cpp",
+  "src/records/FloatRecord.cpp",
+  "src/records/HexRecord.cpp",
+  "src/records/Int16Record.cpp",
+  "src/records/Int32Record.cpp",
+  "src/records/Int8Record.cpp",
+  "src/records/Record.cpp",
+  "src/records/StringRecord.cpp",
+  "src/sections/BlocksSection.cpp",
+  "src/sections/ClassesSection.cpp",
+  "src/sections/EntitiesSection.cpp",
+  "src/sections/HeaderSection.cpp",
+  "src/sections/ObjectsSection.cpp",
+  "src/sections/Section.cpp",
+  "src/sections/TablesSection.cpp",
+  "src/sections/UnknownSection.cpp",
+  "src/tables/LayerTable.cpp",
+  "src/tables/Table.cpp",
+  "src/tables/TableEntry.cpp",
+  "src/tables/UCSTable.cpp",
+  "src/tables/UnknownTable.cpp",
+  "src/util/Array.cpp",
+  "src/util/BSPTree.cpp",
+  "src/util/Box.cpp",
+  "src/util/Dict.cpp",
+  "src/util/Linear.cpp",
+  "src/util/MemHandler.cpp",
+]
+include-dirs = ["include"]
+links = "dime"
+# src/Basic.cpp reads the results of upstream's CMake symbol checks
+# (CMakeLists.txt:71-83) only through HAVE_CONFIG_H, which stays undefined;
+# the ones that select its code are defined here: isinf and isnan
+# everywhere, finite on Linux (macOS arm64 does not declare it, measured),
+# _finite on Windows.
+defines = ["DIME_INTERNAL", "HAVE_ISINF", "HAVE_ISNAN"]
+interface-defines = ["DIME_NOT_DLL"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++98"
+interface-c-standard = "none"
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_FINITE"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE__FINITE"]
+
+# Upstream links libm everywhere but Windows.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
