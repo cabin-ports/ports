@@ -1,0 +1,42 @@
+[package.upstream]
+url = "https://github.com/houseroad/foxi/archive/c278588e34e535f0bb8f00df3880d26928038cad.tar.gz"
+checksum = "sha256:52665aae3c7352a1fa68d017a87c825559c514072409e30753f36aa6eb0c7b4d"
+format = "tar.gz"
+strip-prefix = "foxi-c278588e34e535f0bb8f00df3880d26928038cad"
+
+[package]
+name = "cabin-ports/foxi"
+# Upstream has no tags: this is the date of master's head, c278588e
+# (2021-05-27).  VERSION_NUMBER's 1.4.1 is ONNX's version, which
+# CMakeLists.txt:28-29 reads into ONNX_VERSION.
+version = "2021.5.27"
+license = "MIT"
+include = [
+  "LICENSE",
+  "foxi/onnxifi.h",
+  "foxi/onnxifi_ext.h",
+  "foxi/onnxifi_loader.h",
+  "foxi/onnxifi_loader.c",
+]
+# C11 is the oldest standard Cabin can lower for MSVC.  Upstream builds the
+# loader as standard C89 (CMakeLists.txt:56-62).  The C++ floor is measured:
+# a consumer including every public header, with the include directory as
+# -isystem, builds as C++98 on GCC 16 and Clang 23.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# The static foxi_loader library (CMakeLists.txt:52); consumers write
+# `#include <foxi/onnxifi_loader.h>`, the source root being the include
+# directory (:46-49, 53-55).  Not ported: foxi_dummy, a shared test backend,
+# and foxi_wrapper, a module library; Cabin has no such target kind.
+[target.foxi_loader]
+type = "library"
+sources = ["foxi/onnxifi_loader.c"]
+include-dirs = ["."]
+links = "foxi_loader"
+
+# CMAKE_DL_LIBS (CMakeLists.txt:63), for dlopen, which lives in libdl before
+# glibc 2.34.
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["dl"]
