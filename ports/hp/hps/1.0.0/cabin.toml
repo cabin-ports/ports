@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/jl2922/hps/archive/refs/tags/1.0.0.tar.gz"
+checksum = "sha256:9308dd14b28436b52fb69909c666deec239cd50fbbb034f8f55532107a00d0aa"
+format = "tar.gz"
+strip-prefix = "hps-1.0.0"
+
+[package]
+name = "cabin-ports/hps"
+version = "1.0.0"
+license = "Apache-2.0"
+# The headers are listed one by one to leave out src/*_test.cc and src/benchmark.
+include = [
+  "LICENSE",
+  "src/hps.h",
+  "src/serializer.h",
+  "src/basic_type/basic_type.h",
+  "src/basic_type/float_serializer.h",
+  "src/basic_type/int_serializer.h",
+  "src/basic_type/string_serializer.h",
+  "src/basic_type/uint_serializer.h",
+  "src/buffer/buffer.h",
+  "src/buffer/char_array_input_buffer.h",
+  "src/buffer/stream_input_buffer.h",
+  "src/buffer/stream_output_buffer.h",
+  "src/buffer/string_input_buffer.h",
+  "src/buffer/string_output_buffer.h",
+  "src/container/array_serializer.h",
+  "src/container/bit_filters.h",
+  "src/container/container.h",
+  "src/container/deque_serializer.h",
+  "src/container/is_unique_ptr.h",
+  "src/container/list_serializer.h",
+  "src/container/map_serializer.h",
+  "src/container/pair_serializer.h",
+  "src/container/set_serializer.h",
+  "src/container/unique_ptr_serializer.h",
+  "src/container/unordered_map_serializer.h",
+  "src/container/unordered_set_serializer.h",
+  "src/container/vector_serializer.h",
+]
+
+# Consumers include <hps.h> (README.md: "Simply include the `hps.h` file").
+# C++11 is upstream's stated floor (README.md: "A C++11 High Performance
+# Serialization Library").
+# hps::to_string(t, str) appends to a non-empty str (measured; fixed after 1.0.0
+# by upstream commit 3219b05c).
+[target.hps]
+type = "header-only"
+include-dirs = ["src"]
+interface-cxx-standard = "c++11"
