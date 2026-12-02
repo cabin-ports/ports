@@ -1,0 +1,12 @@
+--- a/entityx/config.h
++++ b/entityx/config.h
+@@ -5,7 +5,7 @@
+ 
+ namespace entityx {
+ 
+-static const size_t MAX_COMPONENTS = @ENTITYX_MAX_COMPONENTS@;
+-typedef @ENTITYX_DT_TYPE@ TimeDelta;
++static const size_t MAX_COMPONENTS = 64;
++typedef double TimeDelta;
+ 
+ }  // namespace entityx

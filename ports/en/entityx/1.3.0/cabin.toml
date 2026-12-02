@@ -1,0 +1,81 @@
+[package.upstream]
+url = "https://github.com/alecthomas/entityx/archive/refs/tags/1.3.0.tar.gz"
+checksum = "sha256:2cd56d4fc5c553b786b8caf0b5bd9231434f21d43ca0e963d3bc5ee503a06222"
+format = "tar.gz"
+strip-prefix = "entityx-1.3.0"
+# Every header includes entityx/config.h, which upstream's CMake build writes
+# from config.h.in (CMakeLists.txt:175-178).  The copy step places the template
+# and patch 0001 fills in upstream's defaults: 64 components and double
+# (CMakeLists.txt:23-24).
+# MIT License notice of COPYING, which covers config.h.in, whose lines 0001
+# carries (the License's condition that copies include it):
+# Copyright (C) 2012 Alec Thomas
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy of
+# this software and associated documentation files (the "Software"), to deal in
+# the Software without restriction, including without limitation the rights to
+# use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+# of the Software, and to permit persons to whom the Software is furnished to do
+# so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-fill-in-config-h.patch"]
+
+[[package.upstream.copy]]
+from = "entityx/config.h.in"
+to = "entityx/config.h"
+
+[package]
+name = "cabin-ports/entityx"
+version = "1.3.0"
+# entityx/3rdparty/simplesignal.h is CC0 (its line 1); the rest is MIT (COPYING).
+license = "MIT AND CC0-1.0"
+include = [
+  "COPYING",
+  "patches",
+  "entityx/config.h",
+  "entityx/Entity.cc",
+  "entityx/Entity.h",
+  "entityx/Event.cc",
+  "entityx/Event.h",
+  "entityx/System.cc",
+  "entityx/System.h",
+  "entityx/entityx.h",
+  "entityx/quick.h",
+  "entityx/deps/Dependencies.h",
+  "entityx/tags/TagsComponent.h",
+  "entityx/help/NonCopyable.h",
+  "entityx/help/Pool.cc",
+  "entityx/help/Pool.h",
+  "entityx/help/Timer.cc",
+  "entityx/help/Timer.h",
+  "entityx/3rdparty/simplesignal.h",
+]
+
+# Upstream's static library (CMakeLists.txt:122, 138).  Not ported: the shared
+# library CMake builds by default, the tests and the example.
+[target.entityx]
+type = "library"
+sources = [
+  "entityx/Entity.cc",
+  "entityx/Event.cc",
+  "entityx/System.cc",
+  "entityx/help/Pool.cc",
+  "entityx/help/Timer.cc",
+]
+include-dirs = ["."]
+# Upstream states C++11 for consumers (README.md:349,
+# CMakeLists.txt:146-156); the library builds at C++14, the lowest standard
+# Cabin passes cl.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "entityx"
