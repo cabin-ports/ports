@@ -1,0 +1,27 @@
+[package.upstream]
+url = "https://gitlab.com/Teuniz/EDFlib/-/archive/v1.27/EDFlib-v1.27.tar.gz"
+checksum = "sha256:f38731e6928faeb145e048f0d64c0141e9b7f74506b0abb476d369fdd20b07a3"
+format = "tar.gz"
+strip-prefix = "EDFlib-v1.27"
+
+[package]
+name = "cabin-ports/edflib"
+version = "1.27.0"
+license = "BSD-3-Clause"
+# unittest/ carries its own license and is left out.
+include = ["LICENSE", "edflib.c", "edflib.h"]
+
+# Big-endian systems are unsupported upstream (README.md:25).
+[target.edflib]
+type = "library"
+sources = ["edflib.c"]
+include-dirs = ["."]
+c-standard = "c11"
+# Upstream states no interface standard; edflib.h's floors are measured
+# (clang -pedantic-errors rejects long long below C99 and C++11).
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+# README.md asks that edflib.c be compiled with both definitions.
+defines = ["_LARGEFILE64_SOURCE", "_LARGEFILE_SOURCE"]
+# Upstream builds libedf (lib/makefile:21).
+links = "edf"
