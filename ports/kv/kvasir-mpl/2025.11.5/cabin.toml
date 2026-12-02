@@ -1,0 +1,23 @@
+[package.upstream]
+# Upstream has no tag; the version is the date of the commit that heads its
+# development branch (2025-11-05).
+url = "https://github.com/kvasir-io/mpl/archive/2382fcd894be2faae86425768f0f0fb7f8e1dd25.tar.gz"
+checksum = "sha256:1e3ed49645ff5dd9c42e18a322a5c073cd8884d6f014f89212b54679bdab6cd3"
+format = "tar.gz"
+strip-prefix = "mpl-2382fcd894be2faae86425768f0f0fb7f8e1dd25"
+
+[package]
+name = "cabin-ports/kvasir-mpl"
+version = "2025.11.5"
+license = "BSL-1.0"
+include = ["LICENSE.md", "README.md", "src"]
+
+# src/ is the include root, as upstream installs it (CMakeLists.txt:89).
+# C++11 is the minimum upstream states (CMakeLists.txt:14-23).  With libc++ at
+# C++20 or later the headers fail to compile: kvasir/mpl/types/traits.hpp uses
+# std::is_literal_type, which libc++ removes there (measured: Apple clang).
+[target.kvasir-mpl]
+type = "header-only"
+include-dirs = ["src"]
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
