@@ -65,9 +65,17 @@ int process(int argc, char** argv) {
 
 int main(int argc, char** argv) {
   if (argc > 1 && std::string(argv[1]) == "--process") return process(argc, argv);
-  const std::string command = "mpiexec -n 2 \"" + std::string(argv[0]) + "\" --process";
-  if (std::system(command.c_str()) != 0) {
-    std::fprintf(stderr, "FAIL: `%s` did not succeed\n", command.c_str());
+  // The shell reads the path from the environment, inside the quotes:
+  // written into the command, a `$` or `%` in it would be expanded.
+#ifdef _WIN32
+  _putenv_s("PROBE_PROGRAM", argv[0]);
+  const char* const command = "mpiexec -n 2 \"%PROBE_PROGRAM%\" --process";
+#else
+  setenv("PROBE_PROGRAM", argv[0], 1);
+  const char* const command = "mpiexec -n 2 \"$PROBE_PROGRAM\" --process";
+#endif
+  if (std::system(command) != 0) {
+    std::fprintf(stderr, "FAIL: `%s` did not succeed for %s\n", command, argv[0]);
     return 1;
   }
   std::puts("boost-graph-parallel: two processes found the shortest paths of a graph they share");

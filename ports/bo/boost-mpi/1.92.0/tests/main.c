@@ -1,6 +1,7 @@
 /* Starts itself as two MPI processes under mpiexec, through the C interface
  * the package's `mpi` target supplies: the two reduce a value each
  * contributes, and each checks the result. */
+#define _POSIX_C_SOURCE 200112L /* setenv */
 #include <mpi.h>
 
 #include <stdio.h>
@@ -24,12 +25,18 @@ static int process(int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
-    char command[4096];
-
     if (argc > 1 && strcmp(argv[1], "--process") == 0) return process(argc, argv);
-    snprintf(command, sizeof command, "mpiexec -n 2 \"%s\" --process", argv[0]);
+    /* The shell reads the path from the environment, inside the quotes:
+     * written into the command, a `$` or `%` in it would be expanded. */
+#ifdef _WIN32
+    _putenv_s("PROBE_PROGRAM", argv[0]);
+    const char *const command = "mpiexec -n 2 \"%PROBE_PROGRAM%\" --process";
+#else
+    setenv("PROBE_PROGRAM", argv[0], 1);
+    const char *const command = "mpiexec -n 2 \"$PROBE_PROGRAM\" --process";
+#endif
     if (system(command) != 0) {
-        fprintf(stderr, "FAIL: `%s` did not succeed\n", command);
+        fprintf(stderr, "FAIL: `%s` did not succeed for %s\n", command, argv[0]);
         return 1;
     }
     puts("boost-mpi: two processes reduced a value through the C interface");
