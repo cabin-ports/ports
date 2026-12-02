@@ -33,7 +33,7 @@ int main() {
   CHECK(v.type() == Hjson::Type::Map);
   CHECK(v.size() == 5);
   CHECK(v["name"].type() == Hjson::Type::String);
-  CHECK(std::string(v["name"]) == "hello world");
+  CHECK(v["name"].to_string() == "hello world");
   CHECK(v["rate"].type() == Hjson::Type::Int64);
   CHECK(int(v["rate"]) == 1000);
   CHECK(v["ratio"].type() == Hjson::Type::Double);
@@ -42,8 +42,8 @@ int main() {
   CHECK(bool(v["flag"]));
   CHECK(v["list"].type() == Hjson::Type::Vector);
   CHECK(v["list"].size() == 3);
-  CHECK(std::string(v["list"][0]) == "foo");
-  CHECK(std::string(v["list"][1]) == "bar baz");
+  CHECK(v["list"][0].to_string() == "foo");
+  CHECK(v["list"][1].to_string() == "bar baz");
   CHECK(int(v["list"][2]) == 3);
   CHECK(!v["missing"].defined());
 
