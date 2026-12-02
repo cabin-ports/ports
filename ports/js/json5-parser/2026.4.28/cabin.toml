@@ -1,0 +1,52 @@
+[package.upstream]
+url = "https://github.com/Caltech-IPAC/json5_parser/archive/refs/tags/20260428.tar.gz"
+checksum = "sha256:ad157f1a9f255caba5f90228d13a33a644feccc196bb5fdb665d2327c4294978"
+format = "tar.gz"
+strip-prefix = "json5_parser-20260428"
+
+[package]
+name = "cabin-ports/json5-parser"
+# Upstream's tag is the date 20260428; its only X.Y.Z (wscript:27 vnum) is the
+# shared-library version 1.0.0 of the 2016 sources.
+version = "2026.4.28"
+license = "MIT AND BSD-3-Clause"
+include = ["LICENSE.txt", "json5_parser"]
+
+[dependencies]
+"cabin-ports/boost-algorithm" = "=1.92.0"
+"cabin-ports/boost-bind" = "=1.92.0"
+"cabin-ports/boost-config" = "=1.92.0"
+"cabin-ports/boost-function" = "=1.92.0"
+"cabin-ports/boost-io" = "=1.92.0"
+"cabin-ports/boost-spirit" = "=1.92.0"
+"cabin-ports/boost-thread" = "=1.92.0"
+"cabin-ports/boost-variant" = "=1.92.0"
+
+# Upstream's static library (wscript:20-44; its headers all install flat,
+# wscript:88-91).  C++ only.  Upstream states no standard; C++14 is the floor
+# of the Boost ports it requires (boost-spirit, boost-thread; the latter because
+# json5_parser_reader_template.h:19 defines BOOST_SPIRIT_THREADSAFE).  Measured: the
+# headers alone compile as C++11 under g++ 16.2 and clang 23.1 with the
+# include directory passed as -isystem.  Not ported: the shared library, the
+# demos and json_test.
+[target.json5_parser]
+type = "library"
+links = "json5_parser"
+sources = [
+  "json5_parser/json5_parser_reader.cpp",
+  "json5_parser/json5_parser_value.cpp",
+  "json5_parser/json5_parser_writer.cpp",
+]
+include-dirs = ["json5_parser"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-bind", public = true },
+  { name = "cabin-ports/boost-config", public = true },
+  { name = "cabin-ports/boost-function", public = true },
+  { name = "cabin-ports/boost-io", public = true },
+  { name = "cabin-ports/boost-spirit", public = true },
+  { name = "cabin-ports/boost-thread", public = true },
+  { name = "cabin-ports/boost-variant", public = true },
+]
