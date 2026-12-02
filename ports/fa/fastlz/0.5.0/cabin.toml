@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/ariya/FastLZ/archive/refs/tags/0.5.0.tar.gz"
+checksum = "sha256:4bd422e06ff53e95b743818096a17bfda47f73ce14f14c7d3d74b91dd139d580"
+format = "tar.gz"
+strip-prefix = "FastLZ-0.5.0"
+
+[package]
+name = "cabin-ports/fastlz"
+version = "0.5.0"
+license = "MIT"
+include = ["LICENSE.MIT", "fastlz.c", "fastlz.h"]
+
+# Upstream ships no library build file: its README says to add fastlz.c and
+# fastlz.h to a project, so this is that one source as a static library.
+[target.fastlz]
+type = "library"
+sources = ["fastlz.c"]
+include-dirs = ["."]
+# C11 is the oldest standard Cabin can lower for MSVC; README.md: "ANSI C/C90".
+c-standard = "c11"
+interface-c-standard = "c89"
+links = "fastlz"
