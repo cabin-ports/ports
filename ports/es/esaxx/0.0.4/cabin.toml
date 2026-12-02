@@ -1,0 +1,20 @@
+# Version 0.0.4 is wscript's VERSION; upstream has no tags or releases, so
+# the URL names the commit of its default branch.
+[package.upstream]
+url = "https://github.com/hillbig/esaxx/archive/ca7cb332011ec37a8436487f210f396b84bd8273.tar.gz"
+checksum = "sha256:a9e2b8b5404f0345c0c0919cbd3dfba35c269919357ec66cb4e930eaacc74426"
+format = "tar.gz"
+strip-prefix = "esaxx-ca7cb332011ec37a8436487f210f396b84bd8273"
+
+[package]
+name = "cabin-ports/esaxx"
+version = "0.0.4"
+license = "MIT"
+include = ["COPYING", "esa.hxx", "sais.hxx"]
+
+# Not ported: the enum_substring program (enumSubstring.cpp, cmdline.h).
+# Upstream states no C++ standard; C++98 is measured.
+[target.esaxx]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++98"
