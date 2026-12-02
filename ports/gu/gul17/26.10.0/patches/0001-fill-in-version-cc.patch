@@ -1,0 +1,8 @@
+--- a/src/version.cc
++++ b/src/version.cc
+@@ -28,4 +28,4 @@
+ // The "@ string @" sequences are replaced with the actual strings by the meson build
+ // system and written into the build directory as version.cc. That file is compiled and
+ // linked if specified.
+-char const* gul17::version{ "@FULL_VERSION@" };
++char const* gul17::version{ "26.10.0" };
