@@ -1,0 +1,116 @@
+[package.upstream]
+url = "https://github.com/geographiclib/geographiclib/archive/refs/tags/v2.7.tar.gz"
+checksum = "sha256:78d77cc8216843b78d14b41970ed9de3dedc34b9cd50ad84af2849c63a41eff8"
+format = "tar.gz"
+strip-prefix = "geographiclib-2.7"
+# CMake configures include/GeographicLib/Config.h from Config.h.in
+# (CMakeLists.txt:406-409).  The copy places the template and patch 0001
+# fills it in as a default configure of the static library writes it: version
+# 2.7 (:5-11), GEOGRAPHICLIB_DATA (:70-81), double precision (:105) and
+# GEOGRAPHICLIB_SHARED_LIB 0 (:155-158).  Its long double size and byte order
+# checks (:256-265) become tests of the compiler's __SIZEOF_LONG_DOUBLE__ and
+# __BYTE_ORDER__, which cl, whose long double is a double on a little-endian
+# target, does not define.
+# MIT License notice of include/GeographicLib/Config.h.in (LICENSE.txt), whose
+# lines 0001 carries (the License's condition that copies include it):
+# Copyright (c) 2008-2025, Charles Karney
+#
+# Permission is hereby granted, free of charge, to any person
+# obtaining a copy of this software and associated documentation
+# files (the "Software"), to deal in the Software without
+# restriction, including without limitation the rights to use, copy,
+# modify, merge, publish, distribute, sublicense, and/or sell copies
+# of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+# HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+# WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-fill-in-config-h.patch"]
+
+[[package.upstream.copy]]
+from = "include/GeographicLib/Config.h.in"
+to = "include/GeographicLib/Config.h"
+
+[package]
+name = "cabin-ports/geographiclib"
+# Upstream's version 2.7 (tag v2.7) is 2.7.0 by its CMakeLists.txt:5-7.
+version = "2.7.0"
+# BSD-3-Clause: src/kissfft.hh, the KISS FFT header upstream vendors.
+# BSD-3-Clause: src/Trigfun.cpp:456-602, Trigfun::chop, a clone of Chebfun's standardChop.
+license = "MIT AND BSD-3-Clause"
+include = ["AUTHORS", "LICENSE.txt", "include/GeographicLib", "patches", "src"]
+
+# The static library of src/CMakeLists.txt:6-56 and :122, which OUTPUT_NAME
+# names GeographicLib (:147, :155).
+# Not ported: the command-line tools, and the geoid, gravity and magnetic
+# data sets, which are not in the archive; the data directory patch 0001
+# compiles in is /usr/local/share/GeographicLib, or C:/ProgramData/GeographicLib
+# on Windows.
+[target.geographiclib]
+type = "library"
+sources = [
+  "src/Accumulator.cpp",
+  "src/AlbersEqualArea.cpp",
+  "src/Angle.cpp",
+  "src/AuxAngle.cpp",
+  "src/AuxLatitude.cpp",
+  "src/AzimuthalEquidistant.cpp",
+  "src/Cartesian3.cpp",
+  "src/CassiniSoldner.cpp",
+  "src/CircularEngine.cpp",
+  "src/Conformal3.cpp",
+  "src/DAuxLatitude.cpp",
+  "src/DMS.cpp",
+  "src/DST.cpp",
+  "src/Ellipsoid.cpp",
+  "src/Ellipsoid3.cpp",
+  "src/EllipticFunction.cpp",
+  "src/GARS.cpp",
+  "src/GeoCoords.cpp",
+  "src/Geocentric.cpp",
+  "src/Geodesic.cpp",
+  "src/Geodesic3.cpp",
+  "src/GeodesicExact.cpp",
+  "src/GeodesicLine.cpp",
+  "src/GeodesicLine3.cpp",
+  "src/GeodesicLineExact.cpp",
+  "src/Geohash.cpp",
+  "src/Geoid.cpp",
+  "src/Georef.cpp",
+  "src/Gnomonic.cpp",
+  "src/GravityCircle.cpp",
+  "src/GravityModel.cpp",
+  "src/Intersect.cpp",
+  "src/LambertConformalConic.cpp",
+  "src/LocalCartesian.cpp",
+  "src/MGRS.cpp",
+  "src/MagneticCircle.cpp",
+  "src/MagneticModel.cpp",
+  "src/Math.cpp",
+  "src/NormalGravity.cpp",
+  "src/OSGB.cpp",
+  "src/PolarStereographic.cpp",
+  "src/PolygonArea.cpp",
+  "src/Rhumb.cpp",
+  "src/SphericalEngine.cpp",
+  "src/TransverseMercator.cpp",
+  "src/TransverseMercatorExact.cpp",
+  "src/Trigfun.cpp",
+  "src/UTMUPS.cpp",
+  "src/Utility.cpp",
+]
+include-dirs = ["include"]
+# Upstream requires C++17 of the library and its consumers
+# (CMakeLists.txt:267-268, src/CMakeLists.txt:126-127).
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "GeographicLib"
