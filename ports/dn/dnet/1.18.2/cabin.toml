@@ -1,0 +1,229 @@
+[package.upstream]
+url = "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.2.tar.gz"
+checksum = "sha256:95611c6d2703f1772fc01ce74acf4ebcc4bcd4315cede35b343bb90dc43bfd8f"
+format = "tar.gz"
+strip-prefix = "libdnet-libdnet-1.18.2"
+# The sources include "config.h", which CMake generates from
+# config.h.cmake.in (CMakeLists.txt:178).  The copy step places acconfig.h,
+# that template's system includes and fallback prototypes, as
+# cabin/config.h, outside the public include directory, and patch 0001
+# replaces its autoheader marker: the profiles below define the check
+# results the sources read.
+# BSD-3-Clause notice of acconfig.h (LICENSE), whose lines 0001 carries (the
+# condition that redistributions of source code retain it):
+# Copyright (c) 2000-2006 Dug Song <dugsong@monkey.org>
+# All rights reserved, all wrongs reversed.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions
+# are met:
+#
+# 1. Redistributions of source code must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above
+#    copyright notice, this list of conditions and the following
+#    disclaimer in the documentation and/or other materials provided
+#    with the distribution.
+#
+# 3. The names of the authors and copyright holders may not be used
+#    to endorse or promote products derived from this software
+#    without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+# OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT,
+# INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+# HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+# STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+# OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-use-acconfig-h-as-config-h.patch"]
+
+[[package.upstream.copy]]
+from = "acconfig.h"
+to = "cabin/config.h"
+
+[package]
+name = "cabin-ports/dnet"
+version = "1.18.2"
+# BSD-3-Clause: LICENSE, for the files that name no other terms, and
+# src/strlcat.c and src/strlcpy.c.  BSD-4-Clause-UC: src/err.c and
+# src/strsep.c.  LicenseRef-PublicDomain: src/crc32ct.h and the CRC-32C code
+# of src/ip-util.c (:18).  LicenseRef-David-Mazieres-arc4random: src/rand.c's
+# rand_init, rand_addrandom, rand_getbyte and rand_uint32 (:39-64, :104-116,
+# :162-172) are OpenBSD's arc4random.c (1.5) by David Mazieres, renamed, whose
+# notice permits modification and redistribution "provided that due credit
+# is given to the author and the OpenBSD project (for instance by leaving
+# this copyright notice intact)"; rand.c keeps his copyright line (:7).
+# src/addr-util.c:185 credits Paul Vixie's inet_pton6() for ip6_ntop's
+# zero-run search; its copyright significance is uncertain.
+# include/dnet/os.h:79 credits old BIND code for its byte-order fallback
+# list; its copyright significance is uncertain.
+license = "BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-PublicDomain AND LicenseRef-David-Mazieres-arc4random"
+include = [
+  "LICENSE",
+  "cabin/config.h",
+  "include/dnet",
+  "include/dnet.h",
+  "patches",
+  "src/addr-util.c",
+  "src/addr.c",
+  "src/arp-bsd.c",
+  "src/arp-ioctl.c",
+  "src/arp-win32.c",
+  "src/blob.c",
+  "src/crc32ct.h",
+  "src/err.c",
+  "src/eth-bsd.c",
+  "src/eth-linux.c",
+  "src/eth-none.c",
+  "src/fw-none.c",
+  "src/fw-pktfilter.c",
+  "src/intf-win32.c",
+  "src/intf.c",
+  "src/ip-util.c",
+  "src/ip-win32.c",
+  "src/ip.c",
+  "src/ip6.c",
+  "src/ndisc-linux.c",
+  "src/ndisc-none.c",
+  "src/rand.c",
+  "src/route-bsd.c",
+  "src/route-linux.c",
+  "src/route-win32.c",
+  "src/strlcat.c",
+  "src/strlcpy.c",
+  "src/strsep.c",
+  "src/tun-linux.c",
+  "src/tun-none.c",
+]
+
+# libdnet as CMakeLists.txt builds it (:289-297), static, with the backends
+# its checks select (:193-287) on Linux, macOS and Windows, and err.c,
+# strlcat.c, strlcpy.c and strsep.c only where the function is missing, as
+# configure.ac:257 replaces them (CMake compiles err.c everywhere).
+# Consumers get dnet.h and dnet/ as the autotools install lays them out
+# (include/Makefile.am, include/dnet/Makefile.am); the package leaves out
+# include/err.h and include/queue.h, which no compiled source includes and
+# which CMake also installs.
+# On macOS, upstream's checks select fw-none.c and tun-none.c: a stock SDK
+# has no net/pfvar.h, netinet/ip_fw.h or net/if_tun.h and the system no
+# /dev/tun0 (CMakeLists.txt:221-237, 271-287).
+# Not ported: Ethernet I/O on Windows, which needs the Npcap SDK (eth-win32.c)
+# and which upstream's default build also leaves out (CMakeLists.txt:40-48,
+# 203-204); the backends of other systems; the Python bindings; and the
+# dnet program.
+[target.dnet]
+type = "library"
+sources = [
+  "src/addr-util.c",
+  "src/addr.c",
+  "src/blob.c",
+  "src/ip-util.c",
+  "src/ip6.c",
+  "src/rand.c",
+]
+include-dirs = ["include"]
+# Upstream states no C standard; C11 is the oldest Cabin can request from
+# MSVC.
+c-standard = "c11"
+# The consumer tests compile as C89 and as C++98 with -pedantic-errors and
+# the headers as system headers (measured).
+interface-c-standard = "c89"
+# In strict C, glibc declares u_char, u_short and u_int, which the public
+# headers use, only under _DEFAULT_SOURCE (measured: check-linux, intf.h:20
+# "unknown type name 'u_int'").
+interface-defines = ["_DEFAULT_SOURCE"]
+links = "dnet"
+
+[target.'cfg(os = "linux")'.sources]
+dnet = [
+  "src/arp-ioctl.c",
+  "src/eth-linux.c",
+  "src/fw-none.c",
+  "src/intf.c",
+  "src/ip.c",
+  "src/ndisc-linux.c",
+  "src/route-linux.c",
+  "src/tun-linux.c",
+]
+
+[target.'cfg(os = "macos")'.sources]
+dnet = [
+  "src/arp-bsd.c",
+  "src/eth-bsd.c",
+  "src/fw-none.c",
+  "src/intf.c",
+  "src/ip.c",
+  "src/ndisc-none.c",
+  "src/route-bsd.c",
+  "src/tun-none.c",
+]
+
+[target.'cfg(os = "windows")'.sources]
+dnet = [
+  "src/arp-win32.c",
+  "src/err.c",
+  "src/eth-none.c",
+  "src/fw-pktfilter.c",
+  "src/intf-win32.c",
+  "src/ip-win32.c",
+  "src/ndisc-none.c",
+  "src/route-win32.c",
+  "src/strlcat.c",
+  "src/strlcpy.c",
+  "src/strsep.c",
+  "src/tun-none.c",
+]
+
+[profile]
+include-dirs = ["cabin"]
+
+# The results of upstream's checks on current glibc (2.38 or later) and musl
+# that the sources read; /proc is Linux's, as CMakeLists.txt:93-99 detects.
+# Not reproduced: the strlcat.c and strlcpy.c fallbacks upstream compiles
+# for glibc before 2.38, which lacks those functions.  _DEFAULT_SOURCE, which
+# upstream's builds get from the compiler's default GNU dialect, declares
+# the BSD types and interfaces the sources use (measured: check-linux,
+# addr-util.c:115 "'u_char' undeclared").
+[target.'cfg(os = "linux")'.profile]
+defines = [
+  "_DEFAULT_SOURCE",
+  "HAVE_ARPREQ_ARP_DEV",
+  "HAVE_LINUX_PROCFS",
+  "HAVE_NET_IF_H",
+  "HAVE_SOCKADDR_IN6",
+  "HAVE_STRLCAT",
+  "HAVE_STRLCPY",
+  "HAVE_STRSEP",
+]
+
+# The results of upstream's checks on macOS that the sources read (measured
+# with its CMake build).
+[target.'cfg(os = "macos")'.profile]
+defines = [
+  "HAVE_NETINET_IN_VAR_H",
+  "HAVE_NET_IF_DL_H",
+  "HAVE_NET_IF_H",
+  "HAVE_NET_IF_VAR_H",
+  "HAVE_RAWIP_HOST_OFFLEN",
+  "HAVE_ROUTE_RT_MSGHDR",
+  "HAVE_SOCKADDR_IN6",
+  "HAVE_SOCKADDR_SA_LEN",
+  "HAVE_STRLCAT",
+  "HAVE_STRLCPY",
+  "HAVE_STRSEP",
+  "HAVE_SYS_SOCKIO_H",
+  "HAVE_SYS_SYSCTL_H",
+]
+
+# The results of upstream's Windows checks (CMakeLists.txt:25-38), and the
+# libraries it links (:338) with advapi32, which CMake's default MSVC
+# libraries include, for rand.c's CryptGenRandom.
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE_INET_PTON", "HAVE_WINSOCK2_H", "WIN32_LEAN_AND_MEAN"]
+link-libs = ["advapi32", "iphlpapi", "ws2_32"]

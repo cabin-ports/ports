@@ -1,0 +1,9 @@
+--- a/cabin/config.h
++++ b/cabin/config.h
+@@ -1,4 +1,5 @@
+-@BOTTOM@
++/* Stands in for the config.h CMake generates from config.h.cmake.in, whose
++   tail is this file: cabin.toml defines the check results. */
+ 
+ #include <sys/types.h>
+ 
