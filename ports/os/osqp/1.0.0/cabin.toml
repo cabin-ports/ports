@@ -1,0 +1,123 @@
+[package.upstream]
+url = "https://github.com/osqp/osqp/archive/refs/tags/v1.0.0.tar.gz"
+checksum = "sha256:dd6a1c2e7e921485697d5e7cdeeb043c712526c395b3700601f51d472a7d8e48"
+format = "tar.gz"
+strip-prefix = "osqp-1.0.0"
+# CMake configures include/public/osqp_configure.h from
+# configure/osqp_configure.h.in (CMakeLists.txt:231-232), and osqp.h includes
+# it.  The copy step places the template and patch 0001 fills it in as CMake's
+# default build writes it: builtin algebra, code generation, derivatives,
+# printing, profiling, interrupts and 64-bit indices on, the other options
+# off.  CMake also writes IS_LINUX, IS_MAC or IS_WINDOWS there (:26-32); the
+# patch leaves them out and the library defines them below, since only its
+# own src/util.c reads one.  The template is Apache-2.0, so the patch adds the
+# change line.
+# Not reproduced: CMake switches OSQP_USE_LONG off where pointers are not
+# 8 bytes (:176-179), which Cabin's cfg predicates cannot test, so a 32-bit
+# target keeps 64-bit indices, as the qdldl port does.
+patches = ["patches/0001-configure-osqp-header.patch"]
+
+[[package.upstream.copy]]
+from = "configure/osqp_configure.h.in"
+to = "include/public/osqp_configure.h"
+
+[package]
+name = "cabin-ports/osqp"
+version = "1.0.0"
+license = "Apache-2.0 AND BSD-3-Clause"
+include = ["LICENSE", "NOTICE", "algebra/_common", "algebra/builtin", "include", "patches", "src"]
+# Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.
+c-standard = "c11"
+# Upstream states no interface standard; measured: the headers pass
+# -std=c99 and -std=c++11 with GCC's -pedantic-errors, and fail c89 and
+# c++98 (// comments, enumerator-list commas, long long).
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+[dependencies]
+# Upstream fetches QDLDL v0.1.8 (algebra/_common/lin_sys/qdldl/qdldl.cmake:6-10);
+# 0.1.9 differs only in its CMake minimum and version number.
+"cabin-ports/qdldl" = "=0.1.9"
+
+# The static library of upstream's default CMake build (OUTPUT_NAME
+# osqpstatic, CMakeLists.txt:396-419): the builtin algebra with QDLDL and the vendored AMD
+# (algebra/builtin/CMakeLists.txt, algebra/_common/lin_sys/qdldl/qdldl.cmake).
+# Not ported: the shared library, the demos and tests, the single-precision,
+# 32-bit-index, embedded, MKL and CUDA builds, and the codegen_files tree that
+# CMake installs for compiling osqp_codegen() output (:301-325, :564-569).
+[target.osqpstatic]
+type = "library"
+sources = [
+  "algebra/_common/csc_math.c",
+  "algebra/_common/csc_utils.c",
+  "algebra/_common/kkt.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/SuiteSparse_config.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_1.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_2.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_aat.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_control.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_defaults.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_info.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_order.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_post_tree.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_postorder.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_preprocess.c",
+  "algebra/_common/lin_sys/qdldl/amd/src/amd_valid.c",
+  "algebra/_common/lin_sys/qdldl/qdldl_interface.c",
+  "algebra/builtin/algebra_libs.c",
+  "algebra/builtin/matrix.c",
+  "algebra/builtin/vector.c",
+  "src/auxil.c",
+  "src/codegen.c",
+  "src/derivative.c",
+  "src/error.c",
+  "src/osqp_api.c",
+  "src/polish.c",
+  "src/scaling.c",
+  "src/util.c",
+]
+# The directory upstream exports (CMakeLists.txt:416-418).
+include-dirs = ["include/public"]
+links = "osqp"
+deps = ["cabin-ports/qdldl"]
+
+# The interrupt and timing sources by OS (src/CMakeLists.txt:60-79).
+[target.'cfg(any(os = "linux", os = "macos"))'.sources]
+osqpstatic = ["src/interrupt_unix.c"]
+
+[target.'cfg(os = "macos")'.sources]
+osqpstatic = ["src/timing_macos.c"]
+
+[target.'cfg(os = "windows")'.sources]
+osqpstatic = ["src/interrupt_windows.c", "src/timing_windows.c"]
+
+[target.'cfg(not(any(os = "macos", os = "windows")))'.sources]
+osqpstatic = ["src/timing_linux.c"]
+
+# The private include directories of upstream's build (include/CMakeLists.txt:52,
+# algebra/builtin/CMakeLists.txt:23-27).
+[profile]
+include-dirs = [
+  "include/private",
+  "algebra/_common",
+  "algebra/builtin",
+  "algebra/_common/lin_sys/qdldl",
+  "algebra/_common/lin_sys/qdldl/amd/include",
+]
+
+# CMakeLists.txt:291-295 links libm, and on Linux librt and libdl.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# Strict -std=c11 hides glibc's sigaction and clock_gettime
+# (src/interrupt_unix.c, src/timing_linux.c), which upstream's default GNU
+# dialect declares.
+[target.'cfg(os = "linux")'.profile]
+defines = ["IS_LINUX", "_POSIX_C_SOURCE=200809L"]
+link-libs = ["rt", "dl"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["IS_MAC"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["IS_WINDOWS"]
