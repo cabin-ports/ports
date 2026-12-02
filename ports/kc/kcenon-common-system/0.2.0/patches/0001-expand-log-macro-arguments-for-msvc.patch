@@ -1,0 +1,27 @@
+--- a/include/kcenon/common/logging/log_macros.h
++++ b/include/kcenon/common/logging/log_macros.h
+@@ -51,9 +51,14 @@
+  * Implementation uses argument counting and token pasting for dispatch.
+  */
+ 
++// Rescan so MSVC's traditional preprocessor splits __VA_ARGS__ into
++// arguments; two names, so neither is nested inside its own expansion.
++#define KCENON_LOG_EXPAND(x) x
++#define KCENON_LOG_EXPAND_CALL(x) x
++
+ // Argument counter: returns 2 for 2+ args, 1 for 1 arg
+ #define KCENON_LOG_ARG_COUNT(...) \
+-    KCENON_LOG_ARG_COUNT_IMPL(__VA_ARGS__, 2, 1)
++    KCENON_LOG_EXPAND(KCENON_LOG_ARG_COUNT_IMPL(__VA_ARGS__, 2, 1))
+ #define KCENON_LOG_ARG_COUNT_IMPL(_1, _2, N, ...) N
+ 
+ // Token paste helpers for macro dispatch
+@@ -62,7 +67,7 @@
+ 
+ // Dispatch macro: calls LEVEL_1 or LEVEL_2 based on argument count
+ #define KCENON_LOG_DISPATCH(LEVEL, ...) \
+-    KCENON_LOG_PASTE(LEVEL##_, KCENON_LOG_ARG_COUNT(__VA_ARGS__))(__VA_ARGS__)
++    KCENON_LOG_EXPAND_CALL(KCENON_LOG_PASTE(LEVEL##_, KCENON_LOG_ARG_COUNT(__VA_ARGS__))(__VA_ARGS__))
+ 
+ // =============================================================================
+ // Primary LOG_* Macros (Unified Variadic Interface)
