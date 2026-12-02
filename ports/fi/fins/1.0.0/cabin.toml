@@ -127,3 +127,8 @@ links = "fins"
 # CMake links nothing.
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["ws2_32"]
+
+# Upstream builds in GNU mode; glibc under strict C11 hides struct timeval
+# (check-linux; fins_io.c:144: storage size of 'tv' isn't known).
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
