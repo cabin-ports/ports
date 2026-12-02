@@ -1,0 +1,11 @@
+--- a/src/version.hpp
++++ b/src/version.hpp
+@@ -11,7 +11,7 @@
+ 
+ [[nodiscard]] static constexpr std::string_view as_string()
+ {
+-  return std::string_view("${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}");
++  return std::string_view("2.10");
+ }
+ 
+ 
