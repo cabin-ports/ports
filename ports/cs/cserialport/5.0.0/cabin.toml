@@ -10,7 +10,7 @@ version = "5.0.0"
 # LICENSE is the LGPL-3.0 with a linking exception whose text is SPDX's
 # LGPL-3.0-linking-exception.
 # src/SerialPortInfoUnixBase.cpp:187 credits Stack Overflow q/2530096 for its Linux port enumeration; its copyright significance is uncertain.
-license ="LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 include = ["LICENSE", "include", "src"]
 
 # libcserialport from cmake/cserialport_src.cmake with the default
