@@ -1,0 +1,134 @@
+[package.upstream]
+url = "https://github.com/lammertb/libfins/archive/173248e64275185f521d870cf2f89421885464d8.tar.gz"
+checksum = "sha256:e5513e90910edf8174021076475dfe24b331a00c0d3579e982e1297759cb76f4"
+format = "tar.gz"
+strip-prefix = "libfins-173248e64275185f521d870cf2f89421885464d8"
+# Upstream compiles with unsigned plain char (-funsigned-char, MSVC -J:
+# CMakeLists.txt:13, :31), which Cabin cannot pass.  Patch 0001 reads as
+# unsigned char the plain char whose sign would change a result: the
+# arguments of the <ctype.h> calls and the digits fins_decode.c adds up.
+# MIT License notice of the files whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2016-2019 Lammert Bies
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-read-plain-char-as-unsigned-char.patch"]
+
+# Upstream installs fins.h to include/fins with include as the interface
+# directory (CMakeLists.txt:43, :59), so consumers write <fins/fins.h>.
+[[package.upstream.copy]]
+from = "include/fins.h"
+to = "include/fins/fins.h"
+
+[package]
+name = "cabin-ports/fins"
+# Upstream has no tags; commit 173248e6, whose CMakeLists.txt:3 declares 1.0.
+version = "1.0.0"
+license = "MIT"
+include = ["LICENSE", "include", "src", "patches"]
+
+# Upstream's add_library(fins) over src/*.c (CMakeLists.txt:36, :38).
+# fins.h declares no extern "C" linkage, so C++ consumers wrap the include in
+# extern "C" (measured: unwrapped, finslib_int_to_bcd(int, int) is undefined).
+[target.fins]
+type = "library"
+sources = [
+  "src/fins_01_01.c",
+  "src/fins_01_01_bcd16.c",
+  "src/fins_01_01_bcd32.c",
+  "src/fins_01_01_bit.c",
+  "src/fins_01_01_int16.c",
+  "src/fins_01_01_int32.c",
+  "src/fins_01_02.c",
+  "src/fins_01_02_bcd16.c",
+  "src/fins_01_02_bcd32.c",
+  "src/fins_01_02_bit.c",
+  "src/fins_01_02_int16.c",
+  "src/fins_01_02_int32.c",
+  "src/fins_01_03.c",
+  "src/fins_01_04.c",
+  "src/fins_01_05.c",
+  "src/fins_02_01.c",
+  "src/fins_02_02.c",
+  "src/fins_02_03.c",
+  "src/fins_03_06.c",
+  "src/fins_03_07.c",
+  "src/fins_03_08.c",
+  "src/fins_04_01.c",
+  "src/fins_04_02.c",
+  "src/fins_04_03.c",
+  "src/fins_05_01.c",
+  "src/fins_05_02.c",
+  "src/fins_06_01.c",
+  "src/fins_06_20_init.c",
+  "src/fins_06_20_read.c",
+  "src/fins_07_01.c",
+  "src/fins_07_02.c",
+  "src/fins_09_20_clear.c",
+  "src/fins_09_20_fal.c",
+  "src/fins_09_20_read.c",
+  "src/fins_0c_01.c",
+  "src/fins_0c_02.c",
+  "src/fins_0c_03.c",
+  "src/fins_21_01.c",
+  "src/fins_21_02.c",
+  "src/fins_21_03.c",
+  "src/fins_21_40.c",
+  "src/fins_21_41.c",
+  "src/fins_22_01.c",
+  "src/fins_22_02.c",
+  "src/fins_22_03.c",
+  "src/fins_22_04.c",
+  "src/fins_22_05.c",
+  "src/fins_22_07.c",
+  "src/fins_22_08.c",
+  "src/fins_22_0a.c",
+  "src/fins_22_0b.c",
+  "src/fins_22_0c.c",
+  "src/fins_22_15.c",
+  "src/fins_23_01.c",
+  "src/fins_23_02.c",
+  "src/fins_26_01.c",
+  "src/fins_26_02.c",
+  "src/fins_26_03.c",
+  "src/fins_decode.c",
+  "src/fins_error.c",
+  "src/fins_init.c",
+  "src/fins_io.c",
+  "src/fins_model_list.c",
+  "src/fins_raw.c",
+  "src/fins_search.c",
+  "src/fins_utils.c",
+]
+include-dirs = ["include"]
+# Upstream states no standard.  C11 is cl's floor and the measured floor of
+# fins.h: clang -std=c99 -pedantic-errors rejects its anonymous structs.
+c-standard = "c11"
+interface-c-standard = "c11"
+links = "fins"
+
+# fins_io.c calls Winsock (socket, connect, send, WSAGetLastError); upstream's
+# CMake links nothing.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
+
+# Upstream builds in GNU mode; glibc under strict C11 hides struct timeval
+# (check-linux; fins_io.c:144: storage size of 'tv' isn't known).
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]

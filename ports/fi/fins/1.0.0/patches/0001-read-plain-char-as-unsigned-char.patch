@@ -1,0 +1,119 @@
+--- a/src/fins_05_01.c
++++ b/src/fins_05_01.c
+@@ -68,14 +68,14 @@
+ 	cpudata->model[20] = 0;
+ 
+ 	a = 20;
+-	while ( a > 0  &&  isspace( cpudata->model[a-1] ) ) a--;
++	while ( a > 0  &&  isspace( (unsigned char) cpudata->model[a-1] ) ) a--;
+ 	cpudata->model[a] = 0;
+ 
+ 	memcpy( cpudata->version, & fins_cmnd.body[22], 20 );
+ 	cpudata->version[20] = 0;
+ 
+ 	a = 20;
+-	while ( a > 0  &&  isspace( cpudata->version[a-1] ) ) a--;
++	while ( a > 0  &&  isspace( (unsigned char) cpudata->version[a-1] ) ) a--;
+ 	cpudata->version[a] = 0;
+ 
+ 	memcpy( sys->model,   cpudata->model,   21 );
+--- a/src/fins_05_02.c
++++ b/src/fins_05_02.c
+@@ -77,7 +77,7 @@
+ 		unitdata[a].unit = fins_cmnd.body[bodylen++];
+ 		for (b=0; b<20; b++) unitdata[a].model[b] = fins_cmnd.body[bodylen++];
+ 
+-		while ( b > 0  &&  isspace( unitdata[a].model[b-1] ) ) b--;
++		while ( b > 0  &&  isspace( (unsigned char) unitdata[a].model[b-1] ) ) b--;
+ 		unitdata[a].model[b] = 0; 
+ 	}
+ 
+--- a/src/fins_06_01.c
++++ b/src/fins_06_01.c
+@@ -111,7 +111,7 @@
+ 	status->error_message[16] = 0;
+ 
+ 	a = 16;
+-	while ( a > 0  &&  isspace( status->error_message[a-1] ) ) a--;
++	while ( a > 0  &&  isspace( (unsigned char) status->error_message[a-1] ) ) a--;
+ 	status->error_message[a] = 0;
+ 
+ 	return FINS_RETVAL_SUCCESS;
+--- a/src/fins_09_20_fal.c
++++ b/src/fins_09_20_fal.c
+@@ -72,7 +72,7 @@
+ 
+ 	for (a=0; a<16; a++) faldata[a] = fins_cmnd.body[bodylen++];
+ 
+-	while ( a > 0  &&  isspace( faldata[a-1] ) ) a--;
++	while ( a > 0  &&  isspace( (unsigned char) faldata[a-1] ) ) a--;
+ 	faldata[a] = 0;
+ 
+ 	return FINS_RETVAL_SUCCESS;
+--- a/src/fins_09_20_read.c
++++ b/src/fins_09_20_read.c
+@@ -80,7 +80,7 @@
+ 		msgdata[msg_index].msg = mask_array[a];
+ 		for (b=0; b<32; b++) msgdata[msg_index].text[b] = fins_cmnd.body[bodylen++];
+ 
+-		while ( b > 0  &&  isspace( msgdata[msg_index].text[b-1] ) ) b--;
++		while ( b > 0  &&  isspace( (unsigned char) msgdata[msg_index].text[b-1] ) ) b--;
+ 		msgdata[msg_index].text[b] = 0;
+ 
+ 		msg_index++;
+--- a/src/fins_decode.c
++++ b/src/fins_decode.c
+@@ -64,42 +64,42 @@
+ 	main_address = 0;
+ 	sub_address  = 0;
+ 
+-	while ( isspace( *ptr ) ) ptr++;
++	while ( isspace( (unsigned char) *ptr ) ) ptr++;
+ 
+-	while ( isalpha( *ptr )  &&  num_char < 3 ) {
++	while ( isalpha( (unsigned char) *ptr )  &&  num_char < 3 ) {
+ 
+-		name[num_char] = (char) toupper( *ptr );
++		name[num_char] = (char) toupper( (unsigned char) *ptr );
+ 		num_char++;
+ 		ptr++;
+ 	}
+-	if ( isalpha( *ptr ) ) return true;
++	if ( isalpha( (unsigned char) *ptr ) ) return true;
+ 	
+ 	while ( num_char < 4 ) name[num_char++] = 0;
+ 
+-	while ( isspace( *ptr ) ) ptr++;
+-	if ( ! isdigit( *ptr ) ) return true;
++	while ( isspace( (unsigned char) *ptr ) ) ptr++;
++	if ( ! isdigit( (unsigned char) *ptr ) ) return true;
+ 
+-	while ( isdigit( *ptr ) ) {
++	while ( isdigit( (unsigned char) *ptr ) ) {
+ 
+ 		main_address *= 10;
+-		main_address += *ptr-'0';
++		main_address += (unsigned char) *ptr-'0';
+ 		ptr++;
+ 	}
+ 
+ 	if ( *ptr == '.' ) {
+ 
+ 		ptr++;
+-		while ( isdigit( *ptr ) ) {
++		while ( isdigit( (unsigned char) *ptr ) ) {
+ 
+ 			sub_address *= 10;
+-			sub_address += *ptr-'0';
++			sub_address += (unsigned char) *ptr-'0';
+ 			ptr++;
+ 		}
+ 
+ 		if ( sub_address > 15 ) return true;
+ 	}
+ 
+-	while ( isdigit( *ptr ) ) ptr++;
++	while ( isdigit( (unsigned char) *ptr ) ) ptr++;
+ 
+ 	if ( *ptr ) return true;
+ 
