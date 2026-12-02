@@ -1,0 +1,85 @@
+[package.upstream]
+url = "https://github.com/cucumber/gherkin/archive/refs/tags/v43.1.0.tar.gz"
+checksum = "sha256:4b10efd2372f13f5c7a4e39d7ffb4a4c719f722c8ece0524091a5ce85dd40f8a"
+format = "tar.gz"
+strip-prefix = "gherkin-43.1.0"
+
+[package]
+name = "cabin-ports/gherkin-c"
+version = "43.1.0"
+license = "MIT"
+include = ["LICENSE", "c/LICENSE", "c/include", "c/src"]
+# Built from cucumber/gherkin's c/ directory, where the code of the archived
+# cucumber/gherkin-c moved.  Upstream installs its headers under
+# cucumber/gherkin/ (c/CMakeLists.txt:156-159); that prefix is not reproduced,
+# because the 48 headers exceed Cabin's 16 copy steps, so consumers write
+# "parser.h" as c/README.md does.  Not ported: the command-line tools
+# (c/src/gherkin_cli.c, gherkin_generate_tokens.c, token_formatter_builder.c).
+[target.gherkin]
+type = "library"
+# The 50 sources of add_library(gherkin) (c/CMakeLists.txt:25-76, 89).
+sources = [
+  "c/src/file_reader.c",
+  "c/src/file_utf8_source.c",
+  "c/src/print_utilities.c",
+  "c/src/string_utilities.c",
+  "c/src/unicode_utilities.c",
+  "c/src/utf8_source.c",
+  "c/src/parser.c",
+  "c/src/token_scanner.c",
+  "c/src/file_token_scanner.c",
+  "c/src/string_token_scanner.c",
+  "c/src/token_matcher.c",
+  "c/src/token.c",
+  "c/src/token_queue.c",
+  "c/src/item_queue.c",
+  "c/src/gherkin_line.c",
+  "c/src/error.c",
+  "c/src/error_event.c",
+  "c/src/error_list.c",
+  "c/src/dialect.c",
+  "c/src/ast_builder.c",
+  "c/src/ast_node.c",
+  "c/src/gherkin_document.c",
+  "c/src/feature.c",
+  "c/src/rule.c",
+  "c/src/scenario.c",
+  "c/src/background.c",
+  "c/src/comment.c",
+  "c/src/data_table.c",
+  "c/src/doc_string.c",
+  "c/src/example_table.c",
+  "c/src/step.c",
+  "c/src/table_cell.c",
+  "c/src/table_row.c",
+  "c/src/tag.c",
+  "c/src/compiler.c",
+  "c/src/pickle.c",
+  "c/src/pickle_ast_node_id.c",
+  "c/src/pickle_cell.c",
+  "c/src/pickle_row.c",
+  "c/src/pickle_step.c",
+  "c/src/pickle_string.c",
+  "c/src/pickle_table.c",
+  "c/src/pickle_tag.c",
+  "c/src/event.c",
+  "c/src/gherkin_document_event.c",
+  "c/src/pickle_event.c",
+  "c/src/source_event.c",
+  "c/src/ast_printer.c",
+  "c/src/pickle_printer.c",
+  "c/src/incrementing_id_generator.c",
+]
+include-dirs = ["c/include"]
+links = "gherkin"
+# Upstream states no standard; C11 is the oldest Cabin can lower for MSVC.  The
+# interface standards are measured: a consumer including every public header
+# with -isystem builds on gcc 16 and clang under -std=c89 and -std=c++98.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# error_list.c and incrementing_id_generator.c call log10; upstream links libm
+# when found (c/CMakeLists.txt:98-102).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
