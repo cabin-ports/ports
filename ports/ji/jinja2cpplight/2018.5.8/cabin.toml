@@ -1,0 +1,37 @@
+[package.upstream]
+# Upstream tags no releases and declares no version; this is master's head,
+# versioned YYYY.M.D by its commit date (2018-05-08).
+url = "https://github.com/hughperkins/Jinja2CppLight/archive/04196b080adf6edb86184824a1cf948ace310d19.tar.gz"
+checksum = "sha256:1f6503c029b3f0d8767b956edc53af3552a4445766b60fe45288c1f081b073f0"
+format = "tar.gz"
+strip-prefix = "Jinja2CppLight-04196b080adf6edb86184824a1cf948ace310d19"
+
+# Upstream installs src/Jinja2CppLight.h and src/stringhelper.h under
+# include/Jinja2CppLight/ (CMakeLists.txt:59); the copies give consumers that
+# include path, and the sources keep finding their headers beside them.
+[[package.upstream.copy]]
+from = "src/Jinja2CppLight.h"
+to = "include/Jinja2CppLight/Jinja2CppLight.h"
+
+[[package.upstream.copy]]
+from = "src/stringhelper.h"
+to = "include/Jinja2CppLight/stringhelper.h"
+
+[package]
+name = "cabin-ports/jinja2cpplight"
+version = "2018.5.8"
+license = "MPL-2.0"
+include = ["LICENSE", "include", "src"]
+
+# The sources of the Jinja2CppLight library (CMakeLists.txt:31).  Not ported:
+# the shared library upstream builds outside Windows (CMakeLists.txt:8-12),
+# and the tests.
+[target.jinja2cpplight]
+type = "library"
+sources = ["src/Jinja2CppLight.cpp", "src/stringhelper.cpp"]
+include-dirs = ["include"]
+# Upstream requires C++11 (CMakeLists.txt:10); C++14 is the oldest standard
+# Cabin accepts on MSVC, so consumers still need only C++11.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "Jinja2CppLight"
