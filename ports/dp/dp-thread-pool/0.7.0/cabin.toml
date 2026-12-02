@@ -43,6 +43,10 @@ include = ["LICENSE", "include", "patches"]
 
 # Header-only, included as <thread_pool/thread_pool.h>.  Not ported: the
 # tests, benchmarks and examples.
+# 0.7.0 releases a std::binary_semaphore once per task without a matching
+# acquire (fixed on upstream main, fc844e11).  With libstdc++ 16 an unoptimized
+# build aborts: "__update >= 0 && __update <= max() - __old" (measured, g++ 16.x
+# -O0); optimized builds and Apple clang pass (measured).
 [target.dp-thread-pool]
 type = "header-only"
 include-dirs = ["include"]
