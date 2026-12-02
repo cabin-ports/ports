@@ -1,0 +1,69 @@
+[package.upstream]
+url = "https://github.com/dvidelabs/flatcc/archive/refs/tags/v0.6.4.tar.gz"
+checksum = "sha256:463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580"
+format = "tar.gz"
+strip-prefix = "flatcc-0.6.4"
+
+[package]
+name = "cabin-ports/flatcc"
+version = "0.6.4"
+# include/flatcc/flatcc_identifier.h:130 credits http://stackoverflow.com/a/12996028 for the hash finaliser; its copyright significance is uncertain.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND Zlib"
+include = [
+  "LICENSE",
+  "NOTICE",
+  "include/flatcc/flatcc.h",
+  "include/flatcc/flatcc_accessors.h",
+  "include/flatcc/flatcc_alloc.h",
+  "include/flatcc/flatcc_assert.h",
+  "include/flatcc/flatcc_builder.h",
+  "include/flatcc/flatcc_emitter.h",
+  "include/flatcc/flatcc_endian.h",
+  "include/flatcc/flatcc_epilogue.h",
+  "include/flatcc/flatcc_flatbuffers.h",
+  "include/flatcc/flatcc_identifier.h",
+  "include/flatcc/flatcc_iov.h",
+  "include/flatcc/flatcc_json_parser.h",
+  "include/flatcc/flatcc_json_printer.h",
+  "include/flatcc/flatcc_portable.h",
+  "include/flatcc/flatcc_prologue.h",
+  "include/flatcc/flatcc_refmap.h",
+  "include/flatcc/flatcc_rtconfig.h",
+  "include/flatcc/flatcc_types.h",
+  "include/flatcc/flatcc_unaligned.h",
+  "include/flatcc/flatcc_verifier.h",
+  "include/flatcc/flatcc_version.h",
+  "include/flatcc/portable",
+  "include/flatcc/reflection",
+  "src/runtime",
+]
+
+# The runtime library upstream's CMake builds with FLATCC_RTONLY
+# (src/runtime/CMakeLists.txt:1-8).  Not ported:
+# libflatcc and the flatcc schema compiler (src/compiler, src/cli), which
+# consumers run on the build host to generate headers.
+# Upstream builds with -std=c11 on GCC and Clang (CMakeLists.txt:196, 241,
+# 255); README.md:467 names C11/C++11 as the reference standards.
+[target.flatccrt]
+type = "library"
+sources = [
+  "src/runtime/builder.c",
+  "src/runtime/emitter.c",
+  "src/runtime/json_parser.c",
+  "src/runtime/json_printer.c",
+  "src/runtime/refmap.c",
+  "src/runtime/verifier.c",
+]
+include-dirs = ["include"]
+c-standard = "c11"
+interface-c-standard = "c11"
+interface-cxx-standard = "c++11"
+links = "flatccrt"
+
+# As upstream's CMakeLists.txt:263-265 does for GCC; Clang defines nothing.
+[target.'cfg(cc = "gcc")'.profile]
+defines = ["PORTABLE_POSIX_MEMALIGN=1"]
+
+# As upstream's CMakeLists.txt:306-319, 332-334 does for MSVC.
+[target.'cfg(cc = "msvc")'.profile]
+defines = ["FLATCC_PORTABLE", "_CRT_SECURE_NO_WARNINGS"]
