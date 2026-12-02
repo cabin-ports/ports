@@ -1074,10 +1074,11 @@ mod tests {
         let mut calls = 0;
         let fetched: Result<(), _> = retry_download(Duration::ZERO, || {
             calls += 1;
-            Err(upstream::UpstreamStageError::Download {
-                url: "https://ports.invalid/zlib-1.3.1.tar.gz".to_owned(),
-                message: "Unexpected EOF".to_owned(),
-            })
+            Err(upstream::UpstreamStageError::Download(
+                cabin_index_http::upstream::UpstreamFetchError::Transport {
+                    message: "https://ports.invalid/zlib-1.3.1.tar.gz: Unexpected EOF".to_owned(),
+                },
+            ))
         });
         assert!(
             matches!(fetched, Err(upstream::UpstreamStageError::Download { .. })),
