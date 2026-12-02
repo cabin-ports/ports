@@ -4,18 +4,19 @@ checksum = "sha256:e7c62ffe19009759821b4f0f8df7f2a6fb83784c3a9f1477d81f56d3ee723
 format = "tar.gz"
 strip-prefix = "FTXUI-7.0.3"
 
+[package]
+name = "cabin-ports/ftxui"
+version = "7.0.3"
 # MIT: LICENSE.
 # WTFPL: the easing functions of src/ftxui/component/animation.cpp (:15-26), taken from AHEasing.
 # Unicode-DFS-2016: src/ftxui/screen/string.cpp, tables generated from the Unicode data files cited at :5-8 (Unicode 13.0.0, 2020, per :32).
 # string.cpp:5-10 credits Markus Kuhn's wcwidth.c for its width logic; its copyright significance is uncertain.
-[package]
-name = "cabin-ports/ftxui"
-version = "7.0.3"
 license = "MIT AND WTFPL AND Unicode-DFS-2016"
 include = ["LICENSE", "include", "src"]
 
 # The three static libraries of CMakeLists.txt (screen :41-62, dom :64-118,
-# component :120-165), whose sources are listed there; dom links screen and
+# component :120-165), named ftxui-<library> by
+# cmake/ftxui_set_options.cmake:6 and whose sources are listed there; dom links screen and
 # component links dom publicly (:167-168).  Not ported: examples, tests,
 # docs, the C++20 module units (src/ftxui/*.cppm), and src/ftxui/component/loop.cpp,
 # which no upstream build compiles.  Not reproduced: position-independent
@@ -25,7 +26,7 @@ include = ["LICENSE", "include", "src"]
 [profile]
 include-dirs = ["src"]
 
-[target.screen]
+[target.ftxui-screen]
 type = "library"
 links = "ftxui-screen"
 defines = ["IS_FTXUI_SCREEN_IMPL=1"]
@@ -43,11 +44,11 @@ sources = [
   "src/ftxui/screen/terminal.cpp",
 ]
 
-[target.dom]
+[target.ftxui-dom]
 type = "library"
 links = "ftxui-dom"
 defines = ["IS_FTXUI_DOM_IMPL=1"]
-deps = [{ name = "screen", public = true }]
+deps = [{ name = "ftxui-screen", public = true }]
 include-dirs = ["include"]
 cxx-standard = "c++17"
 interface-cxx-standard = "c++17"
@@ -96,11 +97,11 @@ sources = [
   "src/ftxui/dom/vbox.cpp",
 ]
 
-[target.component]
+[target.ftxui-component]
 type = "library"
 links = "ftxui-component"
 defines = ["IS_FTXUI_COMPONENT_IMPL=1"]
-deps = [{ name = "dom", public = true }]
+deps = [{ name = "ftxui-dom", public = true }]
 include-dirs = ["include"]
 cxx-standard = "c++17"
 interface-cxx-standard = "c++17"
