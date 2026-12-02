@@ -1,0 +1,99 @@
+[package.upstream]
+url = "https://github.com/libfann/fann/archive/refs/tags/2.2.0.tar.gz"
+checksum = "sha256:f31c92c1589996f97d855939b37293478ac03d24b4e1c08ff21e0bd093449c3c"
+format = "tar.gz"
+strip-prefix = "fann-2.2.0"
+
+# config.h, which upstream does not install (src/include/CMakeLists.txt:3),
+# goes beside the sources that include it, and `include` leaves out its
+# original, so src/include holds only the installed headers.
+[[package.upstream.copy]]
+from = "src/include/config.h"
+to = "src/config.h"
+
+[package]
+name = "cabin-ports/fann"
+version = "2.2.0"
+license = "LGPL-2.1-or-later"
+include = [
+  "COPYING.txt",
+  "README.txt",
+  "src/config.h",
+  "src/doublefann.c",
+  "src/fann.c",
+  "src/fann_cascade.c",
+  "src/fann_error.c",
+  "src/fann_io.c",
+  "src/fann_train.c",
+  "src/fann_train_data.c",
+  "src/fixedfann.c",
+  "src/floatfann.c",
+  "src/include/compat_time.h",
+  "src/include/doublefann.h",
+  "src/include/fann.h",
+  "src/include/fann_activation.h",
+  "src/include/fann_cascade.h",
+  "src/include/fann_cpp.h",
+  "src/include/fann_data.h",
+  "src/include/fann_error.h",
+  "src/include/fann_internal.h",
+  "src/include/fann_io.h",
+  "src/include/fann_train.h",
+  "src/include/fixedfann.h",
+  "src/include/floatfann.h",
+]
+# Upstream states no standard.  C11 is the oldest Cabin can lower for MSVC;
+# the headers compile as C89 and fann_cpp.h as C++98 (measured).
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# CMake builds four libraries (src/CMakeLists.txt), each from one source
+# that includes the others: fann and floatfann from floatfann.c, doublefann
+# and fixedfann, for a float, double or int fann_type.  They define the same
+# functions, so a program uses one: fann, which also stands for floatfann,
+# is the default, and a consumer that enables the doublefann or fixedfann
+# feature names cabin-ports/fann:doublefann or cabin-ports/fann:fixedfann
+# in deps.  Not ported: the shared builds, the only ones CMake makes.
+# FANN::neural_net's variadic create_standard, create_sparse and
+# create_shortcut (fann_cpp.h) pass their va_list on as an array of layer
+# sizes: on macOS arm64 the first two crash and the third builds a wrong
+# network (measured); their *_array forms work.
+[features]
+default = []
+doublefann = []
+fixedfann = []
+
+# fann.pc links libm (cmake/fann.pc.cmake:9).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# _REENTRANT as CMake defines it (src/CMakeLists.txt:4).  For this static
+# build, FANN_NO_DLL replaces the DLL build's FANN_DLL_EXPORTS (:5-7), as
+# fann.h:108-111 asks of MSVC code that uses the library without the DLL;
+# consumers need it too.
+[target.fann]
+type = "library"
+sources = ["src/floatfann.c"]
+include-dirs = ["src/include"]
+defines = ["FANN_NO_DLL", "_REENTRANT"]
+interface-defines = ["FANN_NO_DLL"]
+links = "fann"
+
+[target.doublefann]
+type = "library"
+sources = ["src/doublefann.c"]
+include-dirs = ["src/include"]
+defines = ["FANN_NO_DLL", "_REENTRANT"]
+interface-defines = ["FANN_NO_DLL"]
+links = "doublefann"
+required-features = ["doublefann"]
+
+[target.fixedfann]
+type = "library"
+sources = ["src/fixedfann.c"]
+include-dirs = ["src/include"]
+defines = ["FANN_NO_DLL", "_REENTRANT"]
+interface-defines = ["FANN_NO_DLL"]
+links = "fixedfann"
+required-features = ["fixedfann"]
