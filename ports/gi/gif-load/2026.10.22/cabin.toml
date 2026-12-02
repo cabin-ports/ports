@@ -1,0 +1,21 @@
+[package.upstream]
+url = "https://github.com/hidefromkgb/gif_load/archive/8b9854f23f44387a9537b8e6d5d9ee5d5e4e6692.tar.gz"
+checksum = "sha256:9a58d3e506621979dec8fb7d85b5f949d262ef24f3b0f4deef2c2cd52a89a818"
+format = "tar.gz"
+strip-prefix = "gif_load-8b9854f23f44387a9537b8e6d5d9ee5d5e4e6692"
+
+# Upstream has no tags or version: 2026.10.22 is the committer date of the pinned master commit.
+# The Unlicense text is in gif_load.h (lines 8-28); the archive has no license file.
+[package]
+name = "cabin-ports/gif-load"
+version = "2026.10.22"
+license = "Unlicense"
+include = ["gif_load.h"]
+
+# C99 because the header includes <stdint.h> (README.md:5-6); the C++98 floor is measured
+# (gcc 16 and clang, -isystem, including gif_load.h).
+[target.gif-load]
+type = "header-only"
+include-dirs = ["."]
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
