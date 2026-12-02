@@ -1,0 +1,47 @@
+[package.upstream]
+# Upstream has no usable tag (v101-v104 are 2010-2012 code); this is master's
+# head, versioned YYYY.M.D by its commit date (2026-11-08).
+url = "https://github.com/richgel999/jpeg-compressor/archive/92cb85398975de03581a57a2e61a9d4f54b37703.tar.gz"
+checksum = "sha256:f9fdb2c4832d1756d17fe021375ea21fdad7c0007fef77c3d774f70bae528692"
+format = "tar.gz"
+strip-prefix = "jpeg-compressor-92cb85398975de03581a57a2e61a9d4f54b37703"
+# Patch 0001 removes jpge.cpp's #include <malloc.h>, which the macOS SDK lacks
+# (measured on macOS arm64: "'malloc.h' file not found"); malloc comes from
+# <stdlib.h>.
+patches = ["patches/0001-remove-malloc-h.patch"]
+
+[package]
+name = "cabin-ports/jpeg-compressor"
+version = "2026.11.8"
+# jpge.cpp, jpgd.cpp and their headers: Public Domain or Apache-2.0 at the
+# user's choice (jpge.cpp:5-20, jpgd.cpp:4-19, README.md:70).  jpgd_idct.h is
+# Intel's (jpgd_idct.h:1-13).
+# IJG: jpge.cpp's forward DCT is derived from the Independent JPEG Group's
+# jfdctint.c (jpge.cpp:132).
+license = "(LicenseRef-PublicDomain OR Apache-2.0) AND IJG AND LicenseRef-Intel-IDCT-2009"
+# Not ported: the jpge example program (tga2jpg.cpp, timer.*) and its
+# stb_image headers, the CMake and Visual Studio files.
+include = ["README.md", "jpge.cpp", "jpge.h", "jpgd.cpp", "jpgd.h", "jpgd_idct.h", "patches"]
+
+# Upstream's CMake builds only the jpge example program from these sources
+# (CMakeLists.txt:51-61), so the library name is the package's.  Its
+# file-offset defines apply to non-MSVC builds (CMakeLists.txt:28); they make
+# off_t 64-bit.
+# Upstream's CMake, which builds only the example program, adds
+# -fno-strict-aliasing for GCC and Clang (CMakeLists.txt:28); this port cannot
+# carry raw compiler flags, so the library compiles under the compilers'
+# default aliasing rules (measured: the consumer test passes at -O2 and -O3
+# with gcc 16 and clang).
+[target.'cfg(family = "unix")'.profile]
+defines = ["_LARGEFILE64_SOURCE=1", "_FILE_OFFSET_BITS=64"]
+
+# Consumers write <jpge.h> and <jpgd.h>.  Upstream requires C++11
+# (CMakeLists.txt:27); C++14 is the oldest standard Cabin can request from
+# MSVC.
+[target.jpeg-compressor]
+type = "library"
+sources = ["jpge.cpp", "jpgd.cpp"]
+include-dirs = ["."]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "jpeg-compressor"
