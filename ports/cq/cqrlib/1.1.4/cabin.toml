@@ -1,0 +1,35 @@
+[package.upstream]
+url = "https://github.com/yayahjb/cqrlib/archive/refs/tags/CQRlib-1.1.4.tar.gz"
+checksum = "sha256:98d70b5a347638754ef3a3874d4ec1ecdd9d1d12c123c44b367ff18419f92c6d"
+format = "tar.gz"
+strip-prefix = "cqrlib-CQRlib-1.1.4"
+
+[package]
+name = "cabin-ports/cqrlib"
+# Tag CQRlib-1.1.4 (README_CQRlib.txt:8).
+version = "1.1.4"
+license = "LGPL-2.1-or-later"
+include = [
+  "cqrlib.c",
+  "cqrlib.h",
+  "lgpl.txt",
+]
+# cqrlib.c is built as C11, the oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+# README_CQRlib.txt:32 states ANSI C and the Makefile:51 builds with -ansi.
+interface-c-standard = "c89"
+# Makefile:51-52 builds the CPPQR template's test with g++ -ansi (C++98).
+interface-cxx-standard = "c++98"
+
+# Not usable: CPPQR's one-argument RotateByQuaternion and operator*(VectorType)
+# fail to compile with the default VectorType (measured, clang: "array types
+# cannot be value-initialized", cqrlib.h:588); use RotateByQuaternion(out, in).
+[target.CQRlib]
+type = "library"
+sources = ["cqrlib.c"]
+include-dirs = ["."]
+links = "CQRlib"
+
+# sqrt and the trigonometric functions come from libm (Makefile:208-224).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
