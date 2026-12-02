@@ -1,0 +1,69 @@
+[package.upstream]
+url = "https://github.com/mobius3/font-chef/archive/refs/tags/v1.1.0.tar.gz"
+checksum = "sha256:87928c4736b53cd9f5d9e9c785b45ab51f0a5b50667e5495136d5d7c073d2ecf"
+format = "tar.gz"
+strip-prefix = "font-chef-1.1.0"
+# The headers include font-chef/font-chef-export.h, which CMake's
+# generate_export_header writes (src/font-chef/CMakeLists.txt:34).  The patch
+# adds it with FONT_CHEF_EXPORT, the only macro of it that the sources use,
+# empty, as it is for a static library.
+patches = ["patches/0001-add-the-export-header.patch"]
+
+[package]
+name = "cabin-ports/font-chef"
+version = "1.1.0"
+# LICENSE.md is the MIT text.  Unicode-DFS-2016: src/font-chef/unicode-block.c,
+# taken from Blocks.txt (include/font-chef/unicode-block.h:18-19; Unicode 12.0,
+# 2019: its newest blocks are Elymaic and Symbols and Pictographs Extended-A,
+# and it has none of Unicode 13.0).  The bundled stb_truetype.h and
+# stb_rect_pack.h are MIT or the Unlicense.
+license = "MIT AND Unicode-DFS-2016"
+include = [
+  "LICENSE.md",
+  "include",
+  "patches",
+  "src/font-chef",
+  "third-party/stb-truetype",
+  "third-party/utf8-decode",
+]
+c-standard = "c11"
+
+# One library of upstream's font-chef target and of its two private static
+# libraries stb-truetype and utf8-decode (src/font-chef/CMakeLists.txt:31-32,
+# third-party/*/CMakeLists.txt), whose include directories stay off the
+# consumers' include paths.  Upstream builds C99 (CMakeLists.txt:6), but this
+# library builds as C11 (cl's floor).  The interface is C99 (README.md:3) and
+# C++11 (target_compile_features, src/font-chef/CMakeLists.txt:75-84).
+# Not ported: src/examples (SDL2, and a 1.6 MB embedded font), the CMake
+# packaging and the documentation.
+# fc::from is not inline (include/font-chef/font.hpp:238), so two C++ translation
+# units that include font-chef.hpp fail to link: duplicate symbol 'fc::from(...)'
+# (measured, macOS).
+[profile]
+include-dirs = [
+  "third-party/stb-truetype/include",
+  "third-party/utf8-decode/include",
+]
+
+[target.font-chef]
+type = "library"
+sources = [
+  "src/font-chef/color.c",
+  "src/font-chef/font-internal.c",
+  "src/font-chef/font-size.c",
+  "src/font-chef/font.c",
+  "src/font-chef/rect.c",
+  "src/font-chef/render-result.c",
+  "src/font-chef/unicode-block.c",
+  "third-party/stb-truetype/src/stb_truetype.c",
+  "third-party/utf8-decode/src/dfa.c",
+  "third-party/utf8-decode/src/utf8-decode.c",
+]
+include-dirs = ["include"]
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "font-chef"
+
+# stb_truetype calls libm (third-party/stb-truetype/CMakeLists.txt:6-8).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]

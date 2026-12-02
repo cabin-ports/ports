@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/include/font-chef/font-chef-export.h
+@@ -0,0 +1,6 @@
++#ifndef FONT_CHEF_EXPORT_H
++#define FONT_CHEF_EXPORT_H
++
++#define FONT_CHEF_EXPORT
++
++#endif
