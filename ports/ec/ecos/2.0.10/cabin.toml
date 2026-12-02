@@ -19,8 +19,10 @@ c-standard = "c11"
 # Not ported: the demo mains (src/runecos*.c), the tests and the MATLAB and
 # Python interfaces, and the USE_LONG=OFF variant, which the definitions fix.
 # Upstream states no interface standard; measured: ecos.h and ecos_bb.h pass
-# -std=c99 and -std=c++11 with -pedantic-errors, and fail c89 and c++98
-# (a trailing comma in an enumerator list, ecos_bb.h:89).
+# -std=c99 and -std=c++11 with -pedantic-errors on macOS, and fail c89 and c++98
+# (a trailing comma in an enumerator list, ecos_bb.h:89). A C99 consumer fails
+# on glibc (check-linux; include/timer.h:62: field 'tic' has incomplete
+# type), so the C interface is C11.
 [target.ecos]
 type = "library"
 sources = [
@@ -61,7 +63,7 @@ include-dirs = [
 defines = ["CTRLC=1", "LDL_LONG", "DLONG"]
 interface-defines = ["CTRLC=1", "LDL_LONG", "DLONG"]
 links = "ecos"
-interface-c-standard = "c99"
+interface-c-standard = "c11"
 interface-cxx-standard = "c++11"
 
 [target.'cfg(family = "unix")'.profile]
