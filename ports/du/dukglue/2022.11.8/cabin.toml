@@ -1,0 +1,26 @@
+# Version 2022.11.8 is the committer date of c3ec2a46, upstream's default-branch
+# head; upstream has no tags or releases.
+[package.upstream]
+url = "https://github.com/Aloshi/dukglue/archive/c3ec2a463a03a4fa34715aa75273537d39900edb.tar.gz"
+checksum = "sha256:c9a4e4f79a371aad4e6d6b3733aa9cf02b00d59e4d46aeb81f40678caf252c81"
+format = "tar.gz"
+strip-prefix = "dukglue-c3ec2a463a03a4fa34715aa75273537d39900edb"
+
+# include/dukglue/detail_traits.h:11-12 credits LuaState for the index_tuple
+# and apply helpers; its copyright significance is uncertain.
+[package]
+name = "cabin-ports/dukglue"
+version = "2022.11.8"
+license = "MIT"
+include = ["LICENSE.md", "include"]
+
+[dependencies]
+"cabin-ports/duktape" = "=2.7.0"
+
+# Upstream's master branch is for Duktape 2.x (README.md:6).  C++11 is
+# upstream's stated floor (README.md:435).
+[target.dukglue]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
+deps = [{ name = "cabin-ports/duktape", public = true }]
