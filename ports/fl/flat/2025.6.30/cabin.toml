@@ -1,0 +1,52 @@
+[package.upstream]
+url = "https://github.com/pubby/flat/archive/9d497bd48fb12c4341a5fdba64f8206d35e35c32.tar.gz"
+checksum = "sha256:2ae9553d5dc1f18da19ecad39ab604c8b3bf1fc5ea8c9f9ec6439a3753c04a7a"
+format = "tar.gz"
+strip-prefix = "flat-9d497bd48fb12c4341a5fdba64f8206d35e35c32"
+
+[package]
+name = "cabin-ports/flat"
+# Upstream has no tags or version; 2025.6.30 is the committer date of its
+# master head, 9d497bd4.
+version = "2025.6.30"
+license = "BSL-1.0"
+include = [
+  "LICENSE_1_0.txt",
+  "extra",
+  "flat_map.hpp",
+  "flat_multimap.hpp",
+  "flat_multiset.hpp",
+  "flat_set.hpp",
+  "impl",
+]
+
+[dependencies]
+"cabin-ports/boost-container" = { version = "=1.92.0", optional = true }
+
+[features]
+default = []
+boost = ["dep:cabin-ports/boost-container"]
+
+# Upstream ships no build or install layout, so the headers are used from the
+# tree as it is: flat_map.hpp at the include root, and extra/ finds its parent
+# headers.  Upstream states no standard; C++20 is measured: the containers
+# define operator<=> (at C++17 clang 21 fails with flat_set.hpp:121:13:
+# "'operator<=' cannot be the name of a variable or data member").
+# They define no operator==, so comparing two containers with == does not
+# compile (measured at C++20: "invalid operands to binary expression").
+[target.flat]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++20"
+
+# extra/'s headers need this target and the boost feature.  extra/static_multimap.hpp
+# aliases flat_map, which it does not include, so it does not compile alone
+# (measured: "static_multimap.hpp:11:25: error: no template named 'flat_map'").
+[target.flat_boost]
+type = "header-only"
+interface-cxx-standard = "c++20"
+required-features = ["boost"]
+deps = [
+  { name = "flat", public = true },
+  { name = "cabin-ports/boost-container", public = true },
+]
