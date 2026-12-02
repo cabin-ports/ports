@@ -1,0 +1,28 @@
+[package.upstream]
+url = "https://github.com/idea4good/GuiLite/archive/refs/tags/v2.1.tar.gz"
+checksum = "sha256:54226aaaf5ab4ba617ba71f693963e473aa4ca43f53319e590ec806d5cd3906e"
+format = "tar.gz"
+strip-prefix = "GuiLite-2.1"
+
+[package]
+name = "cabin-ports/guilite"
+version = "2.1.0"
+license = "Apache-2.0"
+include = ["GuiLite.h", "LICENSE"]
+
+# Upstream's version is 2.1 (tag v2.1).  One translation unit defines
+# GUILITE_ON before including "GuiLite.h" to compile the implementation in
+# (documents/HowToUse.md:10).  Upstream states no C++ standard: c++98 is
+# measured, a consumer with GUILITE_ON compiled at -std=c++98 through c++20
+# with -isystem on g++ 16 and on Homebrew and Apple clang++.
+[target.guilite]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++98"
+
+# The GUILITE_ON implementation uses pthread threads, mutexes and POSIX
+# semaphores (GuiLite.h:3495-3746) on Linux and Apple.  On macOS sem_init fails
+# with ENOSYS (measured), so a blocking c_fifo::read, which start_real_timer
+# uses, busy-waits there: about 0.57 s of CPU in 1 s blocked.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
