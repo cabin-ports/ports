@@ -45,7 +45,7 @@ include-dirs = [
   "third-party/utf8-decode/include",
 ]
 
-[target.font_chef]
+[target.font-chef]
 type = "library"
 sources = [
   "src/font-chef/color.c",
