@@ -1,0 +1,46 @@
+[package.upstream]
+url = "https://github.com/google/etc2comp/archive/9cd0f9cae0f32338943699bb418107db61bb66f2.tar.gz"
+checksum = "sha256:719f88aab5dc30c9e4a53c4a5925e22149d0371a16fbe45a1c3a79525a975266"
+format = "tar.gz"
+strip-prefix = "etc2comp-9cd0f9cae0f32338943699bb418107db61bb66f2"
+
+[package]
+name = "cabin-ports/etc2comp"
+# Upstream has no tags or releases: this is the commit date (2017-04-24) of
+# its last code commit, 9cd0f9ca.
+version = "2017.4.24"
+license = "Apache-2.0"
+include = ["AUTHORS", "LICENSE", "EtcLib/Etc", "EtcLib/EtcCodec"]
+
+# EtcLib from EtcLib/CMakeLists.txt: the sources of Etc/ and EtcCodec/, whose
+# directories are both on its include path.  Not ported: EtcTool, the command
+# line converter, which needs third_party/lodepng.
+[target.EtcLib]
+type = "library"
+sources = [
+  "EtcLib/Etc/Etc.cpp",
+  "EtcLib/Etc/EtcFilter.cpp",
+  "EtcLib/Etc/EtcImage.cpp",
+  "EtcLib/Etc/EtcMath.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_ETC1.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_R11.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_RG11.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_RGB8.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_RGB8A1.cpp",
+  "EtcLib/EtcCodec/EtcBlock4x4Encoding_RGBA8.cpp",
+  "EtcLib/EtcCodec/EtcDifferentialTrys.cpp",
+  "EtcLib/EtcCodec/EtcIndividualTrys.cpp",
+  "EtcLib/EtcCodec/EtcSortedBlockList.cpp",
+]
+include-dirs = ["EtcLib/Etc", "EtcLib/EtcCodec"]
+# C++11 is upstream's stated standard (CMakeLists.txt:18); c++14 is the oldest
+# standard Cabin passes cl.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "EtcLib"
+
+# Image::Encode runs its worker threads with std::async.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
