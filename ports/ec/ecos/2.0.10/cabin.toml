@@ -66,3 +66,8 @@ interface-cxx-standard = "c++11"
 
 [target.'cfg(family = "unix")'.profile]
 link-libs = ["m"]
+
+# Upstream builds in GNU mode; glibc under strict C11 hides struct sigaction
+# (check-linux; src/ctrlc.c:96: storage size of 'act' isn't known).
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
