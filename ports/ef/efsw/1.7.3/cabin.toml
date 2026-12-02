@@ -1,0 +1,96 @@
+[package.upstream]
+url = "https://github.com/SpartanJ/efsw/archive/refs/tags/1.7.3.tar.gz"
+checksum = "sha256:e96b1c15c9903ec84e43e2f99b564a7b12e2b117d6307bba9e38854f283bc392"
+format = "tar.gz"
+strip-prefix = "efsw-1.7.3"
+
+[package]
+name = "cabin-ports/efsw"
+version = "1.7.3"
+# Zlib: the SFML 2 code that src/efsw/Utf.hpp:1-4, String.hpp:1-5 and
+# platform/posix/SystemImpl.cpp:37-38 credit (Utf.inl and String.cpp implement
+# Utf.hpp and String.hpp).
+# LicenseRef-PublicDomain: src/efsw/sophist.h, "public domain" by Sean Barrett.
+license = "MIT AND Zlib AND LicenseRef-PublicDomain"
+include = ["LICENSE", "include", "src/efsw"]
+# Upstream builds C++11 (CMakeLists.txt:7, :72); C++14 is cl's oldest standard.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# The static library, CMake's BUILD_SHARED_LIBS=OFF, with CMake's sources for
+# each platform (CMakeLists.txt:41-58, :82-119).
+# Not ported: the shared library, efsw-agent, the test programs, the DEBUG
+# define of upstream's debug configurations, and, as in CMake, the kqueue
+# backend that base.hpp:47-50 selects on OpenBSD, NetBSD and DragonFly.
+# Not reproduced: position-independent code (CMakeLists.txt:5, :125;
+# premake5.lua:28-29; Cabin drops a dependency's raw compiler flags), so the
+# archive is not built for linking into a shared object.
+[target.efsw]
+type = "library"
+links = "efsw"
+include-dirs = ["include"]
+# efsw.h fails C89 at its // comments and passes C99 under GCC's
+# -pedantic-errors (measured).
+interface-c-standard = "c99"
+sources = [
+  "src/efsw/Debug.cpp",
+  "src/efsw/DirectorySnapshot.cpp",
+  "src/efsw/DirectorySnapshotDiff.cpp",
+  "src/efsw/DirWatcherGeneric.cpp",
+  "src/efsw/FileActionBatch.cpp",
+  "src/efsw/FileInfo.cpp",
+  "src/efsw/FileSystem.cpp",
+  "src/efsw/FileWatcher.cpp",
+  "src/efsw/FileWatcherCWrapper.cpp",
+  "src/efsw/FileWatcherGeneric.cpp",
+  "src/efsw/FileWatcherImpl.cpp",
+  "src/efsw/Log.cpp",
+  "src/efsw/String.cpp",
+  "src/efsw/System.cpp",
+  "src/efsw/Watcher.cpp",
+  "src/efsw/WatcherGeneric.cpp",
+]
+
+# The Windows sources call only kernel32; WatcherWin32.hpp:12-15 also has cl
+# link comctl32, user32 and ole32 through #pragma comment.
+[target.'cfg(os = "windows")'.sources]
+efsw = [
+  "src/efsw/platform/win/FileSystemImpl.cpp",
+  "src/efsw/platform/win/SystemImpl.cpp",
+  "src/efsw/FileWatcherWin32.cpp",
+  "src/efsw/WatcherWin32.cpp",
+]
+
+[target.'cfg(not(os = "windows"))'.sources]
+efsw = [
+  "src/efsw/platform/posix/FileSystemImpl.cpp",
+  "src/efsw/platform/posix/SystemImpl.cpp",
+]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.sources]
+efsw = [
+  "src/efsw/FileWatcherFSEvents.cpp",
+  "src/efsw/FileWatcherKqueue.cpp",
+  "src/efsw/WatcherFSEvents.cpp",
+  "src/efsw/WatcherKqueue.cpp",
+]
+
+[target.'cfg(any(os = "linux", os = "android"))'.sources]
+efsw = ["src/efsw/FileWatcherInotify.cpp", "src/efsw/WatcherInotify.cpp"]
+
+[target.'cfg(os = "freebsd")'.sources]
+efsw = ["src/efsw/FileWatcherKqueue.cpp", "src/efsw/WatcherKqueue.cpp"]
+
+# The sources include their own headers from src/.
+[profile]
+include-dirs = ["src"]
+
+# Upstream links threads on every platform but Apple, Haiku and Windows
+# (CMakeLists.txt:136-137; premake5.lua:56-59 adds Apple).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+# CMakeLists.txt:130-131 links these on every Apple platform; the sources call
+# them only where base.hpp:52-67 detects macOS, not iOS.
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["CoreFoundation", "CoreServices"]
