@@ -63,8 +63,10 @@ defines = [
   "HAS_SOCKLEN_T=1",
 ]
 
+# Upstream builds in GNU mode; glibc under strict C11 hides getaddrinfo
+# (check-linux; unix.c:120: storage size of 'hints' isn't known).
 [target.'cfg(os = "linux")'.profile]
-defines = ["HAS_GETHOSTBYADDR_R=1", "HAS_GETHOSTBYNAME_R=1"]
+defines = ["HAS_GETHOSTBYADDR_R=1", "HAS_GETHOSTBYNAME_R=1", "_DEFAULT_SOURCE"]
 
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["winmm", "ws2_32"]
