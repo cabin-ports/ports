@@ -1,0 +1,86 @@
+[package.upstream]
+url = "https://github.com/pyomeca/ezc3d/archive/refs/tags/Release_1.7.2.tar.gz"
+checksum = "sha256:7c57a7a86a0883c1c59bc20f467f4bc89a94d1e7bd356d35b3e966c82dd6d61a"
+format = "tar.gz"
+strip-prefix = "ezc3d-Release_1.7.2"
+
+# Patch 0001 fills the configuration template as CMake's configure_file does
+# for the static library with upstream's option defaults (CMakeLists.txt:3-9,
+# 82-88): EZC3D_SHARED stays undefined, USE_MATRIX_FAST_ACCESSOR is defined,
+# and EZC3D_VERSION is "1.7.2".
+# MIT License notice of ezc3dConfig.h.in, whose lines 0001 carries (the
+# License's condition that copies include it), from LICENSE:
+# Copyright (c) 2018 pyomeca
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-fill-the-config-header.patch"]
+
+# Upstream's build writes include/ezc3d/ezc3dConfig.h from this template
+# (CMakeLists.txt:82-88).
+[[package.upstream.copy]]
+from = "include/ezc3d/ezc3dConfig.h.in"
+to = "include/ezc3d/ezc3dConfig.h"
+
+[package]
+name = "cabin-ports/ezc3d"
+# Release_1.7.2 is the tag's spelling of 1.7.2.
+version = "1.7.2"
+license = "MIT"
+include = ["LICENSE", "include", "patches", "src"]
+# Upstream states C++11 (CMakeLists.txt:66); C++14 is the oldest standard
+# Cabin can lower for MSVC.
+cxx-standard = "c++14"
+
+# Not ported: the shared library (BUILD_SHARED_LIBS, upstream's default), the
+# SWIG and MATLAB bindings, the documentation options, the examples and the
+# tests.
+[target.ezc3d]
+type = "library"
+sources = [
+  "src/Analogs.cpp",
+  "src/AnalogsInfo.cpp",
+  "src/AnalogsSubframe.cpp",
+  "src/Channel.cpp",
+  "src/Data.cpp",
+  "src/DataStartInfo.cpp",
+  "src/ezc3d.cpp",
+  "src/Frame.cpp",
+  "src/Group.cpp",
+  "src/Header.cpp",
+  "src/Parameter.cpp",
+  "src/Parameters.cpp",
+  "src/Point.cpp",
+  "src/Points.cpp",
+  "src/PointsInfo.cpp",
+  "src/Rotation.cpp",
+  "src/Rotations.cpp",
+  "src/RotationsInfo.cpp",
+  "src/RotationsSubframe.cpp",
+  "src/math/Matrix.cpp",
+  "src/math/Matrix33.cpp",
+  "src/math/Matrix44.cpp",
+  "src/math/Matrix66.cpp",
+  "src/math/Vector3d.cpp",
+  "src/math/Vector6d.cpp",
+  "src/modules/ForcePlatforms.cpp",
+]
+# Upstream's public include directories (CMakeLists.txt:91-96).
+include-dirs = ["include", "include/ezc3d"]
+interface-cxx-standard = "c++11"
+links = "ezc3d"
