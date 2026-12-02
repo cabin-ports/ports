@@ -1,0 +1,163 @@
+[package.upstream]
+# Tag v3.30; CMakeLists.txt:14 declares VERSION 3.30, hence 3.30.0.
+url = "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.30.tar.gz"
+checksum = "sha256:9fe214ba2978951fdc75b3f4f2dc944e3279bb1ddeac32ae097121310b1c5c51"
+format = "tar.gz"
+strip-prefix = "KaHIP-3.30"
+
+# Upstream installs only kaHIP_interface.h, flat into include/
+# (CMakeLists.txt:408, 414-418).
+[[package.upstream.copy]]
+from = "interface/kaHIP_interface.h"
+to = "include/kaHIP_interface.h"
+
+# cl opens no path of 260 characters or more: on check-windows this source,
+# 137 characters below the package root, came to exactly 260 and failed with
+# C1083 (measured).  The copies sit one directory up; the longest remaining
+# source path is 131 characters.
+[[package.upstream.copy]]
+from = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts/most_balanced_minimum_cuts.cpp"
+to = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.cpp"
+
+[[package.upstream.copy]]
+from = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts/most_balanced_minimum_cuts.h"
+to = "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.h"
+
+[package]
+name = "cabin-ports/kahip"
+version = "3.30.0"
+# GPL-3.0-or-later WITH GCC-exception-3.1: lib/tools/std_sort_replica.h, whose
+# header says it gives libstdc++'s std::sort arrangement (:4-7), follows
+# bits/stl_algo.h statement for statement in its sort code (:33-41, :84-151).
+license = "MIT AND GPL-3.0-or-later WITH GCC-exception-3.1"
+include = [
+  "LICENSE",
+  "README.md",
+  "app/balance_configuration.h",
+  "app/configuration.h",
+  "include",
+  "interface/kaHIP_interface.cpp",
+  "interface/kaHIP_interface.h",
+  "lib",
+]
+
+# Upstream's private include directories (CMakeLists.txt:164-171), without
+# extern/argtable3-3.2.2.
+[profile]
+include-dirs = [
+  ".",
+  "app",
+  "lib",
+  "lib/io",
+  "lib/partition",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement",
+  "lib/tools",
+]
+
+# Upstream's kahip_static library (CMakeLists.txt:401-406): kaHIP_interface.cpp
+# and the libkaffpa, libmapping, libspac and libnodeordering object libraries
+# (:173-272).  Upstream's CMake names the static archive kahip_static and the
+# shared library kahip (:383-386, :401-404); the library is kahip.
+# Not ported: extern/argtable3-3.2.2/argtable3.c, which upstream's object
+# library carries for its command-line programs (CMakeLists.txt:237); no
+# library source uses it.
+# Not ported: the shared library, the command-line programs, the MPI targets
+# (kaffpaE, kahip_parallel_static, ParHIP), the Fortran and Python bindings,
+# reduced_nd_fast (built only when CMake finds METIS and GKlib, :77-90), and
+# the 64BITMODE, OPTIMIZED_OUTPUT, USE_TCMALLOC and USE_ILP options.
+# Not reproduced: position-independent code (:21; Cabin drops a dependency's
+# raw compiler flags), so the archive is not built for linking into a shared
+# object.
+[target.kahip]
+type = "library"
+sources = [
+  "interface/kaHIP_interface.cpp",
+  "lib/algorithms/cycle_search.cpp",
+  "lib/algorithms/push_relabel.cpp",
+  "lib/algorithms/strongly_connected_components.cpp",
+  "lib/algorithms/topological_sort.cpp",
+  "lib/data_structure/graph_hierarchy.cpp",
+  "lib/io/graph_io.cpp",
+  "lib/mapping/communication_graph_search_space.cpp",
+  "lib/mapping/construct_distance_matrix.cpp",
+  "lib/mapping/construct_mapping.cpp",
+  "lib/mapping/fast_construct_mapping.cpp",
+  "lib/mapping/full_search_space.cpp",
+  "lib/mapping/full_search_space_pruned.cpp",
+  "lib/mapping/local_search_mapping.cpp",
+  "lib/mapping/mapping_algorithms.cpp",
+  "lib/node_ordering/min_degree_ordering.cpp",
+  "lib/node_ordering/nested_dissection.cpp",
+  "lib/node_ordering/ordering_tools.cpp",
+  "lib/node_ordering/reductions.cpp",
+  "lib/partition/coarsening/clustering/node_ordering.cpp",
+  "lib/partition/coarsening/clustering/size_constraint_label_propagation.cpp",
+  "lib/partition/coarsening/coarsening.cpp",
+  "lib/partition/coarsening/contraction.cpp",
+  "lib/partition/coarsening/edge_rating/edge_ratings.cpp",
+  "lib/partition/coarsening/matching/gpa/gpa_matching.cpp",
+  "lib/partition/coarsening/matching/gpa/path.cpp",
+  "lib/partition/coarsening/matching/gpa/path_set.cpp",
+  "lib/partition/coarsening/matching/matching.cpp",
+  "lib/partition/coarsening/matching/random_matching.cpp",
+  "lib/partition/connected_blocks.cpp",
+  "lib/partition/graph_partitioner.cpp",
+  "lib/partition/initial_partitioning/bipartition.cpp",
+  "lib/partition/initial_partitioning/initial_node_separator.cpp",
+  "lib/partition/initial_partitioning/initial_partition_bipartition.cpp",
+  "lib/partition/initial_partitioning/initial_partitioner.cpp",
+  "lib/partition/initial_partitioning/initial_partitioning.cpp",
+  "lib/partition/initial_partitioning/initial_refinement/initial_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/advanced_models.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/augmented_Qgraph.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/augmented_Qgraph_fabric.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/cycle_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/greedy_neg_cycle.cpp",
+  "lib/partition/uncoarsening/refinement/cycle_improvements/problem_factory.cpp",
+  "lib/partition/uncoarsening/refinement/jet_refinement/jet_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/kway_graph_refinement/kway_graph_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/kway_graph_refinement/kway_graph_refinement_commons.cpp",
+  "lib/partition/uncoarsening/refinement/kway_graph_refinement/kway_graph_refinement_core.cpp",
+  "lib/partition/uncoarsening/refinement/kway_graph_refinement/multitry_kway_fm.cpp",
+  "lib/partition/uncoarsening/refinement/label_propagation_refinement/label_propagation_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/mixed_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/node_separators/fm_ns_local_search.cpp",
+  "lib/partition/uncoarsening/refinement/node_separators/greedy_ns_local_search.cpp",
+  "lib/partition/uncoarsening/refinement/node_separators/localized_fm_ns_local_search.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/2way_fm_refinement/two_way_fm.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/complete_boundary.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/boundary_bfs.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/flow_solving_kernel/cut_flow_problem_solver.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/most_balanced_minimum_cuts.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/flow_refinement/two_way_flow_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/partial_boundary.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/quotient_graph_refinement.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/quotient_graph_scheduling/active_block_quotient_graph_scheduler.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/quotient_graph_scheduling/quotient_graph_scheduling.cpp",
+  "lib/partition/uncoarsening/refinement/quotient_graph_refinement/quotient_graph_scheduling/simple_quotient_graph_scheduler.cpp",
+  "lib/partition/uncoarsening/refinement/refinement.cpp",
+  "lib/partition/uncoarsening/refinement/tabu_search/tabu_search.cpp",
+  "lib/partition/uncoarsening/separator/area_bfs.cpp",
+  "lib/partition/uncoarsening/separator/vertex_separator_algorithm.cpp",
+  "lib/partition/uncoarsening/separator/vertex_separator_flow_solver.cpp",
+  "lib/partition/uncoarsening/uncoarsening.cpp",
+  "lib/partition/w_cycles/wcycle_partitioner.cpp",
+  "lib/spac/spac.cpp",
+  "lib/tools/graph_extractor.cpp",
+  "lib/tools/misc.cpp",
+  "lib/tools/partition_snapshooter.cpp",
+  "lib/tools/quality_metrics.cpp",
+  "lib/tools/random_functions.cpp",
+]
+include-dirs = ["include"]
+defines = ["MODE_KAFFPA"]
+# Upstream requires C++11 (CMakeLists.txt:16-18); C++14 is the oldest standard
+# Cabin accepts on MSVC, so consumers still need only C++11.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "none"
+links = "kahip"
+
+# As upstream's CMakeLists.txt:93-95 does on Windows.
+[target.'cfg(os = "windows")'.profile]
+defines = ["NOMINMAX"]
