@@ -10,9 +10,14 @@
 #include <string>
 
 #include "jerryscript.h"
-#include "jerryscript-ext/arg.h"
 #include "jerryscript-ext/handlers.h"
 #include "jerryscript-ext/properties.h"
+
+// cl rejects arg.impl.h's designated initializers in C++ before C++20 (C7555).
+#if !defined(_MSC_VER) || defined(__clang__) || _MSVC_LANG >= 202002L
+#define TEST_JERRYX_ARG 1
+#include "jerryscript-ext/arg.h"
+#endif
 
 namespace {
 
@@ -61,6 +66,7 @@ jerry_value_t sum(const jerry_call_info_t *, const jerry_value_t args[], const j
   return jerry_number(total);
 }
 
+#if TEST_JERRYX_ARG
 // scale(value, factor = 1): jerry-ext's argument transforms take value as a
 // number without coercion and factor coerced to an int32, floored and
 // range-checked.
@@ -78,6 +84,7 @@ jerry_value_t scale(const jerry_call_info_t *, const jerry_value_t args[], const
   jerry_value_free(status);
   return jerry_number(value * factor);
 }
+#endif
 
 }  // namespace
 
@@ -110,6 +117,7 @@ int main() {
   check(jerry_value_is_exception(result), "native function throws");
   jerry_value_free(result);
 
+#if TEST_JERRYX_ARG
   check(jerryx_register_global("scale", scale), "register scale");
   check_number("scale(2.5, '3.9') + scale(4)", 11.5, "jerryx_arg number and int32 transforms");
   result = eval("scale('4')");
@@ -118,6 +126,7 @@ int main() {
   result = eval("scale(1, 3e10)");
   check(jerry_value_is_exception(result), "jerryx_arg range check");
   jerry_value_free(result);
+#endif
 
   double host_seconds = static_cast<double>(std::time(NULL));
   result = eval("Date.now() / 1000");

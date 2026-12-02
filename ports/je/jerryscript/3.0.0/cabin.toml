@@ -242,7 +242,6 @@ sources = [
   "jerry-core/vm/vm.c",
 ]
 include-dirs = ["jerry-core/include"]
-defines = ["JERRY_NDEBUG"]
 links = "jerry-core"
 # Upstream links jerry-port after jerry-core (jerry-main/CMakeLists.txt:54,68); the edge keeps that archive order.
 deps = ["jerry-port"]
@@ -265,6 +264,7 @@ defines = ["_BSD_SOURCE", "_DEFAULT_SOURCE"]
 links = "jerry-port"
 
 # jerryscript-ext/autorelease.h stops at an #error without __GNUC__, as on cl (autorelease.impl.h:35; measured).
+# jerryscript-ext/arg.h needs C++20 from cl in C++ (arg.impl.h:102, C7555 designated initializers; measured in check-windows).
 [target.jerry-ext]
 type = "library"
 sources = [
@@ -288,7 +288,6 @@ sources = [
   "jerry-ext/util/test262.c",
 ]
 include-dirs = ["jerry-ext/include"]
-defines = ["JERRY_NDEBUG"]
 links = "jerry-ext"
 deps = [{ name = "jerry-core", public = true }]
 
@@ -298,3 +297,7 @@ link-libs = ["m"]
 # Upstream's struct tm probe result with Linux's GCC (jerry-port/CMakeLists.txt:72-76).
 [target.'cfg(os = "linux")'.profile]
 defines = ["HAVE_TM_GMTOFF"]
+
+# Upstream defines JERRY_NDEBUG in every configuration but Debug (jerry-core/CMakeLists.txt:544).
+[target.'cfg(any(family = "unix", family = "windows"))'.profile.release]
+defines = ["JERRY_NDEBUG"]
