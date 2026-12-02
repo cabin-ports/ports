@@ -1,0 +1,31 @@
+[package.upstream]
+url = "https://github.com/josuttis/jthread/archive/3293372bbcba963a0ad60fbb3b33390e44d24543.tar.gz"
+checksum = "sha256:e0595065b29db078a9cb18c62d5d19649cf07143797483be10cbebfc1b46ec46"
+format = "tar.gz"
+strip-prefix = "jthread-3293372bbcba963a0ad60fbb3b33390e44d24543"
+
+[package]
+name = "cabin-ports/josuttis-jthread"
+# Upstream has no releases or tags; the version is YYYY.M.D of the pinned commit (2021-04-08).
+version = "2021.4.8"
+# README.md is the only license statement (lines 12-13).
+license = "CC-BY-4.0"
+include = [
+  "README.md",
+  "source/condition_variable_any2.hpp",
+  "source/jthread.hpp",
+  "source/stop_token.hpp",
+]
+
+# The headers declare jthread, stop_token and the rest in namespace std, so
+# they do not compile as C++20 (measured: g++ 16 and clang, "redefinition of
+# 'struct std::nostopstate_t'", "reference to '__stop_callback_base' is
+# ambiguous"); C++14 fails too ("'is_constructible_v' is not a member of
+# 'std'").  C++17 is the standard of upstream's test targets (source/Makefile:24).
+[target.josuttis-jthread]
+type = "header-only"
+include-dirs = ["source"]
+interface-cxx-standard = { min = "c++17", max = "c++17" }
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
