@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/ddtdanilo/LMDB-wrapper-MISRA-C/archive/refs/tags/v1.0.1.tar.gz"
+checksum = "sha256:983427be70dbab387ec3f261d2f28dd344eab6223987c2dd648adc498a20d6be"
+format = "tar.gz"
+strip-prefix = "LMDB-wrapper-MISRA-C-1.0.1"
+
+[package]
+name = "cabin-ports/ddtdanilo-lmdb-wrapper"
+version = "1.0.1"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+# Upstream states C99 (CMakeLists.txt:8-10); C11 is the oldest standard Cabin
+# can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+
+# Upstream fetches LMDB 0.9.33 (cmake/FetchLMDB.cmake:6); the wrapper's mdb_*
+# calls are the core API, used here with lmdb 1.0.2.
+[dependencies]
+"cabin-ports/lmdb" = "=1.0.2"
+
+# Upstream's static library (CMakeLists.txt:52-54).  Not ported: the cmocka
+# tests and the example.
+[target.lmdb_wrapper]
+type = "library"
+sources = ["src/lmdb_wrapper.c"]
+include-dirs = ["include"]
+links = "lmdb_wrapper"
+deps = ["cabin-ports/lmdb"]
