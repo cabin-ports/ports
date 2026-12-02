@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/fcf-framework/fcfTest/archive/refs/tags/v1.2.13.tar.gz"
+checksum = "sha256:d7f7882bc1c347b3edb0ce2754437aa3ba0a60aa2e03a03dfc3a44fbf4ad243e"
+format = "tar.gz"
+strip-prefix = "fcfTest-1.2.13"
+
+# The header under include/fcfTest/, so consumers write <fcfTest/test.hpp> as
+# README.md does.
+[[package.upstream.copy]]
+from = "test.hpp"
+to = "include/fcfTest/test.hpp"
+
+[package]
+name = "cabin-ports/fcftest"
+version = "1.2.13"
+license = "MIT"
+include = ["LICENSE", "README.md", "VERSION", "include"]
+
+# C++11 is upstream's floor (test.hpp:38, README.md:9).  Define
+# FCF_TEST_IMPLEMENTATION in exactly one source file (README.md:22).
+# Not ported: examples/, test/ and the CMake package files.
+[target.fcftest]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
