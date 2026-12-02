@@ -1,0 +1,55 @@
+[package.upstream]
+url = "https://github.com/zyantific/zydis/archive/refs/tags/v4.1.1.tar.gz"
+checksum = "sha256:45c6d4d499a1cc80780f7834747c637509777c01dca1e98c5e7c0bfaccdb1514"
+format = "tar.gz"
+strip-prefix = "zydis-4.1.1"
+
+[package]
+name = "cabin-ports/zydis"
+version = "4.1.1"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+# Upstream builds C11 (meson.build:9).
+c-standard = "c11"
+interface-c-standard = "c11"
+
+[dependencies]
+"cabin-ports/zycore" = "=1.5.2"
+
+# Sources of upstream's default build, every feature on (CMakeLists.txt:209-270);
+# the generated tables ship in src/Generated.  ZYDIS_STATIC_BUILD is public for
+# upstream's static library (CMakeLists.txt:150-151).  The tag's include/Zydis/Zydis.h
+# still defines ZYDIS_VERSION as 4.1.0, so ZydisGetVersion() reports 4.1.0.
+# Not ported: the shared library, the ZydisDisasm and ZydisInfo tools, the examples and
+# the tests.
+[target.zydis]
+type = "library"
+sources = [
+  "src/Decoder.c",
+  "src/DecoderData.c",
+  "src/Disassembler.c",
+  "src/Encoder.c",
+  "src/EncoderData.c",
+  "src/Formatter.c",
+  "src/FormatterATT.c",
+  "src/FormatterBase.c",
+  "src/FormatterBuffer.c",
+  "src/FormatterIntel.c",
+  "src/MetaInfo.c",
+  "src/Mnemonic.c",
+  "src/Register.c",
+  "src/Segment.c",
+  "src/SharedData.c",
+  "src/String.c",
+  "src/Utils.c",
+  "src/Zydis.c",
+]
+include-dirs = ["include"]
+defines = ["ZYDIS_STATIC_BUILD"]
+interface-defines = ["ZYDIS_STATIC_BUILD"]
+deps = [{ name = "cabin-ports/zycore", public = true }]
+links = "Zydis"
+
+# The sources include <Generated/...> from src.
+[profile]
+include-dirs = ["src"]
