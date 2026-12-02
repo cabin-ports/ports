@@ -1,0 +1,108 @@
+[package.upstream]
+# The release asset, not the tag archive: it ships the generated lexer
+# src/lexer.c, which the tag archive lacks.
+url = "https://github.com/libconfuse/libconfuse/releases/download/v3.4/confuse-3.4.tar.gz"
+checksum = "sha256:d98a793f4cafc1b3c18e2509ba54f6cb9ac6291b181bcda152dc987cb78f43ec"
+format = "tar.gz"
+strip-prefix = "confuse-3.4"
+# src/lexer.c, generated with configure's DEFS, defines HAVE_CONFIG_H
+# (:5) and so includes config.h, which configure generates from
+# config.h.in (configure.ac:39-49).  The patch adds a config.h without
+# definitions under cabin/, outside the public include directory, and the
+# profiles below define the HAVE_* macros those checks find.  The copy step
+# places confuse.h, which src/Makefile.am:2 installs, where consumers find
+# it without compat.h.
+patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+
+[[package.upstream.copy]]
+from = "src/confuse.h"
+to = "include/confuse.h"
+
+[package]
+name = "cabin-ports/libconfuse"
+version = "3.4.0"
+# LICENSE (ISC) covers confuse.c, confuse.h, compat.h, lexer.l and
+# fmemopen.c, whose headers repeat it, and reallocarray.c, a copy of
+# OpenBSD's under the same ISC terms (:1).  confuse.c:101-142 is the
+# University of California's strdup under its BSD-3-Clause notice, compiled
+# only without HAVE_STRDUP.
+license = "ISC AND BSD-3-Clause"
+include = [
+  "AUTHORS",
+  "ChangeLog.md",
+  "LICENSE",
+  "README.md",
+  "cabin/config.h",
+  "include",
+  "patches",
+  "src/compat.h",
+  "src/confuse.c",
+  "src/confuse.h",
+  "src/fmemopen.c",
+  "src/lexer.c",
+  "src/lexer.l",
+  "src/reallocarray.c",
+]
+# C11 is the oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+# Upstream states no standard (configure.ac passes no -std).  The floors
+# are measured: the CFG_* macros use designated initializers, which Apple
+# clang rejects below -std=c99 (-fsyntax-only -pedantic-errors, include
+# directory as -isystem) and gcc 16 accepts in every C mode.  MSVC accepts
+# them in C++ only from /std:c++20 (C7555 below).
+interface-c-standard = "c99"
+interface-cxx-standard = "c++20"
+
+# libconfuse.la as src/Makefile.am builds it, without the NLS that
+# AM_GNU_GETTEXT makes optional (ENABLE_NLS stays undefined) and without
+# -DBUILDING_DLL: Cabin builds static libraries, so BUILDING_STATIC makes
+# confuse.h:39-48 declare no dllimport, for the library and its consumers.
+# Not ported: the autotools build, the examples, the documentation, the
+# translations and upstream's tests.
+[profile]
+defines = [
+  "BUILDING_STATIC",
+  "HAVE_STRDUP",
+  "HAVE_STRING_H",
+  "HAVE_SYS_STAT_H",
+  "PACKAGE_STRING=\"libConfuse 3.4\"",
+  "PACKAGE_VERSION=\"3.4\"",
+]
+include-dirs = ["cabin"]
+
+[target.confuse]
+type = "library"
+sources = ["src/confuse.c", "src/lexer.c"]
+include-dirs = ["include"]
+interface-defines = ["BUILDING_STATIC"]
+links = "confuse"
+
+# src/Makefile.am:4 compiles with -D_GNU_SOURCE, which glibc needs to
+# declare strdup, strndup, fmemopen and reallocarray in strict C11.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_FMEMOPEN",
+  "HAVE_STRCASECMP",
+  "HAVE_STRINGS_H",
+  "HAVE_STRNDUP",
+  "HAVE_UNISTD_H",
+  "_GNU_SOURCE",
+]
+
+# _FILE_OFFSET_BITS=64 is what configure.ac:36 (AC_SYS_LARGEFILE) selects.
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_REALLOCARRAY", "_FILE_OFFSET_BITS=64"]
+
+# macOS's SDK has no reallocarray declaration, which configure's link
+# check would still miss; Windows has none either.  So src/reallocarray.c,
+# upstream's path where reallocarray is missing (src/Makefile.am:20-21).
+[target.'cfg(not(os = "linux"))'.sources]
+confuse = ["src/reallocarray.c"]
+
+# MSVC has no fmemopen; src/fmemopen.c implements one with a temporary file
+# (:142-177), as src/Makefile.am:17-18 compiles it where it is missing.
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE_WINDOWS_H"]
+
+[target.'cfg(os = "windows")'.sources]
+confuse = ["src/fmemopen.c"]
