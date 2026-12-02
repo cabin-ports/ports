@@ -1,0 +1,55 @@
+[package.upstream]
+url = "https://github.com/flashlight/text/archive/refs/tags/v0.0.7.tar.gz"
+checksum = "sha256:586cc6f59500de653e4e9748d99455f21bd90514b9f7d08a0561f8dd94232dfe"
+format = "tar.gz"
+strip-prefix = "text-0.0.7"
+
+[package]
+name = "cabin-ports/flashlight-text"
+version = "0.0.7"
+license = "MIT"
+include = [
+  "LICENSE",
+  "flashlight/lib/text/Defines.h",
+  "flashlight/lib/text/String.cpp",
+  "flashlight/lib/text/String.h",
+  "flashlight/lib/text/decoder",
+  "flashlight/lib/text/dictionary",
+  "flashlight/lib/text/tokenizer",
+]
+
+# The 13 sources of upstream's flashlight-text target (flashlight/lib/text/
+# CMakeLists.txt and the CMakeLists.txt of decoder/, decoder/lm/, dictionary/
+# and tokenizer/).  Upstream states C++17 (CMakeLists.txt:14).  FL_TEXT_DLL and
+# FL_TEXT_USE_KENLM are its PUBLIC definitions (CMakeLists.txt:56-60), the
+# latter 0 here.
+# Not ported: flashlight-text-kenlm, upstream's separate KenLM adapter library
+# (decoder/lm/KenLM.cpp), which needs the kenlm library.
+[target.flashlight-text]
+type = "library"
+links = "flashlight-text"
+include-dirs = ["."]
+sources = [
+  "flashlight/lib/text/String.cpp",
+  "flashlight/lib/text/decoder/LexiconDecoder.cpp",
+  "flashlight/lib/text/decoder/LexiconFreeDecoder.cpp",
+  "flashlight/lib/text/decoder/LexiconFreeSeq2SeqDecoder.cpp",
+  "flashlight/lib/text/decoder/LexiconSeq2SeqDecoder.cpp",
+  "flashlight/lib/text/decoder/Trie.cpp",
+  "flashlight/lib/text/decoder/Utils.cpp",
+  "flashlight/lib/text/decoder/lm/ConvLM.cpp",
+  "flashlight/lib/text/decoder/lm/ZeroLM.cpp",
+  "flashlight/lib/text/dictionary/Dictionary.cpp",
+  "flashlight/lib/text/dictionary/Utils.cpp",
+  "flashlight/lib/text/tokenizer/PartialFileReader.cpp",
+  "flashlight/lib/text/tokenizer/Tokenizer.cpp",
+]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+defines = ["FL_TEXT_DLL", "FL_TEXT_USE_KENLM=0"]
+interface-defines = ["FL_TEXT_DLL", "FL_TEXT_USE_KENLM=0"]
+
+# Tokenizer's std::async workers; upstream links Threads
+# (tokenizer/CMakeLists.txt:10-11).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
