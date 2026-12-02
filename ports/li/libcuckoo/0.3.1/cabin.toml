@@ -15,6 +15,8 @@ include = ["LICENSE", "libcuckoo", "libcuckoo-c"]
 # is upstream's floor.  No C interface: upstream's libcuckoo-c wrapper links
 # only with a C++ file of the consumer's that instantiates
 # cuckoo_table_template.cc, so C files cannot use it through this package.
+# Concurrent inserts that grow a small table can segfault (measured from 16
+# slots; upstream issue #156, fixed after 0.3.1 by commit 91b9c2d).
 [target.libcuckoo]
 type = "header-only"
 include-dirs = ["."]
