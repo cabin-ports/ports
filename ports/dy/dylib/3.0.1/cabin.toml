@@ -1,0 +1,36 @@
+[package.upstream]
+url = "https://github.com/martin-olivier/dylib/archive/refs/tags/v3.0.1.tar.gz"
+checksum = "sha256:dfef3f0aeccf4ad847a5cd02f0b0bff086b4fac6e764e33abd82d3c85cfb578c"
+format = "tar.gz"
+strip-prefix = "dylib-3.0.1"
+
+[package]
+name = "cabin-ports/dylib"
+version = "3.0.1"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+# Upstream states C++11 (README.md, CMakeLists.txt:5-7).  The library builds
+# at c++17 because include/dylib.hpp declares, and src/dylib.cpp defines, the
+# std::filesystem::path constructor only from C++17.
+# On macOS the constructor also opens the library file after dlopen, so a
+# library present only in the dyld shared cache fails with dylib::load_error
+# (measured: "Could not open file '/usr/lib/libz.1.dylib': No such file or
+# directory").
+[target.dylib]
+type = "library"
+links = "dylib"
+sources = [
+  "src/dylib.cpp",
+  "src/symbols.cpp",
+  "src/demangle.cpp",
+  "src/format.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++11"
+
+# Upstream links dl on UNIX (CMakeLists.txt:25-27) and nothing on Windows,
+# where src/demangle.cpp's #pragma comment brings in dbghelp.lib under MSVC.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["dl"]
