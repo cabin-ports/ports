@@ -1,0 +1,144 @@
+[package.upstream]
+url = "https://github.com/ArthurSonzogni/FTXUI/archive/refs/tags/v7.0.3.tar.gz"
+checksum = "sha256:e7c62ffe19009759821b4f0f8df7f2a6fb83784c3a9f1477d81f56d3ee723c88"
+format = "tar.gz"
+strip-prefix = "FTXUI-7.0.3"
+
+[package]
+name = "cabin-ports/ftxui"
+version = "7.0.3"
+# MIT: LICENSE.
+# WTFPL: the easing functions of src/ftxui/component/animation.cpp (:15-26), taken from AHEasing.
+# Unicode-DFS-2016: src/ftxui/screen/string.cpp, tables generated from the Unicode data files cited at :5-8 (Unicode 13.0.0, 2020, per :32).
+# string.cpp:5-10 credits Markus Kuhn's wcwidth.c for its width logic; its copyright significance is uncertain.
+license = "MIT AND WTFPL AND Unicode-DFS-2016"
+include = ["LICENSE", "include", "src"]
+
+# The three static libraries of CMakeLists.txt (screen :41-62, dom :64-118,
+# component :120-165), named ftxui-<library> by
+# cmake/ftxui_set_options.cmake:6 and whose sources are listed there; dom links screen and
+# component links dom publicly (:167-168).  Not ported: examples, tests,
+# docs, the C++20 module units (src/ftxui/*.cppm), and src/ftxui/component/loop.cpp,
+# which no upstream build compiles.  Not reproduced: position-independent
+# code (cmake/ftxui_set_options.cmake:79-83), so the archives are not built
+# for linking into a shared object.  C++17 is upstream's stated standard
+# (cmake/ftxui_set_options.cmake:71).
+[profile]
+include-dirs = ["src"]
+
+[target.ftxui-screen]
+type = "library"
+links = "ftxui-screen"
+defines = ["IS_FTXUI_SCREEN_IMPL=1"]
+include-dirs = ["include"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+sources = [
+  "src/ftxui/util/ref.cpp",
+  "src/ftxui/screen/box.cpp",
+  "src/ftxui/screen/color.cpp",
+  "src/ftxui/screen/color_info.cpp",
+  "src/ftxui/screen/surface.cpp",
+  "src/ftxui/screen/screen.cpp",
+  "src/ftxui/screen/string.cpp",
+  "src/ftxui/screen/terminal.cpp",
+]
+
+[target.ftxui-dom]
+type = "library"
+links = "ftxui-dom"
+defines = ["IS_FTXUI_DOM_IMPL=1"]
+deps = [{ name = "ftxui-screen", public = true }]
+include-dirs = ["include"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+sources = [
+  "src/ftxui/dom/automerge.cpp",
+  "src/ftxui/dom/selection_style.cpp",
+  "src/ftxui/dom/blink.cpp",
+  "src/ftxui/dom/bold.cpp",
+  "src/ftxui/dom/border.cpp",
+  "src/ftxui/dom/box_helper.cpp",
+  "src/ftxui/dom/canvas.cpp",
+  "src/ftxui/dom/clear_under.cpp",
+  "src/ftxui/dom/color.cpp",
+  "src/ftxui/dom/composite_decorator.cpp",
+  "src/ftxui/dom/dbox.cpp",
+  "src/ftxui/dom/dim.cpp",
+  "src/ftxui/dom/flex.cpp",
+  "src/ftxui/dom/flexbox.cpp",
+  "src/ftxui/dom/flexbox_config.cpp",
+  "src/ftxui/dom/flexbox_helper.cpp",
+  "src/ftxui/dom/focus.cpp",
+  "src/ftxui/dom/frame.cpp",
+  "src/ftxui/dom/gauge.cpp",
+  "src/ftxui/dom/graph.cpp",
+  "src/ftxui/dom/gridbox.cpp",
+  "src/ftxui/dom/hbox.cpp",
+  "src/ftxui/dom/hyperlink.cpp",
+  "src/ftxui/dom/inverted.cpp",
+  "src/ftxui/dom/italic.cpp",
+  "src/ftxui/dom/linear_gradient.cpp",
+  "src/ftxui/dom/node.cpp",
+  "src/ftxui/dom/node_decorator.cpp",
+  "src/ftxui/dom/paragraph.cpp",
+  "src/ftxui/dom/reflect.cpp",
+  "src/ftxui/dom/scroll_indicator.cpp",
+  "src/ftxui/dom/selection.cpp",
+  "src/ftxui/dom/separator.cpp",
+  "src/ftxui/dom/size.cpp",
+  "src/ftxui/dom/spinner.cpp",
+  "src/ftxui/dom/strikethrough.cpp",
+  "src/ftxui/dom/table.cpp",
+  "src/ftxui/dom/text.cpp",
+  "src/ftxui/dom/underlined.cpp",
+  "src/ftxui/dom/underlined_double.cpp",
+  "src/ftxui/dom/util.cpp",
+  "src/ftxui/dom/vbox.cpp",
+]
+
+[target.ftxui-component]
+type = "library"
+links = "ftxui-component"
+defines = ["IS_FTXUI_COMPONENT_IMPL=1"]
+deps = [{ name = "ftxui-dom", public = true }]
+include-dirs = ["include"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+sources = [
+  "src/ftxui/component/animation.cpp",
+  "src/ftxui/component/button.cpp",
+  "src/ftxui/component/catch_event.cpp",
+  "src/ftxui/component/checkbox.cpp",
+  "src/ftxui/component/collapsible.cpp",
+  "src/ftxui/component/component.cpp",
+  "src/ftxui/component/component_options.cpp",
+  "src/ftxui/component/container.cpp",
+  "src/ftxui/component/dropdown.cpp",
+  "src/ftxui/component/event.cpp",
+  "src/ftxui/component/hoverable.cpp",
+  "src/ftxui/component/input.cpp",
+  "src/ftxui/component/maybe.cpp",
+  "src/ftxui/component/menu.cpp",
+  "src/ftxui/component/modal.cpp",
+  "src/ftxui/component/radiobox.cpp",
+  "src/ftxui/component/renderer.cpp",
+  "src/ftxui/component/resizable_split.cpp",
+  "src/ftxui/component/app.cpp",
+  "src/ftxui/component/slider.cpp",
+  "src/ftxui/component/task.cpp",
+  "src/ftxui/component/task_queue.cpp",
+  "src/ftxui/component/task_runner.cpp",
+  "src/ftxui/component/terminal_input_parser.cpp",
+  "src/ftxui/component/util.cpp",
+  "src/ftxui/component/window.cpp",
+]
+
+# Upstream forces the Win32 wide-character APIs (cmake/ftxui_set_options.cmake:97).
+[target.'cfg(os = "windows")'.profile]
+defines = ["UNICODE", "_UNICODE"]
+
+# Upstream's installed CMake config requires Threads (cmake/ftxui-config.cmake.in:4);
+# its sources use std::mutex and std::condition_variable.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
