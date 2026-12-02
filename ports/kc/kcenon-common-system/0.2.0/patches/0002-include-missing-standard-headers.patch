@@ -1,0 +1,50 @@
+--- a/include/kcenon/common/concepts/core.h
++++ b/include/kcenon/common/concepts/core.h
+@@ -27,6 +27,7 @@
+ #include <concepts>
+ #include <type_traits>
+ #include <functional>
++#include <string>
+ 
+ namespace kcenon::common {
+ namespace concepts {
+--- a/include/kcenon/common/concepts/logger.h
++++ b/include/kcenon/common/concepts/logger.h
+@@ -28,6 +28,7 @@
+ #include <string>
+ #include <string_view>
+ #include <type_traits>
++#include <memory>
+ 
+ namespace kcenon::common {
+ 
+--- a/include/kcenon/common/concepts/service.h
++++ b/include/kcenon/common/concepts/service.h
+@@ -29,6 +29,7 @@
+ #include <type_traits>
+ #include <memory>
+ #include <functional>
++#include <string_view>
+ 
+ namespace kcenon::common {
+ 
+--- a/include/kcenon/common/config/config_watcher.h
++++ b/include/kcenon/common/config/config_watcher.h
+@@ -35,6 +35,7 @@
+ 
+ #include <atomic>
+ #include <chrono>
++#include <cstring>
+ #include <deque>
+ #include <filesystem>
+ #include <functional>
+--- a/include/kcenon/common/interfaces/monitoring/metric_collector_interface.h
++++ b/include/kcenon/common/interfaces/monitoring/metric_collector_interface.h
+@@ -18,6 +18,7 @@
+ #pragma once
+ 
+ #include <chrono>
++#include <functional>
+ #include <memory>
+ #include <string>
+ #include <string_view>

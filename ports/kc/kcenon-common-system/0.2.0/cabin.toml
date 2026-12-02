@@ -1,0 +1,68 @@
+[package.upstream]
+url = "https://github.com/kcenon/common_system/archive/refs/tags/v0.2.0.tar.gz"
+checksum = "sha256:704e7344eed92b2f0afbd3fc62f0a00069b5cbf4f1dfaa27027613835e3bdcf2"
+format = "tar.gz"
+strip-prefix = "common_system-0.2.0"
+# Patch 0001 makes logging/log_macros.h rescan __VA_ARGS__, so cl's traditional
+# preprocessor, which Cabin's C++ builds use, dispatches LOG_X(logger_name, msg)
+# to the named logger (check-windows).
+# Patch 0002 adds standard headers that five headers use without including
+# (measured: GCC 16 and Clang 23, "'string' is not a member of 'std'").
+# BSD 3-Clause License notice of the headers whose lines 0001 and 0002 carry
+# (each names LICENSE for its terms; clause 1: source redistributions keep it):
+# Copyright (c) 2025, kcenon
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = [
+  "patches/0001-expand-log-macro-arguments-for-msvc.patch",
+  "patches/0002-include-missing-standard-headers.patch",
+]
+
+[package]
+name = "cabin-ports/kcenon-common-system"
+version = "0.2.0"
+license = "BSD-3-Clause"
+include = ["LICENSE", "LICENSE-THIRD-PARTY", "NOTICES", "include", "patches"]
+
+# include/ as upstream installs it (CMakeLists.txt:252-256), without the
+# config/abi_version.h its build generates.  Not ported, all off by default:
+# YAML loading (BUILD_WITH_YAML_CPP), the C++20 modules (COMMON_BUILD_MODULES)
+# and the ABI-version library (COMMON_HEADER_ONLY=OFF).
+# <kcenon/common/adapters/adapters.h> does not compile: adapter.h and
+# typed_adapter.h both define adapter_base (measured).
+[target.kcenon-common-system]
+type = "header-only"
+include-dirs = ["include"]
+# Upstream's target requires C++20 (CMakeLists.txt:111).
+interface-cxx-standard = "c++20"
+interface-c-standard = "none"
+# The INTERFACE definitions of upstream's target (CMakeLists.txt:116-118).
+interface-defines = ["EVENT_BUS_ABI_VERSION=1", "KCENON_WITH_COMMON_SYSTEM=1"]
+
+# config/config_watcher.h runs a std::thread, which needs pthreads on Unix;
+# Android's libc holds them and the NDK has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
