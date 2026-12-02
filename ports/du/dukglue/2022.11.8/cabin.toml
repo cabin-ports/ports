@@ -6,11 +6,11 @@ checksum = "sha256:c9a4e4f79a371aad4e6d6b3733aa9cf02b00d59e4d46aeb81f40678caf252
 format = "tar.gz"
 strip-prefix = "dukglue-c3ec2a463a03a4fa34715aa75273537d39900edb"
 
-# include/dukglue/detail_traits.h:11-12 credits LuaState for the index_tuple
-# and apply helpers; its copyright significance is uncertain.
 [package]
 name = "cabin-ports/dukglue"
 version = "2022.11.8"
+# include/dukglue/detail_traits.h:11-12 credits LuaState for the index_tuple
+# and apply helpers; its copyright significance is uncertain.
 license = "MIT"
 include = ["LICENSE.md", "include"]
 
