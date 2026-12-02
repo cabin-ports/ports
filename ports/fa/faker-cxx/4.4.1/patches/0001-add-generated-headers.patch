@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/include/faker-cxx/export.h
+@@ -0,0 +1,2 @@
++#pragma once
++#define FAKER_CXX_EXPORT
+--- /dev/null
++++ b/include/faker-cxx/version.h
+@@ -0,0 +1,5 @@
++#pragma once
++#define FAKER_CXX_VERSION_MAJOR 4
++#define FAKER_CXX_VERSION_MINOR 4
++#define FAKER_CXX_VERSION_PATCH 1
++#define FAKER_CXX_VERSION "4.4.1"

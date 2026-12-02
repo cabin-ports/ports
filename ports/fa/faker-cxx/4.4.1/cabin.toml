@@ -1,0 +1,101 @@
+[package.upstream]
+url = "https://github.com/cieslarmichal/faker-cxx/archive/refs/tags/v4.4.1.tar.gz"
+checksum = "sha256:1e0eaf80731c780c6b0bb8060c9a53e940ceeeb67bc5d83e5b4694b98614480d"
+format = "tar.gz"
+strip-prefix = "faker-cxx-4.4.1"
+# Patch 0001 adds include/faker-cxx/export.h and version.h, which upstream's
+# builds generate; their text is that of the static-library genrules in
+# BUILD.bazel:3-24.
+# MIT License notice of BUILD.bazel, whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2023 Michal Cieslar
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-add-generated-headers.patch"]
+
+[package]
+name = "cabin-ports/faker-cxx"
+version = "4.4.1"
+# src/modules/ulid_struct.h:311-312 and ulid_uint128.h:124-125 credit oklog/ulid
+# for MarshalTo; its copyright significance is uncertain.
+# src/modules/word_data.h:14 credits Tristan Brindle's constexpr quicksort article
+# for quick_sort, partition and find_if_not; its copyright significance is
+# uncertain.
+license = "MIT"
+include = ["LICENSE", "LICENSES.md", "include", "patches", "src"]
+
+# The sources of upstream's CMake target (src/CMakeLists.txt:5-47) and
+# src/modules/education.cpp, which that list omits but the Bazel glob
+# src/**/*.cpp (BUILD.bazel:28) compiles and include/faker-cxx/education.h
+# declares.  C++20 is upstream's stated standard (src/CMakeLists.txt,
+# target_compile_features).
+[profile]
+include-dirs = ["src"]
+
+[target.faker-cxx]
+type = "library"
+sources = [
+  "src/modules/airline.cpp",
+  "src/modules/animal.cpp",
+  "src/modules/base64.cpp",
+  "src/modules/book.cpp",
+  "src/modules/color.cpp",
+  "src/modules/commerce.cpp",
+  "src/modules/company.cpp",
+  "src/modules/computer.cpp",
+  "src/modules/crypto.cpp",
+  "src/modules/database.cpp",
+  "src/modules/datatype.cpp",
+  "src/modules/date.cpp",
+  "src/modules/education.cpp",
+  "src/modules/esport.cpp",
+  "src/modules/finance.cpp",
+  "src/modules/food.cpp",
+  "src/common/format_helper.cpp",
+  "src/modules/generator.cpp",
+  "src/modules/git.cpp",
+  "src/modules/hacker.cpp",
+  "src/modules/helper.cpp",
+  "src/modules/image.cpp",
+  "src/modules/internet.cpp",
+  "src/modules/location.cpp",
+  "src/modules/lorem.cpp",
+  "src/common/luhn_check.cpp",
+  "src/modules/medicine.cpp",
+  "src/modules/movie.cpp",
+  "src/modules/music.cpp",
+  "src/modules/number.cpp",
+  "src/modules/person.cpp",
+  "src/modules/phone.cpp",
+  "src/modules/plant.cpp",
+  "src/modules/science.cpp",
+  "src/modules/sport.cpp",
+  "src/modules/string.cpp",
+  "src/common/string_helper.cpp",
+  "src/modules/system.cpp",
+  "src/modules/vehicle.cpp",
+  "src/modules/video.cpp",
+  "src/modules/video_game.cpp",
+  "src/modules/weather.cpp",
+  "src/modules/word.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "faker-cxx"
