@@ -1,0 +1,68 @@
+[package.upstream]
+url = "https://github.com/lloyd/easylzma/archive/0.0.7.tar.gz"
+checksum = "sha256:c32565643598ba5147332d094d0392ec5b15b494e237c39a712db3fab9d9939a"
+format = "tar.gz"
+strip-prefix = "easylzma-0.0.7"
+
+# The public headers in their installed layout (src/CMakeLists.txt:53-59), which
+# keeps the internal headers off consumers' include path.
+[[package.upstream.copy]]
+from = "src/easylzma/common.h"
+to = "include/easylzma/common.h"
+
+[[package.upstream.copy]]
+from = "src/easylzma/compress.h"
+to = "include/easylzma/compress.h"
+
+[[package.upstream.copy]]
+from = "src/easylzma/decompress.h"
+to = "include/easylzma/decompress.h"
+
+[package]
+name = "cabin-ports/easylzma"
+version = "0.0.7"
+# README: the wrapper is public domain; the LZMA SDK 4.63 files in
+# src/pavlov say "Public domain" in their headers.  src/lzma_header.c:29-79
+# copies lzmadec_header_properties, lzmadec_header_dictionary and
+# lzmadec_header_uncompressed from LZMA Utils 4.32.7 src/liblzmadec/main.c
+# (LGPL-2.1-or-later).
+license = "LicenseRef-PublicDomain AND LGPL-2.1-or-later"
+include = ["README", "include", "src"]
+
+# The sources include the public headers as <easylzma/...> from src, on the
+# package's own include path only (src/CMakeLists.txt:22).
+[profile]
+include-dirs = ["src"]
+
+# The easylzma_s static library of src/CMakeLists.txt (line 31), built from
+# the sources its glob selects.  Not ported: the elzma tool and the shared
+# library.  C11 is the library's floor for cl; upstream compiles with
+# -ansi (CMakeLists.txt:47).
+[target.easylzma_s]
+type = "library"
+sources = [
+  "src/common_internal.c",
+  "src/compress.c",
+  "src/decompress.c",
+  "src/lzip_header.c",
+  "src/lzma_header.c",
+  "src/pavlov/7zBuf.c",
+  "src/pavlov/7zBuf2.c",
+  "src/pavlov/7zCrc.c",
+  "src/pavlov/7zFile.c",
+  "src/pavlov/7zStream.c",
+  "src/pavlov/Alloc.c",
+  "src/pavlov/Bcj2.c",
+  "src/pavlov/Bra.c",
+  "src/pavlov/Bra86.c",
+  "src/pavlov/BraIA64.c",
+  "src/pavlov/LzFind.c",
+  "src/pavlov/LzmaDec.c",
+  "src/pavlov/LzmaEnc.c",
+  "src/pavlov/LzmaLib.c",
+]
+include-dirs = ["include"]
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "easylzma_s"
