@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/john-chapman/im3d/archive/3fd7afaf3192ed50bca29c191969aa41252b53d5.tar.gz"
+checksum = "sha256:bb41e718b058400ede214199d78b05776f8f8950c7d290dc45e3ea4ebe588522"
+format = "tar.gz"
+strip-prefix = "im3d-3fd7afaf3192ed50bca29c191969aa41252b53d5"
+
+# Upstream has no tags; 1.18.0 is the IM3D_VERSION "1.18" (im3d.h:10) of commit 3fd7afaf.
+[package]
+name = "cabin-ports/im3d"
+version = "1.18.0"
+license = "MIT"
+include = ["LICENSE", "im3d.cpp", "im3d.h", "im3d_config.h", "im3d_math.h"]
+
+# Not ported: the options of im3d_config.h, which upstream expects users to edit; the package is
+# built with the shipped defaults.
+[target.im3d]
+type = "library"
+links = "im3d"
+sources = ["im3d.cpp"]
+include-dirs = ["."]
+# Upstream requires C++11 (README.md:38); C++14 is the oldest standard Cabin can request from MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
