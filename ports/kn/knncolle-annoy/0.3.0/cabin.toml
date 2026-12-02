@@ -1,0 +1,34 @@
+[package.upstream]
+url = "https://github.com/knncolle/knncolle_annoy/archive/refs/tags/v0.3.0.tar.gz"
+checksum = "sha256:4a008e28754da214e09fb246950fcda8372d6dd7ffe553377df41c36d00a04af"
+format = "tar.gz"
+strip-prefix = "knncolle_annoy-0.3.0"
+
+[package]
+name = "cabin-ports/knncolle-annoy"
+version = "0.3.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# Upstream requires knncolle 3.1.0, sanisizer 0.1.5 and Annoy
+# (CMakeLists.txt:26-30); sanisizer is ^0.2 to match knncolle's port.
+# The headers include "knncolle/knncolle.hpp" and "annoy/annoylib.h"
+# (Annoy.hpp:13-14), and call sanisizer:: themselves (Annoy.hpp:95).
+[dependencies]
+"cabin-ports/knncolle" = "^3.1"
+"cabin-ports/annoy" = "^1.17"
+"cabin-ports/ltla-sanisizer" = "^0.2"
+
+# Header-only, as upstream's interface target is: install puts include/
+# under knncolle_annoy/ (CMakeLists.txt:47-48), so consumers write
+# `#include "knncolle_annoy/knncolle_annoy.hpp"` (README.md:20).  C++17 is
+# upstream's interface requirement (CMakeLists.txt:18).
+[target.knncolle-annoy]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
+deps = [
+  { name = "cabin-ports/knncolle", public = true },
+  { name = "cabin-ports/annoy", public = true },
+  { name = "cabin-ports/ltla-sanisizer", public = true },
+]
