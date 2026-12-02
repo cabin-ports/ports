@@ -1,0 +1,127 @@
+[package.upstream]
+url = "https://github.com/ybainier/Hypodermic/archive/refs/tags/v2.5.3.tar.gz"
+checksum = "sha256:5fb91bf7591a13f007103b2e4fa035914a4ce519f614d3745793128144c5fecf"
+format = "tar.gz"
+strip-prefix = "Hypodermic-2.5.3"
+
+[package]
+name = "cabin-ports/hypodermic"
+version = "2.5.3"
+# Hypodermic/IsComplete.h:16 credits a Visual C++ team blog post for the IsComplete trait; its copyright significance is uncertain.
+license = "MIT"
+include = [
+  "LICENSE",
+  "Hypodermic/ActivatedRegistrationInfo.h",
+  "Hypodermic/ActivationException.h",
+  "Hypodermic/ActivationHandler.h",
+  "Hypodermic/ActivationHandlers.h",
+  "Hypodermic/ActivationRegistry.h",
+  "Hypodermic/ActivationResult.h",
+  "Hypodermic/AnyArgument.h",
+  "Hypodermic/ArgumentPack.h",
+  "Hypodermic/ArgumentResolver.h",
+  "Hypodermic/As.h",
+  "Hypodermic/AsSelf.h",
+  "Hypodermic/AutowireableConstructor.h",
+  "Hypodermic/AutowireableConstructorRegistrationDescriptor.h",
+  "Hypodermic/Behavior.h",
+  "Hypodermic/CircularDependencyException.h",
+  "Hypodermic/ComponentContext.h",
+  "Hypodermic/Config.h",
+  "Hypodermic/ConsoleLoggerSink.h",
+  "Hypodermic/ConstructorDescriptor.h",
+  "Hypodermic/ConstructorTypologyDeducer.h",
+  "Hypodermic/Container.h",
+  "Hypodermic/ContainerBuilder.h",
+  "Hypodermic/ContainerInstanceRegistration.h",
+  "Hypodermic/ContainerInstanceRegistrationActivator.h",
+  "Hypodermic/DependencyActivationException.h",
+  "Hypodermic/DependencyFactories.h",
+  "Hypodermic/DependencyFactory.h",
+  "Hypodermic/DependencyFactoryTag.h",
+  "Hypodermic/EnforceBaseOf.h",
+  "Hypodermic/EnforceDependencyNotAlreadyRegistered.h",
+  "Hypodermic/ExceptionBase.h",
+  "Hypodermic/FactoryWrapper.h",
+  "Hypodermic/Hypodermic.h",
+  "Hypodermic/ILoggerSink.h",
+  "Hypodermic/IRegistration.h",
+  "Hypodermic/IRegistrationActivator.h",
+  "Hypodermic/IRegistrationDescriptor.h",
+  "Hypodermic/IRegistrationRegistry.h",
+  "Hypodermic/IRegistrationScope.h",
+  "Hypodermic/IResolutionContainer.h",
+  "Hypodermic/IResolutionContext.h",
+  "Hypodermic/IRuntimeRegistrationBuilder.h",
+  "Hypodermic/ITypeAlias.h",
+  "Hypodermic/InstanceAlreadyActivatingException.h",
+  "Hypodermic/InstanceFactory.h",
+  "Hypodermic/InstanceLifetime.h",
+  "Hypodermic/InstanceRegistrationTags.h",
+  "Hypodermic/IntegerSequence.h",
+  "Hypodermic/IsComplete.h",
+  "Hypodermic/IsSupportedArgument.h",
+  "Hypodermic/Log.h",
+  "Hypodermic/LogLevel.h",
+  "Hypodermic/Logger.h",
+  "Hypodermic/MetaContains.h",
+  "Hypodermic/MetaForEach.h",
+  "Hypodermic/MetaIdentity.h",
+  "Hypodermic/MetaInsert.h",
+  "Hypodermic/MetaMap.h",
+  "Hypodermic/MetaPair.h",
+  "Hypodermic/Named.h",
+  "Hypodermic/NamedTypeAlias.h",
+  "Hypodermic/NestedRegistrationScope.h",
+  "Hypodermic/NoopLoggerSink.h",
+  "Hypodermic/OnActivated.h",
+  "Hypodermic/PersistentInstanceRegistration.h",
+  "Hypodermic/PointerAlignment.h",
+  "Hypodermic/Pragmas.h",
+  "Hypodermic/ProvidedDependencyTag.h",
+  "Hypodermic/ProvidedInstanceDependencyTag.h",
+  "Hypodermic/ProvidedInstanceFactoryRegistrationDescriptor.h",
+  "Hypodermic/ProvidedInstanceRegistration.h",
+  "Hypodermic/ProvidedInstanceRegistrationActivator.h",
+  "Hypodermic/ProvidedInstanceRegistrationDescriptor.h",
+  "Hypodermic/Registration.h",
+  "Hypodermic/RegistrationActivator.h",
+  "Hypodermic/RegistrationBuilder.h",
+  "Hypodermic/RegistrationContext.h",
+  "Hypodermic/RegistrationDescriptorBase.h",
+  "Hypodermic/RegistrationDescriptorBuilder.h",
+  "Hypodermic/RegistrationDescriptorInfo.h",
+  "Hypodermic/RegistrationDescriptorInfoToString.h",
+  "Hypodermic/RegistrationException.h",
+  "Hypodermic/RegistrationScope.h",
+  "Hypodermic/ResolutionContainer.h",
+  "Hypodermic/ResolutionContext.h",
+  "Hypodermic/ResolutionException.h",
+  "Hypodermic/ResolutionInfo.h",
+  "Hypodermic/RuntimeRegistrationBuilder.h",
+  "Hypodermic/SingleInstance.h",
+  "Hypodermic/TypeAlias.h",
+  "Hypodermic/TypeAliasKey.h",
+  "Hypodermic/TypeAliases.h",
+  "Hypodermic/TypeInfo.h",
+  "Hypodermic/UseIfNone.h",
+  "Hypodermic/With.h",
+]
+
+[dependencies]
+"cabin-ports/boost-algorithm" = "=1.92.0"
+"cabin-ports/boost-range" = "=1.92.0"
+"cabin-ports/boost-signals2" = "=1.92.0"
+
+# Upstream installs the headers as include/Hypodermic/ (Hypodermic/CMakeLists.txt:105),
+# so consumers write <Hypodermic/Hypodermic.h>.
+[target.hypodermic]
+type = "header-only"
+include-dirs = ["."]
+# Upstream's C++11 floor (CMakeLists.txt:33).
+interface-cxx-standard = "c++11"
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-range", public = true },
+  { name = "cabin-ports/boost-signals2", public = true },
+]
