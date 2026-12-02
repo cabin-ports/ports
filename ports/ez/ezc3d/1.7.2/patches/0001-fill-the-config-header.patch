@@ -1,0 +1,25 @@
+--- a/include/ezc3d/ezc3dConfig.h
++++ b/include/ezc3d/ezc3dConfig.h
+@@ -1,7 +1,7 @@
+ #ifndef EZC3D_CONFIG_H
+ #define EZC3D_CONFIG_H
+ 
+-#cmakedefine EZC3D_SHARED
++/* #undef EZC3D_SHARED */
+ 
+ // dllexport/import declaration
+ #ifdef EZC3D_SHARED
+@@ -25,11 +25,11 @@
+ #endif
+ 
+ // If fast or safe accessor should be used
+-#cmakedefine USE_MATRIX_FAST_ACCESSOR
++#define USE_MATRIX_FAST_ACCESSOR
+ 
+ // Write down the version of the ezc3d
+ #define EZC3D_VERSION                                                          \
+-  "@EZC3D_VERSION_MAJOR@.@EZC3D_VERSION_MINOR@.@EZC3D_VERSION_PATCH@"
++  "1.7.2"
+ #define EZC3D_CONTACT "pariterre@hotmail.com"
+ 
+ #endif // EZC3D_CONFIG_H
