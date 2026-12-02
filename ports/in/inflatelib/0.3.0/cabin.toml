@@ -1,0 +1,58 @@
+[package.upstream]
+url = "https://github.com/microsoft/inflatelib/archive/refs/tags/v0.3.0.tar.gz"
+checksum = "sha256:685bee8f74571cf26f0d30f6718a9f3ccdcbcfb8c1342f6fbba6304e35dbc426"
+format = "tar.gz"
+strip-prefix = "inflatelib-0.3.0"
+
+# Patch 0001 includes <stddef.h> in inflatelib.h, which uses size_t with only
+# <stdint.h> (measured: a C file that includes <inflatelib.h> first, "unknown
+# type name 'size_t'").
+# MIT License notice of inflatelib.h, whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) Microsoft Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-include-stddef-for-size_t.patch"]
+
+[package]
+name = "cabin-ports/inflatelib"
+version = "0.3.0"
+license = "MIT"
+include = ["LICENSE", "patches", "src/include", "src/lib"]
+
+# Not reproduced: position-independent code and hidden symbol visibility
+# (src/lib/CMakeLists.txt:32,34; Cabin drops a dependency's raw compiler
+# flags), so the archive is not built for linking into a shared object.
+# C11 is upstream's stated standard (src/lib/CMakeLists.txt:20-23).  The C
+# header is C89 (measured: gcc 16 and clang, -std=c89 -pedantic-errors, the
+# include directory passed as -isystem); inflatelib.hpp needs C++20 for <span>
+# (inflatelib.hpp:17).
+[target.inflatelib]
+type = "library"
+sources = [
+  "src/lib/bitstream.c",
+  "src/lib/huffman_tree.c",
+  "src/lib/inflate.c",
+  "src/lib/window.c",
+]
+include-dirs = ["src/include"]
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++20"
+links = "inflatelib"
