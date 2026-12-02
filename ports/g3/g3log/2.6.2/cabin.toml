@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/KjellKod/g3log/archive/refs/tags/2.6.2.tar.gz"
+checksum = "sha256:def0e36d3e4a4382f73c3e28949cb2506ee53952c2d209dd1584f4de71880f57"
+format = "tar.gz"
+strip-prefix = "g3log-2.6.2"
+# Patch 0001 adds src/g3log/generated_definitions.hpp as
+# GenerateMacroDefinitionsFile.cmake writes it for upstream's default
+# options, whose only definition on every platform is G3LOG_DEBUG DEBUG
+# (Options.cmake:61).
+patches = ["patches/0001-add-the-generated-definitions-header.patch"]
+
+[package]
+name = "cabin-ports/g3log"
+version = "2.6.2"
+# CC-BY-SA-2.5: Stack Overflow answer 2526298 adapted in src/crashhandler_unix.cpp (stackdump).
+license = "Unlicense AND CC-BY-SA-2.5"
+include = ["LICENSE", "patches", "src"]
+
+# The static library of Build.cmake:69 (Options.cmake:128 defaults to the
+# shared one) from the sources Build.cmake:14-24 selects: the Unix crash
+# handler outside MSVC and MinGW, the Windows one and its stack walker
+# with them.  C++17 is upstream's stated standard (CMakeLists.txt:46).
+# Not ported: the g3log-FATAL-* example programs (example/Example.cmake).
+[target.g3log]
+type = "library"
+sources = [
+  "src/filesink.cpp",
+  "src/g3log.cpp",
+  "src/logcapture.cpp",
+  "src/loglevels.cpp",
+  "src/logmessage.cpp",
+  "src/logworker.cpp",
+  "src/time.cpp",
+]
+include-dirs = ["src"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "g3log"
+
+[target.'cfg(family = "unix")'.sources]
+g3log = ["src/crashhandler_unix.cpp"]
+
+[target.'cfg(os = "windows")'.sources]
+g3log = ["src/crashhandler_windows.cpp", "src/stacktrace_windows.cpp"]
+
+# Threads (Build.cmake:101-102), and the library FindBacktrace finds for
+# backtrace() where the C library lacks it (:107-110).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(any(os = "freebsd", os = "netbsd", os = "dragonfly"))'.profile]
+link-libs = ["execinfo"]
+
+# Build.cmake:151-157 for MSVC and MinGW; CMakeLists.txt:155-158 adds
+# MINGW_HAS_SECURE_API for MinGW.
+[target.'cfg(os = "windows")'.profile]
+defines = ["NOGDI", "_VARIADIC_MAX=10"]
+link-libs = ["dbghelp"]
+
+[target.'cfg(all(os = "windows", any(cxx = "gcc", env = "gnu")))'.profile]
+defines = ["MINGW_HAS_SECURE_API"]
