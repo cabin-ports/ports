@@ -191,6 +191,30 @@ jobs:
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
     steps: *check
 
+  # PROBE, removed before merge: the MPI ports against MPICH, named in
+  # CABIN_SDK_MPI_DIR.  The image holds no other MPI.
+  probe-mpich-linux:
+    needs: pin
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+        with:
+          cache: false
+          rustflags: ""
+      - name: Install the pinned cabin
+        env:
+          CABIN_REV: ${{ needs.pin.outputs.cabin-rev }}
+        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+      - name: Install MPICH
+        run: .github/probe/mpich.sh
+      - name: Build the MPI ports against MPICH and run their tests
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
+        run: cargo run --locked -- --dry-run --port boost-mpi --port boost-graph-parallel --port boost-property-map-parallel --work-dir "$RUNNER_TEMP/work" --cabin "$RUNNER_TEMP/cabin/bin/cabin"
+
   # The required check: green only when every job it needs succeeded.
   # Its steps carry no `if:`; a skipped step would read as green.
   required:
