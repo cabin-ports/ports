@@ -1,0 +1,37 @@
+[package.upstream]
+# Version 2018.1.4: upstream has no tags or version; this is the commit date of
+# master's head, 05af009.
+url = "https://github.com/PytLab/GASol/archive/05af009bca2903c1cc491c9a6eed01bc3c936637.tar.gz"
+checksum = "sha256:8b371aaed496dcc3e71ae6076ff15eb9b9c2ddba596bc9221fa643f9b0139aa1"
+format = "tar.gz"
+strip-prefix = "GASol-05af009bca2903c1cc491c9a6eed01bc3c936637"
+# Patch 0001 adds src/mpiflag.h, which upstream's CMakeLists.txt:35 writes for
+# the serial build.
+patches = ["patches/0001-add-the-generated-mpiflag-h.patch"]
+
+[package]
+name = "cabin-ports/gasol"
+version = "2018.1.4"
+# LICENSE is the GPL-3.0 text; no source file names a version choice.
+license = "GPL-3.0-only"
+include = ["LICENSE", "patches", "src"]
+
+# Not reproduced: upstream's OpenMP build (CMakeLists.txt:16 find_package(OpenMP)).
+# Not ported: the MPI build.
+[target.gasol]
+type = "library"
+sources = [
+  "src/crossover.cpp",
+  "src/engine.cpp",
+  "src/individual.cpp",
+  "src/mpiutils.cpp",
+  "src/mutation.cpp",
+  "src/population.cpp",
+  "src/selection.cpp",
+]
+include-dirs = ["src"]
+# Upstream builds C++11 (CMakeLists.txt:11); C++14 is cl's floor.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+# add_library(GASol STATIC ...) in src/CMakeLists.txt.
+links = "GASol"

@@ -1,0 +1,5 @@
+--- /dev/null
++++ b/src/mpiflag.h
+@@ -0,0 +1,2 @@
++// Added for cabin-ports on 2026-12-02: the serial setting that CMakeLists.txt writes.
++#define RUNMPI false
