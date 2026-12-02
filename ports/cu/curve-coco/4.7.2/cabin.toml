@@ -1,0 +1,26 @@
+[package.upstream]
+url = "https://github.com/Curve/coco/archive/refs/tags/v4.7.2.tar.gz"
+checksum = "sha256:59441b4d706f97603b222d480814229dd276fdfcb39402c51de039eb24db3c42"
+format = "tar.gz"
+strip-prefix = "coco-4.7.2"
+
+# The v4.7.2 tag is the version; its CMakeLists.txt:2 still says 4.7.1.
+[package]
+name = "cabin-ports/curve-coco"
+version = "4.7.2"
+license = "MIT"
+include = ["LICENSE.md", "README.md", "include", "src"]
+
+# The sources include their headers as "latch/latch.hpp" through upstream's
+# private include/coco directory (CMakeLists.txt:34).
+[profile]
+include-dirs = ["include/coco"]
+
+# C++20 is upstream's stated standard (CMakeLists.txt:19-20).
+[target.coco]
+type = "library"
+sources = ["src/courier.cpp", "src/latch.cpp", "src/stray.cpp"]
+include-dirs = ["include"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "coco"
