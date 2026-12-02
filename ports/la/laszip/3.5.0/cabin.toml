@@ -1,0 +1,141 @@
+[package.upstream]
+url = "https://github.com/LASzip/LASzip/archive/refs/tags/3.5.0.tar.gz"
+checksum = "sha256:6e9baac8689dfd2e1502ceafabb20c62b6cd572744d240fb755503fd57c2a6af"
+format = "tar.gz"
+strip-prefix = "LASzip-3.5.0"
+
+# Upstream installs dll/laszip_api.h beside laszip_common.h and
+# laszip_api_version.h in include/laszip (dll/CMakeLists.txt:7).
+[[package.upstream.copy]]
+from = "dll/laszip_api.h"
+to = "include/laszip/laszip_api.h"
+
+[package]
+name = "cabin-ports/laszip"
+version = "3.5.0"
+# The tag, src/laszip.hpp:77-79 and NEWS.txt say 3.5.0; CMakeLists.txt:22 and
+# include/laszip/laszip_api_version.h call the API version 3.5.1.
+# src/arithmeticdecoder.cpp and src/arithmeticencoder.cpp carry Said and
+# Pearlman's BSD-2-Clause notice; src/arithmeticmodel.cpp carries their 2004
+# notice (LicenseRef-FastAC), which grants permission to copy and redistribute
+# the code provided the notices are not removed or altered.
+# src/laspoint.hpp:885 credits axonflux.com for the colour conversion; its
+# copyright significance is uncertain.
+license = "Apache-2.0 AND BSD-2-Clause AND LicenseRef-FastAC"
+include = [
+  "AUTHORS.txt",
+  "COPYING.txt",
+  "NEWS.txt",
+  "README.md",
+  "dll/laszip_api.h",
+  "include",
+  "src/mydefs.hpp",
+  "src/lasmessage.hpp",
+  "src/arithmeticdecoder.hpp",
+  "src/arithmeticencoder.hpp",
+  "src/arithmeticmodel.hpp",
+  "src/bytestreamin.hpp",
+  "src/bytestreamin_array.hpp",
+  "src/bytestreamin_file.hpp",
+  "src/bytestreamin_istream.hpp",
+  "src/bytestreaminout.hpp",
+  "src/bytestreaminout_file.hpp",
+  "src/bytestreamout.hpp",
+  "src/bytestreamout_array.hpp",
+  "src/bytestreamout_file.hpp",
+  "src/bytestreamout_nil.hpp",
+  "src/bytestreamout_ostream.hpp",
+  "src/integercompressor.hpp",
+  "src/lasattributer.hpp",
+  "src/lasindex.hpp",
+  "src/lasinterval.hpp",
+  "src/laspoint.hpp",
+  "src/lasquadtree.hpp",
+  "src/lasquantizer.hpp",
+  "src/lasreaditem.hpp",
+  "src/lasreaditemcompressed_v1.hpp",
+  "src/lasreaditemcompressed_v2.hpp",
+  "src/lasreaditemcompressed_v3.hpp",
+  "src/lasreaditemcompressed_v4.hpp",
+  "src/lasreaditemraw.hpp",
+  "src/lasreadpoint.hpp",
+  "src/laswriteitem.hpp",
+  "src/laswriteitemcompressed_v1.hpp",
+  "src/laswriteitemcompressed_v2.hpp",
+  "src/laswriteitemcompressed_v3.hpp",
+  "src/laswriteitemcompressed_v4.hpp",
+  "src/laswriteitemraw.hpp",
+  "src/laswritepoint.hpp",
+  "src/laszip.hpp",
+  "src/laszip_common_v1.hpp",
+  "src/laszip_common_v2.hpp",
+  "src/laszip_common_v3.hpp",
+  "src/laszip_decompress_selective_v3.hpp",
+  "src/mydefs.cpp",
+  "src/lasmessage.cpp",
+  "src/arithmeticdecoder.cpp",
+  "src/arithmeticencoder.cpp",
+  "src/arithmeticmodel.cpp",
+  "src/integercompressor.cpp",
+  "src/lasindex.cpp",
+  "src/lasinterval.cpp",
+  "src/lasquadtree.cpp",
+  "src/lasreaditemcompressed_v1.cpp",
+  "src/lasreaditemcompressed_v2.cpp",
+  "src/lasreaditemcompressed_v3.cpp",
+  "src/lasreaditemcompressed_v4.cpp",
+  "src/lasreadpoint.cpp",
+  "src/laswriteitemcompressed_v1.cpp",
+  "src/laswriteitemcompressed_v2.cpp",
+  "src/laswriteitemcompressed_v3.cpp",
+  "src/laswriteitemcompressed_v4.cpp",
+  "src/laswritepoint.cpp",
+  "src/laszip.cpp",
+  "src/laszip_dll.cpp",
+]
+# CMakeLists.txt:4 sets C++17.
+cxx-standard = "c++17"
+# The C API's header (dll/laszip_api.h) builds as C89 and as C++98 (measured:
+# gcc 16 and Apple clang, -isystem).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# CMakeLists.txt:109-110 sets LASZIP_DLL_EXPORT, which no source reads.
+[target.'cfg(os = "windows")'.profile]
+defines = ["NOMINMAX", "WIN32_LEAN_AND_MEAN"]
+
+# Not ported: the laszip_api loader library (dll/laszip_api.c, which loads the
+# shared library at run time), the shared library, the tools and the examples.
+# src/CMakeLists.txt:8-73 lists the sources, :82 the target; its Windows
+# output is named laszip3 (CMakeLists.txt:81), which this port does not follow.
+[target.laszip]
+type = "library"
+sources = [
+  "src/mydefs.cpp",
+  "src/lasmessage.cpp",
+  "src/arithmeticdecoder.cpp",
+  "src/arithmeticencoder.cpp",
+  "src/arithmeticmodel.cpp",
+  "src/integercompressor.cpp",
+  "src/lasindex.cpp",
+  "src/lasinterval.cpp",
+  "src/lasquadtree.cpp",
+  "src/lasreaditemcompressed_v1.cpp",
+  "src/lasreaditemcompressed_v2.cpp",
+  "src/lasreaditemcompressed_v3.cpp",
+  "src/lasreaditemcompressed_v4.cpp",
+  "src/lasreadpoint.cpp",
+  "src/laswriteitemcompressed_v1.cpp",
+  "src/laswriteitemcompressed_v2.cpp",
+  "src/laswriteitemcompressed_v3.cpp",
+  "src/laswriteitemcompressed_v4.cpp",
+  "src/laswritepoint.cpp",
+  "src/laszip.cpp",
+  "src/laszip_dll.cpp",
+]
+# laszip_api.h includes <laszip_common.h> by bare name when LASZIP_API_VERSION
+# is undefined, which nothing defines.
+include-dirs = ["include", "include/laszip"]
+# src/CMakeLists.txt:76-81.
+defines = ["LASZIPDLL_EXPORTS", "UNORDERED", "HAVE_UNORDERED_MAP=1"]
+links = "laszip"
