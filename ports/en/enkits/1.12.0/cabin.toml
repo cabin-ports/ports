@@ -1,0 +1,30 @@
+[package.upstream]
+url = "https://github.com/dougbinks/enkiTS/archive/refs/tags/v1.12.tar.gz"
+checksum = "sha256:8373b6199d56816bd3ba58432eae74e2ebd5afcfdffb723073cc34730b189fd5"
+format = "tar.gz"
+strip-prefix = "enkiTS-1.12"
+
+# Upstream tags the release v1.12 (its CMakeLists.txt still says 1.11).
+[package]
+name = "cabin-ports/enkits"
+version = "1.12.0"
+# TaskScheduler.cpp:526-535 credits the xxHash specification (Yann Collet) for
+# Hash32; its copyright significance is uncertain.
+license = "Zlib"
+include = ["License.txt", "src"]
+
+# Interface C++11 is README.md:13; the library itself is built as C++14, the
+# floor of cl.  Upstream states no C standard: TaskScheduler_c.h uses //
+# comments and <stdint.h>, hence C99.  Not ported: example/.
+# Upstream links pthread only under if( UNIX ) (CMakeLists.txt:73-80).
+[target.enkiTS]
+type = "library"
+sources = ["src/TaskScheduler.cpp", "src/TaskScheduler_c.cpp"]
+include-dirs = ["src"]
+links = "enkiTS"
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "c99"
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
