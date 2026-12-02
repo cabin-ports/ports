@@ -1,0 +1,46 @@
+[package.upstream]
+url = "https://github.com/chfast/ethash/archive/refs/tags/v1.1.0.tar.gz"
+checksum = "sha256:73b327f3c23f407389845d936c1138af6328c5841a331c1abe3a2add53c558aa"
+format = "tar.gz"
+strip-prefix = "ethash-1.1.0"
+
+[package]
+name = "cabin-ports/ethash"
+version = "1.1.0"
+# CC0-1.0: lib/keccak/keccak.c's Keccak-f[1600] permutation adapts Ronny Van
+# Keer's Keccak-simple.c (keccak.c:55-57).
+license = "Apache-2.0 AND CC0-1.0"
+include = ["LICENSE", "include", "lib"]
+# Upstream's stated standards (lib/ethash/CMakeLists.txt:9), which
+# ethash-global-context takes through its public link to ethash
+# (lib/global_context/CMakeLists.txt:9).
+c-standard = "c11"
+cxx-standard = "c++14"
+interface-c-standard = "c11"
+interface-cxx-standard = "c++14"
+
+[target.keccak]
+type = "library"
+sources = ["lib/keccak/keccak.c"]
+include-dirs = ["include"]
+# C99 is upstream's stated standard (lib/keccak/CMakeLists.txt:9); C11 is the
+# oldest Cabin can lower for MSVC.  C++11 is measured: keccak.h declares its
+# functions noexcept.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "keccak"
+
+[target.ethash]
+type = "library"
+sources = ["lib/ethash/ethash.cpp", "lib/ethash/primes.c"]
+include-dirs = ["include"]
+deps = ["keccak"]
+links = "ethash"
+
+# Named as upstream's archive (lib/global_context/CMakeLists.txt:11).
+[target.ethash-global-context]
+type = "library"
+sources = ["lib/global_context/global_context.cpp"]
+include-dirs = ["include"]
+deps = [{ name = "ethash", public = true }]
+links = "ethash-global-context"
