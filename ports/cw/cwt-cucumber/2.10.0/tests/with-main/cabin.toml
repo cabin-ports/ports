@@ -1,0 +1,12 @@
+[package]
+name = "with-main"
+version = "0.0.0"
+cxx-standard = "c++20"
+
+[dependencies]
+"cabin-ports/cwt-cucumber" = "=2.10.0"
+
+[target.with-main]
+type = "executable"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/cwt-cucumber:cucumber"]
