@@ -15,6 +15,9 @@ include = ["LICENSE", "c/LICENSE", "c/include", "c/src"]
 # because the 48 headers exceed Cabin's 16 copy steps, so consumers write
 # "parser.h" as c/README.md does.  Not ported: the command-line tools
 # (c/src/gherkin_cli.c, gherkin_generate_tokens.c, token_formatter_builder.c).
+# Not reproduced: position-independent code (c/CMakeLists.txt:23; Cabin drops a
+# dependency's raw compiler flags), so the archive is not built for linking into
+# a shared object.
 [target.gherkin]
 type = "library"
 # The 50 sources of add_library(gherkin) (c/CMakeLists.txt:25-76, 89).
