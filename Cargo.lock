@@ -154,6 +154,7 @@ dependencies = [
  "assert_fs",
  "cabinpkg-core",
  "cabinpkg-env",
+ "cabinpkg-index-http",
  "cabinpkg-manifest",
  "cabinpkg-publish",
  "clap",
@@ -171,7 +172,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-artifact"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "atomic-write-file",
  "cabinpkg-core",
@@ -189,7 +190,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-core"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-env",
  "cabinpkg-fs",
@@ -207,7 +208,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-credentials"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "atomic-write-file",
  "cabinpkg-env",
@@ -224,7 +225,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-env"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "shlex 2.0.1",
  "thiserror",
@@ -233,7 +234,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-fs"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "atomic-write-file",
  "dunce",
@@ -242,7 +243,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-index"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-core",
  "semver",
@@ -255,7 +256,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-index-http"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-core",
  "cabinpkg-credentials",
@@ -271,7 +272,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-manifest"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-core",
  "camino",
@@ -287,7 +288,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-package"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-core",
  "cabinpkg-fs",
@@ -305,7 +306,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-publish"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-artifact",
  "cabinpkg-core",
@@ -321,7 +322,7 @@ dependencies = [
 [[package]]
 name = "cabinpkg-registry-file"
 version = "0.18.0"
-source = "git+https://github.com/cabinpkg/cabin?rev=e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed#e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed"
+source = "git+https://github.com/cabinpkg/cabin?rev=9d6f2929da97bc24edd712131998f4add69bf1a4#9d6f2929da97bc24edd712131998f4add69bf1a4"
 dependencies = [
  "cabinpkg-core",
  "cabinpkg-fs",

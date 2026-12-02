@@ -19,10 +19,10 @@ path = "src/main.rs"
 # (docs/maintaining.md, "Cabin revision").
 [dependencies]
 anyhow = "1"
-cabin-core = { package = "cabinpkg-core", git = "https://github.com/cabinpkg/cabin", rev = "e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed" }
-cabin-env = { package = "cabinpkg-env", git = "https://github.com/cabinpkg/cabin", rev = "e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed" }
-cabin-manifest = { package = "cabinpkg-manifest", git = "https://github.com/cabinpkg/cabin", rev = "e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed" }
-cabin-publish = { package = "cabinpkg-publish", git = "https://github.com/cabinpkg/cabin", rev = "e41d5ddd53d1ddd6618aafb4fe81f55a621f4aed" }
+cabin-core = { package = "cabinpkg-core", git = "https://github.com/cabinpkg/cabin", rev = "9d6f2929da97bc24edd712131998f4add69bf1a4" }
+cabin-env = { package = "cabinpkg-env", git = "https://github.com/cabinpkg/cabin", rev = "9d6f2929da97bc24edd712131998f4add69bf1a4" }
+cabin-manifest = { package = "cabinpkg-manifest", git = "https://github.com/cabinpkg/cabin", rev = "9d6f2929da97bc24edd712131998f4add69bf1a4" }
+cabin-publish = { package = "cabinpkg-publish", git = "https://github.com/cabinpkg/cabin", rev = "9d6f2929da97bc24edd712131998f4add69bf1a4" }
 clap = { version = "4", features = ["derive", "env"] }
 etcetera = "0.11"
 semver = "1"
@@ -32,6 +32,8 @@ tempfile = "3"
 
 [dev-dependencies]
 assert_fs = "1"
+# The download error a test builds, from the commit pinned above.
+cabin-index-http = { package = "cabinpkg-index-http", git = "https://github.com/cabinpkg/cabin", rev = "9d6f2929da97bc24edd712131998f4add69bf1a4" }
 flate2 = "1"
 sha2 = "0.11"
 tar = "0.4"
