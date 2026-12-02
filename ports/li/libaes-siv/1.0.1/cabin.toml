@@ -1,0 +1,44 @@
+[package.upstream]
+# The sources declare 1.0.1 (aes_siv.h:10-12, CMakeLists.txt:37), which
+# upstream never tagged; this is the commit of its master that declares it.
+url = "https://github.com/dfoxfranke/libaes_siv/archive/9681279cfaa6e6399bb7ca3afbbc27fc2e19df4b.tar.gz"
+checksum = "sha256:1916a428dff480e06b09dc0fb1c9d849c048f838dc9b8d141452233b508f6bb1"
+format = "tar.gz"
+strip-prefix = "libaes_siv-9681279cfaa6e6399bb7ca3afbbc27fc2e19df4b"
+# aes_siv.c includes "config.h" (:8), which CMakeLists.txt:31 generates from
+# config.h.in.  The patch adds one without definitions under cabin/, outside
+# the include directory consumers get.
+patches = ["patches/0001-add-a-config-h-without-definitions.patch"]
+
+[package]
+name = "cabin-ports/libaes-siv"
+version = "1.0.1"
+license = "Apache-2.0"
+include = ["COPYING", "README.md", "aes_siv.c", "aes_siv.h", "cabin/config.h", "patches"]
+
+[dependencies]
+"cabin-ports/openssl" = "=4.1.0"
+
+# Requests the openssl port's own build of OpenSSL in place of the system's,
+# which that port does not offer on Windows.
+[features]
+vendored-openssl = ["cabin-ports/openssl/vendored"]
+
+[profile]
+include-dirs = ["cabin"]
+
+# The library aes_siv_static is (CMakeLists.txt:39-43).  Upstream installs
+# only aes_siv.h (CMakeLists.txt:68), the one header in the package root.
+# Not ported: the shared library, demo, bench, runtests, and man pages.
+# Upstream builds C99 (CMakeLists.txt:3); C11 is the oldest standard Cabin
+# can request from MSVC.
+[target.aes_siv]
+type = "library"
+links = "aes_siv"
+sources = ["aes_siv.c"]
+include-dirs = ["."]
+c-standard = "c11"
+# README.md:64 requires only an ISO C89 compiler; aes_siv.h includes no
+# OpenSSL header.
+interface-c-standard = "c89"
+deps = ["cabin-ports/openssl:crypto"]
