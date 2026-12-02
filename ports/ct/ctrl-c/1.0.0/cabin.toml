@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/evgenykislov/ctrl-c/archive/refs/tags/v1.0.0.tar.gz"
+checksum = "sha256:9f63ff2e02ac62a19e30208af746d5a2655ecf040773b6c7d1e27e85be45ee1a"
+format = "tar.gz"
+strip-prefix = "ctrl-c-1.0.0"
+
+[package]
+name = "cabin-ports/ctrl-c"
+version = "1.0.0"
+license = "MIT"
+include = ["LICENSE", "README.md", "README_rus.md", "src"]
+
+# Not ported: test/, upstream's sample.  Upstream builds no library: its README
+# tells users to copy src/ctrl-c.h and src/ctrl-c.cpp into their project.
+[target.ctrl-c]
+type = "library"
+sources = ["src/ctrl-c.cpp"]
+include-dirs = ["src"]
+# C++11 is upstream's stated standard (README.md:3); c++14 is the oldest
+# standard Cabin passes cl.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "ctrl-c"
