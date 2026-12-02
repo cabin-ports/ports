@@ -1,0 +1,48 @@
+[package.upstream]
+url = "https://github.com/SamuelMarks/c-str-span/archive/refs/tags/0.0.3.tar.gz"
+checksum = "sha256:58ce74258a74efc79658a6bd118f7713e3884cf720e9a7b237cc3749541a8944"
+format = "tar.gz"
+strip-prefix = "c-str-span-0.0.3"
+# c_str_span/*.h include c_str_span_export.h, which CMake's
+# generate_export_header writes (c_str_span/CMakeLists.txt:73-80).  The patch
+# adds it as CMake writes it for the static library, wrapped in extern "C" as
+# upstream wraps it, with C_STR_SPAN_EXPORT and C_STR_SPAN_NO_EXPORT empty
+# under C_STR_SPAN_STATIC_DEFINE and the value it writes for Windows
+# (C_STR_SPAN_DEPRECATED, which nothing uses) left to the preprocessor.  It also
+# adds c_str_spanConfig.h, which upstream installs (CMakeLists.txt:144-147,
+# :175) from cmake/config.h.in with the 0.0.3 version values filled in.
+patches = ["patches/0001-add-the-generated-export-header.patch"]
+
+[package]
+name = "cabin-ports/c-str-span"
+version = "0.0.3"
+# LICENSE-MIT is the MIT text; the sources carry the same term (Microsoft
+# Corporation's and Samuel Marks's copyrights).
+license = "MIT"
+include = ["LICENSE-MIT", "c_str_span", "patches"]
+c-standard = "c11"
+
+# The static library; upstream's C_STR_SPAN_STATIC_DEFINE is PUBLIC for a
+# static build (c_str_span/CMakeLists.txt:32-34).  The headers install flat,
+# so consumers include <c_str_span.h>.  Precondition checking stays on,
+# upstream's default (CMakeLists.txt:76).
+# Not reproduced: the CMake and amalgamation builds, tests/ and reports/.
+[target.c_str_span]
+type = "library"
+sources = [
+  "c_str_span/c_str_span.c",
+  "c_str_span/c_str_span_precondition.c",
+  "c_str_span/c_str_span_printf.c",
+]
+include-dirs = ["c_str_span"]
+defines = ["C_STR_SPAN_STATIC_DEFINE"]
+interface-defines = ["C_STR_SPAN_STATIC_DEFINE"]
+# Upstream builds as C90 (CMakeLists.txt:90), but this library builds as C11
+# (cl's floor).  Below C99 c_str_span_stdbool.h:47 makes bool a size_t, which
+# disagrees with the library's _Bool return of az_span_is_content_equal_ignoring_case.
+interface-c-standard = "c99"
+links = "c_str_span"
+
+# Upstream links libm when found (c_str_span/CMakeLists.txt:36-39).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]

@@ -1,0 +1,70 @@
+--- /dev/null
++++ b/c_str_span/c_str_span_export.h
+@@ -0,0 +1,55 @@
++#ifdef __cplusplus
++extern "C" {
++#endif /* __cplusplus */
++
++#ifndef C_STR_SPAN_EXPORT_H
++#define C_STR_SPAN_EXPORT_H
++
++#ifdef C_STR_SPAN_STATIC_DEFINE
++#  define C_STR_SPAN_EXPORT
++#  define C_STR_SPAN_NO_EXPORT
++#else
++#  ifndef C_STR_SPAN_EXPORT
++#    ifdef c_str_span_EXPORTS
++        /* We are building this library */
++#      define C_STR_SPAN_EXPORT 
++#    else
++        /* We are using this library */
++#      define C_STR_SPAN_EXPORT 
++#    endif
++#  endif
++
++#  ifndef C_STR_SPAN_NO_EXPORT
++#    define C_STR_SPAN_NO_EXPORT 
++#  endif
++#endif
++
++/* CMake writes __declspec(deprecated) where WIN32 is set. */
++#ifndef C_STR_SPAN_DEPRECATED
++#  ifdef _WIN32
++#    define C_STR_SPAN_DEPRECATED __declspec(deprecated)
++#  else
++#    define C_STR_SPAN_DEPRECATED __attribute__ ((__deprecated__))
++#  endif
++#endif
++
++#ifndef C_STR_SPAN_DEPRECATED_EXPORT
++#  define C_STR_SPAN_DEPRECATED_EXPORT C_STR_SPAN_EXPORT C_STR_SPAN_DEPRECATED
++#endif
++
++#ifndef C_STR_SPAN_DEPRECATED_NO_EXPORT
++#  define C_STR_SPAN_DEPRECATED_NO_EXPORT C_STR_SPAN_NO_EXPORT C_STR_SPAN_DEPRECATED
++#endif
++
++/* NOLINTNEXTLINE(readability-avoid-unconditional-preprocessor-if) */
++#if 0 /* DEFINE_NO_DEPRECATED */
++#  ifndef C_STR_SPAN_NO_DEPRECATED
++#    define C_STR_SPAN_NO_DEPRECATED
++#  endif
++#endif
++
++#endif /* C_STR_SPAN_EXPORT_H */
++
++#ifdef __cplusplus
++}
++#endif /* __cplusplus */
+--- /dev/null
++++ b/c_str_span/c_str_spanConfig.h
+@@ -0,0 +1,9 @@
++#ifndef C_STR_SPAN_CONFIG_H
++#define C_STR_SPAN_CONFIG_H
++
++#define C_STR_SPAN_VERSION_MAJOR 0
++#define C_STR_SPAN_VERSION_MINOR 0
++#define C_STR_SPAN_VERSION_PATCH 3
++#define C_STR_SPAN_VERSION       "0.0.3"
++
++#endif /* !C_STR_SPAN_CONFIG_H */
