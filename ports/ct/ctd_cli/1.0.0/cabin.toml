@@ -1,0 +1,20 @@
+[package.upstream]
+url = "https://gitlab.com/slavic-demons/korgorusze/compile_time_defined_cli/-/archive/v1.0.0/compile_time_defined_cli-v1.0.0.tar.gz"
+checksum = "sha256:77f3bb4ba9d7d4813b3ca5e5d53e4f1a7a2c7d796c4f941b1b3a2b15c0182766"
+format = "tar.gz"
+strip-prefix = "compile_time_defined_cli-v1.0.0"
+
+[package]
+name = "cabin-ports/ctd_cli"
+version = "1.0.0"
+license = "MIT"
+include = ["LICENSE", "src"]
+
+[target.ctd_cli]
+type = "library"
+sources = ["src/Deserialize.cpp", "src/Parse.cpp"]
+include-dirs = ["src/include"]
+# CMakeLists.txt:4 and README.md:35 state C++20.
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "ctd_cli"
