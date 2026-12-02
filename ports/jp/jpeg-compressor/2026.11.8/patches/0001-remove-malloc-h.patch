@@ -1,0 +1,11 @@
+--- a/jpge.cpp
++++ b/jpge.cpp
+@@ -32,7 +32,7 @@
+ 
+ #include <stdlib.h>
+ #include <string.h>
+-#include <malloc.h>
++// Changed for cabin-ports on 2026-12-02: removed #include <malloc.h>, which macOS lacks (malloc comes from <stdlib.h>).
+ 
+ #define JPGE_MAX(a,b) (((a)>(b))?(a):(b))
+ #define JPGE_MIN(a,b) (((a)<(b))?(a):(b))
