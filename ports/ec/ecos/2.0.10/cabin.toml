@@ -1,0 +1,68 @@
+[package.upstream]
+url = "https://github.com/embotech/ecos/archive/refs/tags/v2.0.10.tar.gz"
+checksum = "sha256:1aa24b5782b84fa33df2987510fb8f60f5f999cc2d3a5c73cfc3eb5e5f3b46af"
+format = "tar.gz"
+strip-prefix = "ecos-2.0.10"
+
+[package]
+name = "cabin-ports/ecos"
+version = "2.0.10"
+# GPL-3.0-or-later: COPYING and the headers of src/, include/ and ecos_bb/.
+# LGPL-2.1-or-later: external/amd and external/ldl (their README.txt).
+license = "GPL-3.0-or-later AND LGPL-2.1-or-later"
+include = ["COPYING", "ecos_bb", "external", "include", "src"]
+# Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.
+c-standard = "c11"
+
+# The library of upstream's CMake build (CMakeLists.txt:42-102), built static
+# here instead of shared, with its PUBLIC definitions and include directories.
+# Not ported: the demo mains (src/runecos*.c), the tests and the MATLAB and
+# Python interfaces, and the USE_LONG=OFF variant, which the definitions fix.
+# Upstream states no interface standard; measured: ecos.h and ecos_bb.h pass
+# -std=c99 and -std=c++11 with -pedantic-errors, and fail c89 and c++98
+# (a trailing comma in an enumerator list, ecos_bb.h:89).
+[target.ecos]
+type = "library"
+sources = [
+  "external/amd/src/amd_1.c",
+  "external/amd/src/amd_2.c",
+  "external/amd/src/amd_aat.c",
+  "external/amd/src/amd_control.c",
+  "external/amd/src/amd_defaults.c",
+  "external/amd/src/amd_dump.c",
+  "external/amd/src/amd_global.c",
+  "external/amd/src/amd_info.c",
+  "external/amd/src/amd_order.c",
+  "external/amd/src/amd_post_tree.c",
+  "external/amd/src/amd_postorder.c",
+  "external/amd/src/amd_preprocess.c",
+  "external/amd/src/amd_valid.c",
+  "external/ldl/src/ldl.c",
+  "src/cone.c",
+  "src/ctrlc.c",
+  "src/ecos.c",
+  "src/equil.c",
+  "src/expcone.c",
+  "src/kkt.c",
+  "src/preproc.c",
+  "src/spla.c",
+  "src/splamm.c",
+  "src/timer.c",
+  "src/wright_omega.c",
+  "ecos_bb/ecos_bb.c",
+  "ecos_bb/ecos_bb_preproc.c",
+]
+include-dirs = [
+  "include",
+  "external/amd/include",
+  "external/ldl/include",
+  "external/SuiteSparse_config",
+]
+defines = ["CTRLC=1", "LDL_LONG", "DLONG"]
+interface-defines = ["CTRLC=1", "LDL_LONG", "DLONG"]
+links = "ecos"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
