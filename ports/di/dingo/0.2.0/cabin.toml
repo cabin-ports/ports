@@ -1,0 +1,17 @@
+[package.upstream]
+url = "https://github.com/romanpauk/dingo/archive/refs/tags/v0.2.0.tar.gz"
+checksum = "sha256:a39bd3a3dd75ed0e845b5ca04cd02388e6b8d87702deaf246232bbec401b130d"
+format = "tar.gz"
+strip-prefix = "dingo-0.2.0"
+
+[package]
+name = "cabin-ports/dingo"
+version = "0.2.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# C++17 is upstream's floor (README.md "Tested with", CMakeLists.txt development mode).
+[target.dingo]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
