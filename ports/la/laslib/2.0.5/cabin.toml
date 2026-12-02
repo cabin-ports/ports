@@ -1,0 +1,240 @@
+[package.upstream]
+url = "https://github.com/LAStools/LAStools/archive/refs/tags/v2.0.5.tar.gz"
+checksum = "sha256:3d66320076faed754c2b0bf353a00c5ba8c11d78a9cc4903289ca99a9cb308fe"
+format = "tar.gz"
+strip-prefix = "LAStools-2.0.5"
+
+[package]
+name = "cabin-ports/laslib"
+version = "2.0.5"
+# LASlib's file headers grant the GNU Lesser General Licence without a version
+# (LASlib/inc/lasreader.hpp:19-21), and COPYING.txt is the LGPL version 2.1,
+# whose section 13 lets the recipient choose any version ever published when
+# the Library names none.
+# BSD-2-Clause is Amir Said and William A. Pearlman's notice in
+# LASzip/src/arithmeticdecoder.cpp and arithmeticencoder.cpp; LicenseRef-FastAC
+# is their 2004 notice in LASzip/src/arithmeticmodel.cpp, which permits copying
+# and redistributing the code provided that its warning and copyright notices
+# are not removed or altered.
+# LASlib/src/fopen_compressed.cpp:27 credits Stefan Gumhold's SIGGRAPH
+# submission hack for the compressed-file opener; its copyright significance is
+# uncertain.
+# LASzip/src/laspoint.hpp:889, :926, :964 and :994 credit axonflux.com for the
+# RGB, HSL and HSV conversions; their copyright significance is uncertain.
+# LASlib/inc/lascopc.hpp:73 credits PDAL for EPTKeyHasher's hash; its copyright
+# significance is uncertain.
+license = "LGPL-2.1-or-later AND Apache-2.0 AND BSD-2-Clause AND LicenseRef-FastAC"
+# The headers are those upstream installs (LASlib/src/CMakeLists.txt:67-71,
+# :108) except LASzip/src/endian.hpp, which nothing includes.
+include = [
+  "COPYING.txt",
+  "LICENSE.txt",
+  "README.md",
+  "CHANGES.txt",
+  "LASzip/AUTHORS.txt",
+  "LASzip/COPYING.txt",
+  "LASlib/inc/lascopc.hpp",
+  "LASlib/inc/lasdefinitions.hpp",
+  "LASlib/inc/lasfilter.hpp",
+  "LASlib/inc/lasignore.hpp",
+  "LASlib/inc/laskdtree.hpp",
+  "LASlib/inc/lasprogress.hpp",
+  "LASlib/inc/lasreader.hpp",
+  "LASlib/inc/lasreader_asc.hpp",
+  "LASlib/inc/lasreader_bil.hpp",
+  "LASlib/inc/lasreader_bin.hpp",
+  "LASlib/inc/lasreader_dtm.hpp",
+  "LASlib/inc/lasreader_las.hpp",
+  "LASlib/inc/lasreader_ply.hpp",
+  "LASlib/inc/lasreader_qfit.hpp",
+  "LASlib/inc/lasreader_shp.hpp",
+  "LASlib/inc/lasreader_txt.hpp",
+  "LASlib/inc/lasreaderbuffered.hpp",
+  "LASlib/inc/lasreadermerged.hpp",
+  "LASlib/inc/lasreaderpipeon.hpp",
+  "LASlib/inc/lasreaderstored.hpp",
+  "LASlib/inc/lastransform.hpp",
+  "LASlib/inc/lasutility.hpp",
+  "LASlib/inc/lasvlr.hpp",
+  "LASlib/inc/lasvlrpayload.hpp",
+  "LASlib/inc/laswaveform13reader.hpp",
+  "LASlib/inc/laswaveform13writer.hpp",
+  "LASlib/inc/laswriter.hpp",
+  "LASlib/inc/laswriter_bin.hpp",
+  "LASlib/inc/laswriter_las.hpp",
+  "LASlib/inc/laswriter_qfit.hpp",
+  "LASlib/inc/laswriter_txt.hpp",
+  "LASlib/inc/laswriter_wrl.hpp",
+  "LASlib/inc/laswritercompatible.hpp",
+  "LASlib/src/fopen_compressed.cpp",
+  "LASlib/src/lascopc.cpp",
+  "LASlib/src/lasfilter.cpp",
+  "LASlib/src/lasignore.cpp",
+  "LASlib/src/laskdtree.cpp",
+  "LASlib/src/lasreader.cpp",
+  "LASlib/src/lasreader_asc.cpp",
+  "LASlib/src/lasreader_bil.cpp",
+  "LASlib/src/lasreader_bin.cpp",
+  "LASlib/src/lasreader_dtm.cpp",
+  "LASlib/src/lasreader_las.cpp",
+  "LASlib/src/lasreader_ply.cpp",
+  "LASlib/src/lasreader_qfit.cpp",
+  "LASlib/src/lasreader_shp.cpp",
+  "LASlib/src/lasreader_txt.cpp",
+  "LASlib/src/lasreaderbuffered.cpp",
+  "LASlib/src/lasreadermerged.cpp",
+  "LASlib/src/lasreaderpipeon.cpp",
+  "LASlib/src/lasreaderstored.cpp",
+  "LASlib/src/lastransform.cpp",
+  "LASlib/src/lasutility.cpp",
+  "LASlib/src/laswaveform13reader.cpp",
+  "LASlib/src/laswaveform13writer.cpp",
+  "LASlib/src/laswriter.cpp",
+  "LASlib/src/laswriter_bin.cpp",
+  "LASlib/src/laswriter_las.cpp",
+  "LASlib/src/laswriter_qfit.cpp",
+  "LASlib/src/laswriter_txt.cpp",
+  "LASlib/src/laswriter_wrl.cpp",
+  "LASlib/src/laswritercompatible.cpp",
+  "LASzip/include/laszip/laszip_api_version.h",
+  "LASzip/include/laszip/laszip_common.h",
+  "LASzip/src/arithmeticdecoder.cpp",
+  "LASzip/src/arithmeticdecoder.hpp",
+  "LASzip/src/arithmeticencoder.cpp",
+  "LASzip/src/arithmeticencoder.hpp",
+  "LASzip/src/arithmeticmodel.cpp",
+  "LASzip/src/arithmeticmodel.hpp",
+  "LASzip/src/bytestreamin.hpp",
+  "LASzip/src/bytestreamin_array.hpp",
+  "LASzip/src/bytestreamin_file.hpp",
+  "LASzip/src/bytestreamin_istream.hpp",
+  "LASzip/src/bytestreaminout.hpp",
+  "LASzip/src/bytestreaminout_file.hpp",
+  "LASzip/src/bytestreamout.hpp",
+  "LASzip/src/bytestreamout_array.hpp",
+  "LASzip/src/bytestreamout_file.hpp",
+  "LASzip/src/bytestreamout_nil.hpp",
+  "LASzip/src/bytestreamout_ostream.hpp",
+  "LASzip/src/integercompressor.cpp",
+  "LASzip/src/integercompressor.hpp",
+  "LASzip/src/lasattributer.hpp",
+  "LASzip/src/lasindex.cpp",
+  "LASzip/src/lasindex.hpp",
+  "LASzip/src/lasinterval.cpp",
+  "LASzip/src/lasinterval.hpp",
+  "LASzip/src/lasmessage.cpp",
+  "LASzip/src/lasmessage.hpp",
+  "LASzip/src/laspoint.hpp",
+  "LASzip/src/lasquadtree.cpp",
+  "LASzip/src/lasquadtree.hpp",
+  "LASzip/src/lasquantizer.hpp",
+  "LASzip/src/lasreaditem.hpp",
+  "LASzip/src/lasreaditemcompressed_v1.cpp",
+  "LASzip/src/lasreaditemcompressed_v1.hpp",
+  "LASzip/src/lasreaditemcompressed_v2.cpp",
+  "LASzip/src/lasreaditemcompressed_v2.hpp",
+  "LASzip/src/lasreaditemcompressed_v3.cpp",
+  "LASzip/src/lasreaditemcompressed_v3.hpp",
+  "LASzip/src/lasreaditemcompressed_v4.cpp",
+  "LASzip/src/lasreaditemcompressed_v4.hpp",
+  "LASzip/src/lasreaditemraw.hpp",
+  "LASzip/src/lasreadpoint.cpp",
+  "LASzip/src/lasreadpoint.hpp",
+  "LASzip/src/lasunzipper.hpp",
+  "LASzip/src/laswriteitem.hpp",
+  "LASzip/src/laswriteitemcompressed_v1.cpp",
+  "LASzip/src/laswriteitemcompressed_v1.hpp",
+  "LASzip/src/laswriteitemcompressed_v2.cpp",
+  "LASzip/src/laswriteitemcompressed_v2.hpp",
+  "LASzip/src/laswriteitemcompressed_v3.cpp",
+  "LASzip/src/laswriteitemcompressed_v3.hpp",
+  "LASzip/src/laswriteitemcompressed_v4.cpp",
+  "LASzip/src/laswriteitemcompressed_v4.hpp",
+  "LASzip/src/laswriteitemraw.hpp",
+  "LASzip/src/laswritepoint.cpp",
+  "LASzip/src/laswritepoint.hpp",
+  "LASzip/src/laszip.cpp",
+  "LASzip/src/laszip.hpp",
+  "LASzip/src/laszip_common_v1.hpp",
+  "LASzip/src/laszip_common_v2.hpp",
+  "LASzip/src/laszip_common_v3.hpp",
+  "LASzip/src/laszip_decompress_selective_v3.hpp",
+  "LASzip/src/laszipper.hpp",
+  "LASzip/src/mydefs.cpp",
+  "LASzip/src/mydefs.hpp",
+]
+
+# Upstream's stated standard (CMakeLists.txt:3, LASlib/src/CMakeLists.txt:75).
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+
+# LASlib/src/CMakeLists.txt:73 builds the library from LAS_SRC and LAZ_SRC
+# (:7-65), so it compiles its own copy of LASzip; upstream has no option for an
+# external one.  Not ported: the shared library (BUILD_SHARED_LIBS,
+# CMakeLists.txt:20) and the LAStools programs (:26-29).  Not reproduced:
+# position-independent code (LASlib/src/CMakeLists.txt:74; Cabin drops a
+# dependency's raw compiler flags), so the archive is not built for linking
+# into a shared object.
+[target.LASlib]
+type = "library"
+sources = [
+  "LASlib/src/lasreader.cpp",
+  "LASlib/src/lasignore.cpp",
+  "LASlib/src/laswriter.cpp",
+  "LASlib/src/lasreader_las.cpp",
+  "LASlib/src/lasreader_bin.cpp",
+  "LASlib/src/lasreader_shp.cpp",
+  "LASlib/src/lasreader_asc.cpp",
+  "LASlib/src/lasreader_bil.cpp",
+  "LASlib/src/lasreader_dtm.cpp",
+  "LASlib/src/lasreader_ply.cpp",
+  "LASlib/src/lasreader_qfit.cpp",
+  "LASlib/src/lasreader_txt.cpp",
+  "LASlib/src/lasreadermerged.cpp",
+  "LASlib/src/lasreaderbuffered.cpp",
+  "LASlib/src/lasreaderstored.cpp",
+  "LASlib/src/lasreaderpipeon.cpp",
+  "LASlib/src/laswriter_las.cpp",
+  "LASlib/src/laswriter_bin.cpp",
+  "LASlib/src/laswriter_qfit.cpp",
+  "LASlib/src/laswriter_wrl.cpp",
+  "LASlib/src/laswriter_txt.cpp",
+  "LASlib/src/laswritercompatible.cpp",
+  "LASlib/src/laswaveform13reader.cpp",
+  "LASlib/src/laswaveform13writer.cpp",
+  "LASlib/src/lasutility.cpp",
+  "LASlib/src/lasfilter.cpp",
+  "LASlib/src/lastransform.cpp",
+  "LASlib/src/laskdtree.cpp",
+  "LASlib/src/lascopc.cpp",
+  "LASlib/src/fopen_compressed.cpp",
+  "LASzip/src/lasreadpoint.cpp",
+  "LASzip/src/lasreaditemcompressed_v1.cpp",
+  "LASzip/src/lasreaditemcompressed_v2.cpp",
+  "LASzip/src/lasreaditemcompressed_v3.cpp",
+  "LASzip/src/lasreaditemcompressed_v4.cpp",
+  "LASzip/src/laswritepoint.cpp",
+  "LASzip/src/laswriteitemcompressed_v1.cpp",
+  "LASzip/src/laswriteitemcompressed_v2.cpp",
+  "LASzip/src/laswriteitemcompressed_v3.cpp",
+  "LASzip/src/laswriteitemcompressed_v4.cpp",
+  "LASzip/src/integercompressor.cpp",
+  "LASzip/src/arithmeticdecoder.cpp",
+  "LASzip/src/arithmeticencoder.cpp",
+  "LASzip/src/arithmeticmodel.cpp",
+  "LASzip/src/lasindex.cpp",
+  "LASzip/src/lasquadtree.cpp",
+  "LASzip/src/lasinterval.cpp",
+  "LASzip/src/laszip.cpp",
+  "LASzip/src/mydefs.cpp",
+  "LASzip/src/lasmessage.cpp",
+]
+include-dirs = ["LASlib/inc", "LASzip/src", "LASzip/include/laszip"]
+# LASlib/src/CMakeLists.txt:5.
+defines = ["NDEBUG", "UNORDERED", "HAVE_UNORDERED_MAP"]
+links = "LASlib"
+
+# CMakeLists.txt:16-17.
+[target.'cfg(any(cxx = "msvc", cxx = "clang-cl"))'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
