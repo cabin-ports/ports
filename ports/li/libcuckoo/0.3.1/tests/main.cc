@@ -64,23 +64,27 @@ void test_basic() {
 }
 
 void test_concurrent() {
-  // A small table, so the writers also race through resizes.
-  libcuckoo::cuckoohash_map<int, long> counts(16);
+  // Writers race through an automatic resize.  The table starts at 2^16
+  // buckets, where its lock array has its final size: 0.3.1 can crash when
+  // concurrent writers grow a smaller table (fixed upstream in 91b9c2d).
+  libcuckoo::cuckoohash_map<int, long> counts(std::size_t{1} << 18);
+  const std::size_t buckets = counts.bucket_count();
   std::vector<std::thread> workers;
   for (int t = 0; t < 4; ++t)
     workers.emplace_back([&counts, t] {
-      for (int i = 0; i < 5000; ++i) {
-        counts.insert(t * 5000 + i, static_cast<long>(i));
+      for (int i = 0; i < 70000; ++i) {
+        counts.insert(t * 70000 + i, static_cast<long>(i));
         counts.upsert(-(i % 10) - 1, [](long& v) { ++v; }, 1L);
       }
     });
   for (auto& w : workers) w.join();
 
-  CHECK(counts.size() == 20010);
+  CHECK(buckets == 65536 && counts.bucket_count() > buckets);
+  CHECK(counts.size() == 280010);
   long shared = 0;
   for (int k = 1; k <= 10; ++k) shared += counts.find(-k);
-  CHECK(shared == 20000 && counts.find(-3) == 2000);
-  CHECK(counts.find(19999) == 4999 && counts.find(0) == 0);
+  CHECK(shared == 280000 && counts.find(-3) == 28000);
+  CHECK(counts.find(279999) == 69999 && counts.find(0) == 0);
 }
 
 void test_resize() {
