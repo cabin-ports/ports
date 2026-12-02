@@ -7,10 +7,10 @@ strip-prefix = "flecs-4.2.0"
 [package]
 name = "cabin-ports/flecs"
 version = "4.2.0"
-# include/flecs/addons/cpp/utils/function_traits.hpp:5 credits Stack Overflow q/27024238 for the function traits; its copyright significance is uncertain.
+# CC-BY-SA-3.0: Stack Overflow answer 27024665 adapted in include/flecs/addons/cpp/utils/function_traits.hpp.
 # include/flecs/addons/cpp/utils/utils.hpp:28 credits foonathan.net for FLECS_MOV and FLECS_FWD; its copyright significance is uncertain.
 # src/addons/http/http.c:248 credits Stack Overflow q/10156409 for http_hex_2_int; its copyright significance is uncertain.
-license = "MIT AND BSD-2-Clause AND Unlicense"
+license = "MIT AND BSD-2-Clause AND Unlicense AND CC-BY-SA-3.0"
 include = ["LICENSE", "include", "src"]
 
 # Upstream builds C99 (cmake/target_default_compile_options.cmake:13); C11 is
