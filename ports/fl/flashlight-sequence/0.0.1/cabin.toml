@@ -12,7 +12,13 @@ strip-prefix = "sequence-0.0.1"
 name = "cabin-ports/flashlight-sequence"
 version = "0.0.1"
 license = "MIT AND Apache-2.0"
-include = ["LICENSE", "flashlight"]
+include = [
+  "LICENSE",
+  "flashlight/lib/sequence/Defines.h",
+  "flashlight/lib/sequence/criterion/Defines.h",
+  "flashlight/lib/sequence/criterion/Workspace.h",
+  "flashlight/lib/sequence/criterion/cpu",
+]
 
 # The five CPU sources of criterion/CMakeLists.txt:8-16.  Not ported: the
 # Python bindings, the CUDA kernels and the OpenMP option, all off by default.
