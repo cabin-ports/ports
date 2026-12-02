@@ -1,0 +1,113 @@
+[package.upstream]
+url = "https://github.com/hyperrealm/libconfig/archive/refs/tags/v1.8.3.tar.gz"
+checksum = "sha256:683f723d647befcdb36e1a4a61a83ae8c89dc7959ca872a7407b6c8152104162"
+format = "tar.gz"
+strip-prefix = "libconfig-1.8.3"
+
+# lib/CMakeLists.txt:80-85 and 178-183 install these as PUBLIC_HEADERs into
+# include/, which the library's own lib/ headers stay out of.
+[[package.upstream.copy]]
+from = "lib/libconfig.h"
+to = "include/libconfig.h"
+
+[[package.upstream.copy]]
+from = "lib/libconfig.h++"
+to = "include/libconfig.h++"
+
+[[package.upstream.copy]]
+from = "lib/libconfig.hh"
+to = "include/libconfig.hh"
+
+[package]
+name = "cabin-ports/libconfig"
+version = "1.8.3"
+# LGPL-2.1-or-later: LICENSE and the headers of every other source.  The
+# Bison-generated lib/grammar.c and lib/grammar.h carry the GPL-3.0-or-later
+# with the Bison exception.
+license = "LGPL-2.1-or-later AND GPL-3.0-or-later WITH Bison-exception-2.2"
+include = [
+  "AUTHORS",
+  "COPYING.LIB",
+  "LICENSE",
+  "README.md",
+  "include",
+  "lib/grammar.c",
+  "lib/grammar.h",
+  "lib/grammar.y",
+  "lib/libconfig.c",
+  "lib/libconfig.h",
+  "lib/libconfig.h++",
+  "lib/libconfig.hh",
+  "lib/libconfigcpp.c++",
+  "lib/libconfigcpp.cc",
+  "lib/parsectx.h",
+  "lib/scanctx.c",
+  "lib/scanctx.h",
+  "lib/scanner.c",
+  "lib/scanner.h",
+  "lib/scanner.l",
+  "lib/strbuf.c",
+  "lib/strbuf.h",
+  "lib/strvec.c",
+  "lib/strvec.h",
+  "lib/util.c",
+  "lib/util.h",
+  "lib/wincompat.c",
+  "lib/wincompat.h",
+]
+# Upstream builds C99 (CMakeLists.txt:29-30); C11 is the oldest standard Cabin
+# can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# Upstream states no C++ standard; <cstdint> (lib/libconfigcpp.c++:32) makes
+# C++11 the interface floor.  C++14 is the oldest standard Cabin can request
+# from MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# lib/CMakeLists.txt:104-139 finds these with check_symbol_exists; they hold on
+# every Unix libc Cabin targets.  Upstream builds with GNU extensions
+# (CMakeLists.txt:29-30, configure.ac:17-18); _GNU_SOURCE restores the POSIX
+# declarations (locale_t, newlocale, fileno, strdup) that strict -std=c11 hides.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_USELOCALE", "HAVE_NEWLOCALE", "HAVE_FREELOCALE", "_GNU_SOURCE"]
+
+# lib/CMakeLists.txt:141-154.
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_DEPRECATE", "YY_NO_UNISTD_H", "YY_USE_CONST"]
+
+# PathIsRelativeA (lib/wincompat.h:121-123); lib/CMakeLists.txt:156-160.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["shlwapi"]
+
+# Not built: the optional LIBCONFIG_ASSERTS null-pointer assertions
+# (--enable-asserts, off by default upstream), examples, docs, tests and fuzzers.
+[target.config]
+type = "library"
+sources = [
+  "lib/grammar.c",
+  "lib/libconfig.c",
+  "lib/scanctx.c",
+  "lib/scanner.c",
+  "lib/strbuf.c",
+  "lib/strvec.c",
+  "lib/util.c",
+  "lib/wincompat.c",
+]
+include-dirs = ["include"]
+# The static build (lib/CMakeLists.txt:93-100); the headers declare the API
+# dllimport on Windows without these.
+defines = ["LIBCONFIG_STATIC"]
+interface-defines = ["LIBCONFIG_STATIC"]
+links = "config"
+
+# Upstream's config++ also recompiles the C sources (libsrc_cpp); depending on
+# config keeps one copy of them when a consumer links both.
+[target.configxx]
+type = "library"
+sources = ["lib/libconfigcpp.cc"]
+include-dirs = ["include"]
+defines = ["LIBCONFIG_STATIC", "LIBCONFIGXX_STATIC"]
+interface-defines = ["LIBCONFIG_STATIC", "LIBCONFIGXX_STATIC"]
+links = "config++"
+deps = [{ name = "config", public = true }]
