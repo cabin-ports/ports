@@ -1,0 +1,70 @@
+[package.upstream]
+url = "https://github.com/lsalzman/enet/archive/refs/tags/v1.3.18.tar.gz"
+checksum = "sha256:28603c895f9ed24a846478180ee72c7376b39b4bb1287b73877e5eae7d96b0dd"
+format = "tar.gz"
+strip-prefix = "enet-1.3.18"
+
+[package]
+name = "cabin-ports/enet"
+version = "1.3.18"
+# host.c:167-171 credits Tommy Ettinger's Mulberry32 (CC0-1.0) for
+# enet_host_random; its copyright significance is uncertain.
+license = "MIT"
+include = [
+  "LICENSE",
+  "callbacks.c",
+  "compress.c",
+  "host.c",
+  "include",
+  "list.c",
+  "packet.c",
+  "peer.c",
+  "protocol.c",
+  "unix.c",
+  "win32.c",
+]
+
+[target.enet]
+type = "library"
+sources = [
+  "callbacks.c",
+  "compress.c",
+  "host.c",
+  "list.c",
+  "packet.c",
+  "peer.c",
+  "protocol.c",
+  "unix.c",
+  "win32.c",
+]
+include-dirs = ["include"]
+# Upstream states no C standard; C11 is the oldest Cabin can lower for
+# MSVC.  The headers compile as C89 and C++98 (measured with
+# -pedantic-errors).
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "enet"
+
+# CMakeLists.txt:9-56 defines HAS_<check>=1 for each configure check that
+# passes, and only unix.c reads them.  These are the checks' results on
+# glibc and macOS, except that macOS lacks the gethostbyname_r and
+# gethostbyaddr_r the Linux table adds.  On Apple, unix.c:21-46 itself
+# defines the same set and undefines HAS_POLL.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAS_FCNTL=1",
+  "HAS_GETADDRINFO=1",
+  "HAS_GETNAMEINFO=1",
+  "HAS_INET_NTOP=1",
+  "HAS_INET_PTON=1",
+  "HAS_MSGHDR_FLAGS=1",
+  "HAS_POLL=1",
+  "HAS_SOCKLEN_T=1",
+]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAS_GETHOSTBYADDR_R=1", "HAS_GETHOSTBYNAME_R=1"]
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["winmm", "ws2_32"]
