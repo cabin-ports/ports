@@ -134,6 +134,10 @@ c-standard = "c11"
 # The consumer tests compile as C89 and as C++98 with -pedantic-errors and
 # the headers as system headers (measured).
 interface-c-standard = "c89"
+# In strict C, glibc declares u_char, u_short and u_int, which the public
+# headers use, only under _DEFAULT_SOURCE (measured: check-linux, intf.h:20
+# "unknown type name 'u_int'").
+interface-defines = ["_DEFAULT_SOURCE"]
 links = "dnet"
 
 [target.'cfg(os = "linux")'.sources]
@@ -182,9 +186,13 @@ include-dirs = ["cabin"]
 # The results of upstream's checks on current glibc (2.38 or later) and musl
 # that the sources read; /proc is Linux's, as CMakeLists.txt:93-99 detects.
 # Not reproduced: the strlcat.c and strlcpy.c fallbacks upstream compiles
-# for glibc before 2.38, which lacks those functions.
+# for glibc before 2.38, which lacks those functions.  _DEFAULT_SOURCE, which
+# upstream's builds get from the compiler's default GNU dialect, declares
+# the BSD types and interfaces the sources use (measured: check-linux,
+# addr-util.c:115 "'u_char' undeclared").
 [target.'cfg(os = "linux")'.profile]
 defines = [
+  "_DEFAULT_SOURCE",
   "HAVE_ARPREQ_ARP_DEV",
   "HAVE_LINUX_PROCFS",
   "HAVE_NET_IF_H",
