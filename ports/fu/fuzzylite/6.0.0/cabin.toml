@@ -1,0 +1,136 @@
+[package.upstream]
+url = "https://github.com/fuzzylite/fuzzylite/archive/refs/tags/v6.0.tar.gz"
+checksum = "sha256:7e9f56deb9baf063de2232bfd8285f57ddccb651dae842fe3f587d0ac65ecdb0"
+format = "tar.gz"
+strip-prefix = "fuzzylite-6.0"
+
+# Upstream's version is 6.0 (fuzzylite/CMakeLists.txt:176, :183).
+[package]
+name = "cabin-ports/fuzzylite"
+version = "6.0.0"
+license = "GPL-3.0-only"
+include = ["COPYING", "LICENSE", "LICENSE.FuzzyLite", "fuzzylite/fl", "fuzzylite/src"]
+# Upstream builds C++11 (README.md:386, fuzzylite/CMakeLists.txt:63-66); C++14
+# is the oldest standard Cabin can lower for MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# Upstream's static library (fuzzylite/CMakeLists.txt:152-153, :167-168; OUTPUT_NAME
+# fuzzylite-static at :181) from its FL_SOURCES list without src/main.cpp, the
+# main() of its console program.  FL_BACKTRACE is on by default (:37, :45-47), and
+# its Windows backtrace needs dbghelp (:118-120).  FL_BUILD_PATH (:27), the build
+# machine's source directory trimmed from __FILE__ in messages, keeps its ""
+# default (fuzzylite/fl/fuzzylite.h:28-30).  Not ported: the shared library, the
+# console program and the tests; the FL_CPP98 and FL_USE_FLOAT options stay off, as
+# by default (:35-36).
+[target.fuzzylite-static]
+type = "library"
+sources = [
+  "fuzzylite/src/Benchmark.cpp",
+  "fuzzylite/src/Complexity.cpp",
+  "fuzzylite/src/Console.cpp",
+  "fuzzylite/src/Engine.cpp",
+  "fuzzylite/src/Exception.cpp",
+  "fuzzylite/src/activation/First.cpp",
+  "fuzzylite/src/activation/General.cpp",
+  "fuzzylite/src/activation/Highest.cpp",
+  "fuzzylite/src/activation/Last.cpp",
+  "fuzzylite/src/activation/Lowest.cpp",
+  "fuzzylite/src/activation/Proportional.cpp",
+  "fuzzylite/src/activation/Threshold.cpp",
+  "fuzzylite/src/defuzzifier/Bisector.cpp",
+  "fuzzylite/src/defuzzifier/Centroid.cpp",
+  "fuzzylite/src/defuzzifier/IntegralDefuzzifier.cpp",
+  "fuzzylite/src/defuzzifier/LargestOfMaximum.cpp",
+  "fuzzylite/src/defuzzifier/MeanOfMaximum.cpp",
+  "fuzzylite/src/defuzzifier/SmallestOfMaximum.cpp",
+  "fuzzylite/src/defuzzifier/WeightedAverage.cpp",
+  "fuzzylite/src/defuzzifier/WeightedAverageCustom.cpp",
+  "fuzzylite/src/defuzzifier/WeightedDefuzzifier.cpp",
+  "fuzzylite/src/defuzzifier/WeightedSum.cpp",
+  "fuzzylite/src/defuzzifier/WeightedSumCustom.cpp",
+  "fuzzylite/src/factory/ActivationFactory.cpp",
+  "fuzzylite/src/factory/DefuzzifierFactory.cpp",
+  "fuzzylite/src/factory/FactoryManager.cpp",
+  "fuzzylite/src/factory/FunctionFactory.cpp",
+  "fuzzylite/src/factory/HedgeFactory.cpp",
+  "fuzzylite/src/factory/SNormFactory.cpp",
+  "fuzzylite/src/factory/TNormFactory.cpp",
+  "fuzzylite/src/factory/TermFactory.cpp",
+  "fuzzylite/src/fuzzylite.cpp",
+  "fuzzylite/src/hedge/Any.cpp",
+  "fuzzylite/src/hedge/Extremely.cpp",
+  "fuzzylite/src/hedge/HedgeFunction.cpp",
+  "fuzzylite/src/hedge/Not.cpp",
+  "fuzzylite/src/hedge/Seldom.cpp",
+  "fuzzylite/src/hedge/Somewhat.cpp",
+  "fuzzylite/src/hedge/Very.cpp",
+  "fuzzylite/src/imex/CppExporter.cpp",
+  "fuzzylite/src/imex/Exporter.cpp",
+  "fuzzylite/src/imex/FclExporter.cpp",
+  "fuzzylite/src/imex/FclImporter.cpp",
+  "fuzzylite/src/imex/FisExporter.cpp",
+  "fuzzylite/src/imex/FisImporter.cpp",
+  "fuzzylite/src/imex/FldExporter.cpp",
+  "fuzzylite/src/imex/FllExporter.cpp",
+  "fuzzylite/src/imex/FllImporter.cpp",
+  "fuzzylite/src/imex/Importer.cpp",
+  "fuzzylite/src/imex/JavaExporter.cpp",
+  "fuzzylite/src/imex/RScriptExporter.cpp",
+  "fuzzylite/src/norm/s/AlgebraicSum.cpp",
+  "fuzzylite/src/norm/s/BoundedSum.cpp",
+  "fuzzylite/src/norm/s/DrasticSum.cpp",
+  "fuzzylite/src/norm/s/EinsteinSum.cpp",
+  "fuzzylite/src/norm/s/HamacherSum.cpp",
+  "fuzzylite/src/norm/s/Maximum.cpp",
+  "fuzzylite/src/norm/s/NilpotentMaximum.cpp",
+  "fuzzylite/src/norm/s/NormalizedSum.cpp",
+  "fuzzylite/src/norm/s/SNormFunction.cpp",
+  "fuzzylite/src/norm/s/UnboundedSum.cpp",
+  "fuzzylite/src/norm/t/AlgebraicProduct.cpp",
+  "fuzzylite/src/norm/t/BoundedDifference.cpp",
+  "fuzzylite/src/norm/t/DrasticProduct.cpp",
+  "fuzzylite/src/norm/t/EinsteinProduct.cpp",
+  "fuzzylite/src/norm/t/HamacherProduct.cpp",
+  "fuzzylite/src/norm/t/Minimum.cpp",
+  "fuzzylite/src/norm/t/NilpotentMinimum.cpp",
+  "fuzzylite/src/norm/t/TNormFunction.cpp",
+  "fuzzylite/src/rule/Antecedent.cpp",
+  "fuzzylite/src/rule/Consequent.cpp",
+  "fuzzylite/src/rule/Expression.cpp",
+  "fuzzylite/src/rule/Rule.cpp",
+  "fuzzylite/src/rule/RuleBlock.cpp",
+  "fuzzylite/src/term/Activated.cpp",
+  "fuzzylite/src/term/Aggregated.cpp",
+  "fuzzylite/src/term/Bell.cpp",
+  "fuzzylite/src/term/Binary.cpp",
+  "fuzzylite/src/term/Concave.cpp",
+  "fuzzylite/src/term/Constant.cpp",
+  "fuzzylite/src/term/Cosine.cpp",
+  "fuzzylite/src/term/Discrete.cpp",
+  "fuzzylite/src/term/Function.cpp",
+  "fuzzylite/src/term/Gaussian.cpp",
+  "fuzzylite/src/term/GaussianProduct.cpp",
+  "fuzzylite/src/term/Linear.cpp",
+  "fuzzylite/src/term/PiShape.cpp",
+  "fuzzylite/src/term/Ramp.cpp",
+  "fuzzylite/src/term/Rectangle.cpp",
+  "fuzzylite/src/term/SShape.cpp",
+  "fuzzylite/src/term/Sigmoid.cpp",
+  "fuzzylite/src/term/SigmoidDifference.cpp",
+  "fuzzylite/src/term/SigmoidProduct.cpp",
+  "fuzzylite/src/term/Spike.cpp",
+  "fuzzylite/src/term/Term.cpp",
+  "fuzzylite/src/term/Trapezoid.cpp",
+  "fuzzylite/src/term/Triangle.cpp",
+  "fuzzylite/src/term/ZShape.cpp",
+  "fuzzylite/src/variable/InputVariable.cpp",
+  "fuzzylite/src/variable/OutputVariable.cpp",
+  "fuzzylite/src/variable/Variable.cpp",
+]
+include-dirs = ["fuzzylite"]
+defines = ["FL_BACKTRACE"]
+links = "fuzzylite-static"
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["dbghelp"]
