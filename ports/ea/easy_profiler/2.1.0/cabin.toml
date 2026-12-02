@@ -1,0 +1,109 @@
+[package.upstream]
+url = "https://github.com/yse/easy_profiler/archive/refs/tags/v2.1.0.tar.gz"
+checksum = "sha256:fabf95d59ede9da4873aebd52ef8a762fa8578dcdbcc6d7cdd811b5a7c3367ad"
+format = "tar.gz"
+strip-prefix = "easy_profiler-2.1.0"
+
+[package]
+name = "cabin-ports/easy_profiler"
+version = "2.1.0"
+# Upstream's files are MIT OR Apache-2.0, and
+# easy_profiler_core/current_time.h:94-162 is code from google/benchmark's
+# cycleclock.h, which is Apache-2.0.
+license = "Apache-2.0"
+# Not ported: profiler_gui, the easy_profiler_converter tool, the reader/ and
+# sample/ programs, upstream's default shared library and its resources.rc
+# version resource.
+include = ["LICENSE", "LICENSE.APACHE", "LICENSE.MIT", "easy_profiler_core"]
+
+# Upstream's easy_profiler library (easy_profiler_core/CMakeLists.txt:131-187)
+# as its static build, whose PUBLIC definitions (:201-232) reach consumers with
+# a default configure's values.  C++11 is upstream's CMAKE_CXX_STANDARD
+# (CMakeLists.txt:11-12); cl has no /std:c++11, so the library builds at c++14.
+[target.easy_profiler]
+type = "library"
+links = "easy_profiler"
+sources = [
+  "easy_profiler_core/base_block_descriptor.cpp",
+  "easy_profiler_core/block.cpp",
+  "easy_profiler_core/block_descriptor.cpp",
+  "easy_profiler_core/easy_socket.cpp",
+  "easy_profiler_core/event_trace_win.cpp",
+  "easy_profiler_core/nonscoped_block.cpp",
+  "easy_profiler_core/profile_manager.cpp",
+  "easy_profiler_core/profiler.cpp",
+  "easy_profiler_core/reader.cpp",
+  "easy_profiler_core/serialized_block.cpp",
+  "easy_profiler_core/thread_storage.cpp",
+  "easy_profiler_core/writer.cpp",
+]
+include-dirs = ["easy_profiler_core/include"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+defines = [
+  "_BUILD_PROFILER=1",
+  "EASY_PROFILER_STATIC=1",
+  "EASY_PROFILER_VERSION_MAJOR=2",
+  "EASY_PROFILER_VERSION_MINOR=1",
+  "EASY_PROFILER_VERSION_PATCH=0",
+  "EASY_DEFAULT_PORT=28077",
+  "BUILD_WITH_EASY_PROFILER=1",
+  "EASY_CHRONO_STEADY_CLOCK=0",
+  "EASY_CHRONO_HIGHRES_CLOCK=0",
+  "EASY_OPTION_START_LISTEN_ON_STARTUP=0",
+  "EASY_OPTION_MEASURE_STORAGE_EXPAND=0",
+  "EASY_OPTION_STORAGE_EXPAND_BLOCKS_ON=0",
+  "EASY_OPTION_TRUNCATE_LONG_RUNTIME_NAMES=0",
+  "EASY_OPTION_CHECK_MAX_VALUE_DATA_SIZE=0",
+  "EASY_OPTION_IMPLICIT_THREAD_REGISTRATION=1",
+  "EASY_OPTION_LOG_ENABLED=0",
+  "EASY_OPTION_PRETTY_PRINT_FUNCTIONS=0",
+  "EASY_OPTION_BUILTIN_COLORS=1",
+]
+interface-defines = [
+  "EASY_PROFILER_STATIC=1",
+  "EASY_PROFILER_VERSION_MAJOR=2",
+  "EASY_PROFILER_VERSION_MINOR=1",
+  "EASY_PROFILER_VERSION_PATCH=0",
+  "EASY_DEFAULT_PORT=28077",
+  "BUILD_WITH_EASY_PROFILER=1",
+  "EASY_CHRONO_STEADY_CLOCK=0",
+  "EASY_CHRONO_HIGHRES_CLOCK=0",
+  "EASY_OPTION_START_LISTEN_ON_STARTUP=0",
+  "EASY_OPTION_MEASURE_STORAGE_EXPAND=0",
+  "EASY_OPTION_STORAGE_EXPAND_BLOCKS_ON=0",
+  "EASY_OPTION_TRUNCATE_LONG_RUNTIME_NAMES=0",
+  "EASY_OPTION_CHECK_MAX_VALUE_DATA_SIZE=0",
+  "EASY_OPTION_IMPLICIT_THREAD_REGISTRATION=1",
+  "EASY_OPTION_LOG_ENABLED=0",
+  "EASY_OPTION_PRETTY_PRINT_FUNCTIONS=0",
+  "EASY_OPTION_BUILTIN_COLORS=1",
+]
+
+# Upstream's Windows definitions (:249) and per-platform options (:224-229).
+# The options reach only the library's own compiles here: a consumer's
+# profiler.h defaults the two Windows ones to true, the value upstream passes,
+# and no public header reads EASY_OPTION_REMOVE_EMPTY_UNGUARDED_THREADS.
+# ws2_32 and psapi are upstream's (:250); advapi32 is for event_trace_win.cpp's
+# OpenProcessToken and StartTrace, which upstream gets from CMake's default
+# Windows libraries.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "_WIN32_WINNT=0x0600",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_WINSOCK_DEPRECATED_NO_WARNINGS",
+  "EASY_OPTION_EVENT_TRACING_ENABLED=1",
+  "EASY_OPTION_LOW_PRIORITY_EVENT_TRACING=1",
+]
+link-libs = ["ws2_32", "psapi", "advapi32"]
+
+[target.'cfg(not(os = "windows"))'.profile]
+defines = ["EASY_OPTION_REMOVE_EMPTY_UNGUARDED_THREADS=0"]
+
+# Upstream's MinGW definition (:253-255).
+[target.'cfg(all(os = "windows", any(cxx = "gcc", env = "gnu")))'.profile]
+defines = ["STRSAFE_NO_DEPRECATE"]
+
+# Upstream links pthread except on Android and QNX (:242-244).
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
