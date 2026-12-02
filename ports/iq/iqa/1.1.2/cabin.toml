@@ -1,0 +1,57 @@
+[package.upstream]
+# Upstream has one commit and no tags; CHANGELOG.txt:1 declares version 1.1.2.
+url = "https://github.com/tjdistler/iqa/archive/0559a8ff2acd9746864975834d35be6892cc9801.tar.gz"
+checksum = "sha256:394e549585c10eb618c918d47961e5d4ed596c20e8c9745fad9e0829ce254c25"
+format = "tar.gz"
+strip-prefix = "iqa-0559a8ff2acd9746864975834d35be6892cc9801"
+# iqa.h is the one header upstream documents for consumers (doc/sample_code.h:46)
+# and it includes iqa_os.h; include/ also holds the private headers, so it
+# stays off consumers' include path.
+[[package.upstream.copy]]
+from = "include/iqa.h"
+to = "public/iqa.h"
+[[package.upstream.copy]]
+from = "include/iqa_os.h"
+to = "public/iqa_os.h"
+
+[package]
+name = "cabin-ports/iqa"
+version = "1.1.2"
+# BSD-3-Clause from the notice in every header; upstream ships no LICENSE file.
+license = "BSD-3-Clause"
+include = ["README.txt", "CHANGELOG.txt", "include", "public", "source"]
+
+# The sources include the private headers by bare name (Makefile:13 -I./include).
+[profile]
+include-dirs = ["include"]
+
+# Upstream's static libiqa.a (Makefile:2-10: these seven sources).
+[target.iqa]
+type = "library"
+sources = [
+  "source/convolve.c",
+  "source/decimate.c",
+  "source/math_utils.c",
+  "source/mse.c",
+  "source/ms_ssim.c",
+  "source/psnr.c",
+  "source/ssim.c",
+]
+include-dirs = ["public"]
+# Upstream's Makefile states no standard; C11 is the oldest Cabin can request from cl.
+c-standard = "c11"
+# Measured floors: a consumer including both public headers, public/ passed
+# as -isystem, builds as c89 (gcc-16, clang) and as c++98.  The headers have
+# no extern "C" guards: a C++ consumer that does not wrap its includes in
+# extern "C" fails to link (measured, undefined symbols).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "iqa"
+
+# test/Makefile:29 links the library with -lm; pow, log10 and sqrt are called.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# As upstream's iqa.vcproj:48 (PreprocessorDefinitions "WIN32;_DEBUG;_LIB").
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
