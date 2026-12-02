@@ -1,0 +1,21 @@
+[package.upstream]
+url = "https://github.com/falemagn/fameta-counter/archive/c287b2e22c0917cfaf752d149afaab527ba08923.tar.gz"
+checksum = "sha256:6729dee6ca997c772e0513ceb2d0df0fdf77493c9fe75d4731d8020484dd00a0"
+format = "tar.gz"
+strip-prefix = "fameta-counter-c287b2e22c0917cfaf752d149afaab527ba08923"
+
+# Upstream has no tags or releases: the version is the committer date
+# (2023-10-29) of master's commit c287b2e2.
+[package]
+name = "cabin-ports/fameta-counter"
+version = "2023.10.29"
+license = "Unlicense"
+include = ["LICENSE", "include"]
+
+# The README states C++11 compatibility (README.md:2).
+# Limitation (measured): in the C++11 linear lookup, current() on a counter whose Start is not 0
+# returns a wrong value (Start=100 after three next() calls: 199, not 102).
+[target.fameta-counter]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
