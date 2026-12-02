@@ -1,0 +1,52 @@
+--- a/Fastor/config/cpuid.h
++++ b/Fastor/config/cpuid.h
+@@ -35,6 +35,7 @@
+ 
+ namespace Fastor {
+ 
++#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
+ class CPUID {
+   uint32_t regs[4];
+ 
+@@ -56,6 +57,7 @@
+   const uint32_t& ECX() const {return regs[2];} // bus (reference) frequency
+   const uint32_t& EDX() const {return regs[3];}
+ };
++#endif
+ 
+ // Usage:
+ // CPUID cpuID(0);
+--- a/Fastor/util/timeit.h
++++ b/Fastor/util/timeit.h
+@@ -89,6 +89,7 @@
+ #endif
+ 
+ 
++#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
+ // Get cpu cycle count
+ #ifdef _WIN32
+ inline uint64_t rdtsc() {
+@@ -157,6 +158,7 @@
+ #else
+ inline uint64_t rdtsc_begin() { return rdtsc();}
+ inline uint64_t rdtsc_end() { return rdtsc();}
++#endif
+ #endif
+ #endif
+ 
+@@ -208,6 +210,7 @@
+ 
+ 
+ 
++#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
+ template<typename T, typename ... Params, typename ... Args>
+ inline
+ std::tuple<double,double,double> // min, mean, max times
+@@ -465,6 +468,7 @@
+ 
+     return std::make_tuple(mean_time,uint64_t(cycles/(1.0*counter)));
+ }
++#endif
+ 
+ 
+ 
