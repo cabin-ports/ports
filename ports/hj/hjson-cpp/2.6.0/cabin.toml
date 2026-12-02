@@ -1,0 +1,36 @@
+[package.upstream]
+url = "https://github.com/hjson/hjson-cpp/archive/refs/tags/2.6.tar.gz"
+checksum = "sha256:7c471c6713817b89d6c21c6cb4e3eb9748c896e95cc6eb676a6ce06838bcb6f8"
+format = "tar.gz"
+strip-prefix = "hjson-cpp-2.6"
+
+# Upstream's version is 2.6 (CMakeLists.txt:12).
+[package]
+name = "cabin-ports/hjson-cpp"
+version = "2.6.0"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+# Not ported: the StrToD and CharConv number parsers, which the CMake option
+# HJSON_NUMBER_PARSER selects (CMakeLists.txt:26); this is the default
+# StringStream parser.
+# Unmarshal(data, size) reads one byte past the input when it ends in
+# "key: #comment" (measured with AddressSanitizer; fixed after 2.6 by upstream
+# commit ffd4b234).
+[target.hjson]
+type = "library"
+links = "hjson"
+sources = [
+  "src/hjson_decode.cpp",
+  "src/hjson_encode.cpp",
+  "src/hjson_parsenumber.cpp",
+  "src/hjson_value.cpp",
+]
+# Upstream installs hjson.h into include/hjson (src/CMakeLists.txt:37) and its
+# README includes <hjson.h> (README.md:441).
+include-dirs = ["include/hjson"]
+# Upstream requires C++11 (README.md:34, src/CMakeLists.txt:26); C++14 is the
+# oldest standard Cabin can request from MSVC, so consumers still need only
+# C++11.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
