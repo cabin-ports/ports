@@ -1,0 +1,63 @@
+[package.upstream]
+url = "https://github.com/eljonny/TestCPP/archive/refs/tags/v0.3.0-beta.4.tar.gz"
+checksum = "sha256:e131a114fdf40d39b6a69f2ac56518716c6a6b8f317bb414ec0c13673cf6b211"
+format = "tar.gz"
+strip-prefix = "TestCPP-0.3.0-beta.4"
+
+# The headers in their installed layout, so consumers include
+# <TestCPP/TestCPP.h> as upstream's install and test package do.
+
+[[package.upstream.copy]]
+from = "include/TestCPP.h"
+to = "include/TestCPP/TestCPP.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPAssertions.h"
+to = "include/TestCPP/internal/TestCPPAssertions.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPCommon.h"
+to = "include/TestCPP/internal/TestCPPCommon.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPExceptions.h"
+to = "include/TestCPP/internal/TestCPPExceptions.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPTestCase.h"
+to = "include/TestCPP/internal/TestCPPTestCase.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPTestSuite.h"
+to = "include/TestCPP/internal/TestCPPTestSuite.h"
+
+[[package.upstream.copy]]
+from = "include/internal/TestCPPUtil.h"
+to = "include/TestCPP/internal/TestCPPUtil.h"
+
+[package]
+name = "cabin-ports/eljonny-testcpp"
+# Upstream's tag verbatim: it has published only pre-releases (CMakeLists.txt
+# says 1.0.0, which no tag carries).
+version = "0.3.0-beta.4"
+license = "Unlicense"
+include = ["LICENSE", "WAIVER", "include", "src"]
+# C++11 is the interface's stated standard (CMakeLists.txt, README.md); the
+# library itself is built at C++14, the oldest Cabin can lower for MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# Upstream's static library in its default build.  Not ported: the
+# TESTCPP_STACKTRACE_ENABLED option (off by default, bundled Boost.Stacktrace),
+# the demo and the tests.
+[target.TestCPP]
+type = "library"
+sources = [
+  "src/TestCPPAssertions.cpp",
+  "src/TestCPPExceptions.cpp",
+  "src/TestCPPTestCase.cpp",
+  "src/TestCPPTestSuite.cpp",
+  "src/TestCPPUtil.cpp",
+]
+include-dirs = ["include"]
+links = "TestCPP"
