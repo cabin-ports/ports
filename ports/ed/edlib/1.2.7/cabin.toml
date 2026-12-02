@@ -1,0 +1,28 @@
+[package.upstream]
+url = "https://github.com/Martinsos/edlib/archive/refs/tags/v1.2.7.tar.gz"
+checksum = "sha256:8767bc1b04a1a67282d57662e5702c4908996e96b1753b5520921ff189974621"
+format = "tar.gz"
+strip-prefix = "edlib-1.2.7"
+
+# The v1.2.7 tag's CMakeLists.txt and meson.build still declare 1.2.6; the
+# release and the tag are 1.2.7.
+[package]
+name = "cabin-ports/edlib"
+version = "1.2.7"
+license = "MIT"
+include = ["LICENSE", "edlib/include", "edlib/src"]
+
+# The static library CMake builds by default (CMakeLists.txt:50-54);
+# edlib/include is its include root (:69-71).  Upstream states C++14 for the
+# library (CMakeLists.txt:17).  It states none for edlib.h, whose `//`
+# comments need C99; the C++ floor is measured.
+#
+# Not ported: the edlib-aligner app and the shared library.
+[target.edlib]
+type = "library"
+sources = ["edlib/src/edlib.cpp"]
+include-dirs = ["edlib/include"]
+cxx-standard = "c++14"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "edlib"
