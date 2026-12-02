@@ -1,0 +1,22 @@
+[package.upstream]
+# The tag and KOMIHASH_VER_STR are 5.34.
+url = "https://github.com/avaneev/komihash/archive/refs/tags/5.34.tar.gz"
+checksum = "sha256:c1a0c8228f3211d0c908dfe7249b9a98e2bea46ef342d241036f78c20d01c4d1"
+format = "tar.gz"
+strip-prefix = "komihash-5.34"
+
+[package]
+name = "cabin-ports/komihash"
+version = "5.34.0"
+# komihash.h:657 credits Hacker's Delight for the 64x64 multiply fallback; its copyright significance is uncertain.
+license = "MIT"
+include = ["LICENSE", "komihash.h"]
+
+# C99 is upstream's stated standard (README.md:57); it states no C++ one, so
+# C++98 is measured: the header compiles with -std=c++98 under g++ 16 and
+# clang++, its include directory passed as -isystem.
+[target.komihash]
+type = "header-only"
+include-dirs = ["."]
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
