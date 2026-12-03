@@ -1,0 +1,45 @@
+[package.upstream]
+url = "https://github.com/ph3at/libenvpp/archive/refs/tags/v1.5.3.tar.gz"
+checksum = "sha256:c928547f93626b692aeba609d2bcd051da695a3dc05e0fe45e52f34ed6ce02b5"
+format = "tar.gz"
+strip-prefix = "libenvpp-1.5.3"
+
+[package]
+name = "cabin-ports/libenvpp"
+version = "1.5.3"
+license = "Apache-2.0"
+include = ["LICENSE", "NOTICE", "README.md", "include", "source"]
+
+# C++17 is CMakeLists.txt:38.  Both platform sources are listed as in
+# upstream's CMake; each is guarded by its LIBENVPP_PLATFORM_* macro.
+# LIBENVPP_CHECKS_ENABLED=0 and LIBENVPP_TESTS_ENABLED=0 are upstream's
+# PUBLIC values for a release build with its default LIBENVPP_CHECKS=OFF.
+# Cabin's interface-defines cannot be cfg-gated, so the platform macros reach
+# only this package's own compiles; consumers lose just the convert_string
+# declarations of detail/environment.hpp, which only the Windows source uses.
+[target.libenvpp]
+type = "library"
+sources = [
+  "source/levenshtein.cpp",
+  "source/libenvpp_environment.cpp",
+  "source/libenvpp_environment_unix.cpp",
+  "source/libenvpp_environment_windows.cpp",
+  "source/libenvpp_errors.cpp",
+  "source/libenvpp_testing.cpp",
+]
+include-dirs = ["include"]
+defines = ["LIBENVPP_CHECKS_ENABLED=0", "LIBENVPP_TESTS_ENABLED=0"]
+interface-defines = ["LIBENVPP_CHECKS_ENABLED=0", "LIBENVPP_TESTS_ENABLED=0"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "libenvpp"
+deps = [{ name = "cabin-ports/fmt", public = true }]
+
+[dependencies]
+"cabin-ports/fmt" = "^12.2.0"
+
+[target.'cfg(family = "windows")'.profile]
+defines = ["LIBENVPP_PLATFORM_WINDOWS=1", "LIBENVPP_PLATFORM_UNIX=0"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["LIBENVPP_PLATFORM_WINDOWS=0", "LIBENVPP_PLATFORM_UNIX=1"]
