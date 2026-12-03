@@ -101,6 +101,11 @@ package's kernel runs, and the distribution's ICD loader with its development fi
 image's OpenCL framework lists none, and the Windows image registers no OpenCL implementation.
 So a probe package that runs a kernel requires its port under `cfg(os = "linux")`.
 
+Those packages and Open MPI come from Ubuntu's archive.  `check-linux` first removes the image's
+only other APT source, `packages.microsoft.com`: nothing the checks install comes from it, and
+an error from it, such as an intermittent `403`, fails every `apt-get update` of the job, the
+one the `setup-mpi` action runs included.
+
 ### Selective dry-runs
 
 `--dry-run --changed-since <rev>` preflights only what the change since `<rev>` needs.  It compares
