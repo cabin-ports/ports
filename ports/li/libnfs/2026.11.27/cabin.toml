@@ -1,0 +1,254 @@
+[package.upstream]
+url = "https://github.com/sahlberg/libnfs/archive/7306d5f9b8d3f3e7841628453132386812ca0ef3.tar.gz"
+checksum = "sha256:5d70f7f6a5ffe040f095b3fed2eab254793c78d3967ce2fd38863ff562fb6e8f"
+format = "tar.gz"
+strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
+# The newest tag, libnfs-8.1.0, predates fixes on the default branch, so the
+# version is the commit's date.
+# Patch 0001 makes the public copies of libnfs.h and libnfs-zdr.h test _WIN32
+# where upstream tests WIN32.  cl defines only _WIN32; WIN32 comes from
+# CMake's default MSVC flags, which Cabin does not pass, and a target's
+# interface-defines cannot be platform-conditional.
+# Patch 0002 leaves max_align_t out of lib/libnfs-zdr.c under MSVC, whose C
+# library declares none, as upstream's MSVC build (no C standard) does
+# (check-windows: libnfs-zdr.c(80) C2061 "identifier 'max_align_t'").
+# LGPL-2.1 section 1 notices of include/nfsc/libnfs.h and
+# include/nfsc/libnfs-zdr.h (0001) and lib/libnfs-zdr.c (0002), whose lines
+# those patches carry (the License's condition that copies keep them).  They
+# differ only in the copyright line: libnfs.h has the first, the others the
+# second:
+# Copyright (C) 2010 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
+# Copyright (C) 2012 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation; either version 2.1 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program; if not, see <http://www.gnu.org/licenses/>.
+patches = [
+  "patches/0001-test-_WIN32-in-the-public-headers.patch",
+  "patches/0002-skip-max_align_t-under-msvc.patch",
+]
+
+# Upstream installs include/nfsc and the seven protocol headers into
+# include/nfsc (CMakeLists.txt:326-336); include/ also holds private headers.
+[[package.upstream.copy]]
+from = "include/nfsc/libnfs.h"
+to = "public/nfsc/libnfs.h"
+
+[[package.upstream.copy]]
+from = "include/nfsc/libnfs-raw.h"
+to = "public/nfsc/libnfs-raw.h"
+
+[[package.upstream.copy]]
+from = "include/nfsc/libnfs-zdr.h"
+to = "public/nfsc/libnfs-zdr.h"
+
+[[package.upstream.copy]]
+from = "mount/libnfs-raw-mount.h"
+to = "public/nfsc/libnfs-raw-mount.h"
+
+[[package.upstream.copy]]
+from = "nfs/libnfs-raw-nfs.h"
+to = "public/nfsc/libnfs-raw-nfs.h"
+
+[[package.upstream.copy]]
+from = "nfs4/libnfs-raw-nfs4.h"
+to = "public/nfsc/libnfs-raw-nfs4.h"
+
+[[package.upstream.copy]]
+from = "nlm/libnfs-raw-nlm.h"
+to = "public/nfsc/libnfs-raw-nlm.h"
+
+[[package.upstream.copy]]
+from = "nsm/libnfs-raw-nsm.h"
+to = "public/nfsc/libnfs-raw-nsm.h"
+
+[[package.upstream.copy]]
+from = "portmap/libnfs-raw-portmap.h"
+to = "public/nfsc/libnfs-raw-portmap.h"
+
+[[package.upstream.copy]]
+from = "rquota/libnfs-raw-rquota.h"
+to = "public/nfsc/libnfs-raw-rquota.h"
+
+[package]
+name = "cabin-ports/libnfs"
+version = "2026.11.27"
+# COPYING puts lib and include under LGPL-2.1-or-later and the generated
+# */libnfs-raw-<protocol>.[ch] under the simplified BSD licence, whose text
+# in LICENCE-BSD.txt and the files is BSD-2-Clause-Views; the win32 files are
+# MIT.  nfs4/libnfs-raw-nfs4.c and .h say "This is based on RFC3530" (:1) and
+# carry only RFC 3530's notice, "Copyright (C) The Internet Society
+# (1998,1999,2000,2001,2002).  All Rights Reserved." (:6-7), whose terms are
+# RFC 3530's Full Copyright Statement (section 23).
+# include/nfsc/libnfs-zdr.h:26 credits RFC 5531 for the RPC message
+# definitions; its copyright significance is uncertain.
+license = "LGPL-2.1-or-later AND BSD-2-Clause-Views AND MIT AND LicenseRef-Internet-Society-RFC3530"
+include = [
+  "COPYING",
+  "LICENCE-BSD.txt",
+  "LICENCE-LGPL-2.1.txt",
+  "include",
+  "lib",
+  "mount",
+  "nfs",
+  "nfs4",
+  "nlm",
+  "nsm",
+  "patches",
+  "portmap",
+  "public",
+  "rquota",
+  "win32/win32_compat.c",
+  "win32/win32_errnowrapper.h",
+]
+# Upstream states no C standard; C11 is the oldest Cabin can request from
+# MSVC.
+c-standard = "c11"
+
+[profile]
+include-dirs = [
+  "include",
+  "include/nfsc",
+  "mount",
+  "nfs",
+  "nfs4",
+  "nlm",
+  "nsm",
+  "portmap",
+  "rquota",
+  "win32",
+]
+# ENABLE_NFS4_2 is on by default (CMakeLists.txt:58, 80-82).
+defines = ["HAVE_NFS4_2"]
+
+# Not ported: the ENABLE_MULTITHREADING option, off by default (win32_compat.h
+# turns multithreading on for Windows); RPC-with-TLS (GnuTLS and kTLS), NFS
+# over RDMA, and Kerberos off macOS, which need system libraries no port
+# provides; the shared library; utils, examples, tests and fuzzers.
+# libnfs-raw-rquota.h names a member export, a C++ keyword, so C++ consumers
+# cannot include it (measured).
+[target.nfs]
+type = "library"
+sources = [
+  "lib/init.c",
+  "lib/krb5-wrapper.c",
+  "lib/libnfs-sync.c",
+  "lib/libnfs-zdr.c",
+  "lib/libnfs.c",
+  "lib/multithreading.c",
+  "lib/nfs_v3.c",
+  "lib/nfs_v4.c",
+  "lib/pdu.c",
+  "lib/socket.c",
+  "mount/libnfs-raw-mount.c",
+  "mount/mount.c",
+  "nfs/libnfs-raw-nfs.c",
+  "nfs/nfs.c",
+  "nfs/nfsacl.c",
+  "nfs4/libnfs-raw-nfs4.c",
+  "nfs4/nfs4.c",
+  "nlm/libnfs-raw-nlm.c",
+  "nlm/nlm.c",
+  "nsm/libnfs-raw-nsm.c",
+  "nsm/nsm.c",
+  "portmap/libnfs-raw-portmap.c",
+  "portmap/portmap.c",
+  "rquota/libnfs-raw-rquota.c",
+  "rquota/rquota.c",
+]
+include-dirs = ["public"]
+# The consumer tests compile as C89 and as C++98 with -pedantic-errors and
+# the headers as system headers (measured).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+# In strict C, glibc declares caddr_t and u_int, which the public headers use,
+# only under _DEFAULT_SOURCE (measured: check-linux, libnfs-zdr.h:90 "unknown
+# type name 'caddr_t'").
+interface-defines = ["_DEFAULT_SOURCE"]
+links = "nfs"
+
+[target.'cfg(os = "windows")'.sources]
+nfs = ["win32/win32_compat.c"]
+
+# The results of cmake/ConfigureChecks.cmake that the sources read, in place
+# of config.h (macOS measured); the _U_ values are CMakeLists.txt's (:111,
+# :204, :217).
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "_U_=__attribute__((unused))",
+  "HAVE_ARPA_INET_H",
+  "HAVE_CLOCK_MONOTONIC",
+  "HAVE_INTTYPES_H",
+  "HAVE_NETDB_H",
+  "HAVE_NETINET_IN_H",
+  "HAVE_NETINET_TCP_H",
+  "HAVE_NET_IF_H",
+  "HAVE_POLL_H",
+  "HAVE_PWD_H",
+  "HAVE_SIGNAL_H",
+  "HAVE_SOCKADDR_STORAGE",
+  "HAVE_STDATOMIC_H",
+  "HAVE_STDINT_H",
+  "HAVE_STDLIB_H",
+  "HAVE_STRINGS_H",
+  "HAVE_STRING_H",
+  "HAVE_SYS_IOCTL_H",
+  "HAVE_SYS_SOCKET_H",
+  "HAVE_SYS_STATVFS_H",
+  "HAVE_SYS_STAT_H",
+  "HAVE_SYS_TIME_H",
+  "HAVE_SYS_TYPES_H",
+  "HAVE_SYS_UIO_H",
+  "HAVE_UNISTD_H",
+  "HAVE_UTIME_H",
+]
+
+# _DEFAULT_SOURCE stands in for the GNU dialect upstream's build compiles in
+# (CMakeLists.txt sets no C standard).
+[target.'cfg(os = "linux")'.profile]
+defines = [
+  "_DEFAULT_SOURCE",
+  "HAVE_CLOCK_GETTIME",
+  "HAVE_SO_BINDTODEVICE",
+  "HAVE_STRUCT_STAT_ST_MTIM_TV_NSEC",
+  "HAVE_SYS_EVENTFD_H",
+  "HAVE_SYS_SYSMACROS_H",
+  "HAVE_SYS_VFS_H",
+]
+
+# Kerberos as CMakeLists.txt:220-256 finds it on Apple, in GSS.framework.
+[target.'cfg(os = "macos")'.profile]
+defines = [
+  "_DARWIN_USE_64_BIT_INODE=1",
+  "HAVE_LIBKRB5",
+  "HAVE_SOCKADDR_LEN",
+  "HAVE_SO_BINDTODEVICE",
+  "HAVE_SYS_FILIO_H",
+]
+frameworks = ["GSS"]
+
+# The sources test WIN32, which CMake's MSVC defaults define but cl does not.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "WIN32",
+  "_U_=",
+  "_CRT_NONSTDC_NO_DEPRECATE",
+  "_CRT_SECURE_NO_WARNINGS",
+  "HAVE_INTTYPES_H",
+  "HAVE_SIGNAL_H",
+  "HAVE_STDINT_H",
+  "HAVE_STDLIB_H",
+  "HAVE_STRING_H",
+  "HAVE_SYS_STAT_H",
+  "HAVE_SYS_TYPES_H",
+]
+link-libs = ["ws2_32"]
