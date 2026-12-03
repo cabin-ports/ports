@@ -37,7 +37,7 @@ c-standard = "c11"
 # Upstream states no interface standard.  Measured: a consumer including
 # natpmp.h, natpmp_declspec.h and getgateway.h, with the include directory
 # passed as -isystem as Cabin passes it, compiles under -pedantic-errors with
-# clang and gcc 16 as -std=c89 and as -std=c++98 (S/bin/isolated, -fsyntax-only).
+# clang and gcc 16 as -std=c89 and as -std=c++98 (-fsyntax-only).
 interface-c-standard = "c89"
 interface-cxx-standard = "c++98"
 links = "natpmp"
