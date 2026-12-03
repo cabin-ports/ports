@@ -46,5 +46,8 @@ link-libs = ["dl"]
 [target.'cfg(os = "macos")'.profile]
 defines = ["SYSTEM_DARWIN"]
 
+[target.'cfg(os = "freebsd")'.profile]
+defines = ["SYSTEM_FREEBSD"]
+
 [target.'cfg(os = "windows")'.profile]
 defines = ["SYSTEM_WINDOWS"]
