@@ -1,0 +1,102 @@
+[package.upstream]
+url = "https://github.com/RobertHue/libnoise/archive/d7e68784a2b24c632868506780eba336ede74ecd.tar.gz"
+checksum = "sha256:563714d729f3bad1a1893a6c05298735d22d37f31ab796181fdc0353065bbfc4"
+format = "tar.gz"
+strip-prefix = "libnoise-d7e68784a2b24c632868506780eba336ede74ecd"
+
+# noiseutils.h includes <noise/noise.h> and upstream installs it as
+# noise/noiseutils.h (noiseutils/CMakeLists.txt:43-44); the copy gives it
+# that include path beside the headers of the noise target.
+[[package.upstream.copy]]
+from = "noiseutils/noiseutils.h"
+to = "src/noise/noiseutils.h"
+
+[package]
+name = "cabin-ports/libnoise"
+# Upstream, a fork of Jason Bevins' libnoise, has no tags or releases; 1.0.0 is
+# the version CMakeLists.txt:5 declares ("1.0.0-cmake") at this commit.
+version = "1.0.0"
+# src/module/ridgedmulti.cpp:53-54 credits F. Kenton Musgrave for the
+# multifractal code of RidgedMulti::GetValue; its copyright significance is
+# uncertain.
+license = "LGPL-2.1-or-later"
+include = [
+  "AUTHORS.md",
+  "LICENSE.md",
+  "noiseutils/COPYING.txt",
+  "noiseutils/noiseutils.cpp",
+  "noiseutils/noiseutils.h",
+  "src/latlon.cpp",
+  "src/model",
+  "src/module",
+  "src/noise",
+  "src/noisegen.cpp",
+]
+
+# The static noise library of src/CMakeLists.txt:8-44, without the Windows
+# DLL's src/win32/dllmain.cpp.  Not ported: the shared libraries, the examples
+# and the Doxygen documentation of CMakeLists.txt:8-14.  Its sources include both "noise/noisegen.h"
+# and "module/perlin.h", so src and src/noise are include directories
+# (CMakeLists.txt's include_directories(noise) and PRIVATE src, :5 and :63);
+# consumers include <noise/noise.h> as installed, and README.md:55 and
+# cmake/Modules/FindLibNoise.cmake point at the noise directory itself.
+# NOISE_STATIC is public in upstream (:75): on Windows modulebase.h:33-43
+# otherwise declares every class dllimport.
+[target.noise]
+type = "library"
+sources = [
+  "src/latlon.cpp",
+  "src/model/cylinder.cpp",
+  "src/model/line.cpp",
+  "src/model/plane.cpp",
+  "src/model/sphere.cpp",
+  "src/module/abs.cpp",
+  "src/module/add.cpp",
+  "src/module/billow.cpp",
+  "src/module/blend.cpp",
+  "src/module/cache.cpp",
+  "src/module/checkerboard.cpp",
+  "src/module/clamp.cpp",
+  "src/module/const.cpp",
+  "src/module/curve.cpp",
+  "src/module/cylinders.cpp",
+  "src/module/displace.cpp",
+  "src/module/exponent.cpp",
+  "src/module/invert.cpp",
+  "src/module/max.cpp",
+  "src/module/min.cpp",
+  "src/module/modulebase.cpp",
+  "src/module/multiply.cpp",
+  "src/module/perlin.cpp",
+  "src/module/power.cpp",
+  "src/module/ridgedmulti.cpp",
+  "src/module/rotatepoint.cpp",
+  "src/module/scalebias.cpp",
+  "src/module/scalepoint.cpp",
+  "src/module/select.cpp",
+  "src/module/spheres.cpp",
+  "src/module/terrace.cpp",
+  "src/module/translatepoint.cpp",
+  "src/module/turbulence.cpp",
+  "src/module/voronoi.cpp",
+  "src/noisegen.cpp",
+]
+include-dirs = ["src", "src/noise"]
+defines = ["NOISE_STATIC"]
+interface-defines = ["NOISE_STATIC"]
+# Upstream requests no standard.  C++14 is the oldest Cabin can request from
+# MSVC; the interface floor is measured: a file including noise.h and
+# noiseutils.h, with the include directory as -isystem, compiles with
+# `-std=c++98 -fsyntax-only` on Homebrew g++ 16.2 and clang++ 23.1.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++98"
+links = "noise"
+
+# The static noiseutils library of noiseutils/CMakeLists.txt:34-39.
+[target.noiseutils]
+type = "library"
+sources = ["noiseutils/noiseutils.cpp"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++98"
+links = "noiseutils"
+deps = [{ name = "noise", public = true }]
