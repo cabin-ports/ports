@@ -1,0 +1,18 @@
+--- /dev/null
++++ b/source/liblocate/include/liblocate/liblocate_api.h
+@@ -0,0 +1,6 @@
++#ifndef LIBLOCATE_API_H
++#define LIBLOCATE_API_H
++
++#define LIBLOCATE_API
++
++#endif
+--- /dev/null
++++ b/source/cpplocate/include/cpplocate/cpplocate_api.h
+@@ -0,0 +1,6 @@
++#ifndef CPPLOCATE_API_H
++#define CPPLOCATE_API_H
++
++#define CPPLOCATE_API
++
++#endif
