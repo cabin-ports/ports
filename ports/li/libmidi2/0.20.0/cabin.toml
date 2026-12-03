@@ -1,0 +1,76 @@
+[package.upstream]
+url = "https://github.com/midi2-dev/AM_MIDI2.0Lib/archive/refs/tags/v0.20.tar.gz"
+checksum = "sha256:257bfb30681afbad58b9446d19b2f6d4fd228b4d418a322eae7a59d1d9f1e19f"
+format = "tar.gz"
+strip-prefix = "AM_MIDI2.0Lib-0.20"
+
+[[package.upstream.copy]]
+from = "include/bytestreamToUMP.h"
+to = "cabin-include/libmidi2/bytestreamToUMP.h"
+
+[[package.upstream.copy]]
+from = "include/mcoded7.h"
+to = "cabin-include/libmidi2/mcoded7.h"
+
+[[package.upstream.copy]]
+from = "include/midiCIMessageCreate.h"
+to = "cabin-include/libmidi2/midiCIMessageCreate.h"
+
+[[package.upstream.copy]]
+from = "include/midiCIProcessor.h"
+to = "cabin-include/libmidi2/midiCIProcessor.h"
+
+[[package.upstream.copy]]
+from = "include/umpMessageCreate.h"
+to = "cabin-include/libmidi2/umpMessageCreate.h"
+
+[[package.upstream.copy]]
+from = "include/umpProcessor.h"
+to = "cabin-include/libmidi2/umpProcessor.h"
+
+[[package.upstream.copy]]
+from = "include/umpToBytestream.h"
+to = "cabin-include/libmidi2/umpToBytestream.h"
+
+[[package.upstream.copy]]
+from = "include/umpToMIDI1Protocol.h"
+to = "cabin-include/libmidi2/umpToMIDI1Protocol.h"
+
+[[package.upstream.copy]]
+from = "include/umpToMIDI2Protocol.h"
+to = "cabin-include/libmidi2/umpToMIDI2Protocol.h"
+
+[[package.upstream.copy]]
+from = "include/utils.h"
+to = "cabin-include/libmidi2/utils.h"
+
+[package]
+name = "cabin-ports/libmidi2"
+# Upstream tags the release v0.20.
+version = "0.20.0"
+license = "MIT"
+include = ["LICENSE", "cabin-include", "include", "src"]
+# Upstream states C++11 (CMakeLists.txt:7), but the public umpToMIDI2Protocol.h
+# uses C++14 binary literals (line 64); C++14 is also the oldest standard Cabin
+# can lower for MSVC.
+cxx-standard = "c++14"
+
+# Upstream installs the ten headers of include/ under include/libmidi2/
+# (CMakeLists.txt:48), where consumers write <libmidi2/umpProcessor.h>; the
+# copy steps place them there.  The sources include them by bare name from
+# include/, which stays private.
+[profile]
+include-dirs = ["include"]
+
+# Not ported: the test program (CMakeLists.txt:52) and the CMake export files.
+[target.libmidi2]
+type = "library"
+links = "libmidi2"
+sources = [
+  "src/mcoded7.cpp",
+  "src/midiCIMessageCreate.cpp",
+  "src/midiCIProcessor.cpp",
+  "src/umpMessageCreate.cpp",
+  "src/umpProcessor.cpp",
+]
+include-dirs = ["cabin-include"]
