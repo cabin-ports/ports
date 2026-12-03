@@ -1,0 +1,76 @@
+/* Consumer test: encode a string to a Data Matrix image, decode that image,
+   and compare, after upstream's simple_test. */
+#include <dmtx.h>
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int failures = 0;
+
+static void check(int ok, const char *what, int line)
+{
+  if (!ok) {
+    fprintf(stderr, "main.c:%d: check failed: %s\n", line, what);
+    ++failures;
+  }
+}
+#define CHECK(cond) check((cond) ? 1 : 0, #cond, __LINE__)
+
+int main(void)
+{
+  unsigned char str[] = "30Q324343430794<OQQ";
+  size_t len = sizeof str - 1;
+  size_t width, height, bpp, size;
+  unsigned char *pxl;
+  DmtxEncode *enc;
+  DmtxImage *img;
+  DmtxDecode *dec;
+  DmtxRegion *reg;
+  DmtxMessage *msg;
+
+  CHECK(strcmp(dmtxVersion(), "0.7.8") == 0);
+  CHECK(dmtxHasReaderProgramming() == DmtxFalse);
+
+  enc = dmtxEncodeCreate();
+  CHECK(enc != NULL);
+  if (enc == NULL) return 1;
+  CHECK(dmtxEncodeDataMatrix(enc, (int)len, str) == DmtxPass);
+
+  /* 12 codewords fit a 16x16 symbol: 2 * 10 margin + 16 * 5 module pixels. */
+  width = dmtxImageGetProp(enc->image, DmtxPropWidth);
+  height = dmtxImageGetProp(enc->image, DmtxPropHeight);
+  bpp = dmtxImageGetProp(enc->image, DmtxPropBytesPerPixel);
+  CHECK(width == 100);
+  CHECK(height == 100);
+  CHECK(bpp == 3);
+
+  size = width * height * bpp;
+  pxl = (unsigned char *)malloc(size);
+  CHECK(pxl != NULL);
+  if (pxl == NULL) return 1;
+  memcpy(pxl, enc->image->pxl, size);
+  dmtxEncodeDestroy(&enc);
+
+  img = dmtxImageCreate(pxl, (int)width, (int)height, DmtxPack24bppRGB);
+  CHECK(img != NULL);
+  dec = dmtxDecodeCreate(img, 1);
+  CHECK(dec != NULL);
+  reg = dmtxRegionFindNext(dec, NULL);
+  CHECK(reg != NULL);
+  if (reg != NULL) {
+    msg = dmtxDecodeMatrixRegion(dec, reg, DmtxUndefined);
+    CHECK(msg != NULL);
+    if (msg != NULL) {
+      CHECK((size_t)msg->outputIdx == len);
+      CHECK(memcmp(msg->output, str, len) == 0);
+      dmtxMessageDestroy(&msg);
+    }
+    dmtxRegionDestroy(&reg);
+  }
+  dmtxDecodeDestroy(&dec);
+  dmtxImageDestroy(&img);
+  free(pxl);
+
+  return failures ? 1 : 0;
+}
