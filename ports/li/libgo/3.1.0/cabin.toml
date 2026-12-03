@@ -78,6 +78,7 @@ name = "cabin-ports/libgo"
 # Upstream's tag v3.1-stable.
 version = "3.1.0"
 # MIT also covers libgo/netio/windows/xhook (Windows only): Microsoft Detours (MIT) with its names changed; its files carry no notice.
+# libgo/common/anys.h:180 credits g++'s standard library for its align() helper; its copyright significance is uncertain.
 license = "MIT AND BSL-1.0"
 include = [
   "LICENSE",
