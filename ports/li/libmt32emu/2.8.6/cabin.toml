@@ -1,0 +1,140 @@
+[package.upstream]
+url = "https://github.com/munt/munt/archive/refs/tags/libmt32emu_2_8_6.tar.gz"
+checksum = "sha256:9d351ccc4671027bdaf62ddc08aafdec8971ecb61835d9324bce949916cb0775"
+format = "tar.gz"
+strip-prefix = "munt-libmt32emu_2_8_6"
+# CMake configures config.h from config.h.in (mt32emu/CMakeLists.txt:321).  The
+# copy step places the template and the patch fills it in as a default static
+# configure writes it, and adds the mt32emu.h forwarding header that
+# upstream installs (CMakeLists.txt:315-319).
+patches = ["patches/0001-fill-in-config-h.patch"]
+
+# Upstream installs these headers (CMakeLists.txt:206-233, 243-252, 315-319); the rest
+# of mt32emu/src is private.
+[[package.upstream.copy]]
+from = "mt32emu/src/mt32emu.h"
+to = "include/mt32emu/mt32emu.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/globals.h"
+to = "include/mt32emu/globals.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/Enumerations.h"
+to = "include/mt32emu/Enumerations.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/Types.h"
+to = "include/mt32emu/Types.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/File.h"
+to = "include/mt32emu/File.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/FileStream.h"
+to = "include/mt32emu/FileStream.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/MidiStreamParser.h"
+to = "include/mt32emu/MidiStreamParser.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/ROMInfo.h"
+to = "include/mt32emu/ROMInfo.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/SampleRateConverter.h"
+to = "include/mt32emu/SampleRateConverter.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/Synth.h"
+to = "include/mt32emu/Synth.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/c_interface/c_interface.h"
+to = "include/mt32emu/c_interface/c_interface.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/c_interface/c_types.h"
+to = "include/mt32emu/c_interface/c_types.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/c_interface/cpp_interface.h"
+to = "include/mt32emu/c_interface/cpp_interface.h"
+
+[[package.upstream.copy]]
+from = "mt32emu/src/config.h.in"
+to = "include/mt32emu/config.h"
+
+[package]
+name = "cabin-ports/libmt32emu"
+version = "2.8.6"
+# mt32emu/src/sha1/sha1.cpp and sha1.h are BSD-3-Clause; everything else is LGPL-2.1-or-later.
+license = "LGPL-2.1-or-later AND BSD-3-Clause"
+include = [
+  "include",
+  "mt32emu/AUTHORS.txt",
+  "mt32emu/COPYING.LESSER.txt",
+  "mt32emu/COPYING.txt",
+  "mt32emu/README.md",
+  "mt32emu/src",
+  "patches",
+]
+
+# Only config.h needs this directory (upstream's private include path, CMakeLists.txt:403).
+[profile]
+include-dirs = ["include/mt32emu"]
+
+# Not ported: the shared library and version tagging, the libsoxr and
+# libsamplerate resampler adapters, the fast-math options, the doctest tests
+# and the Qt, ALSA and Win32 applications and smf2wav.
+[target.mt32emu]
+type = "library"
+sources = [
+  "mt32emu/src/Analog.cpp",
+  "mt32emu/src/BReverbModel.cpp",
+  "mt32emu/src/Display.cpp",
+  "mt32emu/src/File.cpp",
+  "mt32emu/src/FileStream.cpp",
+  "mt32emu/src/LA32FloatWaveGenerator.cpp",
+  "mt32emu/src/LA32Ramp.cpp",
+  "mt32emu/src/LA32WaveGenerator.cpp",
+  "mt32emu/src/MidiStreamParser.cpp",
+  "mt32emu/src/Part.cpp",
+  "mt32emu/src/Partial.cpp",
+  "mt32emu/src/PartialManager.cpp",
+  "mt32emu/src/Poly.cpp",
+  "mt32emu/src/ROMInfo.cpp",
+  "mt32emu/src/Synth.cpp",
+  "mt32emu/src/Tables.cpp",
+  "mt32emu/src/TVA.cpp",
+  "mt32emu/src/TVF.cpp",
+  "mt32emu/src/TVP.cpp",
+  "mt32emu/src/SampleRateConverter.cpp",
+  "mt32emu/src/c_interface/c_interface.cpp",
+  "mt32emu/src/sha1/sha1.cpp",
+  "mt32emu/src/srchelper/InternalResampler.cpp",
+  "mt32emu/src/srchelper/srctools/src/FIRResampler.cpp",
+  "mt32emu/src/srchelper/srctools/src/IIR2xResampler.cpp",
+  "mt32emu/src/srchelper/srctools/src/LinearResampler.cpp",
+  "mt32emu/src/srchelper/srctools/src/ResamplerModel.cpp",
+  "mt32emu/src/srchelper/srctools/src/SincResampler.cpp",
+]
+include-dirs = ["include"]
+links = "mt32emu"
+# Upstream sets SNPRINTF and EXP2F from CMake symbol checks (CMakeLists.txt:356-368).
+defines = [
+  "MT32EMU_WITH_INTERNAL_RESAMPLER",
+  "MT32EMU_FASTER_MATH=1",
+  "MT32EMU_WITH_SNPRINTF",
+  "MT32EMU_WITH_EXP2F",
+]
+# Upstream builds with -ansi -pedantic (CMakeLists.txt:383-385); C++14 is the
+# oldest standard Cabin can request from cl.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++98"
+interface-c-standard = "c89"
+
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES=1"]

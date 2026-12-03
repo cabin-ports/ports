@@ -1,0 +1,55 @@
+--- a/include/mt32emu/config.h
++++ b/include/mt32emu/config.h
+@@ -15,13 +15,14 @@
+  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++/* Changed for cabin-ports on 2026-12-02: filled in as CMake's configure_file writes it. */
+ #ifndef MT32EMU_CONFIG_H
+ #define MT32EMU_CONFIG_H
+ 
+-#define MT32EMU_VERSION      "@libmt32emu_VERSION@"
+-#define MT32EMU_VERSION_MAJOR @libmt32emu_VERSION_MAJOR@
+-#define MT32EMU_VERSION_MINOR @libmt32emu_VERSION_MINOR@
+-#define MT32EMU_VERSION_PATCH @libmt32emu_VERSION_PATCH@
++#define MT32EMU_VERSION      "2.8.6"
++#define MT32EMU_VERSION_MAJOR 2
++#define MT32EMU_VERSION_MINOR 8
++#define MT32EMU_VERSION_PATCH 6
+ 
+ /* Library Exports Configuration
+  *
+@@ -33,17 +34,17 @@
+  *    is exported, and thus the client application may ONLY use MT32EMU_API_TYPE 2.
+  * 3: All the available API types are provided by the library build.
+  */
+-#define MT32EMU_EXPORTS_TYPE @libmt32emu_EXPORTS_TYPE@
++#define MT32EMU_EXPORTS_TYPE 3
+ 
+ /* Type of library build.
+  *
+  * For shared library builds, MT32EMU_SHARED is defined, so that compiler-specific attributes are assigned
+  * to all the exported symbols as appropriate. MT32EMU_SHARED is undefined for static library builds.
+  */
+-@libmt32emu_SHARED_DEFINITION@
++#undef MT32EMU_SHARED
+ 
+ /* Whether the library is built as a shared object with a version tag to enable runtime version checks. */
+-#define MT32EMU_WITH_VERSION_TAGGING @libmt32emu_RUNTIME_VERSION_CHECK@
++#define MT32EMU_WITH_VERSION_TAGGING 0
+ 
+ /* Automatic runtime check of the shared library version in client applications.
+  *
+@@ -58,7 +59,7 @@
+  */
+ #if MT32EMU_WITH_VERSION_TAGGING
+ #  ifndef MT32EMU_RUNTIME_VERSION_CHECK
+-#    define MT32EMU_RUNTIME_VERSION_CHECK @libmt32emu_RUNTIME_VERSION_CHECK@
++#    define MT32EMU_RUNTIME_VERSION_CHECK 0
+ #  endif
+ #else
+ #  undef MT32EMU_RUNTIME_VERSION_CHECK
+--- /dev/null
++++ b/include/mt32emu.h
+@@ -0,0 +1 @@
++#include <mt32emu/mt32emu.h>
