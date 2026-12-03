@@ -1,0 +1,42 @@
+[package.upstream]
+url = "https://github.com/claytonotey/libsbsms/archive/refs/tags/2.3.0.tar.gz"
+checksum = "sha256:4f88d152bc06fedbda9d5d65517d40254a7310c9050601a93122309d45afd2c9"
+format = "tar.gz"
+strip-prefix = "libsbsms-2.3.0"
+
+[package]
+name = "cabin-ports/libsbsms"
+version = "2.3.0"
+# GPL-2.0-or-later (LICENSE.txt, src/real.h:1-18, Erik de Castro Lopo's lrint
+# header, under the same terms).  A program linking it is a GPL-2.0-or-later
+# combined work.
+license = "GPL-2.0-or-later"
+include = ["AUTHORS", "LICENSE.txt", "include", "src"]
+# Upstream states no standard; c++14 is the oldest cl accepts.
+cxx-standard = "c++14"
+# Upstream states no standard; c++98 is measured (gcc and clang, with the
+# include directory passed as -isystem).
+interface-cxx-standard = "c++98"
+
+# CMakeLists.txt:7-17 and :20-32 give the sources and the defines (CMAKE keeps
+# real.h from including config.h; lrint and lrintf are the C99 functions every
+# supported C runtime provides).  Like that build, this one defines neither
+# MULTITHREADED nor ENABLE_SSE.
+[target.sbsms]
+type = "library"
+sources = [
+  "src/buffer.cpp",
+  "src/dBTable.cpp",
+  "src/fft.cpp",
+  "src/grain.cpp",
+  "src/resample.cpp",
+  "src/sbsms.cpp",
+  "src/slide.cpp",
+  "src/sms.cpp",
+  "src/subband.cpp",
+  "src/track.cpp",
+  "src/trackpoint.cpp",
+]
+include-dirs = ["include"]
+defines = ["CMAKE", "HAVE_LRINT=1", "HAVE_LRINTF=1"]
+links = "sbsms"
