@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/tinyhubs/libproperties/archive/refs/tags/libproperties-1.1.2.tar.gz"
+checksum = "sha256:eb8dcf90c04677df36712c47025f641784a04c78d57dc9bab1c69fc63402d3da"
+format = "tar.gz"
+strip-prefix = "libproperties-libproperties-1.1.2"
+
+[package]
+name = "cabin-ports/libproperties"
+version = "1.1.2"
+license = "Apache-2.0"
+include = ["LICENSE", "buf.c", "buf.h", "properties.c", "properties.h"]
+# libproperties.pro states CONFIG += c11.
+c-standard = "c11"
+# Measured: a consumer including properties.h and buf.h, with the directory
+# passed as -isystem, compiles at -std=c89 and -std=c++98 on gcc 16 and clang.
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# The static library of upstream's CMakeLists.txt.  Not ported: the shared
+# library, the tests, the hidden symbol visibility, and -fsigned-char (the
+# parser classifies bytes through unsigned char).  LIBPROPERTIES_STATIC keeps
+# properties.h from declaring the API dllimport on Windows.
+[target.properties]
+type = "library"
+sources = ["buf.c", "properties.c"]
+include-dirs = ["."]
+defines = ["LIBPROPERTIES_STATIC"]
+interface-defines = ["LIBPROPERTIES_STATIC"]
+links = "properties"
