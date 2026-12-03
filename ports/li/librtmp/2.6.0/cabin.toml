@@ -5,6 +5,11 @@ url = "https://github.com/mirror/rtmpdump/archive/6f6bb1353fc84f4cc37138baa99f58
 checksum = "sha256:5d68d69710be21e86e766753d2bd25cb2ad1c853b0bc80ebe6b49a6cc507bfc0"
 format = "tar.gz"
 strip-prefix = "rtmpdump-6f6bb1353fc84f4cc37138baa99f586750028a01"
+# Patch 0001 keeps rtmp_sys.h's snprintf and vsnprintf macros to MSVC before
+# VS 2015, whose UCRT declares both and rejects the macros (measured:
+# check-windows, "ucrt\stdio.h(1424): fatal error C1189: #error: Macro
+# definition of vsnprintf conflicts with Standard Library function declaration").
+patches = ["patches/0001-keep-ucrt-snprintf.patch"]
 
 [package]
 name = "cabin-ports/librtmp"
@@ -27,6 +32,7 @@ include = [
   "librtmp/rtmp.c",
   "librtmp/rtmp.h",
   "librtmp/rtmp_sys.h",
+  "patches",
 ]
 
 [dependencies]

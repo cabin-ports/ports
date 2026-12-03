@@ -1,0 +1,17 @@
+--- a/librtmp/rtmp_sys.h
++++ b/librtmp/rtmp_sys.h
+@@ -28,10 +28,13 @@
+ #include <ws2tcpip.h>
+ 
+ #ifdef _MSC_VER	/* MSVC */
++/* Changed for cabin-ports on 2026-12-03: keep the UCRT's snprintf and vsnprintf (VS 2015). */
++#if _MSC_VER < 1900
+ #define snprintf _snprintf
++#define vsnprintf _vsnprintf
++#endif
+ #define strcasecmp stricmp
+ #define strncasecmp strnicmp
+-#define vsnprintf _vsnprintf
+ #endif
+ 
+ #define GetSockError()	WSAGetLastError()
