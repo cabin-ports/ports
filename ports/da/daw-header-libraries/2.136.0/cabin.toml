@@ -9,8 +9,11 @@ name = "cabin-ports/daw-header-libraries"
 version = "2.136.0"
 # Apache-2.0 WITH LLVM-exception covers the LLVM-derived compressed_pair.h,
 # split_buffer.h, vector.h and wrap_iter.h; MIT covers deprecated/not_null.h,
-# adapted from GSL.
-license = "BSL-1.0 AND Apache-2.0 WITH LLVM-exception AND MIT"
+# adapted from GSL.  GPL-3.0-or-later WITH GCC-exception-3.1 covers
+# impl/daw_container_help_string.h, which follows libstdc++'s
+# bits/basic_string.h without credit, doxygen comments and code alike (for
+# example capacity() and reserve(), :719-742).
+license = "BSL-1.0 AND Apache-2.0 WITH LLVM-exception AND MIT AND GPL-3.0-or-later WITH GCC-exception-3.1"
 include = ["LICENSE.md", "readme.md", "include"]
 
 # Consumers include <daw/daw_string_view.h> and so on.
