@@ -2,13 +2,17 @@
 url = "https://gitlab.com/twdev_projects/boxes/-/archive/v0.1.1/boxes-v0.1.1.tar.gz"
 checksum = "sha256:a9943a47abd820b7847e1f7abd15fc733c028379542815f8038192a0e4902cd0"
 format = "tar.gz"
+# Patch 0001 adds <stdexcept> to cache.hpp and hashes.cpp, which use std::out_of_range
+# and std::runtime_error without it (measured: check-windows, cl: C2039
+# 'runtime_error': is not a member of 'std').
+patches = ["patches/0001-include-stdexcept.patch"]
 strip-prefix = "boxes-v0.1.1"
 
 [package]
 name = "cabin-ports/libboxes"
 version = "0.1.1"
 license = "BSD-3-Clause"
-include = ["LICENSE.md", "include", "src"]
+include = ["LICENSE.md", "include", "patches", "src"]
 
 # libm is linked wherever upstream's find_library finds it (CMakeLists.txt:9-14).
 [target.'cfg(family = "unix")'.profile]
