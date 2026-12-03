@@ -1,0 +1,19 @@
+[package.upstream]
+url = "https://github.com/xiaozhuai/imageinfo/archive/refs/tags/v2.0.0.tar.gz"
+checksum = "sha256:ca033b939dae24e990389781728ce948e09665f45a2be70d4ac1aff83931d0eb"
+format = "tar.gz"
+strip-prefix = "imageinfo-2.0.0"
+
+[package]
+name = "cabin-ports/imageinfo"
+version = "2.0.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# Upstream's imageinfo INTERFACE target: include/ (CMakeLists.txt), with a
+# C++11 floor (CMakeLists.txt:4).  Not ported: the imageinfo command-line
+# program (cli/), the tests and the test images.
+[target.imageinfo]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
