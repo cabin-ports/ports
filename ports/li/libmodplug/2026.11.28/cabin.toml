@@ -1,0 +1,110 @@
+[package.upstream]
+url = "https://github.com/Konstanty/libmodplug/archive/53044711db8c073ff2d25b07eccf42e321b02038.tar.gz"
+checksum = "sha256:8c685687cb9ba8de0176c24218a90e0ebd503311987993989f791e5df8367bd8"
+format = "tar.gz"
+strip-prefix = "libmodplug-53044711db8c073ff2d25b07eccf42e321b02038"
+# The headers upstream installs as <libmodplug/...> (CMakeLists.txt:155-163),
+# placed together under include/ so consumers see exactly those four.
+[[package.upstream.copy]]
+from = "src/modplug.h"
+to = "include/libmodplug/modplug.h"
+
+[[package.upstream.copy]]
+from = "src/libmodplug/it_defs.h"
+to = "include/libmodplug/it_defs.h"
+
+[[package.upstream.copy]]
+from = "src/libmodplug/sndfile.h"
+to = "include/libmodplug/sndfile.h"
+
+[[package.upstream.copy]]
+from = "src/libmodplug/stdafx.h"
+to = "include/libmodplug/stdafx.h"
+
+[package]
+name = "cabin-ports/libmodplug"
+# Upstream's only tag, v0.8.9.2, has four components and the default branch
+# carries later loader fixes, so the version is the date of commit 53044711.
+version = "2026.11.28"
+# Public domain: COPYING and the "This source code is public domain." file
+# headers.  LicenseRef-Divine-Entertainment: the MikMod header of load_abc.cpp,
+# load_mid.cpp and load_pat.cpp ("Use this source code in any fashion you see
+# fit").
+# src/load_umx.cpp:6-8 credits Unreal Media Ripper (UMR) v0.3 for its UPKG
+# parsing; its copyright significance is uncertain.
+# src/libmodplug/sndfile.h:977 credits the GNU C Library and libsdl for its
+# byte-swap functions; its copyright significance is uncertain.
+license = "LicenseRef-PublicDomain AND LicenseRef-Divine-Entertainment"
+include = ["AUTHORS", "COPYING", "include", "src"]
+
+# The sources of upstream's static modplug library (CMakeLists.txt:85-127)
+# with its defines (:9, :53-82), minus the shared-library ones.  Upstream
+# states no C++ standard; c++14 is the lowest Cabin's MSVC accepts.
+[target.modplug]
+type = "library"
+sources = [
+  "src/fastmix.cpp",
+  "src/load_669.cpp",
+  "src/load_abc.cpp",
+  "src/load_amf.cpp",
+  "src/load_ams.cpp",
+  "src/load_dbm.cpp",
+  "src/load_dmf.cpp",
+  "src/load_dsm.cpp",
+  "src/load_far.cpp",
+  "src/load_it.cpp",
+  "src/load_j2b.cpp",
+  "src/load_mdl.cpp",
+  "src/load_med.cpp",
+  "src/load_mid.cpp",
+  "src/load_mod.cpp",
+  "src/load_mt2.cpp",
+  "src/load_mtm.cpp",
+  "src/load_okt.cpp",
+  "src/load_pat.cpp",
+  "src/load_psm.cpp",
+  "src/load_ptm.cpp",
+  "src/load_s3m.cpp",
+  "src/load_stm.cpp",
+  "src/load_ult.cpp",
+  "src/load_umx.cpp",
+  "src/load_wav.cpp",
+  "src/load_xm.cpp",
+  "src/mmcmp.cpp",
+  "src/modplug.cpp",
+  "src/snd_dsp.cpp",
+  "src/snd_flt.cpp",
+  "src/snd_fx.cpp",
+  "src/sndfile.cpp",
+  "src/sndmix.cpp",
+]
+include-dirs = ["include"]
+defines = ["MODPLUG_BUILD", "HAVE_STDINT_H", "HAVE_SINF"]
+# modplug.h:15-18 declares the functions dllimport on Windows unless the
+# static library's users define MODPLUG_STATIC; Cabin builds it static.
+# stdafx.h:20-22 includes <stdint.h> only under HAVE_STDINT_H, yet :79-92 use
+# uint8_t on non-Windows.
+interface-defines = ["MODPLUG_STATIC", "HAVE_STDINT_H"]
+cxx-standard = "c++14"
+# Measured on gcc 16 and clang with the include directory as -isystem: a C
+# consumer of modplug.h and a C++ consumer of all four headers.
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "modplug"
+
+# Upstream's own include paths (CMakeLists.txt:39-43); the sources include
+# "stdafx.h" and "sndfile.h" bare.
+[profile]
+include-dirs = ["src", "src/libmodplug"]
+
+# CMakeLists.txt:62-65.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_STRINGS_H"]
+# libmodplug.pc.in:Libs.private lists -lm; CMakeLists.txt:45-50, :170-172.
+link-libs = ["m"]
+
+# CMakeLists.txt:52-55.
+[target.'cfg(os = "windows")'.profile]
+defines = ["_USE_MATH_DEFINES", "NOMINMAX"]
+# sndfile.cpp:396 calls wsprintfA; CMakeLists.txt:165-167 links user32.
+link-libs = ["user32"]
