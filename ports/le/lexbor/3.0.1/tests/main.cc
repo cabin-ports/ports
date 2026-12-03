@@ -1,0 +1,190 @@
+// lexbor from C++: the version macro; an HTML parse with a lookup by tag
+// name, the body's text content and the document serialized back; a CSS
+// class selector picking one of two elements; a Shift_JIS decode; and a URL
+// parse with an IDNA host, a port and dot-segment removal.
+#include <lexbor/core/core.h>
+#include <lexbor/css/css.h>
+#include <lexbor/encoding/encoding.h>
+#include <lexbor/html/html.h>
+#include <lexbor/selectors/selectors.h>
+#include <lexbor/url/url.h>
+
+#include <cstdio>
+#include <cstring>
+#include <string>
+
+namespace {
+
+int failures = 0;
+
+void check(bool ok, int line, const char *what)
+{
+    if (!ok) {
+        std::fprintf(stderr, "main.cc:%d: check failed: %s\n", line, what);
+        ++failures;
+    }
+}
+
+#define CHECK(expr) check((expr), __LINE__, #expr)
+
+std::string str(const lxb_char_t *data, std::size_t len)
+{
+    return data == nullptr ? std::string("<null>")
+                           : std::string(reinterpret_cast<const char *>(data), len);
+}
+
+lxb_status_t append(const lxb_char_t *data, std::size_t len, void *ctx)
+{
+    static_cast<std::string *>(ctx)->append(reinterpret_cast<const char *>(data), len);
+    return LXB_STATUS_OK;
+}
+
+lxb_status_t on_match(lxb_dom_node_t *node, lxb_css_selector_specificity_t,
+                      void *ctx)
+{
+    lxb_dom_node_t **found = static_cast<lxb_dom_node_t **>(ctx);
+    found[found[0] == nullptr ? 0 : 1] = node;
+    return LXB_STATUS_OK;
+}
+
+std::string text_of(lxb_html_document_t *doc, lxb_dom_node_t *node)
+{
+    std::size_t len = 0;
+    lxb_char_t *text = lxb_dom_node_text_content(node, &len);
+    std::string out = str(text, len);
+    lxb_dom_document_destroy_text(&doc->dom_document, text);
+    return out;
+}
+
+void test_html()
+{
+    static const char html[] = "<div id=a><p>Hi</p><p>there</p></div>";
+    lxb_html_document_t *doc = lxb_html_document_create();
+    CHECK(doc != nullptr);
+    CHECK(lxb_html_document_parse(doc, reinterpret_cast<const lxb_char_t *>(html),
+                                  sizeof(html) - 1) == LXB_STATUS_OK);
+    lxb_dom_node_t *body = lxb_dom_interface_node(lxb_html_document_body_element(doc));
+    CHECK(body != nullptr);
+
+    lxb_dom_collection_t *ps = lxb_dom_collection_make(&doc->dom_document, 4);
+    CHECK(lxb_dom_elements_by_tag_name(lxb_dom_interface_element(body), ps,
+                                       reinterpret_cast<const lxb_char_t *>("p"), 1)
+          == LXB_STATUS_OK);
+    CHECK(lxb_dom_collection_length(ps) == 2);
+    CHECK(text_of(doc, lxb_dom_interface_node(lxb_dom_collection_element(ps, 0))) == "Hi");
+    lxb_dom_collection_destroy(ps, true);
+
+    std::size_t len = 0;
+    lxb_char_t *text = lxb_dom_node_text_content(body, &len);
+    CHECK(len == 7);
+    CHECK(str(text, len) == "Hithere");
+    lxb_dom_document_destroy_text(&doc->dom_document, text);
+
+    lexbor_str_t out = {nullptr, 0};
+    CHECK(lxb_html_serialize_tree_str(lxb_dom_interface_node(doc), &out)
+          == LXB_STATUS_OK);
+    CHECK(str(out.data, out.length)
+          == "<html><head></head><body><div id=\"a\"><p>Hi</p>"
+             "<p>there</p></div></body></html>");
+    lexbor_str_destroy(&out, doc->dom_document.text, false);
+
+    lxb_html_document_destroy(doc);
+}
+
+void test_selectors()
+{
+    static const char html[] = "<p class=x>one</p><p class=y>two</p>";
+    static const char selector[] = ".y";
+    lxb_html_document_t *doc = lxb_html_document_create();
+    lxb_css_parser_t *parser = lxb_css_parser_create();
+    lxb_selectors_t *selectors = lxb_selectors_create();
+
+    CHECK(lxb_html_document_parse(doc, reinterpret_cast<const lxb_char_t *>(html),
+                                  sizeof(html) - 1) == LXB_STATUS_OK);
+    CHECK(lxb_css_parser_init(parser, nullptr) == LXB_STATUS_OK);
+    CHECK(lxb_selectors_init(selectors) == LXB_STATUS_OK);
+
+    lxb_css_selector_list_t *list = lxb_css_selectors_parse(
+        parser, reinterpret_cast<const lxb_char_t *>(selector), sizeof(selector) - 1);
+    CHECK(list != nullptr);
+    lxb_dom_node_t *found[2] = {nullptr, nullptr};
+    CHECK(lxb_selectors_find(selectors, lxb_dom_interface_node(doc), list,
+                             on_match, found) == LXB_STATUS_OK);
+    CHECK(found[0] != nullptr);
+    CHECK(found[1] == nullptr);
+    if (found[0] != nullptr) {
+        CHECK(text_of(doc, found[0]) == "two");
+    }
+
+    lxb_selectors_destroy(selectors, true);
+    lxb_css_parser_destroy(parser, true);
+    lxb_css_selector_list_destroy_memory(list);
+    lxb_html_document_destroy(doc);
+}
+
+void test_encoding()
+{
+    // Shift_JIS: 日 (93 FA), 本 (96 7B), half-width katakana A (B1), 'A'.
+    static const char sjis[] = "\x93\xFA\x96\x7B\xB1" "A";
+    const lxb_char_t *data = reinterpret_cast<const lxb_char_t *>(sjis);
+    const lxb_char_t *end = data + sizeof(sjis) - 1;
+    const lxb_encoding_data_t *enc = lxb_encoding_data(LXB_ENCODING_SHIFT_JIS);
+    lxb_codepoint_t cp[8] = {0};
+    lxb_encoding_decode_t decode;
+
+    CHECK(enc != nullptr);
+    CHECK(lxb_encoding_decode_init(&decode, enc, cp, 8) == LXB_STATUS_OK);
+    CHECK(enc->decode(&decode, &data, end) == LXB_STATUS_OK);
+    CHECK(lxb_encoding_decode_finish(&decode) == LXB_STATUS_OK);
+    CHECK(lxb_encoding_decode_buf_used(&decode) == 4);
+    CHECK(cp[0] == 0x65E5);
+    CHECK(cp[1] == 0x672C);
+    CHECK(cp[2] == 0xFF71);
+    CHECK(cp[3] == 0x0041);
+}
+
+void test_url()
+{
+    // "B\xC3\xBC" is "Bü" in UTF-8.
+    static const char input[] = "https://B\xC3\xBC" "cher.EXAMPLE:8080/a/./b/../c?q=1";
+    lxb_url_parser_t parser;
+    CHECK(lxb_url_parser_init(&parser, nullptr) == LXB_STATUS_OK);
+    lxb_url_t *url = lxb_url_parse(&parser, nullptr,
+                                   reinterpret_cast<const lxb_char_t *>(input),
+                                   sizeof(input) - 1);
+    lxb_url_parser_destroy(&parser, false);
+    CHECK(url != nullptr);
+    if (url == nullptr) {
+        return;
+    }
+
+    std::string scheme, host, path;
+    CHECK(lxb_url_serialize_scheme(url, append, &scheme) == LXB_STATUS_OK);
+    CHECK(scheme == "https");
+    CHECK(lxb_url_host(url)->type == LXB_URL_HOST_TYPE_DOMAIN);
+    CHECK(lxb_url_serialize_host(lxb_url_host(url), append, &host) == LXB_STATUS_OK);
+    CHECK(host == "xn--bcher-kva.example");
+    CHECK(lxb_url_has_port(url));
+    CHECK(lxb_url_port(url) == 8080);
+    CHECK(lxb_url_serialize_path(lxb_url_path(url), append, &path) == LXB_STATUS_OK);
+    CHECK(path == "/a/c");
+
+    lxb_url_memory_destroy(url);
+}
+
+} // namespace
+
+int main()
+{
+    CHECK(std::strcmp(LEXBOR_VERSION_STRING, "3.0.1") == 0);
+    test_html();
+    test_selectors();
+    test_encoding();
+    test_url();
+    if (failures != 0) {
+        std::fprintf(stderr, "%d check(s) failed\n", failures);
+        return 1;
+    }
+    std::puts("lexbor C++ consumer: ok");
+    return 0;
+}
