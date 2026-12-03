@@ -1,0 +1,109 @@
+[package.upstream]
+url = "https://github.com/sigrokproject/libserialport/archive/refs/tags/libserialport-0.1.2.tar.gz"
+checksum = "sha256:cbb1192a09ff31d34e7efdb17a2f50d9d1974461c0b81c29bb449515d78d8950"
+format = "tar.gz"
+strip-prefix = "libserialport-libserialport-0.1.2"
+# linux.c, linux_termios.c and macosx.c include "config.h" (linux.c:21,
+# linux_termios.c:36, macosx.c:21), and so do the other sources through
+# libserialport_internal.h:39-42 under LIBSERIALPORT_ATBUILD, which
+# configure generates.  Patch 0001 adds a config.h with the two macros
+# configure's "none" visibility branch defines (configure.ac:140-157,
+# SP_API and SP_PRIV empty) under cabin/, outside the public include
+# directory, and the profiles below define the other macros configure's
+# checks find.
+patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+
+[package]
+name = "cabin-ports/libserialport"
+version = "0.1.2"
+# COPYING is the LGPL version 3 and every shipped source file's header
+# grants it "either version 3 of the License, or (at your option) any later
+# version".
+license = "LGPL-3.0-or-later"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "cabin/config.h",
+  "NEWS",
+  "README",
+  "libserialport.h",
+  "libserialport_internal.h",
+  "linux.c",
+  "linux_termios.c",
+  "linux_termios.h",
+  "macosx.c",
+  "patches",
+  "serialport.c",
+  "timing.c",
+  "windows.c",
+]
+
+# libserialport.la as Makefile.am builds it (:32-45): serialport.c and
+# timing.c, with the operating system's source below.  Not ported: freebsd.c,
+# which needs libusb (configure.ac:98), the autotools build and the
+# examples.
+[target.serialport]
+type = "library"
+sources = ["serialport.c", "timing.c"]
+include-dirs = ["."]
+# Upstream builds with -std=c99 (Makefile.am:26); C11 is the oldest
+# standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# The archive is static: consumers on MSVC must not see dllimport
+# declarations (libserialport.h:282-290).
+interface-defines = ["LIBSERIALPORT_MSBUILD"]
+links = "serialport"
+
+[target.'cfg(os = "linux")'.sources]
+serialport = ["linux.c", "linux_termios.c"]
+
+[target.'cfg(os = "macos")'.sources]
+serialport = ["macosx.c"]
+
+[target.'cfg(os = "windows")'.sources]
+serialport = ["windows.c"]
+
+[profile]
+include-dirs = ["cabin"]
+
+# What configure finds on Linux and macOS: realpath, flock
+# and clock_gettime (configure.ac:130-138), and Makefile.am's
+# LIBSERIALPORT_ATBUILD (:29), which makes libserialport_internal.h include
+# config.h.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_CLOCK_GETTIME",
+  "HAVE_FLOCK",
+  "HAVE_REALPATH",
+  "HAVE_SYS_FILE_H",
+  "LIBSERIALPORT_ATBUILD",
+]
+
+# Hosts other than linux, darwin, mingw and freebsd get no operating system
+# source and no enumeration (configure.ac:104-107); freebsd.c is not ported.
+[target.'cfg(not(any(os = "linux", os = "macos", os = "windows")))'.profile]
+defines = ["NO_ENUMERATION", "NO_PORT_METADATA"]
+
+# serial_struct is in <linux/serial.h> (configure.ac:127).
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_STRUCT_SERIAL_STRUCT"]
+
+# configure.ac:115-124 checks the kernel's termios declarations.  On these
+# architectures asm/termbits.h is asm-generic/termbits.h (include/asm-generic
+# Kbuild: mandatory-y, and no arch/{x86,arm,arm64,riscv}/include/uapi/asm
+# termbits.h), whose struct termios2 has c_ispeed and c_ospeed and which
+# defines BOTHER (Linux v6.12).  HAVE_TERMIOS2_SPEED is configure.ac:39-41.
+[target.'cfg(all(os = "linux", any(arch = "x86", arch = "x86_64", arch = "arm", arch = "aarch64", arch = "riscv32", arch = "riscv64")))'.profile]
+defines = ["HAVE_DECL_BOTHER=1", "HAVE_STRUCT_TERMIOS2", "HAVE_TERMIOS2_SPEED"]
+
+# The macOS frameworks Makefile.am links (:50-51).
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["CoreFoundation", "IOKit"]
+
+# upstream's MSVC project defines LIBSERIALPORT_MSBUILD (release.props:10)
+# and links setupapi (common.props:19); windows.c also calls the registry
+# functions of advapi32.
+[target.'cfg(os = "windows")'.profile]
+defines = ["LIBSERIALPORT_MSBUILD"]
+link-libs = ["advapi32", "setupapi"]
