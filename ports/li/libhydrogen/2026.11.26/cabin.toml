@@ -1,0 +1,33 @@
+[package.upstream]
+url = "https://github.com/jedisct1/libhydrogen/archive/05d569efd91bde52f722f29b5937df99c75d22bc.tar.gz"
+checksum = "sha256:ed7396161899b010cab7297051d9ca1d34f9b6def4855c01bc54d7ccc2bdd99b"
+format = "tar.gz"
+strip-prefix = "libhydrogen-05d569efd91bde52f722f29b5937df99c75d22bc"
+
+[package]
+name = "cabin-ports/libhydrogen"
+# Upstream has no tags or releases and states 1.0 in every commit since 2022 (hydrogen.h
+# HYDRO_VERSION_MAJOR/MINOR), so the version is the date of master commit 05d569efd9.
+version = "2026.11.26"
+# MIT: impl/x25519.h (Cryptography Research); everything else is ISC (LICENSE).
+license = "ISC AND MIT"
+include = ["LICENSE", "README.md", "hydrogen.c", "hydrogen.h", "impl"]
+
+# hydrogen.c includes every impl/*.h, so it is the whole library (CMakeLists.txt compiles only
+# it on hosted targets).  Not reproduced: -march=native and the freestanding wasm32 libc layer
+# (builds/wasm32-freestanding).
+[target.hydrogen]
+type = "library"
+sources = ["hydrogen.c"]
+include-dirs = ["."]
+links = "hydrogen"
+# Upstream's build sets no C standard; C11 is the oldest Cabin can lower for MSVC.  The public
+# header is valid C99 and C++98 (measured: Apple clang 21 and gcc 16 with
+# -pedantic-errors, header as -isystem).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# RtlGenRandom (impl/random/windows.h), which upstream links through an MSVC-only pragma.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32"]
