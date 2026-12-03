@@ -1,0 +1,75 @@
+--- a/lo/lo.h
++++ b/lo/lo.h
+@@ -30,7 +30,9 @@
+ #include "lo/lo_osc_types.h"
+ #include "lo/lo_errors.h"
+ #include "lo/lo_lowlevel.h"
+-@THREADS_INCLUDE@
++/* Changed for cabin-ports on 2026-12-02: includes the thread header, as
++   CMake does with THREADING on. */
++#include "lo/lo_serverthread.h"
+ 
+ /**
+  * \defgroup liblo High-level OSC API
+--- a/lo/lo_endian.h
++++ b/lo/lo_endian.h
+@@ -109,7 +109,7 @@
+ #ifdef LO_BIGENDIAN
+ #undef LO_BIGENDIAN
+ #endif
+-#if @LO_BIGENDIAN@ == 2
++#if 0
+ #ifdef __BIG_ENDIAN__
+ #define LO_BIGENDIAN 1
+ #else
+@@ -120,8 +120,15 @@
+ #endif
+ #endif
+ #else
+-#define LO_BIGENDIAN @LO_BIGENDIAN@
++/* Changed for cabin-ports on 2026-12-02: the preprocessor decides the byte
++   order that CMake's test_big_endian would write; cl targets are little-endian. */
++#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && \
++    __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define LO_BIGENDIAN 1
++#else
++#define LO_BIGENDIAN 0
+ #endif
++#endif
+ 
+ /* Host to OSC and OSC to Host conversion macros */
+ #if LO_BIGENDIAN
+--- a/src/config.h
++++ b/src/config.h
+@@ -1,14 +1,20 @@
+-#cmakedefine PACKAGE_NAME "@PACKAGE_NAME@"
+-#cmakedefine PACKAGE_VERSION "@PACKAGE_VERSION@"
++#define PACKAGE_NAME "liblo"
++#define PACKAGE_VERSION "0.36"
+ #define VERSION PACKAGE_VERSION
+-#cmakedefine LO_SO_VERSION @LO_SO_VERSION@
++#define LO_SO_VERSION {14, 1, 7}
+ 
+-#cmakedefine HAVE_POLL
+-#cmakedefine HAVE_SELECT
+-#cmakedefine HAVE_GETIFADDRS
+-#cmakedefine HAVE_INET_PTON
+-#cmakedefine HAVE_LIBPTHREAD
+-#cmakedefine HAVE_WIN32_THREADS
+-#cmakedefine ENABLE_THREADS
++/* What CMake's checks find on Windows (select assumed, win32 threads) and
++   elsewhere (pthreads, since CMAKE_THREAD_PREFER_PTHREAD is ON). */
++#ifdef _WIN32
++#define HAVE_SELECT
++#define HAVE_WIN32_THREADS
++#else
++#define HAVE_POLL
++#define HAVE_SELECT
++#define HAVE_GETIFADDRS
++#define HAVE_INET_PTON
++#define HAVE_LIBPTHREAD
++#endif
++#define ENABLE_THREADS
+ 
+-#define PRINTF_LL "@PRINTF_LL@"
++#define PRINTF_LL "ll"
