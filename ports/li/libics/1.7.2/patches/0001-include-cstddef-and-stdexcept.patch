@@ -1,0 +1,13 @@
+--- a/support/cpp_interface/libics.hpp
++++ b/support/cpp_interface/libics.hpp
+@@ -37,7 +37,10 @@
+ #ifndef LIBICS_CPP_H
+ #define LIBICS_CPP_H
+ 
++// Changed for cabin-ports on 2026-12-02: include <cstddef> and <stdexcept>, which this header uses.
++#include <cstddef>
+ #include <cstdint>
++#include <stdexcept>
+ #include <string>
+ #include <utility>
+ #include <vector>

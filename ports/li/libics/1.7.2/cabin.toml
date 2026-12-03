@@ -1,0 +1,105 @@
+[package.upstream]
+url = "https://github.com/svi-opensource/libics/archive/refs/tags/1.7.2.tar.gz"
+checksum = "sha256:31b86667a2650ab4c095a682546044ca59185a328dfba161a94f8b5c752c5927"
+format = "tar.gz"
+strip-prefix = "libics-1.7.2"
+# Patch 0001 makes support/cpp_interface/libics.hpp include <cstddef> and
+# <stdexcept> itself; a consumer including it first fails under g++-16
+# (measured: 'ptrdiff_t' was not declared in this scope).
+patches = ["patches/0001-include-cstddef-and-stdexcept.patch"]
+
+# CMakeLists.txt:48 copies libics_conf.h.in verbatim (COPYONLY) to libics_conf.h.
+[[package.upstream.copy]]
+from = "libics_conf.h.in"
+to = "libics_conf.h"
+
+[package]
+name = "cabin-ports/libics"
+version = "1.7.2"
+# Every file header grants LGPL-2.0-or-later (GNU_LICENSE is the 2.1 text).
+# Zlib: libics_gzip.c:48-54 says most of it is copied from zlib's gzio.c.
+# libics_compress.c is based on public-domain (N)compress code.
+license = "LGPL-2.0-or-later AND Zlib"
+include = [
+  "GNU_LICENSE",
+  "patches",
+  "README",
+  "libics.h",
+  "libics_binary.c",
+  "libics_compress.c",
+  "libics_conf.h",
+  "libics_data.c",
+  "libics_gzip.c",
+  "libics_history.c",
+  "libics_intern.h",
+  "libics_ll.h",
+  "libics_preview.c",
+  "libics_read.c",
+  "libics_sensor.c",
+  "libics_sensor.h",
+  "libics_test.c",
+  "libics_test.h",
+  "libics_top.c",
+  "libics_util.c",
+  "libics_write.c",
+  "support/cpp_interface/libics.cpp",
+  "support/cpp_interface/libics.hpp",
+]
+
+# Upstream's CMake build enables zlib when it finds it (CMakeLists.txt:88-96),
+# which defines ICS_ZLIB for gzip-compressed data; the build without zlib is
+# not ported.
+[dependencies]
+"cabin-ports/zlib" = "^1.3"
+
+# The C library (CMakeLists.txt:49-63).  The standards are CMakeLists.txt:29-30
+# (C99, raised to C11, the oldest cl accepts); upstream's gnu99 build is why
+# Linux gets _DEFAULT_SOURCE for strtok_r and strcasecmp (libics_read.c).
+# Not ported: the shared library (BUILD_ICSLIB, USE_ICSLIB_DLL).
+[target.ics]
+type = "library"
+sources = [
+  "libics_binary.c",
+  "libics_compress.c",
+  "libics_data.c",
+  "libics_gzip.c",
+  "libics_history.c",
+  "libics_preview.c",
+  "libics_read.c",
+  "libics_sensor.c",
+  "libics_test.c",
+  "libics_top.c",
+  "libics_util.c",
+  "libics_write.c",
+]
+include-dirs = ["."]
+c-standard = "c11"
+interface-c-standard = "c99"
+defines = ["ICS_ZLIB"]
+interface-defines = ["ICS_ZLIB"]
+links = "ics"
+deps = [{ name = "cabin-ports/zlib", public = false }]
+
+# The C++ interface, built by default (CMakeLists.txt:212-215); C++14 is
+# support/cpp_interface/CMakeLists.txt:11.
+[target.ics_cpp]
+type = "library"
+sources = ["support/cpp_interface/libics.cpp"]
+include-dirs = ["support/cpp_interface"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+links = "ics_cpp"
+deps = [{ name = "ics", public = false }]
+
+# CMakeLists.txt:100-103 and :82-85 on UNIX.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_STRTOK_R"]
+link-libs = ["m"]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# libics_util.c:153 tests WIN32, which CMake's MSVC
+# defaults define (/DWIN32) but cl does not.
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
