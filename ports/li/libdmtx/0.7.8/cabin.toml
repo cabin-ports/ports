@@ -1,0 +1,67 @@
+[package.upstream]
+url = "https://github.com/dmtx/libdmtx/archive/refs/tags/v0.7.8.tar.gz"
+checksum = "sha256:2394bf1d1d693a5a4ca3cfcc1bb28a4d878bdb831ea9ca8f3d5c995d274bdc39"
+format = "tar.gz"
+strip-prefix = "libdmtx-0.7.8"
+
+# Exports dmtx.h alone, as upstream installs it; the root also holds
+# dmtxstatic.h, whose private declarations and min/max macros stay internal.
+[[package.upstream.copy]]
+from = "dmtx.h"
+to = "include/dmtx.h"
+
+[package]
+name = "cabin-ports/libdmtx"
+version = "0.7.8"
+# LicenseRef-Rockliff: dmtxreedsol.c derives from Simon Rockliff's 1991 Reed-Solomon code, whose notice permits free modification and distribution provided his name stays in the heading comments, which dmtxreedsol.c:10-11 keeps.
+license = "BSD-2-Clause AND LicenseRef-Rockliff"
+include = [
+  "LICENSE",
+  "dmtx.c",
+  "dmtx.h",
+  "dmtxbytelist.c",
+  "dmtxdecode.c",
+  "dmtxdecodescheme.c",
+  "dmtxencode.c",
+  "dmtxencodeascii.c",
+  "dmtxencodebase256.c",
+  "dmtxencodec40textx12.c",
+  "dmtxencodeedifact.c",
+  "dmtxencodeoptimize.c",
+  "dmtxencodescheme.c",
+  "dmtxencodestream.c",
+  "dmtximage.c",
+  "dmtxmatrix3.c",
+  "dmtxmessage.c",
+  "dmtxplacemod.c",
+  "dmtxreedsol.c",
+  "dmtxregion.c",
+  "dmtxscangrid.c",
+  "dmtxstatic.h",
+  "dmtxsymbol.c",
+  "dmtxtime.c",
+  "dmtxvector2.c",
+  "include",
+]
+# Makefile.am:9 builds with -std=c99; C11 is the oldest standard Cabin can
+# lower for MSVC.  dmtx.h needs C99 or C++11: its enum ends in a trailing
+# comma (dmtx.h:70-75).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# The static library upstream's CMake builds (CMakeLists.txt:30-41), without
+# HAVE_CONFIG_H, like that build.  Not ported: the shared library, the
+# autotools build, the tests, and DMTX_READER_PROGRAMMING (off upstream; it
+# changes dmtxEncodeDataMatrix's prototype).
+[target.dmtx]
+type = "library"
+# dmtx.c includes the other sources, so they are not listed.
+sources = ["dmtx.c"]
+include-dirs = ["include"]
+defines = ["VERSION=\"0.7.8\""]
+links = "dmtx"
+
+# CMakeLists.txt:17,34 link m on every non-MSVC platform.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
