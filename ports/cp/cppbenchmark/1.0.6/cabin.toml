@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/chronoxor/CppBenchmark/archive/refs/tags/1.0.6.0.tar.gz"
+checksum = "sha256:8b94f2597416719d8e6d1a3107e48cb6a07c1a1fa1c86eb09bebba80f54d56a0"
+format = "tar.gz"
+strip-prefix = "CppBenchmark-1.0.6.0"
+
+# Upstream tags four components; 1.0.6 is the tag 1.0.6.0 (version.h).
+[package]
+name = "cabin-ports/cppbenchmark"
+version = "1.0.6"
+license = "MIT"
+include = ["LICENSE", "include", "source"]
+
+[dependencies]
+"cabin-ports/cpp-optparse" = "=2022.5.2"
+"cabin-ports/hdrhistogram-c" = "=0.12.1"
+
+# Not ported: the examples, tests and documentation.
+[target.cppbenchmark]
+type = "library"
+sources = [
+  "source/benchmark/barrier.cpp",
+  "source/benchmark/benchmark.cpp",
+  "source/benchmark/benchmark_base.cpp",
+  "source/benchmark/benchmark_pc.cpp",
+  "source/benchmark/benchmark_threads.cpp",
+  "source/benchmark/console.cpp",
+  "source/benchmark/context.cpp",
+  "source/benchmark/context_pc.cpp",
+  "source/benchmark/context_threads.cpp",
+  "source/benchmark/environment.cpp",
+  "source/benchmark/executor.cpp",
+  "source/benchmark/launcher.cpp",
+  "source/benchmark/launcher_console.cpp",
+  "source/benchmark/phase_core.cpp",
+  "source/benchmark/phase_metrics.cpp",
+  "source/benchmark/phase_scope.cpp",
+  "source/benchmark/reporter_console.cpp",
+  "source/benchmark/reporter_csv.cpp",
+  "source/benchmark/reporter_json.cpp",
+  "source/benchmark/settings.cpp",
+  "source/benchmark/system.cpp",
+]
+include-dirs = ["include"]
+deps = ["cabin-ports/cpp-optparse", "cabin-ports/hdrhistogram-c"]
+links = "cppbenchmark"
+# Upstream sets C++23 through build scripts outside the archive and states no
+# standard; the sources need C++17 (std::scoped_lock, [[maybe_unused]]).
+# The interface is C++11
+# (measured: every public header, -isystem, g++ 16 and clang++ 23).
+cxx-standard = "c++17"
+interface-cxx-standard = "c++11"
+
+# Upstream links Threads::Threads (CMakeLists.txt:36).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+# system.cpp reads the registry (RegOpenKeyExA); upstream gets advapi32 from
+# CMake's default MSVC libraries.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32"]
