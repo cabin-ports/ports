@@ -6,9 +6,10 @@ strip-prefix = "libmaxminddb-1.14.1"
 # The patch fills in maxminddb_config.h, which CMake configures from the
 # copied template (CMakeLists.txt:43-44), with the preprocessor deciding what
 # check_type_size decides there: __SIZEOF_INT128__ stands for "unsigned
-# __int128" (GCC and Clang on 64-bit targets), its absence for cl and 32-bit
-# targets.  The mode(TI) fallback, chosen only where __int128 is missing but
-# mode(TI) exists, is not reproduced.
+# __int128" (GCC and Clang on 64-bit targets), its absence for 32-bit targets.
+# Under _MSC_VER (cl and clang-cl) the header uses the byte array, so a cl
+# library and clang-cl consumers agree.  The mode(TI) fallback, chosen only
+# where __int128 is missing but mode(TI) exists, is not reproduced.
 patches = ["patches/0001-fill-in-maxminddb-config-h.patch"]
 
 [[package.upstream.copy]]
