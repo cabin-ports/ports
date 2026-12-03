@@ -1,0 +1,65 @@
+[package.upstream]
+# Upstream tags v0.3; the port version has three components.
+url = "https://github.com/xiph/libopusenc/archive/refs/tags/v0.3.tar.gz"
+checksum = "sha256:5637474cdf4ff693977fe74039049349fef7b65e3a94ad8bde51ecfcd1e94a8e"
+format = "tar.gz"
+strip-prefix = "libopusenc-0.3"
+
+# The public header in its installed layout (Makefile.am:9-10), so consumers
+# can write <opusenc.h> or <opus/opusenc.h>.
+[[package.upstream.copy]]
+from = "include/opusenc.h"
+to = "public/opus/opusenc.h"
+
+[package]
+name = "cabin-ports/libopusenc"
+version = "0.3.0"
+# BSD-3-Clause: COPYING and the Speex resampler files; BSD-2-Clause: the other src/ files and
+# include/opusenc.h.  TU-Berlin-1.0: src/opusenc.c's notice for the autocorrelator and LPC
+# estimator derived from Degener and Bormann.
+license = "BSD-3-Clause AND BSD-2-Clause AND TU-Berlin-1.0"
+include = ["COPYING", "AUTHORS", "README.md", "include", "public", "src"]
+
+[dependencies]
+"cabin-ports/opus" = "=1.6.1"
+
+# Not ported: examples/opusenc_example.c.
+[target.opusenc]
+type = "library"
+sources = [
+  "src/ogg_packer.c",
+  "src/opus_header.c",
+  "src/opusenc.c",
+  "src/picture.c",
+  "src/resample.c",
+  "src/unicode_support.c",
+]
+include-dirs = ["public", "public/opus"]
+# configure.ac:31 and :90 and Makefile.am:3; PACKAGE_NAME and PACKAGE_VERSION
+# stand in for config.h, which the sources include only under HAVE_CONFIG_H.
+defines = [
+  "OPE_BUILD",
+  "RESAMPLE_FULL_SINC_TABLE=1",
+  "OUTSIDE_SPEEX",
+  "RANDOM_PREFIX=libopusenc",
+  'PACKAGE_NAME="libopusenc"',
+  'PACKAGE_VERSION="0.3"',
+]
+# opusenc.h includes <opus.h>.
+deps = [{ name = "cabin-ports/opus", public = true }]
+# Upstream states no standard; the sources need C99 (static inline in
+# resample.c, measured with gcc-16 and clang at -std=c89), and C11 is the
+# oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+# Measured: a consumer of opusenc.h builds with -isystem at -std=c89
+# -pedantic-errors and -std=c++98 on gcc-16 and clang.
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "opusenc"
+
+# Sources include their siblings and opusenc.h unqualified.
+[profile]
+include-dirs = ["include", "src"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
