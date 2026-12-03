@@ -1,0 +1,124 @@
+[package.upstream]
+url = "https://github.com/carnegierobotics/LibMultiSense/archive/refs/tags/7.9.0.tar.gz"
+checksum = "sha256:15a921de437c2f4e14d4379bf6d97362e90f341411c51001999ea5194e580ba4"
+format = "tar.gz"
+strip-prefix = "LibMultiSense-7.9.0"
+
+# The headers upstream installs into include/MultiSense
+# (source/LibMultiSense/CMakeLists.txt:1-7, :114); copying them keeps the
+# private details/ headers and MultiSenseMultiChannel.hh beside them off the
+# include path.
+[[package.upstream.copy]]
+from = "source/LibMultiSense/include/MultiSense/MultiSenseChannel.hh"
+to = "include/MultiSense/MultiSenseChannel.hh"
+
+[[package.upstream.copy]]
+from = "source/LibMultiSense/include/MultiSense/MultiSenseSerialization.hh"
+to = "include/MultiSense/MultiSenseSerialization.hh"
+
+[[package.upstream.copy]]
+from = "source/LibMultiSense/include/MultiSense/MultiSenseTypes.hh"
+to = "include/MultiSense/MultiSenseTypes.hh"
+
+[[package.upstream.copy]]
+from = "source/LibMultiSense/include/MultiSense/MultiSenseUtilities.hh"
+to = "include/MultiSense/MultiSenseUtilities.hh"
+
+[package]
+name = "cabin-ports/libmultisense"
+version = "7.9.0"
+license = "BSD-3-Clause"
+include = [
+  "LICENSE.TXT",
+  "include",
+  "source/LibMultiSense/details",
+  "source/LibMultiSense/include",
+  "source/Wire/include",
+  "source/Wire/source",
+]
+# The new API requires C++17 (CMakeLists.txt:80-84).
+cxx-standard = "c++17"
+
+# json-serialization is upstream's BUILD_JSON_SERIALIZATION (CMakeLists.txt:52),
+# off by default; MultiSenseSerialization carries its header-only
+# MultiSenseSerialization.hh with nlohmann_json (source/LibMultiSense/CMakeLists.txt:5-7, :53-54).
+[dependencies]
+"cabin-ports/nlohmann_json" = { version = "=3.12.0", optional = true }
+
+[features]
+default = []
+json-serialization = ["dep:cabin-ports/nlohmann_json"]
+
+# The legacy API (source/Legacy, BUILD_LEGACY_API, upstream's default,
+# CMakeLists.txt:46) is not ported; this is the C++17 API as upstream's CI
+# builds it (.github/workflows/build.yml:46).  Upstream's static build: the
+# MultiSense library (source/LibMultiSense/CMakeLists.txt:9-31) with the
+# MultiSenseWire sources it links privately (source/Wire/CMakeLists.txt:108-109,
+# source/LibMultiSense/CMakeLists.txt:34).  CRL_HAVE_CONSTEXPR is upstream's
+# constexpr check (cmake/MultiSenseCxxCheckConstexpr.cmake:8).
+# Not ported: MultiSenseWire's headers for consumers (upstream installs it as
+# its own CMake package, source/Wire/CMakeLists.txt:159-171), the OpenCV
+# helpers (BUILD_OPENCV, off by default, CMakeLists.txt:50; OpenCV has no
+# port), MULTISENSE_USE_MONOTONIC_CLOCK (off by default,
+# source/Wire/CMakeLists.txt:8), the stdc++fs or c++fs link that
+# std::filesystem needs before GCC 9 and LLVM 9
+# (cmake/MultiSenseCxxCheckFilesystem.cmake:13-26), the Python bindings and
+# the utility programs.
+[target.MultiSense]
+type = "library"
+sources = [
+  "source/LibMultiSense/details/factory.cc",
+  "source/LibMultiSense/details/legacy/calibration.cc",
+  "source/LibMultiSense/details/legacy/channel.cc",
+  "source/LibMultiSense/details/legacy/configuration.cc",
+  "source/LibMultiSense/details/legacy/info.cc",
+  "source/LibMultiSense/details/legacy/ip.cc",
+  "source/LibMultiSense/details/legacy/message.cc",
+  "source/LibMultiSense/details/legacy/status.cc",
+  "source/LibMultiSense/details/legacy/storage.cc",
+  "source/LibMultiSense/details/legacy/udp.cc",
+  "source/LibMultiSense/details/legacy/utilities.cc",
+  "source/LibMultiSense/details/multi_channel.cc",
+  "source/LibMultiSense/details/utilities.cc",
+  "source/Wire/source/utility/Exception.cc",
+  "source/Wire/source/utility/TimeStamp.cc",
+]
+include-dirs = ["include"]
+defines = ["CRL_HAVE_CONSTEXPR", "MultiSense_STATIC"]
+interface-defines = ["MultiSense_STATIC"]
+interface-cxx-standard = "c++17"
+links = "MultiSense"
+
+[target.MultiSenseSerialization]
+type = "header-only"
+interface-cxx-standard = "c++17"
+required-features = ["json-serialization"]
+deps = [
+  { name = "MultiSense", public = true },
+  { name = "cabin-ports/nlohmann_json", public = true },
+]
+
+[profile]
+include-dirs = ["source/LibMultiSense/include", "source/Wire/include"]
+
+# The sources test WIN32, which CMake defines on Windows; the MSVC defines
+# (CMakeLists.txt:33), NEED_VASPRINTF for MSVC's C runtime, which has no
+# vasprintf (source/Wire/CMakeLists.txt:10, :111-113), and ws2_32
+# (source/LibMultiSense/CMakeLists.txt:73-74).
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "WIN32",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_WINSOCK_DEPRECATED_NO_WARNINGS",
+  "NEED_VASPRINTF=1",
+]
+link-libs = ["ws2_32"]
+
+# Upstream links Threads::Threads publicly (source/LibMultiSense/CMakeLists.txt:71-72);
+# its CMake files have no Android case.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+# Upstream links rt where CMAKE_SYSTEM_NAME is Linux (source/LibMultiSense/CMakeLists.txt:75-76).
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["rt"]
