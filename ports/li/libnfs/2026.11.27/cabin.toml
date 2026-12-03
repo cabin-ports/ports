@@ -9,10 +9,14 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 # where upstream tests WIN32.  cl defines only _WIN32; WIN32 comes from
 # CMake's default MSVC flags, which Cabin does not pass, and a target's
 # interface-defines cannot be platform-conditional.
+# Patch 0002 leaves max_align_t out of lib/libnfs-zdr.c under MSVC, whose C
+# library declares none, as upstream's MSVC build (no C standard) does
+# (check-windows: libnfs-zdr.c(80) C2061 "identifier 'max_align_t'").
 # LGPL-2.1 section 1 notices of include/nfsc/libnfs.h and
-# include/nfsc/libnfs-zdr.h, whose lines 0001 carries (the License's
-# condition that copies keep them).  They differ only in the copyright line,
-# given here in that order:
+# include/nfsc/libnfs-zdr.h (0001) and lib/libnfs-zdr.c (0002), whose lines
+# those patches carry (the License's condition that copies keep them).  They
+# differ only in the copyright line: libnfs.h has the first, the others the
+# second:
 # Copyright (C) 2010 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
 # Copyright (C) 2012 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
 #
@@ -28,7 +32,10 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with this program; if not, see <http://www.gnu.org/licenses/>.
-patches = ["patches/0001-test-_WIN32-in-the-public-headers.patch"]
+patches = [
+  "patches/0001-test-_WIN32-in-the-public-headers.patch",
+  "patches/0002-skip-max_align_t-under-msvc.patch",
+]
 
 # Upstream installs include/nfsc and the seven protocol headers into
 # include/nfsc (CMakeLists.txt:326-336); include/ also holds private headers.
@@ -163,6 +170,10 @@ include-dirs = ["public"]
 # the headers as system headers (measured).
 interface-c-standard = "c89"
 interface-cxx-standard = "c++98"
+# In strict C, glibc declares caddr_t and u_int, which the public headers use,
+# only under _DEFAULT_SOURCE (measured: check-linux, libnfs-zdr.h:90 "unknown
+# type name 'caddr_t'").
+interface-defines = ["_DEFAULT_SOURCE"]
 links = "nfs"
 
 [target.'cfg(os = "windows")'.sources]
