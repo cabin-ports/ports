@@ -1,0 +1,34 @@
+[package.upstream]
+url = "https://github.com/seleznevae/libfort/archive/refs/tags/v0.5.2.tar.gz"
+checksum = "sha256:244a38196162090a81e3b6be94c0451e17c916f0d5e0619a322eb70282d4aedf"
+format = "tar.gz"
+strip-prefix = "libfort-0.5.2"
+
+# MIT: libfort's LICENSE.
+# Unlicense: the vendored sheredom utf8.h in lib/fort.c (:383-407).
+# HPND-Markus-Kuhn: the mk_wcwidth() functions of lib/fort.c, from Kuhn's
+# wcwidth.c, with his notice at :7589-7593.
+[package]
+name = "cabin-ports/libfort"
+# The v0.5.2 tag's fort.h still says LIBFORT_VERSION_STR "0.5.1".
+version = "0.5.2"
+license = "MIT AND Unlicense AND HPND-Markus-Kuhn"
+include = ["LICENSE", "lib/fort.c", "lib/fort.h", "lib/fort.hpp"]
+
+# The static library of upstream's lib/CMakeLists.txt (add_library(fort
+# fort.c)), with lib/ as the include root as its install puts fort.h and
+# fort.hpp there.  Wide-character and UTF-8 support stay on, as upstream's
+# defaults; FT_SHARED is only for a Windows DLL.
+# Not reproduced: position-independent code (lib/CMakeLists.txt:18).
+[target.fort]
+type = "library"
+sources = ["lib/fort.c"]
+include-dirs = ["lib"]
+# Upstream builds fort.c as C99 and gnu89 (.github/workflows/ci.yml:46,
+# :55); C11 is the oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+# Upstream tests gnu89 (README.md:347); strict c89 (measured).
+interface-c-standard = "c89"
+# fort.hpp needs C++11 (README.md:34, CMakeLists.txt:35).
+interface-cxx-standard = "c++11"
+links = "fort"
