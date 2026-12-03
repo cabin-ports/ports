@@ -47,10 +47,11 @@ license = "MIT AND BSD-3-Clause"
 include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "patches", "src/librats"]
 # C++17 is upstream's stated standard (CMakeLists.txt:74-75).  Upstream sets
 # no C standard: C11 is the oldest Cabin can lower for MSVC, and the C
-# headers' C99 is measured.
+# headers' floor is measured: a consumer including them as -isystem builds
+# under -std=c89 -pedantic-errors on gcc 16 and clang.
 c-standard = "c11"
 cxx-standard = "c++17"
-interface-c-standard = "c99"
+interface-c-standard = "c89"
 interface-cxx-standard = "c++17"
 
 # The static rats library of CMakeLists.txt:148-391 with the C API that
