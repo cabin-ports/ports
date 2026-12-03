@@ -1,0 +1,44 @@
+[package.upstream]
+url = "https://github.com/maxmind/libmaxminddb/releases/download/1.14.1/libmaxminddb-1.14.1.tar.gz"
+checksum = "sha256:ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d"
+format = "tar.gz"
+strip-prefix = "libmaxminddb-1.14.1"
+# The patch fills in maxminddb_config.h, which CMake configures from the
+# copied template (CMakeLists.txt:43-44), with the preprocessor deciding what
+# check_type_size decides there: __SIZEOF_INT128__ stands for "unsigned
+# __int128" (GCC and Clang on 64-bit targets), its absence for 32-bit targets.
+# Under _MSC_VER (cl and clang-cl) the header uses the byte array, so a cl
+# library and clang-cl consumers agree.  The mode(TI) fallback, chosen only
+# where __int128 is missing but mode(TI) exists, is not reproduced.
+patches = ["patches/0001-fill-in-maxminddb-config-h.patch"]
+
+[[package.upstream.copy]]
+from = "include/maxminddb_config.h.cmake.in"
+to = "include/maxminddb_config.h"
+
+[package]
+name = "cabin-ports/libmaxminddb"
+version = "1.14.1"
+# src/maxminddb-compat-util.h carries BSD-3-Clause (memmem, strdup, strndup) and BSD-2-Clause (strnlen) code copied from FreeBSD.
+license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause"
+include = ["AUTHORS", "Changes.md", "LICENSE", "NOTICE", "README.md", "include", "patches", "src"]
+# CMakeLists.txt:8 sets C99 (CMAKE_C_STANDARD) with extensions off.  C11 is
+# the oldest standard Cabin can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# The static library CMake builds by default (CMakeLists.txt:46-65).
+# PACKAGE_VERSION is what MMDB_lib_version() returns.  Not ported: the shared
+# library and the mmdblookup tool.  Not reproduced: position-independent code
+# (Cabin drops a dependency's raw compiler flags).
+[target.maxminddb]
+type = "library"
+sources = ["src/data-pool.c", "src/maxminddb.c"]
+include-dirs = ["include"]
+defines = ['PACKAGE_VERSION="1.14.1"']
+links = "maxminddb"
+
+# CMakeLists.txt:64-65.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
