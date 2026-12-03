@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/cginternals/cpplocate/archive/refs/tags/v2.3.0.tar.gz"
+checksum = "sha256:07c9ccaa564c1c50ab436b6b5c9b1acb67abc37ba06ca7e611815df75416cbb6"
+format = "tar.gz"
+strip-prefix = "cpplocate-2.3.0"
+# liblocate.h and cpplocate.h include liblocate_api.h and cpplocate_api.h, which
+# CMake generates (source/liblocate/CMakeLists.txt:69-77, and the same in
+# source/cpplocate/CMakeLists.txt).  The patch adds headers that stand in for
+# them for the static build, defining LIBLOCATE_API and CPPLOCATE_API, the only
+# macros the sources use, empty.
+patches = ["patches/0001-add-the-static-build-api-headers.patch"]
+
+[package]
+name = "cabin-ports/cpplocate"
+version = "2.3.0"
+license = "MIT"
+include = ["LICENSE", "AUTHORS", "source/liblocate", "source/cpplocate", "patches"]
+# C11 and C++11 are stated by cmake/CompileOptions.cmake:22-23; cxx-standard is
+# the oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c11"
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# Not ported: the shared build, the configure-generated cpplocate-version.h,
+# which nothing includes, and upstream's -pthread, which nothing uses.
+[target.liblocate]
+type = "library"
+sources = ["source/liblocate/source/liblocate.c", "source/liblocate/source/utils.c"]
+include-dirs = ["source/liblocate/include"]
+links = "locate"
+
+[target.cpplocate]
+type = "library"
+sources = ["source/cpplocate/source/cpplocate.cpp"]
+include-dirs = ["source/cpplocate/include"]
+links = "cpplocate"
+deps = [{ name = "liblocate", public = true }]
+
+# SYSTEM_<OS> selects the platform code (cmake/CompileOptions.cmake:49-51).
+# dladdr lives in libdl before glibc 2.34 (CompileOptions.cmake:159-167).
+[target.'cfg(os = "linux")'.profile]
+defines = ["SYSTEM_LINUX"]
+link-libs = ["dl"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["SYSTEM_DARWIN"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["SYSTEM_WINDOWS"]
