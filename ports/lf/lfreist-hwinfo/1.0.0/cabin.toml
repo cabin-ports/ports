@@ -1,0 +1,123 @@
+[package.upstream]
+url = "https://github.com/lfreist/hwinfo/archive/refs/tags/c%2B%2B17.tar.gz"
+checksum = "sha256:e360b2fb658f2dea717785b0594119849233c33412187b3a44b88ab4ba9a111d"
+format = "tar.gz"
+strip-prefix = "hwinfo-c-17"
+# 0001 adds build.c, the package's build script, because upstream's build
+# generates what PCIMapper.cpp includes: the script writes pci.ids.h, data/pci.ids
+# as a byte array, as data/embed.cmake does.  It needs nothing of the machine.
+# 0002 gives apple/battery.cpp's getVendor() internal linkage: apple/cpu.cpp
+# defines the same function, which upstream links into another shared library,
+# and a static link of both fails (measured on macOS: "duplicate symbol
+# 'hwinfo::getVendor()'").
+# MIT License notice of src/apple/battery.cpp, whose lines 0002 carries (the
+# License's condition that copies include it):
+# Copyright (c) 2022 Leon Freist
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = [
+  "patches/0001-add-build-script.patch",
+  "patches/0002-give-battery-getvendor-internal-linkage.patch",
+]
+
+[package]
+name = "cabin-ports/lfreist-hwinfo"
+# The version CMakeLists.txt:3 declares at the c++17 release, upstream's last
+# C++17 snapshot before its C++23 2.0 rewrite.
+version = "1.0.0"
+# data/pci.ids is under the GPL, version 2 or later, or the 3-clause BSD License.
+license = "MIT AND (BSD-3-Clause OR GPL-2.0-or-later)"
+include = ["LICENSE", "README.md", "data/pci.ids", "include", "patches", "src"]
+
+# Upstream's component libraries (src/CMakeLists.txt) as one library; each
+# platform's sources guard themselves.  Not ported: the OpenCL GPU details
+# (HWINFO_GPU_OPENCL, off by default upstream).  Does not build for x86-64
+# macOS: src/apple/cpu.cpp calls cpuid::cpuid, which nothing declares
+# (measured with -arch x86_64).
+[target.hwinfo]
+type = "library"
+sources = [
+  "src/PCIMapper.cpp",
+  "src/apple/battery.cpp",
+  "src/apple/cpu.cpp",
+  "src/apple/disk.cpp",
+  "src/apple/gpu.cpp",
+  "src/apple/mainboard.cpp",
+  "src/apple/monitoring/cpu.cpp",
+  "src/apple/monitoring/disk.cpp",
+  "src/apple/monitoring/ram.cpp",
+  "src/apple/network.cpp",
+  "src/apple/os.cpp",
+  "src/apple/ram.cpp",
+  "src/battery.cpp",
+  "src/cpu.cpp",
+  "src/disk.cpp",
+  "src/gpu.cpp",
+  "src/linux/battery.cpp",
+  "src/linux/cpu.cpp",
+  "src/linux/disk.cpp",
+  "src/linux/gpu.cpp",
+  "src/linux/mainboard.cpp",
+  "src/linux/monitoring/cpu.cpp",
+  "src/linux/monitoring/disk.cpp",
+  "src/linux/monitoring/ram.cpp",
+  "src/linux/network.cpp",
+  "src/linux/os.cpp",
+  "src/linux/ram.cpp",
+  "src/mainboard.cpp",
+  "src/network.cpp",
+  "src/os.cpp",
+  "src/ram.cpp",
+  "src/windows/battery.cpp",
+  "src/windows/cpu.cpp",
+  "src/windows/disk.cpp",
+  "src/windows/gpu.cpp",
+  "src/windows/mainboard.cpp",
+  "src/windows/monitoring/cpu.cpp",
+  "src/windows/monitoring/disk.cpp",
+  "src/windows/monitoring/ram.cpp",
+  "src/windows/network.cpp",
+  "src/windows/os.cpp",
+  "src/windows/ram.cpp",
+  "src/windows/utils/wmi_wrapper.cpp",
+]
+include-dirs = ["include"]
+# CMakeLists.txt:5.
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+# src/CMakeLists.txt:12 defines it for a static Windows build, without which
+# include/hwinfo/platform.h declares the API dllimport.
+defines = ["HWINFO_STATIC"]
+interface-defines = ["HWINFO_STATIC"]
+links = "hwinfo"
+
+# include/hwinfo/monitoring/monitor.h starts a std::thread.  Android's libc
+# holds pthreads and the NDK has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# src/CMakeLists.txt:33, :109, :191.
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["CoreFoundation", "IOKit"]
+
+# What the Windows sources call: src/CMakeLists.txt and #pragma comment(lib)
+# name dxgi, ntdll, powrprof, setupapi and wbemuuid, and upstream's MSVC builds
+# take advapi32, ole32 and oleaut32 from CMake's default libraries.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32", "dxgi", "ntdll", "ole32", "oleaut32", "powrprof", "setupapi", "wbemuuid"]
