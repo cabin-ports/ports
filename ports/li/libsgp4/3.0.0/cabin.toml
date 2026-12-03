@@ -1,0 +1,48 @@
+[package.upstream]
+url = "https://github.com/dnwrnr/sgp4/archive/refs/tags/v3.0.tar.gz"
+checksum = "sha256:53a1ab9c2ce860af15dd8397cb4a7a1904560d72c7a78c748a34ce2755b0f301"
+format = "tar.gz"
+strip-prefix = "sgp4-3.0"
+
+# Upstream tags this release v3.0; CMakeLists.txt:3-4 declares 3.0.0.
+[package]
+name = "cabin-ports/libsgp4"
+version = "3.0.0"
+license = "Apache-2.0"
+include = ["LICENSE", "libsgp4"]
+
+# The sources of upstream's sgp4 library (libsgp4/CMakeLists.txt:1-18).  The
+# include root is the archive root, as upstream's BUILD_INTERFACE (:45-49), so
+# consumers include <libsgp4/SGP4.h>.  Not ported: the sgp4s shared library
+# (:40) and the example programs.
+[target.sgp4]
+type = "library"
+sources = [
+  "libsgp4/CoordGeodetic.cpp",
+  "libsgp4/CoordTopocentric.cpp",
+  "libsgp4/CsvTleLoader.cpp",
+  "libsgp4/DateTime.cpp",
+  "libsgp4/DecayedException.cpp",
+  "libsgp4/Eci.cpp",
+  "libsgp4/Globals.cpp",
+  "libsgp4/Observer.cpp",
+  "libsgp4/OrbitalElements.cpp",
+  "libsgp4/SGP4.cpp",
+  "libsgp4/SatelliteException.cpp",
+  "libsgp4/SolarPosition.cpp",
+  "libsgp4/TimeSpan.cpp",
+  "libsgp4/Tle.cpp",
+  "libsgp4/TleException.cpp",
+  "libsgp4/Util.cpp",
+  "libsgp4/Vector.cpp",
+]
+include-dirs = ["."]
+# C++17, upstream's stated requirement (README.md:3-5,
+# libsgp4/CMakeLists.txt:61).
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "sgp4"
+
+# The sources call <cmath> functions; upstream's CMake adds no libm.
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["m"]
