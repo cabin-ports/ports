@@ -1,0 +1,110 @@
+[package.upstream]
+# Upstream's own Zenodo deposit of tag v3.9 (jugit.fz-juelich.de refuses
+# automated downloads); 3.9 gets a .0.
+url = "https://zenodo.org/records/23535155/files/libcerf-3.9.tgz"
+checksum = "sha256:7e688186718dde76841a1edeccf29f8705da1abc3a7bd89c0ffbe260659a7c99"
+format = "tar.gz"
+
+# Upstream compiles the same eight sources as C for cerf and as C++ for
+# cerfcpp (cmake/buildLib.cmake:3-10); Cabin picks the language by extension.
+[[package.upstream.copy]]
+from = "lib/derfcx.c"
+to = "lib/derfcx.cpp"
+
+[[package.upstream.copy]]
+from = "lib/dim_w_of_x.c"
+to = "lib/dim_w_of_x.cpp"
+
+[[package.upstream.copy]]
+from = "lib/double_word.c"
+to = "lib/double_word.cpp"
+
+[[package.upstream.copy]]
+from = "lib/erfcx.c"
+to = "lib/erfcx.cpp"
+
+[[package.upstream.copy]]
+from = "lib/err_fcts.c"
+to = "lib/err_fcts.cpp"
+
+[[package.upstream.copy]]
+from = "lib/im_w_of_x.c"
+to = "lib/im_w_of_x.cpp"
+
+[[package.upstream.copy]]
+from = "lib/w_of_z.c"
+to = "lib/w_of_z.cpp"
+
+[[package.upstream.copy]]
+from = "lib/width.c"
+to = "lib/width.cpp"
+
+# Upstream installs only cerf.h (cmake/buildLib.cmake:31-34); lib/ also holds
+# private headers.
+[[package.upstream.copy]]
+from = "lib/cerf.h"
+to = "include/cerf.h"
+
+[package]
+name = "cabin-ports/libcerf"
+version = "3.9.0"
+# lib/defs.h:91 credits newos's sh4 frexp.c for frexp2; its copyright
+# significance is uncertain.
+license = "MIT"
+include = ["CHANGELOG", "LICENSE", "README.md", "include", "lib"]
+# CMakeLists.txt:41 and :45-46 state C11 and C++20.
+c-standard = "c11"
+cxx-standard = "c++20"
+
+# CERF_IEEE754 is on by default (CMakeLists.txt:25-29, :59-61).
+[profile]
+defines = ["CERF_IEEE754"]
+
+# Upstream refuses to compile C on Windows (CMakeLists.txt:36-39, cerf.h:55-57),
+# and Cabin refuses a library without sources (measured), so the C library
+# cerf needs the `c` feature.
+[features]
+default = []
+c = []
+
+# Not ported: the shared libraries, the command-line programs, the man pages,
+# the tests, the CMake and pkg-config files, and CERF_FMA, which is off by
+# default.
+[target.cerfcpp]
+type = "library"
+sources = [
+  "lib/derfcx.cpp",
+  "lib/dim_w_of_x.cpp",
+  "lib/double_word.cpp",
+  "lib/erfcx.cpp",
+  "lib/err_fcts.cpp",
+  "lib/im_w_of_x.cpp",
+  "lib/w_of_z.cpp",
+  "lib/width.cpp",
+]
+include-dirs = ["include"]
+interface-c-standard = "none"
+interface-cxx-standard = "c++20"
+links = "cerfcpp"
+
+[target.cerf]
+type = "library"
+sources = [
+  "lib/derfcx.c",
+  "lib/dim_w_of_x.c",
+  "lib/double_word.c",
+  "lib/erfcx.c",
+  "lib/err_fcts.c",
+  "lib/im_w_of_x.c",
+  "lib/w_of_z.c",
+  "lib/width.c",
+]
+include-dirs = ["include"]
+interface-c-standard = "c11"
+interface-cxx-standard = "none"
+links = "cerf"
+required-features = ["c"]
+
+# cmake/buildLib.cmake:27-29 links libm except under MSVC.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
