@@ -21,7 +21,7 @@ to = "include/librsync_export.h"
 name = "cabin-ports/librsync"
 version = "2.3.4"
 license = "LGPL-2.1-or-later"
-include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "include", "patches",
+include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "THANKS", "include", "patches",
   "src/base64.c",
   "src/buf.c",
   "src/buf.h",
