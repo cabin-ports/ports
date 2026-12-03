@@ -1,0 +1,18 @@
+[package.upstream]
+url = "https://github.com/adamyaxley/Obfuscate/archive/refs/tags/v1.0.0.tar.gz"
+checksum = "sha256:7238e4cb757354e6c526562f12775a53344b3f8271ed4eebe31ca87502f1fc81"
+format = "tar.gz"
+strip-prefix = "Obfuscate-1.0.0"
+
+[package]
+name = "cabin-ports/libobfuscate"
+version = "1.0.0"
+license = "Unlicense"
+include = ["LICENSE", "README.md", "obfuscate.h"]
+
+# C++14 is upstream's stated standard (CMakeLists.txt).  Consumers write
+# #include <obfuscate.h>, as vcpkg installs it.
+[target.libobfuscate]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++14"
