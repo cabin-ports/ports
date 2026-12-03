@@ -1,0 +1,175 @@
+[package.upstream]
+url = "https://github.com/librats/librats/archive/refs/tags/3.0.7.tar.gz"
+checksum = "sha256:95282b30ce6158d2ad9593cfebd7d41b70b78551be6e240440addb899eef7c10"
+format = "tar.gz"
+strip-prefix = "librats-3.0.7"
+# The copy steps place the two templates CMake configures
+# (CMakeLists.txt:114-136), and patch 0001 fills them in as CMake does for a
+# source archive with RATS_VERSION_OVERRIDE=3.0.7 (:3-10, 63-69) and the
+# default static build, which leaves RATS_SEARCH_FEATURES, RATS_STORAGE and
+# RATS_IMPORT_DLL undefined.
+# MIT License notice of src/librats/util/version.h.in and features.h.in, whose
+# lines 0001 carries (the License's condition that copies include it):
+# Copyright (c) 2026 librats contributors
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-configure-the-version-and-features-headers.patch"]
+
+[[package.upstream.copy]]
+from = "src/librats/util/version.h.in"
+to = "src/librats/util/version.h"
+
+[[package.upstream.copy]]
+from = "src/librats/util/features.h.in"
+to = "src/librats/util/features.h"
+
+[package]
+name = "cabin-ports/librats"
+version = "3.0.7"
+# BSD-3-Clause: curve25519-donna, src/librats/crypto/curve25519.{c,h}.
+license = "MIT AND BSD-3-Clause"
+include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "patches", "src/librats"]
+# C++17 is upstream's stated standard (CMakeLists.txt:74-75).  Upstream sets
+# no C standard: C11 is the oldest Cabin can lower for MSVC, and the C
+# headers' C99 is measured.
+c-standard = "c11"
+cxx-standard = "c++17"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++17"
+
+# The static rats library of CMakeLists.txt:148-391 with the C API that
+# RATS_BINDINGS, on by default (:92), adds (:456-462).
+# Not ported: the shared library, rats-client, the tests and examples, the
+# RATS_SEARCH_FEATURES and RATS_STORAGE modules (off by default), and the
+# getifaddrs fallback built for Android below API level 24 (:568-597).
+# Not reproduced: position-independent code (:488).
+[target.rats]
+type = "library"
+sources = [
+  "src/librats/bindings/rats.cpp",
+  "src/librats/bittorrent/bencode.cpp",
+  "src/librats/core/address.cpp",
+  "src/librats/core/chained_send_buffer.cpp",
+  "src/librats/core/endpoint_parse.cpp",
+  "src/librats/core/io_poller.cpp",
+  "src/librats/core/ip_address.cpp",
+  "src/librats/core/receive_buffer.cpp",
+  "src/librats/core/socket.cpp",
+  "src/librats/core/types.cpp",
+  "src/librats/core/udp_io.cpp",
+  "src/librats/crypto/blake2b.c",
+  "src/librats/crypto/blake2s.c",
+  "src/librats/crypto/chacha.c",
+  "src/librats/crypto/chachapoly.c",
+  "src/librats/crypto/crc32.cpp",
+  "src/librats/crypto/curve25519.c",
+  "src/librats/crypto/hkdf.c",
+  "src/librats/crypto/noise.cpp",
+  "src/librats/crypto/poly1305.c",
+  "src/librats/crypto/sha1.cpp",
+  "src/librats/crypto/sha256.c",
+  "src/librats/crypto/sha512.c",
+  "src/librats/dht/announce.cpp",
+  "src/librats/dht/bep42.cpp",
+  "src/librats/dht/dht.cpp",
+  "src/librats/dht/dht_runner.cpp",
+  "src/librats/dht/dos_blocker.cpp",
+  "src/librats/dht/find_peers.cpp",
+  "src/librats/dht/krpc.cpp",
+  "src/librats/dht/node.cpp",
+  "src/librats/dht/persistence.cpp",
+  "src/librats/dht/routing_table.cpp",
+  "src/librats/dht/rpc_manager.cpp",
+  "src/librats/dht/storage.cpp",
+  "src/librats/dht/traversal.cpp",
+  "src/librats/dht/udp_transport.cpp",
+  "src/librats/mdns/mdns.cpp",
+  "src/librats/nat/natpmp.cpp",
+  "src/librats/nat/stun.cpp",
+  "src/librats/nat/upnp.cpp",
+  "src/librats/node/dialer.cpp",
+  "src/librats/node/identify.cpp",
+  "src/librats/node/nat_status.cpp",
+  "src/librats/node/node.cpp",
+  "src/librats/node/reflexive_probe.cpp",
+  "src/librats/peer/peer_book.cpp",
+  "src/librats/peer/peer_id.cpp",
+  "src/librats/peer/peer_table.cpp",
+  "src/librats/security/noise_security.cpp",
+  "src/librats/subsystems/dht_discovery.cpp",
+  "src/librats/subsystems/file_transfer.cpp",
+  "src/librats/subsystems/hole_punch.cpp",
+  "src/librats/subsystems/mdns_discovery.cpp",
+  "src/librats/subsystems/message_json.cpp",
+  "src/librats/subsystems/peer_exchange.cpp",
+  "src/librats/subsystems/ping_service.cpp",
+  "src/librats/subsystems/port_mapping_service.cpp",
+  "src/librats/subsystems/pubsub.cpp",
+  "src/librats/subsystems/reconnection.cpp",
+  "src/librats/subsystems/relay.cpp",
+  "src/librats/subsystems/rendezvous.cpp",
+  "src/librats/transport/bbr.cpp",
+  "src/librats/transport/congestion_control.cpp",
+  "src/librats/transport/connection.cpp",
+  "src/librats/transport/reactor.cpp",
+  "src/librats/transport/relay_link.cpp",
+  "src/librats/transport/reno.cpp",
+  "src/librats/transport/send_queue.cpp",
+  "src/librats/transport/stream_transport.cpp",
+  "src/librats/transport/tcp_link.cpp",
+  "src/librats/transport/udp_connection.cpp",
+  "src/librats/transport/udp_fec.cpp",
+  "src/librats/transport/udp_live.cpp",
+  "src/librats/transport/udp_mux.cpp",
+  "src/librats/transport/udp_recovery.cpp",
+  "src/librats/transport/udp_streams.cpp",
+  "src/librats/transport/udp_transport.cpp",
+  "src/librats/transport/udp_wire.cpp",
+  "src/librats/util/fs.cpp",
+  "src/librats/util/http.cpp",
+  "src/librats/util/json.cpp",
+  "src/librats/util/logger.cpp",
+  "src/librats/util/network_monitor.cpp",
+  "src/librats/util/network_utils.cpp",
+  "src/librats/util/os.cpp",
+  "src/librats/util/version.cpp",
+  "src/librats/wire/frame.cpp",
+  "src/librats/wire/message_router.cpp",
+]
+include-dirs = ["src"]
+links = "rats"
+
+# Threads (CMakeLists.txt:513-514); Android's libc holds pthreads and the NDK
+# has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# Upstream links libatomic only where a 64-bit std::atomic does not link
+# without it (CMakeLists.txt:516-531); approximated by architecture, as
+# highway does.
+[target.'cfg(all(os = "linux", not(any(arch = "x86", arch = "x86_64", arch = "aarch64"))))'.profile]
+link-libs = ["atomic"]
+
+# CMakeLists.txt:534-536.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32", "iphlpapi", "bcrypt", "advapi32"]
+
+# The logger writes through __android_log_print (CMakeLists.txt:554-566).
+[target.'cfg(os = "android")'.profile]
+link-libs = ["log"]
