@@ -1,0 +1,160 @@
+--- a/libs/q/include/q/bit_flags.hpp
++++ b/libs/q/include/q/bit_flags.hpp
+@@ -18,6 +18,9 @@
+ #define LIBQ_BIT_FLAGS_HPP
+ 
+ #include <q/type_traits.hpp>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <stdexcept>
+ 
+ #include <cstring>
+ 
+--- a/libs/q/include/q/block.hpp
++++ b/libs/q/include/q/block.hpp
+@@ -18,6 +18,9 @@
+ #define LIBQ_BLOCK_HPP
+ 
+ #include <vector>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <stdexcept>
+ #include <string>
+ #include <memory>
+ 
+--- a/libs/q/include/q/function.hpp
++++ b/libs/q/include/q/function.hpp
+@@ -19,6 +19,9 @@
+ 
+ #include <q/pp.hpp>
+ #include <q/functional.hpp>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <stdexcept>
+ 
+ #ifdef LIBQ_ON_WINDOWS
+ #	pragma warning( push )
+--- a/libs/q/include/q/pp.hpp
++++ b/libs/q/include/q/pp.hpp
+@@ -16,6 +16,9 @@
+ 
+ #ifndef LIBQ_PP_HPP
+ #define LIBQ_PP_HPP
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <type_traits>
+ 
+ #ifdef _WIN32
+ #	define LIBQ_ON_WINDOWS
+--- a/libs/q/include/q/promise/all.hpp
++++ b/libs/q/include/q/promise/all.hpp
+@@ -21,6 +21,8 @@
+ #include <q/type_traits.hpp>
+ 
+ #include <algorithm>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <atomic>
+ 
+ namespace q {
+ 
+--- a/libs/q/include/q/stacktrace.hpp
++++ b/libs/q/include/q/stacktrace.hpp
+@@ -18,6 +18,8 @@
+ #define LIBQ_STACKTRACE_HPP
+ 
+ #include <iosfwd>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
+ #include <vector>
+ #include <string>
+ 
+--- a/libs/q/include/q/thread.hpp
++++ b/libs/q/include/q/thread.hpp
+@@ -20,6 +20,8 @@
+ #include <q/async_termination.hpp>
+ 
+ #include <q/detail/lib.hpp>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <atomic>
+ 
+ namespace q {
+ 
+--- a/libs/q/include/q/type_traits/arguments.hpp
++++ b/libs/q/include/q/type_traits/arguments.hpp
+@@ -16,6 +16,8 @@
+ 
+ #ifndef LIBQ_TYPE_TRAITS_ARGUMENTS_HPP
+ #define LIBQ_TYPE_TRAITS_ARGUMENTS_HPP
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
+ 
+ namespace q {
+ 
+--- a/libs/q/include/q/type_traits/core.hpp
++++ b/libs/q/include/q/type_traits/core.hpp
+@@ -18,6 +18,8 @@
+ #define LIBQ_TYPE_TRAITS_CORE_HPP
+ 
+ #include <ciso646>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
+ #include <type_traits>
+ #include <tuple>
+ #include <memory>
+--- a/libs/q/src/block.cpp
++++ b/libs/q/src/block.cpp
+@@ -18,6 +18,9 @@
+ #include <q/exception.hpp>
+ 
+ #include <cstring>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <stdexcept>
+ #include <algorithm>
+ 
+ namespace q {
+--- a/libs/q/src/blocking_dispatcher.cpp
++++ b/libs/q/src/blocking_dispatcher.cpp
+@@ -4,6 +4,8 @@
+ #include <q/time_set.hpp>
+ 
+ #include <queue>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <condition_variable>
+ 
+ namespace q {
+ 
+--- a/libs/q/src/detail/numeric.hpp
++++ b/libs/q/src/detail/numeric.hpp
+@@ -18,6 +18,9 @@
+ #define LIBQ_INTERNAL_NUMERIC_HPP
+ 
+ #include <q/pp.hpp>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
++#include <type_traits>
+ 
+ #ifdef LIBQ_ON_WINDOWS
+ #	include <intrin.h>
+--- a/libs/q/src/stacktrace.cpp
++++ b/libs/q/src/stacktrace.cpp
+@@ -24,6 +24,8 @@
+ #include <atomic>
+ #include <sstream>
+ #include <cstring>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
+ #include <string>
+ 
+ namespace q {
+--- a/libs/q/src/threadpool.cpp
++++ b/libs/q/src/threadpool.cpp
+@@ -19,6 +19,8 @@
+ #include <q/time_set.hpp>
+ 
+ #include <thread>
++// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <atomic>
+ #include <queue>
+ #include <condition_variable>
+ #include <sstream>

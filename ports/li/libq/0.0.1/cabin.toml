@@ -3,13 +3,17 @@ url = "https://github.com/grantila/q/archive/0117848bb3e6f0b130b546bc5851caf5f95
 checksum = "sha256:59a69c95e35a7b7494ee7c9ab259a583acc94f5638e660b9f336dad7e6ac6640"
 format = "tar.gz"
 strip-prefix = "q-0117848bb3e6f0b130b546bc5851caf5f95f8b7e"
+# Headers and sources use std::uint8_t, std::atomic and the like without including their standard
+# headers; libstdc++ does not supply them transitively (check-linux), first error:
+# block.hpp:31:44: 'std::uint8_t' has not been declared.  The patch only adds includes.
+patches = ["patches/0001-add-missing-standard-includes.patch"]
 
 [package]
 name = "cabin-ports/libq"
 # Upstream has no tag; the version is q_VERSION of CMakeLists.txt:9-12 at the archived commit.
 version = "0.0.1"
 license = "Apache-2.0"
-include = ["LICENSE.txt", "libs/q"]
+include = ["LICENSE.txt", "libs/q", "patches"]
 
 # Not ported: q-test (libs/q-test), upstream's optional test-support library.
 
@@ -44,7 +48,8 @@ sources = [
   "libs/q/src/threadpool.cpp",
 ]
 include-dirs = ["libs/q/include"]
-cxx-standard = "c++11"
+# cl accepts no /std: older than c++14; consumers still need only c++11, upstream's standard.
+cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
 links = "q"
 
