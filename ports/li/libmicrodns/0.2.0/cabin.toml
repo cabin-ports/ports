@@ -1,0 +1,78 @@
+[package.upstream]
+url = "https://github.com/videolabs/libmicrodns/archive/refs/tags/0.2.0.tar.gz"
+checksum = "sha256:9864a088ffef4d4255d5abf63c6f603d1dc343dfec2809ff0c3f1624045b80fa"
+format = "tar.gz"
+strip-prefix = "libmicrodns-0.2.0"
+
+[package]
+name = "cabin-ports/libmicrodns"
+version = "0.2.0"
+# compat/compat.c, compat.h, inet.c and poll.c carry the ISC terms.
+license = "LGPL-2.1-or-later AND ISC"
+include = ["AUTHORS", "COPYING", "README.md", "compat", "include", "src"]
+# Upstream sets no standard; C11 is the oldest standard Cabin can request
+# from MSVC.  Upstream states no interface standard: C89 and C++98 are
+# measured.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# libmicrodns with the libcompat that meson links into it (src/meson.build,
+# compat/meson.build).  The defines below replace meson's config.h, and
+# HAVE_CONFIG_H stays undefined.  include/mdns.h and include/utils.h, which
+# upstream does not install (include/meson.build), are on consumers' include
+# path too, as in upstream's meson dependency (meson.build:172, :197-200).
+[target.microdns]
+type = "library"
+sources = [
+  "compat/compat.c",
+  "compat/inet.c",
+  "compat/poll.c",
+  "src/mdns.c",
+  "src/rr.c",
+]
+include-dirs = ["include"]
+links = "microdns"
+
+# include/utils.h includes compat.h (meson.build:172).
+[profile]
+include-dirs = ["compat"]
+
+# meson.build's checks, all found on Linux and macOS (:70-135).
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_GETIFADDRS=1",
+  "HAVE_IFADDRS_H=1",
+  "HAVE_INET_NTOP=1",
+  "HAVE_POLL=1",
+  "HAVE_STRUCT_POLLFD=1",
+  "HAVE_UNISTD_H=1",
+]
+
+# Upstream builds in the compilers' default GNU dialect (meson.build:25-30
+# sets no c_std); _DEFAULT_SOURCE gives strict C on glibc the declarations
+# that dialect sees.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# meson.build:65-67 and :141-147.  Its checks find inet_ntop and struct
+# pollfd in Winsock (:70-88, :113-123); the poll() check fails on Windows
+# (:90-111), so compat/poll.c supplies it.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "HAVE_INET_NTOP=1",
+  "HAVE_STRUCT_POLLFD=1",
+  "UNICODE=1",
+  "_BSD_SOURCE=1",
+  "_POSIX_C_SOURCE=200809L",
+  "_UNICODE=1",
+]
+link-libs = ["ws2_32", "iphlpapi"]
+
+# meson.build:150-156.
+[target.'cfg(cc = "msvc")'.profile]
+defines = [
+  "_CRT_NONSTDC_NO_DEPRECATE",
+  "_CRT_SECURE_NO_DEPRECATE",
+  "_CRT_SECURE_NO_WARNINGS",
+]
