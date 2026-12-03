@@ -23,6 +23,7 @@ version = "4.3.5"
 # include/coap3/coap_sha1_internal.h.
 license = "BSD-2-Clause AND BSD-3-Clause AND BSD-1-Clause AND LicenseRef-RFC3174-ISOC"
 include = [
+  "AUTHORS",
   "COPYING",
   "LICENSE",
   "cabin",
