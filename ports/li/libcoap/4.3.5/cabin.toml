@@ -1,0 +1,223 @@
+[package.upstream]
+url = "https://github.com/obgm/libcoap/archive/refs/tags/v4.3.5b.tar.gz"
+checksum = "sha256:383a17d8466cee7c1cb1d4dfbffad2651004850b29eb590e9591c7bedd46741d"
+format = "tar.gz"
+strip-prefix = "libcoap-4.3.5b"
+# The sources include coap_config.h and coap3/coap_defines.h, which
+# CMakeLists.txt:739-743 generates.  Patch 0001 adds both in their place, with
+# the version strings and option defaults; the profiles below define the
+# HAVE_* macros that upstream's checks find.  On Windows, COAP_THREAD_SAFE is
+# off, as upstream's MSVC CI builds it (.github/workflows/main.yml:204), so
+# the library takes no locks there.
+patches = ["patches/0001-add-coap-config-h-and-coap-defines-h.patch"]
+
+[package]
+name = "cabin-ports/libcoap"
+# Tag v4.3.5b re-released 4.3.5 (CMakeLists.txt:15) with overflow fixes; coap.h:34's "4.3.5b" is not SemVer.
+version = "4.3.5"
+# COPYING and LICENSE are BSD-2-Clause; BSD-3-Clause is SICS, RISE AB's OSCORE
+# code (src/oscore, include/oscore); BSD-1-Clause is uthash and utlist
+# (include/coap3/coap_uthash_internal.h, coap_utlist_internal.h);
+# LicenseRef-RFC3174-ISOC is the Internet Society's 2001 Full Copyright
+# Statement on RFC 3174's SHA-1 code in src/coap_sha1.c and
+# include/coap3/coap_sha1_internal.h.
+license = "BSD-2-Clause AND BSD-3-Clause AND BSD-1-Clause AND LicenseRef-RFC3174-ISOC"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "LICENSE",
+  "cabin",
+  "include",
+  "patches",
+  "src/coap_address.c",
+  "src/coap_asn1.c",
+  "src/coap_async.c",
+  "src/coap_block.c",
+  "src/coap_cache.c",
+  "src/coap_debug.c",
+  "src/coap_dtls.c",
+  "src/coap_encode.c",
+  "src/coap_event.c",
+  "src/coap_hashkey.c",
+  "src/coap_io.c",
+  "src/coap_layers.c",
+  "src/coap_mbedtls.c",
+  "src/coap_mem.c",
+  "src/coap_net.c",
+  "src/coap_netif.c",
+  "src/coap_notls.c",
+  "src/coap_option.c",
+  "src/coap_oscore.c",
+  "src/coap_pdu.c",
+  "src/coap_prng.c",
+  "src/coap_proxy.c",
+  "src/coap_resource.c",
+  "src/coap_session.c",
+  "src/coap_sha1.c",
+  "src/coap_str.c",
+  "src/coap_subscribe.c",
+  "src/coap_tcp.c",
+  "src/coap_threadsafe.c",
+  "src/coap_time.c",
+  "src/coap_uri.c",
+  "src/coap_ws.c",
+  "src/oscore",
+]
+# Upstream builds the library as C99 (CMakeLists.txt:91).  C11 is the oldest
+# standard Cabin can request from MSVC, so the build is strict C11.  Upstream
+# states no C++ standard: C++11 is measured.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# Not optional: tests/dtls can resolve only what the default features enable (measured).
+[dependencies]
+"cabin-ports/mbedtls" = "=3.6.7"
+
+# `dtls` enables coap-3-mbedtls, which defines the same symbols as coap-3: link one of the two, not both.
+[features]
+default = []
+dtls = []
+
+# Upstream's ENABLE_DTLS=OFF build.  Not ported: the GnuTLS, OpenSSL, wolfSSL
+# and TinyDTLS backends, the options besides the defaults, the shared library,
+# the examples and the tests.
+[target.coap-3]
+type = "library"
+sources = [
+  "src/coap_address.c",
+  "src/coap_asn1.c",
+  "src/coap_async.c",
+  "src/coap_block.c",
+  "src/coap_cache.c",
+  "src/coap_debug.c",
+  "src/coap_dtls.c",
+  "src/coap_encode.c",
+  "src/coap_event.c",
+  "src/coap_hashkey.c",
+  "src/coap_io.c",
+  "src/coap_layers.c",
+  "src/coap_mem.c",
+  "src/coap_net.c",
+  "src/coap_netif.c",
+  "src/coap_notls.c",
+  "src/coap_option.c",
+  "src/coap_oscore.c",
+  "src/coap_pdu.c",
+  "src/coap_prng.c",
+  "src/coap_proxy.c",
+  "src/coap_resource.c",
+  "src/coap_session.c",
+  "src/coap_sha1.c",
+  "src/coap_str.c",
+  "src/coap_subscribe.c",
+  "src/coap_tcp.c",
+  "src/coap_threadsafe.c",
+  "src/coap_time.c",
+  "src/coap_uri.c",
+  "src/coap_ws.c",
+  "src/oscore/oscore.c",
+  "src/oscore/oscore_cbor.c",
+  "src/oscore/oscore_context.c",
+  "src/oscore/oscore_cose.c",
+  "src/oscore/oscore_crypto.c",
+]
+include-dirs = ["include"]
+links = "coap-3"
+
+# Upstream's DTLS_BACKEND=mbedtls build.
+# coap-3-mbedtls does not link with MSVC: coap_mbedtls.c:125 maps mbedtls_strndup to strndup, which the MSVC CRT lacks (measured: check-windows, LNK2019 strndup).
+[target.coap-3-mbedtls]
+type = "library"
+sources = [
+  "src/coap_address.c",
+  "src/coap_asn1.c",
+  "src/coap_async.c",
+  "src/coap_block.c",
+  "src/coap_cache.c",
+  "src/coap_debug.c",
+  "src/coap_dtls.c",
+  "src/coap_encode.c",
+  "src/coap_event.c",
+  "src/coap_hashkey.c",
+  "src/coap_io.c",
+  "src/coap_layers.c",
+  "src/coap_mbedtls.c",
+  "src/coap_mem.c",
+  "src/coap_net.c",
+  "src/coap_netif.c",
+  "src/coap_notls.c",
+  "src/coap_option.c",
+  "src/coap_oscore.c",
+  "src/coap_pdu.c",
+  "src/coap_prng.c",
+  "src/coap_proxy.c",
+  "src/coap_resource.c",
+  "src/coap_session.c",
+  "src/coap_sha1.c",
+  "src/coap_str.c",
+  "src/coap_subscribe.c",
+  "src/coap_tcp.c",
+  "src/coap_threadsafe.c",
+  "src/coap_time.c",
+  "src/coap_uri.c",
+  "src/coap_ws.c",
+  "src/oscore/oscore.c",
+  "src/oscore/oscore_cbor.c",
+  "src/oscore/oscore_context.c",
+  "src/oscore/oscore_cose.c",
+  "src/oscore/oscore_crypto.c",
+]
+include-dirs = ["include"]
+defines = ["COAP_WITH_LIBMBEDTLS=1"]
+links = "coap-3-mbedtls"
+required-features = ["dtls"]
+deps = ["cabin-ports/mbedtls:mbedtls"]
+
+[profile]
+include-dirs = ["cabin"]
+defines = [
+  "HAVE_ASSERT_H",
+  "HAVE_ERRNO_H",
+  "HAVE_INTTYPES_H",
+  "HAVE_LIMITS_H",
+  "HAVE_MALLOC",
+  "HAVE_STRNLEN",
+  "HAVE_STRUCT_CMSGHDR",
+  "HAVE_SYS_TYPES_H",
+  "HAVE_TIME_H",
+]
+
+# _GNU_SOURCE is configure.ac:1270-1309's for Linux, macOS and FreeBSD.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "_GNU_SOURCE",
+  "HAVE_ARPA_INET_H",
+  "HAVE_IFADDRS_H",
+  "HAVE_IF_NAMETOINDEX",
+  "HAVE_NETDB_H",
+  "HAVE_NETINET_IN_H",
+  "HAVE_NET_IF_H",
+  "HAVE_PTHREAD_H",
+  "HAVE_PTHREAD_MUTEX_LOCK",
+  "HAVE_RANDOM",
+  "HAVE_SYS_IOCTL_H",
+  "HAVE_SYS_SOCKET_H",
+  "HAVE_SYS_TIME_H",
+  "HAVE_UNISTD_H",
+]
+
+# Android's libc holds them and the NDK has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# CMakeLists.txt:316 finds getrandom in the libc of Linux and FreeBSD.
+[target.'cfg(any(os = "linux", os = "freebsd"))'.profile]
+defines = ["HAVE_GETRANDOM"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = ["__APPLE_USE_RFC_3542=1"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE_WINSOCK2_H", "HAVE_WS2TCPIP_H", "_CRT_SECURE_NO_WARNINGS"]
+link-libs = ["ws2_32"]
