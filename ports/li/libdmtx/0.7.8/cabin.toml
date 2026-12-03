@@ -13,8 +13,8 @@ to = "include/dmtx.h"
 [package]
 name = "cabin-ports/libdmtx"
 version = "0.7.8"
-# dmtxreedsol.c:10-11 credits Simon Rockliff's 1991 Reed-Solomon encoder/decoder for portions of the file; its copyright significance is uncertain.
-license = "BSD-2-Clause"
+# LicenseRef-Rockliff: dmtxreedsol.c derives from Simon Rockliff's 1991 Reed-Solomon code, whose notice permits free modification and distribution provided his name stays in the heading comments, which dmtxreedsol.c:10-11 keeps.
+license = "BSD-2-Clause AND LicenseRef-Rockliff"
 include = [
   "LICENSE",
   "dmtx.c",
