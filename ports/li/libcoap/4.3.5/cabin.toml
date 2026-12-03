@@ -69,12 +69,11 @@ c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
-# Only coap-3-mbedtls links it.  It is not optional because a probe package
-# can use only what the default features resolve, and tests/dtls checks
-# coap-3-mbedtls.
+# Not optional: tests/dtls can resolve only what the default features enable (measured).
 [dependencies]
 "cabin-ports/mbedtls" = "=3.6.7"
 
+# `dtls` enables coap-3-mbedtls, which defines the same symbols as coap-3: link one of the two, not both.
 [features]
 default = []
 dtls = []
@@ -125,8 +124,8 @@ sources = [
 include-dirs = ["include"]
 links = "coap-3"
 
-# Upstream's DTLS_BACKEND=mbedtls build, behind `dtls` because it defines the
-# same symbols as coap-3.
+# Upstream's DTLS_BACKEND=mbedtls build.
+# coap-3-mbedtls does not link with MSVC: coap_mbedtls.c:125 maps mbedtls_strndup to strndup, which the MSVC CRT lacks (measured: check-windows, LNK2019 strndup).
 [target.coap-3-mbedtls]
 type = "library"
 sources = [
