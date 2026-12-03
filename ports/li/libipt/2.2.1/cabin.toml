@@ -1,0 +1,133 @@
+[package.upstream]
+url = "https://github.com/intel/libipt/archive/refs/tags/v2.2.1.tar.gz"
+checksum = "sha256:e27a71b6023288d7a5658b99f65d5a9f2c9aea9813092a913a8070a784ea999e"
+format = "tar.gz"
+strip-prefix = "libipt-2.2.1"
+# CMake writes intel-pt.h from intel-pt.h.in, substituting only the three
+# version numbers (libipt/CMakeLists.txt:84-98): the copy step places the
+# template and patch 0001 fills them in as 2.2.1 (CMakeLists.txt:45-47).
+# BSD-3-Clause notice of intel-pt.h.in, whose lines 0001 carries (clause 1:
+# copies of the source retain it):
+# Copyright (C) 2013-2026 Intel Corporation
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+#  * Redistributions of source code must retain the above copyright notice,
+#    this list of conditions and the following disclaimer.
+#  * Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#  * Neither the name of Intel Corporation nor the names of its contributors
+#    may be used to endorse or promote products derived from this software
+#    without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+# POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-fill-in-intel-pt-h-version.patch"]
+
+[[package.upstream.copy]]
+from = "libipt/include/intel-pt.h.in"
+to = "libipt/include/intel-pt.h"
+
+[package]
+name = "cabin-ports/libipt"
+version = "2.2.1"
+license = "BSD-3-Clause"
+include = ["LICENSE", "include", "libipt/include", "libipt/internal", "libipt/src", "patches"]
+# Upstream builds the library as C11 (libipt/CMakeLists.txt:106-107).  The
+# public header is measured C99 and C++98 clean: a consumer that includes it
+# with its directory as -isystem compiles under gcc 16 and clang with -std=c99,
+# -std=c11, -std=c++98 and -std=c++11, and fails under -std=c89 ("unknown type
+# name 'inline'", intel-pt.h:208).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# The static library form of upstream's CMake build (libipt/CMakeLists.txt:
+# 37-87): LIBIPT_FILES and the section sources, the POSIX or Windows section
+# implementation per host.  Not ported: the shared library, the ptxed, ptdump,
+# ptseg and pttc tools, ptunit, the sideband and pevent libraries (off by
+# default) and the man pages.  Not reproduced: -fvisibility=hidden
+# (CMakeLists.txt:253), which only shapes the shared library's exports, since
+# Cabin drops a dependency's raw compiler flags.
+[profile]
+include-dirs = ["include", "libipt/internal/include"]
+defines = [
+  "PT_VERSION_MAJOR=2",
+  "PT_VERSION_MINOR=2",
+  "PT_VERSION_PATCH=1",
+  "PT_VERSION_BUILD=0",
+  'PT_VERSION_EXT=""',
+  "FEATURE_THREADS",
+  "pt_export=",
+]
+
+# A POSIX host gets include/posix, _POSIX_C_SOURCE and pthread for
+# FEATURE_THREADS, which is on by default (CMakeLists.txt:75-78, 229-253).
+[target.'cfg(family = "unix")'.profile]
+include-dirs = ["include/posix", "libipt/internal/include/posix"]
+defines = ["_POSIX_C_SOURCE=200809L"]
+link-libs = ["pthread"]
+
+# Upstream keys these on the host, so MinGW gets them too (CMakeLists.txt:174-227).
+[target.'cfg(os = "windows")'.profile]
+include-dirs = ["include/windows", "libipt/internal/include/windows"]
+defines = [
+  "inline=__inline",
+  "strtoll=_strtoi64",
+  "strtoull=_strtoui64",
+  "strdup=_strdup",
+  "_CRT_SECURE_NO_WARNINGS",
+]
+
+# pt_export= (CMakeLists.txt:152-162) is public: without it intel-pt.h
+# declares the API dllimport to an MSVC consumer (intel-pt.h:68-76).
+[target.ipt]
+type = "library"
+sources = [
+  "libipt/src/pt_error.c",
+  "libipt/src/pt_packet_decoder.c",
+  "libipt/src/pt_event_decoder.c",
+  "libipt/src/pt_query_decoder.c",
+  "libipt/src/pt_encoder.c",
+  "libipt/src/pt_sync.c",
+  "libipt/src/pt_version.c",
+  "libipt/src/pt_last_ip.c",
+  "libipt/src/pt_tnt_cache.c",
+  "libipt/src/pt_ild.c",
+  "libipt/src/pt_image.c",
+  "libipt/src/pt_image_section_cache.c",
+  "libipt/src/pt_retstack.c",
+  "libipt/src/pt_insn_decoder.c",
+  "libipt/src/pt_time.c",
+  "libipt/src/pt_asid.c",
+  "libipt/src/pt_event_queue.c",
+  "libipt/src/pt_packet.c",
+  "libipt/src/pt_config.c",
+  "libipt/src/pt_insn.c",
+  "libipt/src/pt_block_decoder.c",
+  "libipt/src/pt_block_cache.c",
+  "libipt/src/pt_msec_cache.c",
+  "libipt/src/pt_section.c",
+  "libipt/src/pt_section_file.c",
+]
+include-dirs = ["libipt/include"]
+interface-defines = ["pt_export="]
+links = "ipt"
+
+[target.'cfg(family = "unix")'.sources]
+ipt = ["libipt/src/posix/pt_section_posix.c"]
+
+[target.'cfg(os = "windows")'.sources]
+ipt = ["libipt/src/windows/pt_section_windows.c"]
