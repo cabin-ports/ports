@@ -1,0 +1,154 @@
+[package.upstream]
+url = "https://github.com/librsync/librsync/archive/refs/tags/v2.3.4.tar.gz"
+checksum = "sha256:a0dedf9fff66d8e29e7c25d23c1f42beda2089fb4eac1b36e6acd8a29edfbd1f"
+format = "tar.gz"
+strip-prefix = "librsync-2.3.4"
+# CMakeLists.txt:474-477 installs these two headers under include/, which
+# keeps src/ and its private headers off consumers' include path.
+# Patch 0001 adds the src/config.h that CMake fills in from src/config.h.in
+# (CMakeLists.txt:371), as every library source includes it.
+patches = ["patches/0001-add-a-config-h-for-the-cmake-build.patch"]
+
+[[package.upstream.copy]]
+from = "src/librsync.h"
+to = "include/librsync.h"
+
+[[package.upstream.copy]]
+from = "src/librsync_export.h"
+to = "include/librsync_export.h"
+
+[package]
+name = "cabin-ports/librsync"
+version = "2.3.4"
+license = "LGPL-2.1-or-later"
+include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "include", "patches",
+  "src/base64.c",
+  "src/buf.c",
+  "src/buf.h",
+  "src/checksum.c",
+  "src/checksum.h",
+  "src/command.c",
+  "src/command.h",
+  "src/config.h",
+  "src/delta.c",
+  "src/emit.c",
+  "src/emit.h",
+  "src/fileutil.c",
+  "src/hashtable.c",
+  "src/hashtable.h",
+  "src/hex.c",
+  "src/job.c",
+  "src/job.h",
+  "src/librsync.h",
+  "src/librsync_export.h",
+  "src/mdfour.c",
+  "src/mdfour.h",
+  "src/mksum.c",
+  "src/msg.c",
+  "src/netint.c",
+  "src/netint.h",
+  "src/patch.c",
+  "src/prototab.c",
+  "src/prototab.h",
+  "src/rabinkarp.c",
+  "src/rabinkarp.h",
+  "src/readsums.c",
+  "src/rollsum.c",
+  "src/rollsum.h",
+  "src/scoop.c",
+  "src/scoop.h",
+  "src/stats.c",
+  "src/sumset.c",
+  "src/sumset.h",
+  "src/trace.c",
+  "src/trace.h",
+  "src/tube.c",
+  "src/util.c",
+  "src/util.h",
+  "src/version.c",
+  "src/whole.c",
+  "src/whole.h",
+]
+# Upstream sets -std=c99 (CMakeLists.txt:150); C11 is the oldest standard
+# Cabin can lower for MSVC.  librsync.h includes <stdint.h>, hence the
+# interface standards.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+[dependencies]
+"cabin-ports/libb2" = "=0.98.1"
+
+# The static library CMake builds from CMakeLists.txt:385-413, with
+# libb2's BLAKE2b as the USE_LIBB2 option builds it (CMakeLists.txt:195-213)
+# instead of src/blake2: that copy's unprefixed blake2b_* symbols are the
+# ones cabin-ports/libb2 exports too.  The CMake checks' results (config.h.in)
+# are the defines below; DO_RS_TRACE is off, as in a release build, and
+# WORDS_BIGENDIAN is derived in patch 0001.  LIBRSYNC_STATIC_DEFINE is
+# public, as CMakeLists.txt:437 makes it, so consumers do not dllimport.
+# Not ported: the rdiff tool and ENABLE_COMPRESSION, which upstream calls
+# non-functional (CMakeLists.txt:64-69).
+[target.rsync]
+type = "library"
+sources = [
+  "src/base64.c",
+  "src/buf.c",
+  "src/checksum.c",
+  "src/command.c",
+  "src/delta.c",
+  "src/emit.c",
+  "src/fileutil.c",
+  "src/hashtable.c",
+  "src/hex.c",
+  "src/job.c",
+  "src/mdfour.c",
+  "src/mksum.c",
+  "src/msg.c",
+  "src/netint.c",
+  "src/patch.c",
+  "src/prototab.c",
+  "src/rabinkarp.c",
+  "src/readsums.c",
+  "src/rollsum.c",
+  "src/scoop.c",
+  "src/stats.c",
+  "src/sumset.c",
+  "src/trace.c",
+  "src/tube.c",
+  "src/util.c",
+  "src/version.c",
+  "src/whole.c",
+]
+include-dirs = ["include"]
+defines = [
+  "HAVE_FCNTL_H=1",
+  "HAVE_SYS_STAT_H=1",
+  "HAVE_SYS_TYPES_H=1",
+  "HAVE___FUNC__=1",
+  "LIBRSYNC_STATIC_DEFINE",
+]
+interface-defines = ["LIBRSYNC_STATIC_DEFINE"]
+links = "rsync"
+deps = ["cabin-ports/libb2:b2"]
+
+[target.'cfg(family = "unix")'.profile]
+# 64-bit off_t on 32-bit unix stands in for upstream's fseeko64/fstat64
+# selection (CMakeLists.txt:94-105, fileutil.c:53-65).
+defines = [
+  "_FILE_OFFSET_BITS=64",
+  "HAVE_FILENO=1",
+  "HAVE_FSEEKO=1",
+  "HAVE_PRINTF_Z=1",
+  "HAVE_SYS_FILE_H=1",
+  "HAVE_UNISTD_H=1",
+]
+
+# CMakeLists.txt:119-125 turns HAVE_PRINTF_Z off on Windows.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "HAVE_IO_H=1",
+  "HAVE__FILENO=1",
+  "HAVE__FSEEKI64=1",
+  "HAVE__FSTATI64=1",
+  "_CRT_SECURE_NO_WARNINGS",
+]
