@@ -1,0 +1,57 @@
+[package.upstream]
+# Upstream's tags disagree with its sources: the newest, LC2.2.0, declares
+# version 1.0.1 (the name of an older tag) and 0.6.3, and master is an
+# untagged 2.0.0 rewrite.  The version is the date of commit 92d7466e
+# (2025-09-25), the snapshot vcpkg pins.
+url = "https://github.com/LibreCAD/libdxfrw/archive/92d7466ed9146badcd4fb44c82d1dd8302b3c7db.tar.gz"
+checksum = "sha256:a1de4cc326a15af6f4ce97797879f7beca6a55f5a4f08a67bc35460dd382eb01"
+format = "tar.gz"
+strip-prefix = "libdxfrw-92d7466ed9146badcd4fb44c82d1dd8302b3c7db"
+
+[package]
+name = "cabin-ports/libdxfrw"
+version = "2025.9.25"
+# LicenseRef-Rockliff: src/intern/rscodec.cpp:13-25 and rscodec.h:13-25 name
+# Simon Rockliff's Reed-Solomon code as their origin, "freely modified and/or
+# given to whoever wants it" on condition that his name stays in the comments
+# heading the program.
+license = "GPL-2.0-or-later AND LicenseRef-Rockliff"
+include = ["AUTHORS", "COPYING", "README.md", "src"]
+
+# The library upstream's CMakeLists.txt builds as `dxfrw`: its 20 sources, with
+# the headers beside them.  Consumers include <libdxfrw.h>, as upstream's
+# pkg-config Cflags (libdxfrw.pc.in) and dwg2dxf/dx_iface.cpp do.  C++14 is the
+# interface standard of CMakeLists.txt's cxx_std_14.  Not ported: the dwg2dxf
+# converter, the documentation and the Autotools and Visual Studio builds.
+# Limitation (measured): a binary DXF the library writes as AC1012 or later does
+# not read back (read fails with BAD_READ_SECTION), as the writer stores header
+# code 290 in 16 bits and the reader takes 8; binary AC1009 and every ASCII
+# version round-trip.
+[target.dxfrw]
+type = "library"
+sources = [
+  "src/drw_base.cpp",
+  "src/drw_classes.cpp",
+  "src/drw_entities.cpp",
+  "src/drw_header.cpp",
+  "src/drw_objects.cpp",
+  "src/libdwgr.cpp",
+  "src/libdxfrw.cpp",
+  "src/intern/drw_dbg.cpp",
+  "src/intern/drw_textcodec.cpp",
+  "src/intern/dwgbuffer.cpp",
+  "src/intern/dwgreader.cpp",
+  "src/intern/dwgreader15.cpp",
+  "src/intern/dwgreader18.cpp",
+  "src/intern/dwgreader21.cpp",
+  "src/intern/dwgreader24.cpp",
+  "src/intern/dwgreader27.cpp",
+  "src/intern/dwgutil.cpp",
+  "src/intern/dxfreader.cpp",
+  "src/intern/dxfwriter.cpp",
+  "src/intern/rscodec.cpp",
+]
+include-dirs = ["src"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+links = "dxfrw"
