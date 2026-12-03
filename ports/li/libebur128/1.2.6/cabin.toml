@@ -1,0 +1,47 @@
+[package.upstream]
+url = "https://github.com/jiixyj/libebur128/archive/refs/tags/v1.2.6.tar.gz"
+checksum = "sha256:baa7fc293a3d4651e244d8022ad03ab797ca3c2ad8442c43199afe8059faa613"
+format = "tar.gz"
+strip-prefix = "libebur128-1.2.6"
+
+[package]
+name = "cabin-ports/libebur128"
+version = "1.2.6"
+# ebur128/ebur128.c:22 credits OpenBSD reallocarray for the size_t multiplication overflow check; its copyright significance is uncertain.
+# BSD-3-Clause: the bundled ebur128/queue/sys/queue.h, which every build compiles.
+license = "MIT AND BSD-3-Clause"
+include = [
+  "COPYING",
+  "README.md",
+  "doc/license",
+  "ebur128/ebur128.c",
+  "ebur128/ebur128.h",
+  "ebur128/queue",
+]
+c-standard = "c11"
+# Upstream states no C standard; c89 is inferred from ebur128.h, which uses no
+# // comments, inline or <stdint.h>.
+interface-c-standard = "c89"
+
+# Not ported: the tests (they need libsndfile) and the Windows .def file.
+[target.ebur128]
+type = "library"
+sources = ["ebur128/ebur128.c"]
+include-dirs = ["ebur128"]
+links = "ebur128"
+
+# Upstream puts ebur128/queue on its own include path where <sys/queue.h> is
+# missing (ebur128/CMakeLists.txt, ENABLE_INTERNAL_QUEUE_H); a profile include
+# directory does the same for every build while keeping it off consumers' path.
+[profile]
+include-dirs = ["ebur128/queue"]
+
+# ebur128/ebur128.c uses M_PI; upstream builds with -D_USE_MATH_DEFINES on
+# MSVC (ebur128/CMakeLists.txt) and sets no C standard elsewhere, so its GNU
+# dialect exposes M_PI, which strict -std=c11 hides on glibc.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+link-libs = ["m"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["_USE_MATH_DEFINES"]
