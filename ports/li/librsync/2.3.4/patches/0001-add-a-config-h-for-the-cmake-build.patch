@@ -1,0 +1,32 @@
+--- /dev/null
++++ b/src/config.h
+@@ -0,0 +1,29 @@
++/* Stands in for the src/config.h that CMake fills in from config.h.in: its
++   constants and the extension macros.  The HAVE_* results are defines in
++   cabin.toml. */
++#define PACKAGE "librsync"
++#define VERSION "2.3.4"
++
++#ifndef _ALL_SOURCE
++# define _ALL_SOURCE 1
++#endif
++#ifndef _GNU_SOURCE
++# define _GNU_SOURCE 1
++#endif
++#ifndef _POSIX_PTHREAD_SEMANTICS
++# define _POSIX_PTHREAD_SEMANTICS 1
++#endif
++#ifndef _TANDEM_SOURCE
++# define _TANDEM_SOURCE 1
++#endif
++#ifndef __EXTENSIONS__
++# define __EXTENSIONS__ 1
++#endif
++#ifndef _DARWIN_USE_64_BIT_INODE
++# define _DARWIN_USE_64_BIT_INODE 1
++#endif
++
++/* CMake's TEST_BIG_ENDIAN result, for mdfour.c. */
++#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++# define WORDS_BIGENDIAN 1
++#endif
