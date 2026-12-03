@@ -1,0 +1,62 @@
+[package.upstream]
+url = "https://github.com/BasedInc/libhat/archive/refs/tags/v0.11.1.tar.gz"
+checksum = "sha256:0909e0fbd369a33cfb52b0791c89ba5a46aaa7d85b411e320d6fec945ab9203c"
+format = "tar.gz"
+strip-prefix = "libhat-0.11.1"
+
+[package]
+name = "cabin-ports/libhat"
+version = "0.11.1"
+license = "MIT"
+include = ["LICENSE", "bindings/c", "include", "src"]
+
+# Every source compiles on every platform: each guards itself by platform macro
+# (include/libhat/platform.h).  The four defines are upstream's defaults
+# (CMakeLists.txt:34-37); C++20 is upstream's stated standard
+# (CMakeLists.txt:58).  Not ported: the C++ module (LIBHAT_MODULE_TARGET, off
+# upstream), examples, tests and the Python, Java and C# bindings.
+[target.libhat]
+type = "library"
+sources = [
+  "src/Scanner.cpp",
+  "src/System.cpp",
+  "src/arch/arm/Neon.cpp",
+  "src/arch/arm/System.cpp",
+  "src/arch/x86/AVX2.cpp",
+  "src/arch/x86/AVX512.cpp",
+  "src/arch/x86/SSE.cpp",
+  "src/arch/x86/System.cpp",
+  "src/os/linux/MemoryProtector.cpp",
+  "src/os/linux/Process.cpp",
+  "src/os/mac/MemoryProtector.cpp",
+  "src/os/mac/Process.cpp",
+  "src/os/unix/System.cpp",
+  "src/os/win32/MemoryProtector.cpp",
+  "src/os/win32/Process.cpp",
+  "src/os/win32/Scanner.cpp",
+  "src/os/win32/System.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+links = "libhat"
+defines = ["LIBHAT_FEATURE_SSE", "LIBHAT_FEATURE_AVX512", "LIBHAT_HINT_X86_64", "LIBHAT_HINT_AARCH64"]
+
+# The C binding, which upstream builds under LIBHAT_STATIC_C_LIB (off by
+# default) with the version defines of bindings/c/CMakeLists.txt:31-36.  The
+# header is measured to compile as c89 and as c++98 with -pedantic-errors under
+# gcc 16 and clang with the include directory passed as -isystem.
+[target.libhat_c]
+type = "library"
+sources = ["bindings/c/src/libhat.cpp"]
+include-dirs = ["bindings/c/include"]
+cxx-standard = "c++20"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "libhat_c"
+defines = ["LIBHAT_VERSION_MAJOR=0", "LIBHAT_VERSION_MINOR=11", "LIBHAT_VERSION_PATCH=1", "LIBHAT_VERSION=\"0.11.1\""]
+deps = ["libhat"]
+
+# dlopen, dlsym and dl_iterate_phdr (src/os/linux/Process.cpp); libdl before glibc 2.34.
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["dl"]
