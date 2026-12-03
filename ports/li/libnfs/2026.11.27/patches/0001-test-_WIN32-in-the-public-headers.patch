@@ -1,0 +1,42 @@
+--- a/public/nfsc/libnfs.h
++++ b/public/nfsc/libnfs.h
+@@ -83,7 +83,8 @@
+ #endif
+ #endif
+ 
+-#ifdef WIN32
++/* Changed for cabin-ports on 2026-12-02: test _WIN32 where upstream tests WIN32. */
++#ifdef _WIN32
+ #include <winsock2.h>
+ #ifdef HAVE_FUSE_H
+ #include <fuse.h>
+@@ -555,7 +556,7 @@
+  * -errno : The command failed.
+  */
+ /* This function is deprecated. Use nfs_stat64() instead */
+-#ifdef WIN32
++#ifdef _WIN32
+ EXTERN int nfs_stat(struct nfs_context *nfs, const char *path,
+                     struct __stat64 *st);
+ #else
+@@ -675,7 +676,7 @@
+  *      0 : The operation was successful.
+  * -errno : The command failed.
+  */
+-#ifdef WIN32
++#ifdef _WIN32
+ EXTERN int nfs_fstat(struct nfs_context *nfs, struct nfsfh *nfsfh,
+                      struct __stat64 *st);
+ #else
+--- a/public/nfsc/libnfs-zdr.h
++++ b/public/nfsc/libnfs-zdr.h
+@@ -30,7 +30,8 @@
+ #ifndef _LIBNFS_ZDR_H_
+ #define _LIBNFS_ZDR_H_
+ 
+-#ifdef WIN32
++/* Changed for cabin-ports on 2026-12-02: test _WIN32 where upstream tests WIN32. */
++#ifdef _WIN32
+ #ifndef CADDR_T_DEFINED
+ #define CADDR_T_DEFINED
+ typedef char *caddr_t;
