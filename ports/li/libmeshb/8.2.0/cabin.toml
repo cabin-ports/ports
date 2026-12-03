@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/LoicMarechal/libMeshb/archive/refs/tags/v8.02.tar.gz"
+checksum = "sha256:0e28cf4467a072e0c4561ee08285c8f07019425ecb46dc53af62ea53406f577d"
+format = "tar.gz"
+strip-prefix = "libMeshb-8.02"
+
+[package]
+name = "cabin-ports/libmeshb"
+# Upstream writes the version 8.02 (README.md:3); the minor is two digits, so X.Y.Z is 8.2.0.
+version = "8.2.0"
+license = "MIT"
+# README.md:17 states C99; C11 is the oldest Cabin can lower for MSVC.
+# Upstream states no C++ standard for consumers; c++98 is measured (both installed headers,
+# -isystem, -std=c++98 -pedantic on g++ 16 and clang++ 23).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# Upstream's static library Meshb.8 (sources/CMakeLists.txt:6-10).  Not ported: the Fortran
+# module, the WITH_GMF_AIO asynchronous-I/O option, the utilities and the tests.
+[target.meshb]
+type = "library"
+sources = ["sources/libmeshb8.c", "utilities/libmeshb8_helpers.c"]
+include-dirs = ["sources", "utilities"]
+links = "Meshb.8"
