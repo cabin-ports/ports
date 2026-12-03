@@ -1,0 +1,12 @@
+[package]
+name = "dtls"
+version = "0.0.0"
+c-standard = "c11"
+
+[dependencies]
+"cabin-ports/libcoap" = { version = "=4.3.5", features = ["dtls"] }
+
+[target.dtls]
+type = "executable"
+sources = ["src/main.c"]
+deps = ["cabin-ports/libcoap:coap-3-mbedtls"]

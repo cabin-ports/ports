@@ -1,0 +1,47 @@
+--- /dev/null
++++ b/cabin/coap_config.h
+@@ -0,0 +1,13 @@
++/* Stands in for the coap_config.h CMakeLists.txt:739-740 generates:
++   cabin.toml's profiles define the HAVE_* macros, and the strings are the
++   ones configure.ac:34 and Makefile.am:18 give a release archive. */
++#ifndef COAP_CONFIG_H_
++#define COAP_CONFIG_H_
++
++#include <coap3/coap_defines.h>
++
++#define PACKAGE_NAME "libcoap"
++#define PACKAGE_STRING "libcoap 4.3.5b"
++#define LIBCOAP_PACKAGE_BUILD "4.3.5b"
++
++#endif /* COAP_CONFIG_H_ */
+--- /dev/null
++++ b/include/coap3/coap_defines.h
+@@ -0,0 +1,28 @@
++/* Stands in for the coap_defines.h CMakeLists.txt:742-743 generates, with
++   the option defaults of CMakeLists.txt:104-237.  COAP_THREAD_SAFE is 1 as
++   configure.ac:1150 defines it; Windows has no mutex for it
++   (coap_mutex_internal.h:134), and upstream's MSVC CI turns it off. */
++#ifndef COAP_DEFINES_H_
++#define COAP_DEFINES_H_
++
++#define COAP_AF_UNIX_SUPPORT 1
++#define COAP_ASYNC_SUPPORT 1
++#define COAP_CLIENT_SUPPORT 1
++#define COAP_DISABLE_TCP 0
++#if defined(__linux__)
++#define COAP_EPOLL_SUPPORT 1
++#endif
++#define COAP_IPV4_SUPPORT 1
++#define COAP_IPV6_SUPPORT 1
++#define COAP_MAX_LOGGING_LEVEL 8
++#define COAP_OSCORE_SUPPORT 1
++#define COAP_PROXY_SUPPORT 1
++#define COAP_Q_BLOCK_SUPPORT 1
++#define COAP_SERVER_SUPPORT 1
++#if !defined(_WIN32)
++#define COAP_THREAD_SAFE 1
++#endif
++#define COAP_WITH_OBSERVE_PERSIST 1
++#define COAP_WS_SUPPORT 1
++
++#endif /* COAP_DEFINES_H_ */
