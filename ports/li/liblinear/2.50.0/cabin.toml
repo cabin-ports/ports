@@ -1,0 +1,51 @@
+[package.upstream]
+url = "https://github.com/cjlin1/liblinear/archive/refs/tags/v250.tar.gz"
+checksum = "sha256:c875bab4d5ae53a5b48a91081c66f39a0bd2524f49e934dcdaed90284dd605e4"
+format = "tar.gz"
+strip-prefix = "liblinear-250"
+
+[package]
+name = "cabin-ports/liblinear"
+# Upstream tags v250; python/setup.py:19 states VERSION = "2.50.0".
+version = "2.50.0"
+# COPYRIGHT is the LIBLINEAR Project's BSD-3-Clause.  blas/ holds reference
+# BLAS routines translated from netlib's Fortran (blas.h:1-2, daxpy.c:11-13), with
+# no license text of their own: LicenseRef-netlib-BLAS names blas/.
+license = "BSD-3-Clause AND LicenseRef-netlib-BLAS"
+include = ["COPYRIGHT", "README", "linear.h", "linear.cpp", "newton.h", "newton.cpp", "blas"]
+
+# The library of upstream's Makefile: linear.cpp and newton.cpp plus the four
+# blas/*.c routines that blas/Makefile builds.  Consumers write #include "linear.h",
+# as upstream's train.c and predict.c do.  Not ported: the train, predict and
+# svm-scale tools, the Python and MATLAB bindings, the shared library, and the
+# option of linking a system BLAS in place of blas/.
+[target.linear]
+type = "library"
+sources = [
+  "linear.cpp",
+  "newton.cpp",
+  "blas/daxpy.c",
+  "blas/ddot.c",
+  "blas/dnrm2.c",
+  "blas/dscal.c",
+]
+include-dirs = ["."]
+# Upstream states no standard.  C11 and C++14 are the oldest standards Cabin can
+# lower for MSVC.
+c-standard = "c11"
+cxx-standard = "c++14"
+# linear.h includes <stdbool.h>.
+interface-c-standard = "c99"
+# Measured: a consumer of linear.h and newton.h compiles as C++98 with g++ 16.2
+# and Apple clang 21 (-pedantic-errors).
+interface-cxx-standard = "c++98"
+links = "linear"
+
+# Makefile.win compiles with /D _CRT_SECURE_NO_DEPRECATE.
+[target.'cfg(os = "windows")'.profile]
+defines = ["_CRT_SECURE_NO_DEPRECATE"]
+
+# blas/dnrm2.c and linear.cpp call sqrt, exp and log; upstream's Makefile links
+# with g++, which adds libm.
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["m"]
