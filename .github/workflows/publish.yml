@@ -111,7 +111,7 @@ jobs:
         name: Read the pinned Cabin commit
         run: .github/scripts/cabin-rev.sh
       # No cache: these binaries run beside the publish job's token.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           cache: false
           rustflags: ""
@@ -249,7 +249,7 @@ jobs:
           # pinned commit.
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.0
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           cache: false
           rustflags: ""
