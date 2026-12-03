@@ -1,0 +1,108 @@
+[package.upstream]
+# The release asset, not the tag archive: only it ships src/modbus-version.h,
+# which configure generates.
+url = "https://github.com/stephane/libmodbus/releases/download/v3.2.0/libmodbus-3.2.0.tar.gz"
+checksum = "sha256:72239f319b9b8483e3d393c5a60865d734fcff18a8abbb2486e389834a2f6ef1"
+format = "tar.gz"
+strip-prefix = "libmodbus-3.2.0"
+# The sources include <config.h>, which configure generates and
+# src/Makefile.am:5 also force-includes.  Patch 0001 adds a config.h without
+# definitions under cabin/, outside the public include directory, and the
+# profiles below define what configure finds.  Patch 0002 gives both copies
+# of modbus.h vcpkg's STATIC_LIBMODBUS branch: under MSVC the header otherwise
+# declares the API dllimport, for a DLL (:24-30), and Cabin builds a static
+# library.
+# LGPL-2.1 section 1 notice of src/modbus.h and its copy include/modbus.h,
+# whose lines 0002 carries (the License's condition that copies keep it):
+# Copyright © Stéphane Raimbault <stephane.raimbault@gmail.com>
+#
+# SPDX-License-Identifier: LGPL-2.1-or-later
+patches = [
+  "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
+  "patches/0002-declare-the-static-library-api-on-msvc.patch",
+]
+
+# The headers src/Makefile.am:36-38 installs; src/ also holds the private
+# headers, so it is not the consumer include root.
+[[package.upstream.copy]]
+from = "src/modbus.h"
+to = "include/modbus.h"
+
+[[package.upstream.copy]]
+from = "src/modbus-rtu.h"
+to = "include/modbus-rtu.h"
+
+[[package.upstream.copy]]
+from = "src/modbus-tcp.h"
+to = "include/modbus-tcp.h"
+
+[[package.upstream.copy]]
+from = "src/modbus-version.h"
+to = "include/modbus-version.h"
+
+[package]
+name = "cabin-ports/libmodbus"
+version = "3.2.0"
+# src/modbus.c:2333-2335 credits Todd C. Miller for the strlcpy it compiles
+# where the C library has none; its copyright significance is uncertain.
+license = "LGPL-2.1-or-later"
+include = ["AUTHORS", "COPYING.LESSER", "cabin/config.h", "include", "patches", "src"]
+
+# libmodbus.la as src/Makefile.am builds it, with the RTU and TCP backends.
+# Consumers write <modbus.h>, as libmodbus.pc's -I${includedir}/modbus
+# arranges (libmodbus.pc.in:10).  Not ported: the autotools build and the
+# tests.
+[target.modbus]
+type = "library"
+sources = [
+  "src/modbus-data.c",
+  "src/modbus-rtu.c",
+  "src/modbus-tcp.c",
+  "src/modbus.c",
+]
+include-dirs = ["include"]
+defines = ["STATIC_LIBMODBUS"]
+interface-defines = ["STATIC_LIBMODBUS"]
+# configure compiles with the compiler's default C dialect; C11 is the
+# oldest standard Cabin can request from MSVC.  Upstream states no standard
+# for the headers, which compile as C89 when included as system headers, as
+# Cabin includes them, and as C++98 (measured).
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "modbus"
+
+[profile]
+include-dirs = ["cabin"]
+
+# What configure finds on every current Unix system, with the _GNU_SOURCE
+# that AC_USE_SYSTEM_EXTENSIONS defines (configure.ac:38).
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "_GNU_SOURCE",
+  "HAVE_DECL_TIOCM_RTS=1",
+  "HAVE_GAI_STRERROR",
+  "HAVE_NETINET_IN_H",
+  "HAVE_NETINET_IP_H",
+]
+
+# accept4, which configure finds on Linux and the BSDs but not on macOS.
+[target.'cfg(any(os = "linux", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly"))'.profile]
+defines = ["HAVE_ACCEPT4"]
+
+# The rest of what configure finds on Linux: the RS-485 ioctl, and termios2
+# for arbitrary baud rates, which powerpc's <asm/termbits.h> lacks.  glibc
+# gained strlcpy only in 2.38, so the sources' own copy stays in use.
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_DECL_TIOCSRS485=1"]
+
+[target.'cfg(all(os = "linux", not(any(arch = "powerpc", arch = "powerpc64"))))'.profile]
+defines = ["HAVE_STRUCT_TERMIOS2"]
+
+# The C libraries of macOS, iOS and the BSDs have strlcpy.
+[target.'cfg(any(os = "macos", os = "ios", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly"))'.profile]
+defines = ["HAVE_STRLCPY"]
+
+# configure adds Winsock 2 when it finds <winsock2.h> (configure.ac:137-140).
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
