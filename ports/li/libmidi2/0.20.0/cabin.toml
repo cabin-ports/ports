@@ -50,10 +50,10 @@ name = "cabin-ports/libmidi2"
 version = "0.20.0"
 license = "MIT"
 include = ["LICENSE", "cabin-include", "include", "src"]
-# Upstream states C++11 (CMakeLists.txt:7), but the public umpToMIDI2Protocol.h
-# uses C++14 binary literals (line 64); C++14 is also the oldest standard Cabin
+# Upstream states C++11 (CMakeLists.txt:7); C++14 is the oldest standard Cabin
 # can lower for MSVC.
 cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
 
 # Upstream installs the ten headers of include/ under include/libmidi2/
 # (CMakeLists.txt:48), where consumers write <libmidi2/umpProcessor.h>; the
