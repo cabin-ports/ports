@@ -1,0 +1,189 @@
+[package.upstream]
+url = "https://github.com/ithewei/libhv/archive/refs/tags/v1.3.4.tar.gz"
+checksum = "sha256:f0a9a197f90da55cc3ff104f9c7a27cc927f117b6c18613c3292726068588e10"
+format = "tar.gz"
+strip-prefix = "libhv-1.3.4"
+# Patch 0001 gives hconfig.h per-platform values: upstream's builds probe the
+# build machine and write it (CMakeLists.txt:59-98, BUILD.bazel:173-177), and
+# the archive's copy holds one Linux machine's (measured on macOS without the
+# patch: 'sys/eventfd.h' file not found).
+# BSD-3-Clause notice (LICENSE) of hconfig.h, whose lines 0001 carries
+# (condition 1, that redistributions of source code retain it):
+# BSD 3-Clause License
+#
+# Copyright (c) 2020, ithewei
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# * Redistributions of source code must retain the above copyright notice, this
+#   list of conditions and the following disclaimer.
+#
+# * Redistributions in binary form must reproduce the above copyright notice,
+#   this list of conditions and the following disclaimer in the documentation
+#   and/or other materials provided with the distribution.
+#
+# * Neither the name of the copyright holder nor the names of its
+#   contributors may be used to endorse or promote products derived from
+#   this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-per-platform-hconfig-values.patch"]
+
+[package]
+name = "cabin-ports/libhv"
+version = "1.3.4"
+# BSD-3-Clause: LICENSE.
+# BSD-2-Clause: event/wepoll (event/wepoll/LICENSE).
+# MIT: http/http_parser.c and .h (Joyent), http/multipart_parser.c and .h
+# (:1-3, node-formidable), cpputil/json.hpp (nlohmann/json) and event/kcp
+# (event/kcp/LICENSE).
+# Apache-2.0: the Abseil code in cpputil/json.hpp (:3224-3328), template code
+# compiled below C++14 and, as Cabin passes cl no /Zc:__cplusplus
+# (json.hpp:2414), by cl at C++14, hv's own build included; hv's objects
+# instantiate none of it (measured: nm at C++11).
+# GPL-2.0-or-later: base/rbtree.c and base/rbtree.h (rbtree.c:1-20, Linux's lib/rbtree.c).
+# GPL-2.0-only: base/list.h matches Linux's include/linux/list.h (v2.6.32), which the kernel's COPYING puts under GPL-2.0-only.
+# curl: ssl/appletls.c, "excerpted from curl" (:5), its macOS TLS backend.
+# LicenseRef-PublicDomain: util/sha1.c and util/sha1.h, "100% Public Domain"
+# (Steve Reid).
+# base/htime.h:28 credits BSD's sys/time.h for a commented-out struct timeval;
+# its copyright significance is uncertain.
+license = "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND GPL-2.0-or-later AND GPL-2.0-only AND curl AND LicenseRef-PublicDomain"
+include = [
+  "LICENSE",
+  "base",
+  "cpputil",
+  "event",
+  "evpp",
+  "hconfig.h",
+  "hexport.h",
+  "http",
+  "hv.h",
+  "patches",
+  "ssl",
+  "util",
+]
+# libhv is C99 and C++11 (CMakeLists.txt:101-104); C11 and C++14 are the
+# oldest standards Cabin can request from MSVC.
+c-standard = "c11"
+cxx-standard = "c++14"
+
+# Upstream's defines and libraries (CMakeLists.txt:168-189).
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32_LEAN_AND_MEAN", "_CRT_SECURE_NO_WARNINGS", "_WIN32_WINNT=0x0600"]
+link-libs = ["secur32", "crypt32", "winmm", "iphlpapi", "ws2_32"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["log"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread", "m", "dl"]
+
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["rt"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+frameworks = ["CoreFoundation", "Security"]
+
+# Upstream's hv_static with its default options (CMakeLists.txt:12-35,
+# :192-238): Bazel's include directories (BUILD.bazel:180-204), so consumers
+# write "HttpServer.h" as README.md does.
+# Not ported: the shared library, the Windows version resource (hv.rc.in), and
+# the <hv/...> layout CMake installs, 70 headers copied into include/hv
+# (CMakeLists.txt:247-248, cmake/vars.cmake), where Cabin takes at most 16 copy steps.
+# Not ported: the OpenSSL backend (WITH_OPENSSL, CMakeLists.txt:27), since the
+# library compiles base/list.h (GPL-2.0-only) and OpenSSL 3 and later are Apache-2.0.
+# Not ported: upstream's other options, all off by default (CMakeLists.txt:13-35):
+# WITH_PROTOCOL, WITH_MQTT, WITH_KCP, ENABLE_UDS, USE_MULTIMAP, WITH_CURL,
+# WITH_NGHTTP2 (HTTP/2), WITH_GNUTLS, WITH_MBEDTLS and ENABLE_WINDUMP.
+[target.hv]
+type = "library"
+sources = [
+  "base/hbase.c",
+  "base/herr.c",
+  "base/hlog.c",
+  "base/hmain.c",
+  "base/hsocket.c",
+  "base/htime.c",
+  "base/hversion.c",
+  "base/rbtree.c",
+  "cpputil/RAII.cpp",
+  "cpputil/ThreadLocalStorage.cpp",
+  "cpputil/hasync.cpp",
+  "cpputil/hdir.cpp",
+  "cpputil/hpath.cpp",
+  "cpputil/hstring.cpp",
+  "cpputil/hurl.cpp",
+  "cpputil/ifconfig.cpp",
+  "cpputil/iniparser.cpp",
+  "event/epoll.c",
+  "event/evport.c",
+  "event/hevent.c",
+  "event/hloop.c",
+  "event/iocp.c",
+  "event/kqueue.c",
+  "event/nio.c",
+  "event/nlog.c",
+  "event/noevent.c",
+  "event/overlapio.c",
+  "event/poll.c",
+  "event/rudp.c",
+  "event/select.c",
+  "event/unpack.c",
+  "http/Http1Parser.cpp",
+  "http/Http2Parser.cpp",
+  "http/HttpMessage.cpp",
+  "http/HttpParser.cpp",
+  "http/WebSocketChannel.cpp",
+  "http/WebSocketParser.cpp",
+  "http/client/AsyncHttpClient.cpp",
+  "http/client/HttpClient.cpp",
+  "http/client/WebSocketClient.cpp",
+  "http/http_content.cpp",
+  "http/http_parser.c",
+  "http/httpdef.c",
+  "http/multipart_parser.c",
+  "http/server/FileCache.cpp",
+  "http/server/HttpHandler.cpp",
+  "http/server/HttpMiddleware.cpp",
+  "http/server/HttpResponseWriter.cpp",
+  "http/server/HttpServer.cpp",
+  "http/server/HttpService.cpp",
+  "http/server/http_page.cpp",
+  "http/websocket_parser.c",
+  "http/wsdef.c",
+  "ssl/appletls.c",
+  "ssl/gnutls.c",
+  "ssl/hssl.c",
+  "ssl/mbedtls.c",
+  "ssl/nossl.c",
+  "ssl/openssl.c",
+  "ssl/wintls.c",
+  "util/base64.c",
+  "util/md5.c",
+  "util/sha1.c",
+]
+include-dirs = [".", "base", "ssl", "event", "util", "cpputil", "evpp", "http", "http/server", "http/client"]
+defines = ["HV_STATICLIB"]
+# hplatform.h:131-133 defines _GNU_SOURCE, which glibc honours only ahead of
+# its first header: a strict C consumer including a libc header first fails
+# without it (measured: glibc 2.43 headers, clang -std=c11, hmutex.h:141
+# "call to undeclared function 'pthread_mutex_timedlock'").
+interface-defines = ["HV_STATICLIB", "_GNU_SOURCE"]
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "hv"
+
+[target.'cfg(os = "windows")'.sources]
+hv = ["event/wepoll/wepoll.c"]
