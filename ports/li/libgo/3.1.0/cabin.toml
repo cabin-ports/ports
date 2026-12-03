@@ -11,10 +11,13 @@ strip-prefix = "libgo-3.1-stable"
 # Patch 0003 has hook.cpp declare select() with C linkage first, as the macOS
 # 12.1 SDK did: the 26.5 and 27.2 SDKs declare it outside extern "C"
 # (measured, 27.2: "declaration of 'select' has a different language linkage").
+# Patch 0004 includes <stdexcept> in libgo/common/spinlock.h, which, like
+# anys.h after it, throws std::logic_error (measured, check-linux:
+# "'logic_error' is not a member of 'std'").
 # MIT License notice of libgo/common/cmake_config.h.in,
-# libgo/context/context.h, libgo/context/fcontext.h and
-# libgo/netio/unix/hook.cpp, whose lines 0001, 0002 and 0003 carry (the
-# License's condition that copies include it):
+# libgo/common/spinlock.h, libgo/context/context.h, libgo/context/fcontext.h
+# and libgo/netio/unix/hook.cpp, whose lines 0001, 0002, 0003 and 0004 carry
+# (the License's condition that copies include it):
 # The MIT License (MIT)
 # Copyright (c) 2016 yuyangzi
 #
@@ -67,6 +70,7 @@ patches = [
   "patches/0001-add-cmake-config-h.patch",
   "patches/0002-rename-fcontext-symbols.patch",
   "patches/0003-declare-select-with-c-linkage-on-macos.patch",
+  "patches/0004-include-stdexcept.patch",
 ]
 
 [package]
