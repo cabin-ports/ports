@@ -1,0 +1,56 @@
+[package.upstream]
+# Upstream publishes date-named tarballs on its own site and none on GitHub,
+# so the version is the commit's date.
+url = "https://github.com/miniupnp/libnatpmp/archive/134fc89e2781e154e40042641f4d8bcbe42579f1.tar.gz"
+checksum = "sha256:be1864ed4e54a122590fd2de3824b085386b6e4aa9a91738c277c280ab8bf188"
+format = "tar.gz"
+strip-prefix = "libnatpmp-134fc89e2781e154e40042641f4d8bcbe42579f1"
+
+[package]
+name = "cabin-ports/libnatpmp"
+version = "2025.4.3"
+license = "BSD-3-Clause"
+include = [
+  "LICENSE",
+  "README",
+  "getgateway.c",
+  "getgateway.h",
+  "natpmp.c",
+  "natpmp.h",
+  "natpmp_declspec.h",
+  "wingettimeofday.c",
+  "wingettimeofday.h",
+]
+
+# The static library CMakeLists.txt:11-26 builds, with wingettimeofday.c on
+# Windows.  Consumers write <natpmp.h>.  Upstream defines ENABLE_STRNATPMPERR
+# for its own sources only (:21), so consumers define it themselves to get
+# strnatpmperr.  Not ported: natpmpc, testgetgateway, the shared library, the
+# pkg-config file and the Java and Python bindings.
+[target.natpmp]
+type = "library"
+sources = ["getgateway.c", "natpmp.c"]
+include-dirs = ["."]
+# Upstream sets no standard; C11 is the oldest standard Cabin can request
+# from MSVC.
+c-standard = "c11"
+# Upstream states no interface standard.  Measured: a consumer including
+# natpmp.h, natpmp_declspec.h and getgateway.h, with the include directory
+# passed as -isystem as Cabin passes it, compiles under -pedantic-errors with
+# clang and gcc 16 as -std=c89 and as -std=c++98 (-fsyntax-only).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "natpmp"
+defines = ["ENABLE_STRNATPMPERR", "NATPMP_STATICLIB"]
+# Upstream defines NATPMP_STATICLIB on Windows only (CMakeLists.txt:23-26);
+# natpmp_declspec.h reads it only under _WIN32.
+interface-defines = ["NATPMP_STATICLIB"]
+
+[target.'cfg(os = "windows")'.sources]
+natpmp = ["wingettimeofday.c"]
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32", "iphlpapi"]
+
+[target.'cfg(os = "haiku")'.profile]
+link-libs = ["network"]
