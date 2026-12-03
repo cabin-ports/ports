@@ -7,9 +7,8 @@ strip-prefix = "libmaxminddb-1.14.1"
 # copied template (CMakeLists.txt:43-44), with the preprocessor deciding what
 # check_type_size decides there: __SIZEOF_INT128__ stands for "unsigned
 # __int128" (GCC and Clang on 64-bit targets), its absence for cl and 32-bit
-# targets.  A cl library with clang-cl consumers would disagree: clang-cl
-# defines __SIZEOF_INT128__.  The mode(TI) fallback, chosen only where
-# __int128 is missing but mode(TI) exists, is not reproduced.
+# targets.  The mode(TI) fallback, chosen only where __int128 is missing but
+# mode(TI) exists, is not reproduced.
 patches = ["patches/0001-fill-in-maxminddb-config-h.patch"]
 
 [[package.upstream.copy]]
@@ -26,7 +25,7 @@ include = ["AUTHORS", "Changes.md", "LICENSE", "NOTICE", "README.md", "include",
 # the oldest standard Cabin can lower for MSVC.
 c-standard = "c11"
 interface-c-standard = "c99"
-interface-cxx-standard = "c++11"
+interface-cxx-standard = "c++98"
 
 # The static library CMake builds by default (CMakeLists.txt:46-65).
 # PACKAGE_VERSION is what MMDB_lib_version() returns.  Not ported: the shared
