@@ -1,0 +1,58 @@
+[package.upstream]
+url = "https://github.com/quiet/libcorrect/archive/ee82e6673a806dfdf0a969b975ab36596ecc5401.tar.gz"
+checksum = "sha256:2f6ee079aee7e8415511fef364983ec0bc6d93f1ebdd2287017bd9ca223c3565"
+format = "tar.gz"
+strip-prefix = "libcorrect-ee82e6673a806dfdf0a969b975ab36596ecc5401"
+
+[package]
+name = "cabin-ports/libcorrect"
+# Upstream has no tags or releases; the version is the date (2026-02-04) of
+# its master commit ee82e667.
+version = "2026.2.4"
+license = "BSD-3-Clause"
+include = ["LICENSE", "README.md", "include", "src"]
+# Upstream builds -std=c99 (CMakeLists.txt); C11 is the oldest standard
+# Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+
+# Not ported: src/fec_shim.c (a libfec compatibility layer that upstream's
+# default build leaves out).  Upstream's public HAVE_SSE define is not
+# reproduced: no shipped header or library source reads it.
+# correct.h has no extern "C" guard, so C++ consumers wrap the include
+# (measured on macOS arm64: unwrapped, the link fails, "Undefined symbols").
+[target.correct]
+type = "library"
+links = "correct"
+sources = [
+  "src/reed-solomon/polynomial.c",
+  "src/reed-solomon/reed-solomon.c",
+  "src/reed-solomon/encode.c",
+  "src/reed-solomon/decode.c",
+  "src/convolutional/bit.c",
+  "src/convolutional/metric.c",
+  "src/convolutional/history_buffer.c",
+  "src/convolutional/error_buffer.c",
+  "src/convolutional/lookup.c",
+  "src/convolutional/convolutional.c",
+  "src/convolutional/encode.c",
+  "src/convolutional/decode.c",
+]
+include-dirs = ["include"]
+
+# Upstream builds the SSE API (correct-sse.h) only where <x86intrin.h> exists;
+# here it is x86-64 without MSVC (cfg env is msvc on any native Windows build),
+# and the caller checks the CPU for SSE4.1 (README.md).
+[target.'cfg(all(arch = "x86_64", not(env = "msvc")))'.sources]
+correct = [
+  "src/convolutional/sse/lookup.c",
+  "src/convolutional/sse/convolutional.c",
+  "src/convolutional/sse/encode.c",
+  "src/convolutional/sse/decode.c",
+]
+
+[target.correct.instruction-sets]
+"src/convolutional/sse/lookup.c" = ["sse4.1"]
+"src/convolutional/sse/convolutional.c" = ["sse4.1"]
+"src/convolutional/sse/encode.c" = ["sse4.1"]
+"src/convolutional/sse/decode.c" = ["sse4.1"]
