@@ -1,0 +1,26 @@
+[package.upstream]
+url = "https://github.com/ywh233/LRC-Tools/archive/1fc3872320cd449933bffefc6527928262ee0629.tar.gz"
+checksum = "sha256:5852f8b87fa748cec7220e0b3950938ab6f3759a3784fb2167721b46bb04b4d4"
+format = "tar.gz"
+strip-prefix = "LRC-Tools-1fc3872320cd449933bffefc6527928262ee0629"
+
+# Upstream never tagged this version; 1.0.0 is the project() version in CMakeLists.txt at
+# commit 1fc3872, the head of master.
+[package]
+name = "cabin-ports/liblrc"
+version = "1.0.0"
+license = "MIT"
+include = ["LICENSE", "README.md", "liblrc"]
+
+# The three sources of upstream's liblrc/CMakeLists.txt.  Not ported: cli/ and test/, which need
+# the cxxopts and googletest submodules that the archive leaves empty.
+[target.lrc]
+type = "library"
+sources = ["liblrc/lrc_parser.cc", "liblrc/lyrics.cc", "liblrc/utils.cc"]
+# The source root, as upstream's include_directories, so consumers write <liblrc/lrc_parser.h>.
+include-dirs = ["."]
+# Upstream builds with -std=c++11 (CMakeLists.txt); the sources use c++14 because Cabin's MSVC
+# dialect starts there.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "none"
