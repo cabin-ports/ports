@@ -1,0 +1,95 @@
+[package.upstream]
+url = "https://github.com/fukuchi/libqrencode/archive/refs/tags/v4.1.1.tar.gz"
+checksum = "sha256:5385bc1b8c2f20f3b91d258bf8ccc8cf62023935df2d2676b5b67049f31a049c"
+format = "tar.gz"
+strip-prefix = "libqrencode-4.1.1"
+
+# Upstream installs only qrencode.h; placing it under include/ keeps the
+# internal headers (split.h, mask.h, ...) off consumers' include path.
+[[package.upstream.copy]]
+from = "qrencode.h"
+to = "include/qrencode.h"
+
+[package]
+name = "cabin-ports/libqrencode"
+version = "4.1.1"
+license = "LGPL-2.1-or-later"
+include = [
+  "COPYING",
+  "NEWS",
+  "README.md",
+  "include",
+  "qrencode.h",
+  "qrencode_inner.h",
+  "bitstream.c",
+  "bitstream.h",
+  "mask.c",
+  "mask.h",
+  "mmask.c",
+  "mmask.h",
+  "mqrspec.c",
+  "mqrspec.h",
+  "qrencode.c",
+  "qrinput.c",
+  "qrinput.h",
+  "qrspec.c",
+  "qrspec.h",
+  "rsecc.c",
+  "rsecc.h",
+  "split.c",
+  "split.h",
+]
+# Upstream states no standard (CMakeLists.txt sets none).  The interface
+# standards are measured: a consumer including qrencode.h, the only public
+# header, as -isystem builds under -std=c89 and -std=c++98 with -Wall
+# -Wextra -Werror on gcc 16 and clang.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# The static library upstream's CMake builds by default.  It uses no
+# config header: every -D comes from CMakeLists.txt, namely the version
+# macros (:69-72), HAVE_STRDUP (:47-51), and STATIC_IN_RELEASE=static
+# (:165, which the sources use unguarded).  No source reads HAVE_SDL
+# (:73).  Not ported: the qrencode tool (qrenc.c; its MSVC build needs an
+# external getopt, :83-87) and the tests.
+[profile]
+defines = [
+  "MAJOR_VERSION=4",
+  "MINOR_VERSION=1",
+  "MICRO_VERSION=1",
+  "VERSION=\"4.1.1\"",
+  "HAVE_STRDUP=1",
+  "STATIC_IN_RELEASE=static",
+]
+
+[target.qrencode]
+type = "library"
+sources = [
+  "qrencode.c",
+  "qrinput.c",
+  "bitstream.c",
+  "qrspec.c",
+  "rsecc.c",
+  "split.c",
+  "mask.c",
+  "mqrspec.c",
+  "mmask.c",
+]
+include-dirs = ["include"]
+links = "qrencode"
+
+# CMake links Threads::Threads and defines HAVE_LIBPTHREAD wherever it
+# finds pthreads (CMakeLists.txt:25-27,119-121); rsecc.c guards its lazy
+# table setup with a mutex under it.  Windows builds without the mutex.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_LIBPTHREAD=1"]
+link-libs = ["pthread"]
+
+# Strict -std=c11 hides glibc's strdup, which split.c:284 calls.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L"]
+
+# CMakeLists.txt:80-81.
+[target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS", "_CRT_NONSTDC_NO_DEPRECATE"]
