@@ -1,0 +1,237 @@
+--- a/libgo/context/context.h
++++ b/libgo/context/context.h
+@@ -17,7 +17,7 @@
+         DebugPrint(dbg_task, "valloc stack. size=%u ptr=%p",
+                 stackSize_, stack_);
+ 
+-        ctx_ = make_fcontext(stack_ + stackSize_, stackSize_, fn_);
++        ctx_ = libgo_make_fcontext(stack_ + stackSize_, stackSize_, fn_);
+ 
+         int protectPage = StackTraits::GetProtectStackPageSize();
+         if (protectPage && StackTraits::ProtectStack(stack_, stackSize_, protectPage))
+@@ -36,17 +36,17 @@
+ 
+     ALWAYS_INLINE void SwapIn()
+     {
+-        jump_fcontext(&GetTlsContext(), ctx_, vp_);
++        libgo_jump_fcontext(&GetTlsContext(), ctx_, vp_);
+     }
+ 
+     ALWAYS_INLINE void SwapTo(Context & other)
+     {
+-        jump_fcontext(&ctx_, other.ctx_, other.vp_);
++        libgo_jump_fcontext(&ctx_, other.ctx_, other.vp_);
+     }
+ 
+     ALWAYS_INLINE void SwapOut()
+     {
+-        jump_fcontext(&ctx_, GetTlsContext(), 0);
++        libgo_jump_fcontext(&ctx_, GetTlsContext(), 0);
+     }
+ 
+     fcontext_t& GetTlsContext()
+--- a/libgo/context/fcontext.h
++++ b/libgo/context/fcontext.h
+@@ -29,9 +29,9 @@
+ typedef void* fcontext_t;
+ typedef void (FCONTEXT_CALL *fn_t)(intptr_t);
+ 
+-intptr_t jump_fcontext(fcontext_t * ofc, fcontext_t nfc,
++intptr_t libgo_jump_fcontext(fcontext_t * ofc, fcontext_t nfc,
+         intptr_t vp, bool preserve_fpu = false);
+ 
+-fcontext_t make_fcontext(void* stack, std::size_t size, fn_t fn);
++fcontext_t libgo_make_fcontext(void* stack, std::size_t size, fn_t fn);
+ 
+ } // extern "C"
+--- a/third_party/boost.context/libs/context/src/asm/jump_x86_64_sysv_elf_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/jump_x86_64_sysv_elf_gas.S
+@@ -32,10 +32,10 @@
+  ****************************************************************************************/
+ 
+ .text
+-.globl jump_fcontext
+-.type jump_fcontext,@function
++.globl libgo_jump_fcontext
++.type libgo_jump_fcontext,@function
+ .align 16
+-jump_fcontext:
++libgo_jump_fcontext:
+     pushq  %rbp  /* save RBP */
+     pushq  %rbx  /* save RBX */
+     pushq  %r15  /* save R15 */
+@@ -92,7 +92,7 @@
+ 
+     /* indirect jump to context */
+     jmp  *%r8
+-.size jump_fcontext,.-jump_fcontext
++.size libgo_jump_fcontext,.-libgo_jump_fcontext
+ 
+ /* Mark that we don't need executable stack.  */
+ .section .note.GNU-stack,"",%progbits
+--- a/third_party/boost.context/libs/context/src/asm/make_x86_64_sysv_elf_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/make_x86_64_sysv_elf_gas.S
+@@ -32,11 +32,11 @@
+  ****************************************************************************************/
+ 
+ .text
+-.globl make_fcontext
+-.type make_fcontext,@function
++.globl libgo_make_fcontext
++.type libgo_make_fcontext,@function
+ .align 16
+-make_fcontext:
+-    /* first arg of make_fcontext() == top of context-stack */
++libgo_make_fcontext:
++    /* first arg of libgo_make_fcontext() == top of context-stack */
+     movq  %rdi, %rax
+ 
+     /* shift address in RAX to lower 16 byte boundary */
+@@ -47,7 +47,7 @@
+     /* on context-function entry: (RSP -0x8) % 16 == 0 */
+     leaq  -0x48(%rax), %rax
+ 
+-    /* third arg of make_fcontext() == address of context-function */
++    /* third arg of libgo_make_fcontext() == address of context-function */
+     movq  %rdx, 0x38(%rax)
+ 
+     /* save MMX control- and status-word */
+@@ -69,7 +69,7 @@
+     /* exit application */
+     call  _exit@PLT
+     hlt
+-.size make_fcontext,.-make_fcontext
++.size libgo_make_fcontext,.-libgo_make_fcontext
+ 
+ /* Mark that we don't need executable stack. */
+ .section .note.GNU-stack,"",%progbits
+--- a/third_party/boost.context/libs/context/src/asm/jump_arm64_aapcs_elf_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/jump_arm64_aapcs_elf_gas.S
+@@ -54,9 +54,9 @@
+ .cpu    generic+fp+simd
+ .text
+ .align  2
+-.global jump_fcontext
+-.type   jump_fcontext, %function
+-jump_fcontext:
++.global libgo_jump_fcontext
++.type   libgo_jump_fcontext, %function
++libgo_jump_fcontext:
+     # prepare stack for GP + FPU
+     sub  sp, sp, #0xb0
+ 
+@@ -126,6 +126,6 @@
+     add  sp, sp, #0xb0
+ 
+     ret x4
+-.size   jump_fcontext,.-jump_fcontext
++.size   libgo_jump_fcontext,.-libgo_jump_fcontext
+ # Mark that we don't need executable stack.
+ .section .note.GNU-stack,"",%progbits
+--- a/third_party/boost.context/libs/context/src/asm/make_arm64_aapcs_elf_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/make_arm64_aapcs_elf_gas.S
+@@ -54,16 +54,16 @@
+ .cpu    generic+fp+simd
+ .text
+ .align  2
+-.global make_fcontext
+-.type   make_fcontext, %function
+-make_fcontext:
++.global libgo_make_fcontext
++.type   libgo_make_fcontext, %function
++libgo_make_fcontext:
+     # shift address in x0 (allocated stack) to lower 16 byte boundary
+     and x0, x0, ~0xF
+ 
+     # reserve space for context-data on context-stack
+     sub  x0, x0, #0xb0
+ 
+-    # third arg of make_fcontext() == address of context-function
++    # third arg of libgo_make_fcontext() == address of context-function
+     # store address as a PC to jump in
+     str  x2, [x0, #0xa0]
+ 
+@@ -80,6 +80,6 @@
+     # exit application
+     bl  _exit
+ 
+-.size   make_fcontext,.-make_fcontext
++.size   libgo_make_fcontext,.-libgo_make_fcontext
+ # Mark that we don't need executable stack.
+ .section .note.GNU-stack,"",%progbits
+--- a/third_party/boost.context/libs/context/src/asm/jump_x86_64_sysv_macho_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/jump_x86_64_sysv_macho_gas.S
+@@ -32,9 +32,9 @@
+  ****************************************************************************************/
+ 
+ .text
+-.globl _jump_fcontext
++.globl _libgo_jump_fcontext
+ .align 8
+-_jump_fcontext:
++_libgo_jump_fcontext:
+     pushq  %rbp  /* save RBP */
+     pushq  %rbx  /* save RBX */
+     pushq  %r15  /* save R15 */
+--- a/third_party/boost.context/libs/context/src/asm/make_x86_64_sysv_macho_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/make_x86_64_sysv_macho_gas.S
+@@ -32,10 +32,10 @@
+  ****************************************************************************************/
+ 
+ .text
+-.globl _make_fcontext
++.globl _libgo_make_fcontext
+ .align 8
+-_make_fcontext:
+-    /* first arg of make_fcontext() == top of context-stack */
++_libgo_make_fcontext:
++    /* first arg of libgo_make_fcontext() == top of context-stack */
+     movq  %rdi, %rax
+ 
+     /* shift address in RAX to lower 16 byte boundary */
+@@ -47,7 +47,7 @@
+     /* on context-function entry: (RSP -0x8) % 16 == 0 */
+     leaq  -0x48(%rax), %rax
+ 
+-    /* third arg of make_fcontext() == address of context-function */
++    /* third arg of libgo_make_fcontext() == address of context-function */
+     movq  %rdx, 0x38(%rax)
+ 
+     /* save MMX control- and status-word */
+--- a/third_party/boost.context/libs/context/src/asm/jump_arm64_aapcs_macho_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/jump_arm64_aapcs_macho_gas.S
+@@ -46,9 +46,9 @@
+  *******************************************************/
+ 
+ .text
+-.globl _jump_fcontext
++.globl _libgo_jump_fcontext
+ .balign 16
+-_jump_fcontext:
++_libgo_jump_fcontext:
+     ; prepare stack for GP + FPU
+     sub  sp, sp, #0xb0
+ 
+--- a/third_party/boost.context/libs/context/src/asm/make_arm64_aapcs_macho_gas.S
++++ b/third_party/boost.context/libs/context/src/asm/make_arm64_aapcs_macho_gas.S
+@@ -47,17 +47,17 @@
+ 
+ 
+ .text
+-.globl _make_fcontext
++.globl _libgo_make_fcontext
+ .balign 16
+ 
+-_make_fcontext:
++_libgo_make_fcontext:
+     ; shift address in x0 (allocated stack) to lower 16 byte boundary
+     and x0, x0, ~0xF
+ 
+     ; reserve space for context-data on context-stack
+     sub  x0, x0, #0xb0
+ 
+-    ; third arg of make_fcontext() == address of context-function
++    ; third arg of libgo_make_fcontext() == address of context-function
+     ; store address as a PC to jump in
+     str  x2, [x0, #0xa0]
+ 
