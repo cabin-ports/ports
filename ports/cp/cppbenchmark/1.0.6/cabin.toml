@@ -45,8 +45,8 @@ include-dirs = ["include"]
 deps = ["cabin-ports/cpp-optparse", "cabin-ports/hdrhistogram-c"]
 links = "cppbenchmark"
 # Upstream sets C++23 through build scripts outside the archive and states no
-# standard; the sources use std::scoped_lock and [[maybe_unused]] (C++17), the
-# newest standard cl accepts being lowered to.  The interface is C++11
+# standard; the sources need C++17 (std::scoped_lock, [[maybe_unused]]).
+# The interface is C++11
 # (measured: every public header, -isystem, g++ 16 and clang++ 23).
 cxx-standard = "c++17"
 interface-cxx-standard = "c++11"
