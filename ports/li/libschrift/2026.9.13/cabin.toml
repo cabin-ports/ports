@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/tomolt/libschrift/archive/20820ee2fa2f1cec2b1c60d87f149909e47b2e33.tar.gz"
+checksum = "sha256:74e6231ea311afa46d3733430dd2538cf32f9a921acf380d58f98ff810b219e9"
+format = "tar.gz"
+strip-prefix = "libschrift-20820ee2fa2f1cec2b1c60d87f149909e47b2e33"
+
+[package]
+name = "cabin-ports/libschrift"
+version = "2026.9.13"
+license = "ISC"
+include = ["CHANGELOG.md", "LICENSE", "README.md", "schrift.3", "schrift.c", "schrift.h"]
+# Upstream builds C99 (config.mk:15); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+
+# The version is the date of the pinned commit, which follows the v0.10.2
+# tag; schrift.c still reports 0.10.2.
+#
+# Not ported: the X11 demo and the stress tool.
+[target.schrift]
+type = "library"
+sources = ["schrift.c"]
+include-dirs = ["."]
+interface-c-standard = "c99"
+links = "schrift"
+
+# schrift.c calls floor, ceil, and fabs.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
