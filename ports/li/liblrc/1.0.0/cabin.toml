@@ -3,6 +3,30 @@ url = "https://github.com/ywh233/LRC-Tools/archive/1fc3872320cd449933bffefc65279
 checksum = "sha256:5852f8b87fa748cec7220e0b3950938ab6f3759a3784fb2167721b46bb04b4d4"
 format = "tar.gz"
 strip-prefix = "LRC-Tools-1fc3872320cd449933bffefc6527928262ee0629"
+# Patch 0001 adds #include <limits> to liblrc/lyrics.cc, which uses std::numeric_limits
+# without it (measured: check-linux, "'numeric_limits' is not a member of 'std'").
+# MIT License notice of upstream's LICENSE, whose condition covers the lines 0001 carries
+# of lyrics.cc:
+# Copyright (c) 2018 Yuwei Huang
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-include-limits.patch"]
 
 # Upstream never tagged this version; 1.0.0 is the project() version in CMakeLists.txt at
 # commit 1fc3872, the head of master.
@@ -10,7 +34,7 @@ strip-prefix = "LRC-Tools-1fc3872320cd449933bffefc6527928262ee0629"
 name = "cabin-ports/liblrc"
 version = "1.0.0"
 license = "MIT"
-include = ["LICENSE", "README.md", "liblrc"]
+include = ["LICENSE", "README.md", "liblrc", "patches"]
 
 # The three sources of upstream's liblrc/CMakeLists.txt.  Not ported: cli/ and test/, which need
 # the cxxopts and googletest submodules that the archive leaves empty.
