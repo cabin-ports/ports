@@ -69,12 +69,13 @@ include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "include", "patches",
   "src/whole.c",
   "src/whole.h",
 ]
-# Upstream sets -std=c99 (CMakeLists.txt:150); C11 is the oldest standard
-# Cabin can lower for MSVC.  librsync.h includes <stdint.h>, hence the
-# interface standards.
+# C11 is the oldest standard Cabin can request from MSVC.  The interface C
+# standard is upstream's -std=c99 (CMakeLists.txt:150); the C++ one is
+# measured: librsync.h parses with -isystem -std=c++98 -pedantic-errors on
+# g++-16 and clang++.
 c-standard = "c11"
 interface-c-standard = "c99"
-interface-cxx-standard = "c++11"
+interface-cxx-standard = "c++98"
 
 [dependencies]
 "cabin-ports/libb2" = "=0.98.1"
