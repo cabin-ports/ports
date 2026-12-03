@@ -1,0 +1,54 @@
+[package.upstream]
+url = "https://github.com/grantila/q/archive/0117848bb3e6f0b130b546bc5851caf5f95f8b7e.tar.gz"
+checksum = "sha256:59a69c95e35a7b7494ee7c9ab259a583acc94f5638e660b9f336dad7e6ac6640"
+format = "tar.gz"
+strip-prefix = "q-0117848bb3e6f0b130b546bc5851caf5f95f8b7e"
+
+[package]
+name = "cabin-ports/libq"
+# Upstream has no tag; the version is q_VERSION of CMakeLists.txt:9-12 at the archived commit.
+version = "0.0.1"
+license = "Apache-2.0"
+include = ["LICENSE.txt", "libs/q"]
+
+# Not ported: q-test (libs/q-test), upstream's optional test-support library.
+
+# C++11 is upstream's default standard (cmake/compilersetup.cmake).  Every source is compiled
+# on every platform, as upstream's libs/q/CMakeLists.txt does; the per-OS ones guard themselves.
+[target.q]
+type = "library"
+sources = [
+  "libs/q/src/abi.cpp",
+  "libs/q/src/block.cpp",
+  "libs/q/src/blocking_dispatcher.cpp",
+  "libs/q/src/detail/cpu_linux.cpp",
+  "libs/q/src/detail/cpu_osx.cpp",
+  "libs/q/src/detail/cpu_win32.cpp",
+  "libs/q/src/detail/lib.cpp",
+  "libs/q/src/detail/stacktrace_android.cpp",
+  "libs/q/src/detail/stacktrace_default.cpp",
+  "libs/q/src/detail/stacktrace_linux.cpp",
+  "libs/q/src/detail/stacktrace_osx.cpp",
+  "libs/q/src/detail/stacktrace_win32.cpp",
+  "libs/q/src/exception_errno.cpp",
+  "libs/q/src/exception.cpp",
+  "libs/q/src/execution_context.cpp",
+  "libs/q/src/function.cpp",
+  "libs/q/src/lib.cpp",
+  "libs/q/src/promise/signal.cpp",
+  "libs/q/src/q.cpp",
+  "libs/q/src/queue.cpp",
+  "libs/q/src/scheduler.cpp",
+  "libs/q/src/stacktrace.cpp",
+  "libs/q/src/thread.cpp",
+  "libs/q/src/threadpool.cpp",
+]
+include-dirs = ["libs/q/include"]
+cxx-standard = "c++11"
+interface-cxx-standard = "c++11"
+links = "q"
+
+# Upstream's build links dl and pthread for GNU and clang (cmake/compilersetup.cmake) and has
+# no Android case.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread", "dl"]
