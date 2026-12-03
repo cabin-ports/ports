@@ -24,12 +24,13 @@
  
 --- a/libs/q/include/q/function.hpp
 +++ b/libs/q/include/q/function.hpp
-@@ -19,6 +19,9 @@
+@@ -19,6 +19,10 @@
  
  #include <q/pp.hpp>
  #include <q/functional.hpp>
 +// Changed for cabin-ports on 2026-12-03: add missing standard includes.
 +#include <cstdint>
++#include <mutex>
 +#include <stdexcept>
  
  #ifdef LIBQ_ON_WINDOWS
