@@ -1,0 +1,81 @@
+[package.upstream]
+url = "https://github.com/radarsat1/liblo/releases/download/0.36/liblo-0.36.tar.gz"
+checksum = "sha256:c08d14832e8dcf8f06840405824a4f9611a0cb3daed0198946326c740941c8b6"
+format = "tar.gz"
+strip-prefix = "liblo-0.36"
+# Upstream tags this release 0.36.
+# Copy steps place the templates CMake configures, and patch 0001 fills them
+# in as CMake's build does with threads on, leaving the platform-specific
+# values (byte order, Windows or POSIX) to the preprocessor.
+patches = ["patches/0001-fill-in-the-generated-headers.patch"]
+
+[[package.upstream.copy]]
+from = "lo/lo.h.in"
+to = "lo/lo.h"
+
+[[package.upstream.copy]]
+from = "lo/lo_endian.h.in"
+to = "lo/lo_endian.h"
+
+[[package.upstream.copy]]
+from = "cmake/config.h.in"
+to = "src/config.h"
+
+[package]
+name = "cabin-ports/liblo"
+version = "0.36.0"
+license = "LGPL-2.1-or-later"
+include = ["AUTHORS", "COPYING", "README", "lo", "patches", "src"]
+# CMakeLists.txt:38 and :331 state C11 and C++11, the former for a target
+# that is never set.  The headers need C99 (inline, stdint.h, compound
+# literals in lo_osc_types.h).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# Not ported: the shared library, tools, examples and tests.  IPv6 is off
+# (ENABLE_IPV6 is not set by upstream's CMake build); POSIX polls and Windows
+# selects, as upstream's WITH_POLL default does.
+[target.lo]
+type = "library"
+sources = [
+  "src/address.c",
+  "src/blob.c",
+  "src/bundle.c",
+  "src/message.c",
+  "src/method.c",
+  "src/pattern_match.c",
+  "src/send.c",
+  "src/server.c",
+  "src/server_thread.c",
+  "src/timetag.c",
+  "src/version.c",
+]
+include-dirs = ["."]
+defines = ["HAVE_CONFIG_H"]
+links = "lo"
+
+# src/address.c uses strdup, which glibc hides under strict C11.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# CMake's MSVC flags define WIN32, which send.c reads to skip <ifaddrs.h>.
+# _CRT_DECLARE_NONSTDC_NAMES keeps strdup declared under /std:c11.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "WIN32",
+  "_CRT_DECLARE_NONSTDC_NAMES=1",
+  "_CRT_NONSTDC_NO_DEPRECATE",
+  "_CRT_SECURE_NO_DEPRECATE",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_WINSOCK_DEPRECATED_NO_WARNINGS",
+]
+link-libs = ["iphlpapi", "ws2_32", "wsock32"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# The threads library upstream links as Threads::Threads (CMakeLists.txt:163-178);
+# Android's libc holds pthreads and the NDK has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
