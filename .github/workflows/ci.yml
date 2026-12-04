@@ -124,6 +124,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev
 
+      # The image holds no libudev development files; pkg-config finds
+      # these (`libudev`) for a build script that supplies the system's.
+      - name: Install libudev
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libudev-dev
+
       # A probe finds OpenSSL's DLLs through PATH: these, before any
       # other program's copy.
       - name: Put the image's OpenSSL first on PATH
