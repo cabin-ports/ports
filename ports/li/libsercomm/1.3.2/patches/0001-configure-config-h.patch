@@ -1,0 +1,14 @@
+--- a/include/public/sercomm/config.h
++++ b/include/public/sercomm/config.h
+@@ -26,9 +26,9 @@
+ #define PUBLIC_SERCOMM_CONFIG_H_
+ 
+ /** libsercomm version. */
+-#define SER_VERSION "${PROJECT_VERSION}${PROJECT_VERSION_EXTRA}"
++#define SER_VERSION "1.3.2"
+ 
+ /** libsercomm is built as a static library. */
+-#cmakedefine SER_STATIC
++#define SER_STATIC
+ 
+ #endif

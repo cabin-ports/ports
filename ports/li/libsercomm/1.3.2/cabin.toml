@@ -1,0 +1,127 @@
+[package.upstream]
+url = "https://github.com/ingeniamc/sercomm/archive/refs/tags/1.3.2.tar.gz"
+checksum = "sha256:0ec80358098b1063e4d940e3864affed86909ae0332e1577ea2fad0f37b5f0e4"
+format = "tar.gz"
+strip-prefix = "sercomm-1.3.2"
+# Patch 0001 fills config.h, which CMake configures from config.h.in
+# (CMakeLists.txt:66, installed as sercomm/config.h, :300-304): SER_VERSION is
+# the project version, and SER_STATIC is set because Cabin builds a static
+# library (CMakeLists.txt:62-64; without it common.h:50-62 makes SER_EXPORT
+# dllimport for cl consumers).  Patch 0002 is upstream's 51c238a8 (master): dev.h
+# ends with SER_BEGIN_DECL where it needs SER_END_DECL, so a C++ file including
+# it fails (measured, clang++ -std=c++98: "expected '}'").
+# MIT License notice of config.h.in and dev.h, whose lines 0001 and 0002 carry
+# (the License's condition that copies include it):
+# Copyright (c) 2017 Ingenia-CAT S.L.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = [
+  "patches/0001-configure-config-h.patch",
+  "patches/0002-close-extern-c-in-dev-h.patch",
+]
+
+# config.h beside the public headers, where common.h includes it from.
+[[package.upstream.copy]]
+from = "config.h.in"
+to = "include/public/sercomm/config.h"
+
+# The sources include their private header as "sercomm/err.h", which CMake
+# resolves through include/ ahead of include/public/ (CMakeLists.txt:138-146);
+# Cabin searches the public directory first, where a header of that name is
+# the public err.h.  A copy beside each including source directory is found
+# first, as the quoted include's own-directory search.
+[[package.upstream.copy]]
+from = "include/sercomm/err.h"
+to = "sercomm/sercomm/err.h"
+
+[[package.upstream.copy]]
+from = "include/sercomm/err.h"
+to = "sercomm/posix/sercomm/err.h"
+
+[[package.upstream.copy]]
+from = "include/sercomm/err.h"
+to = "sercomm/win/sercomm/err.h"
+
+[package]
+name = "cabin-ports/libsercomm"
+version = "1.3.2"
+license = "MIT"
+include = ["AUTHORS", "LICENSE", "include", "patches", "sercomm"]
+# Upstream builds C99 (-std=gnu99, CMakeLists.txt:75); C11 is the oldest
+# standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# Upstream states no C++ standard; c++98 is measured (clang++ and g++ with
+# every public header, include directory passed as -isystem).
+interface-cxx-standard = "c++98"
+
+# The static library CMake builds with its default WITH_ERRDESC and
+# WITH_DEVMON on (CMakeLists.txt:42-43), from each platform's sources as
+# CMakeLists.txt:82-125 lists them.  Consumers include <sercomm/sercomm.h>
+# as upstream installs it (CMakeLists.txt:295).
+#
+# Not ported: the shared library, WITH_PIC and the examples.  Not ported on
+# Linux: device listing and monitoring (WITH_DEVMON), which needs libudev
+# (sercomm/posix/dev_linux.c:34), a system library no port provides; upstream
+# builds this way when it finds no libudev (CMakeLists.txt:174-176).
+# ser_dev_list_get, ser_dev_list_destroy, ser_dev_monitor_init and
+# ser_dev_monitor_stop are then declared by dev.h but not defined.
+[target.sercomm]
+type = "library"
+sources = ["sercomm/base.c", "sercomm/err.c"]
+include-dirs = ["include/public"]
+defines = ["SER_BUILDING", "SER_WITH_ERRDESC"]
+links = "sercomm"
+
+[profile]
+include-dirs = ["include"]
+
+[target.'cfg(any(os = "linux", os = "macos"))'.sources]
+sercomm = [
+  "sercomm/posix/base.c",
+  "sercomm/posix/comms.c",
+  "sercomm/posix/time.c",
+]
+
+[target.'cfg(os = "macos")'.sources]
+sercomm = ["sercomm/posix/dev_macos.c"]
+
+[target.'cfg(os = "windows")'.sources]
+sercomm = [
+  "sercomm/win/base.c",
+  "sercomm/win/comms.c",
+  "sercomm/win/err.c",
+  "sercomm/win/dev.c",
+]
+
+# Under strict C, glibc declares clock_gettime and CLOCK_MONOTONIC
+# (sercomm/posix/comms.c:523) only with _DEFAULT_SOURCE, which upstream's
+# -std=gnu99 implies.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# dev_macos.c includes CoreFoundation and IOKit; upstream links IOKit and
+# Foundation (CMakeLists.txt:195-203).
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["Foundation", "IOKit"]
+
+# CMakeLists.txt:207, plus user32 (win/dev.c window class) and uuid (win/dev.c:273
+# GUID_DEVINTERFACE_COMPORT), which CMake's default Windows libraries supply.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["setupapi", "advapi32", "user32", "uuid"]
