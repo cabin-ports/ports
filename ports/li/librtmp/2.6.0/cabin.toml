@@ -1,0 +1,81 @@
+[package.upstream]
+# The mirror carries git.ffmpeg.org/rtmpdump.git without its tags; upstream's
+# v2.6 tag adds only the Makefiles' VERSION lines to this commit.
+url = "https://github.com/mirror/rtmpdump/archive/6f6bb1353fc84f4cc37138baa99f586750028a01.tar.gz"
+checksum = "sha256:5d68d69710be21e86e766753d2bd25cb2ad1c853b0bc80ebe6b49a6cc507bfc0"
+format = "tar.gz"
+strip-prefix = "rtmpdump-6f6bb1353fc84f4cc37138baa99f586750028a01"
+# Patch 0001 keeps rtmp_sys.h's snprintf and vsnprintf macros to MSVC before
+# VS 2015, whose UCRT declares both and rejects the macros (measured:
+# check-windows, "ucrt\stdio.h(1424): fatal error C1189: #error: Macro
+# definition of vsnprintf conflicts with Standard Library function declaration").
+patches = ["patches/0001-keep-ucrt-snprintf.patch"]
+
+[package]
+name = "cabin-ports/librtmp"
+version = "2.6.0"
+license = "LGPL-2.1-or-later"
+include = [
+  "README",
+  "librtmp/COPYING",
+  "librtmp/amf.c",
+  "librtmp/amf.h",
+  "librtmp/bytes.h",
+  "librtmp/dh.h",
+  "librtmp/dhgroups.h",
+  "librtmp/handshake.h",
+  "librtmp/hashswf.c",
+  "librtmp/http.h",
+  "librtmp/log.c",
+  "librtmp/log.h",
+  "librtmp/parseurl.c",
+  "librtmp/rtmp.c",
+  "librtmp/rtmp.h",
+  "librtmp/rtmp_sys.h",
+  "patches",
+]
+
+[dependencies]
+"cabin-ports/openssl" = "=4.1.0"
+"cabin-ports/zlib" = "=1.3.1"
+
+# Requests the openssl port's own build of OpenSSL in place of the system's,
+# which that port does not offer on Windows.
+[features]
+vendored-openssl = ["cabin-ports/openssl/vendored"]
+
+# The library librtmp/Makefile builds with its default CRYPTO=OPENSSL
+# (:19, :81); consumers include <librtmp/rtmp.h>, as it installs the headers
+# in include/librtmp (:5, :112).  Upstream sets no standard (CFLAGS, :77): C11
+# is the oldest standard Cabin can request from MSVC.  Upstream states no
+# interface standard: C89 and C++98 are measured.
+# Measured: <librtmp/http.h> needs size_t declared before it and gives
+# HTTP_get C++ linkage, and amf.h declares AMFProp_SetNumber,
+# AMFProp_SetBoolean, AMFProp_SetString and AMFProp_SetObject, which the
+# library does not define.
+[target.rtmp]
+type = "library"
+sources = [
+  "librtmp/amf.c",
+  "librtmp/hashswf.c",
+  "librtmp/log.c",
+  "librtmp/parseurl.c",
+  "librtmp/rtmp.c",
+]
+include-dirs = ["."]
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "rtmp"
+deps = ["cabin-ports/openssl:ssl", "cabin-ports/zlib:z"]
+
+# Upstream compiles in GCC's default GNU dialect (librtmp/Makefile:77), where
+# glibc declares strdup, strcasecmp and usleep; _DEFAULT_SOURCE restores them
+# under strict -std=c11.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# Upstream's LIBS_mingw (librtmp/Makefile:31), less gdi32: librtmp calls
+# nothing from it.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32", "winmm"]
