@@ -53,8 +53,10 @@ for group in "$groups"/*; do
     arguments+=(--manifest-path "$manifest")
   done <"$members"
   echo "verifying $(wc -l <"$members" | tr -d ' ') port versions (group $n)"
-  "$cabin" publish --dry-run "$@" --record "$RUNNER_TEMP/record-$n.json" \
-    --test-timeout 600 "${arguments[@]}"
+  # Git Bash puts its own programs first on PATH, where a port's test
+  # would load Git's copy of a library before the system's.
+  PATH="${PATH#/mingw64/bin:/usr/bin:}" "$cabin" publish --dry-run "$@" \
+    --record "$RUNNER_TEMP/record-$n.json" --test-timeout 600 "${arguments[@]}"
   jq -r '.packages | to_entries[]
     | "resolved: \(.key) with \(.value.built.dependencies | keys | join(", ") | if . == "" then "nothing" else . end)"' \
     "$RUNNER_TEMP/record-$n.json"

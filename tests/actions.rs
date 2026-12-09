@@ -1544,12 +1544,13 @@ sources = ["{name}.c"]
     /// it is given until the port `$FAKE_STOP`, and exits with
     /// `$FAKE_STATUS`. It goes on from a report only once the file
     /// `$FAKE_RECEIPTS`, when set, names that port, and gives up with
-    /// status 9.
+    /// status 9. `calls.path` holds the `PATH` it last ran with.
     fn fake_cabin(catalog: &Catalog) -> (String, ChildPath) {
         let (tool, calls) = (catalog.dir.child("tools/cabin"), catalog.dir.child("calls"));
         calls.write_str("").unwrap();
         let script = r#"#!/bin/sh
 echo "$*" >>'@calls@'
+echo "$PATH" >'@calls@.path'
 echo 'Uploading'
 while [ $# -gt 0 ]; do
   case $1 in
@@ -1673,9 +1674,18 @@ exit "$FAKE_STATUS"
         );
 
         // Git Bash's answer: Windows' command line holds these four.
+        // Its own directories, first on its PATH, are not Cabin's.
         getconf.write_str("#!/bin/sh\necho undefined\n").unwrap();
+        let rest = format!(
+            "{}:{}",
+            catalog.dir.child("bin").display(),
+            std::env::var("PATH").unwrap()
+        );
+        let path = format!("/mingw64/bin:/usr/bin:{rest}");
+        let env = [env[0], env[1], ("PATH", path.as_str())];
         let (output, _) = catalog.run("verify-ports.sh", &args, &env);
         assert!(output.status.success(), "{}", stderr(&output));
+        assert_eq!(read(&catalog.dir.child("calls.path")), rest + "\n");
         let called = read(&calls);
         let call = called.lines().last().unwrap();
         let named: Vec<&str> = call.split(" --manifest-path ").skip(1).collect();
