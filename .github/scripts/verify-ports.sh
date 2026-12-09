@@ -26,11 +26,15 @@ if [[ ! -s $all ]]; then
 fi
 
 # A quarter of what the system gives a command line and its
-# environment (32000 characters on Windows), as a group grows by what
-# it depends on.
+# environment, as a group grows by what it depends on.  Git Bash names
+# no limit; Windows gives a command line 32767 characters.
+limit="$(getconf ARG_MAX)"
+if [[ ! $limit =~ ^[0-9]+$ ]]; then
+  limit=32000
+fi
 flag='--manifest-path '
 longest="$(awk '{ if (length($0) > n) n = length($0) } END { print n }' "$all")"
-per=$(($(getconf ARG_MAX) / 4 / (${#flag} + longest + 1)))
+per=$((limit / 4 / (${#flag} + longest + 1)))
 groups="$(mktemp -d)"
 split -l "$per" "$all" "$groups/"
 

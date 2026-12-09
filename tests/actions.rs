@@ -1658,8 +1658,8 @@ exit "$FAKE_STATUS"
         ];
         let (output, _) = catalog.run("verify-ports.sh", &args, &env);
         assert!(output.status.success(), "{}", stderr(&output));
-        let calls = read(&calls);
-        let groups: Vec<Vec<&str>> = calls
+        let called = read(&calls);
+        let groups: Vec<Vec<&str>> = called
             .lines()
             .map(|call| call.split(" --manifest-path ").skip(1).collect())
             .collect();
@@ -1671,6 +1671,15 @@ exit "$FAKE_STATUS"
             stdout(&output).matches("resolved: p 1 with d 1\n").count(),
             4
         );
+
+        // Git Bash's answer: Windows' command line holds these four.
+        getconf.write_str("#!/bin/sh\necho undefined\n").unwrap();
+        let (output, _) = catalog.run("verify-ports.sh", &args, &env);
+        assert!(output.status.success(), "{}", stderr(&output));
+        let called = read(&calls);
+        let call = called.lines().last().unwrap();
+        let named: Vec<&str> = call.split(" --manifest-path ").skip(1).collect();
+        assert_eq!(named, [APP, LIB, OTHER, TOP]);
     }
 
     /// One trusted-publishing token lasts 30 minutes, so an invocation
