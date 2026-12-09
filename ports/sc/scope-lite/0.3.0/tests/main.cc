@@ -18,7 +18,7 @@ void check(bool ok, const char* what, int line) {
 #define CHECK(cond) check((cond), #cond, __LINE__)
 
 int exits = 0, fails = 0, successes = 0;
-void on_exit() { ++exits; }
+void count_exit() { ++exits; }
 void on_fail() { ++fails; }
 void on_success() { ++successes; }
 
@@ -38,14 +38,14 @@ void reset_counters() {
 
 // Runs all three guards, then throws when asked.
 void guarded(bool do_throw) {
-  nonstd::scope_exit<Action> e(&on_exit);
+  nonstd::scope_exit<Action> e(&count_exit);
   nonstd::scope_fail<Action> f(&on_fail);
   nonstd::scope_success<Action> s(&on_success);
   if (do_throw) throw 1;
 }
 
 void released(bool do_throw) {
-  nonstd::scope_exit<Action> e(&on_exit);
+  nonstd::scope_exit<Action> e(&count_exit);
   nonstd::scope_fail<Action> f(&on_fail);
   nonstd::scope_success<Action> s(&on_success);
   e.release();
@@ -83,7 +83,7 @@ int main() {
   // A guard from the factory runs at the end of its scope, not before.
   reset_counters();
   {
-    nonstd::scope_exit<Action> g = nonstd::make_scope_exit(&on_exit);
+    nonstd::scope_exit<Action> g = nonstd::make_scope_exit(&count_exit);
     CHECK(exits == 0);
     (void)g;
   }
