@@ -14,6 +14,14 @@ strip-prefix = "openssl-4.1.0"
 # openssl.cnf under /usr/local/ssl.  For another machine (`--target`) it
 # builds only with a compiler that needs no flag to build for that
 # machine, such as a cross GCC, and with Apple's Clang.
+#
+# The patch: upstream's make runs util/mkerr.pl, which names its state
+# file by replacing the first match of `.ec` in the path of
+# crypto/err/openssl.ec, and the dot matches any character.  The path of
+# a dependency's sources in Cabin's cache holds one ("recipes"), so
+# check-linux fails without it ("Can't open
+# .../cabin-cache/.txtipes/sha256/.../crypto/err/openssl.ec").
+patches = ["patches/0001-match-only-the-suffix-of-the-error-config.patch"]
 
 [package]
 name = "cabin-ports/openssl"
@@ -73,6 +81,7 @@ include = [
   "include",
   "ms",
   "os-dep",
+  "patches",
   "providers",
   "ssl",
   "util",
