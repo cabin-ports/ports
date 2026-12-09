@@ -60,7 +60,8 @@ Maintainers will find the CI and Cabin-revision procedures in
   references such as branches or `latest` are rejected.
 - **Respect upstream licenses.**  A port is distributed as a recipe - its manifest and patches -
   and Cabin rebuilds the library from upstream's own archive, whose license files and notices
-  stay intact.  `license` declares the library's terms.  A port does not repair upstream's
+  stay intact.  `license` declares the library's terms as upstream states them, a best effort
+  and not a legal clearance.  A port does not repair upstream's
   notices or make the library ready for redistribution: whoever redistributes its sources, a
   vendor directory, or what they build meets the licenses of what they redistribute.
 - **Prefer native support.**  A port is retired once its upstream project ships and maintains its

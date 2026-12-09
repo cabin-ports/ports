@@ -175,19 +175,35 @@ requires it build only
   does not include, with their origin and notices.  Every patch has a purpose its `cabin.toml`
   states, and a published version's manifest and patches stay as they are for a cosmetic change
   such as rewording a comment.
-- Verify dependencies, public include paths, link requirements, platform assumptions, upstream
-  checksums, and license obligations ([Licenses and notices](#licenses-and-notices)).
+- Verify dependencies, public include paths, link requirements, platform assumptions, and
+  upstream checksums, and declare the license terms upstream states
+  ([Licenses and notices](#licenses-and-notices)).
 
 ## Licenses and notices
 
 What a port distributes is its recipe ([Upstream sources](#upstream-sources)): the manifest and
 the declared patches.  Upstream's files reach the user from upstream's archive, with upstream's
 own license files and notices, and the user's Cabin copies and patches them in the user's tree.
-A port keeps those notices intact and describes the package's terms accurately.  It does not
-repair gaps in upstream's notices, and it does not make sources or builds ready for
+A port keeps those notices intact and declares the package's terms as upstream states them.  It
+does not repair gaps in upstream's notices, and it does not make sources or builds ready for
 redistribution: a user who redistributes sources, a vendor directory, or what they build meets
 the licenses of what they redistribute.
 
+A port's license information is a best effort that relies on upstream's own statements.  It is
+not legal advice, and no review certifies it: a port does not promise that its `license` is
+complete, that the package's terms suit a consumer's product, or that the package is cleared for
+redistribution.  Consumers assess their own use.  Whoever contributes a port, a patch, or a
+build script answers for what they submit and for having the right to submit it, and the
+maintainers answer for what the catalog publishes, which is the recipe.
+
+- **Rely on what upstream declares.**  A port's terms come from upstream's license and notice
+  files, the headers of the files the package includes, and the third-party terms upstream
+  documents: a vendored directory's license file, a README or NOTICE section, a header that
+  names another project's license.  Reading those is the whole inquiry.  Accepting a port does
+  not take searching for copies upstream does not credit, reconstructing who wrote what,
+  comparing the sources with books or other codebases, or tracing a credited snippet to its
+  original post.  A credit that names a source without stating its terms adds no term by
+  itself, and accepting a port does not take looking those terms up.
 - **Keep what upstream ships.**  The package keeps upstream's license and notice files; when
   `[package] include` narrows the package's files, keep those files among them.
   Never edit an upstream file to move or tidy its license information, and never remove a
@@ -209,21 +225,21 @@ the licenses of what they redistribute.
   `[package] include` to declaring them.  Generated build-system files that ship beside the
   sources but that the port does not compile (`Makefile.in`, `configure`) keep their notices and
   add no term.  Do not repeat a term, and drop an `OR` group when one of its alternatives is
-  already required: `MIT AND (BSL-1.0 OR MIT)` is `MIT`.  The expression stands in for no
-  notice that a license requires, and resolves no incompatibility.
-- **Be proportional about copied code.**  Follow up what upstream itself identifies: its license
-  and notice files, file headers, credit comments, and vendored directories.  A vendored
-  component, or a substantial, identifiable copy, gets its term in `license` once a look at the
-  original confirms the copy and its license.  Do not research the provenance of short
-  functions, standard algorithms, or common idioms that upstream does not identify as copied.
-  Where upstream credits a short snippet whose copyright significance is uncertain, keep the
-  credit and state the doubt in one `cabin.toml` comment line.  Size alone never shows that a
-  copy is permitted, and no code is relabeled to keep a version in the catalog.
-- **Creative Commons code.**  For code copied from Stack Overflow, cppreference, or a similar
-  site, confirm the post, the license version that applies to it, and whether the code is a
-  genuine, substantial copy.  If it is, add its term to `license`: the code stays under that
-  license.  Raise a substantial BY-SA block with the maintainers in the pull request, since
-  whether ShareAlike reaches the code around it is not settled.
+  already required: `MIT AND (BSL-1.0 OR MIT)` is `MIT`.  Those are the only simplifications:
+  never drop a term upstream documents for a component the package includes just to shorten
+  the expression to the top-level license.  The expression stands in for no notice that a
+  license requires, and resolves no incompatibility.
+- **Record a concrete concern once.**  A specific, credible problem that is already known - a
+  header that contradicts `LICENSE`, code upstream says it copied from a named project known to
+  be under other terms, a rights holder's report - gets one disposition in the pull request
+  that meets it: a term in `license` where the evidence at hand supports one; no change where
+  that evidence settles the concern; otherwise one `cabin.toml` comment line that states the
+  fact and that it is unresolved, or the maintainers' decision under the next rule.  Keep apart
+  what upstream states, what a comparison found, and what is unresolved.  Write no conclusion
+  of law into a manifest: not that code is or is not copyrightable, and not that a use is
+  permitted.  A resemblance nobody has substantiated is not a licensing fact: it adds no term
+  and keeps no version out.  Size alone never shows that a copy is permitted, and no code is
+  relabeled to keep a version in the catalog.
 - **Exclude only for a real problem.**  Never claim a permission that no source grants.
   Substantial code whose source grants no permission to use or redistribute it, or a verified
   incompatibility between the licenses of code that must ship together, keeps the version out of
