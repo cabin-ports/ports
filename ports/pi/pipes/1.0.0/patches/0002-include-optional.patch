@@ -1,0 +1,12 @@
+--- a/include/pipes/helpers/optional.hpp
++++ b/include/pipes/helpers/optional.hpp
+@@ -3,6 +3,9 @@
+ 
+ #include <utility>
+ #include <type_traits>
++#if __cplusplus >= 201703L
++#include <optional>
++#endif
+ 
+ namespace pipes
+ {
