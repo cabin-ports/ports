@@ -33,7 +33,8 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   no copy of upstream or third-party code in a patch; CONTRIBUTING.md
   ("Upstream fidelity") gives the rule.
 - Verify dependencies, public include paths, link requirements,
-  platform assumptions, upstream checksums, and license obligations.
+  platform assumptions, and upstream checksums, and declare the
+  license terms upstream states.
   Do not assume that a successful default-feature probe validates
   non-default features or unsupported configurations.
 - Publish by default.  Never keep a version out of the catalog for an
@@ -50,11 +51,21 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   whoever redistributes sources or builds meets their licenses.
   `license` states the terms of the package the user's Cabin rebuilds,
   never the recipe's own files, and has no term for code the package
-  does not contain.  Follow up the
-  third-party code upstream itself identifies; do not research the
-  provenance of short functions and common idioms that upstream does
-  not identify as copied, and never treat a copy as permitted because
-  it is small.
+  does not contain.
+- Take a port's license terms from what upstream declares: its
+  license and notice files, the headers of the files the package
+  includes, and the third-party terms it documents.  That is the whole
+  inquiry a port needs: accepting one takes no search for uncredited
+  copies, no comparison with books or other codebases, and no tracing
+  of a credited snippet to its origin, so do none of these as routine,
+  and do not present `license` as a legal clearance.  Never drop a
+  term upstream documents for a component just to shorten the
+  expression to the top-level license.  A known, concrete concern gets
+  one recorded disposition that keeps apart what upstream states, what
+  a comparison found, and what is unresolved; write no conclusion of
+  law (that code is or is not copyrightable, that a use is permitted)
+  into a manifest, and never treat a copy as permitted because it is
+  small.  CONTRIBUTING.md ("Licenses and notices") gives the rules.
 
 ## Comments
 
