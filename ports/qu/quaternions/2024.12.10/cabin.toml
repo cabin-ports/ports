@@ -22,14 +22,14 @@ include = ["LICENSE", "README.md", "include", "patches"]
 # from two translation units fails to link with duplicate symbols (measured
 # with Apple clang and GCC 16).
 # quaternion.h derives from std::unary_function and std::binary_function, which
-# libc++ rejects at C++17 and later unless the consumer defines
-# _LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION (measured with Apple clang).
+# libc++ removes in C++17 (measured with Apple clang: "no template named
+# 'unary_function' in namespace 'std'"), so the range stops at C++14.
 # `s - q` with a plain scalar s computes q - s; `Quaternion<T>(s) - q` is
 # correct (measured with Apple clang and GCC 16).
 [target.quaternions]
 type = "header-only"
 include-dirs = ["include"]
-interface-cxx-standard = "c++11"
+interface-cxx-standard = { min = "c++11", max = "c++14" }
 
 [target.'cfg(family = "unix")'.profile]
 link-libs = ["m"]
