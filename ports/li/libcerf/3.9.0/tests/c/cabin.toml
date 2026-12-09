@@ -8,6 +8,6 @@ c-standard = "c11"
 "cabin-ports/libcerf" = { version = "=3.9.0", features = ["c"] }
 
 [target.c]
-type = "executable"
+type = "test"
 sources = ["src/main.c"]
 deps = ["cabin-ports/libcerf:cerf"]

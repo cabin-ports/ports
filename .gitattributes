@@ -1,4 +1,5 @@
-# Patches publish verbatim and apply byte-exactly: never convert their line endings.
-ports/**/*.patch -text
+# A recipe's files publish verbatim, and its patches apply byte-exactly:
+# never convert line endings under ports/.
+ports/** -text
 # Git Bash runs these on Windows too, and fails on CRLF line endings.
 .github/scripts/*.sh text eol=lf

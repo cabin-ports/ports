@@ -7,6 +7,6 @@ cxx-standard = "c++14"
 "cabin-ports/constexpr" = "=2016.1.24"
 
 [target.cxx14]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/constexpr"]

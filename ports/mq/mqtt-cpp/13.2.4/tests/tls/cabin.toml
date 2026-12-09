@@ -7,6 +7,6 @@ cxx-standard = "c++14"
 "cabin-ports/mqtt-cpp" = { version = "=13.2.4", features = ["tls"] }
 
 [target.tls]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/mqtt-cpp:mqtt_cpp_tls"]

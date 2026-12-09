@@ -24,9 +24,10 @@ are consumed and the rules a port meets.
 ## Repository structure
 
 ```
-ports/<prefix>/<name>/<version>/  one port: cabin.toml, optional patches/ and tests/
-Cargo.toml, src/, tests/          port-publish, the tool that checks and publishes the ports
+ports/<prefix>/<name>/<version>/  one port: cabin.toml, optional patches/, build script, and tests/
+.github/cabin-rev                 the Cabin commit whose `cabin publish` checks and publishes them
 .github/workflows/                CI (ci.yml) and publishing (publish.yml)
+.github/scripts/, tests/          the workflows' scripts and their tests
 ```
 
 `<prefix>` is the first two characters of the port's name, as in `ports/zl/zlib/1.3.1/`.
@@ -34,11 +35,14 @@ Cargo.toml, src/, tests/          port-publish, the tool that checks and publish
 - `cabin.toml` is the manifest the port publishes: the package identity, the pinned upstream
   archive in `[package.upstream]`, and the Cabin targets that build the library.
 - `patches/` holds the unified diffs the manifest declares, for the rare port that needs a small
-  correction to its upstream source or carries a build script.
+  correction to its upstream source.
+- `build.c` or `build.cpp` is the build script of the rare port whose library a manifest cannot
+  describe.
 - `tests/` holds the port's consumer test, a small program built and run against the packaged
-  port, and its probe packages, whole packages built and run the same way.  It is never published.
-- `port-publish` stages every port from its upstream archive, builds and tests it, and publishes it
-  to the registry.
+  port, and its consumer packages, whole packages whose tests run the same way.  It is never
+  published.
+- `cabin publish`, from the pinned Cabin commit, rebuilds every port from its upstream archive,
+  runs its consumer tests, and publishes its recipe to the registry.
 
 ## Contributing
 
@@ -69,5 +73,5 @@ Maintainers will find the CI and Cabin-revision procedures in
 
 ## License
 
-`port-publish` is licensed under [Apache-2.0](LICENSE).  Each ported library remains under its own
-upstream license.
+The scripts and workflows of this repository are licensed under [Apache-2.0](LICENSE).  Each
+ported library remains under its own upstream license.

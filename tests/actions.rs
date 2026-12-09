@@ -2,7 +2,6 @@
 //! under `bash`, as a workflow step runs it, in a temporary directory,
 //! with its inputs set explicitly and a fake `gh` first on `PATH`.
 
-use std::fmt::Write as _;
 use std::path::Path;
 use std::process::{Command, Output};
 
@@ -12,9 +11,7 @@ use assert_fs::prelude::*;
 
 const REV: &str = "0123456789abcdef0123456789abcdef01234567";
 const OTHER_REV: &str = "89abcdef0123456789abcdef0123456789abcdef";
-const LOCKED_TO_REV: &str = "git+https://github.com/cabinpkg/cabin?rev=0123456789abcdef0123456789abcdef01234567#0123456789abcdef0123456789abcdef01234567";
-const PIN_ERROR: &str =
-    "::error::Cargo.lock must lock every cabinpkg-* package to one full cabinpkg/cabin commit";
+const PIN_ERROR: &str = "::error::.github/cabin-rev must hold one full cabinpkg/cabin commit id";
 
 /// Runs `.github/scripts/<name>` with `args` in `cwd`, with `dir/bin`
 /// first on `PATH`, the runner variables the scripts read cleared (the
@@ -45,6 +42,9 @@ fn run(name: &str, args: &[&str], cwd: &Path, dir: &TempDir, env: &[(&str, &str)
         "GROUP_BASE",
         "GROUP_HEAD",
         "INPUT",
+        "NEW_REVISION",
+        "PORTS_CHANGED_SINCE",
+        "PORTS_RETRY_FAILED",
         "PR_HEAD",
         "PUBLISH",
     ] {
@@ -72,29 +72,6 @@ fn read(file: &ChildPath) -> String {
     std::fs::read_to_string(file).unwrap()
 }
 
-/// Writes `dir/Cargo.lock`: the root package, which depends on every
-/// cabinpkg-* package, a crates.io package, and `packages` as
-/// `(name, source)`, without a `source` line for `None`.
-fn lockfile(dir: &TempDir, packages: &[(&str, Option<&str>)]) {
-    let mut lock = String::from(
-        "version = 4\n\n[[package]]\nname = \"cabin-ports\"\nversion = \"0.0.0\"\n\
-         dependencies = [\n \"cabinpkg-core\",\n \"cabinpkg-env\",\n \"serde\",\n]\n\n\
-         [[package]]\nname = \"serde\"\nversion = \"1.0.0\"\n\
-         source = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"00\"\n",
-    );
-    for (name, source) in packages {
-        write!(
-            lock,
-            "\n[[package]]\nname = \"{name}\"\nversion = \"0.1.0\"\n"
-        )
-        .unwrap();
-        if let Some(source) = source {
-            writeln!(lock, "source = \"{source}\"").unwrap();
-        }
-    }
-    dir.child("Cargo.lock").write_str(&lock).unwrap();
-}
-
 /// A fake `gh` that prints `reply` and exits with `status` when called
 /// with exactly the arguments `call`, and fails on any other call.
 fn fake_gh(dir: &TempDir, call: &str, reply: &str, status: u8) {
@@ -117,17 +94,12 @@ fn compare_call() -> String {
     format!("api repos/cabinpkg/cabin/compare/{REV}...main --jq .status")
 }
 
-/// Runs `cabin-rev.sh args` against a lockfile with `packages` and a
-/// `gh` replying `reply` with `status`, returning the run and what it
+/// Runs `cabin-rev.sh args` where `.github/cabin-rev` holds `pin`, with
+/// a `gh` replying `reply` with `status`, returning the run and what it
 /// wrote to `$GITHUB_OUTPUT`.
-fn cabin_rev(
-    args: &[&str],
-    packages: &[(&str, Option<&str>)],
-    reply: &str,
-    status: u8,
-) -> (Output, String) {
+fn cabin_rev(args: &[&str], pin: &str, reply: &str, status: u8) -> (Output, String) {
     let dir = TempDir::new().unwrap();
-    lockfile(&dir, packages);
+    dir.child(".github/cabin-rev").write_str(pin).unwrap();
     fake_gh(&dir, &compare_call(), reply, status);
     let output_file = command_file(&dir, "output");
     let output = run(
@@ -140,10 +112,7 @@ fn cabin_rev(
     (output, read(&output_file))
 }
 
-const PINNED: &[(&str, Option<&str>)] = &[
-    ("cabinpkg-core", Some(LOCKED_TO_REV)),
-    ("cabinpkg-env", Some(LOCKED_TO_REV)),
-];
+const PINNED: &str = "0123456789abcdef0123456789abcdef01234567\n";
 
 /// The `pin` job's check: a commit `rev...main` reports as `identical`
 /// or `ahead` is an ancestor of Cabin's main, so it is printed and
@@ -160,38 +129,32 @@ fn cabin_rev_outputs_a_pin_on_cabins_main() {
 
 /// CONTRIBUTING.md's local use: without `--on-main` the script never
 /// calls `gh` (here it would fail), and prints the commit without a
-/// `$GITHUB_OUTPUT`, also from a Windows checkout's CRLF lockfile.
+/// `$GITHUB_OUTPUT`, also from a Windows checkout's CRLF file.
 #[test]
-fn cabin_rev_without_on_main_reads_only_the_lockfile() {
-    let dir = TempDir::new().unwrap();
-    lockfile(&dir, PINNED);
-    fake_gh(&dir, &compare_call(), "identical", 1);
-    let output = run("cabin-rev.sh", &[], dir.path(), &dir, &[]);
-    assert!(output.status.success(), "{}", stderr(&output));
-    assert_eq!(stdout(&output), format!("{REV}\n"));
-
-    let lock = dir.child("Cargo.lock");
-    let crlf = read(&lock).replace('\n', "\r\n");
-    lock.write_str(&crlf).unwrap();
-    let output = run("cabin-rev.sh", &[], dir.path(), &dir, &[]);
-    assert!(output.status.success(), "{}", stderr(&output));
-    assert_eq!(stdout(&output), format!("{REV}\n"));
+fn cabin_rev_without_on_main_reads_only_the_pin() {
+    for pin in [PINNED, &PINNED.replace('\n', "\r\n")] {
+        let dir = TempDir::new().unwrap();
+        dir.child(".github/cabin-rev").write_str(pin).unwrap();
+        fake_gh(&dir, &compare_call(), "identical", 1);
+        let output = run("cabin-rev.sh", &[], dir.path(), &dir, &[]);
+        assert!(output.status.success(), "{}", stderr(&output));
+        assert_eq!(stdout(&output), format!("{REV}\n"));
+    }
 }
 
-/// Every cabinpkg-* package and every git source must be locked to the
-/// same full cabinpkg/cabin commit; anything else fails before `gh` is
-/// asked (it would answer `identical`) and outputs nothing.
+/// Anything but one full commit id fails before `gh` is asked (it
+/// would answer `identical`) and outputs nothing.
 #[test]
-fn cabin_rev_rejects_anything_but_one_full_cabin_commit() {
-    let short = "git+https://github.com/cabinpkg/cabin?rev=0123456#0123456";
-    let other = format!("git+https://github.com/cabinpkg/cabin?rev={OTHER_REV}#{OTHER_REV}");
-    let fragment = format!("git+https://github.com/cabinpkg/cabin?rev={REV}#{OTHER_REV}");
-    let fork = format!("git+https://github.com/someone/cabin?rev={REV}#{REV}");
-    let branch = format!("git+https://github.com/cabinpkg/cabin?branch=main#{REV}");
-    let registry = "registry+https://github.com/rust-lang/crates.io-index";
-    let foreign = format!("git+https://github.com/someone/other?rev={REV}#{REV}");
-    let reject = |case: &str, packages: &[(&str, Option<&str>)]| {
-        let (output, written) = cabin_rev(&["--on-main"], packages, "identical", 0);
+fn cabin_rev_rejects_anything_but_one_full_commit() {
+    for (case, pin) in [
+        ("nothing", ""),
+        ("an abbreviated commit", "0123456\n"),
+        ("a branch", "main\n"),
+        ("upper case", "0123456789ABCDEF0123456789ABCDEF01234567\n"),
+        ("two commits", &format!("{REV}\n{OTHER_REV}\n")),
+        ("a comment", &format!("# pin\n{REV}\n")),
+    ] {
+        let (output, written) = cabin_rev(&["--on-main"], pin, "identical", 0);
         assert_eq!(output.status.code(), Some(1), "{case}");
         assert!(
             stderr(&output).contains(PIN_ERROR),
@@ -200,29 +163,7 @@ fn cabin_rev_rejects_anything_but_one_full_cabin_commit() {
         );
         assert_eq!(stdout(&output), "", "{case}");
         assert_eq!(written, "", "{case}");
-    };
-    reject("no cabinpkg package", &[]);
-    reject("a package without a source", &[("cabinpkg-core", None)]);
-    reject(
-        "another package without a source",
-        &[PINNED[0], ("cabinpkg-env", None)],
-    );
-    reject("two commits", &[PINNED[0], ("cabinpkg-env", Some(&other))]);
-    reject(
-        "a rev that is not the locked commit",
-        &[("cabinpkg-core", Some(&fragment))],
-    );
-    reject("an abbreviated commit", &[("cabinpkg-core", Some(short))]);
-    reject("a fork", &[("cabinpkg-core", Some(&fork))]);
-    reject("a branch", &[("cabinpkg-core", Some(&branch))]);
-    reject(
-        "a registry package",
-        &[PINNED[0], ("cabinpkg-env", Some(registry))],
-    );
-    reject(
-        "another git source",
-        &[PINNED[0], PINNED[1], ("other", Some(&foreign))],
-    );
+    }
 }
 
 /// A commit that is not on Cabin's main fails, and so does a failed
@@ -322,7 +263,7 @@ fn dry_run_base_is_a_verified_test_merges_first_parent() {
     let (repo, _, first, second) = test_merge(&dir);
     let (output, env) = dry_run_base(&dir, &repo, "pull_request", &[("PR_HEAD", &second)]);
     assert!(output.status.success(), "{}", stderr(&output));
-    assert_eq!(env, format!("PORT_PUBLISH_CHANGED_SINCE={first}\n"));
+    assert_eq!(env, format!("PORTS_CHANGED_SINCE={first}\n"));
     assert!(
         !stdout(&output).contains("::warning::"),
         "{}",
@@ -344,7 +285,7 @@ fn dry_run_base_is_a_verified_merge_groups_base() {
         &[("GROUP_HEAD", &head), ("GROUP_BASE", &base)],
     );
     assert!(output.status.success(), "{}", stderr(&output));
-    assert_eq!(env, format!("PORT_PUBLISH_CHANGED_SINCE={base}\n"));
+    assert_eq!(env, format!("PORTS_CHANGED_SINCE={base}\n"));
     assert!(
         !stdout(&output).contains("::warning::"),
         "{}",
@@ -372,9 +313,8 @@ fn dry_run_base_without_verified_metadata_checks_every_port() {
         let (output, written) = dry_run_base(&dir, cwd, event, env);
         assert!(output.status.success(), "{case}: {}", stderr(&output));
         assert_eq!(written, "", "{case}");
-        let warning = format!(
-            "::warning::HEAD does not match the {event} event; the dry-run checks every port"
-        );
+        let warning =
+            format!("::warning::HEAD does not match the {event} event; every port is verified");
         assert!(
             stdout(&output).contains(&warning),
             "{case}: {}",
@@ -1220,85 +1160,537 @@ mod receipts {
     }
 }
 
-/// `pending-new.sh` with a fake `port-publish`.  The publish workflow
-/// runs it on Linux only.
+/// The scripts that choose, check and upload ports, on a catalog of
+/// four: `top` requires `app`, which requires `lib`, and `other`
+/// neither requires nor is required.
 #[cfg(unix)]
-mod pending_new {
+mod ports {
     use std::os::unix::fs::PermissionsExt as _;
 
     use super::*;
 
     const REGISTRY: &str = "https://registry.invalid";
+    const APP: &str = "ports/ap/app/1.0.0/cabin.toml";
+    const LIB: &str = "ports/li/lib/1.0.0/cabin.toml";
+    const OTHER: &str = "ports/ot/other/1.0.0/cabin.toml";
+    const TOP: &str = "ports/to/top/1.0.0/cabin.toml";
 
-    /// Runs `pending-new.sh` with a `port-publish` that, called with
-    /// exactly the build job's arguments, writes `list` as the versions
-    /// to upload and exits with `status`, returning the run and its
-    /// `$GITHUB_OUTPUT`.
-    fn pending_new(list: &str, status: u8) -> (Output, String) {
-        let dir = TempDir::new().unwrap();
-        let (tools, log, listed) = (
-            dir.child("tools"),
-            dir.child("receipts.jsonl"),
-            dir.child("listed"),
-        );
-        listed.write_str(list).unwrap();
-        let call = format!(
-            "--index-url {REGISTRY} --receipts {} --ports-dir ports --cabin {}/cabin",
-            log.display(),
-            tools.display()
-        );
-        let tool = tools.child("port-publish");
-        tool.write_str(&format!(
-            "#!/bin/sh\n\
-             [ \"$1\" = --list-new ] || exit 64\n\
-             out=\"$2\"\n\
-             shift 2\n\
-             [ \"$*\" = '{call}' ] || {{ echo \"unexpected: port-publish $*\" >&2; exit 64; }}\n\
-             cat '{}' > \"$out\"\n\
-             exit {status}\n",
-            listed.display()
-        ))
-        .unwrap();
-        std::fs::set_permissions(tool.path(), std::fs::Permissions::from_mode(0o755)).unwrap();
-        let output_file = command_file(&dir, "output");
-        let output = run(
-            "pending-new.sh",
-            &[tools.to_str().unwrap(), log.to_str().unwrap()],
-            dir.path(),
-            &dir,
-            &[
-                ("GITHUB_OUTPUT", output_file.to_str().unwrap()),
+    /// The pinned `cabin`, whose `metadata` names a port's dependencies.
+    fn cabin() -> String {
+        std::env::var("PORTS_CABIN")
+            .expect("PORTS_CABIN names the pinned cabin (CONTRIBUTING.md, \"Checks\")")
+    }
+
+    fn manifest(name: &str, dependencies: &str) -> String {
+        format!(
+            r#"[package]
+name = "cabin-ports/{name}"
+version = "1.0.0"
+license = "MIT"
+c-standard = "c11"
+
+[package.upstream]
+url = "https://example.invalid/{name}.tar.gz"
+checksum = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+format = "tar.gz"
+
+[dependencies]
+{dependencies}
+
+[target.{name}]
+type = "library"
+sources = ["{name}.c"]
+"#
+        )
+    }
+
+    /// A checkout of the catalog at `repo`, whose commit is the `main`
+    /// of its `origin`.
+    struct Catalog {
+        dir: TempDir,
+    }
+
+    impl Catalog {
+        fn new() -> Self {
+            let dir = TempDir::new().unwrap();
+            let repo = dir.child("repo");
+            let app = manifest("app", r#""cabin-ports/lib" = "1""#);
+            for (file, text) in [
+                (APP, app.as_str()),
+                (LIB, &manifest("lib", "")),
+                (OTHER, &manifest("other", "")),
+                (TOP, &manifest("top", r#""cabin-ports/app" = "1""#)),
+                ("README.md", "ports\n"),
+                (".github/workflows/ci.yml", "on: push\n"),
+            ] {
+                repo.child(file).write_str(text).unwrap();
+            }
+            git(repo.path(), &["init", "-q", "-b", "main"]);
+            let catalog = Self { dir };
+            catalog.commit();
+            git(
+                catalog.dir.path(),
+                &["clone", "-q", "--bare", "repo", "origin.git"],
+            );
+            let origin = format!("file://{}/origin.git", catalog.dir.path().display());
+            catalog.git(&["remote", "add", "origin", &origin]);
+            catalog
+        }
+
+        fn git(&self, args: &[&str]) -> String {
+            git(self.dir.child("repo").path(), args)
+        }
+
+        fn change(&self, file: &str) {
+            let file = self.dir.child("repo").child(file);
+            let text = std::fs::read_to_string(&file).unwrap_or_default();
+            file.write_str(&format!("{text}# more\n")).unwrap();
+        }
+
+        fn commit(&self) -> String {
+            self.git(&["add", "--all"]);
+            self.git(&["commit", "-q", "-m", "change"]);
+            self.git(&["rev-parse", "HEAD"])
+        }
+
+        /// Drops every change since the commit `to`.
+        fn reset(&self, to: &str) {
+            self.git(&["reset", "-q", "--hard", to]);
+            self.git(&["clean", "-q", "-f", "-d"]);
+        }
+
+        /// Moves origin's `main` on by a change to `file`, which the
+        /// checkout stays behind.
+        fn main_changes(&self, file: &str) {
+            let head = self.git(&["rev-parse", "HEAD"]);
+            self.git(&["fetch", "-q", "origin", "main"]);
+            self.git(&["reset", "-q", "--hard", "FETCH_HEAD"]);
+            self.change(file);
+            self.commit();
+            self.git(&["push", "-q", "origin", "HEAD:main"]);
+            self.reset(&head);
+        }
+
+        /// What port-table.sh lists of the working tree, in a file.
+        fn table(&self) -> String {
+            let file = self.dir.child("ports.jsonl");
+            let (output, _) = self.run("port-table.sh", &[&cabin()], &[]);
+            assert!(output.status.success(), "{}", stderr(&output));
+            file.write_binary(&output.stdout).unwrap();
+            file.to_str().unwrap().to_owned()
+        }
+
+        /// A file of `lines` outside the checkout.
+        fn list(&self, lines: &[&str]) -> String {
+            let file = self.dir.child("list");
+            file.write_str(&(lines.join("\n") + "\n")).unwrap();
+            file.to_str().unwrap().to_owned()
+        }
+
+        /// Runs a script in the checkout, returning the run and what it
+        /// wrote to `$GITHUB_OUTPUT`.
+        fn run(&self, name: &str, args: &[&str], env: &[(&str, &str)]) -> (Output, String) {
+            let output_file = command_file(&self.dir, "output");
+            let gitconfig = self.dir.child("gitconfig");
+            let mut vars = vec![
                 ("REGISTRY", REGISTRY),
-                ("RUNNER_TEMP", dir.to_str().unwrap()),
-            ],
+                ("GITHUB_OUTPUT", output_file.to_str().unwrap()),
+                ("GIT_CONFIG_GLOBAL", gitconfig.to_str().unwrap()),
+                ("GIT_CONFIG_NOSYSTEM", "1"),
+            ];
+            vars.extend_from_slice(env);
+            let repo = self.dir.child("repo");
+            let output = super::run(name, args, repo.path(), &self.dir, &vars);
+            (output, read(&output_file))
+        }
+
+        /// The lines a script prints, which must succeed.
+        fn lines(&self, name: &str, args: &[&str], env: &[(&str, &str)]) -> Vec<String> {
+            let (output, _) = self.run(name, args, env);
+            assert!(output.status.success(), "{name}: {}", stderr(&output));
+            stdout(&output).lines().map(str::to_owned).collect()
+        }
+    }
+
+    /// A pull request verifies the versions it changes, what depends on
+    /// them and what those builds read, and no unrelated port; anything
+    /// that may reach every port verifies them all, and a commit the
+    /// checkout lacks selects nothing: it fails.
+    #[test]
+    fn select_ports_verifies_what_a_change_reaches() {
+        let catalog = Catalog::new();
+        let base = catalog.git(&["rev-parse", "HEAD"]);
+        let selected = |what: &str, since: &[(&str, &str)], expected: &[&str]| {
+            let lines = catalog.lines("select-ports.sh", &[&catalog.table()], since);
+            assert_eq!(lines, expected, "{what}");
+            catalog.reset(&base);
+        };
+        let since = [("PORTS_CHANGED_SINCE", base.as_str())];
+
+        catalog.change(OTHER);
+        selected("a port nothing depends on", &since, &[OTHER]);
+        catalog.change(LIB);
+        selected("a port with what depends on it", &since, &[APP, LIB, TOP]);
+        catalog.change(TOP);
+        selected("a port with what it depends on", &since, &[APP, LIB, TOP]);
+        catalog.change("ports/ot/other/1.0.0/tests/main.c");
+        selected("a file not yet committed", &since, &[OTHER]);
+        catalog.change("README.md");
+        selected("documentation", &since, &[]);
+        catalog.change(".github/workflows/ci.yml");
+        selected("a workflow", &since, &[APP, LIB, OTHER, TOP]);
+        catalog.git(&["rm", "-q", "-r", "ports/li"]);
+        selected("a removed version", &since, &[APP, OTHER, TOP]);
+        catalog.change(LIB);
+        selected("no commit to compare with", &[], &[APP, LIB, OTHER, TOP]);
+
+        let lacking = [("PORTS_CHANGED_SINCE", OTHER_REV)];
+        let (output, _) = catalog.run("select-ports.sh", &[&catalog.table()], &lacking);
+        assert!(!output.status.success(), "{}", stdout(&output));
+    }
+
+    /// The other scripts find a port by its path, so a port elsewhere,
+    /// or one whose directory names another package, must fail CI.
+    #[test]
+    fn check_layout_refuses_a_port_the_scripts_would_not_find() {
+        let catalog = Catalog::new();
+        let base = catalog.git(&["rev-parse", "HEAD"]);
+        let check = || catalog.run("check-layout.sh", &[&catalog.table()], &[]).0;
+        let refused = |what: &str, error: &str| {
+            catalog.git(&["add", "--all"]);
+            let output = check();
+            assert_eq!(output.status.code(), Some(1), "{what}");
+            assert!(
+                stdout(&output).contains(error),
+                "{what}: {}",
+                stdout(&output)
+            );
+            catalog.reset(&base);
+        };
+        let output = check();
+        assert!(output.status.success(), "{}", stdout(&output));
+
+        catalog.change("ports/li/lib/notes.txt");
+        refused(
+            "a file above a version directory",
+            "::error::ports/li/lib/notes.txt is outside a port's version directory",
         );
-        (output, read(&output_file))
+        catalog.git(&["mv", "ports/li", "ports/lib"]);
+        refused(
+            "another prefix",
+            "::error::ports/lib/lib/1.0.0/cabin.toml is outside a port's version directory",
+        );
+        let renamed = manifest("lib2", "");
+        let lib = catalog.dir.child("repo").child(LIB);
+        lib.write_str(&renamed).unwrap();
+        refused(
+            "another package's manifest",
+            "::error::ports/li/lib/1.0.0/cabin.toml does not declare cabin-ports/lib 1.0.0",
+        );
+
+        // No package of its own for the table to list.
+        let repo = catalog.dir.child("repo");
+        repo.child(OTHER)
+            .write_str("[workspace]\nmembers = [\"member\"]\n")
+            .unwrap();
+        repo.child("ports/ot/other/1.0.0/member/cabin.toml")
+            .write_str(&manifest("other", ""))
+            .unwrap();
+        let (output, _) = catalog.run("port-table.sh", &[&cabin()], &[]);
+        assert!(!output.status.success(), "{}", stdout(&output));
     }
 
+    fn receipt(registry: &str, name: &str, outcome: &str) -> String {
+        format!(
+            "{{\"registry\":\"{registry}\",\"name\":\"cabin-ports/{name}\",\
+             \"version\":\"1.0.0\",\"outcome\":\"{outcome}\"}}\n"
+        )
+    }
+
+    /// `new` uploads what the log has no upload of, a version after
+    /// what it depends on, and leaves a version whose upload may have
+    /// landed, and what needs it, to an operator. A log it cannot read
+    /// as this registry's receipts stops it.
     #[test]
-    fn pending_new_lists_the_versions_to_upload() {
-        let list = "cabin-ports/zlib 1.3.1\ncabin-ports/libpng 1.6.50\n";
-        let (output, written) = pending_new(list, 0);
+    fn pending_ports_lists_what_the_log_lacks_dependencies_first() {
+        let catalog = Catalog::new();
+        let log = catalog.dir.child("receipts.jsonl");
+        let table = catalog.table();
+        let pending = |mode: &str, env: &[(&str, &str)]| {
+            let args = [&table, mode, log.to_str().unwrap()];
+            let (output, written) = catalog.run("pending-ports.sh", &args, env);
+            assert!(output.status.success(), "{mode}: {}", stderr(&output));
+            let lines: Vec<String> = stdout(&output).lines().map(str::to_owned).collect();
+            (lines, written)
+        };
+
+        log.write_str("").unwrap();
+        for mode in ["all", "new", "plan"] {
+            let (lines, written) = pending(mode, &[]);
+            assert_eq!(lines, [LIB, OTHER, APP, TOP], "{mode}");
+            assert_eq!(written, "work=true\n", "{mode}");
+        }
+
+        log.write_str(&receipt(REGISTRY, "lib", "uploaded"))
+            .unwrap();
+        assert_eq!(pending("new", &[]).0, [APP, OTHER, TOP]);
+        assert_eq!(pending("all", &[]).0, [LIB, OTHER, APP, TOP]);
+        // More receipts than one argument of a command holds.
+        log.write_str(&receipt(REGISTRY, "lib", "uploaded").repeat(50_000))
+            .unwrap();
+        assert_eq!(pending("new", &[]).0, [APP, OTHER, TOP]);
+
+        log.write_str(&receipt(REGISTRY, "lib", "failed")).unwrap();
+        assert_eq!(pending("new", &[]).0, [OTHER]);
+        let retry = [("PORTS_RETRY_FAILED", "true")];
+        assert_eq!(pending("new", &retry).0, [LIB, OTHER, APP, TOP]);
+
+        // `top` reaches the held `lib` through the uploaded `app`.
+        log.write_str(
+            &(receipt(REGISTRY, "lib", "failed") + &receipt(REGISTRY, "app", "uploaded")),
+        )
+        .unwrap();
+        assert_eq!(pending("new", &[]).0, [OTHER]);
+
+        for (what, line) in [
+            (
+                "another registry's receipt",
+                receipt("https://elsewhere.invalid", "other", "uploaded"),
+            ),
+            ("no outcome", receipt(REGISTRY, "other", "sent")),
+            ("no receipt", "{}\n".to_owned()),
+            (
+                "no version",
+                format!("{{\"registry\":\"{REGISTRY}\",\"name\":\"x\",\"outcome\":\"failed\"}}\n"),
+            ),
+        ] {
+            log.write_str(&(receipt(REGISTRY, "lib", "uploaded") + &line))
+                .unwrap();
+            let args = [table.as_str(), "new", log.to_str().unwrap()];
+            let (output, _) = catalog.run("pending-ports.sh", &args, &[]);
+            assert!(!output.status.success(), "{what}: {}", stdout(&output));
+        }
+
+        let all: String = ["app", "lib", "other", "top"]
+            .iter()
+            .map(|name| receipt(REGISTRY, name, "uploaded"))
+            .collect();
+        log.write_str(&all).unwrap();
+        assert_eq!(pending("new", &[]), (vec![], "work=false\n".to_owned()));
+
+        // Version 1 of `a` requires `b`, whose version 2 requires `a`:
+        // no order of the names, and none is needed.
+        let row = |name: &str, version: &str, needs: &str| {
+            format!(
+                "{{\"manifest\":\"ports/{name}/{version}/cabin.toml\",\"name\":\"cabin-ports/{name}\",\
+                 \"version\":\"{version}\",\"needs\":[{needs}]}}\n"
+            )
+        };
+        let versions = catalog.dir.child("versions.jsonl");
+        let rows = [
+            row("a", "1", "\"cabin-ports/b\""),
+            row("a", "2", ""),
+            row("b", "1", ""),
+            row("b", "2", "\"cabin-ports/a\""),
+        ];
+        versions.write_str(&rows.concat()).unwrap();
+        let lines = catalog.lines(
+            "pending-ports.sh",
+            &[versions.to_str().unwrap(), "all"],
+            &[],
+        );
+        assert_eq!(
+            lines,
+            [
+                "ports/a/2/cabin.toml",
+                "ports/b/1/cabin.toml",
+                "ports/a/1/cabin.toml",
+                "ports/b/2/cabin.toml"
+            ]
+        );
+    }
+
+    /// An `all` run uploads only main's own commit; a `new` run stops
+    /// only for a change to what it uploads or to a shared file.
+    #[test]
+    fn fresh_ports_stops_an_upload_main_has_moved_under() {
+        let catalog = Catalog::new();
+        let list = catalog.list(&[LIB, APP]);
+        let go = |mode: &str| {
+            let (output, written) = catalog.run("fresh-ports.sh", &[mode, &list], &[]);
+            assert!(output.status.success(), "{mode}: {}", stderr(&output));
+            written
+        };
+        assert_eq!(go("all"), "go=true\n");
+        assert_eq!(go("new"), "go=true\n");
+
+        catalog.main_changes(OTHER);
+        catalog.main_changes("README.md");
+        assert_eq!(go("all"), "go=false\n");
+        assert_eq!(go("new"), "go=true\n");
+
+        catalog.main_changes("ports/li/lib/1.0.0/tests/main.c");
+        assert_eq!(go("new"), "go=false\n");
+
+        let catalog = Catalog::new();
+        let list = catalog.list(&[LIB, APP]);
+        catalog.main_changes(".github/workflows/ci.yml");
+        let (_, written) = catalog.run("fresh-ports.sh", &["new", &list], &[]);
+        assert_eq!(written, "go=false\n");
+    }
+
+    /// A `cabin` that appends its arguments to `calls`, writes a record
+    /// of one package where `--record` says, reports the upload of each manifest
+    /// it is given until the port `$FAKE_STOP`, and exits with
+    /// `$FAKE_STATUS`. It goes on from a report only once the file
+    /// `$FAKE_RECEIPTS`, when set, names that port, and gives up with
+    /// status 9.
+    fn fake_cabin(catalog: &Catalog) -> (String, ChildPath) {
+        let (tool, calls) = (catalog.dir.child("tools/cabin"), catalog.dir.child("calls"));
+        calls.write_str("").unwrap();
+        let script = r#"#!/bin/sh
+echo "$*" >>'@calls@'
+echo 'Uploading'
+while [ $# -gt 0 ]; do
+  case $1 in
+  --record) echo '{"packages":{"p 1":{"built":{"dependencies":{"d 1":"sha256:0"}}}}}' >"$2" ;;
+  --manifest-path)
+    name=$(echo "$2" | cut -d/ -f3)
+    if [ "$name" = "$FAKE_STOP" ]; then break; fi
+    echo "{\"name\":\"cabin-ports/$name\",\"version\":\"1.0.0\",\"checksum\":\"sha256:$name\",\"revision\":\"r1\",\"no_op\":false,\"verification\":\"pending\",\"warnings\":[]}"
+    tries=0
+    until [ -z "$FAKE_RECEIPTS" ] || grep -q "cabin-ports/$name" "$FAKE_RECEIPTS"; do
+      tries=$((tries + 1))
+      if [ "$tries" -gt 100 ]; then exit 9; fi
+      sleep 0.1
+    done
+    ;;
+  esac
+  shift
+done
+exit "$FAKE_STATUS"
+"#;
+        tool.write_str(&script.replace("@calls@", &calls.display().to_string()))
+            .unwrap();
+        std::fs::set_permissions(tool.path(), std::fs::Permissions::from_mode(0o755)).unwrap();
+        (tool.to_str().unwrap().to_owned(), calls)
+    }
+
+    /// The log learns every upload the client reports, and the version
+    /// a failed invocation stopped at, whose upload may have landed. An
+    /// invocation that succeeds without reporting every upload failed.
+    /// Each receipt is written while the client still runs, so a
+    /// cancelled run keeps the receipts of the uploads before it.
+    #[test]
+    fn upload_ports_records_each_upload_and_where_a_failure_stopped() {
+        let catalog = Catalog::new();
+        let (tool, calls) = fake_cabin(&catalog);
+        let receipts = catalog.dir.child("receipts-1.jsonl");
+        let list = catalog.list(&[LIB, OTHER, APP]);
+        let upload = |env: &[(&str, &str)]| {
+            receipts.write_str("").unwrap();
+            let log = receipts.to_str().unwrap();
+            let args = [tool.as_str(), "record.json", log, &list];
+            let (output, _) = catalog.run("upload-ports.sh", &args, env);
+            (output.status.code(), read(&receipts))
+        };
+        let uploaded = |name: &str| {
+            format!(
+                "{{\"registry\":\"{REGISTRY}\",\"name\":\"cabin-ports/{name}\",\
+                 \"version\":\"1.0.0\",\"outcome\":\"uploaded\",\"checksum\":\"sha256:{name}\",\
+                 \"revision\":\"r1\",\"no_op\":false,\"verification\":\"pending\"}}\n"
+            )
+        };
+
+        let waiting = [
+            ("FAKE_STATUS", "0"),
+            ("FAKE_RECEIPTS", receipts.to_str().unwrap()),
+        ];
+        let (status, written) = upload(&waiting);
+        assert_eq!(status, Some(0));
+        let stopped = uploaded("lib") + &uploaded("other");
+        assert_eq!(written, stopped.clone() + &uploaded("app"));
+        let manifests =
+            format!("--manifest-path {LIB} --manifest-path {OTHER} --manifest-path {APP}");
+        let call = format!(
+            "-Z remote-registry publish --verified record.json --retry-rate-limits \
+             --format json --index-url {REGISTRY} {manifests}\n"
+        );
+        assert_eq!(read(&calls), call);
+
+        let stopped = stopped + &receipt(REGISTRY, "app", "failed");
+        let failing = [
+            ("FAKE_STATUS", "3"),
+            ("FAKE_STOP", "app"),
+            ("NEW_REVISION", "true"),
+        ];
+        let (status, written) = upload(&failing);
+        assert_eq!(status, Some(3));
+        assert_eq!(written, stopped);
+        assert!(read(&calls).ends_with(&format!("--new-revision {manifests}\n")));
+
+        let (status, written) = upload(&[("FAKE_STATUS", "0"), ("FAKE_STOP", "app")]);
+        assert_eq!(status, Some(1));
+        assert_eq!(written, stopped);
+    }
+
+    /// When no command line can name every port, each group of them is
+    /// verified with what it depends on.
+    #[test]
+    fn verify_ports_gives_each_group_what_it_depends_on() {
+        let catalog = Catalog::new();
+        let (tool, calls) = fake_cabin(&catalog);
+        // Room for one manifest a command line.
+        let getconf = catalog.dir.child("bin/getconf");
+        getconf.write_str("#!/bin/sh\necho 200\n").unwrap();
+        std::fs::set_permissions(getconf.path(), std::fs::Permissions::from_mode(0o755)).unwrap();
+        let list = catalog.list(&[TOP, OTHER, LIB, APP]);
+        let args = [
+            tool.as_str(),
+            &catalog.table(),
+            &list,
+            "--registry-dir",
+            "r",
+        ];
+        let env = [
+            ("RUNNER_TEMP", catalog.dir.path().to_str().unwrap()),
+            ("FAKE_STATUS", "0"),
+        ];
+        let (output, _) = catalog.run("verify-ports.sh", &args, &env);
         assert!(output.status.success(), "{}", stderr(&output));
-        assert_eq!(written, "work=true\n");
-        let printed = format!("to upload, in order:\n{list}");
-        assert!(stdout(&output).contains(&printed), "{}", stdout(&output));
+        let calls = read(&calls);
+        let groups: Vec<Vec<&str>> = calls
+            .lines()
+            .map(|call| call.split(" --manifest-path ").skip(1).collect())
+            .collect();
+        assert_eq!(
+            groups,
+            [vec![APP, LIB], vec![LIB], vec![OTHER], vec![APP, LIB, TOP]]
+        );
+        assert_eq!(
+            stdout(&output).matches("resolved: p 1 with d 1\n").count(),
+            4
+        );
     }
 
-    /// An empty list is no work, and no failure.
+    /// One trusted-publishing token lasts 30 minutes, so an invocation
+    /// uploads at most 50 versions.
     #[test]
-    fn pending_new_without_a_version_to_upload_is_no_work() {
-        let (output, written) = pending_new("", 0);
+    fn upload_ports_uploads_50_versions_an_invocation() {
+        let catalog = Catalog::new();
+        let (tool, calls) = fake_cabin(&catalog);
+        let receipts = catalog.dir.child("receipts-1.jsonl");
+        let manifests: Vec<String> = (0..51).map(|n| format!("ports/p{n}/cabin.toml")).collect();
+        let manifests: Vec<&str> = manifests.iter().map(String::as_str).collect();
+        let list = catalog.list(&manifests);
+        let log = receipts.to_str().unwrap();
+        let args = [tool.as_str(), "record.json", log, &list];
+        let (output, _) = catalog.run("upload-ports.sh", &args, &[("FAKE_STATUS", "0")]);
         assert!(output.status.success(), "{}", stderr(&output));
-        assert_eq!(written, "work=false\n");
-    }
-
-    /// A failed `port-publish` fails the step, whatever list it left,
-    /// and outputs nothing.
-    #[test]
-    fn pending_new_fails_with_port_publish() {
-        let (output, written) = pending_new("cabin-ports/zlib 1.3.1\n", 1);
-        assert_eq!(output.status.code(), Some(1), "{}", stderr(&output));
-        assert_eq!(written, "");
+        let counts: Vec<usize> = read(&calls)
+            .lines()
+            .map(|call| call.matches("--manifest-path").count())
+            .collect();
+        assert_eq!(counts, [50, 1]);
     }
 }

@@ -6,7 +6,7 @@ version = "0.0.0"
 "cabin-ports/asyncplusplus" = "=1.2.0"
 
 [target.cxx20]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/asyncplusplus"]
 cxx-standard = "c++20"

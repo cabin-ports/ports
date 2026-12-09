@@ -6,7 +6,7 @@ version = "0.0.0"
 "cabin-ports/bento4" = "=1.6.0"
 
 [target.cxx20]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/bento4"]
 cxx-standard = "c++20"

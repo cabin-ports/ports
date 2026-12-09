@@ -27,25 +27,27 @@ A foundation port should be **retired** once its upstream project ships and main
 
 Every `ports/<prefix>/<name>/<version>/` directory holds a single `cabin.toml` carrying the
 canonical scoped identity (`cabin-ports/<name>`) and a complete `[package.upstream]` block, plus its
-`patches/` when it declares any and its `tests/` consumer test (required for new ports):
+`patches/` when it declares any, its build script when it has one, and its `tests/` consumer tests:
 
 ```
 ports/<prefix>/<name>/<version>/
   cabin.toml   the published manifest
   patches/     unified diffs declared by [package.upstream].patches, if any
-  tests/       the consumer test (main.cc, main.c) and probe packages; never published
+  build.c      the build script (or build.cpp), if any
+  tests/       the consumer test (main.cc, main.c) and consumer packages; never published
 ```
 
 `<prefix>` is the first two characters of the name, or the whole name when it has only one: zlib
 1.3.1 lives in `ports/zl/zlib/1.3.1/`, and a port named `z` in `ports/z/z/`.  The prefix only
-groups directories; it is not part of the package identity.  The publisher refuses any other
-directory or file above a version directory, so CI fails a misplaced port.
+groups directories; it is not part of the package identity.  CI fails any other directory or file
+above a version directory, and a manifest that declares another name or version than its directory
+names.
 
-The manifest and patches publish verbatim: editing a byte of them - a comment included - changes
-the published archive.  `tests/` is never published.  Cabin's
+The manifest, the patches, and the build script publish verbatim, as the port's
+[recipe](https://cabinpkg.com/docs/artifacts/#recipes): editing a byte of them - a comment
+included - changes the published archive.  `tests/` is never published.  Cabin's
 [anatomy of a foundation port](https://cabinpkg.com/docs/foundation-ports/#anatomy-of-a-foundation-port)
-lists what the manifest may declare, such as only unconditional registry dependencies, and the
-publisher refuses a manifest that breaks those rules.
+lists what the manifest may declare.
 
 A `library` target that embodies a well-known native library claims its identity with
 [`links`](https://cabinpkg.com/docs/manifest/#links) (`zlib` claims `"z"`), judged against
@@ -55,13 +57,12 @@ own symbol namespace claims its own identity (`miniz` claims `"miniz"`, not `"z"
 ## Upstream sources
 
 Ports reach consumers as published `cabin-ports/*` registry packages; nothing here is consumed from
-a user's manifest directly.  A port is distributed as a recipe: its manifest and declared patches,
-from which the user's Cabin rebuilds the package out of the pinned upstream archive.  Until the
-pinned Cabin publishes recipes, the publisher uploads the staged sources, so publishing stays
-stopped ([Recipe distribution](docs/publishing.md#recipe-distribution)).
+a user's manifest directly.  A port is distributed as a recipe: its manifest, declared patches,
+and build script, from which the user's Cabin rebuilds the package out of the pinned upstream
+archive ([Recipe distribution](docs/publishing.md#recipe-distribution)).
 
-To stage a port, the publisher downloads the archive, verifies its pinned checksum, safely extracts
-it, applies the declared `[[package.upstream.copy]]` steps and then the declared
+To rebuild a port's sources, Cabin downloads the archive, verifies its pinned checksum, safely
+extracts it, applies the declared `[[package.upstream.copy]]` steps and then the declared
 `[package.upstream].patches` as byte-exact unified diffs.
 
 - Sources must be pinned by URL and SHA-256.  Floating references (`latest`, branches, tag-only
@@ -116,10 +117,9 @@ before it builds the package, on every machine that builds it, so the port and e
 requires it build only
 [where Cabin confines a script](https://cabinpkg.com/docs/build-scripts/#confinement).
 
-- The script is the port's own `build.c` or `build.cpp`, which a declared patch adds at the root
-  of the sources.  The publisher takes only `cabin.toml` and the declared patches from the port
-  directory, so a `build.c` beside the manifest is not published, and the registry refuses
-  upstream's own root `build.c` or `build.cpp`, unchanged, as one.
+- The script is the port's own `build.c` or `build.cpp`, beside its `cabin.toml`: a file of the
+  recipe, published with it.  Cabin refuses a root `build.c` or `build.cpp` that upstream's
+  archive or a patch supplies.
 - The manifest's comments say what the script does and what it needs of the machine: a system
   library and the oldest version of it the script accepts, a tool such as `perl` or `make`.  The
   build names what is missing and fails.  A script reaches no network and builds none of the
@@ -137,8 +137,8 @@ requires it build only
   supplies the same way and offers no `vendored` build of, and which the port's library requires
   with `public = true`.  The package then has two library targets, so whatever requires it names
   the one it means (`cabin-ports/boost-python:boost_python`).
-- The default build has to pass the dry-run on Linux, macOS, and Windows and build in the publish
-  workflow, on runner images that hold the library.  Where pkg-config does not supply it there,
+- The default build has to pass CI on Linux, macOS, and Windows and the publish workflow's
+  verification, on runner images that hold the library.  Where pkg-config does not supply it there,
   the workflows set the port's `CABIN_SDK_<NAME>_DIR` first, in a pull request of their own.
 - A script may run upstream's own build (`Configure`, `make`) on the port's sources where the
   manifest would otherwise have to restate it.  [Upstream fidelity](#upstream-fidelity) holds for
@@ -146,10 +146,9 @@ requires it build only
   it pass.
 - Where a platform cannot run a build the script offers under a feature, the manifest says so and
   the script fails there with a message.
-- A port takes no other port as a build dependency yet: the publisher orders ports by their
-  `[dependencies]` only.
+- A port takes no other port as a build dependency yet.
 - The consumer test covers the default build of the port's libraries.  Each other feature the
-  script reads needs a [probe package](#probe-packages) that requests it.
+  script reads needs a [consumer package](#consumer-packages) that requests it.
 
 ## Upstream fidelity
 
@@ -158,8 +157,8 @@ requires it build only
   limitations explicitly, for example in a `cabin.toml` comment; a library whose required build
   model Cabin cannot represent is not ported.
 - Patches under `patches/` (if any) should be limited to what is strictly required to make a port
-  build through Cabin - build-system fixes, portability tweaks, and a
-  [build script](#build-scripts) - and the notices the recipe itself requires
+  build through Cabin - build-system fixes and portability tweaks - and the notices the recipe
+  itself requires
   ([Licenses and notices](#licenses-and-notices)), never feature changes or divergence from
   upstream behavior.
   Upstream bugs and quality concerns are not a reason to patch; document a limitation instead
@@ -253,29 +252,32 @@ maintainers answer for what the catalog publishes, which is the recipe.
 
 ## Consumer tests
 
-Each port is checked by building a generated probe package against the staged port and running
-it.  The port's consumer test replaces the probe's empty `main`, so a new port must include a
-meaningful one that exercises a real public API and checks its behavior.  An empty `main` or a
-compile-only smoke test is not sufficient evidence of correctness.
+`cabin publish` verifies a port by its
+[consumer tests](https://cabinpkg.com/docs/package-format/#port-consumer-tests): it rebuilds the
+package from the recipe as a registry consumer would, builds a generated consumer package against
+it, and runs that package's test programs.  The port's consumer test is such a program, so a new
+port must include a meaningful one that exercises a real public API and checks its behavior.  An
+empty `main` or a compile-only smoke test is not sufficient evidence of correctness.
 
-The probe links libraries.  A port whose default features build an `executable` target is also
-installed from the staged port with `cabin install`.  That builds the program and does not run
-it: a [probe package](#probe-packages) does, as one that requires the port as a build dependency.
-A port that builds no library has that probe package for its consumer test, and no `tests/main.cc`.
+The generated consumer links the libraries the port builds by default.  It builds a default
+`executable` target and does not run it: a [consumer package](#consumer-packages) does, as one
+that requires the port as a build dependency.  A port that builds no library has that consumer
+package for its consumer test, and no `tests/main.cc`.
 
-`tests/main.cc` is the C++ consumer.  `tests/main.c` is the C consumer, which a port has when a
-library target that its default features enable declares, itself or through the package, an
-`interface-c-standard` other than `"none"` or `interface-cxx-standard = "none"`.  Keep C
-first-class alongside C++: a port with a C interface tests it from C too.  Any other entry of
-`tests/` but a [probe package](#probe-packages) is an error; dotfiles are ignored.
+`tests/main.cc` is the C++ consumer, which a port has unless every library target its default
+features enable declares `interface-cxx-standard = "none"`.  `tests/main.c` is the C consumer,
+which a port has when one of those targets declares, itself or through the package, an
+`interface-c-standard` other than `"none"`, or no C++ interface.  A consumer the port needs and
+lacks fails the verification, and so does one it has and does not need.  Keep C first-class
+alongside C++: a port with a C interface tests it from C too.
 
-### Probe packages
+### Consumer packages
 
-A directory of `tests/` that holds a `cabin.toml` is a probe package: a whole Cabin package that
-the dry-run builds against the staged port after the generated probe, and whose one executable it
-then runs.  It tests what the generated probe cannot: a non-default feature of the port, a port
-required as a build dependency, a consumer that has a build script of its own.  Publishing builds
-no probe package.
+A directory of `tests/` that holds a `cabin.toml` is a consumer package: a whole Cabin package
+that depends on the port, whose `test` targets the verification builds against the rebuilt port
+and runs after the generated consumer's.  It tests what the generated consumer cannot: a
+non-default feature of the port, a port required as a build dependency, a consumer that has a
+build script of its own.
 
 ```toml
 # ports/ex/example/1.0.0/tests/tls/cabin.toml
@@ -288,61 +290,67 @@ c-standard = "c11"
 "cabin-ports/example" = { version = "=1.0.0", features = ["tls"] }
 
 [target.tls]
-type = "executable"
+type = "test"
 sources = ["src/main.c"]
 deps = ["cabin-ports/example"]
 ```
 
-Every entry the manifest has on its port outside `[dev-dependencies]`, which a build leaves out,
-requires exactly the port's version, as above, and it has at least one; the publisher refuses any
-other, because a newer version staged beside the port would be built in its place.  Beside its
-port, a probe package requires only what the port requires with its default features: nothing else
-is sure to be staged when it builds, a dependency that only a non-default feature of the port
-brings in included.  Like a consumer test, it must check behavior.  For a port that builds a
-library it adds to `tests/main.cc` or `tests/main.c` without replacing it.
+The package requires exactly the port's version, as above: the verification fails one that builds
+another version of the port, or does not build the port at all.  Beside its port, a consumer
+package requires only what the port requires with its default features: nothing else is sure to
+be verified with it, a dependency that only a non-default feature of the port brings in included.
+Like a consumer test, it must check behavior.  For a port that builds a library it adds to
+`tests/main.cc` or `tests/main.c` without replacing it.
 
-Where what a probe package tests does not exist on a platform, its entry on the port goes in a
-`[target.'cfg(...)'.dependencies]` table.  The dry-run does not build a probe package on a machine
-that meets the condition of none of its entries on the port, and says so.  The publisher refuses
-a probe package that none of the platforms CI checks would build, as one under a misspelled
-condition.
+Where what a consumer package tests does not exist on a platform, its entry on the port goes in a
+`[target.'cfg(...)'.dependencies]` table.  The verification skips a consumer package on a machine
+that meets the condition of none of its entries on the port.  At least one test must run on every
+platform CI checks, so a port without a library needs a consumer package that runs on each.
 
 ## Checks
 
-Install the pinned `cabin`, then run the publisher's tests and the complete dry-run preflight, which
-stages every port, builds it against the staged package, and runs its consumer test:
+Install the pinned `cabin`, then verify a port as CI does: `cabin publish --dry-run` stages its
+recipe, rebuilds the package from the upstream archive, and runs its consumer tests.  The
+registry directory holds nothing, so a port that depends on others is verified together with them:
 
 ```console
 $ rev="$(.github/scripts/cabin-rev.sh)"
 $ cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$rev" cabinpkg --root target/pinned-cabin
-$ PORT_PUBLISH_CABIN="$PWD/target/pinned-cabin/bin/cabin" cargo test --locked
-$ cargo run --locked -- --dry-run --cabin target/pinned-cabin/bin/cabin
+$ target/pinned-cabin/bin/cabin publish --dry-run --registry-dir target/registry --manifest-path ports/zl/zlib/1.3.1/cabin.toml
 ```
 
-The tests that drive `cabin` read it from `PORT_PUBLISH_CABIN` and fail without it.  The dry-run
-downloads each pinned upstream archive once into Cabin's cache (`<cache>/ports/archives/`; see
-`--help`).  On Linux it also runs the probe packages that talk to a database server or run an
-OpenCL kernel, which fail without the servers [CI](docs/maintaining.md#ci) starts on `127.0.0.1`
-and the OpenCL implementation it installs.
+The verification downloads each pinned upstream archive once into Cabin's cache.  The consumer
+tests run upstream's code with your access, unconfined.  On Linux the consumer packages that talk
+to a database server or run an OpenCL kernel fail without the servers
+[CI](docs/maintaining.md#ci) starts on `127.0.0.1` and the OpenCL implementation it installs.
 
 A change to `.github/scripts/` or `.github/workflows/` must also pass the `lint` job's
 `shellcheck`, `shfmt`, `actionlint`, and `check-inline-runs.sh` steps;
 [CI](docs/maintaining.md#ci) shows how to run them locally.
 
-On a branch, a selective dry-run preflights only what the branch changes; compare with where it
-starts:
+On a branch, the scripts CI runs select and verify what the branch changes, compared with where it
+starts; without `PORTS_CHANGED_SINCE` they verify every port:
 
 ```console
-$ cargo run --locked -- --dry-run --changed-since "$(git merge-base HEAD origin/main)" --cabin target/pinned-cabin/bin/cabin
+$ export RUNNER_TEMP="$PWD/target" PORTS_CHANGED_SINCE="$(git merge-base HEAD origin/main)"
+$ .github/scripts/port-table.sh target/pinned-cabin/bin/cabin >target/ports.jsonl
+$ .github/scripts/check-layout.sh target/ports.jsonl
+$ .github/scripts/select-ports.sh target/ports.jsonl >target/selected
+$ .github/scripts/verify-ports.sh target/pinned-cabin/bin/cabin target/ports.jsonl target/selected --registry-dir target/registry
 ```
 
-`--port <name>` (repeatable) instead preflights the named ports and their dependencies without
-Git - a focused local check, not a replacement for the selection CI makes.  Before opening a pull
-request, run the `--changed-since` dry-run from the branch's merge base, or the full dry-run.  A
-selective dry-run proves only the selection it prints, and the generated probe enables default
-features only, so a non-default feature is validated only by a probe package that requests it.
-[Selective dry-runs](docs/maintaining.md#selective-dry-runs) describes what each change selects,
-and [CI](docs/maintaining.md#ci) what pull-request CI runs.
+Run that before opening a pull request.  A selective run proves only the selection it prints,
+and the generated consumer enables default features only, so a non-default feature is validated
+only by a consumer package that requests it.
+[Selective verification](docs/maintaining.md#selective-verification) describes what each change
+selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
+
+A change to `.github/scripts/` also runs their tests, which read the pinned `cabin` from
+`PORTS_CABIN` and fail without it:
+
+```console
+$ PORTS_CABIN="$PWD/target/pinned-cabin/bin/cabin" cargo test --locked
+```
 
 ## Pull requests
 

@@ -1,26 +1,28 @@
 # AGENTS.md
 
-This repository holds Cabin's curated foundation ports (`ports/`) and `port-publish`, the single
-Rust package that verifies and publishes them (`src/`, `tests/`).  README.md introduces the
-repository, CONTRIBUTING.md documents port authoring and the checks, docs/maintaining.md the pinned
-Cabin revision and CI, and docs/publishing.md publishing; Cabin's
+This repository holds Cabin's curated foundation ports (`ports/`) and the workflows that verify and
+publish them with `cabin publish` (`.github/`, whose scripts `tests/` tests).  README.md introduces
+the repository, CONTRIBUTING.md documents port authoring and the checks, docs/maintaining.md the
+pinned Cabin revision and CI, and docs/publishing.md publishing; Cabin's
 [Foundation ports](https://cabinpkg.com/docs/foundation-ports/) documents the port contract.
 
 ## Ports
 
 - A port lives at `ports/<prefix>/<name>/<version>/`.  `<prefix>` is the first two characters of
   the unscoped package name, or the whole name when it has one character (`ports/zl/zlib/`,
-  `ports/z/z/`).  Only `<name>` and `<version>` form the identity.  Discovery refuses anything
-  else under `ports/` above a version directory, so CI fails a misplaced port.
-- A port's `cabin.toml` and declared patches are published verbatim, and nothing else of its
-  directory is, so every edit to them, including a comment, changes archive bytes.  Do not fold a
+  `ports/z/z/`).  Only `<name>` and `<version>` form the identity.  CI fails anything else under
+  `ports/` above a version directory, and a manifest that declares another name or version than
+  its directory (`.github/scripts/check-layout.sh`).
+- A port's `cabin.toml`, declared patches, and build script are published verbatim as its recipe,
+  and nothing else of its directory is, so every edit to them, including a comment, changes
+  archive bytes.  Do not fold a
   port correction into unrelated work;
   a correction to a published version ships as a packaging revision of the same upstream version.
 - Patches apply byte-exactly.  `.gitattributes` disables line-ending conversion for them; never
   normalize, re-wrap, or re-generate a committed patch.
-- Keep C first-class alongside C++: probes and consumer tests cover both languages.
+- Keep C first-class alongside C++: consumer tests cover both languages.
 - New ports must include a meaningful consumer test (`tests/main.c`
-  or `tests/main.cc`; a probe package for a port that builds no
+  or `tests/main.cc`; a consumer package for a port that builds no
   library) that exercises a real public API and checks its
   behavior. An empty `main` or a compile-only smoke test is not
   sufficient evidence of correctness.
@@ -35,7 +37,7 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
 - Verify dependencies, public include paths, link requirements,
   platform assumptions, and upstream checksums, and declare the
   license terms upstream states.
-  Do not assume that a successful default-feature probe validates
+  Do not assume that a successful default-feature consumer test validates
   non-default features or unsupported configurations.
 - Publish by default.  Never keep a version out of the catalog for an
   ordinary upstream bug, a gap in upstream's notices, or an open
@@ -79,7 +81,7 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   "Licenses and notices"). Avoid upstream API
   documentation, exhaustive bug or feature inventories, and lengthy
   source citations.
-- Apply the same principles to Rust, tests, scripts, and workflows.
+- Apply the same principles to tests, scripts, and workflows.
   Preserve public API contracts and reasoning essential to correctness,
   security, or publication safety. Avoid duplicating existing documentation.
 - Do not impose comment-count limits or remove useful context merely
@@ -90,22 +92,24 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
 
 ## Cabin revision
 
-- Every `cabinpkg-*` dependency names the same full commit of `cabinpkg/cabin`'s `main`, and the
-  `cabin` binary used for checks and publishing is installed from that commit.  Never pin a
-  branch, an unmerged commit, or a local path, and never fall back to a `cabin` on `PATH`.
-- Port-agnostic logic (manifests, materialization, packaging, the registry client) belongs in
-  Cabin and is consumed through the pin; this package keeps only port policy and publish
-  orchestration.  Do not copy Cabin code here.
+- `.github/cabin-rev` holds one full commit of `cabinpkg/cabin`'s `main`, and the `cabin` binary
+  used for checks and publishing is installed from that commit.  Never pin a branch, an unmerged
+  commit, or a local path, and never fall back to a `cabin` on `PATH`.
+- Port-agnostic logic (manifests, materialization, packaging, verification, the registry client)
+  belongs in Cabin and is used through the pinned `cabin`; this repository keeps only port policy
+  and publish orchestration, as workflow scripts.  Do not copy Cabin code here or link Cabin's
+  crates.
 
 ## Workflows
 
 - In `publish.yml`, only the `publish` job and the curl-only `exchange-check` probe request
-  `id-token: write`.  The `publish` job runs only the binaries the credential-free `build` job
-  produced and `.github/scripts/` from its own checkout.  It neither builds nor runs anything of a
-  port: it uploads only what the `prepare` job built in the same run from the same commit, which
-  `--prepared` checks against what it stages.  Only `prepare` builds, with no OIDC token and no
-  permission to push, because a build is where a port's build script runs; no job of the workflow
-  runs a consumer test.  Treat everything `prepare` could have written as untrusted in the jobs
+  `id-token: write`.  The `publish` job runs only the `cabin` the credential-free `build` job
+  installed and `.github/scripts/` from its own checkout.  It neither builds nor runs anything of a
+  port: `cabin publish --verified` uploads only what the `prepare` job verified in the same run
+  from the same commit, by the record it checks against what it stages.  Only `prepare` builds
+  ports and runs their consumer tests, with no OIDC token and no permission to push, because that
+  is where a port's build script and upstream's code run.  Treat everything `prepare` could have
+  written as untrusted in the jobs
   after it: no cache, the artifacts of `build` and `publish` only by the id each job output, and
   nothing of it executed.  Only the `lock` and `record` jobs request `contents: write`; they run
   only `.github/scripts/receipts.sh` (`git`, `gh`, and `jq`), checked out sparsely at the
@@ -114,16 +118,16 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   `gate` and again by `publish` right before uploading; the schedule also needs
   `PORTS_AUTO_PUBLISH`.  Setting either, initializing or editing the receipts log, and
   dispatching an upload are operator decisions, never part of routine work, and so are deleting
-  the receipts log's lock and retrying a failed upload.  `--publish-new` never passes
+  the receipts log's lock and retrying a failed upload.  A `new` run never passes
   `--new-revision`: a correction to an uploaded version ships only through an `all` dispatch.
   While both are `true`, a merged port publishes on the next run, so a version that must not be
   distributed never enters the catalog.
 - `ci.yml` runs on `pull_request` and `merge_group`.  Its `required` job is the only required
   check and must fail unless every job it gates succeeded: every gated job is a job of its own,
   never a matrix leg, and no step of `required` carries an `if:` (docs/maintaining.md, "CI").  Its
-  `pin` job keeps the Cabin pin a single commit on `cabinpkg/cabin`'s `main`.  Its dry-run narrows
-  only through `--changed-since` from a verified event base; anything unverified checks every port,
-  never none.
+  `pin` job keeps the Cabin pin a single commit on `cabinpkg/cabin`'s `main`.  Its verification
+  narrows only from a verified event base (`PORTS_CHANGED_SINCE`); anything unverified verifies
+  every port, never none.
 - `.github/workflows/actions.lock` is generated: after adding or editing a workflow or `uses:`
   line, run `gh actions-lock --no-narrow` with the extension version `ci.yml` pins and commit the
   result; never edit it by hand.  `uses:` lines name an exact release tag.
@@ -133,11 +137,12 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
 - Workflows are declarative orchestration: triggers, `needs`, permissions, concurrency, runners,
   `uses:` steps, artifacts, environment wiring, and `if:` expressions.  Prefer a native Actions
   feature or an established action to a script.  Keep publication policy, receipts and lock
-  state, and substantial data processing out of YAML: selection, eligibility, and receipts
-  parsing belong in `port-publish` (`src/`, extending `batch.rs`, `select.rs`, or `plan.rs`), and
-  Git and GitHub glue in small single-purpose scripts under `.github/scripts/`.  Before adding
-  workflow logic, extend the CLI or script that already owns the responsibility; never implement
-  one rule in both Rust and shell.
+  state, and substantial data processing out of YAML: selection, eligibility, receipts
+  parsing, and Git and GitHub glue belong in small single-purpose scripts under
+  `.github/scripts/`.  A script reads a port's identity and dependencies from the pinned `cabin`
+  (`port-table.sh`), never from a manifest it parses itself.  Before adding workflow logic, extend
+  the script that already owns the responsibility; what any Cabin user would need belongs in
+  Cabin.
 - Keep each `run:` step to one or a few plain commands; do not add or grow inline control flow,
   `&&`/`||`, pipelines, command substitution, or heredocs.  An inline script is allowed only where
   extracting it would weaken a credential boundary, obscure what a privileged job executes, or
@@ -149,7 +154,7 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   would make the suite fetch `yq` through Go and the network.
 - Scripts use `set -euo pipefail`, take explicit arguments or named variables, quote expansions,
   pass `shellcheck` and `shfmt -i 2`, and never turn a failure into success (no `|| true`, no
-  `$(...)` whose exit status is lost).  Each nontrivial one has tests in this crate's test suite
+  `$(...)` whose exit status is lost).  Each nontrivial one has tests in `tests/actions.rs`
   (temporary repositories, a local `file://` remote, a fake `gh`), or documented validation where
   a test is impractical.
 - A privileged job is one with `id-token: write` or `contents: write`.  Grant neither to another
@@ -157,7 +162,7 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   from `.github/scripts/` at `github.workflow_sha`, checked out with `persist-credentials: false`,
   and in `lock` and `record` only from a sparse checkout of that directory.  Privileged jobs
   install no toolchain or dependency and never run port code or build scripts; of them, only
-  `publish` runs the `build` job's binaries.  `exchange-check` stays curl-only with no checkout.
+  `publish` runs the `build` job's `cabin`.  `exchange-check` stays curl-only with no checkout.
 - Preserve the receipts protocol and publication semantics: only fast-forward pushes to the
   receipts branch, the `lock` file naming run and attempt, `record`'s release rules, the modes,
   `retry-failed`, and packaging revisions; change them only as a reviewed policy change.
@@ -165,8 +170,8 @@ Cabin revision and CI, and docs/publishing.md publishing; Cabin's
 ## Checks and pull requests
 
 - Run the checks in CONTRIBUTING.md ("Checks") before opening or updating a pull request.  A
-  selective dry-run proves only the selection it prints, and `--port` is a focused local check:
-  before a pull request, run `--changed-since` from the branch's merge base, or the full dry-run.
+  selective run proves only the selection it prints: before a pull request, verify the selection
+  from the branch's merge base, or every port.
 - Every change lands through a pull request and the merge queue as one squash commit; commit
   subjects follow Conventional Commits.
 - Prefer one port per pull request. Merge prerequisite ports separately

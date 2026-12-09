@@ -3,7 +3,7 @@ url = "https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openss
 checksum = "sha256:50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd"
 format = "tar.gz"
 strip-prefix = "openssl-4.1.0"
-# 0001 adds build.c, the package's build script.  It supplies the
+# build.c is the package's build script.  It supplies the
 # system's libcrypto and libssl (OpenSSL 3.0 or newer): those of the
 # installation CABIN_SDK_OPENSSL_DIR names, or else what pkg-config
 # finds, which an MSVC build cannot use.  Under the feature `vendored`
@@ -14,7 +14,6 @@ strip-prefix = "openssl-4.1.0"
 # openssl.cnf under /usr/local/ssl.  For another machine (`--target`) it
 # builds only with a compiler that needs no flag to build for that
 # machine, such as a cross GCC, and with Apple's Clang.
-patches = ["patches/0001-add-build-script.patch"]
 
 [package]
 name = "cabin-ports/openssl"
@@ -74,7 +73,6 @@ include = [
   "include",
   "ms",
   "os-dep",
-  "patches",
   "providers",
   "ssl",
   "util",
