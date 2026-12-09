@@ -92,8 +92,7 @@ ports and runs no probe, installs the distribution's Open MPI development files
 (`libopenmpi-dev`) instead.
 
 `check-linux` and the `prepare` job install the distribution's libudev development files
-(`libudev-dev`), which pkg-config finds (`libudev`), for a build script that supplies the
-system's libudev.
+(`libudev-dev`), which a port that links the system's libudev on Linux compiles against.
 
 `check-linux` also starts the image's MySQL server (user `root`, password `root`) and installs
 the distribution's Redis server, both on `127.0.0.1`, for probe packages that talk to a server.

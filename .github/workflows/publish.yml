@@ -193,8 +193,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends libopenmpi-dev
-      # The image holds no libudev development files; pkg-config finds these
-      # (`libudev`).
+      # The image holds no libudev development files, which a port that
+      # links the system's libudev compiles against.
       - name: Install libudev
         run: |
           sudo apt-get update

@@ -123,8 +123,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends pocl-opencl-icd ocl-icd-opencl-dev
 
-      # The image holds no libudev development files; pkg-config finds
-      # these (`libudev`) for a build script that supplies the system's.
+      # The image holds no libudev development files, which a port that
+      # links the system's libudev compiles against.
       - name: Install libudev
         if: runner.os == 'Linux'
         run: |
