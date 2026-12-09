@@ -40,4 +40,6 @@ include = ["LICENSE", "include", "patches"]
 type = "header-only"
 include-dirs = ["include"]
 # README.md:10 states C++14, as does CMakeLists.txt:18 (cxx_std_14).
-interface-cxx-standard = "c++14"
+# helpers/invoke.hpp:14,:23 use std::result_of, which libc++ removes in C++20 (measured with
+# Apple clang: "no type named 'result_of' in namespace 'std'"), so the range stops at C++17.
+interface-cxx-standard = { min = "c++14", max = "c++17" }
