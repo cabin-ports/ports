@@ -38,6 +38,11 @@ per=$((limit / 4 / (${#flag} + longest + 1)))
 groups="$(mktemp -d)"
 split -l "$per" "$all" "$groups/"
 
+# Git Bash puts its own programs first on PATH (`/ucrt64/bin` and
+# `/usr/bin`), where a port's test would load Git's copy of a library
+# before the system's.  Cabin starts without them.
+git_bash="/$(tr '[:upper:]' '[:lower:]' <<<"${MSYSTEM:-}")/bin:/usr/bin:"
+
 n=0
 for group in "$groups"/*; do
   n=$((n + 1))
@@ -53,9 +58,7 @@ for group in "$groups"/*; do
     arguments+=(--manifest-path "$manifest")
   done <"$members"
   echo "verifying $(wc -l <"$members" | tr -d ' ') port versions (group $n)"
-  # Git Bash puts its own programs first on PATH, where a port's test
-  # would load Git's copy of a library before the system's.
-  PATH="${PATH#/mingw64/bin:/usr/bin:}" "$cabin" publish --dry-run "$@" \
+  PATH="${PATH#"$git_bash"}" "$cabin" publish --dry-run "$@" \
     --record "$RUNNER_TEMP/record-$n.json" --test-timeout 600 "${arguments[@]}"
   jq -r '.packages | to_entries[]
     | "resolved: \(.key) with \(.value.built.dependencies | keys | join(", ") | if . == "" then "nothing" else . end)"' \

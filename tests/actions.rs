@@ -1681,8 +1681,13 @@ exit "$FAKE_STATUS"
             catalog.dir.child("bin").display(),
             std::env::var("PATH").unwrap()
         );
-        let path = format!("/mingw64/bin:/usr/bin:{rest}");
-        let env = [env[0], env[1], ("PATH", path.as_str())];
+        let path = format!("/ucrt64/bin:/usr/bin:{rest}");
+        let env = [
+            env[0],
+            env[1],
+            ("MSYSTEM", "UCRT64"),
+            ("PATH", path.as_str()),
+        ];
         let (output, _) = catalog.run("verify-ports.sh", &args, &env);
         assert!(output.status.success(), "{}", stderr(&output));
         assert_eq!(read(&catalog.dir.child("calls.path")), rest + "\n");
