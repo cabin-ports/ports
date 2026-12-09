@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/cabin/config.h
+@@ -0,0 +1,4 @@
++/* Stands in for the config.h configure generates: cabin.toml defines the
++   HAVE_* macros that configure.ac checks for. */
++#define SP_API
++#define SP_PRIV
