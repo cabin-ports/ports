@@ -7,6 +7,6 @@ c-standard = "c11"
 "cabin-ports/aws-kvs-pic" = "=1.3.3"
 
 [target.state]
-type = "executable"
+type = "test"
 sources = ["src/main.c"]
 deps = ["cabin-ports/aws-kvs-pic:kvspicState"]

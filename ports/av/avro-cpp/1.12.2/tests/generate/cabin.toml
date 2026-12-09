@@ -10,7 +10,7 @@ version = "0.0.0"
 "cabin-ports/avro-cpp" = "=1.12.2"
 
 [target.generate]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/avro-cpp"]
 # The standard avro-cpp itself requires.

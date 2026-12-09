@@ -7,6 +7,6 @@ cxx-standard = "c++14"
 "cabin-ports/cli" = { version = "=2.3.0", features = ["standalone-asio"] }
 
 [target.standalone-probe]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/cli:cli-standalone-asio"]

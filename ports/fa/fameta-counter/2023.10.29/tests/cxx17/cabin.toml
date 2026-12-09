@@ -6,7 +6,7 @@ version = "0.0.0"
 "cabin-ports/fameta-counter" = "=2023.10.29"
 
 [target.cxx17]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/fameta-counter"]
 cxx-standard = "c++17"

@@ -12,6 +12,6 @@ c-standard = "c11"
 "cabin-ports/openssl" = "=4.1.0"
 
 [target.vendored]
-type = "executable"
+type = "test"
 sources = ["src/main.c"]
 deps = ["cabin-ports/librtmp", "cabin-ports/openssl:crypto"]

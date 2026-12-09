@@ -11,7 +11,7 @@ version = "0.0.0"
 "cabin-ports/ankurvdev-embedresource" = { version = "=0.0.12", targets = ["embedresource"] }
 
 [target.embed]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/ankurvdev-embedresource"]
 # C++20, so main.cc reaches the span API, which the header offers only

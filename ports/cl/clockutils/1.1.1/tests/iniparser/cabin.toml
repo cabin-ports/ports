@@ -7,6 +7,6 @@ cxx-standard = "c++14"
 "cabin-ports/clockutils" = "=1.1.1"
 
 [target.iniparser]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/clockutils:clock_iniParser"]

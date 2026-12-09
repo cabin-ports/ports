@@ -12,6 +12,6 @@ cxx-standard = "c++14"
 "cabin-ports/openssl" = "=4.1.0"
 
 [target.vendored]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/boost-mysql", "cabin-ports/openssl:crypto"]
