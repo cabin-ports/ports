@@ -1,5 +1,9 @@
 [package.upstream]
-url = "https://download.osgeo.org/librttopo/src/librttopo-1.1.0.tar.gz"
+# A byte-identical copy of upstream's release archive
+# https://download.osgeo.org/librttopo/src/librttopo-1.1.0.tar.gz, which
+# failed most requests (500, 502, timeouts) on 2026-12-08..10.  Debian's,
+# Fedora's and Gentoo's files of the same name are another archive.
+url = "https://ftp.openbsd.org/pub/OpenBSD/distfiles/librttopo-1.1.0.tar.gz"
 checksum = "sha256:a77d8b787ba13f685de819348d5146f9f6ec56fd3bcf71e880dfc5e0086d4cb0"
 format = "tar.gz"
 strip-prefix = "librttopo-1.1.0"
