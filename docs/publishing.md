@@ -124,7 +124,9 @@ recipe and runs its consumer tests, and the `publish` job stages them again and 
 log.  One `cabin publish` verifies them into the one record `publish` reads, so a run holds as
 many versions as one command line of the runner names, several thousand.  A run in which every
 version has an upload receipt or a `failed` line, or depends on a package with a `failed` line,
-stops after the `build` job, before taking the lock.
+stops after the `build` job, before taking the lock.  A run whose versions another run uploaded
+after its `build` job listed them finds nothing left under the lock: it verifies and uploads
+nothing, and releases the lock.
 
 ### Failures
 
@@ -139,10 +141,6 @@ A port that does not build, or whose consumer tests fail, fails the `prepare` jo
 uploaded, so the `publish` job is
 skipped and the `record` job releases the lock; every later run fails the same way, uploading
 nothing, until the port is fixed or removed from the catalog.
-
-A run whose versions another run uploaded after its `build` job listed them finds nothing to
-verify under the lock: its `prepare` job fails for want of a record, nothing is uploaded, and
-the lock is released.
 
 ### The lock
 

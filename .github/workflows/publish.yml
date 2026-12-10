@@ -181,6 +181,8 @@ jobs:
       !failure() && !cancelled() && (needs.lock.outputs.go == 'true' ||
       (needs.gate.outputs.mode == 'plan' && needs.build.outputs.work == 'true'))
     runs-on: ubuntu-24.04
+    outputs:
+      work: ${{ steps.pending.outputs.work }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -213,16 +215,20 @@ jobs:
         run: .github/scripts/receipts.sh read "$RUNNER_TEMP/receipts.jsonl"
       - name: List the ports
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/tools/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      - name: List the versions to upload
+      # Another run may have uploaded them since `build` listed them.
+      - id: pending
+        name: List the versions to upload
         env:
           MODE: ${{ needs.gate.outputs.mode }}
           PORTS_RETRY_FAILED: ${{ inputs.retry-failed }}
         run: .github/scripts/pending-ports.sh "$RUNNER_TEMP/ports.jsonl" "$MODE" "$RUNNER_TEMP/receipts.jsonl" >"$RUNNER_TEMP/pending"
       - name: Verify them
+        if: steps.pending.outputs.work == 'true'
         env:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
         run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/pending" -Z remote-registry --index-url "$REGISTRY"
-      - uses: actions/upload-artifact@v7.0.2
+      - if: steps.pending.outputs.work == 'true'
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: record
           path: ${{ runner.temp }}/record-1.json
@@ -261,6 +267,7 @@ jobs:
   # verified it in this run.
   publish:
     needs: [gate, lock, build, prepare, await-deploy]
+    if: needs.prepare.outputs.work == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
