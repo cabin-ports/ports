@@ -7,7 +7,7 @@ cxx-standard = "c++14"
 "cabin-ports/sbepp" = "=1.8.0"
 
 [target.tick]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 include-dirs = ["src"]
 deps = ["cabin-ports/sbepp"]

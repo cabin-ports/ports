@@ -3,12 +3,11 @@ url = "https://github.com/boostorg/mpi/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:de0dad9d7e49b73cd65e6d79a85e36d1f03695bcdcb63b94fc4bb22cab8dd636"
 format = "tar.gz"
 strip-prefix = "mpi-boost-1.92.0"
-# 0001 adds build.c, the package's build script.  It supplies the target
+# build.c is the package's build script.  It supplies the target
 # `mpi`, the system's MPI library (MPI 2 or newer) through its C
 # interface: the installation CABIN_SDK_MPI_DIR names, the Microsoft MPI
 # SDK among them, or else pkg-config's ompi-c (Open MPI 1.5 or newer),
 # which an MSVC build cannot use.
-patches = ["patches/0001-add-build-script.patch"]
 
 [package]
 name = "cabin-ports/boost-mpi"

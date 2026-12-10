@@ -7,6 +7,6 @@ cxx-standard = "c++14"
 "cabin-ports/tinyobjloader" = { version = "=2.0.0-rc.13", features = ["double"] }
 
 [target.double]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/tinyobjloader:tinyobjloader-double"]

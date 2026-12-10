@@ -3,11 +3,10 @@ url = "https://github.com/boostorg/python/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:5683ddec117d9b70b956ff02e4e4d7361b5baecf5c7f4d5bf7bb1f3f39ee3b75"
 format = "tar.gz"
 strip-prefix = "python-boost-1.92.0"
-# 0001 adds build.c, the package's build script.  It supplies the target
+# build.c is the package's build script.  It supplies the target
 # `python`, the system's Python 3.8 or newer: the installation
 # CABIN_SDK_PYTHON_DIR names, or else pkg-config's python3-embed, which
 # an MSVC build cannot use.
-patches = ["patches/0001-add-build-script.patch"]
 
 [package]
 name = "cabin-ports/boost-python"
@@ -32,7 +31,6 @@ include = [
   "include",
   "index.html",
   "meta",
-  "patches",
   "src",
   "test",
   "todo.txt",

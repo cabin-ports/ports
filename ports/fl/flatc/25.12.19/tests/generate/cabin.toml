@@ -10,7 +10,7 @@ version = "0.0.0"
 "cabin-ports/flatc" = "=25.12.19"
 
 [target.generate]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/flatbuffers"]
 # The lowest C++ standard an MSVC build accepts.

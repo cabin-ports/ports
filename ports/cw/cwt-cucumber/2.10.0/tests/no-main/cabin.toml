@@ -8,6 +8,6 @@ cxx-standard = "c++20"
 "cabin-ports/nlohmann_json" = "=3.12.0"
 
 [target.no-main]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/cwt-cucumber:cucumber-no-main", "cabin-ports/nlohmann_json"]

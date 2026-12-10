@@ -7,6 +7,6 @@ cxx-standard = "c++20"
 "cabin-ports/cwt-cucumber" = "=2.10.0"
 
 [target.with-main]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/cwt-cucumber:cucumber"]

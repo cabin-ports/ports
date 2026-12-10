@@ -3,7 +3,7 @@ url = "https://github.com/lfreist/hwinfo/archive/refs/tags/c%2B%2B17.tar.gz"
 checksum = "sha256:e360b2fb658f2dea717785b0594119849233c33412187b3a44b88ab4ba9a111d"
 format = "tar.gz"
 strip-prefix = "hwinfo-c-17"
-# 0001 adds build.c, the package's build script, because upstream's build
+# build.c is the package's build script, because upstream's build
 # generates what PCIMapper.cpp includes: the script writes pci.ids.h, data/pci.ids
 # as a byte array, as data/embed.cmake does.  It needs nothing of the machine.
 # 0002 gives apple/battery.cpp's getVendor() internal linkage: apple/cpu.cpp
@@ -31,10 +31,7 @@ strip-prefix = "hwinfo-c-17"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = [
-  "patches/0001-add-build-script.patch",
-  "patches/0002-give-battery-getvendor-internal-linkage.patch",
-]
+patches = ["patches/0002-give-battery-getvendor-internal-linkage.patch"]
 
 [package]
 name = "cabin-ports/lfreist-hwinfo"
