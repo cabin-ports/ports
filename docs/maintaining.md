@@ -13,7 +13,9 @@ The ports were imported from `cabinpkg/cabin`'s `ports/` at commit
 `.github/cabin-rev` holds its full id, every workflow installs the `cabin` binary from that
 commit, and no script looks for `cabin` on `PATH`.  Staging, the rebuild from a recipe, the
 consumer tests, and the registry client therefore come from a single Cabin revision.  CI fails
-unless the file holds one commit that is on `cabinpkg/cabin`'s `main`.
+unless the file holds one commit that is on `cabinpkg/cabin`'s `main`.  The workflows build that
+`cabin` with the Rust toolchain their `setup-rust-toolchain` steps name in `toolchain`, which
+moves by hand.
 
 To move the pin, in one pull request:
 
@@ -34,15 +36,12 @@ does not yet serve cannot publish.
 ## CI
 
 `ci.yml` runs on pull requests and in the merge queue.  Its `pin` job checks the Cabin pin; its
-`check-linux`, `check-macos`, and `check-windows` jobs each install the pinned `cabin`, run the
-workflow scripts' tests, and verify the ports the change selects (the
-[checks](../CONTRIBUTING.md#checks)) on their platform; and
-its `lint` job runs `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`
-over those tests,
-`shellcheck` and `shfmt -d -i 2` over `.github/scripts/`, `actionlint` over the workflows,
-`.github/scripts/check-inline-runs.sh`, which flags inline control flow in the workflows' `run:`
-steps (AGENTS.md, "GitHub Actions maintainability"), and `gh actions-lock --verify`.  CI's
-verification is selective (below).
+`check-linux`, `check-macos`, and `check-windows` jobs each install the pinned `cabin` and verify
+the ports the change selects (the [checks](../CONTRIBUTING.md#checks)) on their platform; and its
+`lint` job runs `shellcheck` and `shfmt -d -i 2` over `.github/scripts/`, `actionlint` over the
+workflows, `.github/scripts/check-inline-runs.sh`, which flags inline control flow in the
+workflows' `run:` steps (AGENTS.md, "GitHub Actions maintainability"), and
+`gh actions-lock --verify`.  CI's verification is selective (below).
 
 Its `required` job is the only required check and is green only when every one of those jobs
 succeeded.  `.github/scripts/require-needs.sh` judges each job twice, by its `needs` result and by

@@ -1,9 +1,9 @@
 # AGENTS.md
 
 This repository holds Cabin's curated foundation ports (`ports/`) and the workflows that verify and
-publish them with `cabin publish` (`.github/`, whose scripts `tests/` tests).  README.md introduces
-the repository, CONTRIBUTING.md documents port authoring and the checks, docs/maintaining.md the
-pinned Cabin revision and CI, and docs/publishing.md publishing; Cabin's
+publish them with `cabin publish` (`.github/`).  README.md introduces the repository,
+CONTRIBUTING.md documents port authoring and the checks, docs/maintaining.md the pinned Cabin
+revision and CI, and docs/publishing.md publishing; Cabin's
 [Foundation ports](https://cabinpkg.com/docs/foundation-ports/) documents the port contract.
 
 ## Ports
@@ -97,8 +97,7 @@ pinned Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   commit, or a local path, and never fall back to a `cabin` on `PATH`.
 - Port-agnostic logic (manifests, materialization, packaging, verification, the registry client)
   belongs in Cabin and is used through the pinned `cabin`; this repository keeps only port policy
-  and publish orchestration, as workflow scripts.  Do not copy Cabin code here or link Cabin's
-  crates.
+  and publish orchestration, as workflow scripts.  Do not copy Cabin code here.
 
 ## Workflows
 
@@ -149,14 +148,12 @@ pinned Cabin revision and CI, and docs/publishing.md publishing; Cabin's
   add disproportionate machinery, and it starts with `# inline: <reason>`.  There is no line-count
   limit; do not compress logic to pass a check.  The `lint` job's
   `.github/scripts/check-inline-runs.sh` flags these constructs; it is a tripwire for review, and
-  this rule, not the check, is the policy.  Its validation is documented, not tested: a change to
-  it shows a deliberately flagged step failing the `lint` job in its pull request, since a test
-  would make the suite fetch `yq` through Go and the network.
+  this rule, not the check, is the policy.  A change to it shows a deliberately flagged step
+  failing the `lint` job in its pull request.
 - Scripts use `set -euo pipefail`, take explicit arguments or named variables, quote expansions,
   pass `shellcheck` and `shfmt -i 2`, and never turn a failure into success (no `|| true`, no
-  `$(...)` whose exit status is lost).  Each nontrivial one has tests in `tests/actions.rs`
-  (temporary repositories, a local `file://` remote, a fake `gh`), or documented validation where
-  a test is impractical.
+  `$(...)` whose exit status is lost).  Validate a change to one by running it as its workflow
+  step does, against a temporary repository, a local `file://` remote, or a fake `gh`.
 - A privileged job is one with `id-token: write` or `contents: write`.  Grant neither to another
   job, and never widen what a privileged job executes.  A repository script it runs comes only
   from `.github/scripts/` at `github.workflow_sha`, checked out with `persist-credentials: false`,

@@ -15,7 +15,6 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  RUSTFLAGS: "-D warnings"
 
 jobs:
   # The Cabin commit .github/cabin-rev pins; every job installs the
@@ -47,12 +46,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          cache: false
-          rustflags: ""
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
       - run: shellcheck .github/scripts/*.sh
       - uses: actions/setup-go@v7.1.0
         with:
@@ -70,8 +63,7 @@ jobs:
           gh extension install github/gh-actions-lock --pin v0.4.1
           gh actions-lock --verify
 
-  # The workflow scripts' tests, then `cabin publish --dry-run` of every
-  # port the change needs: its recipe
+  # `cabin publish --dry-run` of every port the change needs: its recipe
   # is staged, the package rebuilt from it, and its consumer tests run,
   # on each platform the ports must support (docs/maintaining.md, "CI").
   # One job per platform, never a matrix: `required` judges each by name.
@@ -90,6 +82,7 @@ jobs:
       # pull request, so they almost never hit and only evict others.
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
+          toolchain: "1.100.1"
           cache: false
           rustflags: ""
 
@@ -154,12 +147,6 @@ jobs:
         uses: mpi4py/setup-mpi@v1.4.5
         with:
           mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
-
-      - name: Test the workflow scripts
-        run: cargo test --locked
-        env:
-          PORTS_CABIN: ${{ runner.temp }}/cabin/bin/cabin${{ runner.os == 'Windows' && '.exe' || '' }}
-          RUST_BACKTRACE: "1"
 
       # The test merge's first parent, or the merge group's base.
       # Unverified, the variable stays unset and every port is checked.

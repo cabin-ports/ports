@@ -27,7 +27,7 @@ are consumed and the rules a port meets.
 ports/<prefix>/<name>/<version>/  one port: cabin.toml, optional patches/, build script, and tests/
 .github/cabin-rev                 the Cabin commit whose `cabin publish` checks and publishes them
 .github/workflows/                CI (ci.yml) and publishing (publish.yml)
-.github/scripts/, tests/          the workflows' scripts and their tests
+.github/scripts/                  the workflows' scripts
 ```
 
 `<prefix>` is the first two characters of the port's name, as in `ports/zl/zlib/1.3.1/`.

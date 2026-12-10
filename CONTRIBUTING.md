@@ -345,13 +345,6 @@ only by a consumer package that requests it.
 [Selective verification](docs/maintaining.md#selective-verification) describes what each change
 selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
 
-A change to `.github/scripts/` also runs their tests, which read the pinned `cabin` from
-`PORTS_CABIN` and fail without it:
-
-```console
-$ PORTS_CABIN="$PWD/target/pinned-cabin/bin/cabin" cargo test --locked
-```
-
 ## Pull requests
 
 - Prefer one port per pull request.  Merge prerequisite ports separately before their dependents,

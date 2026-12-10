@@ -112,6 +112,7 @@ jobs:
       # No cache: this binary runs beside the publish job's token.
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
+          toolchain: "1.100.1"
           cache: false
           rustflags: ""
       - name: Install the pinned cabin
