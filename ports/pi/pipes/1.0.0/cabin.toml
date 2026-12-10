@@ -4,7 +4,30 @@ checksum = "sha256:f1d477e2627701e34a966be72530e3a243333632f09fb89df27e91f1c55fa
 format = "tar.gz"
 strip-prefix = "pipes-1.0.0"
 # send.hpp uses size_t without including <cstddef> (measured: check-linux, "send.hpp:12:18: error: 'size_t' has not been declared").
-patches = ["patches/0001-include-cstddef.patch"]
+# helpers/optional.hpp takes std::optional from C++17 on without including <optional> (measured: check-linux, "optional.hpp:12:28: error: 'nullopt_t' in namespace 'std' does not name a type").
+# MIT License notice of pipes (LICENSE), covering include/pipes/send.hpp and
+# include/pipes/helpers/optional.hpp, whose lines 0001 and 0002 carry (the
+# License's condition that copies include it):
+# Copyright (c) 2017 Jonathan Boccara
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-include-cstddef.patch", "patches/0002-include-optional.patch"]
 
 [package]
 name = "cabin-ports/pipes"
@@ -17,4 +40,6 @@ include = ["LICENSE", "include", "patches"]
 type = "header-only"
 include-dirs = ["include"]
 # README.md:10 states C++14, as does CMakeLists.txt:18 (cxx_std_14).
-interface-cxx-standard = "c++14"
+# helpers/invoke.hpp:14,:23 use std::result_of, which libc++ removes in C++20 (measured with
+# Apple clang: "no type named 'result_of' in namespace 'std'"), so the range stops at C++17.
+interface-cxx-standard = { min = "c++14", max = "c++17" }

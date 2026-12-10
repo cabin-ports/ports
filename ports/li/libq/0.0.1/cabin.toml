@@ -49,8 +49,12 @@ sources = [
 ]
 include-dirs = ["libs/q/include"]
 # cl accepts no /std: older than c++14; consumers still need only c++11, upstream's standard.
+# The range stops at C++14, the standard the library is compiled at: from C++17 noexcept is
+# part of a function type, so a C++17 consumer asks for other symbols than the library defines
+# (check-linux: "undefined reference to `q::detail::promise_signal::push(
+# q::detail::any_function<void () noexcept, ...>&&, ...)'").
 cxx-standard = "c++14"
-interface-cxx-standard = "c++11"
+interface-cxx-standard = { min = "c++11", max = "c++14" }
 links = "q"
 
 # Upstream's build links dl and pthread for GNU and clang (cmake/compilersetup.cmake) and has
