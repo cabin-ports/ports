@@ -136,6 +136,14 @@ with it, and prints from the
 versions each build resolved.  Where a command line cannot name the whole selection, as for the
 whole catalog on Windows, it verifies the selection in groups, each with what it depends on.
 The ports of an invocation are verified one after another.
+A group that fails does not stop the next.  CI also passes `--keep-going`, so a port that fails
+stops none of the others in its invocation, and Cabin skips what depends on it.  The job then
+fails, and its summary lists each failed or skipped
+port with Cabin's error code and what the code means: `upstream_unreachable` may pass on a later
+run, `upstream_not_found` means the port's URL lost its archive and the port needs maintenance,
+and `upstream_checksum_mismatch` is an integrity failure to investigate, never retried away or
+fixed by changing the pin.  The list only reports; an invocation writes its record only when every
+port in it verified.
 
 ### Merge queue
 

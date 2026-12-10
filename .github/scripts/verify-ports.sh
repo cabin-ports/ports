@@ -12,7 +12,13 @@
 # One `cabin publish` verifies every port when a command line can name
 # them all.  Otherwise each group of them is verified with what it
 # depends on, from port-table.sh's TABLE, and a dependency of two groups
-# twice.
+# twice.  A group that fails does not stop the next; the script fails
+# once every group has run.  With `--keep-going` among FLAGS, `cabin`
+# names each port that failed, with its error code, or was skipped for
+# a dependency that did; the script classifies them in the step summary
+# for whoever reads the run.  The classification only reports: the
+# record, written only when a whole group verified, is what publishing
+# trusts.
 set -euo pipefail
 
 cabin=$1
@@ -43,6 +49,30 @@ split -l "$per" "$all" "$groups/"
 # before the system's.  Cabin starts without them.
 git_bash="/$(tr '[:upper:]' '[:lower:]' <<<"${MSYSTEM:-}")/bin:/usr/bin:"
 
+# Cabin's closing list: "N of the M packages were not verified:", then
+# a line per port, "  `name version` failed: <code>" or "... skipped: <why>".
+classify() {
+  awk '
+    / packages were not verified:$/ { listed = 1; next }
+    listed && /^  `[^`]+` (failed|skipped): / {
+      port = $0
+      sub(/^  /, "", port)
+      sub(/` (failed|skipped): .*$/, "`", port)
+      detail = $0
+      sub(/^  `[^`]+` /, "", detail)
+      if (detail ~ /^skipped: /) class = "skipped: a dependency was not verified"
+      else if (detail == "failed: cabin::artifact::upstream_unreachable") class = "acquisition: may pass on a later run"
+      else if (detail == "failed: cabin::artifact::upstream_not_found") class = "source gone from its URL: the port needs maintenance"
+      else if (detail == "failed: cabin::artifact::upstream_checksum_mismatch") class = "integrity: investigate; never retry or re-pin"
+      else class = "unclassified"
+      printf "| %s | %s | %s |\n", port, detail, class
+    }
+  ' "$1"
+}
+
+log="$(mktemp)"
+rows="$(mktemp)"
+failed=0
 n=0
 for group in "$groups"/*; do
   n=$((n + 1))
@@ -58,9 +88,21 @@ for group in "$groups"/*; do
     arguments+=(--manifest-path "$manifest")
   done <"$members"
   echo "verifying $(wc -l <"$members" | tr -d ' ') port versions (group $n)"
-  PATH="${PATH#"$git_bash"}" "$cabin" publish --dry-run "$@" \
-    --record "$RUNNER_TEMP/record-$n.json" --test-timeout 600 "${arguments[@]}"
+  if ! PATH="${PATH#"$git_bash"}" "$cabin" publish --dry-run "$@" \
+    --record "$RUNNER_TEMP/record-$n.json" --test-timeout 600 "${arguments[@]}" 2>&1 |
+    tee "$log"; then
+    failed=1
+    classify "$log" >>"$rows"
+    continue
+  fi
   jq -r '.packages | to_entries[]
     | "resolved: \(.key) with \(.value.built.dependencies | keys | join(", ") | if . == "" then "nothing" else . end)"' \
     "$RUNNER_TEMP/record-$n.json"
 done
+if [[ -s $rows ]]; then
+  {
+    printf '| Port | Outcome | Class |\n| --- | --- | --- |\n'
+    sort -u "$rows"
+  } >>"${GITHUB_STEP_SUMMARY:-/dev/null}"
+fi
+exit "$failed"
