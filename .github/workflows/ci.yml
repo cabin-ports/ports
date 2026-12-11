@@ -5,6 +5,11 @@ name: CI
 on:
   pull_request:
   merge_group:
+  # Every port on main, every archive fetched from upstream: what shows
+  # an upstream archive gone or an image change that breaks a port,
+  # which no commit records.
+  schedule:
+    - cron: "23 3 * * *"
 
 permissions:
   contents: read
