@@ -299,8 +299,9 @@ The package requires exactly the port's version, as above: the verification fail
 another version of the port, or does not build the port at all.  Beside its port, a consumer
 package requires only what the port requires with its default features: nothing else is sure to
 be verified with it, a dependency that only a non-default feature of the port brings in included.
-Like a consumer test, it must check behavior.  For a port that builds a library it adds to
-`tests/main.cc` or `tests/main.c` without replacing it.
+CI fails one that requires a package the port does not declare.  Like a consumer test, it must
+check behavior.  For a port that builds a library it adds to `tests/main.cc` or `tests/main.c`
+without replacing it.
 
 Where what a consumer package tests does not exist on a platform, its entry on the port goes in a
 `[target.'cfg(...)'.dependencies]` table.  The verification skips a consumer package on a machine
@@ -334,7 +335,7 @@ starts; without `PORTS_CHANGED_SINCE` they verify every port:
 ```console
 $ export RUNNER_TEMP="$PWD/target" PORTS_CHANGED_SINCE="$(git merge-base HEAD origin/main)"
 $ .github/scripts/port-table.sh target/pinned-cabin/bin/cabin >target/ports.jsonl
-$ .github/scripts/check-layout.sh target/ports.jsonl
+$ .github/scripts/check-layout.sh target/ports.jsonl target/pinned-cabin/bin/cabin
 $ .github/scripts/select-ports.sh target/ports.jsonl >target/selected
 $ .github/scripts/verify-ports.sh target/pinned-cabin/bin/cabin target/ports.jsonl target/selected --registry-dir target/registry
 ```

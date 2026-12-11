@@ -167,9 +167,9 @@ jobs:
         shell: bash
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
 
-      - name: Check where they are
+      - name: Check where they are and what their tests require
         shell: bash
-        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl"
+        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/cabin/bin/cabin"
 
       - name: Select the ports to verify
         shell: bash
