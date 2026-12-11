@@ -8,6 +8,28 @@ strip-prefix = "pcg-cpp-428802d1a5634f96bcd0705fab379ff0113bcf13"
 # cl has no __uint128_t, so pcg64 uses upstream's emulated uint_x4, whose
 # operator| takes two uint_x4; set_stream (which operator>> calls) ors in a
 # plain 1.  The patch writes itype(1U), as the stream constructor does.
+# MIT License notice of include/pcg_random.hpp, under its MIT option, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright 2014-2022 Melissa O'Neill <oneill@pcg-random.org>,
+# and the PCG Project contributors.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 patches = ["patches/0001-set-stream-literal-for-emulated-128-bit.patch"]
 
 [package]

@@ -7,6 +7,22 @@ strip-prefix = "liblo-0.36"
 # Copy steps place the templates CMake configures, and patch 0001 fills them
 # in as CMake's build does with threads on, leaving the platform-specific
 # values (byte order, Windows or POSIX) to the preprocessor.
+# LGPL-2.1 section 1 notices of lo/lo.h.in and lo/lo_endian.h.in, whose lines 0001 carries (the
+# License's condition that copies keep them):
+# Copyright (C) 2014 Steve Harris et al. (see AUTHORS)
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 2.1
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Lesser General Public License for more details.
+#
+# cmake/config.h.in, whose lines 0001 carries, is under COPYING's LGPL-2.1 and has no notice of
+# its own.
 patches = ["patches/0001-fill-in-the-generated-headers.patch"]
 
 [[package.upstream.copy]]

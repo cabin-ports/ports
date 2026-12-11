@@ -7,6 +7,10 @@ strip-prefix = "fpgen-1.1.0-clang"
 # current libc++ no longer ships; the patch takes <coroutine> where it
 # exists, as GCC and cl already do (measured: macOS Apple clang,
 # "'experimental/coroutine' file not found").
+# MPL-2.0 notice of inc/generator.hpp, whose lines 0001 carries (the License's sections 3.1 and 3.4,
+# that copies keep it):
+# Copyright:   (c) 2022 jay-tux
+# Licence:     MPL
 patches = ["patches/0001-use-std-coroutine-on-clang.patch"]
 
 [package]

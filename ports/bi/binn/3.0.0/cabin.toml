@@ -6,6 +6,7 @@ strip-prefix = "binn-3.0"
 # Patch 0001 includes <stddef.h> in binn.h, which uses size_t without it, as
 # upstream's later commit 6b774df9 does (measured on macOS arm64: a consumer
 # that includes <binn.h> first fails with "unknown type name 'size_t'").
+# src/binn.h, whose lines 0001 carries, is under LICENSE's Apache-2.0 and has no notice of its own.
 patches = ["patches/0001-include-stddef-h.patch"]
 
 [package]

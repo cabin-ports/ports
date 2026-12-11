@@ -9,6 +9,25 @@ strip-prefix = "chadwick-0.11.0"
 # Patch 0002 defines ssize_t for cl in src/cwlib/file.c, which uses it without
 # a definition; check-windows failed with "file.c(36): error C2061: syntax
 # error: identifier 'cw_getline'" (measured).
+# GPL-2.0 section 1 notices of src/cwlib/book.h, file.h, game.h, league.h, roster.h and file.c,
+# whose lines 0001 (the headers, copied to include/chadwick/) and 0002 (file.c) carry (the License's
+# condition that copies keep them).  The six are identical:
+# Copyright (c) 2002-2026, Dr T L Turocy (ted.turocy@gmail.com)
+#                          Chadwick Baseball Bureau (http://www.chadwick-bureau.com)
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 patches = [
   "patches/0001-include-stdio-h-for-file.patch",
   "patches/0002-define-ssize-t-for-msvc.patch",

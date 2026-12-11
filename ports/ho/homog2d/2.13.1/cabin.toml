@@ -6,6 +6,20 @@ strip-prefix = "homog2d-2.13"
 # homog2d.hpp calls std::time without including <ctime>, so with LLVM 23's
 # libc++ it fails to compile (measured: "no member named 'time' in namespace
 # 'std'"); patch 0002 includes it.
+# MPL-2.0 notice of homog2d.hpp, whose lines 0002 carries (the License's sections 3.1 and 3.4, that
+# copies keep it):
+#     This file is part of the C++ library "homog2d", dedicated to
+#     handle 2D lines and points, see https://github.com/skramm/homog2d
+#
+#     Author & Copyright 2019-2025 Sebastien Kramm
+#
+#     Contact: firstname.lastname@univ-rouen.fr
+#
+#     Licence: MPL v2
+#
+# 	This Source Code Form is subject to the terms of the Mozilla Public
+# 	License, v. 2.0. If a copy of the MPL was not distributed with this
+# 	file, You can obtain one at https://mozilla.org/MPL/2.0/.
 patches = ["patches/0002-include-ctime.patch"]
 
 [package]

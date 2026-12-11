@@ -8,6 +8,40 @@ strip-prefix = "termcap-1.3.1"
 # has termcap.h declare its prototypes to C++: MSVC leaves __STDC__
 # undefined, and the K&R declarations the header gives without it take no
 # arguments in C++.
+# GPL-2.0 section 1 notices of termcap.h and tparam.c, whose lines 0001 carries (the License's
+# condition that copies keep them).  termcap.h:
+# Copyright (C) 1991, 1992, 1995 Free Software Foundation, Inc.
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2, or (at your option)
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+# tparam.c:
+# Copyright (C) 1985, 87, 93, 95, 2000 Free Software Foundation, Inc.
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2, or (at your option)
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; see the file COPYING.  If not, write to
+# the Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+# Boston, MA 02111-1307, USA.
 patches = ["patches/0001-declare-write-and-the-prototypes-for-cxx.patch"]
 
 [package]

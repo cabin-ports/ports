@@ -9,6 +9,17 @@ strip-prefix = "jsrl-1.0.4"
 # 0002 lets the C++20 check of jsrl_format.hpp:31 also accept _MSVC_LANG: cl
 # reports __cplusplus as 199711L without /Zc:__cplusplus, which Cabin cannot
 # pass to consumers.
+# Apache License 2.0 notice of include/jsrl/jsrl_format.hpp (copied from src/jsrl_format.hpp), whose
+# lines 0002 carries (the License's section 4(c), that copies retain it):
+# Copyright 2026 Adobe. All rights reserved.
+# This file is licensed to you under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License. You may obtain a copy
+# of the License at http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software distributed under
+# the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+# OF ANY KIND, either express or implied. See the License for the specific language
+# governing permissions and limitations under the License.
 patches = [
   "patches/0001-add-the-export-header.patch",
   "patches/0002-accept-msvc-lang-in-the-format-header.patch",

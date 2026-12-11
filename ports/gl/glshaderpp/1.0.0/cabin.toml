@@ -6,6 +6,11 @@ strip-prefix = "glshaderpp-v1.0.0"
 # Shader.h and ShaderProgram.h write to std::cerr when a consumer defines
 # _DONT_USE_SHADER_EXCEPTION but include no <iostream>; 0001 adds it to Shader.h
 # (measured on macOS: no member named 'cerr' in namespace 'std').
+# LGPL-3.0 notice of GLShaderPP/public/GLShaderPP/Shader.h, whose lines 0001 carries (GPL-3.0
+# section 4, which the LGPL-3.0 incorporates, that copies keep it intact):
+# \author    Benjamin ALBOUY-KISSI
+# \date      2022
+# \copyright GNU Lesser Public License v3
 patches = ["patches/0001-include-iostream.patch"]
 
 [package]

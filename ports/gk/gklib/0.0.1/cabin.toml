@@ -12,6 +12,9 @@ strip-prefix = "GKlib-0.0.1"
 # C linkage of their definitions in error.c, which C++ consumers on cl need
 # (measured: check-windows, LNK2001 gk_cur_jbufs).  Its comment lines are the
 # change notices Apache-2.0 section 4(b) requires.
+# include/GKlib.h and include/gk_externs.h, whose lines 0001 carries, are under LICENSE.txt's
+# Apache-2.0 and have no notice of their own.  LICENSE.txt:
+# Copyright 1995-2018, Regents of the University of Minnesota
 patches = ["patches/0001-consumer-defines-and-tls-c-linkage.patch"]
 
 [package]

@@ -13,6 +13,42 @@ strip-prefix = "libimobiledevice-glue-1.0.0"
 # __declspec(dllexport).  It also writes the escape character in
 # termcolors.h and termcolors.c as \033, not GNU's \e, which MSVC reads as a
 # plain e.
+# LGPL-2.1 section 1 notices of include/libimobiledevice-glue/socket.h,
+# include/libimobiledevice-glue/termcolors.h, include/libimobiledevice-glue/thread.h,
+# include/libimobiledevice-glue/utils.h, src/common.h, src/socket.c, src/termcolors.c and
+# src/utils.c, whose lines 0001 carries (the License's condition that copies keep them).
+# include/libimobiledevice-glue/socket.h and src/socket.c:
+# Copyright (C) 2012-2020 Nikias Bassen <nikias@gmx.li>
+# Copyright (C) 2012 Martin Szulecki <m.szulecki@libimobiledevice.org>
+# include/libimobiledevice-glue/termcolors.h and src/termcolors.c:
+# Copyright (c) 2020-2021 Nikias Bassen, All Rights Reserved.
+# include/libimobiledevice-glue/thread.h:
+# Copyright (c) 2012-2019 Nikias Bassen, All Rights Reserved.
+# Copyright (c) 2012 Martin Szulecki, All Rights Reserved.
+# include/libimobiledevice-glue/utils.h:
+# Copyright (c) 2014-2019 Nikias Bassen, All Rights Reserved.
+# Copyright (c) 2013-2014 Martin Szulecki, All Rights Reserved.
+# Copyright (c) 2013 Federico Mena Quintero
+# src/common.h:
+# Copyright (c) 2020 Nikias Bassen, All Rights Reserved.
+# src/utils.c:
+# Copyright (c) 2014-2023 Nikias Bassen, All Rights Reserved.
+# Copyright (c) 2013-2014 Martin Szulecki, All Rights Reserved.
+# Copyright (c) 2013 Federico Mena Quintero
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public
+# License as published by the Free Software Foundation; either
+# version 2.1 of the License, or (at your option) any later version.
+#
+# This library is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with this library; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 patches = ["patches/0001-port-to-msvc-and-static-linking.patch"]
 
 [package]

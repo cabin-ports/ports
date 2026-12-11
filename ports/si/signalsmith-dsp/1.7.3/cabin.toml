@@ -4,6 +4,27 @@ checksum = "sha256:3dcb3d2de2b3fb5bc9ed55ecef4011902c1b9133e48a91ddb8613aa0eb23b
 format = "tar.gz"
 strip-prefix = "dsp-1.7.3"
 # mix.h uses <cmath> functions without including it; libstdc++ rejects that.
+# MIT License notice of mix.h, whose lines 0001 carries (the License's condition that copies include
+# it):
+# Copyright (c) 2021 Geraint Luff / Signalsmith Audio Ltd.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 patches = ["patches/0001-include-cmath-in-mix-h.patch"]
 
 [package]

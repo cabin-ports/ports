@@ -4,6 +4,24 @@ checksum = "sha256:7def4e93a33862d051a912f5be7d55aca51aef5f6572f50eb3a51f1e57f3d
 format = "tar.gz"
 strip-prefix = "Physac-1.1"
 # physac.h defines _POSIX_C_SOURCE after its libc includes (measured: check-linux, "'CLOCK_MONOTONIC' undeclared").
+# zlib/libpng License notice of src/physac.h, whose lines 0001 carries (the License's condition
+# that it not be removed from any source distribution):
+# Copyright (c) 2016-2020 Victor Fisac (github: @victorfisac)
+#
+# This software is provided "as-is", without any express or implied warranty. In no event
+# will the authors be held liable for any damages arising from the use of this software.
+#
+# Permission is granted to anyone to use this software for any purpose, including commercial
+# applications, and to alter it and redistribute it freely, subject to the following restrictions:
+#
+#   1. The origin of this software must not be misrepresented; you must not claim that you
+#   wrote the original software. If you use this software in a product, an acknowledgment
+#   in the product documentation would be appreciated but is not required.
+#
+#   2. Altered source versions must be plainly marked as such, and must not be misrepresented
+#   as being the original software.
+#
+#   3. This notice may not be removed or altered from any source distribution.
 patches = ["patches/0001-define-posix-c-source-early.patch"]
 
 [package]
