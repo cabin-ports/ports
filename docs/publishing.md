@@ -121,8 +121,7 @@ receipt is never resubmitted unattended ([Failures](#failures) and [The lock](#t
 Only the versions a run would upload are verified.  The `prepare` job rebuilds each from its
 recipe and runs its consumer tests, and the `publish` job stages them again and builds nothing
 ([Execution boundaries](#execution-boundaries)); both run under the lock, so they read the same
-log.  One `cabin publish` verifies them into the one record `publish` reads, so a run holds as
-many versions as one command line of the runner names, several thousand.  A run in which every
+log.  One `cabin publish` verifies them into the one record `publish` reads.  A run in which every
 version has an upload receipt or a `failed` line, or depends on a package with a `failed` line,
 stops after the `build` job, before taking the lock.  A run whose versions another run uploaded
 after its `build` job listed them finds nothing left under the lock: it verifies and uploads

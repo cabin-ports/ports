@@ -185,7 +185,7 @@ jobs:
           # D:; Cabin's scratch trees and MSVC's temporaries follow TMP.
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
 
   # Which of the image's OpenSSL installations a build script links.
   # On Linux pkg-config finds the distribution's.

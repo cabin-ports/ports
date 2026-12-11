@@ -337,7 +337,7 @@ $ export RUNNER_TEMP="$PWD/target" PORTS_CHANGED_SINCE="$(git merge-base HEAD or
 $ .github/scripts/port-table.sh target/pinned-cabin/bin/cabin >target/ports.jsonl
 $ .github/scripts/check-layout.sh target/ports.jsonl target/pinned-cabin/bin/cabin
 $ .github/scripts/select-ports.sh target/ports.jsonl >target/selected
-$ .github/scripts/verify-ports.sh target/pinned-cabin/bin/cabin target/ports.jsonl target/selected --registry-dir target/registry
+$ .github/scripts/verify-ports.sh target/pinned-cabin/bin/cabin target/selected --registry-dir target/registry
 ```
 
 Run that before opening a pull request.  A selective run proves only the selection it prints,

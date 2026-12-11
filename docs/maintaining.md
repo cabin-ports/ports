@@ -146,17 +146,15 @@ every port, before anything is staged.
 directory that holds nothing, so each port resolves what it depends on among the ports verified
 with it, and prints from the
 [verification record](https://cabinpkg.com/docs/package-format/#verification-records) which
-versions each build resolved.  Where a command line cannot name the whole selection, as for the
-whole catalog on Windows, it verifies the selection in groups, each with what it depends on.
-The ports of an invocation are verified one after another.
-A group that fails does not stop the next.  CI also passes `--keep-going`, so a port that fails
-stops none of the others in its invocation, and Cabin skips what depends on it.  The job then
-fails, and its summary lists each failed or skipped
+versions each build resolved.  It hands Cabin the selection as a file (`--manifest-path-file`),
+so no command-line length limits it, and the ports are verified one after another.  CI also passes
+`--keep-going`, so a port that fails stops none of the others, and Cabin skips what depends on
+it.  The job then fails, and its summary lists each failed or skipped
 port with Cabin's error code and what the code means: `upstream_unreachable` may pass on a later
 run, `upstream_not_found` means the port's URL lost its archive and the port needs maintenance,
 and `upstream_checksum_mismatch` is an integrity failure to investigate, never retried away or
-fixed by changing the pin.  The list only reports; an invocation writes its record only when every
-port in it verified.
+fixed by changing the pin.  The list only reports; the record is written only when every port
+verified.
 
 ### Merge queue
 
