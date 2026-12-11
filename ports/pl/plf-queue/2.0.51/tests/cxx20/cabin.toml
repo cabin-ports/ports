@@ -6,7 +6,7 @@ version = "0.0.0"
 "cabin-ports/plf-queue" = "=2.0.51"
 
 [target.cxx20]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/plf-queue"]
 cxx-standard = "c++20"

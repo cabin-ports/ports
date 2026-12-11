@@ -7,6 +7,6 @@ cxx-standard = "c++17"
 "cabin-ports/libmultisense" = { version = "=7.9.0", features = ["json-serialization"] }
 
 [target.json]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/libmultisense:MultiSenseSerialization"]

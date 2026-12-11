@@ -20,56 +20,59 @@ same upstream version, which only an `all` dispatch publishes.
 
 ## Recipe distribution
 
-Foundation ports are distributed as recipes
-([Licenses and notices](../CONTRIBUTING.md#licenses-and-notices)): the registry is to hold each
-version's manifest and declared patches, and the user's Cabin rebuilds the package from the
-pinned upstream archive.  The pinned Cabin cannot publish a recipe yet, and this workflow uploads
-the staged sources, which the ports' license information no longer covers.  So
-`PORTS_PUBLISH_ENABLED` stays unset until the maintainer authorizes publishing, after Cabin and
-the registry support recipe-only publication.  Recipe publishing then starts from a new log, as for
-a new registry ([Registry wipe](#registry-wipe)): a log that records the staged-source uploads
-would keep `new` from uploading their recipes.
+Foundation ports are distributed as [recipes](https://cabinpkg.com/docs/artifacts/#recipes)
+([Licenses and notices](../CONTRIBUTING.md#licenses-and-notices)): the registry holds each
+version's manifest, declared patches, and build script, and the user's Cabin rebuilds the package
+from the pinned upstream archive.  `cabin publish` uploads exactly that recipe for a package that
+declares `[package.upstream]`, after rebuilding the package from it and running its consumer
+tests.  `PORTS_PUBLISH_ENABLED` stays unset until the maintainer authorizes publishing.  Recipe
+publishing then starts from a new log, as for a new registry ([Registry wipe](#registry-wipe)):
+a log that records the staged-source uploads of the earlier publisher would keep `new` from
+uploading their recipes.
 
 ## Execution boundaries
 
-- **Credential boundary.**  The `build` job installs the pinned `cabin` and builds `port-publish`
-  without any credential.  Only the `prepare` job builds ports: it stages what the run would
-  upload and builds the probe of each port it stages, and the programs of a port that has any,
-  with no OIDC token and no permission to push.  A build is where a port's build script runs, so
-  no other job builds.  `prepare` records the commit it staged, the run, and the checksums of each
-  version's archive and metadata document.  Only the `publish` job may request the run's OIDC
-  token for a publish.  It runs just the two prebuilt binaries and the workflow scripts under
-  `.github/scripts/`, builds nothing, and runs no port code: it stages its own commit again and
-  uploads a version only when that record is its own run's, names the same commit, and lists the
-  version with exactly the archive and metadata it has just staged.  Otherwise it uploads nothing
-  and fails.  Nothing `prepare` writes is trusted.  Its record can stop an upload and cannot
-  change a byte of one.  `publish` restores no cache.  It extracts the record, and the upstream
-  archives `prepare` downloaded, by their fixed names into directories of their own, and takes
-  the two binaries by the id of the artifact `build` uploaded; `record` takes the receipts by the
-  id of the artifact `publish` uploaded.  Another artifact can take a name, never an id.  The
-  record and the archives keep their names because their ids would be `prepare`'s to give: a
-  list of ids selects several artifacts, each extracted under its own name.  An archive is used
-  only when it hashes to the SHA-256 its port pins and is downloaded otherwise, so an upstream
-  host that fails after `prepare` cannot fail the upload.  Running the consumer tests is the
-  pull-request and merge-queue dry-run's job: no job of this workflow runs one.  (The
+- **Credential boundary.**  The `build` job installs the pinned `cabin` without any credential.
+  Only the `prepare` job builds ports and runs their consumer tests, with no OIDC token and no
+  permission to push: `cabin publish --dry-run --record` verifies what the run would upload,
+  against the registry it would upload to, and writes a
+  [verification record](https://cabinpkg.com/docs/package-format/#verification-records).  A build
+  is where a port's build script runs, and a test is upstream's code, so no other job does
+  either.  Only the `publish` job may request the run's OIDC token for a publish.  It runs just
+  that `cabin` and the workflow scripts under `.github/scripts/`, builds nothing, and runs no
+  port code: `cabin publish --verified` stages its own commit again and uploads a version only
+  when the record is its own run's, names the same commit, and lists the version with exactly
+  the recipe, metadata, upstream checksum, and consumer tests it has just staged, read against
+  the same registry.  Otherwise it uploads nothing and fails.  Nothing `prepare` writes is
+  trusted.  Its record can stop an upload and cannot change a byte of one; it shows that the
+  verification passed only as far as `prepare` itself is trusted, whose tests could have written
+  it.  `publish` restores no cache.  It extracts the record by its fixed name into a directory
+  of its own, and takes `cabin` by the id of the artifact `build` uploaded; `record` takes the
+  receipts by the id of the artifact `publish` uploaded.  Another artifact can take a name, never
+  an id.  The record keeps its name because its id would be `prepare`'s to give.  (The
   `exchange-check` probe below also requests the token, but runs only `curl`.)  The `lock` and
   `record` jobs alone may push, only to the receipts branch, and run only
   `.github/scripts/receipts.sh` (`git`, `gh`, and `jq`), checked out at the workflow's own commit.
+  What `cabin` prints about a port can hold a line the runner reads as a workflow command.  Such
+  a line can annotate or mask the log, or fail the run; it reaches no token and changes no
+  upload, because no step that runs `cabin` has an `id`, so nothing reads an output of one, and
+  the runner refuses the commands that set an environment variable or the path.
 - **Registry readiness.**  The `await-deploy` job runs Cabin's own `cargo workflow-await-deploy`
   guard from the pinned commit and waits until the registry has deployed a Cabin commit that
   contains it, so the client never sends metadata the running registry does not accept.
-- **Uploads.**  Each mode preflights what it uploads, then uploads it in publication order, in
-  batches of 50.  Each batch is one `cabin publish` invocation, which exchanges the run's OIDC
-  token for its own short-lived token confined to the `cabin-ports` scope and revokes it on exit.
-  `all` preflights every port and passes `--new-revision` on every upload, so a merged change to
+- **Uploads.**  Each mode verifies what it uploads, then uploads it, a version after what it
+  depends on, in batches of 50.  Each batch is one `cabin publish` invocation, which exchanges
+  the run's OIDC token for its own short-lived token confined to the `cabin-ports` scope and
+  revokes it on exit.
+  `all` verifies every port and passes `--new-revision` on every upload, so a merged change to
   a port's bytes publishes as a new packaging revision, while re-publishing byte-identical bytes
   is a no-op: a rerun over an unchanged tree changes nothing.
 - **Ordering.**  A run that may upload holds the receipts log's lock, when the log exists
   ([The lock](#the-lock)), and upload jobs of both modes are serialized and queued, never
   cancelled.  An `all` run whose commit is no longer `main`'s head when its upload starts skips
   the upload with a warning instead of publishing an intermediate state; dispatch again on the new
-  head.  A commit landing during the upload's own preflight is not detected; the next dispatch's
-  upload supersedes what that run published.
+  head.  A commit landing during the upload itself is not detected; the next dispatch's upload
+  supersedes what that run published.
 
 ## Trusted publishing
 
@@ -80,8 +83,9 @@ immediately revokes a token, proving that binding end to end while publishing no
 
 ## Automatic publishing
 
-`port-publish --publish-new` uploads the **first publication** of versions, and `--plan-new`
-previews it.  The registry cannot tell this tool which versions it already has - its read routes
+A `new` run uploads the **first publication** of versions, and a `plan` run verifies them and
+uploads nothing.  The registry cannot tell the workflow which versions it already has - its read
+routes
 serve verified revisions only, and during the private alpha only to an admitted token - so the
 answer is the registry's **receipts log**: `receipts.jsonl` on the `publish-receipts` branch, one
 JSON object per line, for exactly one registry.  The `record` job appends the client's report of
@@ -98,8 +102,13 @@ must not be distributed, for an unresolved licensing or other substantive proble
 catalog or is removed from it, and the pull request that declines or removes it states why
 ([Published versions](../CONTRIBUTING.md#published-versions)).
 
-A version is uploaded when the log has no `uploaded` line for it and every version its declared
-requirements match is uploaded or uploads in the same run.  A
+A version is uploaded when the log has no `uploaded` line for it and no package it depends on
+has a version held back ([Failures](#failures)).  What it depends on is verified with it, when
+the run uploads that too, or read from the registry, which must serve it: a dependency the
+registry does not serve yet fails the run's verification, and no local recipe stands in for it.
+During the private alpha the registry serves no read to `prepare`, which holds no token, so a
+version that depends on a package outside its run cannot be verified until reads are public.
+A
 version with an `uploaded` line is never uploaded again, whatever its recipe now stages, so a
 rejected upload is never revived and a correction ships only as an `all` dispatch.  Without
 `--new-revision`, the registry refuses different bytes for a version it already has (`409`) and
@@ -109,15 +118,15 @@ receipt is never resubmitted unattended ([Failures](#failures) and [The lock](#t
 
 ### What it builds
 
-Only the candidates and the versions their requirements match stage.  The `prepare` job builds
-them without running a probe, and the `publish` job stages them again and builds nothing
+Only the versions a run would upload are verified.  The `prepare` job rebuilds each from its
+recipe and runs its consumer tests, and the `publish` job stages them again and builds nothing
 ([Execution boundaries](#execution-boundaries)); both run under the lock, so they read the same
-log.  An uploaded requirement must stage exactly the
-bytes of its last receipt; otherwise the candidates that need it wait for its packaging revision.
-A run in which every version has an upload receipt or a `failed` line, or requires a version
-with a `failed` line, stops after the `build` job, before taking the lock; a
-`new` run whose candidates all wait on a requirement's packaging revision still takes the lock and
-stages them to find that out.
+log.  One `cabin publish` verifies them into the one record `publish` reads, so a run holds as
+many versions as one command line of the runner names, several thousand.  A run in which every
+version has an upload receipt or a `failed` line, or depends on a package with a `failed` line,
+stops after the `build` job, before taking the lock.  A run whose versions another run uploaded
+after its `build` job listed them finds nothing left under the lock: it verifies and uploads
+nothing, and releases the lock.
 
 ### Failures
 
@@ -128,7 +137,8 @@ checking the registry's admin listings: a version with a rejected revision gets 
 line instead ([Reconciling the log](#reconciling-the-log)), since resubmitting would revive it,
 and a `409` means the registry has other bytes for it, which need a packaging revision.
 
-A port that does not build fails the `prepare` job.  Nothing was uploaded, so the `publish` job is
+A port that does not build, or whose consumer tests fail, fails the `prepare` job.  Nothing was
+uploaded, so the `publish` job is
 skipped and the `record` job releases the lock; every later run fails the same way, uploading
 nothing, until the port is fixed or removed from the catalog.
 
@@ -152,16 +162,16 @@ of either mode fails until an operator reconciles the log
 ### Freshness
 
 A scheduled run uploads its own commit, which must have passed the merge queue's `required` check.
-Under the lock it re-reads the log and compares its commit with `main`: a candidate whose ports or
-requirements main has since changed waits for a later run, and every candidate does when
-main changed any other file outside `ports/` except the documentation files `README.md`,
+Under the lock it re-reads the log and compares its commit with `main`: the run uploads nothing,
+and a later run uploads from `main`, when `main` has since changed the directory of a version it
+would upload, or any file outside `ports/` except the documentation files `README.md`,
 `AGENTS.md`, `CONTRIBUTING.md`, `docs/maintaining.md`, and `docs/publishing.md`.  Unrelated port
 merges never stop it.  This is a last check, not a transaction with later merges.
 
 ### Dependents and verification
 
 The registry accepts a dependent before what it requires is verified, but a consumer resolves it
-only once all of that is.  The plan lists the required versions not recorded as verified.
+only once all of that is.
 Verification is the cabinpkg/cabin **Registry Verify** workflow's, which runs every 5 minutes;
 nothing here renders or waits for a verdict.
 
@@ -216,5 +226,5 @@ listings, append an `uploaded` line for each upload that landed without one, a r
 included, and delete `lock` in the same commit; then dispatch again.
 Rerunning the run's other jobs uploads nothing, and a rerun `publish` job leaves the `record` job
 nothing to record: it takes the receipts of the latest `publish` job only.  A `plan` dispatch, or
-`port-publish --plan-new --index-url https://registry.cabinpkg.com --receipts receipts.jsonl --cabin <cabin>`
-locally, shows what the next run would upload.
+`.github/scripts/pending-ports.sh` locally (given `port-table.sh`'s table, `new`, and the log,
+with `REGISTRY=https://registry.cabinpkg.com`), shows what the next run would upload.

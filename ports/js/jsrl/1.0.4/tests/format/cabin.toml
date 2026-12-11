@@ -6,7 +6,7 @@ version = "0.0.0"
 "cabin-ports/jsrl" = "=1.0.4"
 
 [target.format]
-type = "executable"
+type = "test"
 sources = ["src/main.cc"]
 deps = ["cabin-ports/jsrl"]
 cxx-standard = "c++20"

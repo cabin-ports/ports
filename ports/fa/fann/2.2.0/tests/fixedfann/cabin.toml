@@ -7,6 +7,6 @@ c-standard = "c11"
 "cabin-ports/fann" = { version = "=2.2.0", features = ["fixedfann"] }
 
 [target.fixedfann]
-type = "executable"
+type = "test"
 sources = ["src/main.c"]
 deps = ["cabin-ports/fann:fixedfann"]

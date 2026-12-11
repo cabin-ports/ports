@@ -15,11 +15,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  RUSTFLAGS: "-D warnings"
 
 jobs:
-  # The Cabin commit Cargo.lock pins; every job installs the `cabin`
-  # binary from it (docs/maintaining.md, "Cabin revision").
+  # The Cabin commit .github/cabin-rev pins; every job installs the
+  # `cabin` binary from it (docs/maintaining.md, "Cabin revision").
   pin:
     runs-on: ubuntu-slim
     outputs:
@@ -29,13 +28,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            Cargo.lock
+            .github/cabin-rev
             .github/scripts/
           sparse-checkout-cone-mode: false
-      # Every cabinpkg-* package and every git source must be one full
-      # commit on cabinpkg/cabin's main. A fork-only commit resolves
-      # through the parent URL too, and publish.yml runs the pinned
-      # cabin beside the OIDC token.
+      # The pin must be one full commit on cabinpkg/cabin's main. A
+      # fork-only commit resolves through the parent URL too, and
+      # publish.yml runs the pinned cabin beside the OIDC token.
       - id: rev
         name: Check the pinned Cabin commit
         env:
@@ -48,12 +46,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          cache: false
-          rustflags: ""
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
       - run: shellcheck .github/scripts/*.sh
       - uses: actions/setup-go@v7.1.0
         with:
@@ -71,9 +63,9 @@ jobs:
           gh extension install github/gh-actions-lock --pin v0.4.1
           gh actions-lock --verify
 
-  # The publisher's tests, then the `--dry-run` preflight: every port
-  # the change needs is staged, built, and its consumer test run, on
-  # each platform the ports must support (docs/maintaining.md, "CI").
+  # `cabin publish --dry-run` of every port the change needs: its recipe
+  # is staged, the package rebuilt from it, and its consumer tests run,
+  # on each platform the ports must support (docs/maintaining.md, "CI").
   # One job per platform, never a matrix: `required` judges each by name.
   # Each names its image: a label that moves to a new release by itself
   # brings a toolchain no port was checked with.
@@ -84,12 +76,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-          # The dry-run compares the tested commit with its base.
+          # The selection compares the tested commit with its base.
           fetch-depth: 0
       # No caches: a pull request's saves are restorable only by that
       # pull request, so they almost never hit and only evict others.
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
+          toolchain: "1.100.1"
           cache: false
           rustflags: ""
 
@@ -124,6 +117,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev
 
+      # The image holds no libudev development files, which a port that
+      # links the system's libudev compiles against.
+      - name: Install libudev
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libudev-dev
+
       # A probe finds OpenSSL's DLLs through PATH: these, before any
       # other program's copy.
       - name: Put the image's OpenSSL first on PATH
@@ -147,15 +148,9 @@ jobs:
         with:
           mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
 
-      - name: Test the publisher
-        run: cargo test --locked
-        env:
-          PORT_PUBLISH_CABIN: ${{ runner.temp }}/cabin/bin/cabin${{ runner.os == 'Windows' && '.exe' || '' }}
-          RUST_BACKTRACE: "1"
-
       # The test merge's first parent, or the merge group's base.
       # Unverified, the variable stays unset and every port is checked.
-      - name: Find the dry-run's comparison base
+      - name: Find the selection's comparison base
         shell: bash
         env:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -163,14 +158,29 @@ jobs:
           GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
         run: .github/scripts/dry-run-base.sh
 
-      - name: Run the publisher dry-run
+      - name: List the ports
+        shell: bash
+        run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
+
+      - name: Check where they are
+        shell: bash
+        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl"
+
+      - name: Select the ports to verify
+        shell: bash
+        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/selected"
+
+      # Against a registry that holds nothing: a port finds what it
+      # depends on among the ports verified with it.
+      - name: Verify them
+        shell: bash
         env:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
           # Windows' default %TEMP% sits on C:, slower than RUNNER_TEMP's
-          # D:; the publisher's scratch tree and MSVC's temporaries follow TMP.
+          # D:; Cabin's scratch trees and MSVC's temporaries follow TMP.
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
-        run: cargo run --locked -- --dry-run --cabin "${{ runner.temp }}/cabin/bin/cabin${{ runner.os == 'Windows' && '.exe' || '' }}"
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry"
 
   # Which of the image's OpenSSL installations a build script links.
   # On Linux pkg-config finds the distribution's.
