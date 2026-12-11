@@ -30,13 +30,14 @@ version = "5.9.4"
 # OpenSSL shim headers of at most nine lines carry no notice.
 # src/pk_rsa.c:2683-2707 quotes RFC 3447's EMSA-PSS figure and
 # wolfcrypt/src/pwdbased.c:856-898 takes the Salsa20/8 core from RFC 7914;
-# each is short, attributed and shaped by the algorithm, too slight to add a
-# term.  wolfcrypt/src/aes.c:2996-3149 and 4072-4243, compiled only under
+# each is short, attributed and shaped by the algorithm, and no term is
+# declared for it.
+# wolfcrypt/src/aes.c:2996-3149 and 4072-4243, compiled only under
 # WC_AES_BITSLICED (off by default), transcribe the AES S-box circuits
 # SLP_AES_113.txt ("an improvement, by Cagdas Calik") and Sinv.txt from
 # https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html, gate lists
-# published without a notice; a minimized circuit is a computational result
-# and adds no term.
+# published without a notice, each a minimized circuit; no term is declared
+# for them.
 license = "GPL-3.0-or-later WITH AdditionRef-wolfSSL-GPL-2.0-election AND GPL-2.0-or-later AND BSD-2-Clause-first-lines AND CC0-1.0"
 # The 36 sources a default configure compiles (src/include.am), the files
 # they #include, and the headers its `make install` installs

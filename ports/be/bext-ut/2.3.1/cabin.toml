@@ -9,7 +9,7 @@ name = "cabin-ports/bext-ut"
 version = "2.3.1"
 license = "BSL-1.0"
 # ut.hpp:500 and :2616 credit Stack Overflow answers for a one-line concept
-# and the ordinal suffix rule, short idioms too slight to carry a term.
+# and the ordinal suffix rule, short idioms; no term is declared for them.
 include = ["LICENSE.md", "include/boost/ut.hpp"]
 
 # boost-ext/ut is not part of Boost and needs none of it; consumers write

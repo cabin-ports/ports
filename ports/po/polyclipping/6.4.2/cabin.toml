@@ -20,7 +20,7 @@ license = "BSL-1.0"
 # attributions cite papers and a book for the algorithms (clipper.hpp:13-30)
 # and a paper and Wikipedia for two formulas (clipper.cpp:438-439, 4336).
 # PointInPolygon follows that paper's pseudocode, which the published
-# algorithm dictates and which is too slight to carry copyright; the others
+# algorithm dictates, with no term declared; the others
 # supply no code.  Left out: the C#, Delphi and demo code, the
 # documentation, the prebuilt demo programs, and "Third Party", other
 # authors' translations.
