@@ -11,8 +11,9 @@ revision and CI, and docs/publishing.md publishing; Cabin's
 - A port lives at `ports/<prefix>/<name>/<version>/`.  `<prefix>` is the first two characters of
   the unscoped package name, or the whole name when it has one character (`ports/zl/zlib/`,
   `ports/z/z/`).  Only `<name>` and `<version>` form the identity.  CI fails anything else under
-  `ports/` above a version directory, and a manifest that declares another name or version than
-  its directory (`.github/scripts/check-layout.sh`).
+  `ports/` above a version directory, an entry under `ports/` that is no regular file, and a
+  manifest that declares another name or version than its directory
+  (`.github/scripts/check-layout.sh`).
 - A port's `cabin.toml`, declared patches, and build script are published verbatim as its recipe,
   and nothing else of its directory is, so every edit to them, including a comment, changes
   archive bytes.  Do not fold a

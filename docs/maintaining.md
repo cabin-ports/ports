@@ -111,15 +111,20 @@ dependencies from that table and parse no manifest.  A dependency is a package n
 version a build uses stays Cabin's resolver's choice, so every committed version of the name
 counts.  `check-layout.sh` fails a file under `ports/` that is outside a version directory, and a
 manifest that declares another name or version than its directory: a port is found by its path,
-so one elsewhere would be neither verified nor published.
+so one elsewhere would be neither verified nor published.  It also fails a link or other entry
+that is no regular file, since Cabin copies what a link in `tests/` points at, which can be another
+port's file; a `tests` or `cabin.toml` spelled in another case, which a case-insensitive file system
+reads; and a consumer package that requires a package its port does not, or depends by path on a
+package `cabin metadata` does not read (a path dev-dependency), since the scripts read what a port's
+verification needs from the port's dependencies alone.
 
 `select-ports.sh` then chooses what the run verifies.  Given `PORTS_CHANGED_SINCE`, it compares
 that commit with the working tree, untracked files included:
 
 - A change inside version directories, `ports/<prefix>/<name>/<version>/`, verifies three sets:
   the changed versions; every port that depends on one of their packages, transitively, which the
-  change could break; and what all of those depend on (optional and build dependencies included,
-  the dependencies of a port's own tests not), which their builds read.
+  change could break; and what all of those depend on (optional and build dependencies included),
+  which their builds and consumer packages read.
 - A change that edits nothing but `README.md`, `AGENTS.md`, `CONTRIBUTING.md`,
   `docs/maintaining.md`, or `docs/publishing.md` (paths from the repository root) verifies
   nothing.
