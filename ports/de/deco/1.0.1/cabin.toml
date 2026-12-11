@@ -5,6 +5,9 @@ format = "tar.gz"
 strip-prefix = "Deco-1.0.1"
 # Deco.h uses uint_fast8_t without <cstdint> (measured: check-linux, 'uint_fast8_t'
 # was not declared in this scope); the patch adds the include.
+# include/deco/Deco.h, whose lines 0001 carries, is under LICENSE.txt's Apache License 2.0 and has
+# no notice of its own.  LICENSE.txt:
+# Copyright (c) 2017-2022 Yehonatan Ballas
 patches = ["patches/0001-include-cstdint.patch"]
 
 [package]

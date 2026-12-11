@@ -8,6 +8,22 @@ strip-prefix = "libhal-4.23.2"
 # GCC and Clang define it as deleted and provide only ==.  The patch declares
 # defaulted operator== instead; its comment lines are the change notice
 # Apache-2.0 section 4(b) requires.
+# Apache License 2.0 notice of v4/include/libhal/can.hpp, i2c.hpp, input_pin.hpp, interrupt_pin.hpp,
+# output_pin.hpp, serial.hpp, spi.hpp and usb.hpp, whose lines 0001 carries (the License's section
+# 4(c), that copies retain it):
+# Copyright 2024 - 2025 Khalil Estell and the libhal contributors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 patches = ["patches/0001-default-operator-eq-for-msvc.patch"]
 
 [package]

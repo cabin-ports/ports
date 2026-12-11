@@ -21,6 +21,14 @@ strip-prefix = "openssl-4.1.0"
 # a dependency's sources in Cabin's cache holds one ("recipes"), so
 # check-linux fails without it ("Can't open
 # .../cabin-cache/.txtipes/sha256/.../crypto/err/openssl.ec").
+# Apache License 2.0 notice of util/mkerr.pl, whose lines 0001 carries (the License's section 4(c),
+# that copies retain it):
+# Copyright 1999-2026 The OpenSSL Project Authors. All Rights Reserved.
+#
+# Licensed under the Apache License 2.0 (the "License").  You may not use
+# this file except in compliance with the License.  You can obtain a copy
+# in the file LICENSE in the source distribution or at
+# https://www.openssl.org/source/license.html
 patches = ["patches/0001-match-only-the-suffix-of-the-error-config.patch"]
 
 [package]

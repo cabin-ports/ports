@@ -6,6 +6,27 @@ strip-prefix = "libics-1.7.2"
 # Patch 0001 makes support/cpp_interface/libics.hpp include <cstddef> and
 # <stdexcept> itself; a consumer including it first fails under g++-16
 # (measured: 'ptrdiff_t' was not declared in this scope).
+# LGPL-2.0 section 1 notices of support/cpp_interface/libics.hpp, whose lines 0001 carries (the
+# License's condition that copies keep them):
+# libics: Image Cytometry Standard file reading and writing.
+#
+# C++ interface.
+#
+# Copyright 2018 Cris Luengo.
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Library General Public
+# License as published by the Free Software Foundation; either
+# version 2 of the License, or (at your option) any later version.
+#
+# This library is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Library General Public License for more details.
+#
+# You should have received a copy of the GNU Library General Public
+# License along with this library; if not, write to the Free
+# Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 patches = ["patches/0001-include-cstddef-and-stdexcept.patch"]
 
 # CMakeLists.txt:48 copies libics_conf.h.in verbatim (COPYONLY) to libics_conf.h.

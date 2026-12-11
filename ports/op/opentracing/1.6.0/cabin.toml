@@ -9,6 +9,9 @@ strip-prefix = "opentracing-cpp-1.6.0"
 # _WIN32 in OPENTRACING_DECLARE_IMPL_FACTORY (include/opentracing/dynamic_load.h:47):
 # upstream tests WIN32, which CMake defines and MSVC does not, so cl would take
 # the GCC branch.
+# version.h.in, config.h.in and include/opentracing/dynamic_load.h, whose lines 0001 and 0002 carry,
+# are under LICENSE's Apache License 2.0 and have no notice of their own.  LICENSE:
+# Copyright The OpenTracing Authors
 patches = [
   "patches/0001-fill-in-version-and-config.patch",
   "patches/0002-test-_win32-in-the-factory-macro.patch",

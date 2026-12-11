@@ -3,6 +3,21 @@ url = "https://github.com/ArtifexSoftware/jbig2dec/archive/refs/tags/0.20.tar.gz
 checksum = "sha256:a9705369a6633aba532693450ec802c562397e1b824662de809ede92f67aff21"
 format = "tar.gz"
 strip-prefix = "jbig2dec-0.20"
+# GNU Affero General Public License, version 3 notice of jbig2.h, whose lines 0001 carries (the
+# License's section 4, that copies keep it intact):
+# Copyright (C) 2001-2023 Artifex Software, Inc.
+# All Rights Reserved.
+#
+# This software is provided AS-IS with no warranty, either express or
+# implied.
+#
+# This software is distributed under license and may not be copied,
+# modified or distributed except as expressly authorized under the terms
+# of the license contained in the file LICENSE in this distribution.
+#
+# Refer to licensing information at http://www.artifex.com or contact
+# Artifex Software, Inc.,  39 Mesa Street, Suite 108A, San Francisco,
+# CA 94129, USA, for further information.
 patches = ["patches/0001-include-stddef-stdint-in-jbig2-h.patch"]
 
 # jbig2.h is the one header upstream installs (Makefile.am:9).  The patch makes

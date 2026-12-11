@@ -15,6 +15,23 @@ strip-prefix = "osqp-1.0.0"
 # Not reproduced: CMake switches OSQP_USE_LONG off where pointers are not
 # 8 bytes (:176-179), which Cabin's cfg predicates cannot test, so a 32-bit
 # target keeps 64-bit indices, as the qdldl port does.
+# configure/osqp_configure.h.in, whose lines 0001 carries, is under LICENSE's Apache-2.0 and has no
+# notice of its own.
+#
+# NOTICE:
+# OSQP
+# Copyright (c) 2019 Bartolomeo Stellato, Goran Banjac, Paul Goulart, Stephen Boyd
+#
+# This product includes software developed at Stanford University and at the University of Oxford.
+#
+#
+# The following external modules are included in this software library
+#
+# QDLDL
+# Copyright (c) 2018, Paul Goulart, Bartolomeo Stellato, Goran Banjac.
+#
+# AMD
+# Copyright (c) 1996-2015, Timothy A. Davis, Patrick R. Amestoy, and Iain S. Duff.
 patches = ["patches/0001-configure-osqp-header.patch"]
 
 [[package.upstream.copy]]

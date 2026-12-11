@@ -7,6 +7,26 @@ strip-prefix = "link-Link-4.1.1"
 # CMake defines per OS for consumers; Cabin's cfg tables carry no interface
 # defines.  The patch derives it from the compiler's predefined macros unless
 # the build defines one.
+# GPL-2.0 section 1 notices of include/ableton/discovery/NetworkByteStreamSerializable.hpp and
+# include/ableton/platforms/Config.hpp, whose lines 0001 carries (the License's condition that
+# copies keep them), identical in both:
+# Copyright 2016, Ableton AG, Berlin. All rights reserved.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# If you would like to incorporate Link into a proprietary software application,
+# please contact <link-devs@ableton.com>.
 patches = ["patches/0001-derive-link-platform-macros.patch"]
 
 [package]

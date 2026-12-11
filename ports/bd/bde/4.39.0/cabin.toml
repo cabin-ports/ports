@@ -3,6 +3,24 @@ url = "https://github.com/bloomberg/bde/archive/refs/tags/4.39.0.0.tar.gz"
 checksum = "sha256:032ecb934810137bb889d036c0bf038dc7e70a01bf72b6ea39b72d0b1583c6b3"
 format = "tar.gz"
 strip-prefix = "bde-4.39.0.0"
+# Apache License 2.0 notices of groups/bdl/bdlpcre/bdlpcre_regex.h (0001) and
+# groups/bsl/bsls/bsls_compilerfeatures.cpp (0002), whose lines those patches carry (the License's
+# section 4(c), that copies retain them).  They differ only in the copyright line: bdlpcre_regex.h
+# has the first, bsls_compilerfeatures.cpp the second:
+# Copyright 2016 Bloomberg Finance L.P.
+# Copyright 2013 Bloomberg Finance L.P.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 patches = [
   # cabin-ports/pcre2 puts pcre2.h at its include root.
   "patches/0001-include-pcre2-h-from-the-include-root.patch",

@@ -8,6 +8,11 @@ strip-prefix = "bacnet-stack-bacnet-stack-1.7.0"
 # include-dirs cannot be per-OS.  Add-only.
 # 0002 makes cl take bacapp_print_value's existing calloc path instead of a VLA, which
 # cl rejects under /std:c11 (measured: check-windows, C2057 "expected constant expression").
+# GPL-2.0 section 1 notices of src/bacnet/bacapp.c, whose lines 0002 carries (the License's
+# condition that copies keep them):
+# @author Steve Karg <skarg@users.sourceforge.net>
+# @date 2005
+# @copyright SPDX-License-Identifier: GPL-2.0-or-later WITH GCC-exception-2.0
 patches = [
   "patches/0001-bacport-forwarder.patch",
   "patches/0002-bacapp-no-vla.patch",

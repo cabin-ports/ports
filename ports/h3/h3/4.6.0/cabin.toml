@@ -7,6 +7,24 @@ strip-prefix = "h3-4.6.0"
 # path (consumers write #include <h3/h3api.h>) as CMake's configure_file
 # would: the three version macros, from VERSION.  H3_PREFIX stays empty, as
 # upstream's default.
+# Apache License 2.0 notice of src/h3lib/include/h3api.h.in (copied to include/h3/h3api.h), whose
+# lines 0001 carries (the License's section 4(c), that copies retain it):
+# Copyright 2016-2021 Uber Technologies, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#         http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# NOTICE:
+# Copyright 2017-2021 Uber Technologies, Inc.
 patches = ["patches/0001-add-the-generated-h3api-header.patch"]
 
 [[package.upstream.copy]]

@@ -8,6 +8,22 @@ strip-prefix = "gul14-2.13.1"
 # fills in what Meson writes from this archive, which has no git checkout:
 # version_git "unknown" (src/meson.build:19-31, :74-77) and version_api "2.13"
 # (meson.build:16-17).
+# LGPL-2.1 section 1 notices of src/version.cc.in, whose lines 0001 carries (the License's
+# condition that copies keep them):
+# \copyright Copyright 2018-2019 Deutsches Elektronen-Synchrotron (DESY), Hamburg
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as published
+# by the Free Software Foundation, either version 2.1 of the license, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 patches = ["patches/0001-fill-in-version-strings.patch"]
 [[package.upstream.copy]]
 from = "src/version.cc.in"

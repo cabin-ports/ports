@@ -41,7 +41,9 @@
  #if LO_BIGENDIAN
 --- a/src/config.h
 +++ b/src/config.h
-@@ -1,14 +1,20 @@
+@@ -1,14 +1,22 @@
++/* Changed for cabin-ports on 2026-12-11: fills in the values CMake would
++   configure. */
 -#cmakedefine PACKAGE_NAME "@PACKAGE_NAME@"
 -#cmakedefine PACKAGE_VERSION "@PACKAGE_VERSION@"
 +#define PACKAGE_NAME "liblo"

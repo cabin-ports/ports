@@ -9,6 +9,27 @@ strip-prefix = "rtmpdump-6f6bb1353fc84f4cc37138baa99f586750028a01"
 # VS 2015, whose UCRT declares both and rejects the macros (measured:
 # check-windows, "ucrt\stdio.h(1424): fatal error C1189: #error: Macro
 # definition of vsnprintf conflicts with Standard Library function declaration").
+# LGPL-2.1 section 1 notices of librtmp/rtmp_sys.h, whose lines 0001 carries (the License's
+# condition that copies keep them):
+# Copyright (C) 2010 Howard Chu
+#
+# This file is part of librtmp.
+#
+# librtmp is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as
+# published by the Free Software Foundation; either version 2.1,
+# or (at your option) any later version.
+#
+# librtmp is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public License
+# along with librtmp see the file COPYING.  If not, write to
+# the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+# Boston, MA  02110-1301, USA.
+# http://www.gnu.org/copyleft/lgpl.html
 patches = ["patches/0001-keep-ucrt-snprintf.patch"]
 
 [package]

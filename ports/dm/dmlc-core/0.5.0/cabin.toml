@@ -7,6 +7,15 @@ strip-prefix = "dmlc-core-0.5"
 # std::aligned_storage and size_t without including their headers, so LLVM
 # 23's libc++ rejects the library's own sources (measured: "field has
 # incomplete type 'std::exception_ptr'"); patch 0001 includes them.
+# Apache License 2.0 notice of include/dmlc/array_view.h, include/dmlc/common.h and
+# include/dmlc/memory.h, whose lines 0001 carries (the License's section 4(c), that copies retain
+# it).
+# include/dmlc/array_view.h:
+# Copyright (c) 2016 by Contributors
+# include/dmlc/common.h and include/dmlc/memory.h:
+# Copyright (c) 2015 by Contributors
+#
+# The files have no license notice of their own and are under LICENSE's Apache License 2.0.
 patches = ["patches/0001-include-missing-standard-headers.patch"]
 
 [package]

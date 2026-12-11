@@ -6,6 +6,42 @@ strip-prefix = "indicators-2.3"
 # The bundled termcolor.hpp uses uint8_t without including <cstdint>, and
 # GCC on Linux CI rejects it ("termcolor.hpp:202:15: error: 'uint8_t' has not
 # been declared").  The patch adds the include.
+# BSD notice of include/indicators/termcolor.hpp, whose lines 0001 carries (the License's condition
+# that redistributions of source code retain it), from its header and LICENSE.termcolor:
+# :copyright: (c) 2013 by Ihor Kalnytskyi
+# :license: BSD, see LICENSE for details
+#
+# Copyright (c) 2013, Ihor Kalnytskyi.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms of the software as well
+# as documentation, with or without modification, are permitted provided
+# that the following conditions are met:
+#
+# * Redistributions of source code must retain the above copyright
+#   notice, this list of conditions and the following disclaimer.
+#
+# * Redistributions in binary form must reproduce the above
+#   copyright notice, this list of conditions and the following
+#   disclaimer in the documentation and/or other materials provided
+#   with the distribution.
+#
+# * The names of the contributors may not be used to endorse or
+#   promote products derived from this software without specific
+#   prior written permission.
+#
+# THIS SOFTWARE AND DOCUMENTATION IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+# CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT
+# NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+# OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+# EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+# PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+# LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+# NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+# SOFTWARE AND DOCUMENTATION, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+# DAMAGE.
 patches = ["patches/0001-include-cstdint-in-termcolor.patch"]
 
 # MIT: indicators' LICENSE, and setting.hpp's own MIT notice.
