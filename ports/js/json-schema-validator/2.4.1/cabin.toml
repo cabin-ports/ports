@@ -28,8 +28,8 @@ license = "MIT AND Apache-2.0 AND CC-BY-SA-2.5 AND (BSD-3-Clause OR AFL-3.0)"
 # jhermsmeier/uri.regex (:25, :291), the host rules (:156-188) and the URI
 # check (:296-330), transcribe RFC 3986's ABNF rule by rule, with the
 # article's ls32 factoring and, in the URI check, Jeffrey Friedl's
-# dec-octet and capture groups.  Neither source grants a license, but
-# these are too slight to carry copyright, so no terms apply.
+# dec-octet and capture groups.  Neither source states a license, and no
+# term is declared for them.
 include = [
   "LICENSE",
   "include",

@@ -15,9 +15,9 @@ license = "MIT AND CC0-1.0"
 # conversions, simde-math.h:1465-1508 is John D. Cook's public-domain
 # normal CDF, x86/avx512/ternarylogic.h follows Wojciech Muła's
 # public-domain ternary-logic, and arm/neon/aes.h:48, :98 and :146 follow
-# the Unlicense tiny-AES-c, so none carries terms.  No terms ship for code
-# too slight to carry copyright, each an intrinsic idiom or a published
-# formula and its constants: simde-math.h:1512-1641, with vector forms at
+# the Unlicense tiny-AES-c.  No term is declared for
+# credited code that is an intrinsic idiom or a published formula and its
+# constants: simde-math.h:1512-1641, with vector forms at
 # x86/svml.h:5761-6003, Chad Sprouse's C port of Peter Acklam's
 # inverse-normal approximation; 18 links to 9 Stack Overflow posts
 # (CC BY-SA), e.g. x86/sse4.2.h:158 and the magic-number conversion at

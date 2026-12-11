@@ -20,12 +20,12 @@ license = "(Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND MIT-K
 # (LICENSE, LICENSES/), apart from the half-float conversion above and
 # spvGradientCube in spirv_msl.cpp:6399-6420, which follows Alexey
 # Knyazev's GLSL in
-# https://github.com/KhronosGroup/MoltenVK/issues/2068#issuecomment-1817799067;
-# posted to a repository under Apache-2.0, it comes under those terms
-# (GitHub Terms of Service D.6), which LICENSE carries.  Too slight to carry
-# copyright: the one-line subgroupBarrier of spirv_glsl.cpp:4973-4976, after
-# an IrrlichtBAW commit, and the HLSL keywords of spirv_hlsl.cpp:1633-1663,
-# from Microsoft's documentation.  The bundled SPIR-V headers, spirv.h,
+# https://github.com/KhronosGroup/MoltenVK/issues/2068#issuecomment-1817799067,
+# posted to a repository under Apache-2.0; Apache-2.0, whose text LICENSE
+# carries, is declared for it.  No term is declared for the one-line
+# subgroupBarrier of spirv_glsl.cpp:4973-4976, after an IrrlichtBAW commit,
+# or the HLSL keywords of spirv_hlsl.cpp:1633-1663, from Microsoft's
+# documentation.  The bundled SPIR-V headers, spirv.h,
 # spirv.hpp, GLSL.std.450.h and NonSemanticShaderDebugInfo100.h, are
 # LicenseRef-KhronosFreeUse in .reuse/dep5, whose text the last of them
 # carries; GLSL.std.450.h, spirv.h and spirv.hpp mark themselves MIT, each

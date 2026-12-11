@@ -16,7 +16,7 @@ license = "BSD-2-Clause"
 # library (deps/clog/src/clog.c:17-124), BSD-2-Clause, Copyright (C) 2018
 # Marat Dukhan, (c) 2017-2018 Facebook Inc. and (c) 2017 Georgia Institute
 # of Technology, so deps/clog/LICENSE ships beside LICENSE.  Credited code
-# too slight to carry copyright: src/arm/mach/init.c:32-82 copies Apple CPU
+# with no term declared: src/arm/mach/init.c:32-82 copies Apple CPU
 # family IDs from ncnn's src/cpu.cpp; src/arm/linux/api.h:54-147,
 # src/riscv/linux/riscv-isa.c:6-17 and riscv-hw.c:28-86 copy Linux's UAPI
 # hwcap and hwprobe bit values and its two-field struct riscv_hwprobe: bare

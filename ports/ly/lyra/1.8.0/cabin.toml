@@ -9,7 +9,7 @@ name = "cabin-ports/lyra"
 version = "1.8.0"
 license = "BSL-1.0"
 # detail/trait_utils.hpp:39 credits is_specialization_of to WG21 paper
-# P2098R1; it shares only a standard idiom, too slight to carry a term.
+# P2098R1; it shares only a standard idiom, and no term is declared.
 include = ["LICENSE.txt", "include"]
 
 # The include/lyra headers, as upstream's CMake installs them.

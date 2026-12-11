@@ -13,7 +13,7 @@ name = "cabin-ports/status-code"
 version = "2026.6.2"
 license = "Apache-2.0 OR BSL-1.0"
 # status_code.hpp:171 credits its void_t detection helpers to WG21 paper
-# N4436; they share only a standard idiom, too slight to carry a term.
+# N4436; they share only a standard idiom, and no term is declared.
 # Not ported: single-header/ (amalgamations of a subset of the headers that
 # predate SYSTEM_ERROR2_AVOID_STDIO_INCLUDE), the tests and examples
 # (wg21/ holds one more), docs, utils/'s generator of the .ipp tables and the
