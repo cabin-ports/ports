@@ -121,12 +121,13 @@ revision and CI, and docs/publishing.md publishing; Cabin's
   `--new-revision`: a correction to an uploaded version ships only through an `all` dispatch.
   While both are `true`, a merged port publishes on the next run, so a version that must not be
   distributed never enters the catalog.
-- `ci.yml` runs on `pull_request` and `merge_group`.  Its `required` job is the only required
-  check and must fail unless every job it gates succeeded: every gated job is a job of its own,
-  never a matrix leg, and no step of `required` carries an `if:` (docs/maintaining.md, "CI").  Its
-  `pin` job keeps the Cabin pin a single commit on `cabinpkg/cabin`'s `main`.  Its verification
-  narrows only from a verified event base (`PORTS_CHANGED_SINCE`); anything unverified verifies
-  every port, never none.
+- `ci.yml` runs on `pull_request`, `merge_group`, and a daily `schedule` on `main`, and restores no
+  Actions cache: any job on `main` that runs port code could write one.  Its `required` job is the
+  only required check and must fail unless every job it gates succeeded: every gated job is a job of
+  its own, never a matrix leg, and no step of `required` carries an `if:` (docs/maintaining.md,
+  "CI").  Its `pin` job keeps the Cabin pin a single commit on `cabinpkg/cabin`'s `main`.  Its
+  verification narrows only from a verified event base (`PORTS_CHANGED_SINCE`); anything unverified
+  verifies every port, never none.
 - `.github/workflows/actions.lock` is generated: after adding or editing a workflow or `uses:`
   line, run `gh actions-lock --no-narrow` with the extension version `ci.yml` pins and commit the
   result; never edit it by hand.  `uses:` lines name an exact release tag.

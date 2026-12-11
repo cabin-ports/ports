@@ -35,13 +35,21 @@ does not yet serve cannot publish.
 
 ## CI
 
-`ci.yml` runs on pull requests and in the merge queue.  Its `pin` job checks the Cabin pin; its
-`check-linux`, `check-macos`, and `check-windows` jobs each install the pinned `cabin` and verify
-the ports the change selects (the [checks](../CONTRIBUTING.md#checks)) on their platform; and its
-`lint` job runs `shellcheck` and `shfmt -d -i 2` over `.github/scripts/`, `actionlint` over the
-workflows, `.github/scripts/check-inline-runs.sh`, which flags inline control flow in the
-workflows' `run:` steps (AGENTS.md, "GitHub Actions maintainability"), and
-`gh actions-lock --verify`.  CI's verification is selective (below).
+`ci.yml` runs on pull requests, in the merge queue, and daily on `main`.  Its `pin` job checks the
+Cabin pin; its `check-linux`, `check-macos`, and `check-windows` jobs each install the pinned
+`cabin` and verify the ports the change selects (the [checks](../CONTRIBUTING.md#checks)) on their
+platform; and its `lint` job runs `shellcheck` and `shfmt -d -i 2` over `.github/scripts/`,
+`actionlint` over the workflows, `.github/scripts/check-inline-runs.sh`, which flags inline control
+flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions maintainability"), and
+`gh actions-lock --verify`.  CI's verification is selective (below), except in the scheduled run.
+
+The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
+it shows what no commit records, an archive gone upstream or an image change that breaks a port,
+before an unrelated change meets it.  GitHub notifies a failure of it only to whoever last changed
+the schedule; the run list on `main` shows it to everyone else.  CI restores no Actions cache:
+GitHub scopes a cache to a branch, not to the job that saved it, so any job on `main` that runs port
+code could write an entry that every pull request and merge group would extract before verifying
+anything.
 
 Its `required` job is the only required check and is green only when every one of those jobs
 succeeded.  `.github/scripts/require-needs.sh` judges each job twice, by its `needs` result and by
@@ -154,5 +162,5 @@ verifies every port.  The narrowing is inductive: the base is `main` or the merg
 ahead, a change reaches `main` only once its own run (full or selective) passed, and the merge
 queue requires every entry to pass, not just a group's head (its `ALLGREEN` grouping strategy).
 So a selective run proves only its printed selection, and an existing port broken by newer runner
-images surfaces at the next full run.  Like every run, it tests default features only, and what
+images surfaces at the next scheduled run.  Like every run, it tests default features only, and what
 the selected ports' consumer packages request.
