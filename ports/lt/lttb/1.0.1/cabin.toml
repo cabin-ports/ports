@@ -1,0 +1,17 @@
+[package.upstream]
+url = "https://github.com/parkertomatoes/lttb-cpp/archive/refs/tags/1.0.1.tar.gz"
+checksum = "sha256:406794067a9b9399cc9e8e0536ffa1bdfe0dd4cd33da806ca3281e30cff47d03"
+format = "tar.gz"
+strip-prefix = "lttb-cpp-1.0.1"
+
+[package]
+name = "cabin-ports/lttb"
+version = "1.0.1"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# C++11 is the standard upstream's CMake target states (CMakeLists.txt).
+[target.lttb]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
