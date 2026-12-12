@@ -1,0 +1,176 @@
+[package.upstream]
+url = "https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_2_3_5/miniupnpc-2.3.5.tar.gz"
+checksum = "sha256:b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256"
+format = "tar.gz"
+strip-prefix = "miniupnpc-2.3.5"
+# CMake configures miniupnpcstrings.h from miniupnpcstrings.h.cmake
+# (CMakeLists.txt:65).  The last copy step places that template beside the
+# sources that include it, and patch 0001 fills in MINIUPNPC_VERSION_STRING
+# as "2.3.5" and OS_STRING, CMake's CMAKE_SYSTEM_NAME, from predefined
+# macros: "Windows", "Darwin" (every Apple OS), "Android", "Linux",
+# "FreeBSD", "NetBSD", "OpenBSD", "DragonFly", "SunOS" or "Haiku", else
+# "Unknown".  The two strings only go into the User-Agent of the library's
+# HTTP requests (minisoap.c:94, miniwget.c:465).
+# BSD-3-Clause notice of miniupnpcstrings.h.cmake (LICENSE), whose lines
+# 0001 carries (the condition that redistributions of source code retain
+# it):
+# Copyright (c) 2005-2026, Thomas BERNARD
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-fill-in-miniupnpcstrings-h.patch"]
+
+# The headers upstream installs under include/miniupnpc/
+# (CMakeLists.txt:287-299), so consumers write <miniupnpc/miniupnpc.h> as
+# README asks.
+[[package.upstream.copy]]
+from = "include/igd_desc_parse.h"
+to = "public/miniupnpc/igd_desc_parse.h"
+
+[[package.upstream.copy]]
+from = "include/miniupnpc.h"
+to = "public/miniupnpc/miniupnpc.h"
+
+[[package.upstream.copy]]
+from = "include/miniupnpc_declspec.h"
+to = "public/miniupnpc/miniupnpc_declspec.h"
+
+[[package.upstream.copy]]
+from = "include/miniupnpctypes.h"
+to = "public/miniupnpc/miniupnpctypes.h"
+
+[[package.upstream.copy]]
+from = "include/miniwget.h"
+to = "public/miniupnpc/miniwget.h"
+
+[[package.upstream.copy]]
+from = "include/portlistingparse.h"
+to = "public/miniupnpc/portlistingparse.h"
+
+[[package.upstream.copy]]
+from = "include/upnpcommands.h"
+to = "public/miniupnpc/upnpcommands.h"
+
+[[package.upstream.copy]]
+from = "include/upnpdev.h"
+to = "public/miniupnpc/upnpdev.h"
+
+[[package.upstream.copy]]
+from = "include/upnperrors.h"
+to = "public/miniupnpc/upnperrors.h"
+
+[[package.upstream.copy]]
+from = "include/upnpreplyparse.h"
+to = "public/miniupnpc/upnpreplyparse.h"
+
+[[package.upstream.copy]]
+from = "miniupnpcstrings.h.cmake"
+to = "src/miniupnpcstrings.h"
+
+[package]
+name = "cabin-ports/miniupnpc"
+version = "2.3.5"
+license = "BSD-3-Clause"
+include = ["Changelog.txt", "LICENSE", "README", "include", "patches", "public", "src"]
+# Upstream sets no standard; C11 is the oldest standard Cabin can request
+# from MSVC.
+c-standard = "c11"
+
+# The static library CMakeLists.txt:68-120 builds.  Not ported: the
+# NO_GETADDRINFO option (:15, off by default), the shared library, the upnpc
+# and upnp-listdevices samples, the tests, the Python and Java bindings, and
+# the CMake and pkg-config files.
+[target.miniupnpc]
+type = "library"
+sources = [
+  "src/addr_is_reserved.c",
+  "src/connecthostport.c",
+  "src/igd_desc_parse.c",
+  "src/minisoap.c",
+  "src/minissdpc.c",
+  "src/miniupnpc.c",
+  "src/miniwget.c",
+  "src/minixml.c",
+  "src/portlistingparse.c",
+  "src/receivedata.c",
+  "src/upnpcommands.c",
+  "src/upnpdev.c",
+  "src/upnperrors.c",
+  "src/upnpreplyparse.c",
+]
+include-dirs = ["public"]
+defines = ["MINIUPNP_STATICLIB"]
+# Public for the static library (CMakeLists.txt:119): without it,
+# miniupnpc_declspec.h declares the API dllimport on Windows.
+interface-defines = ["MINIUPNP_STATICLIB"]
+# miniupnpctypes.h makes UNSIGNED_INTEGER the unsigned long long the library
+# is built with only from C99 on (:21-25).
+interface-c-standard = "c99"
+# Upstream states none; a consumer of every header compiles as C++98
+# (measured).  In C++, where __STDC_VERSION__ is undefined, UNSIGNED_INTEGER
+# is unsigned int, so C++ sees another struct PortMapping and other
+# UPNP_GetTotal* return types than the library has (measured with Clang and
+# GCC: from C++, ParsePortListing's entries read externalPort 0).
+# igd_desc_parse.h declares IGDstartelt, IGDendelt and IGDdata outside
+# extern "C", so a C++ call to them does not link (measured likewise).
+interface-cxx-standard = "c++98"
+links = "miniupnpc"
+
+# The sources include the headers in include/ by their bare names.
+[profile]
+include-dirs = ["include"]
+
+# The definitions CMakeLists.txt:31-63 adds for each platform.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "MINIUPNPC_GET_SRC_ADDR",
+  "MINIUPNPC_SET_SOCKET_TIMEOUT",
+  "_BSD_SOURCE",
+  "_DEFAULT_SOURCE",
+]
+
+[target.'cfg(all(family = "unix", not(any(os = "macos", os = "ios", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly", os = "solaris", os = "illumos"))))'.profile]
+defines = ["_XOPEN_SOURCE=600"]
+
+[target.'cfg(os = "netbsd")'.profile]
+defines = ["_NETBSD_SOURCE"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = ["_DARWIN_C_SOURCE"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["_WIN32_WINNT=0x0501"]
+link-libs = ["iphlpapi", "ws2_32"]
+
+[target.'cfg(cc = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS", "_WINSOCK_DEPRECATED_NO_WARNINGS"]
+
+# The libraries CMakeLists.txt:86-100 links.
+[target.'cfg(any(os = "solaris", os = "illumos"))'.profile]
+link-libs = ["socket", "nsl", "resolv"]
+
+[target.'cfg(os = "haiku")'.profile]
+link-libs = ["network"]
