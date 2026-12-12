@@ -1,0 +1,175 @@
+[package.upstream]
+# Upstream tags no releases; this is the commit vcpkg pins (2018-03-18),
+# whose mecab/configure.in:6 declares 0.996, the version here.
+url = "https://github.com/taku910/mecab/archive/3a07c4eefaffb4e7a0690a7f4e5e0263d3ddb8a3.tar.gz"
+checksum = "sha256:d93cbe324bc030ef566cb03ebce0c2eebb6722f9f26075b1bac810968353b0f3"
+format = "tar.gz"
+strip-prefix = "mecab-3a07c4eefaffb4e7a0690a7f4e5e0263d3ddb8a3"
+# Patch 0001 defines WPATH_FORCE in common.h's MSVC branch, which uses it
+# undefined (measured: check-windows, "context_id.cpp(18): error C3861:
+# 'WPATH_FORCE': identifier not found").  Patch 0002 includes <functional> in
+# dictionary.cpp for std::binary_function (measured: check-windows,
+# "dictionary.cpp(68): error C2039: 'binary_function': is not a member of
+# 'std'").  Patch 0003 gives both copies of mecab.h a MECAB_STATIC branch:
+# under _WIN32 the header otherwise declares the C API dllimport, for a DLL
+# (:340-345), and Cabin builds a static library.
+# BSD-3-Clause notice of mecab/src/common.h, mecab/src/dictionary.cpp and
+# mecab/src/mecab.h and its copy include/mecab.h, whose lines the patches
+# carry (the license's condition that redistributed source retains it), as
+# mecab/BSD states it:
+# Copyright (c) 2001-2008, Taku Kudo
+# Copyright (c) 2004-2008, Nippon Telegraph and Telephone Corporation
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without modification, are
+# permitted provided that the following conditions are met:
+#
+#  * Redistributions of source code must retain the above
+#    copyright notice, this list of conditions and the
+#    following disclaimer.
+#
+#  * Redistributions in binary form must reproduce the above
+#    copyright notice, this list of conditions and the
+#    following disclaimer in the documentation and/or other
+#    materials provided with the distribution.
+#
+#  * Neither the name of the Nippon Telegraph and Telegraph Corporation
+#    nor the names of its contributors may be used to endorse or
+#    promote products derived from this software without specific
+#    prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+# PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+# TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = [
+  "patches/0001-define-wpath-force-for-msvc.patch",
+  "patches/0002-include-functional-for-binary-function.patch",
+  "patches/0003-declare-the-static-library-api-on-windows.patch",
+]
+
+# Only the public header goes on consumers' include path; mecab/src/ also
+# holds private headers.
+[[package.upstream.copy]]
+from = "mecab/src/mecab.h"
+to = "include/mecab.h"
+
+[package]
+name = "cabin-ports/mecab"
+version = "0.996.0"
+# mecab/COPYING offers the GPL, the LGPL or the BSD license, at the user's
+# choice.
+license = "GPL-2.0-only OR LGPL-2.1-only OR BSD-3-Clause"
+# Not ported: the dictionaries (mecab-ipadic, mecab-jumandic and the
+# others), the command-line tools, the language bindings and the docs.
+include = [
+  "include",
+  "mecab/AUTHORS",
+  "mecab/BSD",
+  "mecab/COPYING",
+  "mecab/GPL",
+  "mecab/LGPL",
+  "mecab/src",
+  "patches",
+]
+# Upstream states no standard; its sources use `register`, which C++17
+# removed (measured).
+cxx-standard = "c++14"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# libmecab (mecab/src/Makefile.am:7-19), static, with what configure
+# defines for config.h, and MECAB_STATIC, patch 0003's branch of mecab.h.
+[target.mecab]
+type = "library"
+sources = [
+  "mecab/src/char_property.cpp",
+  "mecab/src/connector.cpp",
+  "mecab/src/context_id.cpp",
+  "mecab/src/dictionary.cpp",
+  "mecab/src/dictionary_compiler.cpp",
+  "mecab/src/dictionary_generator.cpp",
+  "mecab/src/dictionary_rewriter.cpp",
+  "mecab/src/eval.cpp",
+  "mecab/src/feature_index.cpp",
+  "mecab/src/iconv_utils.cpp",
+  "mecab/src/lbfgs.cpp",
+  "mecab/src/learner.cpp",
+  "mecab/src/learner_tagger.cpp",
+  "mecab/src/libmecab.cpp",
+  "mecab/src/nbest_generator.cpp",
+  "mecab/src/param.cpp",
+  "mecab/src/string_buffer.cpp",
+  "mecab/src/tagger.cpp",
+  "mecab/src/tokenizer.cpp",
+  "mecab/src/utils.cpp",
+  "mecab/src/viterbi.cpp",
+  "mecab/src/writer.cpp",
+]
+include-dirs = ["include"]
+defines = [
+  "DIC_VERSION=102",
+  "HAVE_UNSIGNED_LONG_LONG_INT",
+  "MECAB_STATIC",
+  "PACKAGE=\"mecab\"",
+  "VERSION=\"0.996\"",
+]
+interface-defines = ["MECAB_STATIC"]
+links = "mecab"
+
+# MECAB_DEFAULT_RC is configure's $sysconfdir/mecabrc under its default
+# prefix.  WORDS_BIGENDIAN (configure.in:30) is not set, as Cabin's cfg has
+# no byte-order key; only ucs.h:69-98 reads it, so a big-endian host decodes
+# UTF-16 text as a little-endian one does.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_DIRENT_H",
+  "HAVE_FCNTL_H",
+  "HAVE_GCC_ATOMIC_OPS",
+  "HAVE_GETENV",
+  "HAVE_MMAP",
+  "HAVE_PTHREAD_H",
+  "HAVE_STDINT_H",
+  "HAVE_STRING_H",
+  "HAVE_SYS_MMAN_H",
+  "HAVE_SYS_STAT_H",
+  "HAVE_SYS_TYPES_H",
+  "HAVE_TLS_KEYWORD",
+  "HAVE_UNISTD_H",
+  "MECAB_DEFAULT_RC=\"/usr/local/etc/mecabrc\"",
+]
+
+# configure.in:54-55 links libpthread where it exists; Android's libc holds
+# it and the NDK has none.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# configure's AM_ICONV, on the platforms CI builds; glibc has iconv built in.
+# Other Unixes build without it, and there a dictionary compiled to another
+# charset than its sources' keeps their bytes (measured on macOS without it).
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_ICONV", "ICONV_CONST="]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["HAVE_ICONV", "HAVE_OSX_ATOMIC_OPS", "ICONV_CONST="]
+link-libs = ["iconv"]
+
+# Makefile.msvc.in's DEFS and libraries but DLL_EXPORT, which builds the DLL,
+# and NOMINMAX, which common.h:27 defines after libmecab.cpp:7 has included
+# <windows.h>.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "HAVE_GETENV",
+  "HAVE_WINDOWS_H",
+  "MECAB_DEFAULT_RC=\"c:\\\\Program Files\\\\mecab\\\\etc\\\\mecabrc\"",
+  "MECAB_USE_THREAD",
+  "NOMINMAX",
+  "UNICODE",
+  "_CRT_SECURE_NO_DEPRECATE",
+  "_UNICODE",
+]
+link-libs = ["advapi32"]
