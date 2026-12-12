@@ -1,0 +1,71 @@
+[package.upstream]
+url = "https://github.com/Technica-Engineering/LightPcapNg/archive/9f53b171d7ae70c6dc771b1e364a17b457183c90.tar.gz"
+checksum = "sha256:7f5d39557eefe190e377fee5975d5ddbcbac09810a49e4342cdd8eb8670f5f30"
+format = "tar.gz"
+# glibc at -std=c11 leaves struct timespec incomplete in light_pcapng_ext.h
+# and does not declare strcasecmp in light_io.c; both get the missing include
+# (measured: check-linux, "field 'timestamp' has incomplete type").
+# MIT License notice of include/light_pcapng_ext.h and src/light_io.c, whose
+# lines 0001 carries (the License's condition that copies include it):
+# Copyright (c) 2020 Technica Engineering GmbH
+# Copyright (c) 2016 Radu Velea, radu.velea@gmail.com
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-add-missing-includes.patch"]
+strip-prefix = "LightPcapNg-9f53b171d7ae70c6dc771b1e364a17b457183c90"
+
+[package]
+name = "cabin-ports/lightpcapng"
+# Upstream has no tags or version; this is the date of commit 9f53b171.
+version = "2026.11.18"
+license = "MIT"
+include = ["LICENSE", "include", "patches", "src"]
+c-standard = "c11"
+# Upstream states none.  Measured: clang -fsyntax-only -pedantic-errors on the
+# public headers fails at -std=c89 (// comments) and passes at c99 on macOS;
+# c11 because glibc declares the struct timespec the header embeds only from C11.
+interface-c-standard = "c11"
+interface-cxx-standard = "c++98"
+
+# Both are on by default in upstream's CMakeLists.txt (LIGHT_USE_ZLIB,
+# LIGHT_USE_ZSTD), so they are always built and linked.
+[dependencies]
+"cabin-ports/zlib" = { version = "=1.3.1" }
+"cabin-ports/zstd" = { version = "=1.5.7" }
+
+[profile]
+defines = ["LIGHT_USE_ZLIB=1", "LIGHT_USE_ZSTD=1"]
+
+[target.light_pcapng]
+type = "library"
+sources = [
+  "src/light_alloc.c",
+  "src/light_internal.c",
+  "src/light_io.c",
+  "src/light_io_file.c",
+  "src/light_io_mem.c",
+  "src/light_io_zlib.c",
+  "src/light_io_zstd.c",
+  "src/light_option.c",
+  "src/light_pcapng.c",
+  "src/light_pcapng_ext.c",
+]
+include-dirs = ["include"]
+links = "light_pcapng"
+deps = ["cabin-ports/zlib:z", "cabin-ports/zstd:zstd"]
