@@ -1,6 +1,9 @@
 [package.upstream]
 # Version 0.7.0 is upstream's udns-0.7 (udns.h UDNS_VERSION "0.7").
-url = "https://www.corpit.ru/mjt/udns/udns-0.7.tar.gz"
+# Debian's byte-identical copy of the release archive
+# https://www.corpit.ru/mjt/udns/udns-0.7.tar.gz, which CI's Linux
+# runners timed out reading on 2026-12-12.
+url = "https://deb.debian.org/debian/pool/main/u/udns/udns_0.7.orig.tar.gz"
 checksum = "sha256:69df35dc42b6d11710ce1abdf4a0e1613feba8fca009f9c9a93d1716926ccac3"
 format = "tar.gz"
 strip-prefix = "udns-0.7"
