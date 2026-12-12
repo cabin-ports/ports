@@ -1,0 +1,203 @@
+[package.upstream]
+url = "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz"
+checksum = "sha256:017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b"
+format = "tar.gz"
+strip-prefix = "srt-1.5.7"
+# The copy steps lay out the headers upstream installs in include/srt and
+# include/srt/win (CMakeLists.txt:1310-1312), and patch 0001 fills in
+# version.h as configure_file writes it from srtcore/version.h.in (:1100)
+# outside AppVeyor and TeamCity.
+# MPL-2.0 notice of srtcore/version.h.in, whose lines 0001 carries (the License's sections 3.1 and
+# 3.4, that copies keep it):
+# SRT - Secure, Reliable, Transport
+# Copyright (c) 2018 Haivision Systems Inc.
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+patches = ["patches/0001-fill-in-version-h.patch"]
+
+[[package.upstream.copy]]
+from = "srtcore/srt.h"
+to = "include/srt/srt.h"
+
+[[package.upstream.copy]]
+from = "srtcore/logging_api.h"
+to = "include/srt/logging_api.h"
+
+[[package.upstream.copy]]
+from = "srtcore/access_control.h"
+to = "include/srt/access_control.h"
+
+[[package.upstream.copy]]
+from = "srtcore/platform_sys.h"
+to = "include/srt/platform_sys.h"
+
+[[package.upstream.copy]]
+from = "srtcore/udt.h"
+to = "include/srt/udt.h"
+
+[[package.upstream.copy]]
+from = "srtcore/version.h.in"
+to = "include/srt/version.h"
+
+[[package.upstream.copy]]
+from = "common/win/syslog_defs.h"
+to = "include/srt/win/syslog_defs.h"
+
+[[package.upstream.copy]]
+from = "common/win/unistd.h"
+to = "include/srt/win/unistd.h"
+
+[package]
+name = "cabin-ports/srt"
+version = "1.5.7"
+# MPL-2.0: LICENSE and the file headers.  BSD-3-Clause: the UDT notice of
+# the University of Illinois that srtcore/udt.h, core.cpp, cache.h and others
+# keep.  Zlib: srtcore/md5.cpp and md5.h.  Unlicense: srtcore/atomic.h and
+# atomic_msvc.h.  srtcore/utilities.h:51-53 marks its endian block as copied
+# from panzi's portable_endian.h, public domain; the same terms as
+# cabin-ports/panzi-portable-endian.
+license = "MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND LicenseRef-panzi-portable-endian-public-domain"
+include = [
+  "LICENSE",
+  "README.md",
+  "common",
+  "haicrypt",
+  "include",
+  "patches",
+  "srtcore",
+]
+# Upstream compiles the library as C++11 when ENABLE_STDCXX_SYNC is on
+# (CMakeLists.txt:663-672) and its C sources as C99 (:1143); C++14 and C11 are
+# the oldest standards Cabin can request from MSVC.
+cxx-standard = "c++14"
+c-standard = "c11"
+
+# Requests the openssl port's own build of OpenSSL in place of the system's,
+# which that port does not offer on Windows.
+[features]
+vendored-openssl = ["cabin-ports/openssl/vendored"]
+
+[dependencies]
+"cabin-ports/openssl" = "=4.1.0"
+
+# The static library upstream's CMake builds with its default ENABLE_ENCRYPTION
+# and USE_ENCLIB=openssl-evp (haicrypt/filelist-openssl-evp.maf) and with
+# ENABLE_STDCXX_SYNC, its MSVC default, on every platform: srtcore's
+# filelist.maf SOURCES with sync_cxx11.cpp in place of sync_posix.cpp.
+# Consumers include <srt/srt.h>, or <srt.h> as srt.pc allows.  Not ported:
+# ENABLE_BONDING (the socket-group API, off by default), the other crypto
+# backends, the shared library, and the apps, examples and tests.
+# Measured: <srt/udt.h> declares UDT::socket(), which the library does not
+# define (a link error).
+[target.srt]
+type = "library"
+sources = [
+  "haicrypt/cryspr-openssl-evp.c",
+  "haicrypt/cryspr.c",
+  "haicrypt/haicrypt_log.cpp",
+  "haicrypt/hcrypt.c",
+  "haicrypt/hcrypt_ctx_rx.c",
+  "haicrypt/hcrypt_ctx_tx.c",
+  "haicrypt/hcrypt_rx.c",
+  "haicrypt/hcrypt_sa.c",
+  "haicrypt/hcrypt_tx.c",
+  "haicrypt/hcrypt_xpt_srt.c",
+  "srtcore/api.cpp",
+  "srtcore/buffer_rcv.cpp",
+  "srtcore/buffer_snd.cpp",
+  "srtcore/buffer_tools.cpp",
+  "srtcore/cache.cpp",
+  "srtcore/channel.cpp",
+  "srtcore/common.cpp",
+  "srtcore/congctl.cpp",
+  "srtcore/core.cpp",
+  "srtcore/crypto.cpp",
+  "srtcore/epoll.cpp",
+  "srtcore/fec.cpp",
+  "srtcore/handshake.cpp",
+  "srtcore/list.cpp",
+  "srtcore/logger_default.cpp",
+  "srtcore/logger_defs.cpp",
+  "srtcore/logging.cpp",
+  "srtcore/md5.cpp",
+  "srtcore/packet.cpp",
+  "srtcore/packetfilter.cpp",
+  "srtcore/queue.cpp",
+  "srtcore/socketconfig.cpp",
+  "srtcore/srt_c_api.cpp",
+  "srtcore/srt_compat.c",
+  "srtcore/strerror_defs.cpp",
+  "srtcore/sync.cpp",
+  "srtcore/sync_cxx11.cpp",
+  "srtcore/tsbpd_time.cpp",
+  "srtcore/window.cpp",
+]
+include-dirs = ["include", "include/srt"]
+# CMakeLists.txt:223-228, 357, 415, 540, 625, 664, 680, 833-838, 850,
+# 1241-1246.
+defines = [
+  "_GNU_SOURCE",
+  "HAI_PATCH=1",
+  "HAI_ENABLE_SRT=1",
+  'SRT_VERSION="1.5.7"',
+  "SRT_ENABLE_APP_READER",
+  "SRT_ENABLE_CLOSE_SYNCH",
+  "HAVE_INET_PTON=1",
+  "USE_OPENSSL_EVP=1",
+  "CRYSPR2",
+  "SRT_ENABLE_ENCRYPTION",
+  "HAVE_CXX_STD_PUT_TIME=1",
+  "ENABLE_STDCXX_SYNC=1",
+  "ENABLE_SOCK_CLOEXEC=1",
+  "ENABLE_LOGGING=1",
+  "SRT_EXPORTS",
+  "SRT_LOG_SLOWDOWN_FREQ_MS=1000",
+]
+# Upstream states no interface standard: C99 and C++98 are measured.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "srt"
+deps = ["cabin-ports/openssl:crypto"]
+
+[target.'cfg(os = "windows")'.sources]
+srt = ["common/win_time.cpp"]
+
+# Upstream's private include directories (CMakeLists.txt:847).
+[profile]
+include-dirs = ["srtcore", "haicrypt", "common"]
+
+# The platform branches of CMakeLists.txt:804-842, and what its probes find
+# (:357-370, :1001-1003, scripts/FindPThreadGetSetName.cmake).
+[target.'cfg(family = "unix")'.profile]
+defines = ["ENABLE_MONOTONIC_CLOCK=1", "HAVE_PTHREAD_ATFORK=1"]
+
+# Upstream's static library links libatomic on Linux when the system has it
+# (CMakeLists.txt:1276-1281).
+[target.'cfg(os = "linux")'.profile]
+defines = [
+  "LINUX=1",
+  "SRT_ENABLE_BINDTODEVICE",
+  "HAVE_PTHREAD_GETNAME_NP=1",
+  "HAVE_PTHREAD_SETNAME_NP=1",
+]
+link-libs = ["atomic"]
+
+[target.'cfg(os = "android")'.profile]
+defines = ["LINUX=1"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["HAVE_PTHREAD_GETNAME_NP=1", "HAVE_PTHREAD_SETNAME_NP=1"]
+
+[target.'cfg(any(os = "freebsd", os = "netbsd", os = "openbsd"))'.profile]
+defines = ["BSD=1"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32=1", "PTW32_STATIC_LIB=1"]
+link-libs = ["ws2_32"]
+
+# Upstream links Threads on Linux, where api.cpp calls pthread_atfork, and
+# leaves Android to its libc (CMakeLists.txt:932-933).
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]

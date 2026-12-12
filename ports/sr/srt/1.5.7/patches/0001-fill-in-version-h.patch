@@ -1,0 +1,20 @@
+--- a/include/srt/version.h
++++ b/include/srt/version.h
+@@ -21,12 +21,12 @@
+    ((patch) + ((minor)*0x100) + ((major)*0x10000))
+ #define SRT_MAKE_VERSION_VALUE SRT_MAKE_VERSION
+ 
+-#define SRT_VERSION_MAJOR @SRT_VERSION_MAJOR@
+-#define SRT_VERSION_MINOR @SRT_VERSION_MINOR@
+-#define SRT_VERSION_PATCH @SRT_VERSION_PATCH@
+-#cmakedefine SRT_VERSION_BUILD @CI_BUILD_NUMBER_STRING@
++#define SRT_VERSION_MAJOR 1
++#define SRT_VERSION_MINOR 5
++#define SRT_VERSION_PATCH 7
++/* #undef SRT_VERSION_BUILD */
+ 
+-#define SRT_VERSION_STRING "@SRT_VERSION@"
++#define SRT_VERSION_STRING "1.5.7"
+ #define SRT_VERSION_VALUE \
+    SRT_MAKE_VERSION_VALUE( \
+       SRT_VERSION_MAJOR, SRT_VERSION_MINOR, SRT_VERSION_PATCH )
