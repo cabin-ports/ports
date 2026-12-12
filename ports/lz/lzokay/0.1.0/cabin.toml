@@ -1,0 +1,27 @@
+[package.upstream]
+url = "https://github.com/AxioDL/lzokay/archive/db2df1fcbebc2ed06c10f727f72567d40f06a2be.tar.gz"
+checksum = "sha256:e5314402b590e656474c0087af1f9d6fac727cb7718011791cdab8a61245a066"
+format = "tar.gz"
+strip-prefix = "lzokay-db2df1fcbebc2ed06c10f727f72567d40f06a2be"
+
+# Upstream has no tags or releases; this is the head of master (db2df1fc,
+# 2023-10-22).  The version is the one its CMakeLists.txt declares (0.1), with a
+# .0 appended.
+[package]
+name = "cabin-ports/lzokay"
+version = "0.1.0"
+license = "MIT"
+include = ["LICENSE", "lzokay-c", "lzokay.cpp", "lzokay.hpp"]
+
+# The library is lzokay.cpp and the C wrapper lzokay-c/ that upstream's CMake
+# builds beside it (the wrapper only decompresses).  Not ported: test.cpp.
+# C++14 is upstream's stated standard (README.md, CMakeLists.txt); the C
+# header needs <stdint.h>, which is C99.
+[target.lzokay]
+type = "library"
+links = "lzokay"
+sources = ["lzokay.cpp", "lzokay-c/lzokay-c.cpp"]
+include-dirs = [".", "lzokay-c"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+interface-c-standard = "c99"
