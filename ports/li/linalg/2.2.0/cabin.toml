@@ -1,0 +1,18 @@
+[package.upstream]
+url = "https://github.com/sgorsten/linalg/archive/refs/tags/v2.2.tar.gz"
+checksum = "sha256:28640228988186edaf7729177bfab4c91170b303ad489407a4228ceb55a73ec2"
+format = "tar.gz"
+strip-prefix = "linalg-2.2"
+
+# Upstream's version is 2.2 (tag v2.2); Cabin needs three components.
+[package]
+name = "cabin-ports/linalg"
+version = "2.2.0"
+license = "Unlicense"
+include = ["UNLICENSE", "linalg.h"]
+
+# C++11 is upstream's stated floor (README.md:25).  Not ported: samples/.
+[target.linalg]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++11"
