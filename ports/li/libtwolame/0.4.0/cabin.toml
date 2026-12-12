@@ -1,0 +1,74 @@
+[package.upstream]
+url = "https://github.com/njh/twolame/releases/download/0.4.0/twolame-0.4.0.tar.gz"
+checksum = "sha256:cc35424f6019a88c6f52570b63e1baf50f62963a3eac52a03a800bb070d7c87d"
+format = "tar.gz"
+strip-prefix = "twolame-0.4.0"
+# common.h includes a config.h (:30) that configure generates; patch 0001
+# adds one with only what the sources read, which the Unix profile
+# completes (HAVE_MALLOC_H).  Windows uses upstream's win32/configwin.h.
+patches = ["patches/0001-add-config-h.patch"]
+
+# Consumers include <twolame.h> as upstream installs it, without the
+# internal headers on their path.
+[[package.upstream.copy]]
+from = "libtwolame/twolame.h"
+to = "include/twolame.h"
+
+[package]
+name = "cabin-ports/libtwolame"
+version = "0.4.0"
+# libtwolame/fft.c:32-42 (Copyright 1988, 1993 Ron Mayer) says the FHT code may
+# be under patent claims and the restrictions of other parties; unresolved.
+license = "LGPL-2.1-or-later"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "README",
+  "include",
+  "libtwolame",
+  "patches",
+  "win32",
+]
+
+# libtwolame.la as libtwolame/Makefile.am builds it.  Not ported: the
+# twolame and simplefrontend programs, the manual and the test suite.
+[target.twolame]
+type = "library"
+sources = [
+  "libtwolame/ath.c",
+  "libtwolame/availbits.c",
+  "libtwolame/bitbuffer.c",
+  "libtwolame/crc.c",
+  "libtwolame/dab.c",
+  "libtwolame/encode.c",
+  "libtwolame/energy.c",
+  "libtwolame/fft.c",
+  "libtwolame/get_set.c",
+  "libtwolame/mem.c",
+  "libtwolame/psycho_0.c",
+  "libtwolame/psycho_1.c",
+  "libtwolame/psycho_2.c",
+  "libtwolame/psycho_3.c",
+  "libtwolame/psycho_4.c",
+  "libtwolame/psycho_n1.c",
+  "libtwolame/subband.c",
+  "libtwolame/twolame.c",
+  "libtwolame/util.c",
+]
+include-dirs = ["include"]
+# configure.ac:50 asks for C99; c11 is the lowest standard cl accepts.
+c-standard = "c11"
+# twolame.h has a // comment (:109).
+interface-c-standard = "c99"
+defines = ["LIBTWOLAME_BUILD"]
+# Without it an MSVC consumer of twolame.h imports the functions from a DLL
+# (twolame.h:36-57); configure.ac:162-165 defines it for static builds.
+interface-defines = ["LIBTWOLAME_STATIC"]
+links = "twolame"
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# glibc has <malloc.h>, macOS does not.
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_MALLOC_H"]
