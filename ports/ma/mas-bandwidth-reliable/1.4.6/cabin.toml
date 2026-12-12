@@ -1,0 +1,53 @@
+[package.upstream]
+url = "https://github.com/mas-bandwidth/reliable/archive/refs/tags/v1.4.6.tar.gz"
+checksum = "sha256:7c4a0750d64748f69cb1b05ebaf44e3037914b91bab622ac36ac90d0c2c271f5"
+format = "tar.gz"
+strip-prefix = "reliable-1.4.6"
+# 0001 opens reliable.c with `#pragma STDC FP_CONTRACT OFF` for Clang, standing
+# in for upstream's -ffp-contract=off (BUILDING.md, "Floating point"), which
+# Cabin cannot pass: without it Apple Clang fuses multiply-adds on arm64
+# (measured: 6 fused instructions in reliable.c at -O2, 0 with the pragma).
+# BSD 3-Clause notice of reliable.c, whose line 0001 carries (the License's
+# condition that copies retain it):
+# Copyright © 2017 - 2026, Más Bandwidth LLC
+#
+# Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+#
+#     1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+#
+#     2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer
+#        in the documentation and/or other materials provided with the distribution.
+#
+#     3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived
+#        from this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE
+# USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-reproduce-upstream-fp-contract-off.patch"]
+
+[package]
+name = "cabin-ports/mas-bandwidth-reliable"
+version = "1.4.6"
+license = "BSD-3-Clause"
+include = ["LICENCE", "patches", "reliable.c", "reliable.h"]
+# Upstream builds reliable.c as C99 (CMakeLists.txt); C11 is the lowest
+# standard all three toolchains Cabin drives accept.
+c-standard = "c11"
+interface-c-standard = "c99"
+
+# Not ported: the shared library, the test, example, stats, soak and fuzz
+# programs.
+[target.mas-bandwidth-reliable]
+type = "library"
+sources = ["reliable.c"]
+include-dirs = ["."]
+links = "reliable"
+
+# libm for pow() in the jitter statistics.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
