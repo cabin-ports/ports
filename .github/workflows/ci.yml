@@ -15,7 +15,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  PROBE_CABIN_REV: REV
+  PROBE_CABIN_REV: d972ec0163474c277c3e869ba975ead7253bc37d
+  PROBE_BEFORE_REV: 54b46e6f66f1bd5180c01f96e913e4068d838e8b
   PROBE_CARGO_PROFILE: --debug
 
 jobs:
@@ -26,6 +27,7 @@ jobs:
   # Each names its image: a label that moves to a new release by itself
   # brings a toolchain no port was checked with.
   check-linux:
+    if: false
     runs-on: ubuntu-24.04
     steps: &check
       - uses: actions/checkout@v7.0.1
@@ -48,6 +50,12 @@ jobs:
         env:
           CABIN_REV: ${{ env.PROBE_CABIN_REV }}
         run: cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+
+      - name: Install the before cabin
+        shell: bash
+        env:
+          CABIN_REV: ${{ env.PROBE_BEFORE_REV }}
+        run: cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin-before"
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
@@ -127,19 +135,32 @@ jobs:
 
       # Against a registry that holds nothing: a port finds what it
       # depends on among the ports verified with it.
-      - name: Verify them
+      - name: Verify them (1)
         shell: bash
         env:
-          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
-          # Windows' default %TEMP% sits on C:, slower than RUNNER_TEMP's
-          # D:; Cabin's scratch trees and MSVC's temporaries follow TMP.
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache-1
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
-        run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
+        run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/${{ env.PROBE_FIRST }}/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry-1" --keep-going
+
+      - name: Drop the first pass's cache
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/cabin-cache-1"
+
+      - name: Verify them (2)
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache-2
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/${{ env.PROBE_SECOND }}/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry-2" --keep-going
 
   # Which of the image's OpenSSL installations a build script links.
   # On Linux pkg-config finds the distribution's.
   check-macos:
+    if: false
     runs-on: macos-26
     env:
       CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
@@ -147,9 +168,21 @@ jobs:
 
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.
-  check-windows:
+  check-windows-ab:
     runs-on: windows-2025-vs2026
     env:
+      PROBE_FIRST: cabin-before
+      PROBE_SECOND: cabin
+      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
+      # Where the `Install MPI` step puts the Microsoft MPI SDK.
+      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
+    steps: *check
+
+  check-windows-ba:
+    runs-on: windows-2025-vs2026
+    env:
+      PROBE_FIRST: cabin
+      PROBE_SECOND: cabin-before
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       # Where the `Install MPI` step puts the Microsoft MPI SDK.
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
