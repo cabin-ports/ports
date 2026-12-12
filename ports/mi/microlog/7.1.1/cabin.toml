@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/an-dr/microlog/archive/refs/tags/v7.1.1.tar.gz"
+checksum = "sha256:bcb942ef829295b9d9ccd15d8d43fa33e6b7c3b78d5907d34ba9f3c6afcd6c7b"
+format = "tar.gz"
+strip-prefix = "microlog-7.1.1"
+
+[package]
+name = "cabin-ports/microlog"
+version = "7.1.1"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+# Built with upstream's default ULOG_BUILD_* options, as its CMake and Meson
+# packages build it.  Not ported: extensions/ (not part of upstream's packages).
+# Upstream states no C standard; C99 is measured.
+[target.microlog]
+type = "library"
+sources = ["src/ulog.c"]
+include-dirs = ["include"]
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "microlog"
