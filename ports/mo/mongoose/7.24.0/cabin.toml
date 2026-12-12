@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/cesanta/mongoose/archive/refs/tags/7.24.tar.gz"
+checksum = "sha256:0b21cc2ac2a094600d58f2bd20d42aa21ce88375adefc32af481fe89997285fb"
+format = "tar.gz"
+strip-prefix = "mongoose-7.24"
+
+[package]
+name = "cabin-ports/mongoose"
+# Upstream's tag is 7.24 (mongoose.h:23 MG_VERSION "7.24").
+version = "7.24.0"
+# LICENSE and the headers of mongoose.c and mongoose.h: GPL-2.0 with no "or
+# later"; the commercial alternative is a licence sold separately.
+# Both files also hold code under its own stated terms: MIT (BearSSL- and
+# P256-Cortex-M4-derived; mongoose.c:23462, :26019, :28284, :29122), CC0-1.0
+# (portable8439, :21401), and public domain (MD5, SHA-1, SHA-256, AES-GCM and
+# poly1305-donna; :8009, :15417, :15629, :17266, :21401).
+license = "GPL-2.0-only AND MIT AND CC0-1.0 AND LicenseRef-PublicDomain"
+include = ["LICENSE", "README.md", "mongoose.c", "mongoose.h"]
+# Upstream states no C standard and builds with each compiler's default,
+# gnu89 among them (test/Makefile:180); C11 is the oldest standard Cabin can
+# lower for MSVC.  The header's floors are measured: it compiled as C99 and as
+# C++98 with gcc 16 and clang, with the include directory passed as -isystem.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# The amalgamated library upstream's test Makefile installs as libmongoose.a
+# with mongoose.h (test/Makefile:235-244), built with mongoose.h's defaults
+# instead of that Makefile's test defines (:3, :15-16).
+# Not ported: a TLS backend (MG_TLS defaults to MG_TLS_NONE,
+# mongoose.h:2778-2782); IPv6 and SSI (MG_ENABLE_IPV6 and MG_ENABLE_SSI
+# default to 0, :1196-1202) and the other MG_ENABLE_* and mongoose_config.h
+# settings, which shape both the library and mongoose.h; the shared library
+# that Makefile also builds (:236-238).
+[target.mongoose]
+type = "library"
+sources = ["mongoose.c"]
+include-dirs = ["."]
+links = "mongoose"
+
+# glibc declares clock_gettime and its CLOCK_* ids (mongoose.c:30410-30419)
+# under the GNU dialect upstream's build uses; Cabin's strict -std=c11 does
+# not.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# Upstream's MinGW build links ws2_32 (test/Makefile:226); cl also takes it
+# from mongoose.h's #pragma comment (:882-885).
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
