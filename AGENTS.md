@@ -107,22 +107,25 @@ summaries, lists of settings or ports, or script source into prose.
 
 ## Workflows
 
-- In `publish.yml`, only the `publish` job and the curl-only `exchange-check` probe request
-  `id-token: write`.  The `publish` job runs only the `cabin` the credential-free `build` job
-  installed and `.github/scripts/` from its own checkout.  It neither builds nor runs anything of a
-  port: `cabin publish --verified` uploads only what the `prepare` job verified in the same run
-  from the same commit, by the record it checks against what it stages.  Only `prepare` builds
-  ports and runs their consumer tests, with no OIDC token and no permission to push, because that
-  is where a port's build script and upstream's code run.  Treat everything `prepare` could have
-  written as untrusted in the jobs after it: no cache, the artifact of `build` only by the id it
-  output, and nothing of it executed.  No job requests `contents: write`.
+- `publish.yml` keeps credentials away from port code (docs/publishing.md, "Execution
+  boundaries").  Only the `publish` job and the curl-only, checkout-free `exchange-check` probe
+  request `id-token: write`, the privileged jobs, and no job requests `contents: write`; grant
+  neither to another job, and never widen what a privileged job executes.  Only `prepare` builds
+  ports and runs their consumer tests, with no OIDC token and no write permission.  No job after
+  it restores a cache or executes anything `prepare` could have written, and `publish` takes the
+  artifact of `build` only by the id it output.  `publish` installs no toolchain or dependency and
+  runs only `.github/scripts/` at `github.workflow_sha`, checked out with
+  `persist-credentials: false`, and the `cabin` the credential-free `build` job installed:
+  `cabin publish --verified` uploads only what `prepare` verified in the same run from the same
+  commit.
 - Every upload requires the `PORTS_PUBLISH_ENABLED` variable to be exactly `true`, checked by
   `gate` and again by `publish` right before uploading; a push run also needs
   `PORTS_AUTO_PUBLISH`.  Setting either, dispatching an upload, and rerunning a publish run are
   operator decisions, never part of routine work.  A `new` run passes `--skip-existing` and never
   `--new-revision`: a correction to an uploaded version ships only through an `all` dispatch.
   While both are `true`, a merged port publishes on its push, so a version that must not be
-  distributed never enters the catalog.
+  distributed never enters the catalog.  Change the modes, `new`'s `--skip-existing`, the
+  freshness check, or packaging revisions only as a reviewed policy change.
 - `ci.yml` runs on `pull_request`, `merge_group`, and a daily `schedule` on `main`, and restores no
   Actions cache: any job on `main` that runs port code could write one.  Its `required` job is the
   only required check and must fail unless every job it gates succeeded: every gated job is a job of
@@ -143,8 +146,7 @@ summaries, lists of settings or ports, or script source into prose.
   single-purpose scripts under
   `.github/scripts/`.  A script reads a port's identity and dependencies from the pinned `cabin`
   (`port-table.sh`), never from a manifest it parses itself.  Before adding workflow logic, extend
-  the script that already owns the responsibility; what any Cabin user would need belongs in
-  Cabin.
+  the script that already owns the responsibility.
 - Keep each `run:` step to one or a few plain commands; do not add or grow inline control flow,
   `&&`/`||`, pipelines, command substitution, or heredocs.  An inline script is allowed only where
   extracting it would weaken a credential boundary, obscure what a privileged job executes, or
@@ -157,14 +159,6 @@ summaries, lists of settings or ports, or script source into prose.
   pass `shellcheck` and `shfmt -i 2`, and never turn a failure into success (no `|| true`, no
   `$(...)` whose exit status is lost).  Validate a change to one by running it as its workflow
   step does, against a temporary repository, a local `file://` remote, or a fake `gh`.
-- A privileged job is one with `id-token: write` or `contents: write`.  Grant neither to another
-  job, and never widen what a privileged job executes.  A repository script it runs comes only
-  from `.github/scripts/` at `github.workflow_sha`, checked out with `persist-credentials: false`.
-  Privileged jobs install no toolchain or dependency and never run port code or build scripts; of
-  them, only `publish` runs the `build` job's `cabin`.  `exchange-check` stays curl-only with no
-  checkout.
-- Preserve the publication semantics: the modes, `new`'s `--skip-existing`, the freshness check,
-  and packaging revisions; change them only as a reviewed policy change.
 
 ## Checks and pull requests
 
