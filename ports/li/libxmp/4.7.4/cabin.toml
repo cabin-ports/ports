@@ -18,7 +18,9 @@ include = ["docs/COPYING", "docs/CREDITS", "include", "src"]
 # The sources of upstream's static xmp library (CMakeLists.txt:69,
 # cmake/libxmp-sources.cmake) with its default depackers and ProWizard
 # (LIBXMP_DISABLE_DEPACKERS and LIBXMP_DISABLE_PROWIZARD off).  Not ported:
-# libxmp-lite and the shared library.  The sources include their headers
+# libxmp-lite and the shared library.  Cabin has no byte-order cfg, so
+# WORDS_BIGENDIAN is never defined: big-endian targets are not supported.
+# The sources include their headers
 # relative to src/; xmp.h is the installed header.
 [target.xmp]
 type = "library"
