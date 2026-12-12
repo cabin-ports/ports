@@ -1,0 +1,109 @@
+[package.upstream]
+url = "https://github.com/memgraph/mgclient/archive/refs/tags/v1.8.0.tar.gz"
+checksum = "sha256:b5a892fd4db905acf8fb709b696e0606ea790986714f8ac0e8eda66fa973666c"
+format = "tar.gz"
+strip-prefix = "mgclient-1.8.0"
+# include/mgclient.h includes mgclient-export.h, which CMake's
+# generate_export_header writes (src/CMakeLists.txt:56-62).  Patch 0001 adds a
+# header that stands in for it for the static build, defining MGCLIENT_EXPORT,
+# the only macro the sources use, empty.
+# mgclient-value.hpp uses std::abort without including <cstdlib>, so with LLVM
+# 23's libc++ the C++ bindings fail to compile (measured: "no member named
+# 'abort' in namespace 'std'"); patch 0002 includes it.
+# Apache License 2.0 notice of mgclient_cpp/include/mgclient-value.hpp, whose
+# lines 0002 carries (the License's section 4(c), that copies retain it):
+# Copyright (c) 2016-2020 Memgraph Ltd. [https://memgraph.com]
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+patches = [
+  "patches/0001-add-the-static-build-export-header.patch",
+  "patches/0002-include-cstdlib.patch",
+]
+
+[package]
+name = "cabin-ports/mgclient"
+version = "1.8.0"
+license = "Apache-2.0"
+include = ["LICENSE", "include", "mgclient_cpp/include", "patches", "src"]
+# C11: README.md:124, CMakeLists.txt:87.
+c-standard = "c11"
+interface-c-standard = "c11"
+
+[dependencies]
+"cabin-ports/openssl" = "=4.1.0"
+
+# Requests the openssl port's own build of OpenSSL in place of the system's,
+# which that port does not offer on Windows.
+[features]
+vendored-openssl = ["cabin-ports/openssl/vendored"]
+
+# The static library of src/CMakeLists.txt.  Not ported: the shared library
+# and the Emscripten build (src/mgwasm.c).
+[target.mgclient]
+type = "library"
+sources = [
+  "src/mgallocator.c",
+  "src/mgclient.c",
+  "src/mgmessage.c",
+  "src/mgrouting.c",
+  "src/mgsession-decoder.c",
+  "src/mgsession-encoder.c",
+  "src/mgsession.c",
+  "src/mgtransport.c",
+  "src/mgvalue.c",
+]
+include-dirs = ["include"]
+defines = ["MGCLIENT_STATIC_DEFINE", "MGCLIENT_VERSION=\"1.8.0\""]
+interface-defines = ["MGCLIENT_STATIC_DEFINE"]
+links = "mgclient"
+deps = ["cabin-ports/openssl:ssl", "cabin-ports/openssl:crypto"]
+
+# The header-only C++17 bindings (CLAUDE.md:7, mgclient_cpp/CMakeLists.txt).
+[target.mgclient_cpp]
+type = "header-only"
+include-dirs = ["mgclient_cpp/include"]
+deps = [{ name = "mgclient", public = true }]
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+
+[profile]
+include-dirs = ["src"]
+
+# One socket source per system and the define that selects it
+# (CMakeLists.txt:34-66, src/CMakeLists.txt:29-35); upstream's build refuses
+# any other system, Android included.
+[target.'cfg(any(os = "macos", os = "ios"))'.sources]
+mgclient = ["src/apple/mgsocket.c"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = ["MGCLIENT_ON_APPLE"]
+
+[target.'cfg(any(os = "linux", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly"))'.sources]
+mgclient = ["src/linux/mgsocket.c"]
+
+[target.'cfg(any(os = "linux", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly"))'.profile]
+defines = ["MGCLIENT_ON_POSIX"]
+
+# Upstream builds C as gnu11 (CMake's default extensions); _DEFAULT_SOURCE
+# gives glibc's headers the same declarations under -std=c11.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+[target.'cfg(os = "windows")'.sources]
+mgclient = ["src/windows/mgsocket.c"]
+
+# Upstream also links crypt32 and gdi32 there (src/CMakeLists.txt:75), for a
+# static OpenSSL; the openssl port supplies them.
+[target.'cfg(os = "windows")'.profile]
+defines = ["MGCLIENT_ON_WINDOWS"]
+link-libs = ["ws2_32"]
