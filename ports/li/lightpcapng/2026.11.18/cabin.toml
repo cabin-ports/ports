@@ -37,9 +37,10 @@ version = "2026.11.18"
 license = "MIT"
 include = ["LICENSE", "include", "patches", "src"]
 c-standard = "c11"
-# Measured.  Upstream states none: clang -fsyntax-only -pedantic-errors on the
-# public headers passes at -std=c99 and fails at -std=c89 (// comments).
-interface-c-standard = "c99"
+# Upstream states none.  Measured: clang -fsyntax-only -pedantic-errors on the
+# public headers fails at -std=c89 (// comments) and passes at c99 on macOS;
+# c11 because glibc declares the struct timespec the header embeds only from C11.
+interface-c-standard = "c11"
 interface-cxx-standard = "c++98"
 
 # Both are on by default in upstream's CMakeLists.txt (LIGHT_USE_ZLIB,
