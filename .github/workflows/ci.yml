@@ -15,7 +15,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  PROBE_CABIN_REV: bf36690814cbf4e6a20ba77a7a83826bd89e01ff
+  PROBE_CABIN_REV: a085ece4c86a4066d8049e2cfcc92251d3d376fa
   PROBE_CARGO_PROFILE: "--debug"
 
 jobs:
