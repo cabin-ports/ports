@@ -1,0 +1,41 @@
+[package.upstream]
+# The v2.0.1 tag archive, the bytes vcpkg's ltla-powerit port pins
+# (SHA-512, REF v${VERSION}); the release has no assets.
+url = "https://github.com/LTLA/powerit/archive/refs/tags/v2.0.1.tar.gz"
+checksum = "sha256:4c8fa694bea0824e1309944fc7c18864b5dbbd8c4bf23780d376ec05e7036cca"
+format = "tar.gz"
+strip-prefix = "powerit-2.0.1"
+
+# Named after vcpkg's port and upstream's CMake package, ltla_powerit
+# (CMakeLists.txt:48-51).
+[package]
+name = "cabin-ports/ltla-powerit"
+version = "2.0.1"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# core.hpp includes aarand/aarand.hpp (:7) and defaults
+# POWERIT_CUSTOM_PARALLEL to ::subpar::parallelize (:15-18), which subpar 0.5
+# keeps only as a backward-compatibility wrapper of parallelize_range (range.hpp:235-241);
+# a later subpar needs a re-check.  Upstream's floors are aarand
+# 1.0.0 and subpar 0.2.1 (CMakeLists.txt:23-24).
+[dependencies]
+"cabin-ports/ltla-aarand" = "^1.0"
+"cabin-ports/ltla-subpar" = "^0.5"
+
+# Header-only, as upstream's CMake interface target ltla::powerit
+# (CMakeLists.txt:8-16): include/ is the include root and the headers
+# keep their powerit/ directory, so consumers write
+# `#include <powerit/powerit.hpp>`, as upstream's README does (README.md:19).
+# C++17 is upstream's interface requirement (target_compile_features
+# cxx_std_17, CMakeLists.txt:16).  powerit has no C API.
+#
+# Not ported: the tests, the docs, and the CMake package files.
+[target.ltla-powerit]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
+deps = [
+  { name = "cabin-ports/ltla-aarand", public = true },
+  { name = "cabin-ports/ltla-subpar", public = true },
+]
