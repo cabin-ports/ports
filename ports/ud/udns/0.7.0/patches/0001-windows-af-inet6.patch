@@ -1,0 +1,33 @@
+--- a/inet_XtoX.c
++++ b/inet_XtoX.c
+@@ -31,6 +31,12 @@
+ #else
+ 
+ #include <errno.h>
++
++#ifdef WINDOWS
++# define MJT_AF_INET6 23	/* AF_INET6 of winsock2.h, which this file avoids including */
++#else
++# define MJT_AF_INET6 10
++#endif
+ 
+ #ifdef TEST
+ 
+@@ -151,7 +157,7 @@
+   switch(af) {
+   /* don't use AF_*: don't mess with headers */
+   case 2:  /* AF_INET */  if (mjt_ntop4(src, dst, size)) return dst; break;
+-  case 10: /* AF_INET6 */ if (mjt_ntop6(src, dst, size)) return dst; break;
++  case MJT_AF_INET6: if (mjt_ntop6(src, dst, size)) return dst; break;
+   default: errno = EAFNOSUPPORT; return (char*)0;
+   }
+   errno = ENOSPC;
+@@ -267,7 +273,7 @@
+   switch(af) {
+   /* don't use AF_*: don't mess with headers */
+   case 2  /* AF_INET  */: return mjt_pton4(src, dst);
+-  case 10 /* AF_INET6 */: return mjt_pton6(src, dst);
++  case MJT_AF_INET6: return mjt_pton6(src, dst);
+   default: errno = EAFNOSUPPORT; return -1;
+   }
+ }
