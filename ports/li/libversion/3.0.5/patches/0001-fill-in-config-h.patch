@@ -1,0 +1,14 @@
+--- a/libversion/config.h
++++ b/libversion/config.h
+@@ -25,7 +25,7 @@
+ 
+-#define LIBVERSION_VERSION_MAJOR @libversion_VERSION_MAJOR@
+-#define LIBVERSION_VERSION_MINOR @libversion_VERSION_MINOR@
+-#define LIBVERSION_VERSION_PATCH @libversion_VERSION_PATCH@
++#define LIBVERSION_VERSION_MAJOR 3
++#define LIBVERSION_VERSION_MINOR 0
++#define LIBVERSION_VERSION_PATCH 5
+ 
+-#define LIBVERSION_VERSION "@libversion_VERSION@"
++#define LIBVERSION_VERSION "3.0.5"
+ 

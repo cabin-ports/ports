@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/repology/libversion/archive/refs/tags/3.0.5.tar.gz"
+checksum = "sha256:b2da53a5adc8189332dbdf9bddd4f7ce897bcefac3755d8bcaf2a9a620682acd"
+format = "tar.gz"
+strip-prefix = "libversion-3.0.5"
+# Patch 0001 fills in the copied config.h as CMake's configure_file does
+# (libversion/CMakeLists.txt) with the version from project(VERSION 3.0.5).
+# Patch 0002 adds export.h, which CMake's generate_export_header writes, as a
+# stand-in for the static build that defines LIBVERSION_EXPORT, the only macro
+# the sources use, empty.
+# MIT License notice of libversion/config.h.in, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright (c) 2018 Dmitry Marakasov <amdmi3@amdmi3.ru>
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+patches = [
+  "patches/0001-fill-in-config-h.patch",
+  "patches/0002-add-the-static-build-export-header.patch",
+]
+
+[[package.upstream.copy]]
+from = "libversion/config.h.in"
+to = "libversion/config.h"
+
+[package]
+name = "cabin-ports/libversion"
+version = "3.0.5"
+license = "MIT"
+include = ["COPYING", "libversion", "patches"]
+# Upstream states no standard.  C11 is the oldest Cabin can lower for MSVC;
+# the public header needs C99 (its enum has a trailing comma) and has extern "C"
+# guards for C++.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# The target is not named version: on Windows its static library would be
+# version.lib, which clashes with the SDK's (upstream names its Windows
+# library libversion for that reason).  Not ported: the shared library CMake
+# builds by default and the utils/ programs.
+[target.libversion]
+type = "library"
+sources = ["libversion/compare.c", "libversion/private/compare.c", "libversion/private/parse.c"]
+include-dirs = ["."]
+links = "version"
