@@ -1,0 +1,71 @@
+# Upstream has no releases or tags.  This is main's last commit (2026-04-27);
+# 1.0.0-dev is the version upstream declares (CHANGES.md, which
+# CMakeLists.txt:18 parses into the library's VERSION).
+[package.upstream]
+url = "https://github.com/google/marl/archive/b8406ab0a82524170ead6dd6c371b579bbc28b3e.tar.gz"
+checksum = "sha256:b926f5d2f378da9b2ef2813afae506c2e640a372e6843603705e574a9d460a74"
+format = "tar.gz"
+strip-prefix = "marl-b8406ab0a82524170ead6dd6c371b579bbc28b3e"
+
+[package]
+name = "cabin-ports/marl"
+version = "1.0.0-dev"
+license = "Apache-2.0"
+
+# Upstream's static marl target (CMakeLists.txt).  Upstream states C++11
+# (CMakeLists.txt:20-21, README.md:3); c++14 is the oldest standard cl
+# accepts.  Upstream states no C standard; c11 builds the osfiber C sources
+# (measured).  Not ported: upstream's options, all off by default
+# (CMakeLists.txt:48-61): the shared build, the ucontext fibers, pthread
+# thread-local storage, MARL_DEBUG_ENABLED and the sanitizer builds.  Not
+# reproduced, since Cabin drops a dependency's raw compiler flags:
+# -fvisibility=hidden (CMakeLists.txt:273-276), so a shared object linking
+# this archive also exports marl's internal symbols.
+[target.marl]
+type = "library"
+sources = [
+  "src/debug.cpp",
+  "src/memory.cpp",
+  "src/scheduler.cpp",
+  "src/thread.cpp",
+  "src/trace.cpp",
+]
+include-dirs = ["include"]
+c-standard = "c11"
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "none"
+links = "marl"
+
+# Upstream's `if(NOT MSVC)` list: the fiber back ends, each built only for
+# its own architecture's macros.  MSVC uses Windows fibers
+# (src/osfiber_windows.h).
+[target.'cfg(not(env = "msvc"))'.sources]
+marl = [
+  "src/osfiber_aarch64.c",
+  "src/osfiber_arm.c",
+  "src/osfiber_asm_aarch64.S",
+  "src/osfiber_asm_arm.S",
+  "src/osfiber_asm_loongarch64.S",
+  "src/osfiber_asm_mips64.S",
+  "src/osfiber_asm_ppc64.S",
+  "src/osfiber_asm_rv64.S",
+  "src/osfiber_asm_x64.S",
+  "src/osfiber_asm_x86.S",
+  "src/osfiber_loongarch64.c",
+  "src/osfiber_mips64.c",
+  "src/osfiber_ppc64.c",
+  "src/osfiber_rv64.c",
+  "src/osfiber_x64.c",
+  "src/osfiber_x86.c",
+  "src/osfiber_emscripten.cpp",
+]
+
+# Upstream links Threads::Threads publicly (CMakeLists.txt:286); Android's
+# libc holds pthreads and the NDK has no libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# Upstream links libatomic for RISC-V (CMakeLists.txt:249-250).
+[target.'cfg(arch = "riscv64")'.profile]
+link-libs = ["atomic"]
