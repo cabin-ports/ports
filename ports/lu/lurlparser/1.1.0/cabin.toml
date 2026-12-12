@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/corporateshark/LUrlParser/archive/refs/tags/release-1.1.tar.gz"
+checksum = "sha256:f697bf9151c78b5e54682ff8f1ff759b15c3cbe73b179576a921b526cdf9ff22"
+format = "tar.gz"
+strip-prefix = "LUrlParser-release-1.1"
+
+# The sources declare no version; the release-1.1 tag is two components, so 1.1.0.
+[package]
+name = "cabin-ports/lurlparser"
+version = "1.1.0"
+license = "MIT"
+include = ["License.txt", "LUrlParser.h", "LUrlParser.cpp"]
+
+# Not ported: Example.cpp and test/, which are samples; upstream's CMakeLists.txt builds
+# only the Example executable.
+[target.lurlparser]
+type = "library"
+sources = ["LUrlParser.cpp"]
+include-dirs = ["."]
+# C++11 (CMakeLists.txt, test/makefile); Cabin has no c++11 for cl, so the library builds as C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "lurlparser"
