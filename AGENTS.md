@@ -114,18 +114,14 @@ summaries, lists of settings or ports, or script source into prose.
   from the same commit, by the record it checks against what it stages.  Only `prepare` builds
   ports and runs their consumer tests, with no OIDC token and no permission to push, because that
   is where a port's build script and upstream's code run.  Treat everything `prepare` could have
-  written as untrusted in the jobs
-  after it: no cache, the artifacts of `build` and `publish` only by the id each job output, and
-  nothing of it executed.  Only the `lock` and `record` jobs request `contents: write`; they run
-  only `.github/scripts/receipts.sh` (`git`, `gh`, and `jq`), checked out sparsely at the
-  workflow's own commit, and push only the receipts branch.
+  written as untrusted in the jobs after it: no cache, the artifact of `build` only by the id it
+  output, and nothing of it executed.  No job requests `contents: write`.
 - Every upload requires the `PORTS_PUBLISH_ENABLED` variable to be exactly `true`, checked by
-  `gate` and again by `publish` right before uploading; the schedule also needs
-  `PORTS_AUTO_PUBLISH`.  Setting either, initializing or editing the receipts log, and
-  dispatching an upload are operator decisions, never part of routine work, and so are deleting
-  the receipts log's lock and retrying a failed upload.  A `new` run never passes
+  `gate` and again by `publish` right before uploading; a push run also needs
+  `PORTS_AUTO_PUBLISH`.  Setting either, dispatching an upload, and rerunning a publish run are
+  operator decisions, never part of routine work.  A `new` run passes `--skip-existing` and never
   `--new-revision`: a correction to an uploaded version ships only through an `all` dispatch.
-  While both are `true`, a merged port publishes on the next run, so a version that must not be
+  While both are `true`, a merged port publishes on its push, so a version that must not be
   distributed never enters the catalog.
 - `ci.yml` runs on `pull_request`, `merge_group`, and a daily `schedule` on `main`, and restores no
   Actions cache: any job on `main` that runs port code could write one.  Its `required` job is the
@@ -142,9 +138,9 @@ summaries, lists of settings or ports, or script source into prose.
 
 - Workflows are declarative orchestration: triggers, `needs`, permissions, concurrency, runners,
   `uses:` steps, artifacts, environment wiring, and `if:` expressions.  Prefer a native Actions
-  feature or an established action to a script.  Keep publication policy, receipts and lock
-  state, and substantial data processing out of YAML: selection, eligibility, receipts
-  parsing, and Git and GitHub glue belong in small single-purpose scripts under
+  feature or an established action to a script.  Keep publication policy and substantial data
+  processing out of YAML: selection, eligibility, and Git and GitHub glue belong in small
+  single-purpose scripts under
   `.github/scripts/`.  A script reads a port's identity and dependencies from the pinned `cabin`
   (`port-table.sh`), never from a manifest it parses itself.  Before adding workflow logic, extend
   the script that already owns the responsibility; what any Cabin user would need belongs in
@@ -163,13 +159,12 @@ summaries, lists of settings or ports, or script source into prose.
   step does, against a temporary repository, a local `file://` remote, or a fake `gh`.
 - A privileged job is one with `id-token: write` or `contents: write`.  Grant neither to another
   job, and never widen what a privileged job executes.  A repository script it runs comes only
-  from `.github/scripts/` at `github.workflow_sha`, checked out with `persist-credentials: false`,
-  and in `lock` and `record` only from a sparse checkout of that directory.  Privileged jobs
-  install no toolchain or dependency and never run port code or build scripts; of them, only
-  `publish` runs the `build` job's `cabin`.  `exchange-check` stays curl-only with no checkout.
-- Preserve the receipts protocol and publication semantics: only fast-forward pushes to the
-  receipts branch, the `lock` file naming run and attempt, `record`'s release rules, the modes,
-  `retry-failed`, and packaging revisions; change them only as a reviewed policy change.
+  from `.github/scripts/` at `github.workflow_sha`, checked out with `persist-credentials: false`.
+  Privileged jobs install no toolchain or dependency and never run port code or build scripts; of
+  them, only `publish` runs the `build` job's `cabin`.  `exchange-check` stays curl-only with no
+  checkout.
+- Preserve the publication semantics: the modes, `new`'s `--skip-existing`, the freshness check,
+  and packaging revisions; change them only as a reviewed policy change.
 
 ## Checks and pull requests
 

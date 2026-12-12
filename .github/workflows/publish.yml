@@ -1,32 +1,29 @@
 name: Publish
 
-# Publishes ports/ as `cabin-ports/*` registry packages (docs/publishing.md,
-# "Publishing"). Only main publishes, only while the PORTS_PUBLISH_ENABLED
-# repository variable is exactly `true`: a manual dispatch, or the
-# schedule once PORTS_AUTO_PUBLISH is exactly `true` too.
+# Publishes ports/ as `cabin-ports/*` registry packages (docs/publishing.md).
+# Only main publishes, only while the PORTS_PUBLISH_ENABLED repository
+# variable is exactly `true`: a manual dispatch, or a push that changes
+# ports/ once PORTS_AUTO_PUBLISH is exactly `true` too.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "all: every port, changed bytes as packaging revisions. new: only versions without an upload receipt, never a revision. plan: preview new, uploading nothing"
+        description: "all: every port, changed bytes as packaging revisions. new: every version the registry does not hold, never a revision"
         type: choice
         options:
           - all
           - new
-          - plan
         default: all
-      retry-failed:
-        description: "new and plan: also retry versions whose upload failed and may have landed; check the registry's admin listings first"
-        type: boolean
-        default: false
       exchange-check:
         description: "Exchange and immediately revoke a trusted-publishing token; publish nothing"
         type: boolean
         default: false
-  # Automatic first publication (docs/publishing.md, "Automatic publishing"),
-  # off the hour, when GitHub's scheduler is least loaded.
-  schedule:
-    - cron: "17,47 * * * *"
+  # Automatic first publication (docs/publishing.md, "Automatic publishing").
+  push:
+    branches:
+      - main
+    paths:
+      - "ports/**"
 
 permissions:
   contents: read
@@ -40,28 +37,25 @@ defaults:
 env:
   CARGO_TERM_COLOR: always
   REGISTRY: https://registry.cabinpkg.com
-  # The registry's receipts log is `receipts.jsonl` on this branch.
-  RECEIPTS_BRANCH: publish-receipts
 
 # Every job runs on the image CI checks the ports on (`ci.yml`):
 # `prepare` and `publish` run the cabin `build` built there.
 jobs:
-  # Resolves the mode, requires CI for `new`, and finds the receipts log
-  # before anything is built. A scheduled run starts no job at all
-  # unless PORTS_AUTO_PUBLISH is `true`; expressions compare
-  # case-insensitively, so the step insists on the exact bytes.
+  # Resolves the mode and requires CI for `new` before anything is
+  # built. A push starts no job at all unless PORTS_AUTO_PUBLISH is
+  # `true`; expressions compare case-insensitively, so the step insists
+  # on the exact bytes.
   gate:
     if: >-
       github.repository == 'cabin-ports/ports' && github.ref == 'refs/heads/main' &&
       !inputs.exchange-check && (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'schedule' && vars.PORTS_AUTO_PUBLISH == 'true'))
+      (github.event_name == 'push' && vars.PORTS_AUTO_PUBLISH == 'true'))
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       checks: read
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
-      receipts: ${{ steps.probe.outputs.receipts }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -81,31 +75,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/require-ci.sh
 
-      # A missing or unreadable log fails the run; it never reads as
-      # "nothing uploaded".
-      - id: probe
-        name: Find the receipts log
-        if: steps.mode.outputs.mode != 'off'
-        env:
-          MODE: ${{ steps.mode.outputs.mode }}
-        run: .github/scripts/receipts.sh probe
-
   # Builds the pinned cabin in a job without the OIDC permission, so no
-  # Rust build script runs beside the publish job's token. A `new` or
-  # `plan` run then lists what `new` would upload, and with nothing to
-  # upload stops here, before taking the lock.
+  # Rust build script runs beside the publish job's token, and lists
+  # what the run uploads; with nothing to upload the run stops here.
   build:
     needs: gate
     if: needs.gate.outputs.mode != 'off'
     runs-on: ubuntu-24.04
     outputs:
       cabin-rev: ${{ steps.rev.outputs.cabin-rev }}
-      work: ${{ steps.pending.outputs.work }}
+      work: ${{ steps.select.outputs.work }}
       tools: ${{ steps.tools.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          # A push's selection compares its commit with the push's base.
+          fetch-depth: 0
       - id: rev
         name: Read the pinned Cabin commit
         run: .github/scripts/cabin-rev.sh
@@ -119,70 +105,31 @@ jobs:
         env:
           CABIN_REV: ${{ steps.rev.outputs.cabin-rev }}
         run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/tools"
-      - name: Read the receipts log
-        if: needs.gate.outputs.mode == 'new' || needs.gate.outputs.mode == 'plan'
-        run: .github/scripts/receipts.sh read "$RUNNER_TEMP/receipts.jsonl"
       - name: List the ports
-        if: needs.gate.outputs.mode == 'new' || needs.gate.outputs.mode == 'plan'
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/tools/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      - id: pending
-        name: List the versions to upload
-        if: needs.gate.outputs.mode == 'new' || needs.gate.outputs.mode == 'plan'
+      # A push uploads the versions it changed; a dispatch, every port.
+      # The list travels with the tools, so `publish` takes it by id too.
+      - id: select
+        name: Select the versions to upload
         env:
-          MODE: ${{ needs.gate.outputs.mode }}
-          PORTS_RETRY_FAILED: ${{ inputs.retry-failed }}
-        run: .github/scripts/pending-ports.sh "$RUNNER_TEMP/ports.jsonl" "$MODE" "$RUNNER_TEMP/receipts.jsonl"
+          PORTS_CHANGED_SINCE: ${{ github.event.before }}
+        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" publish >"$RUNNER_TEMP/tools/bin/selected"
       - id: tools
+        if: steps.select.outputs.work == 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: publish-tools
           path: ${{ runner.temp }}/tools/bin/
           retention-days: 1
 
-  # Every run that may upload, with a receipts log to add to, holds the
-  # log's lock (docs/publishing.md, "The lock"). It runs only
-  # .github/scripts/ from its own commit (git and gh), so it may push that
-  # branch.
-  lock:
-    needs: [gate, build]
-    if: >-
-      needs.gate.outputs.mode == 'all' ||
-      (needs.gate.outputs.mode == 'new' && needs.build.outputs.work == 'true')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      actions: read
-    outputs:
-      go: ${{ steps.lock.outputs.go }}
-      locked: ${{ steps.lock.outputs.locked }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          persist-credentials: false
-          sparse-checkout: .github/scripts/
-          sparse-checkout-cone-mode: false
-      - id: lock
-        name: Take the receipts log's lock
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RECEIPTS: ${{ needs.gate.outputs.receipts }}
-        run: .github/scripts/receipts.sh acquire
-
   # The only job that builds ports and runs their consumer tests, so it
   # holds no OIDC token and may push nothing: `cabin publish --dry-run`
   # verifies what the run would upload, against the registry it would
-  # upload to, and records it for `publish`. Under the lock, like
-  # `publish`, so both read the same receipts log; a `plan` run takes
-  # no lock.
+  # upload to, and records it for `publish`.
   prepare:
-    needs: [gate, build, lock]
-    if: >-
-      !failure() && !cancelled() && (needs.lock.outputs.go == 'true' ||
-      (needs.gate.outputs.mode == 'plan' && needs.build.outputs.work == 'true'))
+    needs: build
+    if: needs.build.outputs.work == 'true'
     runs-on: ubuntu-24.04
-    outputs:
-      work: ${{ steps.pending.outputs.work }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -206,25 +153,11 @@ jobs:
         with:
           mpi: openmpi
 
-      - name: Read the receipts log
-        if: needs.gate.outputs.mode != 'all'
-        run: .github/scripts/receipts.sh read "$RUNNER_TEMP/receipts.jsonl"
-      - name: List the ports
-        run: .github/scripts/port-table.sh "$RUNNER_TEMP/tools/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      # Another run may have uploaded them since `build` listed them.
-      - id: pending
-        name: List the versions to upload
-        env:
-          MODE: ${{ needs.gate.outputs.mode }}
-          PORTS_RETRY_FAILED: ${{ inputs.retry-failed }}
-        run: .github/scripts/pending-ports.sh "$RUNNER_TEMP/ports.jsonl" "$MODE" "$RUNNER_TEMP/receipts.jsonl" >"$RUNNER_TEMP/pending"
       - name: Verify them
-        if: steps.pending.outputs.work == 'true'
         env:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/pending" -Z remote-registry --index-url "$REGISTRY"
-      - if: steps.pending.outputs.work == 'true'
-        uses: actions/upload-artifact@v7.0.2
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/tools/selected" -Z remote-registry --index-url "$REGISTRY"
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: record
           path: ${{ runner.temp }}/record.json
@@ -236,8 +169,8 @@ jobs:
   # registry independently: wait for such a deploy with Cabin's own
   # guard, from the pinned commit.
   await-deploy:
-    needs: [build, lock]
-    if: needs.lock.outputs.go == 'true'
+    needs: build
+    if: needs.build.outputs.work == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -262,19 +195,15 @@ jobs:
   # stages this commit again and uploads a version only as `prepare`
   # verified it in this run.
   publish:
-    needs: [gate, lock, build, prepare, await-deploy]
-    if: needs.prepare.outputs.work == 'true'
+    needs: [build, prepare, await-deploy]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       # `cabin publish` exchanges the run's OIDC token for its
       # short-lived registry token; no stored secret exists.
       id-token: write
-    outputs:
-      attempt: ${{ steps.attempt.outputs.attempt }}
-      receipts: ${{ steps.receipts.outputs.artifact-id }}
-    # Serializes every upload of this repository - manual or
-    # scheduled, either mode - queueing rather than cancelling pending
+    # Serializes every upload of this repository - dispatched or
+    # pushed, either mode - queueing rather than cancelling pending
     # ones. The registry's trusted-publishing binding admits exactly one
     # repository, so no other repository publishes.
     concurrency:
@@ -289,7 +218,8 @@ jobs:
       # record is only read, by its fixed name into a directory of its
       # own: an id would be `prepare`'s to give. The client prints no
       # text of it and uploads nothing it does not vouch for. The cabin
-      # binary comes by id: another artifact can take a name, never an id.
+      # binary and the list come by id: another artifact can take a
+      # name, never an id.
       - uses: actions/download-artifact@v8.0.2
         with:
           name: record
@@ -298,25 +228,9 @@ jobs:
         with:
           artifact-ids: ${{ needs.build.outputs.tools }}
           path: ${{ runner.temp }}/tools
-      # One receipts file per attempt, existing even when nothing
-      # uploads: `record` releases the lock only on this job's success
-      # in the lock's attempt and on finding that attempt's file.
-      - id: attempt
-        run: |
-          chmod +x "$RUNNER_TEMP/tools/cabin"
-          : > "$RUNNER_TEMP/receipts-$GITHUB_RUN_ATTEMPT.jsonl"
-          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      # A rerun of this job reuses the lock job's outputs, so the lock
-      # itself must name this very attempt: a rerun never uploads under
-      # an earlier attempt's lock, which may already be released. Only
-      # an `all` run that found no receipts log, and still finds none,
-      # uploads without it.
-      - name: Check that this attempt holds the receipts log's lock
-        env:
-          RECEIPTS: ${{ needs.gate.outputs.receipts }}
-        run: .github/scripts/receipts.sh held "$RUNNER_TEMP/receipts.jsonl"
+      - run: chmod +x "$RUNNER_TEMP/tools/cabin"
       # Rereads both variables as of this job's start: turning either off
-      # before then stops a scheduled run here; only PORTS_PUBLISH_ENABLED
+      # before then stops a push run here; only PORTS_PUBLISH_ENABLED
       # fails a dispatch.
       - id: mode
         name: Recheck the mode
@@ -325,79 +239,23 @@ jobs:
           PUBLISH: ${{ vars.PORTS_PUBLISH_ENABLED }}
           INPUT: ${{ inputs.mode }}
         run: .github/scripts/publish-mode.sh
-      # Under the lock, so the log `held` wrote holds every earlier run's
-      # receipts, and the list is the one `prepare` verified.
-      - name: List the ports
-        if: steps.mode.outputs.mode != 'off'
-        run: .github/scripts/port-table.sh "$RUNNER_TEMP/tools/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      - name: List the versions to upload
-        if: steps.mode.outputs.mode != 'off'
-        env:
-          MODE: ${{ steps.mode.outputs.mode }}
-          PORTS_RETRY_FAILED: ${{ inputs.retry-failed }}
-        run: .github/scripts/pending-ports.sh "$RUNNER_TEMP/ports.jsonl" "$MODE" "$RUNNER_TEMP/receipts.jsonl" >"$RUNNER_TEMP/pending"
       # A stale `all` run would publish an intermediate state of a
       # version as an otherwise unnecessary packaging revision, and a
-      # stale `new` run a version main has since changed. A commit
-      # landing during the upload itself is not detected; the next run
-      # supersedes what this one published.
+      # stale `new` run a version main has since changed.
       - id: fresh
         name: Check that main has not moved under them
         if: steps.mode.outputs.mode != 'off'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
-        run: .github/scripts/fresh-ports.sh "$MODE" "$RUNNER_TEMP/pending"
+        run: .github/scripts/fresh-ports.sh "$MODE" "$RUNNER_TEMP/tools/selected" >"$RUNNER_TEMP/fresh"
+      # One invocation for the whole list: the client renews its token
+      # when the list outlasts it, and `--skip-existing` makes a rerun
+      # after a failure upload only what the registry lacks.
       - name: Publish to registry.cabinpkg.com
         if: steps.fresh.outputs.go == 'true'
         env:
-          NEW_REVISION: ${{ steps.mode.outputs.mode == 'all' }}
-        run: .github/scripts/upload-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/record/record.json" "$RUNNER_TEMP/receipts-$GITHUB_RUN_ATTEMPT.jsonl" "$RUNNER_TEMP/pending"
-      # Whatever happened above: the receipts of uploads before a
-      # failure or a cancellation must reach the log too.
-      - id: receipts
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: receipts-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/receipts-${{ github.run_attempt }}.jsonl
-          if-no-files-found: error
-          retention-days: 30
-
-  # Appends the receipts of the attempt holding the lock to the log and
-  # releases it under the rules of docs/publishing.md, "The lock". No OIDC
-  # and no port code - only .github/scripts/ from its own commit (git and
-  # jq) - so it may push the receipts branch. After a failed push, rerun
-  # this job alone; the artifacts last 30 days.
-  record:
-    needs: [lock, build, publish]
-    if: always() && needs.lock.outputs.locked == 'true'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          persist-credentials: false
-          sparse-checkout: .github/scripts/
-          sparse-checkout-cone-mode: false
-      # By id, so only what the `publish` job itself uploaded is recorded.
-      # A rerun `publish` job replaces the id: rerun this job alone.
-      - id: download
-        if: needs.publish.outputs.receipts != ''
-        continue-on-error: true
-        uses: actions/download-artifact@v8.0.2
-        with:
-          artifact-ids: ${{ needs.publish.outputs.receipts }}
-          path: ${{ runner.temp }}/receipts
-      - name: Record the receipts and release the lock
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PUBLISH: ${{ needs.publish.result }}
-          PUBLISHED_IN: ${{ needs.publish.outputs.attempt }}
-          DOWNLOAD: ${{ steps.download.outcome }}
-          CABIN_REV: ${{ needs.build.outputs.cabin-rev }}
-        run: .github/scripts/receipts.sh record "$RUNNER_TEMP/receipts"
+          ONLY: ${{ steps.mode.outputs.mode == 'all' && '--new-revision' || '--skip-existing' }}
+        run: '"$RUNNER_TEMP/tools/cabin" -Z remote-registry publish --verified "$RUNNER_TEMP/record/record.json" --manifest-path-file "$RUNNER_TEMP/fresh" --index-url "$REGISTRY" --retry-rate-limits "$ONLY"'
 
   exchange-check:
     # Dispatch-only probe of the registered binding end to end (config
