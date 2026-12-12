@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/libversion/export.h
+@@ -0,0 +1,6 @@
++#ifndef LIBVERSION_EXPORT_H
++#define LIBVERSION_EXPORT_H
++
++#define LIBVERSION_EXPORT
++
++#endif
