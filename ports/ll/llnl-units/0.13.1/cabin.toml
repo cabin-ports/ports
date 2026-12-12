@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/LLNL/units/archive/refs/tags/v0.13.1.tar.gz"
+checksum = "sha256:e6a19f84a139ec6a06458d68778cc4e491a6e07428c8ac57faadcd3d6f81d50e"
+format = "tar.gz"
+strip-prefix = "units-0.13.1"
+
+[package]
+name = "cabin-ports/llnl-units"
+version = "0.13.1"
+license = "BSD-3-Clause"
+include = ["LICENSE", "NOTICE", "units"]
+
+# The static library upstream's CMake builds by default.  Not ported: the
+# header-only target, the Python bindings, the webserver and the units_convert
+# command-line tool.  Headers install as units/*.hpp, so the
+# include root is the package root.
+[target.units]
+type = "library"
+sources = [
+  "units/units.cpp",
+  "units/commodities.cpp",
+  "units/x12_conv.cpp",
+  "units/r20_conv.cpp",
+]
+include-dirs = ["."]
+# Upstream's default standard (CMakeLists.txt) and its stated minimum (README.md).
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "units"
