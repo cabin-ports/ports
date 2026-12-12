@@ -1,0 +1,32 @@
+[package.upstream]
+url = "https://github.com/mbits-libs/libmstch/archive/refs/tags/v1.0.4.tar.gz"
+checksum = "sha256:ee3052b9c2321b46fffabb5db5d5659e5f963070cdfd0004701b515867ed6857"
+format = "tar.gz"
+strip-prefix = "libmstch-1.0.4"
+
+[package]
+name = "cabin-ports/mbits-mstch"
+version = "1.0.4"
+# MIT: LICENSE.
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+cxx-standard = "c++17"
+
+# The static library of src/CMakeLists.txt.  Upstream also puts src on its
+# consumers' include path (CMAKE_INCLUDE_CURRENT_DIR_IN_INTERFACE, CMakeLists.txt:9).
+# Not ported: the unit tests, benchmark and installer (WITH_UNIT_TESTS, WITH_BENCHMARK).
+[target.mstch]
+type = "library"
+sources = [
+  "src/mstch.cpp",
+  "src/render_context.cpp",
+  "src/state/in_section.cpp",
+  "src/state/outside_section.cpp",
+  "src/template_type.cpp",
+  "src/token.cpp",
+  "src/utils.cpp",
+]
+include-dirs = ["include", "src"]
+# CMakeLists.txt:11-15 builds with -std=c++17 (/std:c++latest on MSVC).
+interface-cxx-standard = "c++17"
+links = "mstch"
