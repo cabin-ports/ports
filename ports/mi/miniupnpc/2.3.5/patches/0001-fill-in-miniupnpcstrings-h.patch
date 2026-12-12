@@ -1,0 +1,35 @@
+--- a/src/miniupnpcstrings.h
++++ b/src/miniupnpcstrings.h
+@@ -1,8 +1,30 @@
+ #ifndef MINIUPNPCSTRINGS_H_INCLUDED
+ #define MINIUPNPCSTRINGS_H_INCLUDED
+ 
+-#define OS_STRING "${CMAKE_SYSTEM_NAME}"
+-#define MINIUPNPC_VERSION_STRING "${PROJECT_VERSION}"
++#if defined(_WIN32)
++#define OS_STRING "Windows"
++#elif defined(__APPLE__)
++#define OS_STRING "Darwin"
++#elif defined(__ANDROID__)
++#define OS_STRING "Android"
++#elif defined(__linux__)
++#define OS_STRING "Linux"
++#elif defined(__FreeBSD__)
++#define OS_STRING "FreeBSD"
++#elif defined(__NetBSD__)
++#define OS_STRING "NetBSD"
++#elif defined(__OpenBSD__)
++#define OS_STRING "OpenBSD"
++#elif defined(__DragonFly__)
++#define OS_STRING "DragonFly"
++#elif defined(__sun)
++#define OS_STRING "SunOS"
++#elif defined(__HAIKU__)
++#define OS_STRING "Haiku"
++#else
++#define OS_STRING "Unknown"
++#endif
++#define MINIUPNPC_VERSION_STRING "2.3.5"
+ 
+ #if 0
+ /* according to "UPnP Device Architecture 1.0" */
