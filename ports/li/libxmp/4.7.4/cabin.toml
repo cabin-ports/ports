@@ -18,9 +18,7 @@ include = ["docs/COPYING", "docs/CREDITS", "include", "src"]
 # The sources of upstream's static xmp library (CMakeLists.txt:69,
 # cmake/libxmp-sources.cmake) with its default depackers and ProWizard
 # (LIBXMP_DISABLE_DEPACKERS and LIBXMP_DISABLE_PROWIZARD off).  Not ported:
-# libxmp-lite and the shared library.  Big-endian targets are
-# not supported: Cabin has no endianness predicate to define WORDS_BIGENDIAN
-# (cmake/libxmp-checks.cmake:124).  The sources include their headers
+# libxmp-lite and the shared library.  The sources include their headers
 # relative to src/; xmp.h is the installed header.
 [target.xmp]
 type = "library"
@@ -210,8 +208,7 @@ include-dirs = ["include"]
 # upstream defines for the library and its users (CMakeLists.txt:81).
 defines = ["HAVE_POWF", "LIBXMP_STATIC"]
 interface-defines = ["LIBXMP_STATIC"]
-# Upstream builds C90 (CMakeLists.txt:72); lhasa uses // comments, and
-# c11 is the lowest standard Cabin's MSVC accepts.
+# Upstream builds C90 (CMakeLists.txt:72); lhasa uses // comments.
 c-standard = "c11"
 interface-c-standard = "c89"
 interface-cxx-standard = "c++98"
