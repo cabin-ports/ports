@@ -1,0 +1,83 @@
+[package.upstream]
+url = "https://github.com/litespeedtech/ls-qpack/archive/refs/tags/v2.7.1.tar.gz"
+checksum = "sha256:6b3af828c031b25e6447d8484d011ae55a9ccf4ea75f175a93a458fe9ea72ca0"
+format = "tar.gz"
+strip-prefix = "ls-qpack-2.7.1"
+# Windows has no <sys/queue.h>, which lsqpack.h includes; upstream's CMake
+# puts wincompat/ on the public include path there (CMakeLists.txt:50-55),
+# and a target's include-dirs cannot depend on the platform, so patch 0001
+# makes lsqpack.h include wincompat/sys/queue.h by its path on Windows.
+# lsqpack.h declares ssize_t only for MSVC, so patch 0002 includes
+# <sys/types.h> elsewhere (measured: check-linux, unknown type name 'ssize_t').
+# MIT License notice of lsqpack.h, whose lines the patches carry (the
+# License's condition that copies include it):
+# Copyright (c) 2018 - 2026 LiteSpeed Technologies Inc
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = [
+  "patches/0001-include-wincompat-queue-h-on-windows.patch",
+  "patches/0002-include-sys-types-h-for-ssize-t.patch",
+]
+
+[package]
+name = "cabin-ports/ls-qpack"
+version = "2.7.1"
+# MIT: LICENSE and the lsqpack.c and lsqpack.h headers.  BSD-3-Clause:
+# wincompat/sys/queue.h, which Windows builds compile.
+license = "MIT AND BSD-3-Clause"
+include = [
+  "LICENSE",
+  "huff-tables.h",
+  "lsqpack.c",
+  "lsqpack.h",
+  "lsxpack_header.h",
+  "patches",
+  "wincompat",
+]
+# Upstream states C99 (README.md:41); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# Upstream states no C++ standard; c++98 is measured (clang++ and g++ with
+# both public headers, include directory passed as -isystem).
+interface-cxx-standard = "c++98"
+
+[dependencies]
+"cabin-ports/xxhash" = "=0.8.3"
+
+# The library CMakeLists.txt:24-33 builds.  It takes cabin-ports/xxhash
+# through upstream's LSQPACK_XXH=OFF option (:39-48): the bundled
+# deps/xxhash defines the same unprefixed XXH* symbols as cabin-ports/xxhash.
+# Not ported: the tools in bin/ and the tests.
+[target.ls-qpack]
+type = "library"
+sources = ["lsqpack.c"]
+include-dirs = ["."]
+links = "ls-qpack"
+deps = ["cabin-ports/xxhash"]
+
+# lsqpack.c:38 includes <sys/queue.h> as well.
+[target.'cfg(os = "windows")'.profile]
+include-dirs = ["wincompat"]
+
+# Upstream links libm into what links the library everywhere but Windows
+# (bin/CMakeLists.txt:13-18, test/CMakeLists.txt:8-13); lsqpack.c calls
+# round().
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
