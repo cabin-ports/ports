@@ -1,0 +1,84 @@
+[package.upstream]
+# GitLab generates this tag archive on request, so its bytes could change;
+# the checksum, whose archive vcpkg pins by SHA-512 too, would catch that.
+url = "https://gitlab.com/lv2/lilv/-/archive/v0.28.0/lilv-v0.28.0.tar.gz"
+checksum = "sha256:006065dcb59ccaad5463e6bb4598160e41dd6474a959838e74820f60a849bfdb"
+format = "tar.gz"
+strip-prefix = "lilv-v0.28.0"
+
+[package]
+name = "cabin-ports/lilv"
+version = "0.28.0"
+license = "ISC"
+# Licence: ISC (COPYING), under which every published file is available;
+# LICENSES/ also holds the other texts REUSE cites.
+include = [".reuse", "AUTHORS", "COPYING", "LICENSES", "include", "src"]
+# Upstream builds C99 (meson.build:10); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+# The header-only lilvmm.hpp needs C++11 (nullptr, noexcept, move
+# constructors).
+interface-cxx-standard = "c++11"
+
+[dependencies]
+"cabin-ports/lv2" = "=1.18.10"
+"cabin-ports/serd" = "=0.32.10"
+"cabin-ports/sord" = "=0.16.22"
+"cabin-ports/sratom" = "=0.6.22"
+"cabin-ports/zix" = "=0.8.2"
+
+[profile]
+defines = ["LILV_INTERNAL", "LILV_STATIC"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# _POSIX_C_SOURCE as meson.build:167-171 defines it for Linux; dlopen lives in
+# libdl before glibc 2.34.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L"]
+link-libs = ["dl"]
+
+# Meson's default_library=static build; LILV_STATIC keeps lilv.h from
+# declaring the API dllimport on Windows.  include/ also holds the header-only
+# C++ wrapper lilvmm.hpp, which upstream installs with the C header, so this
+# one target serves both.  Not ported: the shared library, dynamic manifest
+# support (off by default upstream), the tools, the Python bindings and the
+# documentation.  Not reproduced: hidden symbol visibility
+# (meson.build:315), since Cabin drops a dependency's raw compiler flags.
+[target.lilv]
+type = "library"
+sources = [
+  "src/collections.c",
+  "src/dylib.c",
+  "src/instance.c",
+  "src/lib.c",
+  "src/load_skimmer.c",
+  "src/node.c",
+  "src/node_hash.c",
+  "src/node_skimmer.c",
+  "src/plugin.c",
+  "src/pluginclass.c",
+  "src/port.c",
+  "src/query.c",
+  "src/scalepoint.c",
+  "src/state.c",
+  "src/string_util.c",
+  "src/syntax_skimmer.c",
+  "src/sys_util.c",
+  "src/type_skimmer.c",
+  "src/ui.c",
+  "src/uris.c",
+  "src/world.c",
+]
+include-dirs = ["include"]
+interface-defines = ["LILV_STATIC"]
+links = "lilv"
+deps = [
+  { name = "cabin-ports/lv2", public = true },
+  "cabin-ports/serd",
+  "cabin-ports/sord",
+  "cabin-ports/sratom",
+  "cabin-ports/zix",
+]
