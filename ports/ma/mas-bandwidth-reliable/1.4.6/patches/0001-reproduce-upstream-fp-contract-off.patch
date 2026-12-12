@@ -1,0 +1,9 @@
+--- a/reliable.c
++++ b/reliable.c
+@@ -24,2 +24,6 @@
+ 
++#if defined(__clang__)
++#pragma STDC FP_CONTRACT OFF
++#endif
++
+ #include "reliable.h"
