@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/cjlin1/libsvm/archive/refs/tags/v337.tar.gz"
+checksum = "sha256:0324bcaccd4daba0c007ab715589aed2d5e81a9a0c55bf04c8e3922d19dc8145"
+format = "tar.gz"
+strip-prefix = "libsvm-337"
+
+[package]
+name = "cabin-ports/libsvm"
+# python/setup.py:19 declares 3.37.0 and svm.h:4 LIBSVM_VERSION 337.
+version = "3.37.0"
+license = "BSD-3-Clause"
+include = ["COPYRIGHT", "README", "svm.cpp", "svm.h"]
+
+# Upstream's Makefile builds svm.cpp alone, without -std.  OpenMP stays off, as
+# upstream's default.  Not ported: the svm-train, svm-predict and svm-scale
+# tools, svm-toy, the Java, Python and MATLAB bindings.  Upstream states no
+# standard; C++98 and C99 are inferred floors, and C++14 is the oldest standard
+# Cabin accepts from MSVC.
+[target.svm]
+type = "library"
+sources = ["svm.cpp"]
+include-dirs = ["."]
+links = "svm"
+cxx-standard = "c++14"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["m"]
