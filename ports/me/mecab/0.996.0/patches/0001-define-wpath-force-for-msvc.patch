@@ -1,0 +1,11 @@
+--- a/mecab/src/common.h
++++ b/mecab/src/common.h
+@@ -86,6 +86,8 @@
+ #define WPATH_FORCE(path) (MeCab::Utf8ToWide(path).c_str())
+ #define WPATH(path) (path)
+ #else
++// Changed for cabin-ports on 2026-12-12: defined WPATH_FORCE for MSVC.
++#define WPATH_FORCE(path) (MeCab::Utf8ToWide(path).c_str())
+ #define WPATH(path) WPATH_FORCE(path)
+ #endif
+ #else

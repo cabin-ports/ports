@@ -1,0 +1,24 @@
+--- a/include/mecab.h
++++ b/include/mecab.h
+@@ -340,6 +340,9 @@
+ #  ifdef DLL_EXPORT
+ #    define MECAB_DLL_EXTERN  __declspec(dllexport)
+ #    define MECAB_DLL_CLASS_EXTERN  __declspec(dllexport)
++/* Changed for cabin-ports on 2026-12-12: added the MECAB_STATIC branch. */
++#  elif defined(MECAB_STATIC)
++#    define MECAB_DLL_EXTERN extern
+ #  else
+ #    define MECAB_DLL_EXTERN  __declspec(dllimport)
+ #  endif
+--- a/mecab/src/mecab.h
++++ b/mecab/src/mecab.h
+@@ -340,6 +340,9 @@
+ #  ifdef DLL_EXPORT
+ #    define MECAB_DLL_EXTERN  __declspec(dllexport)
+ #    define MECAB_DLL_CLASS_EXTERN  __declspec(dllexport)
++/* Changed for cabin-ports on 2026-12-12: added the MECAB_STATIC branch. */
++#  elif defined(MECAB_STATIC)
++#    define MECAB_DLL_EXTERN extern
+ #  else
+ #    define MECAB_DLL_EXTERN  __declspec(dllimport)
+ #  endif
