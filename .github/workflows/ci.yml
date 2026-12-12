@@ -71,7 +71,7 @@ jobs:
   # `cabin publish --dry-run` of every port the change needs: its recipe
   # is staged, the package rebuilt from it, and its consumer tests run,
   # on each platform the ports must support (docs/maintaining.md, "CI").
-  # One job per platform, never a matrix: `required` judges each by name.
+  # One job per platform, never a matrix: `needs` has one result per job.
   # Each names its image: a label that moves to a new release by itself
   # brings a toolchain no port was checked with.
   check-linux:
@@ -114,21 +114,14 @@ jobs:
       # whose root password is root, and the distribution's Redis, which
       # starts once installed.  For a probe's OpenCL kernel, PoCL's CPU
       # device, and the distribution's ICD loader, which the probe links
-      # as libOpenCL.
-      - name: Start MySQL and install Redis and OpenCL
+      # as libOpenCL.  The image holds no libudev development files,
+      # which a port that links the system's libudev compiles against.
+      - name: Start MySQL and install Redis, OpenCL, and libudev
         if: runner.os == 'Linux'
         run: |
           sudo systemctl start mysql.service
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev
-
-      # The image holds no libudev development files, which a port that
-      # links the system's libudev compiles against.
-      - name: Install libudev
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends libudev-dev
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev
 
       # A probe finds OpenSSL's DLLs through PATH: these, before any
       # other program's copy.
@@ -208,22 +201,15 @@ jobs:
     steps: *check
 
   # The required check: green only when every job it needs succeeded.
-  # Its steps carry no `if:`; a skipped step would read as green.
+  # Its steps carry no `if:`; a skipped step would read as green.  `jq -e`
+  # exits 0 only on `true`: a failed, cancelled, or skipped job fails it.
   required:
     needs: [pin, lint, check-linux, check-macos, check-windows]
     if: always()
     runs-on: ubuntu-slim
-    permissions:
-      actions: read # the run's job list
-      contents: read
+    permissions: {}
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/scripts/
-          sparse-checkout-cone-mode: false
       - name: Fail unless every job succeeded
         env:
-          GH_TOKEN: ${{ github.token }}
           NEEDS: ${{ toJSON(needs) }}
-        run: .github/scripts/require-needs.sh
+        run: jq -en --argjson needs "$NEEDS" '$needs != {} and all($needs[]; .result == "success")'
