@@ -1,0 +1,19 @@
+[package.upstream]
+url = "https://github.com/lloyal-ai/inlined-vector/archive/refs/tags/v5.7.1.tar.gz"
+checksum = "sha256:5236a8db61d610eee164d4b4199ff4ccdaa1d80cdc4609b3c320259d7c3a4805"
+format = "tar.gz"
+strip-prefix = "inlined-vector-5.7.1"
+
+[package]
+name = "cabin-ports/lloyal-ai-inlined-vector"
+version = "5.7.1"
+license = "MIT"
+include = ["LICENSE", "README.md", "include"]
+
+# Header-only; consumers write `#include <inlined_vector.hpp>`.  The C++17
+# floor is upstream's (README.md, Requirements); its CMake target asks for
+# cxx_std_20 only for the guarded [[no_unique_address]] and std::construct_at.
+[target.lloyal-ai-inlined-vector]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
