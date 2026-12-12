@@ -83,6 +83,21 @@ int main()
     Lttb::Downsample(src.begin(), src.size(), std::back_inserter(out), 20);
     expect(out, src, "destination larger than source copies everything");
 
+    // Bucket means decide the picks here, so a wrong x or y mean changes the result.
+    static const double zs[10] = {0, 7, 4, 8, 3, 3, 7, 8, 8, 7};
+    std::vector<Point> src2;
+    for (int i = 0; i < 10; ++i) {
+        src2.push_back(P(i, zs[i]));
+    }
+    out.clear();
+    Lttb::Downsample(src2.begin(), src2.size(), std::back_inserter(out), 4);
+    std::vector<Point> want4b;
+    want4b.push_back(P(0, 0));
+    want4b.push_back(P(1, 7));
+    want4b.push_back(P(5, 3));
+    want4b.push_back(P(9, 7));
+    expect(out, want4b, "bucket means, 10 points to 4");
+
     Point arr[4];
     Lttb::Downsample(&src[0], src.size(), arr, 4);
     std::vector<Point> viaArray(arr, arr + 4);
