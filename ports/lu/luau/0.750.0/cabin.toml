@@ -3,6 +3,32 @@ url = "https://github.com/luau-lang/luau/archive/refs/tags/0.750.tar.gz"
 checksum = "sha256:a9606cd79527923a1c9fb05678e81bee8fa4b3acc7e15085b965ebfbec2bf99c"
 format = "tar.gz"
 strip-prefix = "luau-0.750"
+# Patch 0001 includes <utility> in Luau/StackPusher.h, which uses std::exchange
+# (measured: GCC 16.2 libstdc++, StackPusher.h:39 'exchange' is not a member
+# of 'std').
+# MIT License notice of Analysis/include/Luau/StackPusher.h, whose lines 0001
+# carries (the License's condition that copies include it):
+# Copyright (c) 2019-2026 Roblox Corporation
+# Copyright (c) 1994–2019 Lua.org, PUC-Rio.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy of
+# this software and associated documentation files (the "Software"), to deal in
+# the Software without restriction, including without limitation the rights to
+# use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+# of the Software, and to permit persons to whom the Software is furnished to do
+# so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-include-utility-for-std-exchange.patch"]
 
 [package]
 name = "cabin-ports/luau"
@@ -21,6 +47,7 @@ include = [
   "Compiler",
   "Config",
   "Inliner",
+  "patches",
   "Require",
   "VM",
 ]
@@ -131,8 +158,6 @@ sources = [
 ]
 deps = [{ name = "Luau.Ast", public = true }, "Luau.Compiler", "Luau.VM"]
 
-# With libstdc++, Luau/StackPusher.h compiles only after a header that
-# declares std::exchange, such as <utility> (measured with GCC 16).
 [target."Luau.Analysis"]
 type = "library"
 links = "Luau.Analysis"
