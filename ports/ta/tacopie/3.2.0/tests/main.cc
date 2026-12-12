@@ -218,6 +218,21 @@ int main() {
       std::_Exit(4);
     }
   });
+  // The shipped test's exit order: the default io_service tcp_client and
+  // tcp_server create outlives WSACleanup() and is destroyed after it.
+  tacopie::set_default_io_service(nullptr);
+  probe_run(5, 500, [] {
+#ifdef _WIN32
+    WSADATA d;
+    WSAStartup(MAKEWORD(2, 2), &d);
+#endif
+    { tacopie::tcp_client client; }
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+#ifdef _WIN32
+    WSACleanup();
+#endif
+    tacopie::set_default_io_service(nullptr);
+  });
 #ifdef _WIN32
   WSADATA data;
   WSAStartup(MAKEWORD(2, 2), &data);
