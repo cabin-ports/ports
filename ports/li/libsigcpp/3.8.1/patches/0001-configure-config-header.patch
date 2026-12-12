@@ -1,8 +1,9 @@
 --- a/sigc++config.h
 +++ b/sigc++config.h
-@@ -3,16 +3,16 @@
+@@ -3,16 +3,17 @@
  #define SIGCXXCONFIG_H_INCLUDED
  
++/* Changed for cabin-ports on 2026-12-11: fills in the values Meson sets for 3.8.1. */
  /* Define to omit deprecated API from the library. */
 -#mesondefine SIGCXX_DISABLE_DEPRECATED
 +/* #undef SIGCXX_DISABLE_DEPRECATED */
