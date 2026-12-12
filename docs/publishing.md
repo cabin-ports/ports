@@ -4,8 +4,9 @@ Only `main` publishes, through the **Publish** workflow (`.github/workflows/publ
 only to `https://registry.cabinpkg.com`.  A run elsewhere, or on another ref, publishes nothing.
 It has two upload modes:
 
-- **`all`** (a manual dispatch; the default): every port, with changed bytes respun as packaging
-  revisions.  This is the deliberate full publish and the only way to correct a published version.
+- **`all`** (a manual dispatch; the default): every port, with changed bytes respun as
+  [packaging revisions](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions).  This is
+  the deliberate full publish and the only way to correct a published version, which is immutable.
 - **`new`** (a push to `main` that changes `ports/`, or a manual dispatch): only the versions the
   registry does not hold, never a packaging revision
   ([Automatic publishing](#automatic-publishing)).
@@ -13,10 +14,6 @@ It has two upload modes:
 Neither mode runs unless the repository variable `PORTS_PUBLISH_ENABLED` is exactly `true`
 ([Enabling and disabling](#enabling-and-disabling)), and merging a pull request publishes nothing
 until automatic publishing is switched on as well.
-
-A published version is immutable, so a correction to a published port reaches the registry only
-as a [packaging revision](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions) of the
-same upstream version, which only an `all` dispatch publishes.
 
 ## Recipe distribution
 
@@ -92,11 +89,9 @@ no push run did: the versions merged while publishing was off, or those of a run
 
 ### Eligibility
 
-A port version in the catalog that passes validation is eligible for publication.  A version that
-must not be distributed, for an unresolved licensing or other substantive problem, stays out of the
-catalog or is removed from it, and the pull request that declines or removes it states why
-([Published versions](../CONTRIBUTING.md#published-versions)).  A removed version is never
-uploaded.
+A port version in the catalog that passes validation is eligible for publication.
+[Pull requests](../CONTRIBUTING.md#pull-requests) states what keeps a version out of the catalog,
+and a version removed from it is never uploaded.
 
 What a version depends on is verified with it and uploaded with it, unless the registry holds it:
 a run reads nothing from the registry, which during the private alpha serves no read to
