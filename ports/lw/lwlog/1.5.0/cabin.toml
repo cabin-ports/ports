@@ -1,0 +1,30 @@
+[package.upstream]
+url = "https://github.com/ChristianPanov/lwlog/archive/refs/tags/v1.5.0.tar.gz"
+checksum = "sha256:1820842edf252235aa97a7c876cba5455fcec767a68ac7ca5b05b673269b9942"
+format = "tar.gz"
+strip-prefix = "lwlog-1.5.0"
+
+[package]
+name = "cabin-ports/lwlog"
+version = "1.5.0"
+license = "MIT"
+include = ["LICENSE", "lwlog"]
+
+# Upstream's CMake builds these two sources into lwlog_lib; the rest is
+# headers, which include one another from the lwlog/include root.  C++17 is
+# stated by CMakeLists.txt (cxx_std_17).  Defining LWLOG_LOCALTIME before
+# including lwlog.h switches timestamps from UTC to local time.
+[target.lwlog_lib]
+type = "library"
+sources = [
+  "lwlog/include/details/pattern/attribute.cpp",
+  "lwlog/include/details/topic_registry.cpp",
+]
+include-dirs = ["lwlog/include"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "lwlog_lib"
+
+# The asynchronous logger starts a std::thread; upstream links Threads::Threads.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
