@@ -1,0 +1,107 @@
+[package.upstream]
+url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.gz"
+checksum = "sha256:41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
+format = "tar.gz"
+strip-prefix = "libxlsxwriter-1.2.5"
+
+[package]
+name = "cabin-ports/libxlsxwriter"
+version = "1.2.5"
+# License.txt and the file headers: BSD-2-Clause for libxlsxwriter (the
+# SPDX tag of its sources; License.txt adds the FreeBSD "views and
+# conclusions" sentence) and for include/xlsxwriter/third_party/tree.h,
+# BSD-3-Clause for queue.h, Zlib for the bundled minizip, MPL-2.0 for
+# tmpfileplus, and MIT for include/xlsxwriter/third_party/emyg_dtoa.h, which
+# ships uncompiled.  The bundled MD5 (third_party/md5) is placed in the
+# public domain, which adds no term.
+license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT"
+include = [
+  "License.txt",
+  "include",
+  "src",
+  "third_party/md5/md5.c",
+  "third_party/md5/md5.h",
+  "third_party/minizip/MiniZip64_info.txt",
+  "third_party/minizip/README.txt",
+  "third_party/minizip/ioapi.c",
+  "third_party/minizip/ioapi.h",
+  "third_party/minizip/iowin32.c",
+  "third_party/minizip/iowin32.h",
+  "third_party/minizip/zip.c",
+  "third_party/minizip/zip.h",
+  "third_party/tmpfileplus/tmpfileplus.c",
+  "third_party/tmpfileplus/tmpfileplus.h",
+]
+# Upstream states ANSI C (Readme.md:31); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c89"
+# c++98 (measured: clang++ and g++ -std=c++98 -pedantic -fsyntax-only on
+# xlsxwriter.h).
+interface-cxx-standard = "c++98"
+
+[dependencies]
+"cabin-ports/zlib" = "^1.3"
+
+# The static library of upstream's CMake build with its default options
+# (CMakeLists.txt:72-182, 329-377): src/*.c with the bundled minizip,
+# tmpfileplus and MD5 sources, and iowin32.c for MSVC.  Only
+# include/xlsxwriter/packager.h, which no public header includes, reaches
+# zlib, so the dependency stays private.  Not ported: the options
+# USE_SYSTEM_MINIZIP, USE_STANDARD_TMPFILE, USE_OPENSSL_MD5, USE_NO_MD5,
+# USE_DTOA_LIBRARY, USE_MEM_FILE and IOAPI_NO_64.  Not set: LXW_BIG_ENDIAN,
+# which CMake defines on big-endian hosts (:343-348).
+[target.xlsxwriter]
+type = "library"
+sources = [
+  "src/app.c",
+  "src/chart.c",
+  "src/chartsheet.c",
+  "src/comment.c",
+  "src/content_types.c",
+  "src/core.c",
+  "src/custom.c",
+  "src/drawing.c",
+  "src/format.c",
+  "src/hash_table.c",
+  "src/metadata.c",
+  "src/packager.c",
+  "src/relationships.c",
+  "src/rich_value.c",
+  "src/rich_value_rel.c",
+  "src/rich_value_structure.c",
+  "src/rich_value_types.c",
+  "src/shared_strings.c",
+  "src/styles.c",
+  "src/table.c",
+  "src/theme.c",
+  "src/utility.c",
+  "src/vml.c",
+  "src/workbook.c",
+  "src/worksheet.c",
+  "src/xmlwriter.c",
+  "third_party/md5/md5.c",
+  "third_party/minizip/ioapi.c",
+  "third_party/minizip/zip.c",
+  "third_party/tmpfileplus/tmpfileplus.c",
+]
+include-dirs = ["include"]
+defines = ["NOCRYPT", "NOUNCRYPT"]
+links = "xlsxwriter"
+deps = ["cabin-ports/zlib"]
+
+[target.'cfg(env = "msvc")'.sources]
+xlsxwriter = ["third_party/minizip/iowin32.c"]
+
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
+
+# CMakeLists.txt:242-246: static MinGW builds use the 32-bit stdio names.
+[target.'cfg(all(os = "windows", any(cc = "gcc", env = "gnu")))'.profile]
+defines = ["USE_FILE32API"]
+
+# tmpfileplus.c calls fdopen and reads P_tmpdir, which glibc and musl hide
+# under the strict -std=c11 Cabin passes; upstream's GNU-dialect build gets
+# _DEFAULT_SOURCE implicitly.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
