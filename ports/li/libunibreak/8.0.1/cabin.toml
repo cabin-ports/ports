@@ -1,0 +1,91 @@
+[package.upstream]
+url = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0_1/libunibreak-8.0.1.tar.gz"
+checksum = "sha256:ac0dcc96c395bc86ff7f86f6b91d8b45bc8c39db775f3f1e73f947a11520737b"
+format = "tar.gz"
+strip-prefix = "libunibreak-8.0.1"
+
+# Upstream installs these five headers (src/Makefile.am:1-6); the other
+# headers in src/ are internal, so only a copy of the five is exported.
+[[package.upstream.copy]]
+from = "src/graphemebreak.h"
+to = "include/graphemebreak.h"
+
+[[package.upstream.copy]]
+from = "src/linebreak.h"
+to = "include/linebreak.h"
+
+[[package.upstream.copy]]
+from = "src/unibreakbase.h"
+to = "include/unibreakbase.h"
+
+[[package.upstream.copy]]
+from = "src/unibreakdef.h"
+to = "include/unibreakdef.h"
+
+[[package.upstream.copy]]
+from = "src/wordbreak.h"
+to = "include/wordbreak.h"
+
+[package]
+name = "cabin-ports/libunibreak"
+version = "8.0.1"
+# Unicode-3.0: README.md says the Unicode Terms of Use may apply to the code
+# derived from the Unicode data.
+license = "Zlib AND Unicode-3.0"
+include = [
+  "AUTHORS",
+  "LICENCE",
+  "README.md",
+  "include",
+  "src/eastasianwidthdata.c",
+  "src/eastasianwidthdef.c",
+  "src/eastasianwidthdef.h",
+  "src/emojidata.c",
+  "src/emojidef.c",
+  "src/emojidef.h",
+  "src/graphemebreak.c",
+  "src/graphemebreak.h",
+  "src/graphemebreakdata.c",
+  "src/graphemebreakdef.h",
+  "src/indicconjunctbreakdata.c",
+  "src/indicconjunctbreakdef.h",
+  "src/linebreak.c",
+  "src/linebreak.h",
+  "src/linebreakauxdata.c",
+  "src/linebreakdata.c",
+  "src/linebreakdef.c",
+  "src/linebreakdef.h",
+  "src/unibreakbase.c",
+  "src/unibreakbase.h",
+  "src/unibreakdef.c",
+  "src/unibreakdef.h",
+  "src/wordbreak.c",
+  "src/wordbreak.h",
+  "src/wordbreakdata.c",
+  "src/wordbreakdef.h",
+]
+# Upstream states no C standard; linebreak.c uses <stdbool.h> and static
+# inline (C99), and C11 is also the oldest standard Cabin can lower for MSVC.
+# The installed headers are C99 (unibreakdef.h has an inline function and
+# mixed declarations) inside extern "C" guards.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# The nine sources of libunibreak_la_SOURCES (src/Makefile.am:11-20); the
+# other data tables are #included by them.  Not ported: the tests programs.
+[target.unibreak]
+type = "library"
+sources = [
+  "src/eastasianwidthdef.c",
+  "src/emojidef.c",
+  "src/graphemebreak.c",
+  "src/linebreak.c",
+  "src/linebreakdata.c",
+  "src/linebreakdef.c",
+  "src/unibreakbase.c",
+  "src/unibreakdef.c",
+  "src/wordbreak.c",
+]
+include-dirs = ["include"]
+links = "unibreak"
