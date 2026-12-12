@@ -1,0 +1,39 @@
+[package.upstream]
+url = "https://github.com/lionkor/commandline/archive/refs/tags/v2.4.2.tar.gz"
+checksum = "sha256:adabf2c2cb7bb2d4f98986386d9ad415aadfa3610e298d9228e3ccba6d9078ff"
+format = "tar.gz"
+strip-prefix = "commandline-2.4.2"
+
+[package]
+name = "cabin-ports/lionkor-commandline"
+version = "2.4.2"
+license = "MIT"
+include = ["LICENSE", "src"]
+# README.md:6 and CMakeLists.txt:5 state C++11; cl has no /std:c++11.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "none"
+
+# Upstream defines these on the library per platform (CMakeLists.txt:46-50),
+# links Threads::Threads, and gets user32 (GetKeyState) from CMake's defaults.
+[target.'cfg(family = "unix")'.profile]
+defines = ["PLATFORM_LINUX=1"]
+link-libs = ["pthread"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["PLATFORM_WINDOWS=1"]
+link-libs = ["user32"]
+
+# Each platform file is guarded by its own define; src/main.cpp is upstream's example program.
+[target.commandline]
+type = "library"
+sources = [
+  "src/backends/Backend.cpp",
+  "src/backends/BufferedBackend.cpp",
+  "src/backends/InteractiveBackend.cpp",
+  "src/commandline.cpp",
+  "src/linux_impl.cpp",
+  "src/windows_impl.cpp",
+]
+include-dirs = ["src"]
+links = "commandline"
