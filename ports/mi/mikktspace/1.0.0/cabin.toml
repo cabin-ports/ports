@@ -1,0 +1,29 @@
+[package.upstream]
+# Upstream has no tags or releases; this is the pinned commit (master HEAD),
+# and mikktspace.h:33 declares "Version: 1.0".
+url = "https://github.com/mmikk/MikkTSpace/archive/3e895b49d05ea07e4c2133156cfa94369e19e409.tar.gz"
+checksum = "sha256:aeba65ddee85a679133d510d71d00b108f603752f90b15b9ecf7777033f6e351"
+format = "tar.gz"
+strip-prefix = "MikkTSpace-3e895b49d05ea07e4c2133156cfa94369e19e409"
+
+[package]
+name = "cabin-ports/mikktspace"
+version = "1.0.0"
+license = "Zlib"
+include = ["README.md", "mikktspace.c", "mikktspace.h"]
+
+[target.mikktspace]
+type = "library"
+sources = ["mikktspace.c"]
+include-dirs = ["."]
+links = "mikktspace"
+# mikktspace.c uses an anonymous struct (:917), a C11 feature.
+c-standard = "c11"
+# Measured: mikktspace.h compiles under -std=c99 -pedantic-errors and
+# -std=c++98 -pedantic-errors; under c89 its // comments fail.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# sqrtf, fabsf and acos need libm.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
