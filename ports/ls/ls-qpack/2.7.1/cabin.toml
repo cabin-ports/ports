@@ -7,8 +7,10 @@ strip-prefix = "ls-qpack-2.7.1"
 # puts wincompat/ on the public include path there (CMakeLists.txt:50-55),
 # and a target's include-dirs cannot depend on the platform, so patch 0001
 # makes lsqpack.h include wincompat/sys/queue.h by its path on Windows.
-# MIT License notice of lsqpack.h, whose lines 0001 carries (the License's
-# condition that copies include it):
+# lsqpack.h declares ssize_t only for MSVC, so patch 0002 includes
+# <sys/types.h> elsewhere (measured: check-linux, unknown type name 'ssize_t').
+# MIT License notice of lsqpack.h, whose lines the patches carry (the
+# License's condition that copies include it):
 # Copyright (c) 2018 - 2026 LiteSpeed Technologies Inc
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -28,7 +30,10 @@ strip-prefix = "ls-qpack-2.7.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-wincompat-queue-h-on-windows.patch"]
+patches = [
+  "patches/0001-include-wincompat-queue-h-on-windows.patch",
+  "patches/0002-include-sys-types-h-for-ssize-t.patch",
+]
 
 [package]
 name = "cabin-ports/ls-qpack"
