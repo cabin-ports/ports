@@ -1,0 +1,34 @@
+[package.upstream]
+# The v1.0.2 tag; master declares 1.0.3 (README.md) but is untagged.
+url = "https://github.com/memononen/libtess2/archive/refs/tags/v1.0.2.tar.gz"
+checksum = "sha256:f2a04467515555ab45abbf05f5ecdf0eb807f56f2e8b60e31f3848d51f9b4a41"
+format = "tar.gz"
+strip-prefix = "libtess2-1.0.2"
+
+[package]
+name = "cabin-ports/libtess2"
+version = "1.0.2"
+license = "SGI-B-2.0"
+include = ["LICENSE.txt", "README.md", "Include", "Source"]
+# c11 is the oldest standard Cabin can request from MSVC.  Upstream states no
+# standard; the floors are measured (clang -pedantic-errors -fsyntax-only):
+# tesselator.h needs C99 (// comments; fails under c89) and C++11 (a trailing
+# enumerator comma; fails under c++98).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# premake4.lua's static tess2 library; the GLFW example and Contrib are not ported.
+[target.tess2]
+type = "library"
+sources = [
+  "Source/bucketalloc.c",
+  "Source/dict.c",
+  "Source/geom.c",
+  "Source/mesh.c",
+  "Source/priorityq.c",
+  "Source/sweep.c",
+  "Source/tess.c",
+]
+include-dirs = ["Include"]
+links = "tess2"
