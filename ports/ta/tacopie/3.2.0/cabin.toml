@@ -13,6 +13,9 @@ include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "sources"]
 # Sources are CMakeLists.txt:92-111; the platform directories follow its WIN32 split.
 # Built as upstream defaults: the tuning macros its CMake options set (logging,
 # queue size, worker count, select timeout; CMakeLists.txt:136-158) stay unset.
+# Limitation: thread_pool::stop(), which ~io_service also runs, sets its stop
+# flag without the task mutex, so a worker about to wait can miss the wake-up
+# and hang stop() (measured by looping both teardowns on macOS).
 [target.tacopie]
 type = "library"
 links = "tacopie"
