@@ -1,0 +1,39 @@
+[package.upstream]
+url = "https://github.com/lzfse/lzfse/archive/lzfse-1.0.tar.gz"
+checksum = "sha256:cf85f373f09e9177c0b21dbfbb427efaedc02d035d2aade65eb58a3cbf9ad267"
+format = "tar.gz"
+strip-prefix = "lzfse-lzfse-1.0"
+
+# Upstream installs only lzfse.h; the copy keeps the internal headers out of
+# the consumers' include path.
+[[package.upstream.copy]]
+from = "src/lzfse.h"
+to = "include/lzfse.h"
+
+# Upstream's version is two-part (tag lzfse-1.0); Cabin versions are SemVer.
+[package]
+name = "cabin-ports/lzfse"
+version = "1.0.0"
+license = "BSD-3-Clause"
+include = ["LICENSE", "include", "src"]
+
+# The seven library sources of upstream's CMakeLists.txt and Makefile.
+# Not built: the command-line tool src/lzfse_main.c.
+[target.lzfse]
+type = "library"
+sources = [
+  "src/lzfse_decode.c",
+  "src/lzfse_decode_base.c",
+  "src/lzfse_encode.c",
+  "src/lzfse_encode_base.c",
+  "src/lzfse_fse.c",
+  "src/lzvn_decode_base.c",
+  "src/lzvn_encode_base.c",
+]
+include-dirs = ["include"]
+# C99 is upstream's stated standard (CMakeLists.txt); C11 is the oldest
+# standard Cabin can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "lzfse"
