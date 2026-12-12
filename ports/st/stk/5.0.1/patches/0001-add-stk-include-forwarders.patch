@@ -1,0 +1,728 @@
+diff --git a/include/stk/ADSR.h b/include/stk/ADSR.h
+new file mode 100644
+index 0000000..cdb0233
+--- /dev/null
++++ b/include/stk/ADSR.h
+@@ -0,0 +1 @@
++#include "../ADSR.h"
+diff --git a/include/stk/Asymp.h b/include/stk/Asymp.h
+new file mode 100644
+index 0000000..3287179
+--- /dev/null
++++ b/include/stk/Asymp.h
+@@ -0,0 +1 @@
++#include "../Asymp.h"
+diff --git a/include/stk/BandedWG.h b/include/stk/BandedWG.h
+new file mode 100644
+index 0000000..5ce1ef6
+--- /dev/null
++++ b/include/stk/BandedWG.h
+@@ -0,0 +1 @@
++#include "../BandedWG.h"
+diff --git a/include/stk/BeeThree.h b/include/stk/BeeThree.h
+new file mode 100644
+index 0000000..6889644
+--- /dev/null
++++ b/include/stk/BeeThree.h
+@@ -0,0 +1 @@
++#include "../BeeThree.h"
+diff --git a/include/stk/BiQuad.h b/include/stk/BiQuad.h
+new file mode 100644
+index 0000000..13bacbb
+--- /dev/null
++++ b/include/stk/BiQuad.h
+@@ -0,0 +1 @@
++#include "../BiQuad.h"
+diff --git a/include/stk/Blit.h b/include/stk/Blit.h
+new file mode 100644
+index 0000000..d8d428e
+--- /dev/null
++++ b/include/stk/Blit.h
+@@ -0,0 +1 @@
++#include "../Blit.h"
+diff --git a/include/stk/BlitSaw.h b/include/stk/BlitSaw.h
+new file mode 100644
+index 0000000..97cc406
+--- /dev/null
++++ b/include/stk/BlitSaw.h
+@@ -0,0 +1 @@
++#include "../BlitSaw.h"
+diff --git a/include/stk/BlitSquare.h b/include/stk/BlitSquare.h
+new file mode 100644
+index 0000000..f286fdb
+--- /dev/null
++++ b/include/stk/BlitSquare.h
+@@ -0,0 +1 @@
++#include "../BlitSquare.h"
+diff --git a/include/stk/BlowBotl.h b/include/stk/BlowBotl.h
+new file mode 100644
+index 0000000..861d687
+--- /dev/null
++++ b/include/stk/BlowBotl.h
+@@ -0,0 +1 @@
++#include "../BlowBotl.h"
+diff --git a/include/stk/BlowHole.h b/include/stk/BlowHole.h
+new file mode 100644
+index 0000000..c4ec475
+--- /dev/null
++++ b/include/stk/BlowHole.h
+@@ -0,0 +1 @@
++#include "../BlowHole.h"
+diff --git a/include/stk/BowTable.h b/include/stk/BowTable.h
+new file mode 100644
+index 0000000..f27ea72
+--- /dev/null
++++ b/include/stk/BowTable.h
+@@ -0,0 +1 @@
++#include "../BowTable.h"
+diff --git a/include/stk/Bowed.h b/include/stk/Bowed.h
+new file mode 100644
+index 0000000..28d152a
+--- /dev/null
++++ b/include/stk/Bowed.h
+@@ -0,0 +1 @@
++#include "../Bowed.h"
+diff --git a/include/stk/Brass.h b/include/stk/Brass.h
+new file mode 100644
+index 0000000..bf91b9a
+--- /dev/null
++++ b/include/stk/Brass.h
+@@ -0,0 +1 @@
++#include "../Brass.h"
+diff --git a/include/stk/Chorus.h b/include/stk/Chorus.h
+new file mode 100644
+index 0000000..a8aea97
+--- /dev/null
++++ b/include/stk/Chorus.h
+@@ -0,0 +1 @@
++#include "../Chorus.h"
+diff --git a/include/stk/Clarinet.h b/include/stk/Clarinet.h
+new file mode 100644
+index 0000000..833d7e9
+--- /dev/null
++++ b/include/stk/Clarinet.h
+@@ -0,0 +1 @@
++#include "../Clarinet.h"
+diff --git a/include/stk/Cubic.h b/include/stk/Cubic.h
+new file mode 100644
+index 0000000..668153f
+--- /dev/null
++++ b/include/stk/Cubic.h
+@@ -0,0 +1 @@
++#include "../Cubic.h"
+diff --git a/include/stk/Delay.h b/include/stk/Delay.h
+new file mode 100644
+index 0000000..5995c12
+--- /dev/null
++++ b/include/stk/Delay.h
+@@ -0,0 +1 @@
++#include "../Delay.h"
+diff --git a/include/stk/DelayA.h b/include/stk/DelayA.h
+new file mode 100644
+index 0000000..1bb2326
+--- /dev/null
++++ b/include/stk/DelayA.h
+@@ -0,0 +1 @@
++#include "../DelayA.h"
+diff --git a/include/stk/DelayL.h b/include/stk/DelayL.h
+new file mode 100644
+index 0000000..eb773bb
+--- /dev/null
++++ b/include/stk/DelayL.h
+@@ -0,0 +1 @@
++#include "../DelayL.h"
+diff --git a/include/stk/Drummer.h b/include/stk/Drummer.h
+new file mode 100644
+index 0000000..116a963
+--- /dev/null
++++ b/include/stk/Drummer.h
+@@ -0,0 +1 @@
++#include "../Drummer.h"
+diff --git a/include/stk/Echo.h b/include/stk/Echo.h
+new file mode 100644
+index 0000000..cb4fcd1
+--- /dev/null
++++ b/include/stk/Echo.h
+@@ -0,0 +1 @@
++#include "../Echo.h"
+diff --git a/include/stk/Effect.h b/include/stk/Effect.h
+new file mode 100644
+index 0000000..2a7a983
+--- /dev/null
++++ b/include/stk/Effect.h
+@@ -0,0 +1 @@
++#include "../Effect.h"
+diff --git a/include/stk/Envelope.h b/include/stk/Envelope.h
+new file mode 100644
+index 0000000..9a2c32c
+--- /dev/null
++++ b/include/stk/Envelope.h
+@@ -0,0 +1 @@
++#include "../Envelope.h"
+diff --git a/include/stk/FM.h b/include/stk/FM.h
+new file mode 100644
+index 0000000..e4c4008
+--- /dev/null
++++ b/include/stk/FM.h
+@@ -0,0 +1 @@
++#include "../FM.h"
+diff --git a/include/stk/FMVoices.h b/include/stk/FMVoices.h
+new file mode 100644
+index 0000000..f95876b
+--- /dev/null
++++ b/include/stk/FMVoices.h
+@@ -0,0 +1 @@
++#include "../FMVoices.h"
+diff --git a/include/stk/FileLoop.h b/include/stk/FileLoop.h
+new file mode 100644
+index 0000000..0e8a439
+--- /dev/null
++++ b/include/stk/FileLoop.h
+@@ -0,0 +1 @@
++#include "../FileLoop.h"
+diff --git a/include/stk/FileRead.h b/include/stk/FileRead.h
+new file mode 100644
+index 0000000..e72739e
+--- /dev/null
++++ b/include/stk/FileRead.h
+@@ -0,0 +1 @@
++#include "../FileRead.h"
+diff --git a/include/stk/FileWrite.h b/include/stk/FileWrite.h
+new file mode 100644
+index 0000000..51b5465
+--- /dev/null
++++ b/include/stk/FileWrite.h
+@@ -0,0 +1 @@
++#include "../FileWrite.h"
+diff --git a/include/stk/FileWvIn.h b/include/stk/FileWvIn.h
+new file mode 100644
+index 0000000..4795dcc
+--- /dev/null
++++ b/include/stk/FileWvIn.h
+@@ -0,0 +1 @@
++#include "../FileWvIn.h"
+diff --git a/include/stk/FileWvOut.h b/include/stk/FileWvOut.h
+new file mode 100644
+index 0000000..9369cb8
+--- /dev/null
++++ b/include/stk/FileWvOut.h
+@@ -0,0 +1 @@
++#include "../FileWvOut.h"
+diff --git a/include/stk/Filter.h b/include/stk/Filter.h
+new file mode 100644
+index 0000000..adf5e3f
+--- /dev/null
++++ b/include/stk/Filter.h
+@@ -0,0 +1 @@
++#include "../Filter.h"
+diff --git a/include/stk/Fir.h b/include/stk/Fir.h
+new file mode 100644
+index 0000000..89f29a1
+--- /dev/null
++++ b/include/stk/Fir.h
+@@ -0,0 +1 @@
++#include "../Fir.h"
+diff --git a/include/stk/Flute.h b/include/stk/Flute.h
+new file mode 100644
+index 0000000..f7a0434
+--- /dev/null
++++ b/include/stk/Flute.h
+@@ -0,0 +1 @@
++#include "../Flute.h"
+diff --git a/include/stk/FormSwep.h b/include/stk/FormSwep.h
+new file mode 100644
+index 0000000..69d1bf1
+--- /dev/null
++++ b/include/stk/FormSwep.h
+@@ -0,0 +1 @@
++#include "../FormSwep.h"
+diff --git a/include/stk/FreeVerb.h b/include/stk/FreeVerb.h
+new file mode 100644
+index 0000000..4c1d69c
+--- /dev/null
++++ b/include/stk/FreeVerb.h
+@@ -0,0 +1 @@
++#include "../FreeVerb.h"
+diff --git a/include/stk/Function.h b/include/stk/Function.h
+new file mode 100644
+index 0000000..43095c8
+--- /dev/null
++++ b/include/stk/Function.h
+@@ -0,0 +1 @@
++#include "../Function.h"
+diff --git a/include/stk/Generator.h b/include/stk/Generator.h
+new file mode 100644
+index 0000000..607b606
+--- /dev/null
++++ b/include/stk/Generator.h
+@@ -0,0 +1 @@
++#include "../Generator.h"
+diff --git a/include/stk/Granulate.h b/include/stk/Granulate.h
+new file mode 100644
+index 0000000..3060508
+--- /dev/null
++++ b/include/stk/Granulate.h
+@@ -0,0 +1 @@
++#include "../Granulate.h"
+diff --git a/include/stk/Guitar.h b/include/stk/Guitar.h
+new file mode 100644
+index 0000000..0467b68
+--- /dev/null
++++ b/include/stk/Guitar.h
+@@ -0,0 +1 @@
++#include "../Guitar.h"
+diff --git a/include/stk/HevyMetl.h b/include/stk/HevyMetl.h
+new file mode 100644
+index 0000000..c8c2ffd
+--- /dev/null
++++ b/include/stk/HevyMetl.h
+@@ -0,0 +1 @@
++#include "../HevyMetl.h"
+diff --git a/include/stk/Iir.h b/include/stk/Iir.h
+new file mode 100644
+index 0000000..29a176b
+--- /dev/null
++++ b/include/stk/Iir.h
+@@ -0,0 +1 @@
++#include "../Iir.h"
+diff --git a/include/stk/InetWvIn.h b/include/stk/InetWvIn.h
+new file mode 100644
+index 0000000..02cab45
+--- /dev/null
++++ b/include/stk/InetWvIn.h
+@@ -0,0 +1 @@
++#include "../InetWvIn.h"
+diff --git a/include/stk/InetWvOut.h b/include/stk/InetWvOut.h
+new file mode 100644
+index 0000000..c813866
+--- /dev/null
++++ b/include/stk/InetWvOut.h
+@@ -0,0 +1 @@
++#include "../InetWvOut.h"
+diff --git a/include/stk/Instrmnt.h b/include/stk/Instrmnt.h
+new file mode 100644
+index 0000000..ddae74b
+--- /dev/null
++++ b/include/stk/Instrmnt.h
+@@ -0,0 +1 @@
++#include "../Instrmnt.h"
+diff --git a/include/stk/JCRev.h b/include/stk/JCRev.h
+new file mode 100644
+index 0000000..a2ac002
+--- /dev/null
++++ b/include/stk/JCRev.h
+@@ -0,0 +1 @@
++#include "../JCRev.h"
+diff --git a/include/stk/JetTable.h b/include/stk/JetTable.h
+new file mode 100644
+index 0000000..d2a452c
+--- /dev/null
++++ b/include/stk/JetTable.h
+@@ -0,0 +1 @@
++#include "../JetTable.h"
+diff --git a/include/stk/LentPitShift.h b/include/stk/LentPitShift.h
+new file mode 100644
+index 0000000..34d537c
+--- /dev/null
++++ b/include/stk/LentPitShift.h
+@@ -0,0 +1 @@
++#include "../LentPitShift.h"
+diff --git a/include/stk/Mandolin.h b/include/stk/Mandolin.h
+new file mode 100644
+index 0000000..d25f313
+--- /dev/null
++++ b/include/stk/Mandolin.h
+@@ -0,0 +1 @@
++#include "../Mandolin.h"
+diff --git a/include/stk/Mesh2D.h b/include/stk/Mesh2D.h
+new file mode 100644
+index 0000000..5600bb4
+--- /dev/null
++++ b/include/stk/Mesh2D.h
+@@ -0,0 +1 @@
++#include "../Mesh2D.h"
+diff --git a/include/stk/Messager.h b/include/stk/Messager.h
+new file mode 100644
+index 0000000..f628ad1
+--- /dev/null
++++ b/include/stk/Messager.h
+@@ -0,0 +1 @@
++#include "../Messager.h"
+diff --git a/include/stk/MidiFileIn.h b/include/stk/MidiFileIn.h
+new file mode 100644
+index 0000000..6e978dd
+--- /dev/null
++++ b/include/stk/MidiFileIn.h
+@@ -0,0 +1 @@
++#include "../MidiFileIn.h"
+diff --git a/include/stk/Modal.h b/include/stk/Modal.h
+new file mode 100644
+index 0000000..f67401b
+--- /dev/null
++++ b/include/stk/Modal.h
+@@ -0,0 +1 @@
++#include "../Modal.h"
+diff --git a/include/stk/ModalBar.h b/include/stk/ModalBar.h
+new file mode 100644
+index 0000000..50b0679
+--- /dev/null
++++ b/include/stk/ModalBar.h
+@@ -0,0 +1 @@
++#include "../ModalBar.h"
+diff --git a/include/stk/Modulate.h b/include/stk/Modulate.h
+new file mode 100644
+index 0000000..bb47e90
+--- /dev/null
++++ b/include/stk/Modulate.h
+@@ -0,0 +1 @@
++#include "../Modulate.h"
+diff --git a/include/stk/Moog.h b/include/stk/Moog.h
+new file mode 100644
+index 0000000..535c88b
+--- /dev/null
++++ b/include/stk/Moog.h
+@@ -0,0 +1 @@
++#include "../Moog.h"
+diff --git a/include/stk/Mutex.h b/include/stk/Mutex.h
+new file mode 100644
+index 0000000..322643f
+--- /dev/null
++++ b/include/stk/Mutex.h
+@@ -0,0 +1 @@
++#include "../Mutex.h"
+diff --git a/include/stk/NRev.h b/include/stk/NRev.h
+new file mode 100644
+index 0000000..c751a67
+--- /dev/null
++++ b/include/stk/NRev.h
+@@ -0,0 +1 @@
++#include "../NRev.h"
+diff --git a/include/stk/Noise.h b/include/stk/Noise.h
+new file mode 100644
+index 0000000..58b1c35
+--- /dev/null
++++ b/include/stk/Noise.h
+@@ -0,0 +1 @@
++#include "../Noise.h"
+diff --git a/include/stk/OnePole.h b/include/stk/OnePole.h
+new file mode 100644
+index 0000000..2a07ebc
+--- /dev/null
++++ b/include/stk/OnePole.h
+@@ -0,0 +1 @@
++#include "../OnePole.h"
+diff --git a/include/stk/OneZero.h b/include/stk/OneZero.h
+new file mode 100644
+index 0000000..cc11f02
+--- /dev/null
++++ b/include/stk/OneZero.h
+@@ -0,0 +1 @@
++#include "../OneZero.h"
+diff --git a/include/stk/PRCRev.h b/include/stk/PRCRev.h
+new file mode 100644
+index 0000000..0fac7d0
+--- /dev/null
++++ b/include/stk/PRCRev.h
+@@ -0,0 +1 @@
++#include "../PRCRev.h"
+diff --git a/include/stk/PercFlut.h b/include/stk/PercFlut.h
+new file mode 100644
+index 0000000..a5ee97b
+--- /dev/null
++++ b/include/stk/PercFlut.h
+@@ -0,0 +1 @@
++#include "../PercFlut.h"
+diff --git a/include/stk/Phonemes.h b/include/stk/Phonemes.h
+new file mode 100644
+index 0000000..1157344
+--- /dev/null
++++ b/include/stk/Phonemes.h
+@@ -0,0 +1 @@
++#include "../Phonemes.h"
+diff --git a/include/stk/PitShift.h b/include/stk/PitShift.h
+new file mode 100644
+index 0000000..fcd65a3
+--- /dev/null
++++ b/include/stk/PitShift.h
+@@ -0,0 +1 @@
++#include "../PitShift.h"
+diff --git a/include/stk/Plucked.h b/include/stk/Plucked.h
+new file mode 100644
+index 0000000..9a76390
+--- /dev/null
++++ b/include/stk/Plucked.h
+@@ -0,0 +1 @@
++#include "../Plucked.h"
+diff --git a/include/stk/PoleZero.h b/include/stk/PoleZero.h
+new file mode 100644
+index 0000000..addd722
+--- /dev/null
++++ b/include/stk/PoleZero.h
+@@ -0,0 +1 @@
++#include "../PoleZero.h"
+diff --git a/include/stk/Recorder.h b/include/stk/Recorder.h
+new file mode 100644
+index 0000000..bf2db62
+--- /dev/null
++++ b/include/stk/Recorder.h
+@@ -0,0 +1 @@
++#include "../Recorder.h"
+diff --git a/include/stk/ReedTable.h b/include/stk/ReedTable.h
+new file mode 100644
+index 0000000..4faeac9
+--- /dev/null
++++ b/include/stk/ReedTable.h
+@@ -0,0 +1 @@
++#include "../ReedTable.h"
+diff --git a/include/stk/Resonate.h b/include/stk/Resonate.h
+new file mode 100644
+index 0000000..fafc154
+--- /dev/null
++++ b/include/stk/Resonate.h
+@@ -0,0 +1 @@
++#include "../Resonate.h"
+diff --git a/include/stk/Rhodey.h b/include/stk/Rhodey.h
+new file mode 100644
+index 0000000..43d3311
+--- /dev/null
++++ b/include/stk/Rhodey.h
+@@ -0,0 +1 @@
++#include "../Rhodey.h"
+diff --git a/include/stk/RtAudio.h b/include/stk/RtAudio.h
+new file mode 100644
+index 0000000..23213c8
+--- /dev/null
++++ b/include/stk/RtAudio.h
+@@ -0,0 +1 @@
++#include "../RtAudio.h"
+diff --git a/include/stk/RtMidi.h b/include/stk/RtMidi.h
+new file mode 100644
+index 0000000..ec05ee8
+--- /dev/null
++++ b/include/stk/RtMidi.h
+@@ -0,0 +1 @@
++#include "../RtMidi.h"
+diff --git a/include/stk/RtWvIn.h b/include/stk/RtWvIn.h
+new file mode 100644
+index 0000000..16c55be
+--- /dev/null
++++ b/include/stk/RtWvIn.h
+@@ -0,0 +1 @@
++#include "../RtWvIn.h"
+diff --git a/include/stk/RtWvOut.h b/include/stk/RtWvOut.h
+new file mode 100644
+index 0000000..ebd73d3
+--- /dev/null
++++ b/include/stk/RtWvOut.h
+@@ -0,0 +1 @@
++#include "../RtWvOut.h"
+diff --git a/include/stk/SKINImsg.h b/include/stk/SKINImsg.h
+new file mode 100644
+index 0000000..0539211
+--- /dev/null
++++ b/include/stk/SKINImsg.h
+@@ -0,0 +1 @@
++#include "../SKINImsg.h"
+diff --git a/include/stk/SKINItbl.h b/include/stk/SKINItbl.h
+new file mode 100644
+index 0000000..c51b3c3
+--- /dev/null
++++ b/include/stk/SKINItbl.h
+@@ -0,0 +1 @@
++#include "../SKINItbl.h"
+diff --git a/include/stk/Sampler.h b/include/stk/Sampler.h
+new file mode 100644
+index 0000000..cc2d602
+--- /dev/null
++++ b/include/stk/Sampler.h
+@@ -0,0 +1 @@
++#include "../Sampler.h"
+diff --git a/include/stk/Saxofony.h b/include/stk/Saxofony.h
+new file mode 100644
+index 0000000..578bc6a
+--- /dev/null
++++ b/include/stk/Saxofony.h
+@@ -0,0 +1 @@
++#include "../Saxofony.h"
+diff --git a/include/stk/Shakers.h b/include/stk/Shakers.h
+new file mode 100644
+index 0000000..e37f9c4
+--- /dev/null
++++ b/include/stk/Shakers.h
+@@ -0,0 +1 @@
++#include "../Shakers.h"
+diff --git a/include/stk/Simple.h b/include/stk/Simple.h
+new file mode 100644
+index 0000000..8ca238e
+--- /dev/null
++++ b/include/stk/Simple.h
+@@ -0,0 +1 @@
++#include "../Simple.h"
+diff --git a/include/stk/SineWave.h b/include/stk/SineWave.h
+new file mode 100644
+index 0000000..0c46f87
+--- /dev/null
++++ b/include/stk/SineWave.h
+@@ -0,0 +1 @@
++#include "../SineWave.h"
+diff --git a/include/stk/SingWave.h b/include/stk/SingWave.h
+new file mode 100644
+index 0000000..75ecd9e
+--- /dev/null
++++ b/include/stk/SingWave.h
+@@ -0,0 +1 @@
++#include "../SingWave.h"
+diff --git a/include/stk/Sitar.h b/include/stk/Sitar.h
+new file mode 100644
+index 0000000..9901095
+--- /dev/null
++++ b/include/stk/Sitar.h
+@@ -0,0 +1 @@
++#include "../Sitar.h"
+diff --git a/include/stk/Skini.h b/include/stk/Skini.h
+new file mode 100644
+index 0000000..b26c6fa
+--- /dev/null
++++ b/include/stk/Skini.h
+@@ -0,0 +1 @@
++#include "../Skini.h"
+diff --git a/include/stk/Socket.h b/include/stk/Socket.h
+new file mode 100644
+index 0000000..0b03f16
+--- /dev/null
++++ b/include/stk/Socket.h
+@@ -0,0 +1 @@
++#include "../Socket.h"
+diff --git a/include/stk/Sphere.h b/include/stk/Sphere.h
+new file mode 100644
+index 0000000..0b08444
+--- /dev/null
++++ b/include/stk/Sphere.h
+@@ -0,0 +1 @@
++#include "../Sphere.h"
+diff --git a/include/stk/StifKarp.h b/include/stk/StifKarp.h
+new file mode 100644
+index 0000000..501dedf
+--- /dev/null
++++ b/include/stk/StifKarp.h
+@@ -0,0 +1 @@
++#include "../StifKarp.h"
+diff --git a/include/stk/Stk.h b/include/stk/Stk.h
+new file mode 100644
+index 0000000..205e745
+--- /dev/null
++++ b/include/stk/Stk.h
+@@ -0,0 +1 @@
++#include "../Stk.h"
+diff --git a/include/stk/TapDelay.h b/include/stk/TapDelay.h
+new file mode 100644
+index 0000000..58ae677
+--- /dev/null
++++ b/include/stk/TapDelay.h
+@@ -0,0 +1 @@
++#include "../TapDelay.h"
+diff --git a/include/stk/TcpClient.h b/include/stk/TcpClient.h
+new file mode 100644
+index 0000000..bbfa17e
+--- /dev/null
++++ b/include/stk/TcpClient.h
+@@ -0,0 +1 @@
++#include "../TcpClient.h"
+diff --git a/include/stk/TcpServer.h b/include/stk/TcpServer.h
+new file mode 100644
+index 0000000..59bcbf2
+--- /dev/null
++++ b/include/stk/TcpServer.h
+@@ -0,0 +1 @@
++#include "../TcpServer.h"
+diff --git a/include/stk/Thread.h b/include/stk/Thread.h
+new file mode 100644
+index 0000000..a4c4440
+--- /dev/null
++++ b/include/stk/Thread.h
+@@ -0,0 +1 @@
++#include "../Thread.h"
+diff --git a/include/stk/TubeBell.h b/include/stk/TubeBell.h
+new file mode 100644
+index 0000000..a692306
+--- /dev/null
++++ b/include/stk/TubeBell.h
+@@ -0,0 +1 @@
++#include "../TubeBell.h"
+diff --git a/include/stk/Twang.h b/include/stk/Twang.h
+new file mode 100644
+index 0000000..2fd6cfc
+--- /dev/null
++++ b/include/stk/Twang.h
+@@ -0,0 +1 @@
++#include "../Twang.h"
+diff --git a/include/stk/TwoPole.h b/include/stk/TwoPole.h
+new file mode 100644
+index 0000000..dd1b644
+--- /dev/null
++++ b/include/stk/TwoPole.h
+@@ -0,0 +1 @@
++#include "../TwoPole.h"
+diff --git a/include/stk/TwoZero.h b/include/stk/TwoZero.h
+new file mode 100644
+index 0000000..f7c7507
+--- /dev/null
++++ b/include/stk/TwoZero.h
+@@ -0,0 +1 @@
++#include "../TwoZero.h"
+diff --git a/include/stk/UdpSocket.h b/include/stk/UdpSocket.h
+new file mode 100644
+index 0000000..9d3d311
+--- /dev/null
++++ b/include/stk/UdpSocket.h
+@@ -0,0 +1 @@
++#include "../UdpSocket.h"
+diff --git a/include/stk/Vector3D.h b/include/stk/Vector3D.h
+new file mode 100644
+index 0000000..23bea81
+--- /dev/null
++++ b/include/stk/Vector3D.h
+@@ -0,0 +1 @@
++#include "../Vector3D.h"
+diff --git a/include/stk/VoicForm.h b/include/stk/VoicForm.h
+new file mode 100644
+index 0000000..aeeb802
+--- /dev/null
++++ b/include/stk/VoicForm.h
+@@ -0,0 +1 @@
++#include "../VoicForm.h"
+diff --git a/include/stk/Voicer.h b/include/stk/Voicer.h
+new file mode 100644
+index 0000000..28d508d
+--- /dev/null
++++ b/include/stk/Voicer.h
+@@ -0,0 +1 @@
++#include "../Voicer.h"
+diff --git a/include/stk/Whistle.h b/include/stk/Whistle.h
+new file mode 100644
+index 0000000..74fa244
+--- /dev/null
++++ b/include/stk/Whistle.h
+@@ -0,0 +1 @@
++#include "../Whistle.h"
+diff --git a/include/stk/Wurley.h b/include/stk/Wurley.h
+new file mode 100644
+index 0000000..ba8c2f4
+--- /dev/null
++++ b/include/stk/Wurley.h
+@@ -0,0 +1 @@
++#include "../Wurley.h"
+diff --git a/include/stk/WvIn.h b/include/stk/WvIn.h
+new file mode 100644
+index 0000000..db9a901
+--- /dev/null
++++ b/include/stk/WvIn.h
+@@ -0,0 +1 @@
++#include "../WvIn.h"
+diff --git a/include/stk/WvOut.h b/include/stk/WvOut.h
+new file mode 100644
+index 0000000..33b92d9
+--- /dev/null
++++ b/include/stk/WvOut.h
+@@ -0,0 +1 @@
++#include "../WvOut.h"

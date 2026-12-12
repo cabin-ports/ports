@@ -1,0 +1,76 @@
+[package.upstream]
+url = "https://github.com/thestk/stk/archive/refs/tags/5.0.1.tar.gz"
+checksum = "sha256:1dd1a5063efa43d4bc9792d1394b395672fb2222cdb0e56c7c8e3f6db22ece86"
+format = "tar.gz"
+strip-prefix = "stk-5.0.1"
+# Upstream installs the headers to include/stk/ (src/Makefile.in:99-100); 104 headers
+# exceed Cabin's 16 copy steps, so the patch adds a forwarder for each.
+patches = ["patches/0001-add-stk-include-forwarders.patch"]
+
+[package]
+name = "cabin-ports/stk"
+version = "5.0.1"
+# LICENSE: the MIT text with one added, non-binding request that modifications
+# be sent to the original developer.
+license = "LicenseRef-STK"
+include = [
+  "LICENSE", "README.md", "include", "patches", "rawwaves",
+  "src/ADSR.cpp", "src/Asymp.cpp", "src/BandedWG.cpp", "src/BeeThree.cpp", "src/BiQuad.cpp",
+  "src/Blit.cpp", "src/BlitSaw.cpp", "src/BlitSquare.cpp", "src/BlowBotl.cpp",
+  "src/BlowHole.cpp", "src/Bowed.cpp", "src/Brass.cpp", "src/Chorus.cpp", "src/Clarinet.cpp",
+  "src/Delay.cpp", "src/DelayA.cpp", "src/DelayL.cpp", "src/Drummer.cpp", "src/Echo.cpp",
+  "src/Envelope.cpp", "src/FileLoop.cpp", "src/FileRead.cpp", "src/FileWrite.cpp",
+  "src/FileWvIn.cpp", "src/FileWvOut.cpp", "src/Fir.cpp", "src/Flute.cpp", "src/FM.cpp",
+  "src/FMVoices.cpp", "src/FormSwep.cpp", "src/FreeVerb.cpp", "src/Granulate.cpp",
+  "src/Guitar.cpp", "src/HevyMetl.cpp", "src/Iir.cpp", "src/JCRev.cpp", "src/LentPitShift.cpp",
+  "src/Mandolin.cpp", "src/Mesh2D.cpp", "src/Messager.cpp", "src/MidiFileIn.cpp",
+  "src/Modal.cpp", "src/ModalBar.cpp", "src/Modulate.cpp", "src/Moog.cpp", "src/Noise.cpp",
+  "src/NRev.cpp", "src/OnePole.cpp", "src/OneZero.cpp", "src/PercFlut.cpp", "src/Phonemes.cpp",
+  "src/PitShift.cpp", "src/Plucked.cpp", "src/PoleZero.cpp", "src/PRCRev.cpp",
+  "src/Recorder.cpp", "src/Resonate.cpp", "src/Rhodey.cpp", "src/Sampler.cpp",
+  "src/Saxofony.cpp", "src/Shakers.cpp", "src/Simple.cpp", "src/SineWave.cpp",
+  "src/SingWave.cpp", "src/Sitar.cpp", "src/Skini.cpp", "src/Sphere.cpp", "src/StifKarp.cpp",
+  "src/Stk.cpp", "src/TapDelay.cpp", "src/TubeBell.cpp", "src/Twang.cpp", "src/TwoPole.cpp",
+  "src/TwoZero.cpp", "src/Voicer.cpp", "src/VoicForm.cpp", "src/Whistle.cpp", "src/Wurley.cpp",
+]
+
+# The non-realtime build (configure --disable-realtime, src/Makefile.in; CMake
+# globs every src/*.cpp even with -DREALTIME=OFF).  src/include (unused OS
+# headers) is not packaged.  Not ported: realtime audio and MIDI (RtAudio, RtMidi,
+# RtWvIn, RtWvOut), network streaming (InetWvIn, InetWvOut, Socket, TcpClient,
+# TcpServer, UdpSocket), Thread, Mutex, Messager's live input and Stk::sleep:
+# upstream's realtime build needs the system ALSA on Linux, which no port
+# supplies.  Instruments load their samples from rawwaves/ at run time (default
+# ../../rawwaves/ of the working directory, Stk.h:614): an application deploys
+# them and calls Stk::setRawwavePath().
+# C++11 is stated in CMakeLists.txt:4; cl takes C++14.  CMakeLists.txt:117-122
+# defines __LITTLE_ENDIAN__ (after testing the byte order) and _USE_MATH_DEFINES;
+# BiQuad.h uses M_SQRT1_2.  Cabin has no byte-order cfg, so __LITTLE_ENDIAN__ is
+# defined for every target: big-endian targets are not supported.
+[target.stk]
+type = "library"
+sources = [
+  "src/ADSR.cpp", "src/Asymp.cpp", "src/BandedWG.cpp", "src/BeeThree.cpp", "src/BiQuad.cpp",
+  "src/Blit.cpp", "src/BlitSaw.cpp", "src/BlitSquare.cpp", "src/BlowBotl.cpp",
+  "src/BlowHole.cpp", "src/Bowed.cpp", "src/Brass.cpp", "src/Chorus.cpp", "src/Clarinet.cpp",
+  "src/Delay.cpp", "src/DelayA.cpp", "src/DelayL.cpp", "src/Drummer.cpp", "src/Echo.cpp",
+  "src/Envelope.cpp", "src/FileLoop.cpp", "src/FileRead.cpp", "src/FileWrite.cpp",
+  "src/FileWvIn.cpp", "src/FileWvOut.cpp", "src/Fir.cpp", "src/Flute.cpp", "src/FM.cpp",
+  "src/FMVoices.cpp", "src/FormSwep.cpp", "src/FreeVerb.cpp", "src/Granulate.cpp",
+  "src/Guitar.cpp", "src/HevyMetl.cpp", "src/Iir.cpp", "src/JCRev.cpp", "src/LentPitShift.cpp",
+  "src/Mandolin.cpp", "src/Mesh2D.cpp", "src/Messager.cpp", "src/MidiFileIn.cpp",
+  "src/Modal.cpp", "src/ModalBar.cpp", "src/Modulate.cpp", "src/Moog.cpp", "src/Noise.cpp",
+  "src/NRev.cpp", "src/OnePole.cpp", "src/OneZero.cpp", "src/PercFlut.cpp", "src/Phonemes.cpp",
+  "src/PitShift.cpp", "src/Plucked.cpp", "src/PoleZero.cpp", "src/PRCRev.cpp",
+  "src/Recorder.cpp", "src/Resonate.cpp", "src/Rhodey.cpp", "src/Sampler.cpp",
+  "src/Saxofony.cpp", "src/Shakers.cpp", "src/Simple.cpp", "src/SineWave.cpp",
+  "src/SingWave.cpp", "src/Sitar.cpp", "src/Skini.cpp", "src/Sphere.cpp", "src/StifKarp.cpp",
+  "src/Stk.cpp", "src/TapDelay.cpp", "src/TubeBell.cpp", "src/Twang.cpp", "src/TwoPole.cpp",
+  "src/TwoZero.cpp", "src/Voicer.cpp", "src/VoicForm.cpp", "src/Whistle.cpp", "src/Wurley.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+defines = ["__LITTLE_ENDIAN__", "_USE_MATH_DEFINES"]
+interface-defines = ["_USE_MATH_DEFINES"]
+links = "stk"
