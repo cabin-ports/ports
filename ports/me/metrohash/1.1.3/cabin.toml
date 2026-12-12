@@ -1,0 +1,46 @@
+[package.upstream]
+url = "https://github.com/jandrewrogers/MetroHash/archive/refs/tags/v1.1.3.tar.gz"
+checksum = "sha256:43991740b3e065151dc46fa4336295480a27913c42b45a42bbf7c760cade4229"
+format = "tar.gz"
+strip-prefix = "MetroHash-1.1.3"
+# The four public headers are copied into include/ so the consumer include path
+# omits src/platform.h and src/testvector.h.
+[[package.upstream.copy]]
+from = "src/metrohash.h"
+to = "include/metrohash.h"
+
+[[package.upstream.copy]]
+from = "src/metrohash64.h"
+to = "include/metrohash64.h"
+
+[[package.upstream.copy]]
+from = "src/metrohash128.h"
+to = "include/metrohash128.h"
+
+[[package.upstream.copy]]
+from = "src/metrohash128crc.h"
+to = "include/metrohash128crc.h"
+
+[package]
+name = "cabin-ports/metrohash"
+version = "1.1.3"
+license = "Apache-2.0"
+
+[target.metrohash]
+type = "library"
+sources = ["src/metrohash64.cpp", "src/metrohash128.cpp"]
+include-dirs = ["include"]
+# Upstream states no standard; C++98 is the lowest measured to compile
+# metrohash64.cpp and metrohash128.cpp, and cl has no flag below C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++98"
+links = "metrohash"
+
+# metrohash128crc.cpp calls _mm_crc32_u64 (SSE4.2) without a guard, so it is
+# built on x86_64 only.  Elsewhere metrohash128crc_1 and _2 stay declared by
+# metrohash.h but are not defined.
+[target.'cfg(arch = "x86_64")'.sources]
+metrohash = ["src/metrohash128crc.cpp"]
+
+[target.metrohash.instruction-sets]
+"src/metrohash128crc.cpp" = ["sse4.2"]
