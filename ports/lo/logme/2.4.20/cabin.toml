@@ -1,0 +1,229 @@
+[package.upstream]
+url = "https://github.com/efmsoft/logme/archive/refs/tags/v2.4.20.tar.gz"
+checksum = "sha256:ef3b8665e195fe37a9a95e5e6fc4020220daec835d51a8315818b8235e45700a"
+format = "tar.gz"
+strip-prefix = "logme-2.4.20"
+
+[package]
+name = "cabin-ports/logme"
+version = "2.4.20"
+license = "Apache-2.0"
+# Every public header but logme/include/Logme/Json/RSJparser.hpp
+# (GPL-3.0-or-later), which nothing includes.
+include = [
+  "LICENSE",
+  "logme/include/Logme/AllStatI.h",
+  "logme/include/Logme/AnsiColorEscape.h",
+  "logme/include/Logme/ArgumentList.h",
+  "logme/include/Logme/Channel.h",
+  "logme/include/Logme/Check.h",
+  "logme/include/Logme/Colorizer.h",
+  "logme/include/Logme/Context.h",
+  "logme/include/Logme/ControlConfig.h",
+  "logme/include/Logme/ControlPolicy.h",
+  "logme/include/Logme/Convert.h",
+  "logme/include/Logme/CrashLog.h",
+  "logme/include/Logme/CritSection.h",
+  "logme/include/Logme/DayChangeDetector.h",
+  "logme/include/Logme/EnvironmentControl.h",
+  "logme/include/Logme/FastFormat.h",
+  "logme/include/Logme/GlogCompat.h",
+  "logme/include/Logme/ID.h",
+  "logme/include/Logme/Logger.h",
+  "logme/include/Logme/Logme.h",
+  "logme/include/Logme/LogmeC.h",
+  "logme/include/Logme/MemoryUsageTracker.h",
+  "logme/include/Logme/Module.h",
+  "logme/include/Logme/ObfString.h",
+  "logme/include/Logme/Obfuscate.h",
+  "logme/include/Logme/OutputFlags.h",
+  "logme/include/Logme/Override.h",
+  "logme/include/Logme/Printer.h",
+  "logme/include/Logme/Procedure.h",
+  "logme/include/Logme/ReentryGuard.h",
+  "logme/include/Logme/SID.h",
+  "logme/include/Logme/SafeID.h",
+  "logme/include/Logme/Ssl.h",
+  "logme/include/Logme/Stream.h",
+  "logme/include/Logme/Template.h",
+  "logme/include/Logme/ThreadChannel.h",
+  "logme/include/Logme/ThreadField.h",
+  "logme/include/Logme/ThreadName.h",
+  "logme/include/Logme/ThreadOverride.h",
+  "logme/include/Logme/ThreadSubsystem.h",
+  "logme/include/Logme/TracePoint.h",
+  "logme/include/Logme/Types.h",
+  "logme/include/Logme/Utils.h",
+  "logme/include/Logme/version.h",
+  "logme/include/Logme/Backend",
+  "logme/include/Logme/Buffer",
+  "logme/include/Logme/Console",
+  "logme/include/Logme/Debug",
+  "logme/include/Logme/Detail",
+  "logme/include/Logme/File",
+  "logme/include/Logme/Json/Loader.h",
+  "logme/include/Logme/Time",
+  "logme/include/Logme/WindowsEventLog",
+  "logme/source",
+]
+# C++20 is upstream's stated standard (README.md:342-344, CMakeLists.txt:31-33).
+cxx-standard = "c++20"
+
+[dependencies]
+"cabin-ports/jsoncpp" = "=1.9.8"
+
+# The static library upstream's CMake builds (logme/CMakeLists.txt): every
+# source under logme/source, each platform file guarded by the platform it
+# serves, with JsonCpp (USE_JSONCPP), which upstream's AUTO default uses when
+# it finds it.  Not ported: the shared library logmed, the tools and examples,
+# the fmt backend (LOGME_FMT_FORMAT) and gzip compression of rotated files
+# (USE_ZLIB).  Not reproduced: the LOGME_STD_FORMAT probe; std::format stays on
+# (CMakeLists.txt:93-190).  Nor cl's /Zc:preprocessor (CMakeLists.txt:35-38),
+# which Cabin does not pass.
+[target.logme]
+type = "library"
+sources = [
+  "logme/source/Backend/Backend.cpp",
+  "logme/source/Backend/BackendConfig.cpp",
+  "logme/source/Backend/BufferBackend.cpp",
+  "logme/source/Backend/BufferBackendConfig.cpp",
+  "logme/source/Backend/CallbackBackend.cpp",
+  "logme/source/Backend/CallbackBackendConfig.cpp",
+  "logme/source/Backend/ConsoleBackend.cpp",
+  "logme/source/Backend/ConsoleBackendConfig.cpp",
+  "logme/source/Backend/DebugBackend.cpp",
+  "logme/source/Backend/FileBackend.cpp",
+  "logme/source/Backend/FileBackendConfig.cpp",
+  "logme/source/Backend/MemoryTrackedBackend.cpp",
+  "logme/source/Backend/RingBufferBackend.cpp",
+  "logme/source/Backend/RingBufferBackendConfig.cpp",
+  "logme/source/Backend/SharedFileBackend.cpp",
+  "logme/source/Backend/SharedFileBackendConfig.cpp",
+  "logme/source/Backend/WindowsEventLogBackend.cpp",
+  "logme/source/Backend/WindowsEventLogBackendConfig.cpp",
+  "logme/source/BindAllStat.cpp",
+  "logme/source/Buffer/BufferQueue.cpp",
+  "logme/source/Buffer/DataBuffer.cpp",
+  "logme/source/Channel.cpp",
+  "logme/source/Check.cpp",
+  "logme/source/Colorizer.cpp",
+  "logme/source/Config/ByteSizeValue.cpp",
+  "logme/source/Config/Config.cpp",
+  "logme/source/Config/Helper.cpp",
+  "logme/source/Config/ParseChannel.cpp",
+  "logme/source/Config/ParseControl.cpp",
+  "logme/source/Config/ParseFlags.cpp",
+  "logme/source/Config/ParseHomeDirectory.cpp",
+  "logme/source/Config/ParseSubsystem.cpp",
+  "logme/source/Config/TimeIntervalValue.cpp",
+  "logme/source/Console/ConsoleManager.cpp",
+  "logme/source/Console/ConsoleManagerFactory.cpp",
+  "logme/source/Context.cpp",
+  "logme/source/Control/Command/CmdBackend.cpp",
+  "logme/source/Control/Command/CmdChannel.cpp",
+  "logme/source/Control/Command/CmdFlags.cpp",
+  "logme/source/Control/Command/CmdHelp.cpp",
+  "logme/source/Control/Command/CmdLevel.cpp",
+  "logme/source/Control/Command/CmdList.cpp",
+  "logme/source/Control/Command/CmdLogs.cpp",
+  "logme/source/Control/Command/CmdOverview.cpp",
+  "logme/source/Control/Command/CmdSubsystem.cpp",
+  "logme/source/Control/Command/CmdTrace.cpp",
+  "logme/source/Control/CommandDescriptor.cpp",
+  "logme/source/Control/CommandRegistrar.cpp",
+  "logme/source/Control/Control.cpp",
+  "logme/source/Control/ControlDiscovery.cpp",
+  "logme/source/Control/ControlPolicy.cpp",
+  "logme/source/Control/Discovery.cpp",
+  "logme/source/Control/EnvironmentControl.cpp",
+  "logme/source/Control/Json.cpp",
+  "logme/source/Convert.cpp",
+  "logme/source/CrashLog.cpp",
+  "logme/source/CritSection.cpp",
+  "logme/source/DayChangeDetector.cpp",
+  "logme/source/Debug/DebugManager.cpp",
+  "logme/source/Debug/DebugManagerFactory.cpp",
+  "logme/source/Dump.cpp",
+  "logme/source/Environment.cpp",
+  "logme/source/FastFormat.cpp",
+  "logme/source/File/CompressionManager.cpp",
+  "logme/source/File/DirectorySizeWatchdog.cpp",
+  "logme/source/File/FileArchivePolicy.cpp",
+  "logme/source/File/FileManager.cpp",
+  "logme/source/File/FileManagerFactory.cpp",
+  "logme/source/File/FileTimeRotationPolicy.cpp",
+  "logme/source/File/RetentionCleaner.cpp",
+  "logme/source/File/buffered_file_io.cpp",
+  "logme/source/File/exe_path.cpp",
+  "logme/source/File/file_io.cpp",
+  "logme/source/File/handle_path.cpp",
+  "logme/source/IntJeaiii.cpp",
+  "logme/source/Json/Loader.cpp",
+  "logme/source/Logger.cpp",
+  "logme/source/LogmeC.cpp",
+  "logme/source/MemoryUsageTracker.cpp",
+  "logme/source/Module.cpp",
+  "logme/source/Obfuscate.cpp",
+  "logme/source/OutputFlags.cpp",
+  "logme/source/Override.cpp",
+  "logme/source/Printer.cpp",
+  "logme/source/Procedure.cpp",
+  "logme/source/ReentryGuard.cpp",
+  "logme/source/SID.cpp",
+  "logme/source/SafeID.cpp",
+  "logme/source/Ssl/Ssl.cpp",
+  "logme/source/Stream.cpp",
+  "logme/source/Template.cpp",
+  "logme/source/ThreadChannel.cpp",
+  "logme/source/ThreadField.cpp",
+  "logme/source/ThreadName.cpp",
+  "logme/source/ThreadOverride.cpp",
+  "logme/source/ThreadSubsystem.cpp",
+  "logme/source/Time/datetime_common.cpp",
+  "logme/source/Time/datetime_lx.cpp",
+  "logme/source/Time/datetime_utils.cpp",
+  "logme/source/Time/datetime_win.cpp",
+  "logme/source/TracePoint.cpp",
+  "logme/source/Utils.cpp",
+  "logme/source/WindowsEventLog/WindowsEventLogManager.cpp",
+  "logme/source/WindowsEventLog/WindowsEventLogManagerFactory.cpp",
+]
+include-dirs = ["logme/include"]
+defines = [
+  "USE_JSONCPP",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_LOGME_STATIC_BUILD_",
+  "_WINSOCK_DEPRECATED_NO_WARNINGS",
+]
+interface-defines = ["USE_JSONCPP", "_LOGME_STATIC_BUILD_"]
+interface-cxx-standard = "c++20"
+links = "logme"
+deps = [{ name = "cabin-ports/jsoncpp", public = true }]
+
+# <Logme/LogmeC.h>, upstream's C interface to logme, for C consumers: Cabin
+# refuses C consumers of logme, whose public JsonCpp edge has no C interface
+# (measured).  Upstream states no C standard; C89 is measured.
+[target.logme_c]
+type = "header-only"
+include-dirs = ["logme/include"]
+interface-defines = ["_LOGME_STATIC_BUILD_"]
+interface-c-standard = "c89"
+interface-cxx-standard = "none"
+deps = ["logme"]
+
+# Results of upstream's _fwrite_nolock and fwrite_unlocked probes
+# (CMakeLists.txt:66-91).  Control/Control.cpp calls Winsock, which upstream's
+# own consumers link (tests/CApi/CMakeLists.txt).
+[target.'cfg(os = "windows")'.profile]
+defines = ["LOGME_HAS_FWRITE_NOLOCK"]
+link-libs = ["advapi32", "ws2_32"]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["LOGME_HAS_FWRITE_UNLOCKED"]
+
+# Threads and CMAKE_DL_LIBS outside Windows (logme/CMakeLists.txt:58-63).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
+link-libs = ["dl"]
