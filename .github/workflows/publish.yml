@@ -222,12 +222,12 @@ jobs:
         if: steps.pending.outputs.work == 'true'
         env:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/pending" -Z remote-registry --index-url "$REGISTRY"
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/pending" -Z remote-registry --index-url "$REGISTRY"
       - if: steps.pending.outputs.work == 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: record
-          path: ${{ runner.temp }}/record-1.json
+          path: ${{ runner.temp }}/record.json
           if-no-files-found: error
           retention-days: 1
 
@@ -351,7 +351,7 @@ jobs:
         if: steps.fresh.outputs.go == 'true'
         env:
           NEW_REVISION: ${{ steps.mode.outputs.mode == 'all' }}
-        run: .github/scripts/upload-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/record/record-1.json" "$RUNNER_TEMP/receipts-$GITHUB_RUN_ATTEMPT.jsonl" "$RUNNER_TEMP/pending"
+        run: .github/scripts/upload-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/record/record.json" "$RUNNER_TEMP/receipts-$GITHUB_RUN_ATTEMPT.jsonl" "$RUNNER_TEMP/pending"
       # Whatever happened above: the receipts of uploads before a
       # failure or a cancellation must reach the log too.
       - id: receipts
