@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/libtwolame/config.h
+@@ -0,0 +1,6 @@
++/* What configure.ac finds that the sources read: HAVE_MALLOC_H is a profile define. */
++#define HAVE_STDLIB_H 1
++#define HAVE_STRING_H 1
++#define PACKAGE_VERSION "0.4.0"
++#define PACKAGE_URL "http://www.twolame.org/"
++#define PACKAGE_BUGREPORT "twolame-discuss@lists.sourceforge.net"
