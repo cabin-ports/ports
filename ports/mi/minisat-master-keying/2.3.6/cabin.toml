@@ -1,0 +1,55 @@
+[package.upstream]
+url = "https://github.com/master-keying/minisat/archive/refs/tags/v2.3.6.tar.gz"
+checksum = "sha256:30ab2f7c717786e329b049792ccca0ae37d38f9a0f71fb017d1ec943accd023b"
+format = "tar.gz"
+strip-prefix = "minisat-2.3.6"
+# Patch 0001 includes <limits> in Vec.h, which uses std::numeric_limits (measured:
+# g++-16 -std=c++14, "'numeric_limits' is not a member of 'std'").
+# MIT License notice of minisat/mtl/Vec.h, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright (c) 2003-2007, Niklas Een, Niklas Sorensson
+# Copyright (c) 2007-2010, Niklas Sorensson
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+# associated documentation files (the "Software"), to deal in the Software without restriction,
+# including without limitation the rights to use, copy, modify, merge, publish, distribute,
+# sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all copies or
+# substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+# NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+# OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-include-limits.patch"]
+
+[package]
+name = "cabin-ports/minisat-master-keying"
+version = "2.3.6"
+license = "MIT"
+include = ["LICENSE", "README.md", "minisat", "patches"]
+
+# master-keying's fork of MiniSat 2.2 (not niklasso/minisat).  It defines the
+# same Minisat namespace and symbols as cabin-ports/minisat, so one program
+# links only one of them.
+# Not ported: the two Main.cc command-line programs.
+[target.minisat]
+type = "library"
+sources = [
+  "minisat/core/OutOfMemoryException.cc",
+  "minisat/core/Solver.cc",
+  "minisat/core/SolverTypes.cc",
+  "minisat/core/ThrowOOMException.cc",
+  "minisat/simp/SimpSolver.cc",
+  "minisat/utils/Options.cc",
+  "minisat/utils/System.cc",
+]
+include-dirs = ["."]
+# MSVC takes no lower implementation standard than c++14.  Upstream states
+# C++11 (README.md, "Key principles").
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "minisat"
