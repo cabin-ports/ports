@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/felselva/mathc/archive/refs/tags/v2019.02.16.0.tar.gz"
+checksum = "sha256:2caa0830215491fbc9cf62e2eb30e36e4747d9568d25633542914851b20c0e67"
+format = "tar.gz"
+strip-prefix = "mathc-2019.02.16.0"
+
+[package]
+name = "cabin-ports/mathc"
+# Upstream's tag v2019.02.16.0 (MATHC_VERSION_* in mathc.h).
+version = "2019.2.16"
+license = "Zlib"
+include = ["LICENSE", "README.md", "mathc.c", "mathc.h"]
+
+# The defaults of mathc.h's configuration macros (32-bit mint_t, single-precision
+# mfloat_t, no unions); changing them changes the ABI.  mathc.h has no extern "C"
+# guard, so C++ consumers wrap the include themselves.
+[target.mathc]
+type = "library"
+sources = ["mathc.c"]
+include-dirs = ["."]
+# Upstream states no standard; the C99 and C++98 floors are measured (consumers
+# at those standards build and pass).
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# mathc.c calls the float libm functions (sinf, sqrtf, ...).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
