@@ -56,10 +56,9 @@ own symbol namespace claims its own identity (`miniz` claims `"miniz"`, not `"z"
 
 ## Upstream sources
 
-Ports reach consumers as published `cabin-ports/*` registry packages; nothing here is consumed from
-a user's manifest directly.  A port is distributed as a recipe: its manifest, declared patches,
-and build script, from which the user's Cabin rebuilds the package out of the pinned upstream
-archive ([Recipe distribution](docs/publishing.md#recipe-distribution)).
+Ports reach consumers as published `cabin-ports/*` registry packages
+([Recipe distribution](docs/publishing.md#recipe-distribution) describes what they hold); nothing
+here is consumed from a user's manifest directly.
 
 To rebuild a port's sources, Cabin downloads the archive, verifies its pinned checksum, safely
 extracts it, applies the declared `[[package.upstream.copy]]` steps and then the declared
@@ -180,13 +179,13 @@ requires it build only
 
 ## Licenses and notices
 
-What a port distributes is its recipe ([Upstream sources](#upstream-sources)): the manifest and
-the declared patches.  Upstream's files reach the user from upstream's archive, with upstream's
-own license files and notices, and the user's Cabin copies and patches them in the user's tree.
-A port keeps those notices intact and declares the package's terms as upstream states them.  It
-does not repair gaps in upstream's notices, and it does not make sources or builds ready for
-redistribution: a user who redistributes sources, a vendor directory, or what they build meets
-the licenses of what they redistribute.
+What a port distributes is its recipe
+([Recipe distribution](docs/publishing.md#recipe-distribution)).  Upstream's files reach the user
+from upstream's archive, with upstream's own license files and notices, and the user's Cabin copies
+and patches them in the user's tree.  A port keeps those notices intact and declares the package's
+terms as upstream states them.  It does not repair gaps in upstream's notices, and it does not make
+sources or builds ready for redistribution: a user who redistributes sources, a vendor directory,
+or what they build meets the licenses of what they redistribute.
 
 A port's license information is a best effort that relies on upstream's own statements.  It is
 not legal advice, and no review certifies it: a port does not promise that its `license` is
@@ -379,7 +378,6 @@ merging it publishes nothing by itself, since only a full `all` publish uploads 
 Retiring a specific *version* of a foundation port removes `ports/<prefix>/<name>/<version>/`;
 retiring an entire port removes the whole `ports/<prefix>/<name>/` directory.
 
-A version that must not be distributed, for an unresolved licensing or other substantive problem,
-leaves the catalog the same way, together with the versions that require it, and the pull request
-that removes it states why.  Only the maintainers decide such a removal; a pull request that finds
-a restriction states the evidence and waits for their decision.
+A version found to have a blocker ([Pull requests](#pull-requests)) after it entered the catalog is
+removed the same way, together with the versions that require it.  Only the maintainers decide such
+a removal; a pull request that finds a restriction states the evidence and waits for their decision.
