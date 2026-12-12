@@ -3,13 +3,8 @@ name: CI
 # The merge queue's run is the authoritative pre-merge validation;
 # `required` is the only required check.
 on:
-  pull_request:
-  merge_group:
-  # Every port on main, every archive fetched from upstream: what shows
-  # an upstream archive gone or an image change that breaks a port,
-  # which no commit records.
-  schedule:
-    - cron: "23 3 * * *"
+  push:
+    branches: ["probe/publish-perf-*"]
 
 permissions:
   contents: read
@@ -20,54 +15,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  PROBE_CABIN_REV: REV
+  PROBE_CARGO_PROFILE: --debug
 
 jobs:
-  # The Cabin commit .github/cabin-rev pins; every job installs the
-  # `cabin` binary from it (docs/maintaining.md, "Cabin revision").
-  pin:
-    runs-on: ubuntu-slim
-    outputs:
-      cabin-rev: ${{ steps.rev.outputs.cabin-rev }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            .github/cabin-rev
-            .github/scripts/
-          sparse-checkout-cone-mode: false
-      # The pin must be one full commit on cabinpkg/cabin's main. A
-      # fork-only commit resolves through the parent URL too, and
-      # publish.yml runs the pinned cabin beside the OIDC token.
-      - id: rev
-        name: Check the pinned Cabin commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .github/scripts/cabin-rev.sh --on-main
-
-  lint:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - run: shellcheck .github/scripts/*.sh
-      - uses: actions/setup-go@v7.1.0
-        with:
-          go-version: "1.27.3"
-          cache: false
-      - run: go run mvdan.cc/sh/v3/cmd/shfmt@v3.14.1 -d -i 2 .github/scripts
-      # actionlint does not know publish.yml's `concurrency.queue`.
-      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -ignore 'unexpected key "queue" for "concurrency" section'
-      - run: .github/scripts/check-inline-runs.sh
-      # .github/workflows/actions.lock is generated; see AGENTS.md.
-      - name: Verify the actions lockfile
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh extension install github/gh-actions-lock --pin v0.4.1
-          gh actions-lock --verify
-
   # `cabin publish --dry-run` of every port the change needs: its recipe
   # is staged, the package rebuilt from it, and its consumer tests run,
   # on each platform the ports must support (docs/maintaining.md, "CI").
@@ -75,7 +26,6 @@ jobs:
   # Each names its image: a label that moves to a new release by itself
   # brings a toolchain no port was checked with.
   check-linux:
-    needs: pin
     runs-on: ubuntu-24.04
     steps: &check
       - uses: actions/checkout@v7.0.1
@@ -96,8 +46,8 @@ jobs:
       - name: Install the pinned cabin
         shell: bash
         env:
-          CABIN_REV: ${{ needs.pin.outputs.cabin-rev }}
-        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+          CABIN_REV: ${{ env.PROBE_CABIN_REV }}
+        run: cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
@@ -185,12 +135,11 @@ jobs:
           # D:; Cabin's scratch trees and MSVC's temporaries follow TMP.
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
+        run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
 
   # Which of the image's OpenSSL installations a build script links.
   # On Linux pkg-config finds the distribution's.
   check-macos:
-    needs: pin
     runs-on: macos-26
     env:
       CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
@@ -199,31 +148,9 @@ jobs:
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.
   check-windows:
-    needs: pin
     runs-on: windows-2025-vs2026
     env:
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       # Where the `Install MPI` step puts the Microsoft MPI SDK.
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
     steps: *check
-
-  # The required check: green only when every job it needs succeeded.
-  # Its steps carry no `if:`; a skipped step would read as green.
-  required:
-    needs: [pin, lint, check-linux, check-macos, check-windows]
-    if: always()
-    runs-on: ubuntu-slim
-    permissions:
-      actions: read # the run's job list
-      contents: read
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/scripts/
-          sparse-checkout-cone-mode: false
-      - name: Fail unless every job succeeded
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NEEDS: ${{ toJSON(needs) }}
-        run: .github/scripts/require-needs.sh
