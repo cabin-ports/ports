@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/beached/utf_range/archive/refs/tags/v2.2.7.tar.gz"
+checksum = "sha256:c6c9e6ab95f21622d3e9c2240ec793d3e0e7f8512066f34679e4a443c1ce35a7"
+format = "tar.gz"
+strip-prefix = "utf_range-2.2.7"
+
+[package]
+name = "cabin-ports/daw-utf-range"
+version = "2.2.7"
+license = "BSL-1.0"
+include = ["LICENSE.md", "include"]
+
+[dependencies]
+"cabin-ports/daw-header-libraries" = "=2.136.0"
+
+# utf_range::compare tests its right-hand iterator against its own end()
+# (daw_utf_range.h:203), so two equal strings in separate storage compare as
+# less (measured), and utf_string's == and >= misreport them.
+# Consumers include <daw/utf_range/daw_utf_string.h>, <daw/utf8.h> and so on.
+[target.daw-utf-range]
+type = "header-only"
+include-dirs = ["include"]
+# CMakeLists.txt:39, target_compile_features(INTERFACE cxx_std_17).
+interface-cxx-standard = "c++17"
+deps = [{ name = "cabin-ports/daw-header-libraries", public = true }]
