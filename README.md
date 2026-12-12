@@ -31,18 +31,9 @@ ports/<prefix>/<name>/<version>/  one port: cabin.toml, optional patches/, build
 ```
 
 `<prefix>` is the first two characters of the port's name, as in `ports/zl/zlib/1.3.1/`.
-
-- `cabin.toml` is the manifest the port publishes: the package identity, the pinned upstream
-  archive in `[package.upstream]`, and the Cabin targets that build the library.
-- `patches/` holds the unified diffs the manifest declares, for the rare port that needs a small
-  correction to its upstream source.
-- `build.c` or `build.cpp` is the build script of the rare port whose library a manifest cannot
-  describe.
-- `tests/` holds the port's consumer test, a small program built and run against the packaged
-  port, and its consumer packages, whole packages whose tests run the same way.  It is never
-  published.
-- `cabin publish`, from the pinned Cabin commit, rebuilds every port from its upstream archive,
-  runs its consumer tests, and publishes its recipe to the registry.
+[CONTRIBUTING.md](CONTRIBUTING.md) ("Port layout") describes a port's files.  `cabin publish`, from
+the pinned Cabin commit, rebuilds every port from its upstream archive, runs its consumer tests,
+and publishes its recipe to the registry.
 
 ## Contributing
 

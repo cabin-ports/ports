@@ -25,9 +25,9 @@ Foundation ports are distributed as [recipes](https://cabinpkg.com/docs/artifact
 version's manifest, declared patches, and build script, and the user's Cabin rebuilds the package
 from the pinned upstream archive.  `cabin publish` uploads exactly that recipe for a package that
 declares `[package.upstream]`, after rebuilding the package from it and running its consumer
-tests.  `PORTS_PUBLISH_ENABLED` stays unset until the maintainer authorizes publishing.  A version
-the registry already holds as the staged sources of the earlier publisher keeps them under `new`:
-only an `all` dispatch, or a new registry ([Registry wipe](#registry-wipe)), publishes its recipe.
+tests.  A version the registry already holds as the staged sources of the earlier publisher keeps
+them under `new`: only an `all` dispatch, or a new registry ([Registry wipe](#registry-wipe)),
+publishes its recipe.
 
 ## Execution boundaries
 
@@ -137,7 +137,7 @@ nothing here renders or waits for a verdict.
 Every upload, dispatched or pushed, requires `PORTS_PUBLISH_ENABLED` to be exactly `true`: while
 it is not, a dispatch fails before anything is built, a push run stops in its `gate` job, and the
 `publish` job checks it again right before uploading.  It stays unset until the maintainer
-authorizes publishing ([Recipe distribution](#recipe-distribution)).  Push runs also need
+authorizes publishing.  Push runs also need
 `PORTS_AUTO_PUBLISH` to be exactly `true`: unset, empty, or `false` starts no job, and any other
 value, such as `TRUE`, starts only the `gate` job, which stops before anything is built.
 
