@@ -1,0 +1,18 @@
+--- /dev/null
++++ b/xdiff/config.h
+@@ -0,0 +1,15 @@
++/* Stands in for the config.h CMake generates, with what its checks find on
++   every current system. */
++#define HAVE_LIMITS_H
++#define HAVE_MEMCHR
++#define HAVE_MEMCMP
++#define HAVE_MEMCPY
++#define HAVE_MEMSET
++#define HAVE_STDIO_H
++#define HAVE_STDLIB_H
++#define HAVE_STRING_H
++#define HAVE_STRLEN
++#ifndef _WIN32
++#define HAVE_UNISTD_H
++#endif
++#define PACKAGE_VERSION "0.23.0"
