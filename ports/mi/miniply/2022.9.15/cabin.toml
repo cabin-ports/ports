@@ -1,0 +1,24 @@
+[package.upstream]
+url = "https://github.com/vilya/miniply/archive/1a235c70390fadf789695c9ccbf285ae712416b3.tar.gz"
+checksum = "sha256:81b0c3341706ee1b5fbdd50ab4d14fc3cec2486f9443014cf58c1d67cec31fa4"
+format = "tar.gz"
+strip-prefix = "miniply-1a235c70390fadf789695c9ccbf285ae712416b3"
+
+[package]
+name = "cabin-ports/miniply"
+# Upstream has no releases or tags; the version is YYYY.M.D of the pinned commit (2022-09-15).
+version = "2022.9.15"
+license = "MIT"
+include = ["LICENSE.md", "miniply.cpp", "miniply.h"]
+# C++11 is upstream's stated standard (README.md, CMakeLists.txt); cl accepts c++14 and later.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# Upstream's CMakeLists.txt builds only the extra/ tools from miniply.cpp, and
+# README.md says to copy miniply.h and miniply.cpp into a project.  Not ported:
+# the extra/ tools.
+[target.miniply]
+type = "library"
+sources = ["miniply.cpp"]
+include-dirs = ["."]
+links = "miniply"
