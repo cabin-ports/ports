@@ -1,0 +1,19 @@
+[package.upstream]
+url = "https://github.com/slavenf/sfl-library/archive/refs/tags/2.2.0.tar.gz"
+checksum = "sha256:9d7d10c8fd9062db092ca487516f9deaf7e60201345a8a1deae4b29b4529c284"
+format = "tar.gz"
+strip-prefix = "sfl-library-2.2.0"
+
+[package]
+name = "cabin-ports/sfl"
+version = "2.2.0"
+license = "Zlib"
+include = ["LICENSE.txt", "include"]
+
+# The headers are included as <sfl/...>, as from upstream's install tree.
+# README.md ("Requirements") states C++11 or newer.  Not ported: test/,
+# benchmark/, doc/ and sfl.natvis.
+[target.sfl]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
