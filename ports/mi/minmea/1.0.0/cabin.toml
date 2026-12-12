@@ -1,0 +1,35 @@
+[package.upstream]
+url = "https://github.com/kosma/minmea/archive/refs/tags/v1.0.0.tar.gz"
+checksum = "sha256:db1295d849d296ab22652a03b779215125e671eccbf2384f5d21af0041fd66f9"
+format = "tar.gz"
+strip-prefix = "minmea-1.0.0"
+
+# minmea.h includes this header under MINMEA_INCLUDE_COMPAT; upstream's CMake
+# installs it under this name (CMakeLists.txt, README.md).
+[[package.upstream.copy]]
+from = "compat/minmea_compat_windows.h"
+to = "minmea_compat.h"
+
+[package]
+name = "cabin-ports/minmea"
+version = "1.0.0"
+license = "WTFPL OR MIT OR LGPL-3.0-or-later"
+include = ["COPYING", "LICENSE.LGPL-3.0", "LICENSE.MIT", "LICENSE.grants", "minmea.c", "minmea.h", "minmea_compat.h"]
+
+# Upstream's CMake defines the first four on every platform; glibc declares
+# timegm only under _DEFAULT_SOURCE.  README.md states ISO C99, but minmea.h:65
+# uses an anonymous struct, which is C11, so C11 is also the interface minimum.
+# On MSVC the compat header maps timegm to _mkgmtime, and HAVE_STRUCT_TIMESPEC
+# keeps it from redefining the UCRT's struct timespec.  Only minmea.c needs it,
+# so the defines stay private: the header defines `inline` as a macro, which
+# the C++ standard library rejects in a consumer (check-windows, cl /std:c++17,
+# xkeycheck.h C1189).  It is empty outside MSVC.
+# Not ported: upstream's TI-RTOS compat header (compat/minmea_compat_ti-rtos.h).
+[target.minmea]
+type = "library"
+sources = ["minmea.c"]
+include-dirs = ["."]
+defines = ["_POSIX_C_SOURCE=199309L", "_BSD_SOURCE", "_DEFAULT_SOURCE", "_DARWIN_C_SOURCE", "MINMEA_INCLUDE_COMPAT", "HAVE_STRUCT_TIMESPEC"]
+c-standard = "c11"
+interface-c-standard = "c11"
+links = "minmea"
