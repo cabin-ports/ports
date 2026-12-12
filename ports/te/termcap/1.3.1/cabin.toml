@@ -1,5 +1,8 @@
 [package.upstream]
-url = "https://ftp.gnu.org/gnu/termcap/termcap-1.3.1.tar.gz"
+# A GNU mirror's byte-identical copy of the release archive
+# https://ftp.gnu.org/gnu/termcap/termcap-1.3.1.tar.gz, which CI's Linux
+# runners could not reach on 2026-12-11.
+url = "https://ftp.wayne.edu/gnu/termcap/termcap-1.3.1.tar.gz"
 checksum = "sha256:91a0e22e5387ca4467b5bcb18edf1c51b930262fd466d5fda396dd9d26719100"
 format = "tar.gz"
 strip-prefix = "termcap-1.3.1"

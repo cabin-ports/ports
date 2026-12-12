@@ -1,5 +1,8 @@
 [package.upstream]
-url = "https://lemon.cs.elte.hu/pub/sources/lemon-1.3.1.tar.gz"
+# Gentoo's byte-identical copy of the release archive
+# https://lemon.cs.elte.hu/pub/sources/lemon-1.3.1.tar.gz, which CI's
+# Windows runners could not reach on 2026-12-11.
+url = "https://distfiles-cdn.gentoo.org/distfiles/a3/lemon-1.3.1.tar.gz"
 checksum = "sha256:71b7c725f4c0b4a8ccb92eb87b208701586cf7a96156ebd821ca3ed855bad3c8"
 format = "tar.gz"
 strip-prefix = "lemon-1.3.1"
