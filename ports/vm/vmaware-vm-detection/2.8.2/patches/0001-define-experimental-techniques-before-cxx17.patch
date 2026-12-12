@@ -1,0 +1,14 @@
+--- a/src/vmaware.hpp
++++ b/src/vmaware.hpp
+@@ -16921,6 +16921,11 @@
+ /* This value is incremented each time VM::add_custom is called */
+ VM::u16 VM::technique_count = VM::base_technique_count;
+ 
++/* Before C++17 an odr-used static constexpr member needs this out-of-class definition */
++#if (VMAWARE_CPP < 17)
++constexpr std::array<VM::enum_flags, 1> VM::experimental_techniques;
++#endif
++
+ /* This is initialised as empty, because this is where custom techniques can be added at runtime */
+ std::vector<VM::core::custom_technique> VM::core::custom_table = {};
+ size_t VM::core::custom_table_size = 0;

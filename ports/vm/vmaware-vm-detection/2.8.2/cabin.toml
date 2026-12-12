@@ -1,0 +1,48 @@
+[package.upstream]
+url = "https://github.com/NotRequiem/VMAware/archive/refs/tags/v2.8.2.tar.gz"
+checksum = "sha256:f0f7615d657f23775dc08c201fe03bbf28f823e12f5cf20d0f051d4186e0f8b5"
+format = "tar.gz"
+strip-prefix = "VMAware-2.8.2"
+# Patch 0001 defines VM::experimental_techniques out of class before C++17:
+# the header declares it static constexpr and reads it in detect(), so a
+# C++11 or C++14 link fails without it (measured on macOS arm64 at c++11:
+# "Undefined symbols: VM::experimental_techniques").
+# MIT License notice of LICENSE, whose lines of src/vmaware.hpp 0001 carries
+# (the License's condition that copies include it):
+# Copyright (c) 2026 NotRequiem
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-define-experimental-techniques-before-cxx17.patch"]
+
+# Version is the release tag v2.8.2; the header's banner reads "post-2.8.1".
+[package]
+name = "cabin-ports/vmaware-vm-detection"
+version = "2.8.2"
+license = "MIT"
+include = ["LICENSE", "patches", "src/vmaware.hpp"]
+
+# Not ported: the CLI (src/cli).  C++11 is the floor upstream states
+# (src/vmaware.hpp:291-293).
+# Include the header from one translation unit only: it defines non-inline
+# namespace-scope statics, so two units fail to link (measured on macOS arm64:
+# "duplicate symbol 'VM::memo::bios_info::manufacturer'").
+[target.vmaware]
+type = "header-only"
+include-dirs = ["src"]
+interface-cxx-standard = "c++11"
