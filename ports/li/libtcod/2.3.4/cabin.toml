@@ -1,0 +1,141 @@
+[package.upstream]
+url = "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.4.tar.gz"
+checksum = "sha256:4e8553bd879e6a82519cffaa2b9cd3c11daf0db41edc67722cee5d53b6845313"
+format = "tar.gz"
+strip-prefix = "libtcod-2.3.4"
+
+[package]
+name = "cabin-ports/libtcod"
+version = "2.3.4"
+# src/libtcod/noise_c.c:697 credits its wavelet noise (:697-814) as adapted
+# from Cook and DeRose's "Wavelet noise" paper and states no terms for it:
+# unresolved.
+license = "BSD-3-Clause"
+# Not packaged: src/vendor's lodepng and stb_truetype copies (upstream's
+# default build takes both from outside the archive, as the dependencies below
+# do), src/libtcod.cpp and src/libtcod_c.c, which upstream's build does not
+# compile, and the samples, tests, data and docs.
+include = [
+  "LICENSE.txt",
+  "LIBTCOD-CREDITS.txt",
+  "src/libtcod",
+  "src/libtcod.h",
+  "src/libtcod.hpp",
+  "src/vendor/stb.c",
+]
+# CMakeLists.txt:95 states C99 and C++17 for the library and its consumers;
+# C11 is the oldest C standard Cabin can request from MSVC.
+c-standard = "c11"
+cxx-standard = "c++17"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++17"
+
+# Upstream's default configuration (CMakeLists.txt:13-18) links zlib, lodepng
+# compiled as C (cmake/lodepng-c.patch), utf8proc and stb's stb_truetype.h.
+# lodepng-c declares no C++ interface; only libtcod's C sources include
+# lodepng.h.
+[dependencies]
+"cabin-ports/lodepng" = { version = "^2026.1.19", ignore-interface-standard = true }
+"cabin-ports/stb" = "^2026.4.15"
+"cabin-ports/utf8proc" = "^2.12.0"
+"cabin-ports/zlib" = "^1.3"
+
+# Upstream's static library (src/CMakeLists.txt:3-74).  Not ported: the SDL3
+# back-end, as SDL3 has no port; this is upstream's LIBTCOD_SDL3=OFF build,
+# which defines NO_SDL for the library and its consumers (CMakeLists.txt:122),
+# as the static build does LIBTCOD_STATIC (:198).  The target name gives
+# libtcod.a and -ltcod, as upstream's build does (:99, :296); on MSVC it gives
+# tcod.lib where upstream's is libtcod.lib.
+[target.tcod]
+type = "library"
+sources = [
+  "src/libtcod/bresenham.cpp",
+  "src/libtcod/bresenham_c.c",
+  "src/libtcod/bsp.cpp",
+  "src/libtcod/bsp_c.c",
+  "src/libtcod/color.c",
+  "src/libtcod/color_.cpp",
+  "src/libtcod/console.c",
+  "src/libtcod/console_.cpp",
+  "src/libtcod/console_drawing.c",
+  "src/libtcod/console_etc.c",
+  "src/libtcod/console_init.c",
+  "src/libtcod/console_init_.cpp",
+  "src/libtcod/console_printing.c",
+  "src/libtcod/console_rexpaint.c",
+  "src/libtcod/context.c",
+  "src/libtcod/context_init.c",
+  "src/libtcod/context_viewport.c",
+  "src/libtcod/error.c",
+  "src/libtcod/fov.cpp",
+  "src/libtcod/fov_c.c",
+  "src/libtcod/fov_circular_raycasting.c",
+  "src/libtcod/fov_diamond_raycasting.c",
+  "src/libtcod/fov_permissive2.c",
+  "src/libtcod/fov_recursive_shadowcasting.c",
+  "src/libtcod/fov_restrictive.c",
+  "src/libtcod/fov_symmetric_shadowcast.c",
+  "src/libtcod/globals.c",
+  "src/libtcod/heapq.c",
+  "src/libtcod/heightmap.cpp",
+  "src/libtcod/heightmap_c.c",
+  "src/libtcod/image.cpp",
+  "src/libtcod/image_c.c",
+  "src/libtcod/lex.cpp",
+  "src/libtcod/lex_c.c",
+  "src/libtcod/list_c.c",
+  "src/libtcod/logging.c",
+  "src/libtcod/mersenne.cpp",
+  "src/libtcod/mersenne_c.c",
+  "src/libtcod/mouse.cpp",
+  "src/libtcod/namegen.cpp",
+  "src/libtcod/namegen_c.c",
+  "src/libtcod/noise.cpp",
+  "src/libtcod/noise_c.c",
+  "src/libtcod/parser.cpp",
+  "src/libtcod/parser_c.c",
+  "src/libtcod/path.cpp",
+  "src/libtcod/path_c.c",
+  "src/libtcod/pathfinder.c",
+  "src/libtcod/pathfinder_frontier.c",
+  "src/libtcod/random.c",
+  "src/libtcod/renderer_sdl2.c",
+  "src/libtcod/renderer_xterm.c",
+  "src/libtcod/sys.cpp",
+  "src/libtcod/sys_c.c",
+  "src/libtcod/sys_sdl_c.c",
+  "src/libtcod/sys_sdl_img_bmp.c",
+  "src/libtcod/sys_sdl_img_png.c",
+  "src/libtcod/tileset.c",
+  "src/libtcod/tileset_bdf.c",
+  "src/libtcod/tileset_fallback.c",
+  "src/libtcod/tileset_render.c",
+  "src/libtcod/tileset_truetype.c",
+  "src/libtcod/tree_c.c",
+  "src/libtcod/txtfield.cpp",
+  "src/libtcod/txtfield_c.c",
+  "src/libtcod/wrappers.c",
+  "src/libtcod/zip.cpp",
+  "src/libtcod/zip_c.c",
+  "src/libtcod/sdl2/event.cpp",
+  "src/vendor/stb.c",
+]
+include-dirs = ["src"]
+defines = ["LIBTCOD_STATIC", "NO_SDL", "TCOD_IGNORE_DEPRECATED"]
+interface-defines = ["LIBTCOD_STATIC", "NO_SDL"]
+deps = [
+  "cabin-ports/lodepng:lodepng-c",
+  "cabin-ports/stb",
+  "cabin-ports/utf8proc",
+  "cabin-ports/zlib",
+]
+links = "tcod"
+
+# CMakeLists.txt:177-188: Threads (LIBTCOD_THREADS is on by default) and libm
+# except under MSVC.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m", "pthread"]
+
+# CMakeLists.txt:201-203.
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
