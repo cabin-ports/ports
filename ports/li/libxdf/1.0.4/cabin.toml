@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/xdf-modules/libxdf/archive/refs/tags/v1.0.4.tar.gz"
+checksum = "sha256:7c51376085d93b736d50a85a1e437f25596a924547b9755e34723c74e21b83e3"
+format = "tar.gz"
+strip-prefix = "libxdf-1.0.4"
+
+# Upstream installs only xdf.h (CMakeLists.txt:49, :72); the copy keeps smarc/
+# and the archive root off consumers' include path.
+[[package.upstream.copy]]
+from = "xdf.h"
+to = "include/xdf.h"
+
+[package]
+name = "cabin-ports/libxdf"
+version = "1.0.4"
+# LICENSE and the xdf.* headers: BSD-2-Clause.  smarc/ (THIRD-PARTY-NOTICES.md
+# and its file headers): LGPL-3.0-or-later.
+license = "BSD-2-Clause AND LGPL-3.0-or-later"
+# The bundled pugixml/ stays out: pugixml is the dependency below, as in
+# upstream's default build.
+include = ["LICENSE", "README.md", "THIRD-PARTY-NOTICES.md", "include", "smarc", "xdf.cpp", "xdf.h"]
+
+[dependencies]
+"cabin-ports/pugixml" = "=1.16.0"
+
+# One static library upstream (CMake target xdf).  The C sources of smarc
+# are a target of their own, because the pugixml dependency declares no C
+# standard and Cabin rejects a target that compiles C and links it.
+[target.smarc]
+type = "library"
+sources = [
+  "smarc/filtering.c",
+  "smarc/multi_stage.c",
+  "smarc/polyfilt.c",
+  "smarc/remez_lp.c",
+  "smarc/smarc.c",
+  "smarc/stage_impl.c",
+]
+# Upstream sets no C standard; C11 is the oldest Cabin can lower for MSVC.
+c-standard = "c11"
+
+# Upstream sets cxx_std_20 PUBLIC (CMakeLists.txt).
+[target.xdf]
+type = "library"
+sources = ["xdf.cpp"]
+include-dirs = ["include"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+deps = ["smarc", "cabin-ports/pugixml"]
+links = "xdf"
