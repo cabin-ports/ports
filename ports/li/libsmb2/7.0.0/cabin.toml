@@ -260,8 +260,10 @@ defines = [
   "STDC_HEADERS",
 ]
 
+# _DEFAULT_SOURCE: strict -std=c11 on glibc hides the htobe32/htobe16 that
+# aes128ccm.c calls (check-linux fails without it).
 [target.'cfg(os = "linux")'.profile]
-defines = ["HAVE_GETRANDOM", "HAVE_SYS_RANDOM_H"]
+defines = ["HAVE_GETRANDOM", "HAVE_SYS_RANDOM_H", "_DEFAULT_SOURCE"]
 
 [target.'cfg(os = "macos")'.profile]
 defines = [
