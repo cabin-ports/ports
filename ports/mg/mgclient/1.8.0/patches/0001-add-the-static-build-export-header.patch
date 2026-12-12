@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/include/mgclient-export.h
+@@ -0,0 +1,6 @@
++#ifndef MGCLIENT_EXPORT_H
++#define MGCLIENT_EXPORT_H
++
++#define MGCLIENT_EXPORT
++
++#endif
