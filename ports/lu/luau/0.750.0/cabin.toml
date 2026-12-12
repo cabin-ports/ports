@@ -1,0 +1,333 @@
+[package.upstream]
+url = "https://github.com/luau-lang/luau/archive/refs/tags/0.750.tar.gz"
+checksum = "sha256:a9606cd79527923a1c9fb05678e81bee8fa4b3acc7e15085b965ebfbec2bf99c"
+format = "tar.gz"
+strip-prefix = "luau-0.750"
+
+[package]
+name = "cabin-ports/luau"
+# Upstream's tag 0.750, with .0 appended.
+version = "0.750.0"
+license = "MIT"
+include = [
+  "LICENSE.txt",
+  "lua_LICENSE.txt",
+  "README.md",
+  "Analysis",
+  "Ast",
+  "Bytecode",
+  "CodeGen",
+  "Common",
+  "Compiler",
+  "Config",
+  "Inliner",
+  "Require",
+  "VM",
+]
+# CMakeLists.txt:96 gives Luau.Common C++17 publicly, and through it every
+# library and its consumers.
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+
+# The static libraries of upstream's CMakeLists.txt:49-60 with its link graph
+# (:96-146); consumers name cabin-ports/luau:<target>.  Not ported: the CLI
+# tools with Luau.CLI.lib and isocline, the Web module, and the LUAU_EXTERN_C,
+# LUAU_BUILD_SHARED, LUAU_VECTOR_DOUBLE and LUAU_VECTOR_FOUR_WIDE options, all
+# off by default.  Without LUAU_EXTERN_C, the functions of lua.h, lualib.h,
+# luacode.h and luacodegen.h have C++ linkage (measured), so the package
+# declares no C interface.  Not reproduced: -fno-math-errno on Luau.VM and
+# /d2ssa-pre- on VM/src/lvmexecute.cpp, which :231-240 sets for the speed of
+# generated code.
+# VM/include's lua.h, luaconf.h and lualib.h have the names of PUC Lua's
+# headers, so one include path cannot hold both packages' headers.
+[target."Luau.Common"]
+type = "library"
+links = "Luau.Common"
+include-dirs = ["Common/include"]
+sources = [
+  "Common/src/BytecodeWire.cpp",
+  "Common/src/StringUtils.cpp",
+  "Common/src/TimeTrace.cpp",
+]
+
+[target."Luau.Ast"]
+type = "library"
+links = "Luau.Ast"
+include-dirs = ["Ast/include"]
+sources = [
+  "Ast/src/Allocator.cpp",
+  "Ast/src/Ast.cpp",
+  "Ast/src/Confusables.cpp",
+  "Ast/src/Cst.cpp",
+  "Ast/src/Lexer.cpp",
+  "Ast/src/Location.cpp",
+  "Ast/src/Parser.cpp",
+  "Ast/src/PrettyPrinter.cpp",
+]
+deps = [{ name = "Luau.Common", public = true }]
+
+[target."Luau.Bytecode"]
+type = "library"
+links = "Luau.Bytecode"
+include-dirs = ["Bytecode/include"]
+sources = [
+  "Bytecode/src/BytecodeBuilder.cpp",
+  "Bytecode/src/BytecodeDump.cpp",
+  "Bytecode/src/BytecodeGraph.cpp",
+  "Bytecode/src/Sccp.cpp",
+]
+deps = [{ name = "Luau.Common", public = true }]
+
+# Bytecode/src's private headers, which upstream adds to Luau.Inliner's include
+# path alone (CMakeLists.txt:113); upstream has no such target.
+[target."Luau.Bytecode.Internals"]
+type = "header-only"
+include-dirs = ["Bytecode/src"]
+
+[target."Luau.Inliner"]
+type = "library"
+links = "Luau.Inliner"
+include-dirs = ["Inliner/include"]
+sources = [
+  "Inliner/src/JitInliner.cpp",
+  "Inliner/src/TValueVmConstImpl.cpp",
+  "Inliner/src/luajitinliner.cpp",
+]
+deps = [
+  { name = "Luau.Bytecode", public = true },
+  "Luau.Bytecode.Internals",
+  "Luau.VM",
+  "Luau.VM.Internals",
+]
+
+[target."Luau.Compiler"]
+type = "library"
+links = "Luau.Compiler"
+include-dirs = ["Compiler/include"]
+sources = [
+  "Compiler/src/BuiltinFolding.cpp",
+  "Compiler/src/Builtins.cpp",
+  "Compiler/src/Compiler.cpp",
+  "Compiler/src/ConstantFolding.cpp",
+  "Compiler/src/CostModel.cpp",
+  "Compiler/src/TableShape.cpp",
+  "Compiler/src/Types.cpp",
+  "Compiler/src/ValueTracking.cpp",
+  "Compiler/src/lcode.cpp",
+]
+deps = [
+  { name = "Luau.Ast", public = true },
+  { name = "Luau.Bytecode", public = true },
+]
+
+[target."Luau.Config"]
+type = "library"
+links = "Luau.Config"
+include-dirs = ["Config/include"]
+sources = [
+  "Config/src/Config.cpp",
+  "Config/src/LinterConfig.cpp",
+  "Config/src/LuauConfig.cpp",
+]
+deps = [{ name = "Luau.Ast", public = true }, "Luau.Compiler", "Luau.VM"]
+
+# With libstdc++, Luau/StackPusher.h compiles only after a header that
+# declares std::exchange, such as <utility> (measured with GCC 16).
+[target."Luau.Analysis"]
+type = "library"
+links = "Luau.Analysis"
+include-dirs = ["Analysis/include"]
+sources = [
+  "Analysis/src/Anyification.cpp",
+  "Analysis/src/ApplyTypeFunction.cpp",
+  "Analysis/src/AstJsonEncoder.cpp",
+  "Analysis/src/AstQuery.cpp",
+  "Analysis/src/AstUtils.cpp",
+  "Analysis/src/Autocomplete.cpp",
+  "Analysis/src/AutocompleteCore.cpp",
+  "Analysis/src/BuiltinDefinitions.cpp",
+  "Analysis/src/BuiltinTypeFunctions.cpp",
+  "Analysis/src/Clone.cpp",
+  "Analysis/src/Constraint.cpp",
+  "Analysis/src/ConstraintGenerator.cpp",
+  "Analysis/src/ConstraintGraph.cpp",
+  "Analysis/src/ConstraintSolver.cpp",
+  "Analysis/src/ControlFlowGraph.cpp",
+  "Analysis/src/DataFlowGraph.cpp",
+  "Analysis/src/DcrLogger.cpp",
+  "Analysis/src/Def.cpp",
+  "Analysis/src/DumpCFG.cpp",
+  "Analysis/src/EmbeddedBuiltinDefinitions.cpp",
+  "Analysis/src/Error.cpp",
+  "Analysis/src/ExpectedTypeVisitor.cpp",
+  "Analysis/src/FileResolver.cpp",
+  "Analysis/src/FragmentAutocomplete.cpp",
+  "Analysis/src/Frontend.cpp",
+  "Analysis/src/Generalization.cpp",
+  "Analysis/src/GlobalTypes.cpp",
+  "Analysis/src/Instantiation.cpp",
+  "Analysis/src/Instantiation2.cpp",
+  "Analysis/src/IostreamHelpers.cpp",
+  "Analysis/src/IterativeTypeFunctionTypeVisitor.cpp",
+  "Analysis/src/IterativeTypeVisitor.cpp",
+  "Analysis/src/JsonEmitter.cpp",
+  "Analysis/src/LValue.cpp",
+  "Analysis/src/Linter.cpp",
+  "Analysis/src/Module.cpp",
+  "Analysis/src/NativeStackGuard.cpp",
+  "Analysis/src/NonStrictTypeChecker.cpp",
+  "Analysis/src/Normalize.cpp",
+  "Analysis/src/OverloadResolver.cpp",
+  "Analysis/src/Quantify.cpp",
+  "Analysis/src/RecursionCounter.cpp",
+  "Analysis/src/Refinement.cpp",
+  "Analysis/src/RequireTracer.cpp",
+  "Analysis/src/Scope.cpp",
+  "Analysis/src/Simplify.cpp",
+  "Analysis/src/StructuralTypeEquality.cpp",
+  "Analysis/src/Substitution.cpp",
+  "Analysis/src/Subtyping.cpp",
+  "Analysis/src/Symbol.cpp",
+  "Analysis/src/TableLiteralInference.cpp",
+  "Analysis/src/ToDot.cpp",
+  "Analysis/src/ToString.cpp",
+  "Analysis/src/TopoSortStatements.cpp",
+  "Analysis/src/TxnLog.cpp",
+  "Analysis/src/Type.cpp",
+  "Analysis/src/TypeArena.cpp",
+  "Analysis/src/TypeAttach.cpp",
+  "Analysis/src/TypeChecker2.cpp",
+  "Analysis/src/TypeFunction.cpp",
+  "Analysis/src/TypeFunctionError.cpp",
+  "Analysis/src/TypeFunctionReductionGuesser.cpp",
+  "Analysis/src/TypeFunctionRuntime.cpp",
+  "Analysis/src/TypeFunctionRuntimeBuilder.cpp",
+  "Analysis/src/TypeIds.cpp",
+  "Analysis/src/TypeInfer.cpp",
+  "Analysis/src/TypeOrPack.cpp",
+  "Analysis/src/TypePack.cpp",
+  "Analysis/src/TypePath.cpp",
+  "Analysis/src/TypeStateMap.cpp",
+  "Analysis/src/TypeUtils.cpp",
+  "Analysis/src/TypedAllocator.cpp",
+  "Analysis/src/Unifiable.cpp",
+  "Analysis/src/Unifier.cpp",
+  "Analysis/src/Unifier2.cpp",
+  "Analysis/src/UserDefinedTypeFunction.cpp",
+]
+deps = [
+  { name = "Luau.Ast", public = true },
+  { name = "Luau.Config", public = true },
+  "Luau.Compiler",
+  "Luau.VM",
+]
+
+[target."Luau.CodeGen"]
+type = "library"
+links = "Luau.CodeGen"
+include-dirs = ["CodeGen/include"]
+sources = [
+  "CodeGen/src/AssemblyBuilderA64.cpp",
+  "CodeGen/src/AssemblyBuilderX64.cpp",
+  "CodeGen/src/BytecodeAnalysis.cpp",
+  "CodeGen/src/BytecodeSummary.cpp",
+  "CodeGen/src/CodeAllocator.cpp",
+  "CodeGen/src/CodeBlockUnwind.cpp",
+  "CodeGen/src/CodeGen.cpp",
+  "CodeGen/src/CodeGenA64.cpp",
+  "CodeGen/src/CodeGenAssembly.cpp",
+  "CodeGen/src/CodeGenContext.cpp",
+  "CodeGen/src/CodeGenUtils.cpp",
+  "CodeGen/src/CodeGenX64.cpp",
+  "CodeGen/src/EmitBuiltinsX64.cpp",
+  "CodeGen/src/EmitCommonX64.cpp",
+  "CodeGen/src/EmitInstructionX64.cpp",
+  "CodeGen/src/IrAnalysis.cpp",
+  "CodeGen/src/IrBuilder.cpp",
+  "CodeGen/src/IrCallWrapperX64.cpp",
+  "CodeGen/src/IrDump.cpp",
+  "CodeGen/src/IrLoweringA64.cpp",
+  "CodeGen/src/IrLoweringX64.cpp",
+  "CodeGen/src/IrRegAllocA64.cpp",
+  "CodeGen/src/IrRegAllocX64.cpp",
+  "CodeGen/src/IrTranslateBuiltins.cpp",
+  "CodeGen/src/IrTranslation.cpp",
+  "CodeGen/src/IrUtils.cpp",
+  "CodeGen/src/IrValueLocationTracking.cpp",
+  "CodeGen/src/NativeProtoExecData.cpp",
+  "CodeGen/src/NativeState.cpp",
+  "CodeGen/src/OptimizeConstProp.cpp",
+  "CodeGen/src/OptimizeDeadStore.cpp",
+  "CodeGen/src/OptimizeFinalX64.cpp",
+  "CodeGen/src/SharedCodeAllocator.cpp",
+  "CodeGen/src/UnwindBuilderDwarf2.cpp",
+  "CodeGen/src/UnwindBuilderWin.cpp",
+  "CodeGen/src/lcodegen.cpp",
+]
+deps = [{ name = "Luau.Common", public = true }, "Luau.VM", "Luau.VM.Internals"]
+
+[target."Luau.VM"]
+type = "library"
+links = "Luau.VM"
+include-dirs = ["VM/include"]
+sources = [
+  "VM/src/lapi.cpp",
+  "VM/src/laux.cpp",
+  "VM/src/lbaselib.cpp",
+  "VM/src/lbitlib.cpp",
+  "VM/src/lbuffer.cpp",
+  "VM/src/lbuflib.cpp",
+  "VM/src/lbuiltins.cpp",
+  "VM/src/lclass.cpp",
+  "VM/src/lclasslib.cpp",
+  "VM/src/lcorolib.cpp",
+  "VM/src/ldblib.cpp",
+  "VM/src/ldebug.cpp",
+  "VM/src/ldo.cpp",
+  "VM/src/lfunc.cpp",
+  "VM/src/lgc.cpp",
+  "VM/src/lgcdebug.cpp",
+  "VM/src/linit.cpp",
+  "VM/src/lmathlib.cpp",
+  "VM/src/lmem.cpp",
+  "VM/src/lnumprint.cpp",
+  "VM/src/lobject.cpp",
+  "VM/src/loslib.cpp",
+  "VM/src/lperf.cpp",
+  "VM/src/lstate.cpp",
+  "VM/src/lstring.cpp",
+  "VM/src/lstrlib.cpp",
+  "VM/src/ltable.cpp",
+  "VM/src/ltablib.cpp",
+  "VM/src/ltm.cpp",
+  "VM/src/ludata.cpp",
+  "VM/src/lutf8lib.cpp",
+  "VM/src/lveclib.cpp",
+  "VM/src/lvmexecute.cpp",
+  "VM/src/lvmload.cpp",
+  "VM/src/lvmutils.cpp",
+]
+deps = [{ name = "Luau.Common", public = true }]
+
+# Upstream's target for VM/src's private headers (CMakeLists.txt:92, :146),
+# which Luau.CodeGen and Luau.Inliner include.
+[target."Luau.VM.Internals"]
+type = "header-only"
+include-dirs = ["VM/src"]
+
+[target."Luau.Require"]
+type = "library"
+links = "Luau.Require"
+include-dirs = ["Require/include"]
+sources = [
+  "Require/src/AliasCycleTracker.cpp",
+  "Require/src/Navigation.cpp",
+  "Require/src/PathUtilities.cpp",
+  "Require/src/Require.cpp",
+  "Require/src/RequireImpl.cpp",
+  "Require/src/RequireNavigator.cpp",
+]
+deps = [
+  { name = "Luau.Config", public = true },
+  { name = "Luau.VM", public = true },
+]
