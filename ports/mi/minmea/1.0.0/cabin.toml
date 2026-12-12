@@ -20,16 +20,16 @@ include = ["COPYING", "LICENSE.LGPL-3.0", "LICENSE.MIT", "LICENSE.grants", "minm
 # timegm only under _DEFAULT_SOURCE.  README.md states ISO C99, but minmea.h:65
 # uses an anonymous struct, which is C11, so C11 is also the interface minimum.
 # On MSVC the compat header maps timegm to _mkgmtime, and HAVE_STRUCT_TIMESPEC
-# keeps it from redefining the UCRT's struct timespec; minmea.h includes it in
-# consumers too.  Interface defines cannot be cfg-gated, so every platform sets
-# both; the header is empty outside MSVC.
+# keeps it from redefining the UCRT's struct timespec.  Only minmea.c needs it,
+# so the defines stay private: the header defines `inline` as a macro, which
+# the C++ standard library rejects in a consumer (check-windows, cl /std:c++17,
+# xkeycheck.h C1189).  It is empty outside MSVC.
 # Not ported: upstream's TI-RTOS compat header (compat/minmea_compat_ti-rtos.h).
 [target.minmea]
 type = "library"
 sources = ["minmea.c"]
 include-dirs = ["."]
 defines = ["_POSIX_C_SOURCE=199309L", "_BSD_SOURCE", "_DEFAULT_SOURCE", "_DARWIN_C_SOURCE", "MINMEA_INCLUDE_COMPAT", "HAVE_STRUCT_TIMESPEC"]
-interface-defines = ["MINMEA_INCLUDE_COMPAT", "HAVE_STRUCT_TIMESPEC"]
 c-standard = "c11"
 interface-c-standard = "c11"
 links = "minmea"
