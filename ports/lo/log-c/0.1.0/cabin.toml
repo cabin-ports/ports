@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/rxi/log.c/archive/f9ea34994bd58ed342d2245cd4110bb5c6790153.tar.gz"
+checksum = "sha256:0e1b70940986c16a8cb7ca322680b3c7614f769bc477c5b90e68a42aecc77ff6"
+format = "tar.gz"
+strip-prefix = "log.c-f9ea34994bd58ed342d2245cd4110bb5c6790153"
+# Upstream has no tags.  This is the head of its default branch, whose
+# src/log.h declares LOG_VERSION "0.1.0".
+
+[package]
+# The "." of upstream's name is outside Cabin's name grammar.
+name = "cabin-ports/log-c"
+version = "0.1.0"
+license = "MIT"
+include = ["LICENSE", "README.md", "src"]
+
+# LOG_USE_COLOR stays off, upstream's default.
+# README.md states C99; the C++ floor is that of log.h's variadic macros.
+# The target builds as C11 because cl has no C99 mode.
+[target.log-c]
+type = "library"
+sources = ["src/log.c"]
+include-dirs = ["src"]
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
