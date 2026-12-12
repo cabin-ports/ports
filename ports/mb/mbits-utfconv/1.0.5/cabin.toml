@@ -1,0 +1,60 @@
+[package.upstream]
+url = "https://github.com/mbits-libs/utfconv/archive/refs/tags/v1.0.5.tar.gz"
+checksum = "sha256:ee18d5d5de02ce6724ef123cfce981af6457dbba085bb0bbf9e4849f09a224d1"
+format = "tar.gz"
+strip-prefix = "utfconv-1.0.5"
+# CMake generates include/utf/version.hpp from src/version.hpp.in.  The copy
+# places the template there, and 0001 fills in what configure_file writes for
+# 1.0.5, byte for byte.
+# MIT License notice of src/version.hpp.in, whose lines 0001 carries (the
+# License's condition that copies include it):
+# Copyright (c) 2020 midnightBITS
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-fill-in-the-generated-version-hpp.patch"]
+
+[[package.upstream.copy]]
+from = "src/version.hpp.in"
+to = "include/utf/version.hpp"
+
+[package]
+name = "cabin-ports/mbits-utfconv"
+version = "1.0.5"
+license = "MIT AND LicenseRef-Unicode-ConvertUTF"
+# MIT (LICENSE).  src/utf.cpp (:1-26) derives from Unicode, Inc.'s ConvertUTF and
+# keeps their notice.
+include = ["LICENSE", "include", "patches", "src"]
+# C++20 so the library defines the std::u8string overloads that include/utf/utf.hpp
+# declares under __cpp_lib_char8_t (upstream's standalone build is C++20).  The
+# interface floor is upstream's cxx_std_17 (CMakeLists.txt); a C++17 consumer
+# does not see the char8_t overloads.
+cxx-standard = "c++20"
+interface-cxx-standard = "c++17"
+
+# Upstream's standalone build requires mbits-semver for utf::get_version().
+[dependencies]
+"cabin-ports/mbits-semver" = "=0.1.1"
+
+# The static library CMake builds.  Not ported: tests and CMake files.
+[target.utfconv]
+type = "library"
+sources = ["src/utf.cpp", "src/version.cpp"]
+include-dirs = ["include"]
+deps = [{ name = "cabin-ports/mbits-semver", public = true }]
+links = "utfconv"
