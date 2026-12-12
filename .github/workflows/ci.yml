@@ -26,9 +26,10 @@ jobs:
   # Each names its image: a label that moves to a new release by itself
   # brings a toolchain no port was checked with.
   check-linux-ab:
+    if: false
     runs-on: ubuntu-24.04
     env:
-      PROBE_FIRST: cabin-noload
+      PROBE_FIRST: cabin-proposed
       PROBE_SECOND: cabin
     steps: &check
       - uses: actions/checkout@v7.0.1
@@ -52,17 +53,17 @@ jobs:
           CABIN_REV: ${{ env.PROBE_CABIN_REV }}
         run: cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
 
-      # The same cabin with Ninja's load limit taken out.
-      - name: Install the no-load-limit cabin
+      # The same cabin with the proposed Windows load limit, -l<cpus>.9.
+      - name: Install the proposed cabin
         shell: bash
         env:
           CABIN_REV: ${{ env.PROBE_CABIN_REV }}
         run: |
           git clone -q https://github.com/cabinpkg/cabin "$RUNNER_TEMP/cabin-src"
           git -C "$RUNNER_TEMP/cabin-src" checkout -q "$CABIN_REV"
-          sed -i 's/SHARING_THE_CPUS.get().then(/false.then(/' "$RUNNER_TEMP/cabin-src/crates/cabin/src/cli/ninja.rs"
-          grep -c 'false.then(' "$RUNNER_TEMP/cabin-src/crates/cabin/src/cli/ninja.rs"
-          cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --path "$RUNNER_TEMP/cabin-src/crates/cabin" --root "$RUNNER_TEMP/cabin-noload"
+          sed -i 's/format!("-l{cpus}")/format!("-l{cpus}.9")/' "$RUNNER_TEMP/cabin-src/crates/cabin/src/cli/ninja.rs"
+          grep -c 'format!("-l{cpus}.9")' "$RUNNER_TEMP/cabin-src/crates/cabin/src/cli/ninja.rs"
+          cargo install --locked ${{ env.PROBE_CARGO_PROFILE }} --path "$RUNNER_TEMP/cabin-src/crates/cabin" --root "$RUNNER_TEMP/cabin-proposed"
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
@@ -165,10 +166,11 @@ jobs:
         run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/${{ env.PROBE_SECOND }}/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry-2" --keep-going
 
   check-linux-ba:
+    if: false
     runs-on: ubuntu-24.04
     env:
       PROBE_FIRST: cabin
-      PROBE_SECOND: cabin-noload
+      PROBE_SECOND: cabin-proposed
     steps: *check
 
   # Which of the image's OpenSSL installations a build script links.
@@ -185,7 +187,7 @@ jobs:
   check-windows-ab:
     runs-on: windows-2025-vs2026
     env:
-      PROBE_FIRST: cabin-noload
+      PROBE_FIRST: cabin-proposed
       PROBE_SECOND: cabin
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       # Where the `Install MPI` step puts the Microsoft MPI SDK.
@@ -196,7 +198,7 @@ jobs:
     runs-on: windows-2025-vs2026
     env:
       PROBE_FIRST: cabin
-      PROBE_SECOND: cabin-noload
+      PROBE_SECOND: cabin-proposed
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       # Where the `Install MPI` step puts the Microsoft MPI SDK.
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
