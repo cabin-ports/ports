@@ -1,0 +1,134 @@
+[package.upstream]
+url = "https://github.com/Drako/libxdiff/archive/77e30f3190685efd87cce2c9c5d688cbaa1b0134.tar.gz"
+checksum = "sha256:de7cae07f6f84b579bb7aca85df759a3ce3413d8816f42299d42dee448307783"
+format = "tar.gz"
+strip-prefix = "libxdiff-77e30f3190685efd87cce2c9c5d688cbaa1b0134"
+# Version 0.23.0 of the commit above: its README calls the project LibXDiff
+# 0.23 and CMakeLists.txt:8-11 sets 0.23.0.  No release or tag exists.
+# CMake installs every header, with the config.h it generates, into
+# include/xdiff/; the copy steps lay the tree out that way, and patch 0001
+# adds that config.h, which stands in for the generated one with what its
+# checks find on every current system.
+patches = ["patches/0001-add-a-config-h.patch"]
+
+[[package.upstream.copy]]
+from = "include/xadler32.h"
+to = "xdiff/xadler32.h"
+
+[[package.upstream.copy]]
+from = "include/xbdiff.h"
+to = "xdiff/xbdiff.h"
+
+[[package.upstream.copy]]
+from = "include/xdiff.h"
+to = "xdiff/xdiff.h"
+
+[[package.upstream.copy]]
+from = "include/xdiffi.h"
+to = "xdiff/xdiffi.h"
+
+[[package.upstream.copy]]
+from = "include/xemit.h"
+to = "xdiff/xemit.h"
+
+[[package.upstream.copy]]
+from = "include/xinclude.h"
+to = "xdiff/xinclude.h"
+
+[[package.upstream.copy]]
+from = "include/xmacros.h"
+to = "xdiff/xmacros.h"
+
+[[package.upstream.copy]]
+from = "include/xmissing.h"
+to = "xdiff/xmissing.h"
+
+[[package.upstream.copy]]
+from = "include/xprepare.h"
+to = "xdiff/xprepare.h"
+
+[[package.upstream.copy]]
+from = "include/xtypes.h"
+to = "xdiff/xtypes.h"
+
+[[package.upstream.copy]]
+from = "include/xutils.h"
+to = "xdiff/xutils.h"
+
+[package]
+name = "cabin-ports/libxdiff"
+version = "0.23.0"
+# README.md and COPYING state LGPL 2.1, and the source headers add "or any
+# later version".  src/xrabdiff.c, which the library compiles, instead carries
+# a GPL notice, "version 2 ... or (at your option) any later version", while
+# the package ships no GPL text: unresolved.
+license = "LGPL-2.1-or-later AND GPL-2.0-or-later"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "patches",
+  "src/xadler32.c",
+  "src/xalloc.c",
+  "src/xbdiff.c",
+  "src/xbpatchi.c",
+  "src/xdiffi.c",
+  "src/xemit.c",
+  "src/xmerge3.c",
+  "src/xmissing.c",
+  "src/xpatchi.c",
+  "src/xprepare.c",
+  "src/xrabdiff.c",
+  "src/xrabply.c",
+  "src/xutils.c",
+  "src/xversion.c",
+  "xdiff/config.h",
+  "xdiff/xadler32.h",
+  "xdiff/xbdiff.h",
+  "xdiff/xdiff.h",
+  "xdiff/xdiffi.h",
+  "xdiff/xemit.h",
+  "xdiff/xinclude.h",
+  "xdiff/xmacros.h",
+  "xdiff/xmissing.h",
+  "xdiff/xprepare.h",
+  "xdiff/xtypes.h",
+  "xdiff/xutils.h",
+]
+
+# libxdiff as CMakeLists.txt builds it, minus the shared option and the
+# biicode and example builds.  src/xrabply.c is included by xrabdiff.c (:40)
+# and is no source of its own.  Consumers write #include <xdiff/xdiff.h>.
+# Not ported: the shared library and the examples.
+[target.xdiff]
+type = "library"
+sources = [
+  "src/xadler32.c",
+  "src/xalloc.c",
+  "src/xbdiff.c",
+  "src/xbpatchi.c",
+  "src/xdiffi.c",
+  "src/xemit.c",
+  "src/xmerge3.c",
+  "src/xmissing.c",
+  "src/xpatchi.c",
+  "src/xprepare.c",
+  "src/xrabdiff.c",
+  "src/xutils.c",
+  "src/xversion.c",
+]
+include-dirs = ["."]
+# Upstream states no C standard; C11 is the least MSVC accepts, and xdiff.h
+# uses only C89 constructs.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "xdiff"
+
+# The sources include "xinclude.h" and "config.h" by those names, which the
+# xdiff/ directory holds.
+[profile]
+include-dirs = ["xdiff"]
+
+# Upstream's CMakeLists.txt:19-24 sets these for MSVC.
+[target.'cfg(os = "windows")'.profile]
+defines = ["_CRT_SECURE_NO_DEPRECATE", "_CRT_NONSTDC_NO_DEPRECATE"]
