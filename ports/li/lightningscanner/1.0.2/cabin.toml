@@ -1,0 +1,64 @@
+[package.upstream]
+url = "https://github.com/localcc/LightningScanner/archive/refs/tags/v1.0.2.tar.gz"
+checksum = "sha256:09d2f0d8b84e64542bce6096922efb8c7a6683038f2f11321931928a815055ac"
+format = "tar.gz"
+strip-prefix = "LightningScanner-1.0.2"
+# Patch 0001 backports the __aarch64__ guards of upstream's later commit
+# 6dd5d048 to LightningScanner.hpp and src/CpuInfo.cpp, so Scanner::Find takes
+# the scalar scan wherever the compiler defines __aarch64__: 1.0.2 includes
+# <cpuid.h> and calls the x86 backends on every architecture (measured on
+# macOS arm64: "this header is for x86 only").
+# MIT License notice of include/LightningScanner/LightningScanner.hpp and
+# src/CpuInfo.cpp, whose lines 0001 carries (the License's condition that
+# copies include it):
+# Copyright (c) 2023 localcc
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-backport-aarch64-guards.patch"]
+
+# The v1.0.2 tag is the version; its CMakeLists.txt:6 still says 1.0.1.
+[package]
+name = "cabin-ports/lightningscanner"
+version = "1.0.2"
+license = "MIT"
+include = ["LICENSE", "include", "patches", "src"]
+
+# Not ported: the bench, docs and tests subdirectories (CMake options, off by
+# default).
+# Scanner::Find reads past startAddr + size, which bounds where a match may
+# start: up to 31 bytes with AVX2, 15 with SSE4.2 and the pattern's length
+# less one with the scalar scan (measured against a guard page).
+[target.LightningScanner]
+type = "library"
+sources = ["src/CpuInfo.cpp", "src/backends/Scalar.cpp"]
+include-dirs = ["include"]
+# cxx_std_17, PUBLIC (CMakeLists.txt:30).
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+links = "LightningScanner"
+
+# The SSE4.2 and AVX2 backends build on x86 only, with upstream's -msse4.2
+# and -mavx2 (CMakeLists.txt:23-28); cl gets no /arch:AVX2, as Cabin passes
+# cl no instruction-set flag.
+[target.'cfg(any(arch = "x86", arch = "x86_64"))'.sources]
+LightningScanner = ["src/backends/Avx2.cpp", "src/backends/Sse42.cpp"]
+
+[target.LightningScanner.instruction-sets]
+"src/backends/Avx2.cpp" = ["avx2"]
+"src/backends/Sse42.cpp" = ["sse4.2"]
