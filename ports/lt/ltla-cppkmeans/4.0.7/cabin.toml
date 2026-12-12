@@ -1,0 +1,38 @@
+[package.upstream]
+# The v4.0.7 tag archive of libscran/kmeans (formerly LTLA/CppKmeans).
+url = "https://github.com/libscran/kmeans/archive/refs/tags/v4.0.7.tar.gz"
+checksum = "sha256:d82b585c6b3647608e35dc74428a37f1beeee015261f8133aec255fcb7da766e"
+format = "tar.gz"
+strip-prefix = "kmeans-4.0.7"
+
+# Named after vcpkg's port, like the other ltla-* ports; upstream's CMake
+# package is ltla_kmeans.
+[package]
+name = "cabin-ports/ltla-cppkmeans"
+version = "4.0.7"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# Upstream's target links all three unconditionally (CMakeLists.txt:30)
+# at these minimums (cmake/Config.cmake.in:4-6, extern/CMakeLists.txt).
+[dependencies]
+"cabin-ports/ltla-aarand" = "^1.1"
+"cabin-ports/ltla-sanisizer" = "^0.2"
+"cabin-ports/ltla-subpar" = "^0.5"
+
+# Header-only, as upstream's CMake interface target ltla::kmeans
+# (CMakeLists.txt:10-18): include/ is the include root and the headers keep
+# their kmeans/ directory, so consumers write `#include <kmeans/kmeans.hpp>`
+# (README.md:20).  C++17 is upstream's interface requirement
+# (target_compile_features cxx_std_17, CMakeLists.txt:18).  The
+# KMEANS_CUSTOM_PARALLEL switch stays the consumer's to define.  Not
+# ported: the tests, the docs, and the CMake package files.
+[target.ltla-cppkmeans]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
+deps = [
+  { name = "cabin-ports/ltla-aarand", public = true },
+  { name = "cabin-ports/ltla-sanisizer", public = true },
+  { name = "cabin-ports/ltla-subpar", public = true },
+]
