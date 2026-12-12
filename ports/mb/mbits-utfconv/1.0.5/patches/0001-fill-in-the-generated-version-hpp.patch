@@ -1,0 +1,35 @@
+--- a/include/utf/version.hpp
++++ b/include/utf/version.hpp
+@@ -1,6 +1,6 @@
+ // DO NOT MODIFY, THIS FILE IS GENERATED FROM version.hpp.in
+ //
+-// @PROJECT_NAME@/@PROJECT_VERSION@@PROJECT_VERSION_STABILITY@
++// utfconv/1.0.5
+ //
+ // Copyright (c) 2020 midnightBITS
+ // This code is licensed under MIT license (see LICENSE for details)
+@@ -9,18 +9,18 @@
+ 
+ // clang-format off
+ 
+-#define UTFCONV_NAME "@PROJECT_NAME@"
+-#define UTFCONV_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+-#define UTFCONV_VERSION_MINOR @PROJECT_VERSION_MINOR@
+-#define UTFCONV_VERSION_PATCH @PROJECT_VERSION_PATCH@
+-#define UTFCONV_VERSION_STABILITY "@PROJECT_VERSION_STABILITY@"
++#define UTFCONV_NAME "utfconv"
++#define UTFCONV_VERSION_MAJOR 1
++#define UTFCONV_VERSION_MINOR 0
++#define UTFCONV_VERSION_PATCH 5
++#define UTFCONV_VERSION_STABILITY ""
+ 
+ #ifndef RC_INVOKED
+ #ifndef UTF_NO_VERSION
+ #include <semver/semver.hh>
+ 
+ namespace utf {
+-	inline constexpr semver::project_version version{"@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@@PROJECT_VERSION_STABILITY@"};
++	inline constexpr semver::project_version version{"1.0.5"};
+ 	semver::project_version get_version() noexcept;
+ }  // namespace utf
+ #endif // UTF_NO_VERSION
