@@ -1,0 +1,307 @@
+[package.upstream]
+url = "https://github.com/sahlberg/libsmb2/archive/refs/tags/libsmb2-7.0.0.tar.gz"
+checksum = "sha256:494c238c7b067781d5ceaa89bb588add88d3e6ad3733fb1f65d296ac23fc5590"
+format = "tar.gz"
+strip-prefix = "libsmb2-libsmb2-7.0.0"
+# Patch 0001 makes public/smb2/libsmb2.h take its Windows branches under
+# _WIN32 too.  Upstream tests _WINDOWS, which CMake's default MSVC flags
+# define and cl does not, and a target's interface-defines cannot be
+# platform-conditional, so a Windows consumer would declare t_socket as int
+# against a library built with SOCKET (measured: clang
+# --target=x86_64-pc-windows-msvc, "typedef int t_socket").  Its first line is
+# the change notice LGPL-2.1 section 2(a) asks for.
+# LGPL-2.1 notice of include/smb2/libsmb2.h (copied to public/smb2/libsmb2.h),
+# whose lines 0001 carries (the License's condition that copies keep it):
+# Copyright (C) 2016 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License as published by
+# the Free Software Foundation; either version 2.1 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public License
+# along with this program; if not, see <http://www.gnu.org/licenses/>.
+patches = ["patches/0001-take-the-windows-branches-under-_WIN32.patch"]
+
+# The headers upstream installs (CMakeLists.txt:349-355), copied to public/
+# so that libsmb2-private.h, portable-endian.h and the other private headers
+# beside include/smb2 stay off the consumer include path.
+[[package.upstream.copy]]
+from = "include/smb2/libsmb2-raw.h"
+to = "public/smb2/libsmb2-raw.h"
+
+[[package.upstream.copy]]
+from = "include/smb2/libsmb2-share-enum.h"
+to = "public/smb2/libsmb2-share-enum.h"
+
+[[package.upstream.copy]]
+from = "include/smb2/libsmb2.h"
+to = "public/smb2/libsmb2.h"
+
+[[package.upstream.copy]]
+from = "include/smb2/smb2-errors.h"
+to = "public/smb2/smb2-errors.h"
+
+[[package.upstream.copy]]
+from = "include/smb2/smb2-ioctl.h"
+to = "public/smb2/smb2-ioctl.h"
+
+[[package.upstream.copy]]
+from = "include/smb2/smb2.h"
+to = "public/smb2/smb2.h"
+
+[package]
+name = "cabin-ports/libsmb2"
+version = "7.0.0"
+# COPYING puts lib/ and the non-DCE/RPC headers of include/ under
+# LGPL-2.1-or-later.  The file headers state other terms for
+# include/smb2/smb2-ioctl.h (MIT), lib/md4c.c and lib/md4.h (RSA Data
+# Security's MD4 licence), lib/md5.[ch] and lib/aes_reference.[ch] (public
+# domain), and include/portable-endian.h (Mathias Panzenböck's public-domain
+# dedication, the terms of cabin-ports/panzi-portable-endian).
+license = "LGPL-2.1-or-later AND MIT AND RSA-MD AND LicenseRef-PublicDomain AND LicenseRef-panzi-portable-endian-public-domain"
+include = [
+  "COPYING",
+  "LICENCE-LGPL-2.1.txt",
+  "README",
+  "include/asprintf.h",
+  "include/libsmb2-private.h",
+  "include/portable-endian.h",
+  "include/slist.h",
+  "include/smb2",
+  "lib/aes.c",
+  "lib/aes.h",
+  "lib/aes128ccm.c",
+  "lib/aes128ccm.h",
+  "lib/aes_apple.c",
+  "lib/aes_apple.h",
+  "lib/aes_reference.c",
+  "lib/aes_reference.h",
+  "lib/alloc.c",
+  "lib/asn1-ber.c",
+  "lib/asn1-ber.h",
+  "lib/compat.c",
+  "lib/compat.h",
+  "lib/errors.c",
+  "lib/hmac-md5.c",
+  "lib/hmac-md5.h",
+  "lib/hmac.c",
+  "lib/init.c",
+  "lib/libsmb2.c",
+  "lib/md4.h",
+  "lib/md4c.c",
+  "lib/md5.c",
+  "lib/md5.h",
+  "lib/ntlmssp.c",
+  "lib/ntlmssp.h",
+  "lib/pdu.c",
+  "lib/quic.c",
+  "lib/sha-private.h",
+  "lib/sha.h",
+  "lib/sha1.c",
+  "lib/sha224-256.c",
+  "lib/sha384-512.c",
+  "lib/smb2-cmd-cancel.c",
+  "lib/smb2-cmd-close.c",
+  "lib/smb2-cmd-create.c",
+  "lib/smb2-cmd-echo.c",
+  "lib/smb2-cmd-error.c",
+  "lib/smb2-cmd-flush.c",
+  "lib/smb2-cmd-ioctl.c",
+  "lib/smb2-cmd-lock.c",
+  "lib/smb2-cmd-logoff.c",
+  "lib/smb2-cmd-negotiate.c",
+  "lib/smb2-cmd-notify-change.c",
+  "lib/smb2-cmd-oplock-break.c",
+  "lib/smb2-cmd-query-directory.c",
+  "lib/smb2-cmd-query-info.c",
+  "lib/smb2-cmd-read.c",
+  "lib/smb2-cmd-session-setup.c",
+  "lib/smb2-cmd-set-info.c",
+  "lib/smb2-cmd-tree-connect.c",
+  "lib/smb2-cmd-tree-disconnect.c",
+  "lib/smb2-cmd-write.c",
+  "lib/smb2-data-file-info.c",
+  "lib/smb2-data-filesystem-info.c",
+  "lib/smb2-data-reparse-point.c",
+  "lib/smb2-data-security-descriptor.c",
+  "lib/smb2-share-enum.c",
+  "lib/smb2-signing.c",
+  "lib/smb2-signing.h",
+  "lib/smb3-seal.c",
+  "lib/smb3-seal.h",
+  "lib/smbdirect.c",
+  "lib/socket.c",
+  "lib/spnego-wrapper.c",
+  "lib/spnego-wrapper.h",
+  "lib/sync.c",
+  "lib/timestamps.c",
+  "lib/unicode.c",
+  "lib/usha.c",
+  "patches",
+  "public",
+]
+# Upstream states no C standard; C11 is the oldest Cabin can request from
+# MSVC.
+c-standard = "c11"
+
+[profile]
+include-dirs = ["include", "include/smb2"]
+# cmake/ConfigureChecks.cmake adds it on every platform.
+defines = ["_FILE_OFFSET_BITS=64"]
+
+# The library lib/CMakeLists.txt builds off the consoles and ESP-IDF:
+# SMB2_CORE_SOURCES and aes_apple.c.  Not ported: Kerberos (krb5-wrapper.c),
+# SMB over QUIC and SMB Direct, which need system libraries no port provides;
+# the OpenSSL backend, off by default; libdcerpc; the shared library; utils,
+# examples and tests.
+[target.smb2]
+type = "library"
+sources = [
+  "lib/aes.c",
+  "lib/aes128ccm.c",
+  "lib/aes_apple.c",
+  "lib/aes_reference.c",
+  "lib/alloc.c",
+  "lib/asn1-ber.c",
+  "lib/compat.c",
+  "lib/errors.c",
+  "lib/hmac-md5.c",
+  "lib/hmac.c",
+  "lib/init.c",
+  "lib/libsmb2.c",
+  "lib/md4c.c",
+  "lib/md5.c",
+  "lib/ntlmssp.c",
+  "lib/pdu.c",
+  "lib/quic.c",
+  "lib/sha1.c",
+  "lib/sha224-256.c",
+  "lib/sha384-512.c",
+  "lib/smb2-cmd-cancel.c",
+  "lib/smb2-cmd-close.c",
+  "lib/smb2-cmd-create.c",
+  "lib/smb2-cmd-echo.c",
+  "lib/smb2-cmd-error.c",
+  "lib/smb2-cmd-flush.c",
+  "lib/smb2-cmd-ioctl.c",
+  "lib/smb2-cmd-lock.c",
+  "lib/smb2-cmd-logoff.c",
+  "lib/smb2-cmd-negotiate.c",
+  "lib/smb2-cmd-notify-change.c",
+  "lib/smb2-cmd-oplock-break.c",
+  "lib/smb2-cmd-query-directory.c",
+  "lib/smb2-cmd-query-info.c",
+  "lib/smb2-cmd-read.c",
+  "lib/smb2-cmd-session-setup.c",
+  "lib/smb2-cmd-set-info.c",
+  "lib/smb2-cmd-tree-connect.c",
+  "lib/smb2-cmd-tree-disconnect.c",
+  "lib/smb2-cmd-write.c",
+  "lib/smb2-data-file-info.c",
+  "lib/smb2-data-filesystem-info.c",
+  "lib/smb2-data-reparse-point.c",
+  "lib/smb2-data-security-descriptor.c",
+  "lib/smb2-share-enum.c",
+  "lib/smb2-signing.c",
+  "lib/smb3-seal.c",
+  "lib/smbdirect.c",
+  "lib/socket.c",
+  "lib/spnego-wrapper.c",
+  "lib/sync.c",
+  "lib/timestamps.c",
+  "lib/unicode.c",
+  "lib/usha.c",
+]
+include-dirs = ["public"]
+# smb2/smb2.h includes <stdint.h> and <time.h>, whose types the public
+# headers use, only under these.
+interface-defines = ["HAVE_STDINT_H=1", "HAVE_TIME_H=1"]
+# Upstream states none; smb2.h's struct smb2_reparse_data_buffer has an
+# anonymous union, which C11 introduced.
+interface-c-standard = "c11"
+links = "smb2"
+
+# The results of cmake/ConfigureChecks.cmake and of the random-source checks
+# in CMakeLists.txt that the sources read, in place of config.h.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_ARPA_INET_H",
+  "HAVE_DEV_URANDOM",
+  "HAVE_ERRNO_H",
+  "HAVE_FCNTL_H",
+  "HAVE_LINGER",
+  "HAVE_NETDB_H",
+  "HAVE_NETINET_IN_H",
+  "HAVE_NETINET_TCP_H",
+  "HAVE_POLL_H",
+  "HAVE_SOCKADDR_STORAGE",
+  "HAVE_STDINT_H",
+  "HAVE_STDIO_H",
+  "HAVE_STDLIB_H",
+  "HAVE_STRINGS_H",
+  "HAVE_STRING_H",
+  "HAVE_SYS_ERRNO_H",
+  "HAVE_SYS_IOCTL_H",
+  "HAVE_SYS_POLL_H",
+  "HAVE_SYS_SOCKET_H",
+  "HAVE_SYS_STAT_H",
+  "HAVE_SYS_TIME_H",
+  "HAVE_SYS_TYPES_H",
+  "HAVE_SYS_UIO_H",
+  "HAVE_SYS_UNISTD_H",
+  "HAVE_TIME_H",
+  "HAVE_UNISTD_H",
+  "STDC_HEADERS",
+]
+
+# _DEFAULT_SOURCE: strict -std=c11 on glibc hides the htobe32/htobe16 that
+# aes128ccm.c calls (check-linux fails without it).
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_GETRANDOM", "HAVE_SYS_RANDOM_H", "_DEFAULT_SOURCE"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = [
+  "HAVE_ARC4RANDOM_BUF",
+  "HAVE_COMMONCRYPTO_COMMONCRYPTOR_H",
+  "HAVE_SOCKADDR_LEN",
+]
+
+# WIN32 and _WINDOWS come from CMake's default MSVC flags, which the sources
+# test; the rest is CMakeLists.txt's Windows branch and the checks that pass
+# there.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "WIN32",
+  "_WINDOWS",
+  "WIN32_LEAN_AND_MEAN",
+  "_CRT_SECURE_NO_WARNINGS",
+  "HAVE_ERRNO_H",
+  "HAVE_FCNTL_H",
+  "HAVE_LINGER",
+  "HAVE_STDINT_H",
+  "HAVE_STDIO_H",
+  "HAVE_STDLIB_H",
+  "HAVE_STRING_H",
+  "HAVE_SYS_STAT_H",
+  "HAVE_SYS_TYPES_H",
+  "HAVE_TIME_H",
+  "NEED_GETLOGIN_R",
+  "NEED_GETPID",
+  "NEED_RANDOM",
+  "NEED_SRANDOM",
+  "STDC_HEADERS",
+]
+link-libs = ["ws2_32"]
+
+# _U_ as lib/CMakeLists.txt sets it.
+[target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
+defines = ["_U_="]
+
+[target.'cfg(not(any(cc = "msvc", cc = "clang-cl")))'.profile]
+defines = ["_U_=__attribute__((unused))"]
