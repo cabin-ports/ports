@@ -1,0 +1,21 @@
+--- a/public/smb2/libsmb2.h
++++ b/public/smb2/libsmb2.h
+@@ -138,7 +138,8 @@
+         struct smb2_stat_64 st;
+ };
+ 
+-#if defined(_WINDOWS)
++/* Changed for cabin-ports on 2026-12-11: take the Windows branches under _WIN32 too. */
++#if defined(_WINDOWS) || (defined(_WIN32) && !defined(_XBOX))
+ #ifdef __USE_WINSOCK__
+ #include <winsock.h>
+ #else
+@@ -150,7 +151,7 @@
+ #include <winsockx.h>
+ #endif
+ 
+-#if defined(_WINDOWS) || defined(_XBOX)
++#if defined(_WINDOWS) || defined(_WIN32) || defined(_XBOX)
+ typedef SOCKET t_socket;
+ #else
+ #ifndef T_SOCKET_DEFINED
