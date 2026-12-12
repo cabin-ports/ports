@@ -2,6 +2,10 @@
 url = "https://github.com/Technica-Engineering/LightPcapNg/archive/9f53b171d7ae70c6dc771b1e364a17b457183c90.tar.gz"
 checksum = "sha256:7f5d39557eefe190e377fee5975d5ddbcbac09810a49e4342cdd8eb8670f5f30"
 format = "tar.gz"
+# glibc at -std=c11 leaves struct timespec incomplete in light_pcapng_ext.h
+# and does not declare strcasecmp in light_io.c; both get the missing include
+# (measured: check-linux, "field 'timestamp' has incomplete type").
+patches = ["patches/0001-add-missing-includes.patch"]
 strip-prefix = "LightPcapNg-9f53b171d7ae70c6dc771b1e364a17b457183c90"
 
 [package]
@@ -9,7 +13,7 @@ name = "cabin-ports/lightpcapng"
 # Upstream has no tags or version; this is the date of commit 9f53b171.
 version = "2026.11.18"
 license = "MIT"
-include = ["LICENSE", "include", "src"]
+include = ["LICENSE", "include", "patches", "src"]
 c-standard = "c11"
 # Measured.  Upstream states none: clang -fsyntax-only -pedantic-errors on the
 # public headers passes at -std=c99 and fails at -std=c89 (// comments).

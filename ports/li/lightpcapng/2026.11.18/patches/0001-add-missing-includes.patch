@@ -1,0 +1,22 @@
+--- a/include/light_pcapng_ext.h
++++ b/include/light_pcapng_ext.h
+@@ -36,6 +36,7 @@
+ #else
+ #include <sys/time.h>
+ #endif
++#include <time.h>
+ 
+ struct light_pcapng_t;
+ typedef struct light_pcapng_t* light_pcapng;
+--- a/src/light_io.c
++++ b/src/light_io.c
+@@ -29,6 +29,9 @@
+ #include <stdlib.h>
+ #include <stdbool.h>
+ #include <string.h>
++#ifndef _WIN32
++#include <strings.h>
++#endif
+ 
+ #if _WIN32
+ // https://stackoverflow.com/a/5820836
