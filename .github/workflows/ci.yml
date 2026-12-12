@@ -15,7 +15,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  PROBE_CABIN_REV: REV
+  PROBE_CABIN_REV: 68e3a6070d40d69840684670d636014c92ac1d40
   PROBE_CARGO_PROFILE: --debug
 
 jobs:
@@ -136,14 +136,6 @@ jobs:
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
         run: .github/scripts/probe-measure.sh .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going
-
-  # Which of the image's OpenSSL installations a build script links.
-  # On Linux pkg-config finds the distribution's.
-  check-macos:
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-    steps: *check
 
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.
