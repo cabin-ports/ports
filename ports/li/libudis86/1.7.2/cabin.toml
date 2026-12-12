@@ -1,0 +1,52 @@
+[package.upstream]
+url = "https://downloads.sourceforge.net/project/udis86/udis86/1.7/udis86-1.7.2.tar.gz"
+checksum = "sha256:9c52ac626ac6f531e1d6828feaad7e797d0f3cce1e9f34ad4e84627022b3c2f4"
+format = "tar.gz"
+strip-prefix = "udis86-1.7.2"
+
+# Consumers see the four headers upstream installs, not the private ones beside the sources.
+[[package.upstream.copy]]
+from = "udis86.h"
+to = "include/udis86.h"
+
+[[package.upstream.copy]]
+from = "libudis86/types.h"
+to = "include/libudis86/types.h"
+
+[[package.upstream.copy]]
+from = "libudis86/extern.h"
+to = "include/libudis86/extern.h"
+
+[[package.upstream.copy]]
+from = "libudis86/itab.h"
+to = "include/libudis86/itab.h"
+
+[package]
+name = "cabin-ports/libudis86"
+version = "1.7.2"
+license = "BSD-2-Clause"
+include = ["README", "libudis86", "include"]
+
+# The six sources of upstream's libudis86 automake target; the release
+# tarball ships the generated itab.c and itab.h. Not ported: the udcli tool.
+# Limitations of this release (measured): it does not decode VEX/AVX (c5 f8 58 c1
+# gives "invalid"), and the AT&T syntax drops the repe prefix (f3 a6 prints "cmpsb",
+# Intel prints "repe cmpsb").
+[target.udis86]
+type = "library"
+links = "udis86"
+sources = [
+  "libudis86/itab.c", "libudis86/decode.c", "libudis86/syn.c", "libudis86/syn-intel.c",
+  "libudis86/syn-att.c", "libudis86/udis86.c",
+]
+include-dirs = ["include"]
+# The header checks configure runs, all found on every platform; udis86.c calls memset only
+# with HAVE_STRING_H.
+defines = ["HAVE_STRING_H=1", "HAVE_ASSERT_H=1"]
+# Upstream states no standard; the sources build as C11 because Cabin's MSVC
+# dialect has no /std: spelling for C99.
+c-standard = "c11"
+# Upstream states no interface standard; c89 and c++98 are the measured floors of
+# udis86.h (clang -fsyntax-only -pedantic-errors passes).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
