@@ -1,0 +1,39 @@
+[package.upstream]
+url = "https://github.com/waywardgeek/sonic/archive/b93885dcb70aae50c6f76b0fe4e0868f029a077e.tar.gz"
+checksum = "sha256:b76d832649306b53e716c271014c0b8f89f6bcefc43e5068a2eca3cf1946324c"
+format = "tar.gz"
+strip-prefix = "sonic-b93885dcb70aae50c6f76b0fe4e0868f029a077e"
+
+# sonic.h alone in include/, as `make install` lays it out (Makefile:123), so
+# that wave.h and the other headers stay off consumers' include path.
+[[package.upstream.copy]]
+from = "sonic.h"
+to = "include/sonic.h"
+
+# The only tag, release-0.2.0 (2015), predates fixes on the default branch, so
+# the version is the date of the pinned commit (2026-03-14).  The Makefile's
+# LIB_TAG (.0.3.0) has not changed since 2019 and does not identify it.
+[package]
+name = "cabin-ports/libsonic"
+version = "2026.3.14"
+license = "Apache-2.0"
+include = ["LICENSE", "README", "include", "sonic.c", "wave.c", "wave.h"]
+# Upstream builds with -ansi (Makefile:38), but sonic.c declares a variable
+# after a statement (sonic.c:398), which is C99; C11 is the oldest standard
+# Cabin can lower for MSVC.
+c-standard = "c11"
+# sonic.h is C89 (upstream's -ansi, Makefile:38) with extern "C" guards.
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+# libsonic.a is sonic.o and wave.o (Makefile:112-113).  Not ported: the
+# SONIC_NO_MALLOC, SONIC_MAX_MEMORY, SONIC_MIN_PITCH, SONIC_USE_SIN and
+# SONIC_SPECTROGRAM build options, which upstream leaves off by default; the
+# shared library; libsonic_internal.a, which builds the renamed SONIC_INTERNAL
+# API (Makefile:86-87, :117-118); the sonic, sonic_lite and sonic_experimental
+# programs; and the Java port.
+[target.sonic]
+type = "library"
+sources = ["sonic.c", "wave.c"]
+include-dirs = ["include"]
+links = "sonic"
