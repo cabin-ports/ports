@@ -6,6 +6,11 @@ CONTRIBUTING.md documents port authoring and the checks, docs/maintaining.md the
 revision and CI, and docs/publishing.md publishing; Cabin's
 [Foundation ports](https://cabinpkg.com/docs/foundation-ports/) documents the port contract.
 
+Write for the reader who acts on a passage, and keep each fact in the one document that owns it:
+link there instead of restating it, though a short warning may repeat where the reader acts.  The
+owning document keeps the policy, its rationale, and any recovery steps; do not copy workflow job
+summaries, lists of settings or ports, or script source into prose.
+
 ## Ports
 
 - A port lives at `ports/<prefix>/<name>/<version>/`.  `<prefix>` is the first two characters of
