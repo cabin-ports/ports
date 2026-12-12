@@ -1,0 +1,106 @@
+[package.upstream]
+url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
+checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+format = "tar.gz"
+strip-prefix = "lua-5.5.1"
+
+# The headers `make install` installs (Makefile TO_INC); src/ also holds the
+# private headers.
+[[package.upstream.copy]]
+from = "src/lua.h"
+to = "include/lua.h"
+
+[[package.upstream.copy]]
+from = "src/luaconf.h"
+to = "include/luaconf.h"
+
+[[package.upstream.copy]]
+from = "src/lualib.h"
+to = "include/lualib.h"
+
+[[package.upstream.copy]]
+from = "src/lauxlib.h"
+to = "include/lauxlib.h"
+
+[[package.upstream.copy]]
+from = "src/lua.hpp"
+to = "include/lua.hpp"
+
+[package]
+name = "cabin-ports/lua"
+version = "5.5.1"
+license = "MIT"
+include = ["README", "doc/readme.html", "include", "src"]
+
+# liblua.a as src/Makefile builds it (CORE_O and LIB_O; the library list
+# of doc/readme.html).  Not ported: the lua and luac programs (src/lua.c,
+# src/luac.c), with the -Wl,-E that src/Makefile links them with on Linux
+# and the BSDs so that the C modules lua loads find Lua's API, which
+# doc/readme.html ("Building Lua on other systems") asks of any host
+# program; the DLL of its mingw target; and a build of the library as C++
+# (doc/readme.html; vcpkg's cpp feature).
+[target.lua]
+type = "library"
+sources = [
+  "src/lapi.c",
+  "src/lcode.c",
+  "src/lctype.c",
+  "src/ldebug.c",
+  "src/ldo.c",
+  "src/ldump.c",
+  "src/lfunc.c",
+  "src/lgc.c",
+  "src/llex.c",
+  "src/lmem.c",
+  "src/lobject.c",
+  "src/lopcodes.c",
+  "src/lparser.c",
+  "src/lstate.c",
+  "src/lstring.c",
+  "src/ltable.c",
+  "src/ltm.c",
+  "src/lundump.c",
+  "src/lvm.c",
+  "src/lzio.c",
+  "src/lauxlib.c",
+  "src/lbaselib.c",
+  "src/lcorolib.c",
+  "src/ldblib.c",
+  "src/liolib.c",
+  "src/lmathlib.c",
+  "src/loadlib.c",
+  "src/loslib.c",
+  "src/lstrlib.c",
+  "src/ltablib.c",
+  "src/lutf8lib.c",
+  "src/linit.c",
+]
+include-dirs = ["include"]
+# Upstream compiles as gnu99 (src/Makefile CC), and luaconf.h takes its
+# 'long long' integers from C99; C11 is the oldest standard Cabin can
+# request from MSVC.  Upstream states no C++ standard; C++98 is measured.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "lua"
+
+# src/Makefile's platform targets (SYSCFLAGS, SYSLIBS, LIBS): linux, macosx,
+# ios, and bsd for the other Unix systems; its FreeBSD/NetBSD/OpenBSD
+# target's LUA_USE_LINUX gives the library the same two macros, and the
+# -ldl and -D_REENTRANT of its aix and solaris targets are not reproduced.
+# luaconf.h configures Windows itself.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["LUA_USE_LINUX"]
+link-libs = ["dl"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["LUA_USE_MACOSX"]
+
+[target.'cfg(os = "ios")'.profile]
+defines = ["LUA_USE_IOS"]
+
+[target.'cfg(all(family = "unix", not(any(os = "linux", os = "macos", os = "ios"))))'.profile]
+defines = ["LUA_USE_POSIX", "LUA_USE_DLOPEN"]
