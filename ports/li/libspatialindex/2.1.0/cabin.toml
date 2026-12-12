@@ -1,0 +1,79 @@
+[package.upstream]
+url = "https://github.com/libspatialindex/libspatialindex/archive/refs/tags/2.1.0.tar.gz"
+checksum = "sha256:a04513cea04dd20ab2c9d153c14cc45692805ee496b30619103f7929f6fb81bf"
+format = "tar.gz"
+strip-prefix = "libspatialindex-2.1.0"
+
+[package]
+name = "cabin-ports/libspatialindex"
+version = "2.1.0"
+# COPYING is MIT; src/tools/rand48.cc carries Martin Birgmeier's terms
+# (SPDX Martin-Birgmeier); include/spatialindex/tools/rand48.h:39 says its
+# __THROW/__NTH block is copy-pasted from glibc's sys/cdefs.h (LGPL-2.1-or-later).
+license = "MIT AND Martin-Birgmeier AND LGPL-2.1-or-later"
+include = ["COPYING", "AUTHORS", "README.rst", "include", "src"]
+# Upstream's stated standard (CMakeLists.txt CMAKE_CXX_STANDARD 11); cl needs c++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+interface-c-standard = "c99"
+
+# Upstream's `spatialindex` library, which already holds the C API (src/capi),
+# from src/CMakeLists.txt.  rand48.cc is empty where HAVE_SRAND48 is defined.
+# Consumers write <spatialindex/SpatialIndex.h> or <spatialindex/capi/sidx_api.h>.
+[target.spatialindex]
+type = "library"
+sources = [
+  "src/capi/BoundsQuery.cc",
+  "src/capi/CountVisitor.cc",
+  "src/capi/CustomStorage.cc",
+  "src/capi/DataStream.cc",
+  "src/capi/Error.cc",
+  "src/capi/IdVisitor.cc",
+  "src/capi/Index.cc",
+  "src/capi/LeafQuery.cc",
+  "src/capi/ObjVisitor.cc",
+  "src/capi/sidx_api.cc",
+  "src/capi/Utility.cc",
+  "src/mvrtree/Index.cc",
+  "src/mvrtree/Leaf.cc",
+  "src/mvrtree/MVRTree.cc",
+  "src/mvrtree/Node.cc",
+  "src/mvrtree/Statistics.cc",
+  "src/rtree/BulkLoader.cc",
+  "src/rtree/Index.cc",
+  "src/rtree/Leaf.cc",
+  "src/rtree/Node.cc",
+  "src/rtree/RTree.cc",
+  "src/rtree/Statistics.cc",
+  "src/spatialindex/Ball.cc",
+  "src/spatialindex/LineSegment.cc",
+  "src/spatialindex/MovingPoint.cc",
+  "src/spatialindex/MovingRegion.cc",
+  "src/spatialindex/Point.cc",
+  "src/spatialindex/Region.cc",
+  "src/spatialindex/SpatialIndexImpl.cc",
+  "src/spatialindex/TimePoint.cc",
+  "src/spatialindex/TimeRegion.cc",
+  "src/storagemanager/Buffer.cc",
+  "src/storagemanager/DiskStorageManager.cc",
+  "src/storagemanager/MemoryStorageManager.cc",
+  "src/storagemanager/RandomEvictionsBuffer.cc",
+  "src/tools/rand48.cc",
+  "src/tools/Tools.cc",
+  "src/tprtree/Index.cc",
+  "src/tprtree/Leaf.cc",
+  "src/tprtree/Node.cc",
+  "src/tprtree/Statistics.cc",
+  "src/tprtree/TPRTree.cc",
+]
+include-dirs = ["include"]
+links = "spatialindex"
+
+# CMake's HAVE_SRAND48 check passes on Unix and fails on MSVC, where rand48.cc
+# supplies srand48; CMake's default MSVC flags define WIN32, which
+# DiskStorageManager.cc reads.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_SRAND48=1"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
