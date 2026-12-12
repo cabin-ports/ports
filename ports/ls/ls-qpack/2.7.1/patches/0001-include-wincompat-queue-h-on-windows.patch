@@ -1,0 +1,14 @@
+--- a/lsqpack.h
++++ b/lsqpack.h
+@@ -644,7 +644,11 @@
+  * Internals follow.  The internals are subject to change without notice.
+  */
+ 
++#ifdef _WIN32
++#include "wincompat/sys/queue.h"
++#else
+ #include <sys/queue.h>
++#endif
+ 
+ #ifdef __cplusplus
+ extern "C" {
