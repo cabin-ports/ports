@@ -35,7 +35,7 @@ void check(bool ok, int line, const char* what) {
 
 }  // namespace
 
-int main() {
+int shipped_main() {
 #ifdef _WIN32
   WSADATA data;
   CHECK(WSAStartup(MAKEWORD(2, 2), &data) == 0);
@@ -76,6 +76,9 @@ int main() {
       CHECK(cv.wait_for(lock, std::chrono::seconds(10), [&] { return finished == 11; }));
     }
 
+    // stop() can miss a worker that is about to wait (the limitation in
+    // cabin.toml), so the workers get time to begin waiting first.
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
     pool.stop();
     CHECK(!pool.is_running());
   }
@@ -105,10 +108,13 @@ int main() {
   }
 
   // io_service construction starts and stops its poll thread (on Windows,
-  // its self-pipe needs the WSAStartup above).
+  // its self-pipe needs the WSAStartup above).  Its destructor stops the
+  // callback workers with thread_pool::stop(), so the worker
+  // set_nb_workers(2) starts gets time to begin waiting first.
   {
     auto service = std::make_shared<tacopie::io_service>(1);
     service->set_nb_workers(2);
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
   }
 
 #ifndef _WIN32
@@ -156,4 +162,90 @@ int main() {
   WSACleanup();
 #endif
   return failures == 0 ? 0 : 1;
+}
+// PROBE (never merged): the shipped test above, looped under a watchdog; then
+// one reproduction of the race it avoids, chosen by the build's standard.
+#include <cstdlib>
+#if defined(_MSVC_LANG)
+#define PROBE_STD _MSVC_LANG
+#else
+#define PROBE_STD __cplusplus
+#endif
+
+namespace {
+std::atomic<int> probe_phase(0), probe_iter(0), probe_tick(0);
+
+template <class F>
+void probe_run(int p, int n, F f) {
+  probe_phase = p;
+  auto start = std::chrono::steady_clock::now();
+  for (int i = 0; i < n; ++i) {
+    probe_iter = i;
+    f();
+    ++probe_tick;
+  }
+  std::printf("PROBE phase %d ok: %d iterations in %lld ms\n", p, n,
+              static_cast<long long>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                         std::chrono::steady_clock::now() - start)
+                                         .count()));
+  std::fflush(stdout);
+}
+}  // namespace
+
+int main() {
+  std::thread([] {
+    int last = -1, same = 0;
+    for (;;) {
+      std::this_thread::sleep_for(std::chrono::seconds(1));
+      int t = probe_tick.load();
+      if (t == last) {
+        if (++same >= 15) {
+          std::printf("PROBE HANG phase=%d iter=%d std=%ld\n", probe_phase.load(), probe_iter.load(),
+                      static_cast<long>(PROBE_STD));
+          std::fflush(stdout);
+          std::_Exit(3);
+        }
+      } else {
+        same = 0;
+        last = t;
+      }
+    }
+  }).detach();
+
+  probe_run(1, 1000, [] {
+    if (shipped_main() != 0) {
+      std::printf("PROBE shipped test failed\n");
+      std::_Exit(4);
+    }
+  });
+#ifdef _WIN32
+  WSADATA data;
+  WSAStartup(MAKEWORD(2, 2), &data);
+#endif
+#if PROBE_STD > 201402L
+  probe_run(2, 5000, [] {
+    auto service = std::make_shared<tacopie::io_service>(1);
+    service->set_nb_workers(2);
+  });
+#else
+  probe_run(3, 5000, [] {
+    tacopie::utils::thread_pool pool(2);
+    pool.set_nb_threads(4);
+    std::mutex m;
+    std::condition_variable cv;
+    int finished = 0;
+    for (int t = 0; t < 11; ++t) {
+      pool << [&] {
+        std::lock_guard<std::mutex> lock(m);
+        ++finished;
+        cv.notify_one();
+      };
+    }
+    std::unique_lock<std::mutex> lock(m);
+    cv.wait(lock, [&] { return finished == 11; });
+    lock.unlock();
+    pool.stop();
+  });
+#endif
+  return 0;
 }
