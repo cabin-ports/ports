@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/mapbox/geojson-vt-cpp/archive/refs/tags/v6.6.5.tar.gz"
+checksum = "sha256:4eb669e12f4ce1f79fc888c50162a0a5cdf477de20f42bc002646668ccf7f662"
+format = "tar.gz"
+strip-prefix = "geojson-vt-cpp-6.6.5"
+
+[package]
+name = "cabin-ports/mapbox-geojson-vt-cpp"
+version = "6.6.5"
+license = "ISC"
+include = ["LICENSE", "include"]
+
+[dependencies]
+# vcpkg pairs 6.6.5 with geometry.hpp 2.0.3; upstream's Makefile:8-9 tests
+# against mason's variant 1.1.5 and geometry 1.0.0.
+"cabin-ports/mapbox-geometry" = "^2.0"
+"cabin-ports/mapbox-variant" = "^1.2"
+
+# C++14, upstream's Makefile:1 (-std=c++14).  convert.hpp:24 and :27 use
+# M_PI, which MSVC declares only under _USE_MATH_DEFINES.
+[target.mapbox-geojson-vt-cpp]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++14"
+interface-defines = ["_USE_MATH_DEFINES"]
+deps = [
+  { name = "cabin-ports/mapbox-geometry", public = true },
+  { name = "cabin-ports/mapbox-variant", public = true },
+]
