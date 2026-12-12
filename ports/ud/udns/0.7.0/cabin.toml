@@ -1,0 +1,78 @@
+[package.upstream]
+# Version 0.7.0 is upstream's udns-0.7 (udns.h UDNS_VERSION "0.7").
+url = "https://www.corpit.ru/mjt/udns/udns-0.7.tar.gz"
+checksum = "sha256:69df35dc42b6d11710ce1abdf4a0e1613feba8fca009f9c9a93d1716926ccac3"
+format = "tar.gz"
+strip-prefix = "udns-0.7"
+# inet_XtoX.c hardcodes AF_INET6 as 10, which is 23 in winsock2.h.
+patches = ["patches/0001-windows-af-inet6.patch"]
+
+[package]
+name = "cabin-ports/udns"
+version = "0.7.0"
+# udns_jran.c and inet_XtoX.c state "Public domain" in their headers.
+license = "LGPL-2.1-or-later AND LicenseRef-PublicDomain"
+include = [
+  "COPYING.LGPL",
+  "inet_XtoX.c",
+  "patches",
+  "udns.h",
+  "udns_XtoX.c",
+  "udns_bl.c",
+  "udns_codes.c",
+  "udns_dn.c",
+  "udns_dntosp.c",
+  "udns_init.c",
+  "udns_jran.c",
+  "udns_misc.c",
+  "udns_parse.c",
+  "udns_resolver.c",
+  "udns_rr_a.c",
+  "udns_rr_mx.c",
+  "udns_rr_naptr.c",
+  "udns_rr_ptr.c",
+  "udns_rr_srv.c",
+  "udns_rr_txt.c",
+]
+
+# The SRCS of upstream's Makefile.in, built without HAVE_CONFIG_H: the
+# defines below are what its configure finds on each platform.  inet_XtoX.c
+# is included by udns_XtoX.c.  Not ported: the dnsget, rblcheck and ex-rdns
+# tools.
+[target.udns]
+type = "library"
+sources = [
+  "udns_bl.c",
+  "udns_codes.c",
+  "udns_dn.c",
+  "udns_dntosp.c",
+  "udns_init.c",
+  "udns_jran.c",
+  "udns_misc.c",
+  "udns_parse.c",
+  "udns_resolver.c",
+  "udns_rr_a.c",
+  "udns_rr_mx.c",
+  "udns_rr_naptr.c",
+  "udns_rr_ptr.c",
+  "udns_rr_srv.c",
+  "udns_rr_txt.c",
+  "udns_XtoX.c",
+]
+include-dirs = ["."]
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "udns"
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_INET_PTON_NTOP", "HAVE_IPv6", "HAVE_POLL"]
+
+# Strict -std=c11 on glibc hides gethostname, which udns_init.c calls.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+# WINDOWS is upstream's knob for the Winsock build; the dns_ntop and dns_pton
+# of inet_XtoX.c replace the inet_ntop and inet_pton that configure checks.
+[target.'cfg(os = "windows")'.profile]
+defines = ["WINDOWS", "HAVE_IPv6"]
+link-libs = ["advapi32", "ws2_32"]
