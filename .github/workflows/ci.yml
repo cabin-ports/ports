@@ -15,8 +15,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  PROBE_CABIN_REV: REV
-  PROBE_CARGO_PROFILE: --debug
+  PROBE_CABIN_REV: d972ec0163474c277c3e869ba975ead7253bc37d
+  PROBE_CARGO_PROFILE: "--debug"
 
 jobs:
   # `cabin publish --dry-run` of every port the change needs: its recipe
