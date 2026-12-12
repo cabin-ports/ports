@@ -196,15 +196,11 @@ jobs:
       # What `check-linux` gives the consumer tests (`ci.yml`).
       - name: Drop the image's Microsoft APT source
         run: sudo rm /etc/apt/sources.list.d/microsoft-prod.list
-      - name: Start MySQL and install Redis and OpenCL
+      - name: Start MySQL and install Redis, OpenCL, and libudev
         run: |
           sudo systemctl start mysql.service
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev
-      - name: Install libudev
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends libudev-dev
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev
       - name: Install MPI
         uses: mpi4py/setup-mpi@v1.4.5
         with:

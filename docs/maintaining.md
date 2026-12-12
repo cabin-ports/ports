@@ -52,12 +52,11 @@ code could write an entry that every pull request and merge group would extract 
 anything.
 
 Its `required` job is the only required check and is green only when every one of those jobs
-succeeded.  `.github/scripts/require-needs.sh` judges each job twice, by its `needs` result and by
-the job's own conclusion in the run's job list, so a failed, cancelled, skipped, or missing job
-fails the check.  The platforms are separate jobs rather than one matrix because a matrix has a
-single `needs` result for all its legs, and that result has not shown a leg that was cancelled
-before any runner picked it up.  Re-running only the failed jobs can still turn the check green:
-the new attempt's job list holds the jobs it kept, with their conclusions.
+succeeded: it judges each by its `needs` result, so a failed, cancelled, or skipped job fails the
+check.  The platforms are separate jobs rather than one matrix because a matrix has a single
+`needs` result for all its legs, and that result has not shown a leg that was cancelled before any
+runner picked it up.  Re-running only the failed jobs can still turn the check green: the new
+attempt keeps the jobs that succeeded.
 
 Each `lint` step runs locally, from the repository root, exactly as `ci.yml` writes it, given
 `shellcheck` and Go: `go run` fetches the `shfmt` and `actionlint` versions the job pins, and the
