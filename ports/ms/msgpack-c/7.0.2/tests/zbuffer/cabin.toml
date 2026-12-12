@@ -1,0 +1,12 @@
+[package]
+name = "zbuffer"
+version = "0.0.0"
+c-standard = "c11"
+
+[dependencies]
+"cabin-ports/msgpack-c" = { version = "=7.0.2", features = ["zbuffer"] }
+
+[target.zbuffer]
+type = "test"
+sources = ["src/main.c"]
+deps = ["cabin-ports/msgpack-c:zbuffer"]

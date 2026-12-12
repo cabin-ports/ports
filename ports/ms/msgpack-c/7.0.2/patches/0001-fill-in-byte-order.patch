@@ -1,0 +1,47 @@
+--- a/include/msgpack/pack_template.h
++++ b/include/msgpack/pack_template.h
+@@ -9,10 +9,18 @@
+  */
+ 
+ #ifndef MSGPACK_ENDIAN_BIG_BYTE
+-#define MSGPACK_ENDIAN_BIG_BYTE @MSGPACK_ENDIAN_BIG_BYTE@
++#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define MSGPACK_ENDIAN_BIG_BYTE 1
++#else
++#define MSGPACK_ENDIAN_BIG_BYTE 0
++#endif
+ #endif
+ #ifndef MSGPACK_ENDIAN_LITTLE_BYTE
+-#define MSGPACK_ENDIAN_LITTLE_BYTE @MSGPACK_ENDIAN_LITTLE_BYTE@
++#if (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__) || defined(_MSC_VER)
++#define MSGPACK_ENDIAN_LITTLE_BYTE 1
++#else
++#define MSGPACK_ENDIAN_LITTLE_BYTE 0
++#endif
+ #endif
+ 
+ #if MSGPACK_ENDIAN_LITTLE_BYTE
+--- a/include/msgpack/sysdep.h
++++ b/include/msgpack/sysdep.h
+@@ -14,11 +14,19 @@
+ #include <stddef.h>
+ 
+ #ifndef MSGPACK_ENDIAN_BIG_BYTE
+-#define MSGPACK_ENDIAN_BIG_BYTE @MSGPACK_ENDIAN_BIG_BYTE@
++#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define MSGPACK_ENDIAN_BIG_BYTE 1
++#else
++#define MSGPACK_ENDIAN_BIG_BYTE 0
+ #endif
++#endif
+ #ifndef MSGPACK_ENDIAN_LITTLE_BYTE
+-#define MSGPACK_ENDIAN_LITTLE_BYTE @MSGPACK_ENDIAN_LITTLE_BYTE@
++#if (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__) || defined(_MSC_VER)
++#define MSGPACK_ENDIAN_LITTLE_BYTE 1
++#else
++#define MSGPACK_ENDIAN_LITTLE_BYTE 0
+ #endif
++#endif
+ 
+ #if defined(_MSC_VER) && _MSC_VER <= 1800
+ #   define snprintf(buf, len, format,...) _snprintf_s(buf, len, _TRUNCATE, format, __VA_ARGS__)
