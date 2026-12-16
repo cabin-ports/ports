@@ -3,46 +3,47 @@ url = "https://github.com/osqp/osqp/archive/refs/tags/v1.0.0.tar.gz"
 checksum = "sha256:dd6a1c2e7e921485697d5e7cdeeb043c712526c395b3700601f51d472a7d8e48"
 format = "tar.gz"
 strip-prefix = "osqp-1.0.0"
+
 # CMake configures include/public/osqp_configure.h from
 # configure/osqp_configure.h.in (CMakeLists.txt:231-232), and osqp.h includes
-# it.  The copy step places the template and patch 0001 fills it in as CMake's
-# default build writes it: builtin algebra, code generation, derivatives,
-# printing, profiling, interrupts and 64-bit indices on, the other options
-# off.  CMake also writes IS_LINUX, IS_MAC or IS_WINDOWS there (:26-32); the
-# patch leaves them out and the library defines them below, since only its
-# own src/util.c reads one.  The template is Apache-2.0, so the patch adds the
-# change line.
+# it.  The copy step fills it in as CMake's default build writes it: builtin
+# algebra, code generation, derivatives, printing, profiling, interrupts and
+# 64-bit indices on, the other options off.  CMake also writes IS_LINUX,
+# IS_MAC or IS_WINDOWS there (:26-32); the fill leaves them undefined and the
+# library defines them below, since only its own src/util.c reads one.
 # Not reproduced: CMake switches OSQP_USE_LONG off where pointers are not
 # 8 bytes (:176-179), which Cabin's cfg predicates cannot test, so a 32-bit
 # target keeps 64-bit indices, as the qdldl port does.
-# configure/osqp_configure.h.in, whose lines 0001 carries, is under LICENSE's Apache-2.0 and has no
-# notice of its own.
-#
-# NOTICE:
-# OSQP
-# Copyright (c) 2019 Bartolomeo Stellato, Goran Banjac, Paul Goulart, Stephen Boyd
-#
-# This product includes software developed at Stanford University and at the University of Oxford.
-#
-#
-# The following external modules are included in this software library
-#
-# QDLDL
-# Copyright (c) 2018, Paul Goulart, Bartolomeo Stellato, Goran Banjac.
-#
-# AMD
-# Copyright (c) 1996-2015, Timothy A. Davis, Patrick R. Amestoy, and Iain S. Duff.
-patches = ["patches/0001-configure-osqp-header.patch"]
-
 [[package.upstream.copy]]
 from = "configure/osqp_configure.h.in"
 to = "include/public/osqp_configure.h"
+
+[package.upstream.copy.fill]
+OSQP_ENABLE_DEBUG = false
+IS_LINUX = false
+IS_MAC = false
+IS_WINDOWS = false
+OSQP_ALGEBRA_BUILTIN = true
+OSQP_ALGEBRA_MKL = false
+OSQP_ALGEBRA_CUDA = false
+OSQP_CODEGEN = true
+OSQP_PROFILER_ANNOTATIONS = false
+OSQP_ENABLE_DERIVATIVES = true
+OSQP_EMBEDDED_MODE = false
+OSQP_CUSTOM_MEMORY = false
+OSQP_ENABLE_PRINTING = true
+OSQP_CUSTOM_PRINTING = false
+OSQP_ENABLE_PROFILING = true
+OSQP_ENABLE_INTERRUPT = true
+OSQP_USE_FLOAT = false
+OSQP_USE_LONG = true
+OSQP_PACK_SETTINGS = false
 
 [package]
 name = "cabin-ports/osqp"
 version = "1.0.0"
 license = "Apache-2.0 AND BSD-3-Clause"
-include = ["LICENSE", "NOTICE", "algebra/_common", "algebra/builtin", "include", "patches", "src"]
+include = ["LICENSE", "NOTICE", "algebra/_common", "algebra/builtin", "include", "src"]
 # Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.
 c-standard = "c11"
 # Upstream states no interface standard; measured: the headers pass
