@@ -1,0 +1,11 @@
+--- a/include/mtlt/matrix.h
++++ b/include/mtlt/matrix.h
+@@ -401,7 +401,7 @@
+   matrix &mul_by_element(const matrix<U> &rhs) {
+ 	static_assert(std::is_convertible<U, T>::value, "U must be convertible to T");
+ #endif
+-	if (rows_ != rhs.rows() or cols_ != rhs.cols())
++	if (rows_ != rhs.rows() || cols_ != rhs.cols())
+ 	  throw std::logic_error("Can't multiply by element two matrices because rows != rhs.rows() or cols != rhs.cols()");
+ 
+ 	for (size_type row = 0; row != rows_; ++row)

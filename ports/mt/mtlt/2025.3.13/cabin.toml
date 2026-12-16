@@ -1,0 +1,47 @@
+[package.upstream]
+url = "https://github.com/tonitaga/MTLT/archive/b765eeeb2156057c4cffa3f76681393c7f69b1a2.tar.gz"
+checksum = "sha256:4bc2c902ff058619030e98546600f03cc1552ca3fd14109aaec222f571722182"
+format = "tar.gz"
+strip-prefix = "MTLT-b765eeeb2156057c4cffa3f76681393c7f69b1a2"
+# Patch 0001 spells matrix.h's alternative token `or` as `||`: MSVC accepts the
+# alternative tokens only under /permissive- or with <iso646.h>, and Cabin
+# passes neither (measured, check-windows: matrix.h(404): error C2146: syntax
+# error: missing ')' before identifier 'or').
+# MIT License notice of LICENSE, whose matrix.h line 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2023 Gubaydullin Nurislam
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-use-logical-or-operator.patch"]
+
+[package]
+name = "cabin-ports/mtlt"
+version = "2025.3.13"
+license = "MIT"
+include = ["LICENSE", "include", "patches"]
+
+# Upstream has no tags or releases: the version is the commit date of b765eeeb
+# (2025-03-13).  LICENSE grants MIT as "Copyright (c) 2023 Gubaydullin
+# Nurislam" while every header says "Copyright 2024, School21 (Sberbank)
+# Student Library, All rights reserved"; this discrepancy is unresolved.
+# The C++ standard is C++11 (README.md; tests/CMakeLists.txt:4-5).
+[target.mtlt]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++11"
