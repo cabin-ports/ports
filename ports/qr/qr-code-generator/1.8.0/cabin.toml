@@ -1,0 +1,31 @@
+[package.upstream]
+url = "https://github.com/nayuki/QR-Code-generator/archive/refs/tags/v1.8.0.tar.gz"
+checksum = "sha256:2ec0a4d33d6f521c942eeaf473d42d5fe139abcfa57d2beffe10c5cf7d34ae60"
+format = "tar.gz"
+strip-prefix = "QR-Code-generator-1.8.0"
+
+[package]
+name = "cabin-ports/qr-code-generator"
+version = "1.8.0"
+license = "MIT"
+include = ["Readme.markdown", "c/qrcodegen.c", "c/qrcodegen.h", "cpp/qrcodegen.cpp", "cpp/qrcodegen.hpp"]
+
+# The C library, as c/Makefile builds it; its header has an extern "C" guard.
+# Upstream states C99 (c/Makefile:32).  Not ported: the demos and the tests.
+[target.qrcodegen]
+type = "library"
+sources = ["c/qrcodegen.c"]
+include-dirs = ["c"]
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "qrcodegen"
+
+# The C++ library, as cpp/Makefile builds it.  Upstream states C++11
+# (cpp/Makefile:32).
+[target.qrcodegencpp]
+type = "library"
+sources = ["cpp/qrcodegen.cpp"]
+include-dirs = ["cpp"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "qrcodegencpp"
