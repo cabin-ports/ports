@@ -73,6 +73,7 @@ include = [
   "src/ggml.c",
   "src/ggml.cpp",
   "src/gguf.cpp",
+  "src/ggml-blas/ggml-blas.cpp",
   "src/ggml-cpu/amx",
   "src/ggml-cpu/arch-fallback.h",
   "src/ggml-cpu/arch/arm",
@@ -121,8 +122,8 @@ cxx-standard = "c++17"
 # ggml-cpu.cpp, GGML_CPU_GENERIC only by arch-fallback.h, and ggml-base
 # reads GGML_USE_ACCELERATE only around a commented-out define
 # (src/ggml.c:325-329).
-# Not ported: the GPU and accelerator backends (BLAS, CUDA, Metal, OpenCL,
-# Vulkan and the rest, src/CMakeLists.txt:589-605); OpenMP, which upstream
+# Not ported: the other GPU and accelerator backends (CUDA, Metal, OpenCL,
+# Vulkan and the rest, src/CMakeLists.txt:590-605); OpenMP, which upstream
 # uses where it finds it (CMakeLists.txt:248) and vcpkg leaves off, so
 # ggml's own thread pool runs graphs; the llamafile sgemm, KleidiAI and HBM
 # kernels, off by default (CMakeLists.txt:151, 153, 197); GGML_BACKEND_DL
@@ -254,8 +255,24 @@ link-libs = ["advapi32"]
 defines = ["_GLIBCXX_ASSERTIONS"]
 
 # GGML_ACCELERATE, on by default (CMakeLists.txt:193), has the CPU backend
-# use vDSP on Apple platforms (src/ggml-cpu/CMakeLists.txt:64-77): here on
-# macOS and iOS, the platforms Cabin links frameworks for.
+# use vDSP on Apple platforms (src/ggml-cpu/CMakeLists.txt:64-77), and
+# GGML_BLAS, on by default there with Apple's vendor (CMakeLists.txt:95-98,
+# 194), adds the BLAS backend, built against Accelerate (src/ggml-blas/
+# CMakeLists.txt:14-21) and registered (src/ggml-backend-reg.cpp:159-161):
+# here on macOS and iOS, the platforms Cabin links frameworks for.  The
+# backend is a fourth library upstream (src/CMakeLists.txt:394-395); the
+# defines this library adds for the others do nothing in ggml-blas.cpp, and
+# GGML_USE_BLAS, public on ggml there (:435-436), stays private here, since
+# Cabin's interface defines cannot depend on the platform.
+[target.'cfg(any(os = "macos", os = "ios"))'.sources]
+ggml = ["src/ggml-blas/ggml-blas.cpp"]
+
 [target.'cfg(any(os = "macos", os = "ios"))'.profile]
-defines = ["GGML_USE_ACCELERATE", "ACCELERATE_NEW_LAPACK", "ACCELERATE_LAPACK_ILP64"]
+defines = [
+  "GGML_USE_ACCELERATE",
+  "ACCELERATE_NEW_LAPACK",
+  "ACCELERATE_LAPACK_ILP64",
+  "GGML_USE_BLAS",
+  "GGML_BLAS_USE_ACCELERATE",
+]
 frameworks = ["Accelerate"]
