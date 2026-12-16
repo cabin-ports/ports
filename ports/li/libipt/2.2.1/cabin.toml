@@ -3,48 +3,20 @@ url = "https://github.com/intel/libipt/archive/refs/tags/v2.2.1.tar.gz"
 checksum = "sha256:e27a71b6023288d7a5658b99f65d5a9f2c9aea9813092a913a8070a784ea999e"
 format = "tar.gz"
 strip-prefix = "libipt-2.2.1"
-# CMake writes intel-pt.h from intel-pt.h.in, substituting only the three
-# version numbers (libipt/CMakeLists.txt:84-98): the copy step places the
-# template and patch 0001 fills them in as 2.2.1 (CMakeLists.txt:45-47).
-# BSD-3-Clause notice of intel-pt.h.in, whose lines 0001 carries (clause 1:
-# copies of the source retain it):
-# Copyright (C) 2013-2026 Intel Corporation
-# SPDX-License-Identifier: BSD-3-Clause
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
-#
-#  * Redistributions of source code must retain the above copyright notice,
-#    this list of conditions and the following disclaimer.
-#  * Redistributions in binary form must reproduce the above copyright notice,
-#    this list of conditions and the following disclaimer in the documentation
-#    and/or other materials provided with the distribution.
-#  * Neither the name of Intel Corporation nor the names of its contributors
-#    may be used to endorse or promote products derived from this software
-#    without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-# POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-in-intel-pt-h-version.patch"]
 
+# CMake writes intel-pt.h from intel-pt.h.in, substituting only the three
+# version numbers (libipt/CMakeLists.txt:93-98): the copy step fills them in
+# as 2.2.1 (CMakeLists.txt:45-47).
 [[package.upstream.copy]]
 from = "libipt/include/intel-pt.h.in"
 to = "libipt/include/intel-pt.h"
+fill = { PT_VERSION_MAJOR = "2", PT_VERSION_MINOR = "2", PT_VERSION_PATCH = "1" }
 
 [package]
 name = "cabin-ports/libipt"
 version = "2.2.1"
 license = "BSD-3-Clause"
-include = ["LICENSE", "include", "libipt/include", "libipt/internal", "libipt/src", "patches"]
+include = ["LICENSE", "include", "libipt/include", "libipt/internal", "libipt/src"]
 # Upstream builds the library as C11 (libipt/CMakeLists.txt:106-107).  The
 # public header is measured C99 and C++98 clean: a consumer that includes it
 # with its directory as -isystem compiles under gcc 16 and clang with -std=c99,
