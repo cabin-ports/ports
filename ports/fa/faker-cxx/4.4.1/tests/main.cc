@@ -19,6 +19,8 @@ int main() {
   CHECK(faker::crypto::md5("hello world") ==
         "5eb63bbbe01eeed093cb22bb8f5acdc3");
   CHECK(std::string(FAKER_CXX_VERSION) == "4.4.1");
+  CHECK(FAKER_CXX_VERSION_MAJOR == 4 && FAKER_CXX_VERSION_MINOR == 4 &&
+        FAKER_CXX_VERSION_PATCH == 1);
 
   faker::setSeed(42);
   const int a = faker::number::integer(0, 1000000);
