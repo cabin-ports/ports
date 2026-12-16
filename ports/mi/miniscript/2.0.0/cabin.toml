@@ -1,0 +1,79 @@
+[package.upstream]
+url = "https://github.com/JoeStrout/miniscript2/archive/refs/tags/v2.0.0.tar.gz"
+checksum = "sha256:d667eedddce940983c2e7a2850c02860d4a1e491d8815c8143e85785f9662a9d"
+format = "tar.gz"
+strip-prefix = "miniscript2-2.0.0"
+
+[package]
+name = "cabin-ports/miniscript"
+version = "2.0.0"
+license = "MIT"
+include = ["LICENSE", "cpp/core", "cpp/miniscript.h", "generated"]
+
+# The embedding build of notes/CPP_HOST_UPDATE_GUIDE.md: the sources
+# cpp/CMakeLists.txt compiles into its executable, without the command-line
+# program's main() (generated/App.g.cpp) and editline.  C++11 is upstream's
+# stated standard (cpp/CMakeLists.txt:6); the sources compile as C++14,
+# the oldest standard Cabin accepts for MSVC.
+# Not ported: the command-line program and cpp/editline/.
+[target.miniscript]
+type = "library"
+sources = [
+  "cpp/core/CS_List.cpp",
+  "cpp/core/CS_Math.cpp",
+  "cpp/core/CS_String.cpp",
+  "cpp/core/CS_value_util.cpp",
+  "cpp/core/hashing.cpp",
+  "cpp/core/host_api.cpp",
+  "cpp/core/interrupt.cpp",
+  "cpp/core/keyboard.cpp",
+  "cpp/core/StringStorage.cpp",
+  "cpp/core/unicodeUtil.cpp",
+  "cpp/core/value.cpp",
+  "cpp/core/value_list.cpp",
+  "cpp/core/value_map.cpp",
+  "cpp/core/value_string.cpp",
+  "cpp/core/vm_error.cpp",
+  "generated/Assembler.g.cpp",
+  "generated/AST.g.cpp",
+  "generated/Bytecode.g.cpp",
+  "generated/CodeEmitter.g.cpp",
+  "generated/CodeGenerator.g.cpp",
+  "generated/CoreIntrinsics.g.cpp",
+  "generated/DateTimeUtils.g.cpp",
+  "generated/Disassembler.g.cpp",
+  "generated/ErrorTypes.g.cpp",
+  "generated/FuncDef.g.cpp",
+  "generated/GCInterfaces.g.cpp",
+  "generated/GCItems.g.cpp",
+  "generated/GCManager.g.cpp",
+  "generated/GCSet.g.cpp",
+  "generated/Globals.g.cpp",
+  "generated/Interpreter.g.cpp",
+  "generated/Intrinsic.g.cpp",
+  "generated/IntrinsicAPI.g.cpp",
+  "generated/IOHelper.g.cpp",
+  "generated/LangConstants.g.cpp",
+  "generated/Lexer.g.cpp",
+  "generated/Parselet.g.cpp",
+  "generated/Parser.g.cpp",
+  "generated/PRNG.g.cpp",
+  "generated/ShellIntrinsics.g.cpp",
+  "generated/StringUtils.g.cpp",
+  "generated/UnitTests.g.cpp",
+  "generated/VarMap.g.cpp",
+  "generated/VM.g.cpp",
+  "generated/VMVis.g.cpp",
+]
+include-dirs = ["cpp", "cpp/core", "generated"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "miniscript"
+
+# Upstream compiles with GNU extensions (cpp/CMakeLists.txt:7, -std=gnu++11 in
+# cpp/Makefile), under which cpp/core/dispatch_macros.h selects the VM's
+# computed-goto dispatch on GCC and Clang, and its release builds pass
+# VM_USE_COMPUTED_GOTO=1 (tools/build.sh); Cabin's strict -std would select
+# the switch dispatch instead.
+[target.'cfg(any(cxx = "gcc", cxx = "clang", cxx = "apple-clang", cxx = "clang-cl"))'.profile]
+defines = ["VM_USE_COMPUTED_GOTO=1"]
