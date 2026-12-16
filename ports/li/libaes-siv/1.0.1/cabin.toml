@@ -5,16 +5,20 @@ url = "https://github.com/dfoxfranke/libaes_siv/archive/9681279cfaa6e6399bb7ca3a
 checksum = "sha256:1916a428dff480e06b09dc0fb1c9d849c048f838dc9b8d141452233b508f6bb1"
 format = "tar.gz"
 strip-prefix = "libaes_siv-9681279cfaa6e6399bb7ca3afbbc27fc2e19df4b"
+
 # aes_siv.c includes "config.h" (:8), which CMakeLists.txt:31 generates from
-# config.h.in.  The patch adds one without definitions under cabin/, outside
-# the include directory consumers get.
-patches = ["patches/0001-add-a-config-h-without-definitions.patch"]
+# config.h.in with its three test toggles unset by default.  It goes under
+# cabin/, an include directory only the package's own compiles get.
+[[package.upstream.copy]]
+from = "config.h.in"
+to = "cabin/config.h"
+fill = { ENABLE_CTGRIND = false, ENABLE_DEBUG_WEIRD_ENDIAN = false, ENABLE_DEBUG_TINY_CHUNK_SIZE = false }
 
 [package]
 name = "cabin-ports/libaes-siv"
 version = "1.0.1"
 license = "Apache-2.0"
-include = ["COPYING", "README.md", "aes_siv.c", "aes_siv.h", "cabin/config.h", "patches"]
+include = ["COPYING", "README.md", "aes_siv.c", "aes_siv.h", "cabin/config.h"]
 
 [dependencies]
 "cabin-ports/openssl" = "=4.1.0"

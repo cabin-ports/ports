@@ -1,5 +1,0 @@
---- /dev/null
-+++ b/cabin/config.h
-@@ -0,0 +1,2 @@
-+/* Stands in for the config.h CMake generates from config.h.in, none of
-+   whose three test toggles this build defines. */
