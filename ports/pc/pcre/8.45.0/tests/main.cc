@@ -1,7 +1,8 @@
-// Consumer test from C++ (pcrecpp is not ported): the C API through
-// pcre.h's extern "C" block, a global-match loop with pcre_fullinfo, and
-// the POSIX wrapper.
+// Consumer test from C++: the C API through pcre.h's extern "C" block, a
+// global-match loop with pcre_fullinfo, the POSIX wrapper, and pcrecpp.
 #include <pcre.h>
+#include <pcre_scanner.h>
+#include <pcrecpp.h>
 #include <pcreposix.h>
 
 #include <cstdio>
@@ -46,6 +47,61 @@ std::vector<std::string> find_all(const char* pattern, const std::string& text) 
   return found;
 }
 
+// pcrecpp: typed captures (long long and unsigned long long included),
+// replacement, extraction, consuming a StringPiece, and a Scanner pass.
+void test_pcrecpp() {
+  std::string word;
+  int number = 0;
+  CHECK(pcrecpp::RE("(\\w+):(\\d+)").FullMatch("ruby:1234", &word, &number));
+  CHECK(word == "ruby" && number == 1234);
+  CHECK(!pcrecpp::RE("(\\w+):(\\d+)").FullMatch("ruby:1234x", &word, &number));
+  CHECK(pcrecpp::RE("(\\d+)").PartialMatch("x = 42;", &number));
+  CHECK(number == 42);
+
+  long long big = 0;
+  CHECK(pcrecpp::RE("(-?\\d+)").FullMatch("-9000000000", &big));
+  CHECK(big == -9000000000LL);
+  unsigned long long ubig = 0;
+  CHECK(pcrecpp::RE("(\\d+)").FullMatch("18446744073709551615", &ubig));
+  CHECK(ubig == 18446744073709551615ULL);
+  CHECK(pcrecpp::RE("([0-9a-f]+)").FullMatch("7fffffffffffffff",
+                                             pcrecpp::Hex(&big)));
+  CHECK(big == 9223372036854775807LL);
+  // One past LLONG_MAX does not fit: the capture is rejected.
+  CHECK(!pcrecpp::RE("(\\d+)").FullMatch("9223372036854775808", &big));
+
+  std::string text = "yabba dabba doo";
+  CHECK(pcrecpp::RE("b+").Replace("d", &text));
+  CHECK(text == "yada dabba doo");
+  text = "yabba dabba doo";
+  CHECK(pcrecpp::RE("b+").GlobalReplace("d", &text) == 2);
+  CHECK(text == "yada dada doo");
+  std::string out;
+  CHECK(pcrecpp::RE("(.*)@([^.]*)").Extract("\\2!\\1", "kremvax@ussr.com", &out));
+  CHECK(out == "ussr!kremvax");
+  CHECK(pcrecpp::RE::QuoteMeta("1.5-2.0?") == "1\\.5\\-2\\.0\\?");
+  CHECK(!pcrecpp::RE("a(b").error().empty());
+
+  pcrecpp::StringPiece input("a1 b22 c333");
+  pcrecpp::RE digits("(\\d+)");
+  int sum = 0;
+  while (digits.FindAndConsume(&input, &number)) sum += number;
+  CHECK(sum == 356);
+
+  pcrecpp::Scanner scanner("alpha = 1,\nbeta = 22");
+  scanner.SetSkipExpression("\\s+|,");
+  pcrecpp::RE pair("(\\w+) = (\\d+)");
+  std::vector<std::string> keys;
+  int total = 0;
+  while (scanner.Consume(pair, &word, &number)) {
+    keys.push_back(word);
+    total += number;
+  }
+  CHECK(keys.size() == 2 && keys[0] == "alpha" && keys[1] == "beta");
+  CHECK(total == 23);
+  CHECK(scanner.LineNumber() == 2);
+}
+
 }  // namespace
 
 int main() {
@@ -64,6 +120,8 @@ int main() {
   CHECK(regexec(&re, "order 1234", 2, match, 0) == 0);
   CHECK(match[1].rm_so == 6 && match[1].rm_eo == 10);
   regfree(&re);
+
+  test_pcrecpp();
 
   if (failures != 0) {
     std::fprintf(stderr, "%d check(s) failed\n", failures);
