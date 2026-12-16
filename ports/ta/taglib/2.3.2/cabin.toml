@@ -6,14 +6,29 @@ strip-prefix = "taglib-2.3.2"
 # Upstream installs its headers flat in include/taglib
 # (taglib/CMakeLists.txt:588, bindings/c/CMakeLists.txt:140), with the
 # taglib_config.h CMake writes from taglib/taglib_config.h.cmake, which the
-# sources read to know which formats are built.  Patch 0001 adds
-# taglib_config.h there as CMake writes it with upstream's default options:
-# every format on.  The other 132 headers exceed Cabin's 16 copy steps, so
-# patch 0002 adds a forwarder for each there.
+# sources read to know which formats are built.  The copy step fills
+# taglib_config.h in there as CMake writes it with upstream's default
+# options: every format on.  The other 132 headers exceed Cabin's 16 copy
+# steps, so patch 0002 adds a forwarder for each there.
 patches = [
-  "patches/0001-add-taglib-config-h.patch",
   "patches/0002-add-include-taglib-forwarders.patch",
 ]
+
+[[package.upstream.copy]]
+from = "taglib/taglib_config.h.cmake"
+to = "include/taglib/taglib_config.h"
+
+[package.upstream.copy.fill]
+TAGLIB_WITH_APE = true
+TAGLIB_WITH_ASF = true
+TAGLIB_WITH_DSF = true
+TAGLIB_WITH_MATROSKA = true
+TAGLIB_WITH_MOD = true
+TAGLIB_WITH_MP4 = true
+TAGLIB_WITH_RIFF = true
+TAGLIB_WITH_SHORTEN = true
+TAGLIB_WITH_TRUEAUDIO = true
+TAGLIB_WITH_VORBIS = true
 
 [package]
 name = "cabin-ports/taglib"
