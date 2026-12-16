@@ -3,10 +3,6 @@ url = "https://github.com/danfis/libccd/archive/refs/tags/v2.1.tar.gz"
 checksum = "sha256:542b6c47f522d581fbf39e51df32c7d1256ac0c626e7c2b41f1040d4b9d50d1e"
 format = "tar.gz"
 strip-prefix = "libccd-2.1"
-# The patch adds ccd/config.h at its installed path, as CMake's
-# configure_file writes it by default: single precision, so CCD_SINGLE is
-# defined and CCD_DOUBLE is not.
-patches = ["patches/0001-add-the-generated-ccd-config-h.patch"]
 
 # The public headers in their installed layout, which keeps the private
 # headers in src/ off consumers' include path.
@@ -30,6 +26,14 @@ to = "include/ccd/quat.h"
 from = "src/ccd/vec3.h"
 to = "include/ccd/vec3.h"
 
+# ccd/config.h, filled from its template as CMake's configure_file writes it
+# by default (src/CMakeLists.txt:1-19): single precision, so CCD_SINGLE is
+# defined and CCD_DOUBLE is not.
+[[package.upstream.copy]]
+from = "src/ccd/config.h.cmake.in"
+to = "include/ccd/config.h"
+fill = { CCD_SINGLE = true, CCD_DOUBLE = false }
+
 [package]
 name = "cabin-ports/ccd"
 # Upstream tags this release v2.1 (its build files still say 2.0); Cabin
@@ -42,7 +46,6 @@ license = "BSD-3-Clause"
 include = [
   "BSD-LICENSE",
   "include",
-  "patches",
   "src/alloc.h",
   "src/ccd.c",
   "src/dbg.h",
