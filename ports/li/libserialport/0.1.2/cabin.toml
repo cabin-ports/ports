@@ -6,12 +6,11 @@ strip-prefix = "libserialport-libserialport-0.1.2"
 # linux.c, linux_termios.c and macosx.c include "config.h" (linux.c:21,
 # linux_termios.c:36, macosx.c:21), and so do the other sources through
 # libserialport_internal.h:39-42 under LIBSERIALPORT_ATBUILD, which
-# configure generates.  Patch 0001 adds a config.h with the two macros
-# configure's "none" visibility branch defines (configure.ac:140-157,
-# SP_API and SP_PRIV empty) under cabin/, outside the public include
-# directory, and the profiles below define the other macros configure's
-# checks find.
-patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+# configure generates.  The empty cabin/config.h, outside the public include
+# directory, satisfies those includes; the profiles below define what
+# configure's checks find and the two macros its "none" visibility branch
+# defines (configure.ac:140-157, SP_API and SP_PRIV empty).
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/libserialport"
@@ -32,7 +31,6 @@ include = [
   "linux_termios.c",
   "linux_termios.h",
   "macosx.c",
-  "patches",
   "serialport.c",
   "timing.c",
   "windows.c",
@@ -70,7 +68,7 @@ include-dirs = ["cabin"]
 # What configure finds on Linux and macOS: realpath, flock
 # and clock_gettime (configure.ac:130-138), and Makefile.am's
 # LIBSERIALPORT_ATBUILD (:29), which makes libserialport_internal.h include
-# config.h.
+# config.h.  SP_API and SP_PRIV are empty, as in configure's "none" branch.
 [target.'cfg(family = "unix")'.profile]
 defines = [
   "HAVE_CLOCK_GETTIME",
@@ -78,6 +76,8 @@ defines = [
   "HAVE_REALPATH",
   "HAVE_SYS_FILE_H",
   "LIBSERIALPORT_ATBUILD",
+  "SP_API=",
+  "SP_PRIV=",
 ]
 
 # Hosts other than linux, darwin, mingw and freebsd get no operating system
