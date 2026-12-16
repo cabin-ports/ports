@@ -1,7 +1,10 @@
 /* Runs a suite of a passing, a failing and a looping test without fork and
    checks the counts and each failure's type, test case, line and message;
    off Windows, a second run in fork mode, where a test that exits early and
-   one that outlives its timeout count as errors. */
+   one that outlives its timeout count as errors, a third where a sleeping
+   test under a 0.1 s timeout times out within 0.9 s, which alarm's whole
+   second cannot, and CLOCK_REALTIME still read from the system's
+   clock_gettime. */
 #ifndef _WIN32
 #define _POSIX_C_SOURCE 200112L
 #endif
@@ -10,6 +13,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _WIN32
+#include <time.h>
+#endif
 
 static int failures;
 
@@ -60,6 +66,13 @@ START_TEST(t_hang)
     volatile int spin = 1;
     while (spin) {
     }
+}
+END_TEST
+
+START_TEST(t_sleep)
+{
+    struct timespec rest = {2, 0};
+    nanosleep(&rest, NULL);
 }
 END_TEST
 #endif
@@ -135,6 +148,62 @@ static void run_fork(void)
     }
     srunner_free(sr);
 }
+
+static double seconds(void)
+{
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+static int subsecond_timeout_fired(void)
+{
+    Suite *s = suite_create("subsecond");
+    TCase *tc = tcase_create("sleeper");
+    SRunner *sr;
+    TestResult **r;
+    double start, elapsed;
+    int fired = 0;
+
+    tcase_add_test(tc, t_sleep);
+    tcase_set_timeout(tc, 0.1);
+    suite_add_tcase(s, tc);
+    sr = srunner_create(s);
+    srunner_set_fork_status(sr, CK_FORK);
+    start = seconds();
+    srunner_run_all(sr, CK_SILENT);
+    elapsed = seconds() - start;
+    r = srunner_results(sr);
+    if (r != NULL) {
+        fired = srunner_ntests_run(sr) == 1 && tr_rtype(r[0]) == CK_ERROR
+            && strcmp(tr_msg(r[0]), "Test timeout expired") == 0
+            && elapsed < 0.9;
+        free(r);
+    }
+    srunner_free(sr);
+    return fired;
+}
+
+static void run_subsecond_timeout(void)
+{
+    int tries = 0;
+
+    /* Retried on a slow runner: a child that joins its process group after
+       the timer fired escapes the kill (check_run.c:485). */
+    while (tries < 5 && !subsecond_timeout_fired())
+        ++tries;
+    EXPECT(tries < 5);
+}
+
+static void check_realtime_clock(void)
+{
+    struct timespec ts;
+    time_t now = time(NULL);
+
+    EXPECT(clock_gettime(CLOCK_REALTIME, &ts) == 0);
+    EXPECT(ts.tv_sec >= now - 60 && ts.tv_sec <= now + 60);
+}
 #endif
 
 int main(void)
@@ -155,6 +224,8 @@ int main(void)
     run_nofork();
 #ifndef _WIN32
     run_fork();
+    run_subsecond_timeout();
+    check_realtime_clock();
 #endif
 
     if (failures != 0) {

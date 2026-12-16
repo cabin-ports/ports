@@ -1,14 +1,21 @@
 #include <cip/CipString.h>
 #include <cip/EPath.h>
 #include <utils/Buffer.h>
+#include <vendor/yaskawa/mp3300iec/Yaskawa_EPath.h>
+#include <vendor/yaskawa/mp3300iec/Yaskawa_MessageRouter.h>
+#include <vendor/yaskawa/mp3300iec/Yaskawa_MessageRouterRequest.h>
 
 #include <cstdint>
 #include <cstdio>
+#include <memory>
 #include <string>
 #include <vector>
 
 using eipScanner::cip::CipBaseString;
+using eipScanner::Yaskawa_MessageRouter;
 using eipScanner::cip::EPath;
+using eipScanner::cip::Yaskawa_EPath;
+using eipScanner::cip::Yaskawa_MessageRouterRequest;
 using eipScanner::utils::Buffer;
 using Bytes = std::vector<uint8_t>;
 
@@ -68,6 +75,27 @@ int main() {
   check(empty.toStdString().empty() && empty.getLength() == 0 &&
             empty.getData().empty(),
         "empty CipBaseString");
+
+  // Yaskawa MP3300iec vendor sources: 8-bit path encoding, size in words.
+  Yaskawa_EPath ypath(0x05, 0x02, 0x01);
+  check(ypath.packPaddedPath() == Bytes{0x20, 0x05, 0x24, 0x02, 0x30, 0x01} &&
+            ypath.getSizeInWords() == 3,
+        "Yaskawa_EPath packPaddedPath");
+  check(ypath.toString() == "[classId=5 objectId=2 attributeId=1]",
+        "Yaskawa_EPath toString");
+  check(Yaskawa_EPath(0x05).packPaddedPath() == Bytes{0x20, 0x05} &&
+            Yaskawa_EPath(0x05, 0x02).getSizeInWords() == 2,
+        "Yaskawa_EPath shorter paths");
+  Yaskawa_EPath yexpanded;
+  yexpanded.expandPaddedPath(Bytes{0x20, 0x05, 0x24, 0x02});
+  check(yexpanded == Yaskawa_EPath(0x05, 0x02), "Yaskawa_EPath expand");
+  check(!(yexpanded == ypath), "Yaskawa_EPath inequality");
+  Yaskawa_MessageRouterRequest yreq(0x0E, ypath, Bytes{0xAA, 0xBB});
+  check(yreq.pack() ==
+            Bytes{0x0E, 0x03, 0x20, 0x05, 0x24, 0x02, 0x30, 0x01, 0xAA, 0xBB},
+        "Yaskawa_MessageRouterRequest pack");
+  check(std::make_shared<Yaskawa_MessageRouter>() != nullptr,
+        "Yaskawa_MessageRouter construct");
 
   if (failures != 0) {
     return 1;

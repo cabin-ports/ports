@@ -90,8 +90,9 @@ include = [
 ]
 
 # libcheck as src/CMakeLists.txt builds it, static, with the lib/ sources it
-# adds where a configure check finds a function missing (the tables below),
-# and lib/libcompat.c, which src/Makefile.am:42 also links into it.
+# adds where a configure check finds a function missing (the tables below,
+# which on macOS follow configure.ac, the build README.md lists first), and
+# lib/libcompat.c, which src/Makefile.am:42 also links into it.
 # Not ported: the shared library, checkmk, and the subunit print mode
 # (CK_SUBUNIT), which upstream enables only where it finds libsubunit.
 [target.check]
@@ -117,21 +118,21 @@ interface-c-standard = "c99"
 links = "check"
 
 # Where check_library_exists finds no clock_gettime in librt
-# (CMakeLists.txt:390).  As in upstream's build, lib/clock_gettime.c then
-# replaces the system's clock_gettime in a program that links check: on
-# macOS it returns the time since boot for every clock, CLOCK_REALTIME
-# included (measured).
+# (CMakeLists.txt:390); on macOS configure.ac:339 also finds no
+# timer_create.  HAVE_SETITIMER (configure.ac:349) has them use setitimer
+# rather than alarm, which rounds a timeout up to whole seconds.
 [target.'cfg(not(any(os = "linux", os = "freebsd", os = "netbsd")))'.sources]
 check = [
-  "lib/clock_gettime.c",
   "lib/timer_create.c",
   "lib/timer_delete.c",
   "lib/timer_settime.c",
 ]
 
+# lib/clock_gettime.c only where libc has no clock_gettime (configure.ac:342).
 [target.'cfg(os = "windows")'.sources]
 check = [
   "lib/alarm.c",
+  "lib/clock_gettime.c",
   "lib/getline.c",
   "lib/gettimeofday.c",
   "lib/localtime_r.c",
@@ -165,6 +166,7 @@ defines = [
   "HAVE_GETTIMEOFDAY=1",
   "HAVE_MKSTEMP=1",
   "HAVE_PTHREAD=1",
+  "HAVE_SETITIMER=1",
   "HAVE_SIGACTION=1",
   "HAVE_SYS_TIME_H=1",
   "HAVE_UNISTD_H=1",

@@ -1,0 +1,40 @@
+[package.upstream]
+url = "https://github.com/knncolle/knncolle_kmknn/archive/refs/tags/v0.2.1.tar.gz"
+checksum = "sha256:b1e30890b4afeea6f3ecb12b563729f6d9fef8523b64ec182c7a67f7f852b838"
+format = "tar.gz"
+strip-prefix = "knncolle_kmknn-0.2.1"
+
+# Named after vcpkg's port; upstream's CMake package is knncolle_knncolle_kmknn
+# (CMakeLists.txt:55-70).  v0.2.1 is a tag only: upstream has no release
+# object for it.
+[package]
+name = "cabin-ports/knncolle-kmknn"
+version = "0.2.1"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# The headers include "knncolle/knncolle.hpp", "kmeans/kmeans.hpp" and
+# "sanisizer/sanisizer.hpp" (Kmknn.hpp:6-8).  Upstream requires knncolle 3.1.0,
+# ltla_kmeans 4.0.6 and ltla_sanisizer 0.2.0 or later (CMakeLists.txt:27-29),
+# and its fetched copies annotate ^3.1.0, ^4.0.6 and ^0.2.0
+# (extern/CMakeLists.txt:6, :12, :18).
+[dependencies]
+"cabin-ports/knncolle" = "^3.1"
+"cabin-ports/ltla-cppkmeans" = "^4.0.6"
+"cabin-ports/ltla-sanisizer" = "^0.2"
+
+# Header-only, as upstream's CMake interface target
+# knncolle::knncolle_kmknn (CMakeLists.txt:13-20): include/ is the include
+# root in the build tree (:18) and the installed headers keep their
+# knncolle_kmknn/ directory (:19, :49-50), so consumers write
+# `#include "knncolle_kmknn/knncolle_kmknn.hpp"`.  C++17 is upstream's
+# interface requirement (target_compile_features cxx_std_17, :20).
+[target.knncolle-kmknn]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
+deps = [
+  { name = "cabin-ports/knncolle", public = true },
+  { name = "cabin-ports/ltla-cppkmeans", public = true },
+  { name = "cabin-ports/ltla-sanisizer", public = true },
+]

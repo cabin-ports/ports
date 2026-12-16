@@ -1,0 +1,348 @@
+[package.upstream]
+url = "https://github.com/munich-data-engineering/reflect-cpp/archive/refs/tags/v0.27.1.tar.gz"
+checksum = "sha256:c50b221080687b42f852b58e651441d8130107ece17312218e5d31ce081206ea"
+format = "tar.gz"
+strip-prefix = "reflect-cpp-0.27.1"
+# Patch 0001 backports upstream's MSVC 14.52 fix after v0.27.1 (issue #805;
+# commits cc493070 and 8c967003), only its replacement of std::invoke_result
+# with decltype: without it MSVC 14.52 rejects the consumer test (measured,
+# check-windows run 49776981852: view_t.hpp(14): error C3539: a
+# template-argument cannot be a type that contains 'auto').
+# MIT License notice of reflect-cpp, whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2023-2025 Code17 GmbH
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-replace-invoke-result-with-decltype-for-msvc-14.52.patch"]
+
+# include/rfl/thirdparty and src/yyjson.c are upstream's bundled ctre,
+# enchantum and yyjson, which the package leaves out for their ports: the
+# REFLECTCPP_USE_BUNDLED_DEPENDENCIES=OFF build (CMakeLists.txt:258-295), at
+# versions vcpkg.json accepts (ctre >= 3.10.0, enchantum >= 0.5.0, yyjson >=
+# 0.12.0).  The headers include those copies only when <ctre.hpp>,
+# <enchantum/enchantum.hpp> and <yyjson.h> are not found.
+[package]
+name = "cabin-ports/reflectcpp"
+version = "0.27.1"
+license = "MIT"
+include = [
+  "LICENSE",
+  "README.md",
+  "include/rfl.hpp",
+  "include/rfl/AddStructName.hpp",
+  "include/rfl/AddTagsToVariants.hpp",
+  "include/rfl/AllOf.hpp",
+  "include/rfl/AllowRawPtrs.hpp",
+  "include/rfl/AnyOf.hpp",
+  "include/rfl/Attribute.hpp",
+  "include/rfl/Binary.hpp",
+  "include/rfl/Box.hpp",
+  "include/rfl/Bytestring.hpp",
+  "include/rfl/CamelCaseToSnakeCase.hpp",
+  "include/rfl/Commented.hpp",
+  "include/rfl/DefaultIfMissing.hpp",
+  "include/rfl/DefaultVal.hpp",
+  "include/rfl/Deprecated.hpp",
+  "include/rfl/Description.hpp",
+  "include/rfl/DurationsAsCount.hpp",
+  "include/rfl/EnumNamesOnly.hpp",
+  "include/rfl/ExtraFields.hpp",
+  "include/rfl/FailFast.hpp",
+  "include/rfl/Field.hpp",
+  "include/rfl/Flatten.hpp",
+  "include/rfl/Generic.hpp",
+  "include/rfl/Hex.hpp",
+  "include/rfl/Literal.hpp",
+  "include/rfl/MetaField.hpp",
+  "include/rfl/NamedTuple.hpp",
+  "include/rfl/NoExtraFields.hpp",
+  "include/rfl/NoFieldNames.hpp",
+  "include/rfl/NoOptionals.hpp",
+  "include/rfl/Object.hpp",
+  "include/rfl/Oct.hpp",
+  "include/rfl/OneOf.hpp",
+  "include/rfl/Pattern.hpp",
+  "include/rfl/PatternValidator.hpp",
+  "include/rfl/Positional.hpp",
+  "include/rfl/Processors.hpp",
+  "include/rfl/Ref.hpp",
+  "include/rfl/Rename.hpp",
+  "include/rfl/Result.hpp",
+  "include/rfl/Settings.hpp",
+  "include/rfl/Short.hpp",
+  "include/rfl/Size.hpp",
+  "include/rfl/Skip.hpp",
+  "include/rfl/SnakeCaseToCamelCase.hpp",
+  "include/rfl/SnakeCaseToKebabCase.hpp",
+  "include/rfl/SnakeCaseToPascalCase.hpp",
+  "include/rfl/TaggedUnion.hpp",
+  "include/rfl/Timestamp.hpp",
+  "include/rfl/ToAllCaps.hpp",
+  "include/rfl/Tuple.hpp",
+  "include/rfl/UnderlyingEnums.hpp",
+  "include/rfl/Validator.hpp",
+  "include/rfl/Variant.hpp",
+  "include/rfl/Vectorstring.hpp",
+  "include/rfl/always_false.hpp",
+  "include/rfl/apply.hpp",
+  "include/rfl/as.hpp",
+  "include/rfl/atomic",
+  "include/rfl/avro",
+  "include/rfl/avro.hpp",
+  "include/rfl/boost_serialization",
+  "include/rfl/boost_serialization.hpp",
+  "include/rfl/bson",
+  "include/rfl/bson.hpp",
+  "include/rfl/capnproto",
+  "include/rfl/capnproto.hpp",
+  "include/rfl/cbor",
+  "include/rfl/cbor.hpp",
+  "include/rfl/cereal",
+  "include/rfl/cereal.hpp",
+  "include/rfl/cli",
+  "include/rfl/cli.hpp",
+  "include/rfl/common.hpp",
+  "include/rfl/comparisons.hpp",
+  "include/rfl/concepts.hpp",
+  "include/rfl/config.hpp",
+  "include/rfl/csv",
+  "include/rfl/csv.hpp",
+  "include/rfl/default.hpp",
+  "include/rfl/define_literal.hpp",
+  "include/rfl/define_named_tuple.hpp",
+  "include/rfl/define_tagged_union.hpp",
+  "include/rfl/define_variant.hpp",
+  "include/rfl/enums.hpp",
+  "include/rfl/env",
+  "include/rfl/env.hpp",
+  "include/rfl/extract_discriminators.hpp",
+  "include/rfl/field_names_t.hpp",
+  "include/rfl/field_type.hpp",
+  "include/rfl/fields.hpp",
+  "include/rfl/flexbuf",
+  "include/rfl/flexbuf.hpp",
+  "include/rfl/from_generic.hpp",
+  "include/rfl/from_named_tuple.hpp",
+  "include/rfl/generic",
+  "include/rfl/get.hpp",
+  "include/rfl/internal",
+  "include/rfl/io",
+  "include/rfl/json",
+  "include/rfl/json.hpp",
+  "include/rfl/make_field.hpp",
+  "include/rfl/make_from_tuple.hpp",
+  "include/rfl/make_named_tuple.hpp",
+  "include/rfl/msgpack",
+  "include/rfl/msgpack.hpp",
+  "include/rfl/name_t.hpp",
+  "include/rfl/named_tuple_t.hpp",
+  "include/rfl/num_fields.hpp",
+  "include/rfl/parquet",
+  "include/rfl/parquet.hpp",
+  "include/rfl/parsing",
+  "include/rfl/patterns.hpp",
+  "include/rfl/remove_fields.hpp",
+  "include/rfl/replace.hpp",
+  "include/rfl/to_generic.hpp",
+  "include/rfl/to_named_tuple.hpp",
+  "include/rfl/to_view.hpp",
+  "include/rfl/toml",
+  "include/rfl/toml.hpp",
+  "include/rfl/tuple_cat.hpp",
+  "include/rfl/type_name_t.hpp",
+  "include/rfl/ubjson",
+  "include/rfl/ubjson.hpp",
+  "include/rfl/view_t.hpp",
+  "include/rfl/visit.hpp",
+  "include/rfl/xml",
+  "include/rfl/xml.hpp",
+  "include/rfl/yaml",
+  "include/rfl/yaml.hpp",
+  "include/rfl/yas",
+  "include/rfl/yas.hpp",
+  "patches",
+  "src/reflectcpp.cpp",
+  "src/reflectcpp_boost_serialization.cpp",
+  "src/reflectcpp_cbor.cpp",
+  "src/reflectcpp_cereal.cpp",
+  "src/reflectcpp_flexbuf.cpp",
+  "src/reflectcpp_json.cpp",
+  "src/reflectcpp_msgpack.cpp",
+  "src/reflectcpp_toml.cpp",
+  "src/reflectcpp_ubjson.cpp",
+  "src/reflectcpp_xml.cpp",
+  "src/reflectcpp_yaml.cpp",
+  "src/reflectcpp_yas.cpp",
+  "src/rfl",
+]
+# C++20 is upstream's default standard (CMakeLists.txt:44-47) and the one
+# README.md:675-678 states compiler support for.
+cxx-standard = "c++20"
+
+[dependencies]
+"cabin-ports/ctre" = "=3.11.0"
+"cabin-ports/enchantum" = "=0.5.0"
+"cabin-ports/yyjson" = "=0.13.0"
+"cabin-ports/boost-serialization" = { version = "=1.92.0", optional = true }
+"cabin-ports/cereal" = { version = "=1.3.2", optional = true }
+"cabin-ports/flatbuffers" = { version = "=25.12.19", optional = true }
+"cabin-ports/jsoncons" = { version = "=1.9.0", optional = true }
+"cabin-ports/msgpack-c" = { version = "=7.0.2", optional = true }
+"cabin-ports/pugixml" = { version = "=1.16.0", optional = true }
+"cabin-ports/tomlplusplus" = { version = "=3.4.0", optional = true }
+"cabin-ports/yaml-cpp" = { version = "=0.9.0", optional = true }
+"cabin-ports/yas" = { version = "=7.1.0", optional = true }
+
+# Upstream's other formats, each off by default (REFLECTCPP_<FORMAT>,
+# CMakeLists.txt:11-25), under vcpkg.json's feature names, at versions
+# vcpkg.json or README.md:68-87 accepts.  Each format's source compiles into
+# its own library target here, where upstream adds it to reflectcpp
+# (:297-477).  Not ported, though their headers ship as upstream installs
+# them: avro, bson, csv and parquet, whose libraries (avro-c, libbson, Apache
+# Arrow) have no port, and capnproto, not verified: the sandboxed check that
+# verified the other formats cannot build its port's default openssl
+# dependency (measured).
+[features]
+default = []
+boost-serialization = ["dep:cabin-ports/boost-serialization"]
+cbor = ["dep:cabin-ports/jsoncons"]
+cereal = ["dep:cabin-ports/cereal"]
+flexbuffers = ["dep:cabin-ports/flatbuffers"]
+msgpack = ["dep:cabin-ports/msgpack-c"]
+toml = ["dep:cabin-ports/tomlplusplus"]
+ubjson = ["dep:cabin-ports/jsoncons"]
+xml = ["dep:cabin-ports/pugixml"]
+yaml = ["dep:cabin-ports/yaml-cpp"]
+yas = ["dep:cabin-ports/yas"]
+
+# Upstream's static library with its default JSON format
+# (CMakeLists.txt:196-201, :249-295).  Not ported: the shared library,
+# REFLECTCPP_USE_STD_EXPECTED and REFLECTCPP_USE_CPP26_REFLECTION (opt-ins
+# for C++23 and C++26), and the tests and benchmarks.
+[target.reflectcpp]
+type = "library"
+sources = ["src/reflectcpp.cpp", "src/reflectcpp_json.cpp"]
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
+links = "reflectcpp"
+deps = [
+  { name = "cabin-ports/ctre", public = true },
+  { name = "cabin-ports/enchantum", public = true },
+  { name = "cabin-ports/yyjson", public = true },
+]
+
+[target.reflectcpp_boost_serialization]
+type = "library"
+sources = ["src/reflectcpp_boost_serialization.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["boost-serialization"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/boost-serialization:boost_serialization", public = true },
+]
+
+[target.reflectcpp_cbor]
+type = "library"
+sources = ["src/reflectcpp_cbor.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["cbor"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/jsoncons", public = true },
+]
+
+[target.reflectcpp_cereal]
+type = "library"
+sources = ["src/reflectcpp_cereal.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["cereal"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/cereal", public = true },
+]
+
+[target.reflectcpp_flexbuf]
+type = "library"
+sources = ["src/reflectcpp_flexbuf.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["flexbuffers"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/flatbuffers", public = true },
+]
+
+[target.reflectcpp_msgpack]
+type = "library"
+sources = ["src/reflectcpp_msgpack.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["msgpack"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/msgpack-c:msgpack-c", public = true },
+]
+
+[target.reflectcpp_toml]
+type = "library"
+sources = ["src/reflectcpp_toml.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["toml"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/tomlplusplus", public = true },
+]
+
+[target.reflectcpp_ubjson]
+type = "library"
+sources = ["src/reflectcpp_ubjson.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["ubjson"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/jsoncons", public = true },
+]
+
+[target.reflectcpp_xml]
+type = "library"
+sources = ["src/reflectcpp_xml.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["xml"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/pugixml", public = true },
+]
+
+[target.reflectcpp_yaml]
+type = "library"
+sources = ["src/reflectcpp_yaml.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["yaml"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/yaml-cpp", public = true },
+]
+
+[target.reflectcpp_yas]
+type = "library"
+sources = ["src/reflectcpp_yas.cpp"]
+interface-cxx-standard = "c++20"
+required-features = ["yas"]
+deps = [
+  { name = "reflectcpp", public = true },
+  { name = "cabin-ports/yas", public = true },
+]

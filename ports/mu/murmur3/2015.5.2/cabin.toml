@@ -1,0 +1,29 @@
+[package.upstream]
+url = "https://github.com/PeterScott/murmur3/archive/dae94be0c0f54a399d23ea6cbe54bca5a4e93ce4.tar.gz"
+checksum = "sha256:d81836605204df2db9e0c095423b2856073d1b2ef900463151d0663b7ca3164f"
+format = "tar.gz"
+strip-prefix = "murmur3-dae94be0c0f54a399d23ea6cbe54bca5a4e93ce4"
+
+[package]
+name = "cabin-ports/murmur3"
+# Upstream has no tags or releases; 2015.5.2 is the date of this commit
+# (YYYY.M.D), "Merge pull request #4 from macklin/master".
+version = "2015.5.2"
+# README.md: "All this code is in the public domain"; murmur3.c and murmur3.h
+# say so in their headers.
+license = "LicenseRef-PublicDomain"
+include = ["README.md", "murmur3.c", "murmur3.h"]
+
+# The README's build: compile and link murmur3.c.  Not ported: example.c,
+# test.c and the makefile's shared library.  README.md: the hashes assume x86
+# endianness and fast unaligned reads, so the digests are little-endian ones.
+[target.murmur3]
+type = "library"
+sources = ["murmur3.c"]
+include-dirs = ["."]
+c-standard = "c11"
+# Measured with -pedantic-errors: murmur3.h compiles as C99 and not as C89
+# (its // comments).  Upstream states no standard.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "murmur3"

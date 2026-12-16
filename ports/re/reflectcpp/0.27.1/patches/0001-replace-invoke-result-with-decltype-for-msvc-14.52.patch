@@ -1,0 +1,343 @@
+--- a/include/rfl/field_names_t.hpp
++++ b/include/rfl/field_names_t.hpp
+@@ -13,8 +13,8 @@
+ /// for iteration, validation, or other metaprogramming tasks.
+ /// @tparam T The struct type to extract field names from
+ template <class T>
+-using field_names_t = typename std::invoke_result<
+-    decltype(internal::get_field_names<std::remove_cvref_t<T>>)>::type;
++using field_names_t =
++    decltype(internal::get_field_names<std::remove_cvref_t<T>>());
+ 
+ }  // namespace rfl
+ 
+--- a/include/rfl/internal/Field.hpp
++++ b/include/rfl/internal/Field.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_INTERNAL_FIELD_TUPLE_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "copy_to_field_tuple.hpp"
+ 
+@@ -9,8 +10,7 @@
+ namespace internal {
+ 
+ template <class T>
+-using field_tuple_t =
+-    typename std::invoke_result<decltype(copy_to_field_tuple<T>), T>::type;
++using field_tuple_t = decltype(copy_to_field_tuple<T>(std::declval<T>()));
+ 
+ }
+ }  // namespace rfl
+--- a/include/rfl/internal/cpp20/Result.hpp
++++ b/include/rfl/internal/cpp20/Result.hpp
+@@ -6,6 +6,7 @@
+ #include <new>
+ #include <stdexcept>
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../Error.hpp"
+ #include "../always_inline.hpp"
+@@ -153,7 +154,7 @@
+   template <class F>
+   auto and_then(const F& _f) && {
+     /// Result_U is expected to be of type Result<U>.
+-    using Result_U = typename std::invoke_result<F, T>::type;
++    using Result_U = decltype(_f(std::move(*this).get_t()));
+     if (success_) {
+       return Result_U(_f(std::move(*this).get_t()));
+     } else {
+@@ -177,7 +178,7 @@
+   template <class F>
+   auto and_then(const F& _f) const& {
+     /// Result_U is expected to be of type Result<U>.
+-    using Result_U = typename std::invoke_result<F, T>::type;
++    using Result_U = decltype(_f(get_t()));
+     if (success_) {
+       return Result_U(_f(get_t()));
+     } else {
+@@ -334,7 +335,7 @@
+   template <class F>
+   RFL_ALWAYS_INLINE auto transform(const F& _f) && {
+     /// Result_U is expected to be of type Result<U>.
+-    using U = std::invoke_result_t<F, T>;
++    using U = decltype(_f(std::move(*this).get_t()));
+     if (success_) {
+       return Result<U>(_f(std::move(*this).get_t()));
+     } else {
+@@ -354,7 +355,7 @@
+   template <class F>
+   auto transform(const F& _f) const& {
+     /// Result_U is expected to be of type Result<U>.
+-    using U = typename std::invoke_result<F, T>::type;
++    using U = decltype(_f(get_t()));
+     if (success_) {
+       return Result<U>(_f(get_t()));
+     } else {
+@@ -550,8 +551,9 @@
+    */
+   template <class F>
+   Result<T> transform_error(F&& f) && {
+-    static_assert(std::is_same<std::invoke_result_t<F, Error>, Error>(),
+-                  "A function passed to transform_error must return an error.");
++    static_assert(
++        std::is_same<decltype(std::declval<F>()(std::declval<Error>())), Error>(),
++        "A function passed to transform_error must return an error.");
+     if (!has_value()) {
+       return Result<T>{std::invoke(f, std::move(*this).get_err())};
+     } else {
+@@ -578,8 +580,9 @@
+    */
+   template <class F>
+   Result<T> transform_error(F&& f) const& {
+-    static_assert(std::is_same<std::invoke_result_t<F, Error>, Error>(),
+-                  "A function passed to transform_error must return an error.");
++    static_assert(
++        std::is_same<decltype(std::declval<F>()(std::declval<Error>())), Error>(),
++        "A function passed to transform_error must return an error.");
+     if (!has_value()) {
+       return Result<T>{std::invoke(f, get_err())};
+     } else {
+--- a/include/rfl/internal/field_tuple_t.hpp
++++ b/include/rfl/internal/field_tuple_t.hpp
+@@ -2,14 +2,14 @@
+ #define RFL_INTERNAL_FIELD_TUPLE_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "copy_to_field_tuple.hpp"
+ 
+ namespace rfl::internal {
+ 
+ template <class T>
+-using field_tuple_t =
+-    typename std::invoke_result<decltype(copy_to_field_tuple<T>), T>::type;
++using field_tuple_t = decltype(copy_to_field_tuple<T>(std::declval<T>()));
+ 
+ }  // namespace rfl::internal
+ 
+--- a/include/rfl/internal/flattened_ptr_tuple_t.hpp
++++ b/include/rfl/internal/flattened_ptr_tuple_t.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_INTERNAL_FLATTENED_PTR_TUPLE_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "to_flattened_ptr_tuple.hpp"
+ 
+@@ -10,7 +11,7 @@
+ 
+ template <class T>
+ using flattened_ptr_tuple_t =
+-    typename std::invoke_result<decltype(to_flattened_ptr_tuple<T>), T>::type;
++    decltype(to_flattened_ptr_tuple<T>(std::declval<T>()));
+ 
+ }  // namespace internal
+ }  // namespace rfl
+--- a/include/rfl/internal/move_from_named_tuple.hpp
++++ b/include/rfl/internal/move_from_named_tuple.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_MOVE_FROM_NAMED_TUPLE_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../Tuple.hpp"
+ #include "../named_tuple_t.hpp"
+@@ -20,8 +21,7 @@
+     using T = std::remove_cvref_t<std::remove_pointer_t<typename Field::Type>>;
+     if constexpr (is_named_tuple_v<T>) {
+       using SubPtrNamedTupleType =
+-          typename std::invoke_result<decltype(nt_to_ptr_named_tuple<T>),
+-                                      T>::type;
++          decltype(nt_to_ptr_named_tuple<T>(std::declval<T&>()));
+       return SubPtrNamedTupleType(_n).fields();
+     } else if constexpr (is_flatten_field<Field>::value) {
+       using SubPtrFieldTupleType = std::remove_cvref_t<ptr_field_tuple_t<T>>;
+--- a/include/rfl/internal/nth_element_t.hpp
++++ b/include/rfl/internal/nth_element_t.hpp
+@@ -1,6 +1,8 @@
+ #ifndef RFL_INTERNAL_NTH_ELEMENT_T_HPP_
+ #define RFL_INTERNAL_NTH_ELEMENT_T_HPP_
+ 
++#include <utility>
++
+ #include "nth_element.hpp"
+ 
+ namespace rfl::internal {
+@@ -19,8 +21,8 @@
+ 
+ template <int N, class... Ts>
+ using nth_element_t =
+-    typename std::invoke_result_t<decltype(nth_element<N, TypeWrapper<Ts>...>),
+-                                  TypeWrapper<Ts>...>::Type;
++    decltype(nth_element<N, TypeWrapper<Ts>...>(
++                 std::declval<TypeWrapper<Ts>>()...))::Type;
+ 
+ #endif
+ 
+--- a/include/rfl/internal/processed_t.hpp
++++ b/include/rfl/internal/processed_t.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_INTERNAL_PROCESSED_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../Processors.hpp"
+ #include "ptr_named_tuple_t.hpp"
+@@ -16,9 +17,8 @@
+ struct Processed<StructType, Processors<Ps...>> {
+   using PtrNamedTupleType = ptr_named_tuple_t<StructType>;
+   using type = typename remove_ptrs_nt<
+-      std::invoke_result_t<decltype(Processors<Ps...>::template process<
+-                                    StructType, PtrNamedTupleType>),
+-                           PtrNamedTupleType>>::NamedTupleType;
++      decltype(Processors<Ps...>::template process<StructType, PtrNamedTupleType>(
++          std::declval<PtrNamedTupleType>()))>::NamedTupleType;
+ };
+ 
+ template <class StructType, class ProcessorsType>
+--- a/include/rfl/internal/ptr_named_tuple_t.hpp
++++ b/include/rfl/internal/ptr_named_tuple_t.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_INTERNAL_PTR_FIELD_TUPLE_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "to_ptr_named_tuple.hpp"
+ 
+@@ -9,7 +10,7 @@
+ 
+ template <class T>
+ using ptr_named_tuple_t =
+-    std::invoke_result_t<decltype(to_ptr_named_tuple<T>), T>;
++    decltype(to_ptr_named_tuple<T>(std::declval<T>()));
+ 
+ }  // namespace rfl::internal
+ 
+--- a/include/rfl/internal/tag_t.hpp
++++ b/include/rfl/internal/tag_t.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_INTERNAL_TAG_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "StringLiteral.hpp"
+ #include "make_tag.hpp"
+@@ -9,7 +10,7 @@
+ namespace rfl::internal {
+ 
+ template <internal::StringLiteral _discriminator, class T>
+-using tag_t = std::invoke_result_t<decltype(make_tag<_discriminator, T>), T>;
++using tag_t = decltype(make_tag<_discriminator, T>(std::declval<T>()));
+ 
+ }  // namespace rfl::internal
+ 
+--- a/include/rfl/internal/variant/result_t.hpp
++++ b/include/rfl/internal/variant/result_t.hpp
+@@ -2,14 +2,16 @@
+ #define RFL_INTERNAL_VARIANT_RESULT_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../nth_element_t.hpp"
+ 
+ namespace rfl::internal::variant {
+ 
+ template <class F, class... AlternativeTypes>
+-using result_t = std::remove_cv_t<std::invoke_result_t<
+-    std::remove_cvref_t<F>, internal::nth_element_t<0, AlternativeTypes...>&>>;
++using result_t = std::remove_cv_t<decltype(
++    std::declval<std::remove_cvref_t<F>>()(
++        std::declval<internal::nth_element_t<0, AlternativeTypes...>&>()))>;
+ 
+ }  // namespace rfl::internal::variant
+ 
+--- a/include/rfl/parsing/ParserTaggedUnion.hpp
++++ b/include/rfl/parsing/ParserTaggedUnion.hpp
+@@ -4,6 +4,7 @@
+ #include <map>
+ #include <sstream>
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../Result.hpp"
+ #include "../TaggedUnion.hpp"
+@@ -127,8 +128,9 @@
+       return Parser<R, W, Variant<AlternativeTypes...>,
+                     ProcessorsType>::to_schema(_definitions);
+     } else {
+-      using VariantType = std::variant<std::invoke_result_t<
+-          decltype(wrap_if_necessary<AlternativeTypes>), AlternativeTypes>...>;
++      using VariantType = std::variant<decltype(
++          wrap_if_necessary<AlternativeTypes>(std::declval<AlternativeTypes>()))
++                                           ...>;
+       return Parser<R, W, VariantType, ProcessorsType>::to_schema(_definitions);
+     }
+   }
+@@ -191,8 +193,9 @@
+         return Error(stream.str());
+       };
+ 
+-      using T = tagged_union_wrapper_no_ptr_t<std::invoke_result_t<
+-          decltype(wrap_if_necessary<AlternativeType>), AlternativeType>>;
++      using T = tagged_union_wrapper_no_ptr_t<decltype(
++          wrap_if_necessary<AlternativeType>(std::declval<AlternativeType>()
++                                             ))>;
+ 
+       *_result = Parser<R, W, T, ProcessorsType>::read(_r, _var)
+                      .transform(get_fields)
+--- a/include/rfl/parsing/VariantAlternativeWrapper.hpp
++++ b/include/rfl/parsing/VariantAlternativeWrapper.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_PARSING_VARIANTALTERNATIVEWRAPPER_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "../Field.hpp"
+ #include "../Literal.hpp"
+@@ -44,8 +45,8 @@
+ }
+ 
+ template <class T, bool _remove_namespaces = true>
+-using tag_t = std::invoke_result_t<
+-    decltype(make_tag<std::remove_cvref_t<std::remove_pointer_t<T>>, _remove_namespaces>)>;
++using tag_t = decltype(make_tag<std::remove_cvref_t<std::remove_pointer_t<T>>,
++                                _remove_namespaces>());
+ 
+ }  // namespace vaw
+ 
+--- a/include/rfl/view_t.hpp
++++ b/include/rfl/view_t.hpp
+@@ -2,6 +2,7 @@
+ #define RFL_VIEW_T_HPP_
+ 
+ #include <type_traits>
++#include <utility>
+ 
+ #include "Processors.hpp"
+ #include "internal/ptr_named_tuple_t.hpp"
+@@ -10,10 +11,9 @@
+ 
+ /// Generates the named tuple that would be the result of to_view
+ template <class T, class... Ps>
+-using view_t =
+-    std::invoke_result_t<decltype(Processors<Ps...>::template process<
+-                                  T, internal::ptr_named_tuple_t<T>>),
+-                         internal::ptr_named_tuple_t<T>>;
++using view_t = decltype(Processors<Ps...>::template process<
++                          T, internal::ptr_named_tuple_t<T>>(
++    std::declval<internal::ptr_named_tuple_t<T>>()));
+ 
+ }  // namespace rfl
+ 

@@ -83,6 +83,9 @@ static int check_substitute(void) {
   pcre2_code_8 *re = pcre2_compile_8((PCRE2_SPTR8) "a+", PCRE2_ZERO_TERMINATED,
                                      0, &err, &erroff, NULL);
   if (re == NULL) return fail("compile substitute pattern");
+  /* The JIT is the opt-in jit feature. */
+  if (pcre2_jit_compile_8(re, PCRE2_JIT_COMPLETE) != PCRE2_ERROR_JIT_BADOPTION)
+    return fail("JIT compiled without the jit feature");
   rc = pcre2_substitute_8(re, (PCRE2_SPTR8) "caaab aa", PCRE2_ZERO_TERMINATED,
                           0, PCRE2_SUBSTITUTE_GLOBAL, NULL, NULL,
                           (PCRE2_SPTR8) "<$0>", PCRE2_ZERO_TERMINATED, out,
@@ -126,6 +129,38 @@ static int check_compile_error(void) {
   if (pcre2_get_error_message_8(err, message, sizeof message) < 0 ||
       strcmp((const char *)message, "missing closing parenthesis") != 0)
     return fail("compile error message");
+  return 0;
+}
+
+/* Group and recursion repeats size their copies with pcre2_chkdint.c's
+   checked multiply; 65534 more copies of a 40000-code-unit group exceed
+   the overflow limit. */
+static int check_group_repeats(void) {
+  static char big[3 + 20000 + sizeof "){0,65535}"];
+  int err;
+  PCRE2_SIZE erroff;
+  PCRE2_SIZE *ov;
+  pcre2_match_data_8 *md;
+  int rc;
+  pcre2_code_8 *re = pcre2_compile_8((PCRE2_SPTR8) "(?:ab){3}(c|d)(?1){2,4}",
+                                     PCRE2_ZERO_TERMINATED, 0, &err, &erroff,
+                                     NULL);
+  if (re == NULL) return fail("compile repeated groups");
+  md = pcre2_match_data_create_from_pattern_8(re, NULL);
+  rc = pcre2_match_8(re, (PCRE2_SPTR8) "xabababcdcdy", PCRE2_ZERO_TERMINATED,
+                     0, 0, md, NULL);
+  ov = pcre2_get_ovector_pointer_8(md);
+  if (rc != 2 || ov[0] != 1 || ov[1] != 11 || ov[2] != 7 || ov[3] != 8)
+    return fail("repeated group match offsets");
+  pcre2_match_data_free_8(md);
+  pcre2_code_free_8(re);
+  memcpy(big, "(?:", 3);
+  memset(big + 3, 'a', 20000);
+  memcpy(big + 3 + 20000, "){0,65535}", sizeof "){0,65535}");
+  if (pcre2_compile_8((PCRE2_SPTR8)big, PCRE2_ZERO_TERMINATED, 0, &err,
+                      &erroff, NULL) != NULL ||
+      err != PCRE2_ERROR_PATTERN_TOO_LARGE)
+    return fail("oversized group repeat not rejected");
   return 0;
 }
 
@@ -203,8 +238,8 @@ static int check_posix(void) {
 
 int main(void) {
   if (check_config() || check_utf8() || check_substitute() || check_dfa() ||
-      check_compile_error() || check_utf16() || check_utf32() ||
-      check_posix())
+      check_compile_error() || check_group_repeats() || check_utf16() ||
+      check_utf32() || check_posix())
     return 1;
   puts("pcre2 ok");
   return 0;

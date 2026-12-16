@@ -1,0 +1,38 @@
+[package.upstream]
+url = "https://github.com/lunarmodules/luafilesystem/archive/refs/tags/v1_9_0.tar.gz"
+checksum = "sha256:1142c1876e999b3e28d1c236bf21ffd9b023018e336ac25120fb5373aade1450"
+format = "tar.gz"
+strip-prefix = "luafilesystem-1_9_0"
+
+[package]
+name = "cabin-ports/luafilesystem"
+version = "1.9.0"
+license = "MIT"
+include = ["LICENSE", "README.md", "docs/license.html", "src"]
+
+[dependencies]
+"cabin-ports/lua" = "=5.5.1"
+
+# Upstream's Makefile builds src/lfs.c as the shared Lua module lfs; this is
+# the same file as a static library, whose luaopen_lfs the host registers
+# (luaL_requiref or package.preload).  Not ported: loading it through
+# package.cpath.  Upstream states no C standard (config builds with -pedantic
+# and no -std); c11 is the oldest standard Cabin can request from MSVC.  The
+# interface needs lua.h's, which declares c99 and c++98.
+[target.lfs]
+type = "library"
+sources = ["src/lfs.c"]
+include-dirs = ["src"]
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "lfs"
+# Public: lfs.h declares luaopen_lfs with lua.h's lua_State, which a host
+# includes first.
+deps = [{ name = "cabin-ports/lua", public = true }]
+
+# -std=c11 hides glibc's POSIX declarations that lfs.c, which defines no
+# feature-test macro, calls; upstream's gnu-default build sees them (measured,
+# check-linux run 49787297443: lfs.c:570 "'symlink' undeclared").
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]

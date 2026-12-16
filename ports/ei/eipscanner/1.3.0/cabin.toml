@@ -60,12 +60,14 @@ include = [
   "src/fileObject",
   "src/sockets",
   "src/utils",
+  "src/vendor/yaskawa",
 ]
 
 # The static library of src/CMakeLists.txt.  Not ported: the shared library
 # (src/CMakeLists.txt:53), the examples and tests (EXAMPLE_ENABLED,
-# TEST_ENABLED, off by default), and the vendor sources (src/vendor, upstream's
-# ENABLE_VENDOR_SRC, on by default):
+# TEST_ENABLED, off by default), and the PowerFlex525 vendor sources of
+# src/vendor (upstream's ENABLE_VENDOR_SRC, on by default; the Yaskawa ones are
+# built):
 # src/vendor/ra/powerFlex525/DPIFaultCode.h:41 credits Rockwell's PowerFlex 525
 # manual (520-DU001) for its fault table, and the archive states no terms for
 # that text.  Upstream states C++14 (CMakeLists.txt:10, README.md:29); the
@@ -111,6 +113,9 @@ sources = [
   "src/MessageRouter.cpp",
   "src/ParameterObject.cpp",
   "src/SessionInfo.cpp",
+  "src/vendor/yaskawa/mp3300iec/Yaskawa_EPath.cpp",
+  "src/vendor/yaskawa/mp3300iec/Yaskawa_MessageRouter.cpp",
+  "src/vendor/yaskawa/mp3300iec/Yaskawa_MessageRouterRequest.cpp",
 ]
 include-dirs = ["src"]
 cxx-standard = "c++20"

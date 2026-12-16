@@ -1,0 +1,12 @@
+[package]
+name = "xml"
+version = "0.0.0"
+cxx-standard = "c++20"
+
+[dependencies]
+"cabin-ports/reflectcpp" = { version = "=0.27.1", features = ["xml"] }
+
+[target.xml]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/reflectcpp:reflectcpp_xml"]

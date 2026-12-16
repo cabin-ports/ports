@@ -1,0 +1,12 @@
+[package]
+name = "boost-serialization"
+version = "0.0.0"
+cxx-standard = "c++20"
+
+[dependencies]
+"cabin-ports/reflectcpp" = { version = "=0.27.1", features = ["boost-serialization"] }
+
+[target.boost-serialization]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/reflectcpp:reflectcpp_boost_serialization"]

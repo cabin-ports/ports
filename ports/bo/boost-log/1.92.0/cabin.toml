@@ -226,6 +226,11 @@ defines = ["BOOST_LOG_USE_AVX2", "BOOST_LOG_USE_SSSE3"]
 defines = ["BOOST_LOG_USE_NATIVE_SYSLOG", "_XOPEN_SOURCE=600"]
 link-libs = ["pthread", "rt"]
 
+# BOOST_LOG_HAS_PTHREAD_MUTEX_ROBUST is the result of the robust pthread
+# mutex probe of upstream's b2 build on glibc; its CMake build has none.
+[target.'cfg(all(os = "linux", env = "gnu"))'.profile]
+defines = ["BOOST_LOG_HAS_PTHREAD_MUTEX_ROBUST"]
+
 [target.'cfg(os = "macos")'.profile]
 defines = ["BOOST_LOG_USE_NATIVE_SYSLOG"]
 
