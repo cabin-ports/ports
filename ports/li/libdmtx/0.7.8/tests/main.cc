@@ -32,6 +32,20 @@ int main(void)
   CHECK(strcmp(dmtxVersion(), "0.7.8") == 0);
   CHECK(dmtxHasReaderProgramming() == DmtxFalse);
 
+  /* dmtxTimeAdd keeps microseconds where gettimeofday is used (autotools'
+     HAVE_GETTIMEOFDAY); the whole-second fallback rounds a sub-second
+     timeout up to one second.  MinGW matches neither backend and keeps
+     whole seconds. */
+#ifndef __MINGW32__
+  {
+    DmtxTime t0 = {10, 0}, t1 = {10, 999999}, r;
+    r = dmtxTimeAdd(t0, 500);
+    CHECK(r.sec == 10 && r.usec == 500000);
+    r = dmtxTimeAdd(t1, 1);
+    CHECK(r.sec == 11 && r.usec == 999);
+  }
+#endif
+
   enc = dmtxEncodeCreate();
   CHECK(enc != NULL);
   if (enc == NULL) return 1;

@@ -50,10 +50,9 @@ c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
-# The static library upstream's CMake builds (CMakeLists.txt:30-41), without
-# HAVE_CONFIG_H, like that build.  Not ported: the shared library, the
-# autotools build, the tests, and DMTX_READER_PROGRAMMING (off upstream; it
-# changes dmtxEncodeDataMatrix's prototype).
+# The static library of upstream's CMake build (CMakeLists.txt:30-41).  Not
+# ported: the shared library, the tests, config.h, and DMTX_READER_PROGRAMMING
+# (off upstream; it changes dmtxEncodeDataMatrix's prototype).
 [target.dmtx]
 type = "library"
 # dmtx.c includes the other sources, so they are not listed.
@@ -62,6 +61,10 @@ include-dirs = ["include"]
 defines = ["VERSION=\"0.7.8\""]
 links = "dmtx"
 
-# CMakeLists.txt:17,34 link m on every non-MSVC platform.
+# CMakeLists.txt:17,34 link m on every non-MSVC platform.  The documented
+# autotools build (README:52-66) defines these two where configure.ac:28-29
+# finds sys/time.h and gettimeofday, which gives dmtxtime.c microsecond
+# resolution; without them it falls back to whole seconds (CMake defines neither).
 [target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_SYS_TIME_H", "HAVE_GETTIMEOFDAY"]
 link-libs = ["m"]
