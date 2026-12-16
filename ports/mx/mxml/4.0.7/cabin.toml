@@ -1,0 +1,82 @@
+[package.upstream]
+url = "https://github.com/michaelrsweet/mxml/archive/refs/tags/v4.0.7.tar.gz"
+checksum = "sha256:7fcf04f50ee4dfc8ae3837472f627d345e63bb63a722c67c7f58aba58bb928c9"
+format = "tar.gz"
+strip-prefix = "mxml-4.0.7"
+
+# Upstream's own Visual Studio configuration (vcnet/config.h: MXML_VERSION
+# only) stands in for the configure-generated config.h; mxml.h goes alone on
+# consumers' include path, as vcpkg installs it on Windows.
+[[package.upstream.copy]]
+from = "vcnet/config.h"
+to = "config.h"
+
+[[package.upstream.copy]]
+from = "mxml.h"
+to = "include/mxml.h"
+
+[package]
+name = "cabin-ports/mxml"
+version = "4.0.7"
+# NOTICE's optional exception, declared as AdditionRef-Mini-XML-GPL-LGPL-exception,
+# lets a licensee who combines the Software with GPLv2 or LGPLv2 software waive
+# the License sections a court finds in conflict.
+license = "Apache-2.0 WITH AdditionRef-Mini-XML-GPL-LGPL-exception"
+include = [
+  "CHANGES.md",
+  "LICENSE",
+  "NOTICE",
+  "README.md",
+  "config.h",
+  "include",
+  "mxml-attr.c",
+  "mxml-file.c",
+  "mxml-get.c",
+  "mxml-index.c",
+  "mxml-node.c",
+  "mxml-options.c",
+  "mxml-private.c",
+  "mxml-private.h",
+  "mxml-search.c",
+  "mxml-set.c",
+  "mxml.h",
+]
+
+# Upstream's library (Makefile.in LIBOBJS): the nine mxml-*.c sources.
+# On Windows the library is static and builds without MXML1_EXPORTS, so
+# mxml-private.c:258-280 keeps the string callbacks in one process-wide global
+# rather than thread-local storage; upstream notes that its static library on
+# Windows is not thread-safe (README.md:56-58).
+[target.mxml]
+type = "library"
+sources = [
+  "mxml-attr.c",
+  "mxml-file.c",
+  "mxml-get.c",
+  "mxml-index.c",
+  "mxml-node.c",
+  "mxml-options.c",
+  "mxml-private.c",
+  "mxml-search.c",
+  "mxml-set.c",
+]
+include-dirs = ["include"]
+links = "mxml"
+# Upstream sets no -std (configure.ac); C11 is the oldest standard Cabin can
+# lower for MSVC.  Upstream states no interface standard; the floors are
+# measured: clang -std=c99 -pedantic accepts mxml.h, while -std=c++98
+# -pedantic warns of its trailing enumerator comma (mxml.h:89), which c++11
+# accepts.  mxml.h has extern "C" guards.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# configure defines HAVE_PTHREAD_H when pthread.h exists and links -lpthread;
+# mxml-private.c then keeps the per-thread globals in pthread keys.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_PTHREAD_H=1"]
+link-libs = ["pthread"]
+
+# configure.ac:283 on Linux: the full set of Linux APIs under strict -std.
+[target.'cfg(os = "linux")'.profile]
+defines = ["__USE_MISC", "_GNU_SOURCE"]
