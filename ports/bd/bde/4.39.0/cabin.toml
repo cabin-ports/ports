@@ -22,7 +22,7 @@ strip-prefix = "bde-4.39.0.0"
 # See the License for the specific language governing permissions and
 # limitations under the License.
 patches = [
-  "patches/0002-skip-the-sized-deallocation-check-on-apple-clang.patch",
+  "patches/0001-include-pcre2-h-from-the-include-root.patch",
 ]
 
 [package]

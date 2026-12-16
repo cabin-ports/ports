@@ -30,7 +30,7 @@ strip-prefix = "constexpr-a98b1db39c909e0130d21d3910d4faf97035a625"
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 patches = [
-  "patches/0002-msvc-external-linkage-error-sentinels.patch",
+  "patches/0001-fix-array-helper-access-labels.patch",
 ]
 
 [package]

@@ -40,7 +40,7 @@ strip-prefix = "cppcodec-0.2"
 # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 # IN THE SOFTWARE.
 patches = [
-  "patches/0002-call-padder-from-encode.patch",
+  "patches/0001-parenthesize-numeric-limits-max-and-min.patch",
 ]
 
 [package]

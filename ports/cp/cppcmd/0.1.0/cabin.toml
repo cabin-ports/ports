@@ -29,7 +29,7 @@ strip-prefix = "cppcmd-0.1.0"
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 patches = [
-  "patches/0002-include-cstdint.patch",
+  "patches/0001-include-limits.patch",
 ]
 
 [package]

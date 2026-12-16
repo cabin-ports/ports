@@ -28,7 +28,7 @@ strip-prefix = "pipes-1.0.0"
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 patches = [
-  "patches/0002-include-optional.patch",
+  "patches/0001-include-cstddef.patch",
 ]
 
 [package]
