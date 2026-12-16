@@ -7,12 +7,12 @@ format = "tar.gz"
 strip-prefix = "confuse-3.4"
 # src/lexer.c, generated with configure's DEFS, defines HAVE_CONFIG_H
 # (:5) and so includes config.h, which configure generates from
-# config.h.in (configure.ac:39-49).  The patch adds a config.h without
-# definitions under cabin/, outside the public include directory, and the
+# config.h.in (configure.ac:39-49).  The empty config.h under cabin/,
+# outside the public include directory, stands in for it, and the
 # profiles below define the HAVE_* macros those checks find.  The copy step
 # places confuse.h, which src/Makefile.am:2 installs, where consumers find
 # it without compat.h.
-patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+empty-files = ["cabin/config.h"]
 
 [[package.upstream.copy]]
 from = "src/confuse.h"
@@ -34,7 +34,6 @@ include = [
   "README.md",
   "cabin/config.h",
   "include",
-  "patches",
   "src/compat.h",
   "src/confuse.c",
   "src/confuse.h",
