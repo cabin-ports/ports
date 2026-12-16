@@ -1,0 +1,49 @@
+[package.upstream]
+url = "https://github.com/beltoforion/muparser/archive/refs/tags/v2.3.5.tar.gz"
+checksum = "sha256:20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4"
+format = "tar.gz"
+strip-prefix = "muparser-2.3.5"
+
+[package]
+name = "cabin-ports/muparser"
+version = "2.3.5"
+license = "BSD-2-Clause"
+include = ["LICENSE", "README.md", "CHANGELOG", "include", "src"]
+
+# Upstream builds with C++20 (CMakeLists.txt:3-4); the only statement about
+# what consumers need is "aimed at C++17" (CHANGELOG, Rev 2.3.2).  This is
+# upstream's static build with the C API (muParserDLL.cpp) and the
+# ParserTester self-test (muParserTest.cpp) compiled in, and with
+# ENABLE_OPENMP and ENABLE_WIDE_CHAR off.  Not ported: OpenMP (Cabin cannot
+# express it; bulk-mode Eval then runs on one thread), wide-character mode
+# (_UNICODE), the shared build, and the samples.
+# Consumers include <muParser.h>, <muParserInt.h> and <muParserDLL.h>.
+[target.muparser]
+type = "library"
+sources = [
+  "src/muParser.cpp",
+  "src/muParserBase.cpp",
+  "src/muParserBytecode.cpp",
+  "src/muParserCallback.cpp",
+  "src/muParserDLL.cpp",
+  "src/muParserError.cpp",
+  "src/muParserInt.cpp",
+  "src/muParserTest.cpp",
+  "src/muParserTokenReader.cpp",
+]
+include-dirs = ["include"]
+links = "muparser"
+# MUPARSER_STATIC keeps muParserFixes.h from declaring dllimport symbols on
+# Windows, for the library and its consumers alike (CMakeLists.txt:61-62).
+defines = ["MUPARSER_DLL", "MUPARSER_STATIC"]
+interface-defines = ["MUPARSER_STATIC"]
+cxx-standard = "c++20"
+interface-cxx-standard = "c++17"
+# The C API header, muParserDLL.h, is the C interface; upstream states no C
+# standard, and the header needs C99 (// comments).
+interface-c-standard = "c99"
+
+# Upstream defines it for MSVC (CMakeLists.txt:30-31): muParserDLL.cpp includes
+# <windows.h> before std::min and std::max are used.
+[target.'cfg(os = "windows")'.profile]
+defines = ["NOMINMAX"]
