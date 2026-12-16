@@ -39,7 +39,7 @@ void check(bool ok, const char *what) {
 } // namespace
 
 int main() {
-  // Config.hpp carries upstream's CMake defaults (patch 0001).
+  // Config.hpp carries upstream's CMake defaults.
   check(anax::DEFAULT_ENTITY_POOL_SIZE == 1000, "default pool size");
   check(anax::MAX_AMOUNT_OF_COMPONENTS == 64, "max components");
   check(std::is_polymorphic<anax::Component>::value, "virtual component dtor");
