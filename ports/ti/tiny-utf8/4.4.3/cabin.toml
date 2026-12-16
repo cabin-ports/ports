@@ -32,6 +32,7 @@ strip-prefix = "tiny-utf8-4.4.3"
 # THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-fix-starts-with-array.patch"]
 
 [package]
 # Upstream's repository name; vcpkg and the CMake project call it tinyutf8.
@@ -39,7 +40,7 @@ name = "cabin-ports/tiny-utf8"
 # The v4.4.3 release; CMakeLists.txt still says 4.0.2.
 version = "4.4.3"
 license = "BSD-3-Clause"
-include = ["LICENCE", "README.md", "include"]
+include = ["LICENCE", "README.md", "include", "patches"]
 
 # C++11 is upstream's floor (README.md).
 [target.tiny-utf8]

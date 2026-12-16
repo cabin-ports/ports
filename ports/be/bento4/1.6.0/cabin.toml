@@ -36,6 +36,7 @@ strip-prefix = "Bento4-1.6.0-641"
 # 02111-1307, USA.
 patches = [
   "patches/0001-add-bento4-include-forwarders.patch",
+  "patches/0002-allow-cxx20-template-id-constructors.patch",
 ]
 
 [package]

@@ -27,12 +27,13 @@ strip-prefix = "copypp-0.3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-include-typeinfo.patch"]
 
 [package]
 name = "cabin-ports/copypp"
 version = "0.3.0"
 license = "MIT"
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 # The include/icurve headers, as upstream's CMake installs them.  The JSON
 # copies exist only when nlohmann/json.hpp is included first, so the port

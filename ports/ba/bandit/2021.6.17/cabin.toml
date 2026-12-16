@@ -29,6 +29,7 @@ strip-prefix = "bandit-77f50861c09d794af9ae5f65111b330d9b721054"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
+patches = ["patches/0001-include-snowhouse-from-dependency.patch"]
 
 [package]
 name = "cabin-ports/bandit"
@@ -36,7 +37,7 @@ version = "2021.6.17"
 license = "MIT"
 # LICENSE.txt in the archive is a symlink to docs/LICENSE.txt, which Cabin's
 # extractor skips, so the license is included at its real path.
-include = ["docs/LICENSE.txt", "bandit"]
+include = ["docs/LICENSE.txt", "bandit", "patches"]
 
 [dependencies]
 "cabin-ports/snowhouse" = "^5.0"

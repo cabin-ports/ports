@@ -32,12 +32,13 @@ strip-prefix = "dimcli-7.7.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-include-algorithm.patch"]
 
 [package]
 name = "cabin-ports/dimcli"
 version = "7.7.0"
 license = "BSL-1.0"
-include = ["LICENSE", "libs"]
+include = ["LICENSE", "libs", "patches"]
 
 # C++17 is upstream's floor: its build passes -std=c++1z to its oldest GCC and
 # Clang (CMakeLists.txt:242-256).  Not ported: upstream's shared-library build,

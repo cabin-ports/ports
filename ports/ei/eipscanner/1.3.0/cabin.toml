@@ -26,6 +26,7 @@ strip-prefix = "EIPScanner-1.3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-replace-variable-length-arrays-in-cipstring.patch"]
 
 [package]
 name = "cabin-ports/eipscanner"
@@ -34,6 +35,7 @@ version = "1.3.0"
 license = "MIT"
 include = [
   "LICENSE",
+  "patches",
   "src/BaseObject.cpp",
   "src/BaseObject.h",
   "src/ConnectionManager.cpp",

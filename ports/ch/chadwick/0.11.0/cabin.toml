@@ -29,6 +29,7 @@ strip-prefix = "chadwick-0.11.0"
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 patches = [
+  "patches/0001-include-stdio-h-for-file.patch",
   "patches/0002-define-ssize-t-for-msvc.patch",
 ]
 

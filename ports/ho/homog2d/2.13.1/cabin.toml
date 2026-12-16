@@ -20,6 +20,7 @@ strip-prefix = "homog2d-2.13"
 # 	This Source Code Form is subject to the terms of the Mozilla Public
 # 	License, v. 2.0. If a copy of the MPL was not distributed with this
 # 	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+patches = ["patches/0002-include-ctime.patch"]
 
 [package]
 name = "cabin-ports/homog2d"
@@ -32,6 +33,7 @@ include = [
   "LICENCE",
   "README.md",
   "homog2d.hpp",
+  "patches",
 ]
 
 # Consumers write `#include <homog2d.hpp>`.  The tinyxml2, Eigen,

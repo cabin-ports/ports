@@ -1,0 +1,10 @@
+--- a/Analysis/include/Luau/StackPusher.h
++++ b/Analysis/include/Luau/StackPusher.h
+@@ -4,6 +4,7 @@
+ #include "Luau/Common.h"
+ #include "Luau/NotNull.h"
+ 
++#include <utility>
+ #include <vector>
+ 
+ namespace Luau

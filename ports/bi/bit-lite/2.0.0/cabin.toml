@@ -40,12 +40,13 @@ strip-prefix = "bit-lite-2.0.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-include-cstdint-type-traits-and-stddef-h.patch"]
 
 [package]
 name = "cabin-ports/bit-lite"
 version = "2.0.0"
 license = "BSL-1.0"
-include = ["LICENSE.txt", "include"]
+include = ["LICENSE.txt", "include", "patches"]
 
 # Header-only, as upstream's CMake interface target nonstd::bit-lite:
 # include/ is the include root, so consumers write `#include <nonstd/bit.hpp>`.

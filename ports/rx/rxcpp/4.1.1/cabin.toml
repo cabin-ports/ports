@@ -14,6 +14,7 @@ strip-prefix = "RxCpp-4.1.1"
 # License's section 4(c), that copies retain it):
 # Copyright (c) Microsoft Open Technologies, Inc. All rights reserved. See License.txt in the
 # project root for license information.
+patches = ["patches/0001-delete-on-error-notification-assignment.patch"]
 
 [package]
 name = "cabin-ports/rxcpp"
@@ -25,6 +26,7 @@ license = "Apache-2.0"
 include = [
   "AUTHORS.txt",
   "license.md",
+  "patches",
   "Rx/v2/license.txt",
   "Rx/v2/src",
 ]

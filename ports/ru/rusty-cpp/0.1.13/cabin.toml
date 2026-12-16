@@ -33,12 +33,13 @@ strip-prefix = "rusty-cpp-0.1.13"
 # OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 # IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-use-ptrdiff-t-in-min-heap.patch"]
 
 [package]
 name = "cabin-ports/rusty-cpp"
 version = "0.1.13"
 license = "MIT OR Apache-2.0"
-include = ["LICENSE-APACHE", "LICENSE-MIT", "README.md", "include"]
+include = ["LICENSE-APACHE", "LICENSE-MIT", "README.md", "include", "patches"]
 
 [target.rusty-cpp]
 type = "header-only"

@@ -31,6 +31,7 @@ strip-prefix = "hwinfo-c-17"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0002-give-battery-getvendor-internal-linkage.patch"]
 
 [package]
 name = "cabin-ports/lfreist-hwinfo"
@@ -39,7 +40,7 @@ name = "cabin-ports/lfreist-hwinfo"
 version = "1.0.0"
 # data/pci.ids is under the GPL, version 2 or later, or the 3-clause BSD License.
 license = "MIT AND (BSD-3-Clause OR GPL-2.0-or-later)"
-include = ["LICENSE", "README.md", "data/pci.ids", "include", "src"]
+include = ["LICENSE", "README.md", "data/pci.ids", "include", "patches", "src"]
 
 # Upstream's component libraries (src/CMakeLists.txt) as one library; each
 # platform's sources guard themselves.  Not ported: the OpenCL GPU details

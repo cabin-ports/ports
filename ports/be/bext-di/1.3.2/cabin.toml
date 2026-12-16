@@ -37,12 +37,15 @@ strip-prefix = "di-1.3.2"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = [
+  "patches/0001-include-type-traits-in-mocks-provider.patch",
+]
 
 [package]
 name = "cabin-ports/bext-di"
 version = "1.3.2"
 license = "BSL-1.0"
-include = ["extension/include", "include"]
+include = ["extension/include", "include", "patches"]
 
 # Like upstream's CMake package, which puts include and extension/include on
 # its target and installs both (CMakeLists.txt:21-25, 54-62), the port ships

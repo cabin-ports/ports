@@ -31,6 +31,7 @@ strip-prefix = "Fastor-0.6.4"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-compile-x86-timing-helpers-only-on-x86.patch"]
 
 [package]
 name = "cabin-ports/fastor"
@@ -39,7 +40,7 @@ version = "0.6.4"
 # Fastor/backend/inverse.h:210-444, credited "From Intel's SSE matrix library",
 # matches the code Eigen 3.3's Inverse_SSE.h takes from Intel's 2001 library.
 license = "MIT AND LicenseRef-Intel-Matrix-Library-2001"
-include = ["LICENSE", "Fastor"]
+include = ["LICENSE", "Fastor", "patches"]
 
 # C++14 is upstream's floor (Fastor/config/config.h:37-47).
 [target.fastor]

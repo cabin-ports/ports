@@ -1,0 +1,12 @@
+--- a/lib/libnfs-zdr.c
++++ b/lib/libnfs-zdr.c
+@@ -76,7 +76,8 @@
+                 uint64_t u64;
+                 long double ld;
+                 void *ptr;
+-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
++/* Changed for cabin-ports on 2026-12-03: skip max_align_t under MSVC. */
++#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L && !defined(_MSC_VER)
+                 max_align_t max_align;
+ #endif
+         } header;

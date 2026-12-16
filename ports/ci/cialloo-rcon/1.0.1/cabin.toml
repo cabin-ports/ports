@@ -27,6 +27,7 @@ strip-prefix = "rcon-b7b76f82c2d3494ee1ec5ab9ee70bf21d85c9e44"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-include-thread.patch"]
 
 # Upstream has no tags: the version is RCON_VERSION in include/rcon.hpp at this
 # commit.
@@ -34,7 +35,7 @@ strip-prefix = "rcon-b7b76f82c2d3494ee1ec5ab9ee70bf21d85c9e44"
 name = "cabin-ports/cialloo-rcon"
 version = "1.0.1"
 license = "MIT"
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 [dependencies]
 "cabin-ports/asio" = "=1.38.2"

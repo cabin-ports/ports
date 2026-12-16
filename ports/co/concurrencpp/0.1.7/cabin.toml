@@ -31,12 +31,13 @@ strip-prefix = "concurrencpp-v.0.1.7"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-add-missing-standard-includes.patch"]
 
 [package]
 name = "cabin-ports/concurrencpp"
 version = "0.1.7"
 license = "MIT"
-include = ["LICENSE.txt", "include", "source"]
+include = ["LICENSE.txt", "include", "patches", "source"]
 # CMakeLists.txt:92 (cxx_std_20 PUBLIC).
 cxx-standard = "c++20"
 interface-cxx-standard = "c++20"

@@ -12,12 +12,13 @@ strip-prefix = "libb64-2.0.0.1"
 # they are unchanged; spelling it `#elif` instead breaks the C++ wrappers,
 # which include cencode.h inside namespace base64 (measured: check-linux,
 # "std_abs.h:52:11: error: 'abs' has not been declared in '::'").
+patches = ["patches/0001-drop-elseif-branch-from-ccommon-h.patch"]
 
 [package]
 name = "cabin-ports/b64"
 version = "2.0.0"
 license = "CC-PDDC"
-include = ["AUTHORS.md", "LICENSE.md", "include", "src"]
+include = ["AUTHORS.md", "LICENSE.md", "include", "patches", "src"]
 # Upstream states ANSI C (README.md:6); C11 is the oldest standard Cabin can
 # request from MSVC.
 c-standard = "c11"

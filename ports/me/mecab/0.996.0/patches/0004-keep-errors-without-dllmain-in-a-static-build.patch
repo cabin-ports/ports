@@ -1,0 +1,32 @@
+--- a/mecab/src/libmecab.cpp
++++ b/mecab/src/libmecab.cpp
+@@ -23,15 +23,29 @@
+ #if defined(_WIN32) && !defined(__CYGWIN__)
+ namespace {
+ DWORD g_tls_index = TLS_OUT_OF_INDEXES;
++// Changed for cabin-ports on 2026-12-12: a static library (MECAB_STATIC) keeps
++// the message in a thread_local buffer, as only a DLL's DllMain allocates the
++// TLS slot.
++#ifdef MECAB_STATIC
++thread_local char kErrorBuffer[kErrorBufferSize];
++#endif
+ }
+ 
+ const char *getGlobalError() {
++#ifdef MECAB_STATIC
++  return kErrorBuffer;
++#else
+   LPVOID data = ::TlsGetValue(g_tls_index);
+   return data == NULL ? kUnknownError : reinterpret_cast<const char *>(data);
++#endif
+ }
+ 
+ void setGlobalError(const char *str) {
++#ifdef MECAB_STATIC
++  char *data = kErrorBuffer;
++#else
+   char *data = reinterpret_cast<char *>(::TlsGetValue(g_tls_index));
++#endif
+   if (data == NULL) {
+     return;
+   }

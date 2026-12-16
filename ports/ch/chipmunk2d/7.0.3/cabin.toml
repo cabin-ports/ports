@@ -30,6 +30,9 @@ strip-prefix = "Chipmunk2D-Chipmunk-7.0.3"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = [
+  "patches/0002-give-empty-structs-a-member.patch",
+]
 
 [package]
 name = "cabin-ports/chipmunk2d"
@@ -37,7 +40,7 @@ version = "7.0.3"
 # src/cpHastySpace.c:40 credits cs.wustl.edu/~schmidt/win32-cv-1.html for the
 # Windows condition variable; its copyright significance is uncertain.
 license = "MIT"
-include = ["LICENSE.txt", "include", "src"]
+include = ["LICENSE.txt", "include", "patches", "src"]
 
 # Named chipmunk2d as upstream and ConanCenter do; vcpkg calls it chipmunk.
 # Upstream builds with -std=gnu99 and, in Release, -ffast-math (CMakeLists.txt);

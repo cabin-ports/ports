@@ -11,6 +11,7 @@ strip-prefix = "fpgen-1.1.0-clang"
 # that copies keep it):
 # Copyright:   (c) 2022 jay-tux
 # Licence:     MPL
+patches = ["patches/0001-use-std-coroutine-on-clang.patch"]
 
 [package]
 name = "cabin-ports/fpgen"
@@ -18,7 +19,7 @@ name = "cabin-ports/fpgen"
 # the v1.1.0 tag is its predecessor.
 version = "1.1.0"
 license = "MPL-2.0"
-include = ["LICENSE", "README.md", "inc"]
+include = ["LICENSE", "README.md", "inc", "patches"]
 
 [target.fpgen]
 type = "header-only"

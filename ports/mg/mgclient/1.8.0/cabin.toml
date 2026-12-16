@@ -27,6 +27,7 @@ strip-prefix = "mgclient-1.8.0"
 # limitations under the License.
 patches = [
   "patches/0001-add-the-static-build-export-header.patch",
+  "patches/0002-include-cstdlib.patch",
 ]
 
 [package]

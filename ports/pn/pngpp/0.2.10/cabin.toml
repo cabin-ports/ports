@@ -41,6 +41,7 @@ strip-prefix = "png++-0.2.10"
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 patches = [
   "patches/0001-add-png-include-forwarders.patch",
+  "patches/0002-use-strerror_s-on-windows.patch",
 ]
 
 [package]

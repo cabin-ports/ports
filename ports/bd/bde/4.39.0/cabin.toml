@@ -21,6 +21,9 @@ strip-prefix = "bde-4.39.0.0"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+patches = [
+  "patches/0002-skip-the-sized-deallocation-check-on-apple-clang.patch",
+]
 
 [package]
 name = "cabin-ports/bde"
@@ -2574,6 +2577,7 @@ include = [
   "groups/bsl/bslx/bslx_typecode.h",
   "groups/bsl/bslx/bslx_versionfunctions.cpp",
   "groups/bsl/bslx/bslx_versionfunctions.h",
+  "patches",
   "thirdparty/Microsoft-STL-LICENSE.txt",
   "thirdparty/Microsoft-STL-NOTICE.txt",
   "thirdparty/Microsoft-STL-README.md",

@@ -26,6 +26,7 @@ strip-prefix = "LRC-Tools-1fc3872320cd449933bffefc6527928262ee0629"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-include-limits.patch"]
 
 # Upstream never tagged this version; 1.0.0 is the project() version in CMakeLists.txt at
 # commit 1fc3872, the head of master.
@@ -33,7 +34,7 @@ strip-prefix = "LRC-Tools-1fc3872320cd449933bffefc6527928262ee0629"
 name = "cabin-ports/liblrc"
 version = "1.0.0"
 license = "MIT"
-include = ["LICENSE", "README.md", "liblrc"]
+include = ["LICENSE", "README.md", "liblrc", "patches"]
 
 # The three sources of upstream's liblrc/CMakeLists.txt.  Not ported: cli/ and test/, which need
 # the cxxopts and googletest submodules that the archive leaves empty.

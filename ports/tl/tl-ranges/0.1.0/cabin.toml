@@ -10,6 +10,9 @@ strip-prefix = "ranges-b395fe32fec42c1f710e3c90a91b5bcab8d8b656"
 # fails at C++20.  Patch 0002 qualifies the eight unqualified bind_back calls:
 # at C++23, ADL also finds std::bind_back for a std function object and the call
 # is ambiguous (measured; CI builds at C++20, where it is not).
+patches = [
+  "patches/0002-qualify-bind-back.patch",
+]
 
 # CMake's, vcpkg's and ConanCenter's name.  Upstream has no tags or releases:
 # b395fe32 (2024-12-09) is the newest commit, eight after 361dae81
@@ -19,7 +22,7 @@ strip-prefix = "ranges-b395fe32fec42c1f710e3c90a91b5bcab8d8b656"
 name = "cabin-ports/tl-ranges"
 version = "0.1.0"
 license = "CC0-1.0"
-include = ["COPYING", "README.md", "include"]
+include = ["COPYING", "README.md", "include", "patches"]
 
 # Consumers include <tl/enumerate.hpp>, <tl/chunk.hpp> and so on.
 # Clang rejects tl/concat.hpp (prev_impl, concat.hpp:111-127); GCC accepts it,

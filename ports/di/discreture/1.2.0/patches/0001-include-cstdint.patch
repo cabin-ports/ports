@@ -1,0 +1,39 @@
+--- a/include/Discreture/ArithmeticProgression.hpp
++++ b/include/Discreture/ArithmeticProgression.hpp
+@@ -4,6 +4,7 @@
+ #include <algorithm>
+ #include <boost/iterator/iterator_facade.hpp>
+ #include <cassert>
++#include <cstdint>
+ #include <vector>
+ 
+ namespace discreture
+--- a/include/Discreture/Combinations.hpp
++++ b/include/Discreture/Combinations.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include <algorithm>
++#include <cstdint>
+ #include <numeric>
+ 
+ #include "ArithmeticProgression.hpp"
+--- a/include/Discreture/IntegerInterval.hpp
++++ b/include/Discreture/IntegerInterval.hpp
+@@ -3,6 +3,7 @@
+ #include <algorithm>
+ #include <boost/iterator/iterator_facade.hpp>
+ #include <cassert>
++#include <cstdint>
+ #include <vector>
+ 
+ namespace discreture
+--- a/include/Discreture/Misc.hpp
++++ b/include/Discreture/Misc.hpp
+@@ -4,6 +4,7 @@
+ #include <boost/container/vector.hpp>
+ #include <boost/iterator/iterator_facade.hpp>
+ #include <cmath>
++#include <cstdint>
+ #include <cstdlib>
+ #include <iostream>
+ #include <numeric>

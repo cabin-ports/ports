@@ -30,13 +30,14 @@ strip-prefix = "q-0117848bb3e6f0b130b546bc5851caf5f95f8b7e"
 #
 # libs/q/src/blocking_dispatcher.cpp, whose lines 0001 carries, is under LICENSE.txt's
 # Apache-2.0 and has no notice of its own.
+patches = ["patches/0001-add-missing-standard-includes.patch"]
 
 [package]
 name = "cabin-ports/libq"
 # Upstream has no tag; the version is q_VERSION of CMakeLists.txt:9-12 at the archived commit.
 version = "0.0.1"
 license = "Apache-2.0"
-include = ["LICENSE.txt", "libs/q"]
+include = ["LICENSE.txt", "libs/q", "patches"]
 
 # Not ported: q-test (libs/q-test), upstream's optional test-support library.
 

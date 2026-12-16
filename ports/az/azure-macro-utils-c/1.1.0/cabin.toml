@@ -36,13 +36,14 @@ strip-prefix = "macro-utils-c-5926caf4e42e98e730e6d03395788205649a3ada"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
+patches = ["patches/0001-select-macro-branches-by-msvc-preprocessor-mode.patch"]
 
 [package]
 name = "cabin-ports/azure-macro-utils-c"
 version = "1.1.0"
 license = "MIT"
 # Licence: MIT (LICENSE).
-include = ["LICENSE", "inc"]
+include = ["LICENSE", "inc", "patches"]
 
 # The INTERFACE target azure_macro_utils_c (CMakeLists.txt:31-35); consumers
 # write <azure_macro_utils/macro_utils.h>.  macro_utils_generated.h is the

@@ -28,6 +28,7 @@ strip-prefix = "ipaddress-1.2.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-include-limits.patch"]
 
 # vcpkg's name: upstream and ConanCenter call it ipaddress, which is too
 # generic for this registry.
@@ -37,7 +38,7 @@ version = "1.2.1"
 # BSD-2-Clause: uint128.hpp's double conversions derive from floatconv.
 license = "MIT AND BSD-2-Clause"
 # Not ported: the optional C++20 module unit, src/ipaddress.ixx.
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 # C++11 is upstream's floor (README.md:14).  The IPADDRESS_* configuration
 # macros stay consumer opt-ins.

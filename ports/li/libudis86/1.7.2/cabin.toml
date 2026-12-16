@@ -28,6 +28,7 @@ strip-prefix = "udis86-1.7.2"
 # ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-keep-the-inline-macro-out-of-cxx.patch"]
 
 # Consumers see the four headers upstream installs, not the private ones beside the sources.
 [[package.upstream.copy]]
@@ -50,7 +51,7 @@ to = "include/libudis86/itab.h"
 name = "cabin-ports/libudis86"
 version = "1.7.2"
 license = "BSD-2-Clause"
-include = ["README", "libudis86", "include"]
+include = ["README", "libudis86", "include", "patches"]
 
 # The six sources of upstream's libudis86 automake target; the release
 # tarball ships the generated itab.c and itab.h. Not ported: the udcli tool.

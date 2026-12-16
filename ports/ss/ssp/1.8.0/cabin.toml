@@ -30,6 +30,7 @@ strip-prefix = "ssp-1.8.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-qualify-option-types-in-setup.patch"]
 
 [package]
 name = "cabin-ports/ssp"
@@ -38,7 +39,7 @@ version = "1.8.0"
 # (include/ss/function_traits.hpp); its copyright significance is uncertain.
 license = "MIT"
 # The root ssp.hpp single header disables fast_float, so it stays out.
-include = ["LICENSE", "README.md", "include"]
+include = ["LICENSE", "README.md", "include", "patches"]
 
 [dependencies]
 "cabin-ports/fast_float" = "=8.3.3"

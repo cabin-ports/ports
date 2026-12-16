@@ -41,12 +41,13 @@ strip-prefix = "optional-lite-3.6.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-include-new-and-algorithm.patch"]
 
 [package]
 name = "cabin-ports/optional-lite"
 version = "3.6.0"
 license = "BSL-1.0"
-include = ["LICENSE.txt", "include"]
+include = ["LICENSE.txt", "include", "patches"]
 
 # Header-only, as upstream's CMake interface target nonstd::optional-lite
 # (CMakeLists.txt:66-76): include/ is the include root, so consumers write

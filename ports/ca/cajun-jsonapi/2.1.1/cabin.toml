@@ -35,12 +35,15 @@ strip-prefix = "cajun-jsonapi-2.1.1"
 # ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = [
+  "patches/0002-include-functional.patch",
+]
 
 [package]
 name = "cabin-ports/cajun-jsonapi"
 version = "2.1.1"
 license = "BSD-3-Clause"
-include = ["LICENSE", "Readme.md", "include"]
+include = ["LICENSE", "Readme.md", "include", "patches"]
 
 # Include elements.h, reader.h or writer.h before visitor.h, which fails alone
 # (measured: "member access into incomplete type 'ConstVisitor'"). Reading an

@@ -28,13 +28,14 @@ strip-prefix = "ELFIO-Release_3.12"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
+patches = ["patches/0001-include-cstdint.patch"]
 
 [package]
 name = "cabin-ports/elfio"
 # Upstream's release 3.12 (tag Release_3.12; elfio_version.hpp says "3.12").
 version = "3.12.0"
 license = "MIT"
-include = ["LICENSE.txt", "elfio"]
+include = ["LICENSE.txt", "elfio", "patches"]
 
 # The elfio directory upstream installs (CMakeLists.txt:94-99); consumers
 # write `#include <elfio/elfio.hpp>`.

@@ -7,12 +7,13 @@ strip-prefix = "binn-3.0"
 # upstream's later commit 6b774df9 does (measured on macOS arm64: a consumer
 # that includes <binn.h> first fails with "unknown type name 'size_t'").
 # src/binn.h, whose lines 0001 carries, is under LICENSE's Apache-2.0 and has no notice of its own.
+patches = ["patches/0001-include-stddef-h.patch"]
 
 [package]
 name = "cabin-ports/binn"
 version = "3.0.0"
 license = "Apache-2.0"
-include = ["LICENSE", "README.md", "src/binn.c", "src/binn.h"]
+include = ["LICENSE", "README.md", "patches", "src/binn.c", "src/binn.h"]
 c-standard = "c11"
 # Upstream states no standard; c99 and c++98 are measured (c89 fails on //
 # comments, inline and long long).

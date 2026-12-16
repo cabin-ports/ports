@@ -10,6 +10,7 @@ strip-prefix = "rapidjson-1.1.0"
 # and which GCC 16 and LLVM clang 23 reject even unused, so nothing that
 # includes document.h compiled there.  GenericStringRef stays
 # non-assignable, its members being const.
+patches = ["patches/0001-remove-non-compiling-assignment-operator.patch"]
 
 [package]
 name = "cabin-ports/rapidjson"
@@ -58,6 +59,7 @@ license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
 include = [
   "include",
   "license.txt",
+  "patches",
 ]
 
 # Known upstream issues, unfixed in any release:

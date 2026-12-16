@@ -37,6 +37,7 @@ strip-prefix = "yas-7.1.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
+patches = ["patches/0002-include-cstdlib.patch"]
 
 # Upstream's, vcpkg's and ConanCenter's name.
 [package]
@@ -49,7 +50,7 @@ version = "7.1.0"
 # Avanesov Tigran for its UTF-8 conversion; their copyright significance is
 # uncertain.
 license = "BSL-1.0 AND MIT AND BSD-3-Clause"
-include = ["README.md", "include"]
+include = ["README.md", "include", "patches"]
 
 # Consumers include <yas/serialize.hpp> and <yas/std_types.hpp>.  The Boost
 # and Abseil type support stays opt-in through YAS_SERIALIZE_BOOST_TYPES and

@@ -1,0 +1,12 @@
+--- a/util/mkerr.pl
++++ b/util/mkerr.pl
+@@ -196,7 +196,8 @@
+ 
+ if ( ! $statefile ) {
+     $statefile = $config;
+-    $statefile =~ s/.ec/.txt/;
++    # Changed for cabin-ports on 2026-12-09: match only the suffix.
++    $statefile =~ s/\.ec$/.txt/;
+ }
+ 
+ # Unless a rewrite or a report was explicitly requested, skip the run

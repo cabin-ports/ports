@@ -34,6 +34,7 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 # along with this program; if not, see <http://www.gnu.org/licenses/>.
 patches = [
   "patches/0001-test-_WIN32-in-the-public-headers.patch",
+  "patches/0002-skip-max_align_t-under-msvc.patch",
 ]
 
 # Upstream installs include/nfsc and the seven protocol headers into

@@ -1,0 +1,24 @@
+--- a/include/modbus.h
++++ b/include/modbus.h
+@@ -25,6 +25,9 @@
+ # if defined(DLLBUILD)
+ /* define DLLBUILD when building the DLL */
+ #  define MODBUS_API __declspec(dllexport)
++/* Changed for cabin-ports on 2026-12-02: added the STATIC_LIBMODBUS branch. */
++# elif defined(STATIC_LIBMODBUS)
++#  define MODBUS_API
+ # else
+ #  define MODBUS_API __declspec(dllimport)
+ # endif
+--- a/src/modbus.h
++++ b/src/modbus.h
+@@ -25,6 +25,9 @@
+ # if defined(DLLBUILD)
+ /* define DLLBUILD when building the DLL */
+ #  define MODBUS_API __declspec(dllexport)
++/* Changed for cabin-ports on 2026-12-02: added the STATIC_LIBMODBUS branch. */
++# elif defined(STATIC_LIBMODBUS)
++#  define MODBUS_API
+ # else
+ #  define MODBUS_API __declspec(dllimport)
+ # endif

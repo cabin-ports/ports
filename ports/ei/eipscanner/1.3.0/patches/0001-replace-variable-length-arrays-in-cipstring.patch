@@ -1,0 +1,34 @@
+--- a/src/cip/CipString.h
++++ b/src/cip/CipString.h
+@@ -6,6 +6,7 @@
+ #define EIPSCANNER_CIP_STRINGS_H
+ 
+ #include <cstring>
++#include <iterator>
+ #include <string>
+ #include <vector>
+ #include "Types.h"
+@@ -18,10 +19,7 @@ namespace cip {
+ 		CipBaseString() = default;
+ 		explicit CipBaseString(const std::string& string) {
+ 			_length = string.size();
+-			uint8_t buffer[_length];
+-			std::memcpy(buffer, string.data(), _length);
+-
+-			_data = std::vector<uint8_t>(buffer, buffer + _length);
++			std::copy(string.begin(), string.end(), std::back_inserter(_data));
+ 		}
+ 
+ 		CipBaseString(const std::vector<uint8_t>& data) {
+@@ -32,10 +30,7 @@ namespace cip {
+ 		~CipBaseString() = default;
+ 
+ 		std::string toStdString() const {
+-			char buffer[_length];
+-			std::memcpy(buffer, _data.data(), _length);
+-
+-			return std::string(buffer, buffer + _length);
++			return std::string(_data.begin(), _data.end());
+ 		}
+ 
+ 		T getLength() const {

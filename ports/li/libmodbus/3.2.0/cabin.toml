@@ -19,6 +19,7 @@ strip-prefix = "libmodbus-3.2.0"
 # SPDX-License-Identifier: LGPL-2.1-or-later
 patches = [
   "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
+  "patches/0002-declare-the-static-library-api-on-msvc.patch",
 ]
 
 # The headers src/Makefile.am:36-38 installs; src/ also holds the private

@@ -30,6 +30,7 @@ strip-prefix = "semver-0.1.1"
 # SOFTWARE.
 patches = [
   "patches/0001-fill-in-the-generated-version-hh.patch",
+  "patches/0002-include-string-in-semver-hh.patch",
 ]
 
 [[package.upstream.copy]]

@@ -25,6 +25,7 @@ strip-prefix = "dsp-1.7.3"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+patches = ["patches/0001-include-cmath-in-mix-h.patch"]
 
 [package]
 name = "cabin-ports/signalsmith-dsp"
@@ -42,6 +43,7 @@ include = [
   "filters.h",
   "include",
   "mix.h",
+  "patches",
   "perf.h",
   "rates.h",
   "spectral.h",
