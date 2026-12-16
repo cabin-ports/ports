@@ -30,3 +30,9 @@ links = "lfs"
 # Public: lfs.h declares luaopen_lfs with lua.h's lua_State, which a host
 # includes first.
 deps = [{ name = "cabin-ports/lua", public = true }]
+
+# -std=c11 hides glibc's POSIX declarations that lfs.c, which defines no
+# feature-test macro, calls; upstream's gnu-default build sees them (measured,
+# check-linux run 49787297443: lfs.c:570 "'symlink' undeclared").
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
