@@ -3,55 +3,13 @@ url = "https://github.com/baresip/re/archive/refs/tags/v4.13.0.tar.gz"
 checksum = "sha256:3e62b66cb833f22561ec3351647efb3c488766978d72f56de1039a7e5ddf70a9"
 format = "tar.gz"
 strip-prefix = "re-4.13.0"
-# Patch 0001 makes the headers test _WIN32, which Windows compilers
-# predefine, where they test WIN32: upstream's CMake build defines WIN32
-# for its own compiles (cmake/re-config.cmake:183-187), and CMake's default
-# MSVC flags give it to consumers, whose re_sock_t, among others, depends
-# on it (include/re_types.h:269-277).  Cabin cannot give consumers a define
-# on Windows only.
-# BSD-3-Clause notice (LICENSE) of include/re_btrace.h, re_mod.h, re_net.h,
-# re_sa.h, re_sys.h, re_thread.h and re_types.h, whose lines 0001 carries
-# (condition 1, that redistributions of source code retain it):
-# Copyright (C) 2020 - 2026, Baresip Foundation (https://github.com/baresip)
-# Copyright (c) 2010 - 2024, Alfred E. Heggestad
-# Copyright (c) 2010 - 2020, Richard Aas
-# Copyright (c) 2010 - 2020, Creytiv.com
-# All rights reserved.
-#
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-# 1. Redistributions of source code must retain the above copyright
-#    notice, this list of conditions and the following disclaimer.
-#
-# 2. Redistributions in binary form must reproduce the above copyright
-#    notice, this list of conditions and the following disclaimer in the
-#    documentation and/or other materials provided with the distribution.
-#
-# 3. Neither the name of the copyright holder nor the names of its contributors
-#    may be used to endorse or promote products derived from this software
-#    without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
-# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
-# GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-# HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
-# LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
-# OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-test-_WIN32-in-the-installed-headers.patch"]
 
 [package]
 name = "cabin-ports/baresip-libre"
 version = "4.13.0"
 # LGPL-2.1-or-later covers FFmpeg's start-code scan copied in src/h264/nal.c:153-204.
 license = "BSD-3-Clause AND LGPL-2.1-or-later"
-include = ["LICENSE", "include", "patches", "rem", "src"]
+include = ["LICENSE", "include", "rem", "src"]
 
 [dependencies]
 "cabin-ports/openssl" = "=4.1.0"
@@ -68,8 +26,9 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # libre::re target and libre.pc, the library passes consumers none of its
 # definitions: re_http.h declares its TLS functions only to a consumer that
 # defines USE_TLS, and re_btrace.h's and re_mbuf.h's debug code follows the
-# consumer's HAVE_EXECINFO and RELEASE.  Not ported: the shared library and
-# the mbedTLS build (USE_MBEDTLS, off by default).  Not reproduced:
+# consumer's HAVE_EXECINFO and RELEASE.  Windows consumers get WIN32 as
+# upstream's do (below).  Not ported: the shared library and the mbedTLS
+# build (USE_MBEDTLS, off by default).  Not reproduced:
 # position-independent code (CMakeLists.txt:627; Cabin drops a dependency's
 # raw compiler flags), so the archive is not built for linking into a
 # shared object.
@@ -346,6 +305,14 @@ defines = [
   "VER_MINOR=13",
   "VER_PATCH=0",
 ]
+
+# The public headers test WIN32 (re_sock_t in include/re_types.h:269-277,
+# among others), which neither cl nor GCC and Clang under a strict -std=
+# predefine.  Upstream's consumers get it from CMake's default MSVC flags
+# or, with MinGW, the compiler's default GNU dialect, and its installed
+# re-config.cmake lists it in RE_DEFINITIONS on Windows (:183-187).
+[target.'cfg(os = "windows")'.interface-defines]
+re = ["WIN32"]
 
 # The rest of RE_DEFINITIONS and RE_LIBS (re-config.cmake:33-292) per
 # system, with what its probes find on Linux with glibc, on macOS, and on
