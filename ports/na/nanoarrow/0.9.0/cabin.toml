@@ -5,12 +5,13 @@ url = "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-
 checksum = "sha256:801200a0e95e869d5c4bdeb5b535dba58551482bb782b7dc8bd599c8b6e8cacf"
 format = "tar.gz"
 strip-prefix = "apache-arrow-nanoarrow-0.9.0"
-# A copy step places src/nanoarrow/nanoarrow_config.h.in as
+
+# The copy step fills src/nanoarrow/nanoarrow_config.h.in into
 # nanoarrow_config.h, the public header CMake configures from it
-# (CMakeLists.txt:138), and the patch fills in version 0.9.0 and leaves
-# NANOARROW_NAMESPACE unset, its default (:33, :79-83).
-# Apache License 2.0 notice of src/nanoarrow/nanoarrow_config.h.in, whose lines 0001 carries (the
-# License's section 4(c), that copies retain it):
+# (CMakeLists.txt:138), with version 0.9.0 (:21-28) and
+# NANOARROW_NAMESPACE left unset, its default (:33, :79-83).
+# Apache License 2.0 notice of CMakeLists.txt, whose text for an unset NANOARROW_NAMESPACE (:82)
+# the fill table carries (the License's section 4(c), that copies retain it):
 # Licensed to the Apache Software Foundation (ASF) under one
 # or more contributor license agreements.  See the NOTICE file
 # distributed with this work for additional information
@@ -19,7 +20,7 @@ strip-prefix = "apache-arrow-nanoarrow-0.9.0"
 # "License"); you may not use this file except in compliance
 # with the License.  You may obtain a copy of the License at
 #
-#   http://www.apache.org/licenses/LICENSE-2.0
+# http://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing,
 # software distributed under the License is distributed on an
@@ -34,11 +35,15 @@ strip-prefix = "apache-arrow-nanoarrow-0.9.0"
 #
 # This product includes software developed at
 # The Apache Software Foundation (http://www.apache.org/).
-patches = ["patches/0001-configure-nanoarrow-config-h.patch"]
-
 [[package.upstream.copy]]
 from = "src/nanoarrow/nanoarrow_config.h.in"
 to = "src/nanoarrow/nanoarrow_config.h"
+[package.upstream.copy.fill]
+NANOARROW_VERSION_MAJOR = "0"
+NANOARROW_VERSION_MINOR = "9"
+NANOARROW_VERSION_PATCH = "0"
+NANOARROW_VERSION = "0.9.0"
+NANOARROW_NAMESPACE_DEFINE = "// #define NANOARROW_NAMESPACE YourNamespaceHere"
 
 [package]
 name = "cabin-ports/nanoarrow"
@@ -50,7 +55,6 @@ license = "Apache-2.0"
 include = [
   "LICENSE.txt",
   "NOTICE.txt",
-  "patches",
   "src/nanoarrow/common/array.c",
   "src/nanoarrow/common/array_stream.c",
   "src/nanoarrow/common/inline_array.h",
