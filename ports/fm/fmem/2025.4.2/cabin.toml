@@ -8,33 +8,12 @@ strip-prefix = "fmem-611acb886409cd9ed1d6837705200c30b6dd3dbf"
 # so the version is the commit's date, 2025-04-02.
 # fmem.h is generated: CMake fills @EXPORT_MACROS@ of include/fmem.h.in with
 # the empty "#define FMEM_API" for a static library (CMakeLists.txt:124-125).
-# The copy places the template at its installed name and the patch fills it in.
-# MIT License notice of include/fmem.h.in, whose lines the patch carries (the
-# License's condition that copies include it), as LICENSE has it:
-# Copyright © 2017 Franklin "Snaipe" Mathieu <http://snai.pe/>
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in
-# all copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-# THE SOFTWARE.
-patches = ["patches/0001-define-the-static-export-macro.patch"]
-
+# The copy step fills the template into include/fmem.h the same way: the
+# template has no ${...} that configure_file's @ONLY (:128-131) would keep.
 [[package.upstream.copy]]
 from = "include/fmem.h.in"
 to = "include/fmem.h"
+fill = { EXPORT_MACROS = "#define FMEM_API" }
 
 [package]
 name = "cabin-ports/fmem"
@@ -44,7 +23,6 @@ include = [
   "LICENSE",
   "include/fmem.h",
   "include/fmem.h.in",
-  "patches",
   "src/alloc.h",
   "src/fmem-open_memstream.c",
   "src/fmem-winapi-tmpfile.c",
