@@ -1,0 +1,16 @@
+[package]
+name = "jit"
+version = "0.0.0"
+c-standard = "c11"
+
+[dependencies]
+"cabin-ports/pcre2" = { version = "=10.49.0", features = ["jit"] }
+
+[target.jit]
+type = "test"
+sources = ["src/main.c"]
+deps = [
+  "cabin-ports/pcre2:pcre2-8",
+  "cabin-ports/pcre2:pcre2-16",
+  "cabin-ports/pcre2:pcre2-32",
+]
