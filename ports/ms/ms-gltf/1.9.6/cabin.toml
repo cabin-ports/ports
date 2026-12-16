@@ -41,6 +41,9 @@ name = "cabin-ports/ms-gltf"
 version = "1.9.6"
 # BSL-1.0: thirdPartyNotices.txt states it for "Files with code adopted from
 # Boost", and GLTFSDK/Inc/GLTFSDK/ExtensionHandlers.h credits boost::hash_combine.
+# thirdPartyNotices.txt also lists json-schema-spec (BSD-3-Clause), json-test-suite
+# (Apache-2.0) and seven other projects without placing them in a packaged file,
+# no packaged file names them, and which files they cover is unresolved.
 license = "MIT AND BSL-1.0"
 include = [
   "GLTFSDK/Inc",
