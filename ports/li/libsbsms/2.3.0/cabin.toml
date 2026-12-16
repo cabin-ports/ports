@@ -4,6 +4,13 @@ checksum = "sha256:4f88d152bc06fedbda9d5d65517d40254a7310c9050601a93122309d45afd
 format = "tar.gz"
 strip-prefix = "libsbsms-2.3.0"
 
+# sse.h, which fft.h includes under ENABLE_SSE (below), includes config.h,
+# which configure generates.  win/config.h, upstream's prebuilt one, defines
+# no macro the sources read.
+[[package.upstream.copy]]
+from = "win/config.h"
+to = "src/config.h"
+
 [package]
 name = "cabin-ports/libsbsms"
 version = "2.3.0"
@@ -20,8 +27,8 @@ interface-cxx-standard = "c++98"
 
 # CMakeLists.txt:7-17 and :20-32 give the sources and the defines (CMAKE keeps
 # real.h from including config.h; lrint and lrintf are the C99 functions every
-# supported C runtime provides).  Like that build, this one defines neither
-# MULTITHREADED nor ENABLE_SSE.
+# supported C runtime provides).  Like that build, this one does not define
+# MULTITHREADED.
 [target.sbsms]
 type = "library"
 sources = [
@@ -40,3 +47,12 @@ sources = [
 include-dirs = ["include"]
 defines = ["CMAKE", "HAVE_LRINT=1", "HAVE_LRINTF=1"]
 links = "sbsms"
+
+# README.md:14 builds with configure, which by default defines ENABLE_SSE
+# where an xmmintrin.h probe compiles without flags (configure.ac:68,94-105):
+# x86-64 with GCC or Clang, whose baseline includes SSE.  configure drives
+# neither cl nor clang-cl; CMakeLists.txt and the Visual Studio project's
+# win/config.h leave it off.  Not ported: 32-bit x86, where configure also
+# compiles every source with -msse.
+[target.'cfg(all(any(arch = "x86_64", arch = "x86_64h"), not(any(cxx = "msvc", cxx = "clang-cl"))))'.profile]
+defines = ["ENABLE_SSE=1"]
