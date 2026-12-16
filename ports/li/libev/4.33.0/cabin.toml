@@ -3,16 +3,16 @@ url = "https://dist.schmorp.de/libev/Attic/libev-4.33.tar.gz"
 checksum = "sha256:507eb7b8d1015fbec5b935f34ebed15bf346bed04a11ab82b8eee848c4205aea"
 format = "tar.gz"
 strip-prefix = "libev-4.33"
-# ev.c includes "config.h" (:41-46), which configure generates from the
-# libev.m4 checks.  Patch 0001 adds a config.h without definitions under
-# cabin/, outside the public include directory, and the profiles below
-# define the HAVE_* macros those checks find.  Patch 0002 adds cabin/event.c,
-# which compiles event.c, first declaring struct timeval for it on MSVC
-# (target below).
+# Patch 0002 adds cabin/event.c, which compiles event.c, first declaring
+# struct timeval for it on MSVC (target below).
 patches = [
-  "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
   "patches/0002-compile-event-c-with-winsock-on-msvc.patch",
 ]
+# ev.c includes "config.h" (:41-46), which configure generates from the
+# libev.m4 checks.  The empty config.h under cabin/, outside the public
+# include directory, stands in for it, and the profiles below define the
+# HAVE_* macros those checks find.
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/libev"
