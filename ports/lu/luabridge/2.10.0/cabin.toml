@@ -1,0 +1,28 @@
+[package.upstream]
+url = "https://github.com/vinniefalco/LuaBridge/archive/refs/tags/2.10.tar.gz"
+checksum = "sha256:a9bfd72ce041b84b97c9e538e0432ee6511f3673ca71f262301015649a1db2fa"
+format = "tar.gz"
+strip-prefix = "LuaBridge-2.10"
+
+[package]
+name = "cabin-ports/luabridge"
+version = "2.10.0"
+# MIT (the SPDX tag of every file under Source/, README.md "MIT Licensed") and
+# the Loki notice quoted in detail/TypeList.h.  The archive has no license file.
+license = "MIT AND HPND-sell-variant"
+include = ["README.md", "Source"]
+
+[dependencies]
+"cabin-ports/lua" = "=5.5.1"
+
+# LuaBridge.h:12-14 declares 2.10, as the archive's tag.  C++11 is the
+# standard upstream's CMakeLists.txt:12 builds with.  Upstream tests Lua 5.1.5
+# to 5.4.4 only (README.md); the consumer test is the check against Lua 5.5.1.
+# Upstream's C++17 option (LUABRIDGE_CXX17, off by default) is not set: a consumer
+# that wants the std::string_view stack trait (Stack.h) defines LUABRIDGE_CXX17
+# itself and builds as C++17.  The consumer test does not cover it.
+[target.luabridge]
+type = "header-only"
+include-dirs = ["Source"]
+interface-cxx-standard = "c++11"
+deps = [{ name = "cabin-ports/lua", public = true }]
