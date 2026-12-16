@@ -20,12 +20,11 @@ env:
   CABIN_REV: d10d7ea77023683d99aafa50956102e764d8cec2
 
 jobs:
-  # A second sample of the whole catalog in both orders: the first run's
-  # Linux pair met a source outage, and Windows ran one order only.
-  full-ab-linux:
+  # The fetch alone on the three OSes at once, as CI would start them.
+  trace-linux:
     runs-on: ubuntu-24.04
     env:
-      PROBE: full-ab
+      PROBE: trace
     steps: &check
       - uses: actions/checkout@v7.0.1
         with:
@@ -151,16 +150,17 @@ jobs:
           path: ${{ runner.temp }}/probe/out
           retention-days: 7
 
-  full-ba-linux:
-    runs-on: ubuntu-24.04
+  trace-macos:
+    runs-on: macos-26
     env:
-      PROBE: full-ba
+      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
+      PROBE: trace
     steps: *check
 
-  full-ba-windows:
+  trace-windows:
     runs-on: windows-2025-vs2026
     env:
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: full-ba
+      PROBE: trace
     steps: *check

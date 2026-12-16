@@ -152,7 +152,7 @@ note() {
 case $mode in
 prepare)
   case ${PROBE:-} in
-  fail | share-fetch | share-use) lates ;;
+  fail | share-fetch | share-use | trace) lates ;;
   esac
   exit
   ;;
@@ -260,6 +260,23 @@ fail)
     want "late-off record" "$r_record" no
     want "late-off failed ports" "$r_failed" 3
   fi
+  ;;
+
+trace)
+  # The fetch alone (the three bad sources stop it before any build),
+  # then when each archive landed, to see what a slow fetch waits for.
+  touch "$work/start"
+  PROBE_KEEP=1 pass fetch "$RUNNER_TEMP/selected" --fetch-first
+  want "fetch verifications" "$r_verifying" 0
+  perl -MTime::HiRes=stat -e '
+    my ($dir, $marker) = @ARGV;
+    my $start = (stat $marker)[9];
+    opendir(my $handle, $dir) or die "cache: $!";
+    for my $name (readdir $handle) {
+      next if $name =~ /^\./ || $name =~ /\.lock$/;
+      my @file = stat "$dir/$name";
+      printf "%.1f\t%d\t%s\n", $file[9] - $start, $file[7], $name;
+    }' "$work/fetch/cache/upstream/sha256" "$work/start" | sort -n >"$out/trace.tsv"
   ;;
 
 share-fetch)
