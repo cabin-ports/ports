@@ -1,0 +1,58 @@
+[package.upstream]
+# Commit 243089d8 of 2018-01-23, which cpp_redis 4.3.1 pins; upstream's 3.2.0 names an older commit.
+url = "https://github.com/cpp-redis/tacopie/archive/243089d84a5a8032b85e81cae237b823df99abee.tar.gz"
+checksum = "sha256:19a6af00b00a57172907fbf361f8acb7779f3812312a7060fdb52c4badaf4b95"
+format = "tar.gz"
+strip-prefix = "tacopie-243089d84a5a8032b85e81cae237b823df99abee"
+
+[package]
+name = "cabin-ports/tacopie"
+version = "2018.1.23"
+license = "MIT"
+include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "sources"]
+
+# Sources are CMakeLists.txt:92-108; the platform directories follow its WIN32 split.
+# Built as upstream defaults: the tuning macros its CMake options set (logging,
+# queue size, worker count, select timeout; CMakeLists.txt:137-155) stay unset.
+# Limitation: thread_pool::stop(), which ~io_service also runs, sets its stop
+# flag without the task mutex, so a worker about to wait can miss the wake-up
+# and hang stop() (measured by looping thread_pool construction and
+# destruction on macOS: a hang within 3000 iterations in 2 of 2 runs).
+[target.tacopie]
+type = "library"
+links = "tacopie"
+sources = [
+  "sources/network/io_service.cpp",
+  "sources/network/tcp_client.cpp",
+  "sources/network/tcp_server.cpp",
+  "sources/network/common/tcp_socket.cpp",
+  "sources/utils/error.cpp",
+  "sources/utils/logger.cpp",
+  "sources/utils/thread_pool.cpp",
+]
+include-dirs = ["includes"]
+# README.md:9 states C++11 as the only requirement; the build itself uses c++14
+# because cl has no c++11 flag.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+[target.'cfg(family = "unix")'.sources]
+tacopie = [
+  "sources/network/unix/unix_self_pipe.cpp",
+  "sources/network/unix/unix_tcp_socket.cpp",
+]
+
+[target.'cfg(os = "windows")'.sources]
+tacopie = [
+  "sources/network/windows/windows_self_pipe.cpp",
+  "sources/network/windows/windows_tcp_socket.cpp",
+]
+
+# CMakeLists.txt:131-135 links pthread, or ws2_32 on Windows.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
+
+# CMakeLists.txt:47-73, directory-scoped there, so not exported.
+[target.'cfg(os = "windows")'.profile]
+defines = ["UNICODE", "_UNICODE", "WIN32_LEAN_AND_MEAN"]
+link-libs = ["ws2_32"]
