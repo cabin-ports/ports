@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/nemequ/munit/archive/fbbdf1467eb0d04a6ee465def2e529e4c87f2118.tar.gz"
+checksum = "sha256:d0c8bf80b9804d4df5301bd428702352fe7e14f84f22027c3a2c084a0d9f69a7"
+format = "tar.gz"
+strip-prefix = "munit-fbbdf1467eb0d04a6ee465def2e529e4c87f2118"
+# Patch 0001 makes MUNIT_ARRAY_PARAM empty where __STDC_NO_VLA__ is defined: cl
+# at /std:c11 rejects the variable-length array parameters it expands to
+# (measured: check-windows, "munit.h(401): error C2057").
+# MIT License notice of munit.h, whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2013-2017 Evan Nemerson <evan@nemerson.com>
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-no-vla-array-params-for-msvc.patch"]
+
+[package]
+name = "cabin-ports/munit"
+version = "0.4.1"
+license = "MIT AND CC0-1.0"
+include = ["COPYING", "munit.c", "munit.h", "patches"]
+
+# 0.4.1 is MUNIT_CURRENT_VERSION (munit.h:34) at the master commit above;
+# upstream's only tag, v0.2.0, is older, and meson.build's version is stale.
+# CC0-1.0 covers the portable-snippets clock in munit.c (waiver at lines 300-308, code to line 750).
+# Not ported: example.c.
+[target.munit]
+type = "library"
+sources = ["munit.c"]
+include-dirs = ["."]
+# Upstream builds with -std=c99 (Makefile:5, meson.build:6); munit.c sets its
+# own POSIX feature macros.  C11 is the oldest Cabin can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "munit"
