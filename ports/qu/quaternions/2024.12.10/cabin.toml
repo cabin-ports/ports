@@ -28,7 +28,6 @@ strip-prefix = "quaternions-a5ef2e58b05b9b314aa21ff5b2791cd86bf241a7"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-functional.patch"]
 
 [package]
 name = "cabin-ports/quaternions"
@@ -37,7 +36,7 @@ version = "2024.12.10"
 # include/quaternion.h's hash<T> reproduces fast-hash's fasthash64 (MIT, Zilong
 # Tan); its copyright significance is uncertain.
 license = "MIT"
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "README.md", "include"]
 
 # C++11 is upstream's floor (README.md).
 # quaternion_io.h defines two static data members out of line, so including it

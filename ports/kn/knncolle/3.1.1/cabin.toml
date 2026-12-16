@@ -33,7 +33,6 @@ strip-prefix = "knncolle-3.1.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-algorithm.patch"]
 
 # Named after vcpkg's port; upstream's CMake package is knncolle_knncolle
 # (CMakeLists.txt:54-69).  Vptree.hpp:159 adapts Steve Hanov's VP-tree
@@ -45,7 +44,7 @@ patches = ["patches/0001-include-algorithm.patch"]
 name = "cabin-ports/knncolle"
 version = "3.1.1"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 # The headers include "sanisizer/sanisizer.hpp" and "subpar/subpar.hpp"
 # (find_nearest_neighbors.hpp:10-13), and upstream's target links

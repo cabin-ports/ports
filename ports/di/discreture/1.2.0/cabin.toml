@@ -28,13 +28,12 @@ strip-prefix = "discreture-1.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-cstdint.patch"]
 
 [package]
 name = "cabin-ports/discreture"
 version = "1.2.0"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 [dependencies]
 "cabin-ports/boost-container" = "=1.92.0"

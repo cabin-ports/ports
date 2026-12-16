@@ -30,7 +30,6 @@ strip-prefix = "rtmpdump-6f6bb1353fc84f4cc37138baa99f586750028a01"
 # the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
 # Boston, MA  02110-1301, USA.
 # http://www.gnu.org/copyleft/lgpl.html
-patches = ["patches/0001-keep-ucrt-snprintf.patch"]
 
 [package]
 name = "cabin-ports/librtmp"
@@ -53,7 +52,6 @@ include = [
   "librtmp/rtmp.c",
   "librtmp/rtmp.h",
   "librtmp/rtmp_sys.h",
-  "patches",
 ]
 
 [dependencies]

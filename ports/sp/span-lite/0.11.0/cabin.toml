@@ -43,16 +43,12 @@ strip-prefix = "span-lite-0.11.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = [
-  "patches/0001-include-exception.patch",
-  "patches/0002-include-stddef-h.patch",
-]
 
 [package]
 name = "cabin-ports/span-lite"
 version = "0.11.0"
 license = "BSL-1.0"
-include = ["LICENSE.txt", "include", "patches"]
+include = ["LICENSE.txt", "include"]
 
 # Header-only, as upstream's CMake interface target nonstd::span-lite:
 # include/ is the include root, so consumers write

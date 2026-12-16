@@ -6,7 +6,6 @@ strip-prefix = "Delegates-cpp_0.3.7"
 # MulticastDelegate's -= calls std::find without <algorithm>, which GCC 16's
 # libstdc++ rejects at C++17 ("no matching function for call to 'find(...)'";
 # measured).
-patches = ["patches/0001-include-algorithm.patch"]
 
 # ConanCenter's platform.delegates; Cabin names reject '.'.
 [package]
@@ -23,7 +22,6 @@ include = [
   "cpp/Platform.Delegates/Platform.Delegates.h",
   "cpp/Platform.Delegates/Platform.Delegates.Delegate.h",
   "cpp/Platform.Delegates/Platform.Delegates.MulticastDelegate.h",
-  "patches",
 ]
 
 # Consumers include <Platform.Delegates.h> (namespace Platform::Delegates).

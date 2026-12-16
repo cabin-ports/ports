@@ -33,7 +33,6 @@ strip-prefix = "subpar-0.5.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-exception.patch"]
 
 # Named after vcpkg's port and upstream's CMake package, ltla_subpar
 # (CMakeLists.txt:52-67).
@@ -41,7 +40,7 @@ patches = ["patches/0001-include-exception.patch"]
 name = "cabin-ports/ltla-subpar"
 version = "0.5.0"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 # subpar's headers include "sanisizer/sanisizer.hpp" (range.hpp:13), and
 # upstream's target links ltla::sanisizer (CMakeLists.txt:19-27) at

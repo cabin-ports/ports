@@ -19,7 +19,6 @@ strip-prefix = "chef-fun-1.0.2"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-patches = ["patches/0001-include-vector.patch"]
 
 [package]
 name = "cabin-ports/chef-fun"
@@ -32,7 +31,6 @@ include = [
   "LICENSE",
   "README.md",
   "include",
-  "patches",
 ]
 
 # Built without exceptions, Option.hh includes <ChefDebug/assert.hh>, which

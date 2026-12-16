@@ -39,10 +39,6 @@ strip-prefix = "cppcodec-0.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 # IN THE SOFTWARE.
-patches = [
-  "patches/0001-parenthesize-numeric-limits-max-and-min.patch",
-  "patches/0002-call-padder-from-encode.patch",
-]
 
 [package]
 name = "cabin-ports/cppcodec"
@@ -60,7 +56,7 @@ version = "0.2.0"
 # the standard index-sequence idiom, pointing to a Stack Overflow question
 # and a blog post.
 license = "MIT"
-include = ["LICENSE", "cppcodec", "patches"]
+include = ["LICENSE", "cppcodec"]
 
 # Header-only, as upstream installs it: the cppcodec/ headers under the
 # include root (CMakeLists.txt:33-62, 73-76), so consumers write

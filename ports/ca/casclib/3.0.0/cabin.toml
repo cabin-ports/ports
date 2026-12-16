@@ -27,7 +27,6 @@ strip-prefix = "CascLib-3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-assert-h-for-c-consumers.patch"]
 
 # The two headers upstream installs (CMakeLists.txt:179); src/ also holds the
 # private headers.
@@ -57,7 +56,6 @@ include = [
   "debian/copyright",
   "include",
   "README.md",
-  "patches",
   "src/CascCommon.h",
   "src/CascDecompress.cpp",
   "src/CascDecrypt.cpp",

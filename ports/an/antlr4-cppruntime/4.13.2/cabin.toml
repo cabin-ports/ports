@@ -37,7 +37,6 @@ strip-prefix = "antlr4-4.13.2"
 # LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-include-chrono-in-profiling-atn-simulator.patch"]
 
 [package]
 name = "cabin-ports/antlr4-cppruntime"
@@ -45,7 +44,7 @@ version = "4.13.2"
 # LICENSE.txt is BSD-3-Clause; runtime/Cpp/runtime/src/support/Utf8.cpp:12-16
 # says it is based off Google's cel-cpp internal/utf8.cc, which is Apache-2.0.
 license = "BSD-3-Clause AND Apache-2.0"
-include = ["LICENSE.txt", "patches", "runtime/Cpp/runtime/src"]
+include = ["LICENSE.txt", "runtime/Cpp/runtime/src"]
 # Upstream's minimum is C++17 (runtime/Cpp/README.md:38).
 cxx-standard = "c++17"
 interface-cxx-standard = "c++17"

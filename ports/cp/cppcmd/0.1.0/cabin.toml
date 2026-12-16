@@ -28,16 +28,12 @@ strip-prefix = "cppcmd-0.1.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = [
-  "patches/0001-include-limits.patch",
-  "patches/0002-include-cstdint.patch",
-]
 
 [package]
 name = "cabin-ports/cppcmd"
 version = "0.1.0"
 license = "MIT"
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "README.md", "include"]
 
 # Consumers include <cppcmd/CommandInterpreter.hpp>.
 # Include cppcmd from one translation unit per program: Parser.hpp defines

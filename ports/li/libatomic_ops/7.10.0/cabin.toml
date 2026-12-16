@@ -31,7 +31,6 @@ strip-prefix = "libatomic_ops-7.10.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-keep-msvc-off-gnu-alignof-in-assertions.patch"]
 
 [package]
 name = "cabin-ports/libatomic_ops"
@@ -41,7 +40,7 @@ version = "7.10.0"
 # (Boehm-GC); the gpl library's atomic_ops_stack.c and atomic_ops_malloc.c
 # are under the GPL version 2 or later, which COPYING carries.
 license = "MIT AND Boehm-GC AND GPL-2.0-or-later"
-include = ["COPYING", "LICENSE", "patches", "src"]
+include = ["COPYING", "LICENSE", "src"]
 
 # The two static libraries upstream's CMake build makes by default
 # (CMakeLists.txt:145-187, enable_gpl being ON): atomic_ops, the MIT core,

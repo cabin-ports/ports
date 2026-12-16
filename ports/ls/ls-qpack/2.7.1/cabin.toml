@@ -32,7 +32,6 @@ strip-prefix = "ls-qpack-2.7.1"
 # SOFTWARE.
 patches = [
   "patches/0001-include-wincompat-queue-h-on-windows.patch",
-  "patches/0002-include-sys-types-h-for-ssize-t.patch",
 ]
 
 [package]

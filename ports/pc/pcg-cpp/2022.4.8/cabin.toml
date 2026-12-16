@@ -30,13 +30,12 @@ strip-prefix = "pcg-cpp-428802d1a5634f96bcd0705fab379ff0113bcf13"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-set-stream-literal-for-emulated-128-bit.patch"]
 
 [package]
 name = "cabin-ports/pcg-cpp"
 version = "2022.4.8"
 license = "Apache-2.0 OR MIT"
-include = ["LICENSE-APACHE.txt", "LICENSE-MIT.txt", "LICENSE.spdx", "README.md", "include", "patches"]
+include = ["LICENSE-APACHE.txt", "LICENSE-MIT.txt", "LICENSE.spdx", "README.md", "include"]
 
 # Header-only; consumers include <pcg_random.hpp> from the flat include/.
 # C++11 is upstream's floor.

@@ -18,7 +18,6 @@ strip-prefix = "jbig2dec-0.20"
 # Refer to licensing information at http://www.artifex.com or contact
 # Artifex Software, Inc.,  39 Mesa Street, Suite 108A, San Francisco,
 # CA 94129, USA, for further information.
-patches = ["patches/0001-include-stddef-stdint-in-jbig2-h.patch"]
 
 # jbig2.h is the one header upstream installs (Makefile.am:9).  The patch makes
 # the installed copy self-contained: it uses size_t and uint32_t but includes
@@ -34,7 +33,6 @@ name = "cabin-ports/jbig2dec"
 version = "0.20.0"
 license = "AGPL-3.0-or-later"
 include = [
-  "patches",
   "LICENSE",
   "COPYING",
   "include",

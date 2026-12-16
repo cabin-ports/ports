@@ -35,7 +35,6 @@ strip-prefix = "umock-c-504193e65d1c2f6eb50c15357167600a296df7ff"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE
-patches = ["patches/0001-select-register-macro-by-msvc-preprocessor-mode.patch"]
 
 [package]
 name = "cabin-ports/umock-c"
@@ -47,7 +46,7 @@ license = "MIT"
 # without stdint.h or stdbool.h (:150-155) and does not install; no target
 # here uses them.  Not ported: the tests, devdoc/ and the CMake package
 # files.
-include = ["LICENSE", "inc", "patches", "src"]
+include = ["LICENSE", "inc", "src"]
 # The sources are C99; C11 is the oldest C standard Cabin can request from
 # MSVC.
 c-standard = "c11"

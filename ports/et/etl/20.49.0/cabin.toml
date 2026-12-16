@@ -29,7 +29,6 @@ strip-prefix = "etl-20.49.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-skip-char16-typedefs-under-libcxx-cxx03.patch"]
 
 [package]
 name = "cabin-ports/etl"
@@ -38,7 +37,7 @@ version = "20.49.0"
 license = "MIT AND CC-BY-SA-3.0"
 # Not ported: the tests, examples, docs, scripts, and the Arduino, Zephyr,
 # CMake, Meson and Bazel packaging.
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "README.md", "include"]
 
 # Like the vcpkg and Conan recipes, the port ships no etl_profile.h and
 # exports no defines: without a profile, platform.h detects the compiler and

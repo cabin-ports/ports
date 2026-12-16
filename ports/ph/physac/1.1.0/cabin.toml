@@ -22,7 +22,6 @@ strip-prefix = "Physac-1.1"
 #   as being the original software.
 #
 #   3. This notice may not be removed or altered from any source distribution.
-patches = ["patches/0001-define-posix-c-source-early.patch"]
 
 [package]
 name = "cabin-ports/physac"
@@ -31,7 +30,7 @@ version = "1.1.0"
 # The 1.1 tag has no LICENSE file; the zlib/libpng terms are the header
 # comment of src/physac.h (lines 61-77).
 license = "Zlib"
-include = ["patches", "src"]
+include = ["src"]
 
 # Upstream compiles with -std=c99 (src/physac.h, line 46).
 # Measured limitations: with PHYSAC_STANDALONE on macOS (clang, SDK 27.2,

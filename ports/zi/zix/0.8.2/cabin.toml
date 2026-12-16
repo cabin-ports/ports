@@ -18,12 +18,6 @@ strip-prefix = "zix-0.8.2"
 # LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 # OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 # PERFORMANCE OF THIS SOFTWARE.
-patches = [
-  # Cabin compiles C as C11, so ZIX_STATIC_STRING expands to a compound
-  # literal, which MSVC rejects as a static initializer (C2099).  Upstream's
-  # Meson build requests C99, under which the macro takes its brace form.
-  "patches/0001-initialize-the-static-dot-view-without-a-compound-literal.patch",
-]
 
 [package]
 name = "cabin-ports/zix"
@@ -33,7 +27,7 @@ license = "ISC"
 # LICENSES/ also holds the other texts REUSE cites.  src/digest.c's hashes
 # are upstream's rewrites of FastHash64 (MIT) and MurmurHash3 (public
 # domain), as its comments say, so they add no term.
-include = ["COPYING", "LICENSES", "include", "patches", "src"]
+include = ["COPYING", "LICENSES", "include", "src"]
 # Upstream builds C99; C11 is the oldest standard Cabin can request from
 # MSVC.
 c-standard = "c11"

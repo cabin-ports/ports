@@ -25,7 +25,6 @@ strip-prefix = "sole-1.0.4"
 # 2. Altered source versions must be plainly marked as such, and must not be
 # misrepresented as being the original software.
 # 3. This notice may not be removed or altered from any source distribution.
-patches = ["patches/0001-use-thread-local-on-clang.patch"]
 
 [package]
 name = "cabin-ports/sole"
@@ -37,7 +36,7 @@ version = "1.0.4"
 # credits Bouianov's Stack Overflow answer; its copyright significance is
 # uncertain.
 license = "Zlib AND BSL-1.0 AND MIT"
-include = ["LICENSE", "README.md", "patches", "sole.fwd.hpp", "sole.hpp"]
+include = ["LICENSE", "README.md", "sole.fwd.hpp", "sole.hpp"]
 
 # C++11 is stated in sole.hpp:1 and README.md.
 [target.sole]

@@ -35,7 +35,6 @@ strip-prefix = "libudfread-1.2.0"
 # <http://www.gnu.org/licenses/>.
 patches = [
   "patches/0001-fill-in-udfread-version-h.patch",
-  "patches/0002-define-ssize-t-on-msvc.patch",
 ]
 
 [[package.upstream.copy]]

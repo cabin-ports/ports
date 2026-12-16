@@ -34,14 +34,13 @@ strip-prefix = "vectorial-3a00e8c00d017cb49b12eeffd7464246d172ea97"
 # WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-define-include-guards.patch"]
 
 [package]
 name = "cabin-ports/vectorial"
 # Upstream has no tags; this is the date of commit 3a00e8c0.
 version = "2019.6.28"
 license = "BSD-2-Clause"
-include = ["LICENSE", "README", "include", "patches"]
+include = ["LICENSE", "README", "include"]
 
 # On NEON targets simd4f_neon.h is C++-only (:112, :215), so C consumers there
 # define VECTORIAL_FORCED with VECTORIAL_GNU or VECTORIAL_SCALAR (measured).

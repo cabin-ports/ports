@@ -28,13 +28,12 @@ strip-prefix = "ruapu-0.1.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches =["patches/0001-use-__asm__-for-strict-c-standards.patch"]
 
 [package]
 name = "cabin-ports/ruapu"
 version = "0.1.0"
 license = "MIT"
-include = ["LICENSE", "patches", "ruapu.h"]
+include = ["LICENSE", "ruapu.h"]
 
 # Define RUAPU_IMPLEMENTATION before including ruapu.h in exactly one source
 # file (README.md).  Upstream states no C standard; C99 is measured.

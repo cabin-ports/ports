@@ -26,13 +26,12 @@ strip-prefix = "kitten-0.1.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-iterator.patch"]
 
 [package]
 name = "cabin-ports/kitten"
 version = "0.1.0"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 # C++17 as upstream's CMakeLists.txt (cxx_std_17) states.
 [target.kitten]

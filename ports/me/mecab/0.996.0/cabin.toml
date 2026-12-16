@@ -50,12 +50,6 @@ strip-prefix = "mecab-3a07c4eefaffb4e7a0690a7f4e5e0263d3ddb8a3"
 # INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
 # TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = [
-  "patches/0001-define-wpath-force-for-msvc.patch",
-  "patches/0002-include-functional-for-binary-function.patch",
-  "patches/0003-declare-the-static-library-api-on-windows.patch",
-  "patches/0004-keep-errors-without-dllmain-in-a-static-build.patch",
-]
 
 # Only the public header goes on consumers' include path; mecab/src/ also
 # holds private headers.
@@ -79,7 +73,6 @@ include = [
   "mecab/GPL",
   "mecab/LGPL",
   "mecab/src",
-  "patches",
 ]
 # Upstream states no standard; its sources use `register`, which C++17
 # removed (measured).

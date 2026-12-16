@@ -27,14 +27,13 @@ strip-prefix = "lazycsv-6c36a9d66be1e652b0c06d4e34fb053b93caf0ff"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-system-error.patch"]
 
 # Upstream has no tags; 1.2.0 is the VERSION its CMakeLists.txt declares at this commit.
 [package]
 name = "cabin-ports/lazycsv"
 version = "1.2.0"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 # C++17 is stated in README.md:7 and CMakeLists.txt:8.
 [target.lazycsv]

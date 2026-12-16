@@ -29,14 +29,13 @@ strip-prefix = "morton-nd-4.0.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-cstdint.patch"]
 
 [package]
 name = "cabin-ports/morton-nd"
 version = "4.0.0"
 license = "MIT"
 # Not ported: the tests, docs and packaging.
-include = ["LICENSE", "NOTICE", "README.md", "include", "patches"]
+include = ["LICENSE", "NOTICE", "README.md", "include"]
 
 [target.morton-nd]
 type = "header-only"

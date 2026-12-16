@@ -26,7 +26,6 @@ strip-prefix = "Rea-064d99897c9dcc547dc38853dcd917ba04a34ef4"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-limits.patch"]
 
 [package]
 name = "cabin-ports/im95able-rea"
@@ -34,7 +33,7 @@ version = "2019.2.24"
 # Upstream has no tags or version: the version is the date of the pinned commit
 # (064d9989, committer date 2019-02-24 UTC).
 license = "MIT"
-include = ["LICENSE", "Rea/rea.h", "patches"]
+include = ["LICENSE", "Rea/rea.h"]
 
 # README.md:2 states C++11, but the header needs C++17 (measured): -std=c++11
 # rejects the constexpr void function at rea.h:911, and under -std=c++14 the

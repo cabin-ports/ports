@@ -10,7 +10,6 @@ strip-prefix = "tl-1.0.0"
 # class... template, which clang rejects at C++14 to C++20 (measured:
 # "template argument for template type parameter must be a type"; GCC 16
 # accepts it); it takes `class... Us` now.
-patches = ["patches/0001-fix-typelist.patch"]
 
 [package]
 name = "cabin-ports/tl"
@@ -30,7 +29,6 @@ include = [
   "include/tl/tl.hpp",
   "include/tl/type_traits.hpp",
   "include/tl/typelist.hpp",
-  "patches",
 ]
 
 # C++14 is the standard upstream's CMakeLists.txt sets (CMAKE_CXX_STANDARD 14).

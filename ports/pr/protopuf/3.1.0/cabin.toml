@@ -21,13 +21,12 @@ strip-prefix = "protopuf-3.1.0"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-patches = ["patches/0001-include-string-in-array-h.patch"]
 
 [package]
 name = "cabin-ports/protopuf"
 version = "3.1.0"
 license = "Apache-2.0"
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "README.md", "include"]
 
 # C++20 is upstream's floor (README.md:14).
 [target.protopuf]

@@ -28,13 +28,12 @@ strip-prefix = "cpp-async-1.2.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-exception-in-task-canceled.patch"]
 
 [package]
 name = "cabin-ports/cpp-async"
 version = "1.2.0"
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 # C++20 is upstream's stated floor (README.md).  Limitation of upstream 1.2.0:
 # a task<T> coroutine that is awaited by another coroutine and completes after

@@ -43,13 +43,12 @@ strip-prefix = "status-value-lite-1.1.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-add-missing-includes.patch"]
 
 [package]
 name = "cabin-ports/status-value-lite"
 version = "1.1.0"
 license = "BSL-1.0"
-include = ["LICENSE.txt", "include", "patches"]
+include = ["LICENSE.txt", "include"]
 
 # Header-only, as upstream's CMake interface target (CMakeLists.txt:64-74),
 # which installs include/ (:116-119).  The header takes the standard from

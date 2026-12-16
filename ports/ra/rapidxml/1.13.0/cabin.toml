@@ -33,7 +33,6 @@ strip-prefix = "rapidxml-1.13"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 # IN THE SOFTWARE.
-patches = ["patches/0001-declare-print-functions-before-print-node.patch"]
 
 # Upstream calls this release 1.13.
 [package]
@@ -44,7 +43,6 @@ license = "BSL-1.0 OR MIT"
 # the user's choice.  Left out: manual.html, the documentation.
 include = [
   "license.txt",
-  "patches",
   "rapidxml.hpp",
   "rapidxml_iterators.hpp",
   "rapidxml_print.hpp",

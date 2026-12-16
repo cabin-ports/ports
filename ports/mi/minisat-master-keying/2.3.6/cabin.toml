@@ -24,13 +24,12 @@ strip-prefix = "minisat-2.3.6"
 # NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 # DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 # OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-include-limits.patch"]
 
 [package]
 name = "cabin-ports/minisat-master-keying"
 version = "2.3.6"
 license = "MIT"
-include = ["LICENSE", "README.md", "minisat", "patches"]
+include = ["LICENSE", "README.md", "minisat"]
 
 # master-keying's fork of MiniSat 2.2 (not niklasso/minisat).  It defines the
 # same Minisat namespace and symbols as cabin-ports/minisat, so one program

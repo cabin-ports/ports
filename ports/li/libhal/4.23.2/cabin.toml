@@ -24,13 +24,12 @@ strip-prefix = "libhal-4.23.2"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-patches = ["patches/0001-default-operator-eq-for-msvc.patch"]
 
 [package]
 name = "cabin-ports/libhal"
 version = "4.23.2"
 license = "Apache-2.0 AND BSL-1.0"
-include = ["LICENSE", "MODIFICATIONS", "patches", "v4/include"]
+include = ["LICENSE", "MODIFICATIONS", "v4/include"]
 
 [dependencies]
 "cabin-ports/tl-function-ref" = "=1.0.0"

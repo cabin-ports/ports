@@ -8,7 +8,6 @@ strip-prefix = "jpeg-compressor-92cb85398975de03581a57a2e61a9d4f54b37703"
 # Patch 0001 removes jpge.cpp's #include <malloc.h>, which the macOS SDK lacks
 # (measured on macOS arm64: "'malloc.h' file not found"); malloc comes from
 # <stdlib.h>.
-patches = ["patches/0001-remove-malloc-h.patch"]
 
 [package]
 name = "cabin-ports/jpeg-compressor"
@@ -21,7 +20,7 @@ version = "2026.11.8"
 license = "(LicenseRef-PublicDomain OR Apache-2.0) AND IJG AND LicenseRef-Intel-IDCT-2009"
 # Not ported: the jpge example program (tga2jpg.cpp, timer.*) and its
 # stb_image headers, the CMake and Visual Studio files.
-include = ["README.md", "jpge.cpp", "jpge.h", "jpgd.cpp", "jpgd.h", "jpgd_idct.h", "patches"]
+include = ["README.md", "jpge.cpp", "jpge.h", "jpgd.cpp", "jpgd.h", "jpgd_idct.h"]
 
 # Upstream's CMake builds only the jpge example program from these sources
 # (CMakeLists.txt:51-61), so the library name is the package's.  Its

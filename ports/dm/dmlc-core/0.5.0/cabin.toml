@@ -16,7 +16,6 @@ strip-prefix = "dmlc-core-0.5"
 # Copyright (c) 2015 by Contributors
 #
 # The files have no license notice of their own and are under LICENSE's Apache License 2.0.
-patches = ["patches/0001-include-missing-standard-headers.patch"]
 
 [package]
 name = "cabin-ports/dmlc-core"
@@ -28,7 +27,7 @@ version = "0.5.0"
 # include/dmlc/concurrentqueue.h:3384 credits a preshing.com post for the
 # implicit-producer hash lookup; its copyright significance is uncertain.
 license = "Apache-2.0 AND BSD-2-Clause AND Zlib"
-include = ["LICENSE", "include", "patches", "src"]
+include = ["LICENSE", "include", "src"]
 
 # libdmlc.a as upstream's Makefile builds it by default (Makefile:36,
 # make/config.mk:31-40): no OpenMP (on by default in CMake,

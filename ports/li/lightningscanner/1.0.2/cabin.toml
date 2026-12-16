@@ -30,14 +30,13 @@ strip-prefix = "LightningScanner-1.0.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-backport-aarch64-guards.patch"]
 
 # The v1.0.2 tag is the version; its CMakeLists.txt:6 still says 1.0.1.
 [package]
 name = "cabin-ports/lightningscanner"
 version = "1.0.2"
 license = "MIT"
-include = ["LICENSE", "include", "patches", "src"]
+include = ["LICENSE", "include", "src"]
 
 # Not ported: the bench, docs and tests subdirectories (CMake options, off by
 # default).

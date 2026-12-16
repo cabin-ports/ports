@@ -27,7 +27,6 @@ strip-prefix = "manif-0.0.5"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-cassert-for-ndebug.patch"]
 
 [package]
 name = "cabin-ports/manif"
@@ -35,7 +34,7 @@ version = "0.0.5"
 # include/manif/constants.h:32 credits https://stackoverflow.com/a/34134071 for
 # csqrt; its copyright significance is uncertain.
 license = "MIT"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 [dependencies]
 "cabin-ports/eigen3" = "=5.0.1"

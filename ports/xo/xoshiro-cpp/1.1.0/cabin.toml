@@ -27,7 +27,6 @@ strip-prefix = "Xoshiro-cpp-1.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-qualify-size_t.patch"]
 
 # The tag is v1.1; the version appends the missing patch component.
 [package]
@@ -37,7 +36,7 @@ version = "1.1.0"
 # Blackman and Vigna's reference code (prng.di.unimi.it, named in each generator's
 # comment), which is public domain under that permission text.
 license = "MIT AND 0BSD"
-include = ["LICENSE", "README.md", "XoshiroCpp.hpp", "patches"]
+include = ["LICENSE", "README.md", "XoshiroCpp.hpp"]
 
 [target.xoshiro-cpp]
 type = "header-only"

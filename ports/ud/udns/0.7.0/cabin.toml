@@ -8,7 +8,6 @@ checksum = "sha256:69df35dc42b6d11710ce1abdf4a0e1613feba8fca009f9c9a93d1716926cc
 format = "tar.gz"
 strip-prefix = "udns-0.7"
 # inet_XtoX.c hardcodes AF_INET6 as 10, which is 23 in winsock2.h.
-patches = ["patches/0001-windows-af-inet6.patch"]
 
 [package]
 name = "cabin-ports/udns"
@@ -18,7 +17,6 @@ license = "LGPL-2.1-or-later AND LicenseRef-PublicDomain"
 include = [
   "COPYING.LGPL",
   "inet_XtoX.c",
-  "patches",
   "udns.h",
   "udns_XtoX.c",
   "udns_bl.c",

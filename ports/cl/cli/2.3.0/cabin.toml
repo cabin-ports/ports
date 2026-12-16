@@ -35,13 +35,12 @@ strip-prefix = "cli-2.3.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-define-cli-destructor-after-menu-is-complete.patch"]
 
 [package]
 name = "cabin-ports/cli"
 version = "2.3.0"
 license = "BSL-1.0"
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "include"]
 
 [dependencies]
 "cabin-ports/asio" = "=1.38.2"

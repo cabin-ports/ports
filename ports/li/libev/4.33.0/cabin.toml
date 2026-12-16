@@ -11,7 +11,6 @@ strip-prefix = "libev-4.33"
 # (target below).
 patches = [
   "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
-  "patches/0002-compile-event-c-with-winsock-on-msvc.patch",
 ]
 
 [package]

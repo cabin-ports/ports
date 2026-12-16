@@ -24,7 +24,6 @@ strip-prefix = "hash-library-hash_library_v8"
 #   2. Altered source versions must be plainly marked as such, and must not
 #      be misrepresented as being the original software.
 #   3. This notice may not be removed or altered from any source distribution.
-patches = ["patches/0001-skip-endian-h-on-macos.patch"]
 
 # Upstream tags hash_library_v1 to v8 and states no X.Y.Z; v8 maps to 8.0.0.
 [package]
@@ -33,7 +32,6 @@ version = "8.0.0"
 license = "Zlib"
 include = [
   "LICENSE",
-  "patches",
   "crc32.cpp",
   "crc32.h",
   "hash.h",

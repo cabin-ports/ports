@@ -29,10 +29,6 @@ strip-prefix = "minisat-releases-2.2.0"
 # NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 # DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 # OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-patches = [
-  "patches/0001-declare-the-mkLit-default-on-its-definition.patch",
-  "patches/0002-space-before-PRIi64.patch",
-]
 
 [package]
 name = "cabin-ports/minisat"
@@ -46,7 +42,6 @@ include = [
   "core/Solver.h",
   "core/SolverTypes.h",
   "mtl",
-  "patches",
   "simp/SimpSolver.cc",
   "simp/SimpSolver.h",
   "utils",

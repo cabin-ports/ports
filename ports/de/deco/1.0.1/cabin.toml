@@ -8,13 +8,12 @@ strip-prefix = "Deco-1.0.1"
 # include/deco/Deco.h, whose lines 0001 carries, is under LICENSE.txt's Apache License 2.0 and has
 # no notice of its own.  LICENSE.txt:
 # Copyright (c) 2017-2022 Yehonatan Ballas
-patches = ["patches/0001-include-cstdint.patch"]
 
 [package]
 name = "cabin-ports/deco"
 version = "1.0.1"
 license = "Apache-2.0 WITH LLVM-exception"
-include = ["LICENSE.txt", "README.md", "include", "patches"]
+include = ["LICENSE.txt", "README.md", "include"]
 
 [dependencies]
 "cabin-ports/boost-spirit" = "=1.92.0"

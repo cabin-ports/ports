@@ -37,7 +37,6 @@ strip-prefix = "safe_numerics-boost-1.92.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-include-exception.patch"]
 
 [package]
 name = "cabin-ports/boost-safe-numerics"
@@ -62,7 +61,6 @@ include = [
   "include",
   "index.html",
   "meta",
-  "patches",
   "test",
 ]
 

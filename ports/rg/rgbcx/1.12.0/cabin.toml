@@ -7,7 +7,6 @@ strip-prefix = "bc7enc-f66c2e489b07138f2673a2fb3d27c1aa1d565c48"
 # Build-only patch: rgbcx.h uses memset, memcpy, fabs and fabsf without
 # including their headers (measured: check-linux, "'memset' was not declared in
 # this scope").
-patches = ["patches/0001-include-string-and-math-headers.patch"]
 
 [package]
 name = "cabin-ports/rgbcx"
@@ -15,7 +14,7 @@ name = "cabin-ports/rgbcx"
 # repository's last commit (f66c2e48).
 version = "1.12.0"
 license = "MIT OR Unlicense"
-include = ["LICENSE", "patches", "rgbcx.h", "rgbcx_table4.h"]
+include = ["LICENSE", "rgbcx.h", "rgbcx_table4.h"]
 
 # Exactly one consumer translation unit defines RGBCX_IMPLEMENTATION before
 # including rgbcx.h.  Upstream states no standard; c++11 is the measured

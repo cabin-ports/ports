@@ -25,14 +25,13 @@ strip-prefix = "generic_serialization-1.0.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-utility.patch"]
 
 # ConanCenter's name; the owner prefix keeps it off the generic name.
 [package]
 name = "cabin-ports/enhex-generic_serialization"
 version = "1.0.0"
 license = "MIT"
-include = ["LICENSE.txt", "README.md", "include", "patches"]
+include = ["LICENSE.txt", "README.md", "include"]
 
 # C++17 is upstream's floor (test_package/CMakeLists.txt:7).  README.md:4
 # spells the header gs/Binary.h; the shipped file is gs/binary.h.
