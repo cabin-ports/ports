@@ -34,7 +34,7 @@ license = "BSD-3-Clause AND BSD-2-Clause"
 # BSD-3-Clause (COPYING).
 include = ["COPYING", "celt", "include", "public", "silk", "src"]
 
-# libopus as upstream's CMake build compiles it by default: the
+# libopus as upstream's builds compile it by default: the
 # floating-point codec with the float API, without custom modes or the
 # optional DNN features (deep PLC, DRED, OSCE), so dnn/ is not packaged.
 # Not ported: the opus_demo, opus_compare and test programs.
@@ -291,3 +291,14 @@ defines = [
   "OPUS_ARM_PRESUME_NEON",
   "OPUS_ARM_PRESUME_NEON_INTR",
 ]
+
+# configure, the build upstream documents for its release tarball, also
+# defines FLOAT_APPROX (its fast float approximations) on these
+# architectures and, on AArch64, OPUS_ARM_PRESUME_AARCH64_NEON_INTR (SILK's
+# saturating 32-bit add and subtract in NEON); CMake, the build it
+# documents for Windows, defines neither.
+[target.'cfg(all(family = "unix", any(arch = "x86", arch = "x86_64", arch = "arm", arch = "aarch64")))'.profile]
+defines = ["FLOAT_APPROX"]
+
+[target.'cfg(all(family = "unix", arch = "aarch64"))'.profile]
+defines = ["OPUS_ARM_PRESUME_AARCH64_NEON_INTR"]
