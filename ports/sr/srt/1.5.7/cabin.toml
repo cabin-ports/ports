@@ -4,18 +4,9 @@ checksum = "sha256:017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d
 format = "tar.gz"
 strip-prefix = "srt-1.5.7"
 # The copy steps lay out the headers upstream installs in include/srt and
-# include/srt/win (CMakeLists.txt:1310-1312), and patch 0001 fills in
-# version.h as configure_file writes it from srtcore/version.h.in (:1100)
-# outside AppVeyor and TeamCity.
-# MPL-2.0 notice of srtcore/version.h.in, whose lines 0001 carries (the License's sections 3.1 and
-# 3.4, that copies keep it):
-# SRT - Secure, Reliable, Transport
-# Copyright (c) 2018 Haivision Systems Inc.
-#
-# This Source Code Form is subject to the terms of the Mozilla Public
-# License, v. 2.0. If a copy of the MPL was not distributed with this
-# file, You can obtain one at http://mozilla.org/MPL/2.0/.
-patches = ["patches/0001-fill-in-version-h.patch"]
+# include/srt/win (CMakeLists.txt:1310-1312), and the version.h step fills in
+# srtcore/version.h.in as configure_file writes it outside AppVeyor and
+# TeamCity (:11, :25, :1089-1100).
 
 [[package.upstream.copy]]
 from = "srtcore/srt.h"
@@ -40,6 +31,7 @@ to = "include/srt/udt.h"
 [[package.upstream.copy]]
 from = "srtcore/version.h.in"
 to = "include/srt/version.h"
+fill = { SRT_VERSION_MAJOR = "1", SRT_VERSION_MINOR = "5", SRT_VERSION_PATCH = "7", SRT_VERSION_BUILD = false, SRT_VERSION = "1.5.7" }
 
 [[package.upstream.copy]]
 from = "common/win/syslog_defs.h"
@@ -65,7 +57,6 @@ include = [
   "common",
   "haicrypt",
   "include",
-  "patches",
   "srtcore",
 ]
 # Upstream compiles the library as C++11 when ENABLE_STDCXX_SYNC is on
