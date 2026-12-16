@@ -46,18 +46,18 @@ include = [
   "squish.cpp",
 ]
 
-# The static library libsquish.a the GNU Makefile builds and installs by
-# default (Makefile:6, :16, :25): its nine sources with OpenMP, SSE2 and
-# AltiVec off (config:4-13), the portable scalar code path config.h
-# selects by default.  vcpkg's and ConanCenter's default options also turn
-# SSE2 and OpenMP off.  Not ported: the OpenMP parallelism that is 1.15's
-# change (ChangeLog.txt:1-3), which runs the CompressImage and
+# The static library libsquish.a that CMake, the build README.txt:11
+# prefers, builds by default (CMakeLists.txt:21, :76), as the GNU Makefile
+# does (Makefile:6, :16, :25): its nine sources with AltiVec off, and SSE2
+# where CMake turns it on (below).  vcpkg's and ConanCenter's default
+# options turn OpenMP off.  Not ported: the OpenMP parallelism that is
+# 1.15's change (ChangeLog.txt:1-3), which runs the CompressImage and
 # DecompressImage row loops in parallel without changing their output and
 # which CMake's BUILD_SQUISH_WITH_OPENMP default (when OpenMP is found)
-# and the qmake build (libSquish.pro:31) turn on; CMake's
-# BUILD_SQUISH_WITH_SSE2 default, which adds -DSQUISH_USE_SSE=2 -msse2 off
-# Windows (CMakeLists.txt:16-18, :25-39); AltiVec; the shared library; the
-# Xcode i386/ppc build; libsquish.pc; and the extra/ programs.  Not
+# and the qmake build (libSquish.pro:31) turn on; CMake's SSE2 default on
+# 32-bit x86, which also compiles with -msse2 (CMakeLists.txt:38), above
+# that architecture's baseline; AltiVec; the shared library; the Xcode
+# i386/ppc build; libsquish.pc; and the extra/ programs.  Not
 # reproduced: the position-independent code the Makefile compiles every
 # object with (Makefile:15; Cabin drops a dependency's raw compiler
 # flags), so the archive is not built for linking into a shared object,
@@ -89,3 +89,10 @@ include-dirs = ["include"]
 cxx-standard = "c++14"
 interface-cxx-standard = "c++98"
 links = "squish"
+
+# CMake's BUILD_SQUISH_WITH_SSE2 default: the SSE2 maths of simd_sse.h off
+# Windows (CMakeLists.txt:18, :37-39), which the GNU Makefile leaves off
+# (config:12-13).  SSE2 is the x86_64 baseline, so CMake's -msse2 adds
+# nothing there.
+[target.'cfg(all(any(arch = "x86_64", arch = "x86_64h"), not(family = "windows")))'.profile]
+defines = ["SQUISH_USE_SSE=2"]
