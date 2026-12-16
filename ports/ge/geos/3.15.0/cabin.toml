@@ -5,18 +5,11 @@ url = "https://github.com/libgeos/geos/archive/refs/tags/3.15.0.tar.gz"
 checksum = "sha256:134aaf78026f4311737e20ff1465cd31a48c4ca8858fb68e99d13ccd3d52753a"
 format = "tar.gz"
 strip-prefix = "geos-3.15.0"
-# - 0001 fills in the two templates the copy steps place, as CMake's
-#   configure_file would, with Version.txt's versions.
-# - 0002 opens every C++ source of geos and geos_c with pragmas standing in
-#   for upstream's -ffp-contract=off and, for 32-bit GCC, -ffloat-store,
-#   which Cabin cannot pass (GCC lacks the STDC pragma, hence its optimize
-#   form): fused multiply-adds break DD.cpp's double-double arithmetic.  The
-#   pragmas precede every #include of each TU, not a shared header, to
-#   match upstream's per-TU flags.  MSVC's default /fp:precise is upstream's
-#   setting.  Unlike upstream, consumers' compiles do not get the setting,
-#   including geos's header-inline floating-point code compiled there.
-# Every file 0001 and 0002 change opens with a dated notice saying so, as
-# LGPL-2.1 section 2(b) requires.
+# 0001 fills in the C API header the second copy step places, as CMake's
+# configure_file would, with Version.txt's versions and the two doc strings
+# capi/CMakeLists.txt sets, which exceed a fill value's 128 bytes.  It
+# opens the file with a dated notice saying so, as LGPL-2.1 section 2(b)
+# requires.
 # LGPL-2.1 section 1 notices of capi/geos_c.h.in and capi/CMakeLists.txt (0001):
 # Copyright (C) 2010 2011 Sandro Santilli <strk@kbt.io>
 # Copyright (C) 2005 Refractions Research Inc.
@@ -25,14 +18,12 @@ strip-prefix = "geos-3.15.0"
 # the terms of the GNU Lesser General Public Licence as published
 # by the Free Software Foundation.
 # See the COPYING file for more information.
-patches = [
-  "patches/0001-add-the-generated-version-and-c-api-headers.patch",
-  "patches/0002-reproduce-upstream-floating-point-flags.patch",
-]
+patches = ["patches/0001-add-the-generated-c-api-header.patch"]
 
 [[package.upstream.copy]]
 from = "include/geos/version.h.in"
 to = "include/geos/version.h"
+fill = { VERSION_MAJOR = "3", VERSION_MINOR = "15", VERSION_PATCH = "0", VERSION = "3.15.0", JTS_PORT = "1.20.0" }
 
 [[package.upstream.copy]]
 from = "capi/geos_c.h.in"
@@ -50,17 +41,16 @@ license = "LGPL-2.1-only AND (Apache-2.0 OR BSL-1.0) AND MIT AND Apache-2.0"
 #   too; :3100-3201 are The Abseil Authors', Apache-2.0 (its text is
 #   src/deps/ryu/LICENSE-Apache2), and :330-2363 are Evan Nemerson's
 #   Hedley, CC0-1.0, which needs no notice.
-# - src/shape/fractal/HilbertCode.cpp:62-202: rawrunprotected's
+# - src/shape/fractal/HilbertCode.cpp:53-193: rawrunprotected's
 #   hilbert_curves, public domain.
 # - src/operation/valid/MakeValid.cpp and
 #   src/operation/polygonize/BuildArea.cpp: ported from librttopo's
-#   rtgeom_geos.c and relicensed to LGPL by its copyright holder (:24-27 of
+#   rtgeom_geos.c and relicensed to LGPL by its copyright holder (:15-18 of
 #   each); src/algorithm/RobustDeterminant.cpp: Olivier Devillers's code,
-#   allowed under the LGPL by its author (:26-37).
-# - src/util/string.cpp:30-39: endsWith after Stack Overflow answer 874160 by
-#   kdt, CC BY-SA 3.0; no terms ship, a length check and one compare call
-#   being too slight for copyright.
-# Line numbers are those of the patched files.
+#   allowed under the LGPL by its author (:17-28).
+# - src/util/string.cpp:21-30: endsWith after Stack Overflow answer 874160 by
+#   kdt, CC BY-SA 3.0; no term is declared for a length check and one
+#   compare call.
 include = ["COPYING", "capi", "include", "patches", "src"]
 # Upstream builds Ryu as C99; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
@@ -553,6 +543,22 @@ interface-defines = ["USE_UNSTABLE_GEOS_CPP_API"]
 interface-c-standard = "none"
 interface-cxx-standard = "c++17"
 links = "geos"
+# Upstream's -ffp-contract=off (fused multiply-adds break DD.cpp's
+# double-double arithmetic) and, for GCC on 32-bit targets, -ffloat-store,
+# which float-store passes only where Cabin's arch is "x86": a 32-bit GCC on
+# an x86-64 machine needs --target, and m68k, whose 68881 FPU keeps excess
+# precision too, gets none.  Upstream passes both to geos's consumers too;
+# here they reach geos's and geos_c's own sources (and Ryu's d2s.c, which
+# upstream compiles without them; its arm64 objects are the same either
+# way).  A consumer compiles geos's inline header code with its own settings,
+# and the linker may keep that copy for geos as well, so a target that uses
+# the C++ headers sets both fields itself.  The cxxflags of a workspace
+# root's [profile.<name>] follow them, so a -ffp-contract=fast there turns
+# contraction back on.  cl keeps its default /fp:precise, upstream's setting,
+# and fp-contract makes Cabin refuse a cl older than 19.30 (Visual Studio
+# 2022), though upstream documents Visual Studio 2019 builds.
+fp-contract = "off"
+float-store = true
 
 # Linked to geos privately, as upstream does, so C consumers get neither
 # geos's define nor its C++ standard.  geos_c.h includes geos/export.h.
@@ -564,3 +570,5 @@ deps = ["geos"]
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 links = "geos_c"
+fp-contract = "off"
+float-store = true
