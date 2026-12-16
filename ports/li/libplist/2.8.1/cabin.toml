@@ -8,12 +8,16 @@ url = "https://github.com/libimobiledevice/libplist/archive/refs/tags/2.8.1.tar.
 checksum = "sha256:454f710c6c9edb762860bdb68f954ac5c52fb995498c96185aee2fe22926f5c3"
 format = "tar.gz"
 strip-prefix = "libplist-2.8.1"
-# Patch 0002 has src/plist.h, which bplist.c and plist.c (the only readers of
-# __BIG_ENDIAN__) include first, define __BIG_ENDIAN__ from the compiler's
-# __BYTE_ORDER__ unless already defined, standing in for the config.h define
-# of configure's AC_C_BIGENDIAN, which Cabin's cfg (no byte-order key) cannot
-# express.
+# Patch 0001 spells src/bplist.c's typeof as __typeof__, which GCC and Clang
+# accept in ISO modes (see c-standard below); MSVC and clang-cl take the
+# file's _MSC_VER branch, which has none.  Patch 0002 has src/plist.h, which
+# bplist.c and plist.c (the only readers of __BIG_ENDIAN__) include first,
+# define __BIG_ENDIAN__ from the compiler's __BYTE_ORDER__ unless already
+# defined, standing in for the
+# config.h define of configure's AC_C_BIGENDIAN, which Cabin's cfg (no
+# byte-order key) cannot express.
 patches = [
+  "patches/0001-spell-typeof-as-gnu-keyword.patch",
   "patches/0002-detect-big-endian-from-compiler.patch",
 ]
 
@@ -40,14 +44,13 @@ include = [
   "src",
 ]
 # Upstream sets no standard, so it builds in the compilers' default GNU
-# dialects.  This port builds C11 and C++14, the oldest levels MSVC accepts,
-# in the GNU dialect where the compiler has one, which src/bplist.c's typeof
-# needs.  The Unix profile below also defines _DEFAULT_SOURCE, which upstream
-# does not: in the GNU dialect glibc implies it except in xplist.c, which sets
-# _XOPEN_SOURCE 600, and musl without it defaults to _XOPEN_SOURCE 700.
+# dialects.  Cabin rejects gnu-extensions on MSVC, so this port builds in ISO
+# modes, the oldest MSVC accepts: GCC and Clang still take the GNU statement
+# expressions and __typeof__ of src/bplist.c's non-MSVC branch, and the Unix
+# profile below defines _DEFAULT_SOURCE for the POSIX and BSD declarations
+# glibc's GNU mode exposes (gmtime_r, strndup, tm_gmtoff, ...).
 c-standard = "c11"
 cxx-standard = "c++14"
-gnu-extensions = "if-available"
 
 # config.h comes from configure; this port passes the values the sources
 # read as defines instead and leaves HAVE_CONFIG_H undefined.
