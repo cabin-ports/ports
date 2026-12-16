@@ -1,0 +1,77 @@
+[package.upstream]
+url = "https://mujs.com/downloads/mujs-1.3.11.tar.gz"
+checksum = "sha256:456a395769daf110a30f9bf6f793044261e261481d5dca33b63cdc8714774ca4"
+format = "tar.gz"
+strip-prefix = "mujs-1.3.11"
+
+# The public header; the sources include their own copy at the root.
+[[package.upstream.copy]]
+from = "mujs.h"
+to = "include/mujs.h"
+
+[package]
+name = "cabin-ports/mujs"
+version = "1.3.11"
+# COPYING (ISC); jsdtoa.c carries the MIT notice of grisu2_59_56.c and the
+# HPND-UC notice of strtod.c; utf.c and utf.h carry the Lucent libutf notice;
+# utfdata.h is generated from the Unicode data whose terms SpecialCasing.txt names.
+license = "ISC AND MIT AND HPND-UC AND LicenseRef-libutf-Lucent AND Unicode-3.0"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "README",
+  "SpecialCasing.txt",
+  "astnames.h",
+  "docs/license.html",
+  "include",
+  "jsarray.c",
+  "jsboolean.c",
+  "jsbuiltin.c",
+  "jscompile.c",
+  "jsdate.c",
+  "jsdtoa.c",
+  "jserror.c",
+  "jsfunction.c",
+  "jsgc.c",
+  "jsi.h",
+  "jsintern.c",
+  "jslex.c",
+  "jsmath.c",
+  "jsnumber.c",
+  "jsobject.c",
+  "json.c",
+  "jsparse.c",
+  "jsproperty.c",
+  "jsregexp.c",
+  "jsrepr.c",
+  "jsrun.c",
+  "jsstate.c",
+  "jsstring.c",
+  "jsvalue.c",
+  "mujs.h",
+  "one.c",
+  "opnames.h",
+  "regexp.c",
+  "regexp.h",
+  "utf.c",
+  "utf.h",
+  "utfdata.h",
+]
+
+# libmujs as the Makefile builds it: one.c alone, which includes the library
+# sources (README, "Compiling").  Not ported: the js shell (main.c) and the
+# pretty-printer (pp.c).  Upstream compiles with -std=c99 (Makefile CFLAGS);
+# C11 is the oldest standard Cabin can request from MSVC.  Upstream states no
+# C++ standard; mujs.h ends an enum with a comma, which C++11 allows.
+[target.mujs]
+type = "library"
+sources = ["one.c"]
+include-dirs = ["include"]
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "mujs"
+
+# The Makefile links every binary with -lm.
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
