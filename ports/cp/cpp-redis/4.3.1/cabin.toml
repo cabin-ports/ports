@@ -1,0 +1,55 @@
+[package.upstream]
+url = "https://github.com/cpp-redis/cpp_redis/archive/refs/tags/4.3.1.tar.gz"
+checksum = "sha256:3859289d8254685fc775bda73de03dad27df923423b8ceb375b02d036c03b02f"
+format = "tar.gz"
+strip-prefix = "cpp_redis-4.3.1"
+# client.cpp calls std::this_thread::sleep_for without including <thread>; check-linux
+# rejects it (measured, check-linux run 49759750311): "'sleep_for' is not a member of
+# 'std::this_thread'".  The patch includes <thread>.
+patches = ["patches/0001-include-thread.patch"]
+
+[package]
+name = "cabin-ports/cpp-redis"
+version = "4.3.1"
+license = "MIT"
+include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "patches", "sources"]
+
+[dependencies]
+"cabin-ports/tacopie" = "=2018.1.23"
+
+# tacopie 2018.1.23 is the 243089d8 commit that upstream's tacopie submodule pins.
+# Sources are CMakeLists.txt:95-113 (every .cpp under sources/).  Built as upstream's
+# defaults: READ_SIZE, LOGGING_ENABLED and USE_CUSTOM_TCP_CLIENT (CMakeLists.txt:161-174) stay unset.
+[target.cpp_redis]
+type = "library"
+links = "cpp_redis"
+sources = [
+  "sources/builders/array_builder.cpp",
+  "sources/builders/builders_factory.cpp",
+  "sources/builders/bulk_string_builder.cpp",
+  "sources/builders/error_builder.cpp",
+  "sources/builders/integer_builder.cpp",
+  "sources/builders/reply_builder.cpp",
+  "sources/builders/simple_string_builder.cpp",
+  "sources/core/client.cpp",
+  "sources/core/reply.cpp",
+  "sources/core/sentinel.cpp",
+  "sources/core/subscriber.cpp",
+  "sources/misc/logger.cpp",
+  "sources/network/redis_connection.cpp",
+  "sources/network/tcp_client.cpp",
+]
+include-dirs = ["includes"]
+deps = [{ name = "cabin-ports/tacopie", public = true }]
+# README.md:8-9 and CMakeLists.txt:72 state C++11; the build itself uses c++14
+# because cl has no c++11 flag.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# CMakeLists.txt:68-70 defines these on Windows only.
+[target.'cfg(os = "windows")'.profile]
+defines = ["UNICODE", "_UNICODE", "WIN32_LEAN_AND_MEAN"]
+link-libs = ["ws2_32"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
