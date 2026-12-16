@@ -1,0 +1,40 @@
+[package.upstream]
+url = "https://github.com/no1msd/mstch/archive/refs/tags/1.0.2.tar.gz"
+checksum = "sha256:811ed61400d4e9d4f9ae0f7679a2ffd590f0b3c06b16f2798e1f89ab917cba6c"
+format = "tar.gz"
+strip-prefix = "mstch-1.0.2"
+
+[package]
+name = "cabin-ports/mstch"
+version = "1.0.2"
+# MIT: LICENSE.
+license = "MIT"
+include = ["LICENSE", "README.md", "include", "src"]
+# Upstream's CMakeLists.txt names 1.0.1 for the 1.0.2 tag; the release tag is the version.
+# Upstream states c++11 (README.md, CMakeLists.txt), but cl has no /std:c++11, and a c++11
+# consumer of a c++14 build of this library crashed in the consumer test (measured, clang),
+# so the interface is c++14 too.
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/boost-variant" = "=1.92.0"
+
+# src holds the private headers the sources include relative to it.
+[profile]
+include-dirs = ["src"]
+
+# The static library of src/CMakeLists.txt.  Not ported: the unit tests, benchmark and installer.
+[target.mstch]
+type = "library"
+sources = [
+  "src/mstch.cpp",
+  "src/render_context.cpp",
+  "src/state/in_section.cpp",
+  "src/state/outside_section.cpp",
+  "src/template_type.cpp",
+  "src/token.cpp",
+  "src/utils.cpp",
+]
+include-dirs = ["include"]
+links = "mstch"
+deps = [{ name = "cabin-ports/boost-variant", public = true }]
