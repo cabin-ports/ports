@@ -1,0 +1,18 @@
+[package.upstream]
+url = "https://github.com/NoAvailableAlias/nano-signal-slot/archive/refs/tags/v2.0.1.tar.gz"
+checksum = "sha256:aa1bad44db976fd6ebd14554dce6b6e9b2d88246a55ea7cb897e203fa90537ec"
+format = "tar.gz"
+strip-prefix = "nano-signal-slot-2.0.1"
+
+[package]
+name = "cabin-ports/nano-signal-slot"
+version = "2.0.1"
+license = "MIT"
+include = ["LICENSE", "nano_function.hpp", "nano_mutex.hpp", "nano_observer.hpp", "nano_signal_slot.hpp"]
+
+# Header-only: consumers write `#include <nano_signal_slot.hpp>`.
+# C++17 is upstream's stated standard (README.md).
+[target.nano-signal-slot]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++17"
