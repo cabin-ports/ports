@@ -1,0 +1,26 @@
+[package.upstream]
+# The 2022-05-24 commit of master that microsoft/glTF-SDK r1.9.6.0 pins; rapidjson.h's 1.1.0 names the v1.1.0 tag.
+url = "https://github.com/Tencent/rapidjson/archive/232389d4f1012dddec4ef84861face2d2ba85709.tar.gz"
+checksum = "sha256:b9290a9a6d444c8e049bd589ab804e0ccf2b05dc5984a19ed5ae75d090064806"
+format = "tar.gz"
+strip-prefix = "rapidjson-232389d4f1012dddec4ef84861face2d2ba85709"
+
+[package]
+name = "cabin-ports/rapidjson"
+version = "2022.5.24"
+license = "MIT AND BSD-3-Clause"
+# license.txt: MIT, plus the BSD terms of the bundled msinttypes headers
+# (include/rapidjson/msinttypes); its JSON License covers only bin/jsonchecker,
+# which is not shipped.
+include = [
+  "include",
+  "license.txt",
+]
+
+[target.rapidjson]
+type = "header-only"
+include-dirs = ["include"]
+# C++11 is upstream's own build standard (CMakeLists.txt:38-43), and the floor
+# (clang++ and g++ reject document.h:78 under -std=c++98, despite doc/faq.md's
+# C++03 claim).
+interface-cxx-standard = "c++11"
