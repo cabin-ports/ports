@@ -1,0 +1,28 @@
+[package.upstream]
+url = "https://github.com/charlesnicholson/nanoprintf/releases/download/v0.9.0/nanoprintf-v0.9.0.zip"
+checksum = "sha256:e45143abec4f727c957cad98ffe211a7f59b1abc8dba7900d952a597db04867f"
+format = "zip"
+strip-prefix = "nanoprintf-v0.9.0"
+
+[package]
+name = "cabin-ports/nanoprintf"
+version = "0.9.0"
+license = "Unlicense OR 0BSD"
+include = ["LICENSE", "README.md", "CONFORMANCE.md", "CONTRIBUTORS.md", "nanoprintf.h"]
+# interface-c-standard is upstream's stated dialect (README.md); upstream states no
+# C++ standard, so interface-cxx-standard is measured: clang++ and g++ 16 build
+# and run tests/main.cc at -std=c++98 in the default configuration.  Upstream
+# #errors under C++98 with NANOPRINTF_USE_LARGE_FORMAT_SPECIFIERS
+# (nanoprintf.h:330-331) or NANOPRINTF_USE_FLOAT_SINGLE_PRECISION (:258-259), so
+# a consumer using either needs C++11; the latter also needs /Zc:preprocessor
+# on MSVC (:254-255).  The release asset is used because its header carries the
+# version, where the tag archive's holds a placeholder.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+
+# Single-header library: exactly one consumer translation unit defines
+# NANOPRINTF_IMPLEMENTATION before including it, and the NANOPRINTF_USE_*
+# macros there select the configuration.
+[target.nanoprintf]
+type = "header-only"
+include-dirs = ["."]
