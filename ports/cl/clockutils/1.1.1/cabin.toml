@@ -3,19 +3,20 @@ url = "https://github.com/ClockworkOrigins/clockUtils/archive/refs/tags/1.1.1.ta
 checksum = "sha256:bbdcd6a10a541f83a960c37e93477d9e86305889f673b13ace68755462411687"
 format = "tar.gz"
 strip-prefix = "clockUtils-1.1.1"
-# Patch 0001 fills in the Config.h the copy step places as CMake's
-# configure_file writes it for the static build, with the versions
-# CMakeLists.txt:85-87 sets.  It also replaces the declarations of
-# std::thread in TcpSocket.h and UdpSocket.h with #include <thread>
-# (measured with libc++: reference to 'thread' is ambiguous), and adds
-# <cstddef> to LockFreeQueue.h (measured with g++ 16: 'size_t' has not been
-# declared).  Each patched file gets a dated notice of the change, as
-# LGPL-2.1 section 2(b) asks.
-patches = ["patches/0001-fill-in-config-h-and-add-missing-includes.patch"]
+# Patch 0001 replaces the declarations of std::thread in TcpSocket.h and
+# UdpSocket.h with #include <thread> (measured with libc++: reference to
+# 'thread' is ambiguous), and adds <cstddef> to LockFreeQueue.h (measured with
+# g++ 16: 'size_t' has not been declared).  Each patched file gets a dated
+# notice of the change, as LGPL-2.1 section 2(b) asks.
+patches = ["patches/0001-include-cstddef-and-thread.patch"]
 
+# Fills in Config.h as CMake's configure_file @ONLY writes it for the static
+# build (CMakeLists.txt:210; the template has no ${...} that @ONLY would keep),
+# with the versions CMakeLists.txt:85-87 sets.
 [[package.upstream.copy]]
 from = "config/clockUtilsConfig.h.in"
 to = "include/clockUtils/Config.h"
+fill = { CLOCKUTILS_BUILD_SHARED = false, VERSION_MAJOR = "1", VERSION_MINOR = "1", VERSION_PATCH = "1" }
 
 [package]
 name = "cabin-ports/clockutils"
