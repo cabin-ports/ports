@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/kunitoki/LuaBridge3/archive/refs/tags/3.0-rc16.tar.gz"
+checksum = "sha256:d8707b071263c056bb5f913e576176b3a69e4fd5920e8a058a5152fe404b6068"
+format = "tar.gz"
+strip-prefix = "LuaBridge3-3.0-rc16"
+
+[package]
+name = "cabin-ports/luabridge3"
+# Upstream's tag is 3.0-rc16, a release candidate; it has no X.Y.Z tag.
+version = "3.0.0-rc.16"
+license = "MIT"
+include = ["LICENSE.txt", "Source/LuaBridge"]
+
+# Not ported: the Luau, LuaJIT and Ravi backends and other PUC-Lua versions
+# (README.md:39); the dependency is the lua port, PUC-Lua 5.5.1 built as C.
+[dependencies]
+"cabin-ports/lua" = "=5.5.1"
+
+# Source/LuaBridge/detail/Config.h:15-17 requires C++17.  Consumers include
+# Lua's headers before LuaBridge's (Config.h:25-35).
+[target.luabridge3]
+type = "header-only"
+include-dirs = ["Source"]
+deps = [{ name = "cabin-ports/lua", public = true }]
+interface-cxx-standard = "c++17"

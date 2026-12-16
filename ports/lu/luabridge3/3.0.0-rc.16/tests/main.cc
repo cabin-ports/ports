@@ -1,0 +1,91 @@
+#include <lua.hpp>
+
+#include <LuaBridge/LuaBridge.h>
+
+#include <cstdio>
+#include <string>
+
+namespace {
+
+int failures = 0;
+
+void check(bool ok, const char* what) {
+  if (!ok) {
+    std::fprintf(stderr, "luabridge3 test failed: %s\n", what);
+    ++failures;
+  }
+}
+
+struct Point {
+  int x;
+  int y;
+  Point(int x_, int y_) : x(x_), y(y_) {}
+  int sum() const { return x + y; }
+  void scale(int k) {
+    x *= k;
+    y *= k;
+  }
+};
+
+int run(lua_State* L, const char* chunk) {
+  int rc = luaL_dostring(L, chunk);
+  if (rc != LUA_OK) {
+    std::fprintf(stderr, "luabridge3 test: %s: %s\n", chunk, lua_tostring(L, -1));
+    ++failures;
+  }
+  return rc;
+}
+
+}  // namespace
+
+int main() {
+  lua_State* L = luaL_newstate();
+  luaL_openlibs(L);
+
+  int counter = 0;
+  luabridge::getGlobalNamespace(L)
+      .beginNamespace("t")
+      .addFunction("add", [](int a, int b) { return a + b; })
+      .addFunction("cat", [](const std::string& a, const std::string& b) { return a + b; })
+      .addProperty(
+          "counter", [&counter]() { return counter; }, [&counter](int v) { counter = v; })
+      .endNamespace()
+      .beginClass<Point>("Point")
+      .addConstructor<void (*)(int, int)>()
+      .addFunction("sum", &Point::sum)
+      .addFunction("scale", &Point::scale)
+      .addProperty("x", &Point::x)
+      .endClass();
+
+  if (run(L, "r = t.add(2, 40); s = t.cat('lua', 'bridge'); t.counter = 9") == LUA_OK) {
+    check(luabridge::getGlobal(L, "r").unsafe_cast<int>() == 42, "namespace function");
+    check(luabridge::getGlobal(L, "s").unsafe_cast<std::string>() == "luabridge", "string args");
+    check(counter == 9, "property setter");
+  }
+
+  if (run(L, "p = Point(3, 4); p:scale(2); v = p:sum() * 3; px = p.x") == LUA_OK) {
+    check(luabridge::getGlobal(L, "v").unsafe_cast<int>() == 42, "class methods");
+    check(luabridge::getGlobal(L, "px").unsafe_cast<int>() == 6, "member property");
+    Point* p = luabridge::getGlobal(L, "p").unsafe_cast<Point*>();
+    check(p != nullptr && p->x == 6 && p->y == 8, "userdata is the C++ object");
+  }
+
+  run(L, "function twice(n) return n * 2 end");
+  auto twice = luabridge::getGlobal(L, "twice").call<int>(21);
+  check(twice && *twice == 42, "call a Lua function");
+
+  auto bad = luabridge::getGlobal(L, "twice").call<int>("x");
+  check(!bad, "a Lua error is returned");
+
+  {
+    // LuaRefs must be released before lua_close.
+    luabridge::LuaRef t = luabridge::getGlobal(L, "t");
+    luabridge::LuaRef add = t["add"];
+    check(add.isFunction(), "namespace member is a function");
+    auto sum = add.call<int>(5, 6);
+    check(sum && *sum == 11, "call a registered C++ function from C++");
+  }
+
+  lua_close(L);
+  return failures == 0 ? 0 : 1;
+}
