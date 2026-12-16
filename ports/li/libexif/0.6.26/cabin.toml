@@ -5,11 +5,10 @@ url = "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.
 checksum = "sha256:985d04b8d361fe85acc9a95b949e0bfc4b8b979adace559a6fbdc528be7ec9e5"
 format = "tar.gz"
 strip-prefix = "libexif-0.6.26"
-# The sources include <config.h>, which configure generates.  Patch 0001
-# adds a config.h without definitions under cabin/, outside the public
-# include directory, and the target and profiles below define what configure
-# finds.
-patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+# The sources include <config.h>, which configure generates.  An empty
+# cabin/config.h, outside the public include directory, stands in for it, and
+# the target and profiles below define what configure finds.
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/libexif"
@@ -19,7 +18,7 @@ version = "0.6.26"
 # libexif/Makefile.in, which automake generated, carries the FSF's
 # permission notice.
 license = "LGPL-2.0-or-later AND LGPL-2.1-or-later AND FSFULLRWD"
-include = ["COPYING", "cabin/config.h", "libexif", "patches"]
+include = ["COPYING", "cabin/config.h", "libexif"]
 
 # libexif.la as libexif/Makefile.am builds it, with the canon, fuji, olympus
 # and pentax makernote libraries it links in (the apple one is disabled
