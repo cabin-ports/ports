@@ -1,0 +1,50 @@
+[package.upstream]
+url = "https://github.com/aappleby/smhasher/archive/61a0530f28277f2e850bfc39600ce61d02b518de.tar.gz"
+checksum = "sha256:daa4bb23e24fe26a2f9d1bb0d241fff7eb963f7b7525fa20685e0dfb3b3ffa49"
+format = "tar.gz"
+strip-prefix = "smhasher-61a0530f28277f2e850bfc39600ce61d02b518de"
+
+[package]
+name = "cabin-ports/murmurhash"
+# Upstream has no tags or releases; 2016.1.9 is the date of this commit
+# (YYYY.M.D), "Update README.md".
+version = "2016.1.9"
+# README.md: all MurmurHash versions are public domain, and the headers of the
+# packaged files say so.  The SMHasher test suite, which README.md puts under
+# the MIT license, is not packaged.
+license = "LicenseRef-PublicDomain"
+include = [
+  "README.md",
+  "src/MurmurHash1.cpp",
+  "src/MurmurHash1.h",
+  "src/MurmurHash2.cpp",
+  "src/MurmurHash2.h",
+  "src/MurmurHash3.cpp",
+  "src/MurmurHash3.h",
+  "src/PMurHash.c",
+  "src/PMurHash.h",
+]
+
+# The MurmurHash family of src/: MurmurHash1, MurmurHash2, MurmurHash3 and
+# PMurHash.  Upstream's only build (src/CMakeLists.txt) is the SMHasherSupport
+# library of every hash and test file plus the SMHasher executable, so there is
+# no MurmurHash-only target upstream.  Not ported: the SMHasher executable and
+# its test suite, and the other hashes of src/ (City, Spooky, lookup3, md5,
+# sha1, crc, SuperFastHash).  The MurmurHash1/2/3 headers declare C++ functions
+# without extern "C", so C consumers include PMurHash.h only.
+[target.murmurhash]
+type = "library"
+sources = [
+  "src/MurmurHash1.cpp",
+  "src/MurmurHash2.cpp",
+  "src/MurmurHash3.cpp",
+  "src/PMurHash.c",
+]
+include-dirs = ["src"]
+c-standard = "c11"
+cxx-standard = "c++14"
+# Measured with -pedantic-errors: PMurHash.h compiles as C89 and the three
+# MurmurHash headers as C++98.  Upstream states no standard, except PMurHash.c
+# ("portable ANSI C").
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
