@@ -24,9 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: zc-cplusplus, os: windows-2025-vs2026, rev: 546d08c4452c2961d91af97fde4c79a475811429 }
-          - { label: permissive, os: windows-2025-vs2026, rev: 21f934ef55cc62e8e875a207d3217adf6defeb81 }
-          - { label: zc-preprocessor, os: windows-2025-vs2026, rev: 9cde43db44025137bc5173fea740d32c15bab7f0 }
+          - { label: arch-avx, os: windows-2025-vs2026, rev: f63c4f71fd5e5f3da8d798197f6157dcc66f0b25 }
     env:
       CABIN_SDK_OPENSSL_DIR: ${{ startsWith(matrix.os, 'windows') && 'C:\Program Files\OpenSSL' || '/opt/homebrew/opt/openssl@3' }}
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
