@@ -1,0 +1,70 @@
+[package.upstream]
+url = "https://github.com/beltoforion/muparserx/archive/refs/tags/v4.0.12.tar.gz"
+checksum = "sha256:941c79f9b8b924f2f22406af8587177b4b185da3c968dbe8dc371b9dbe117f6e"
+format = "tar.gz"
+strip-prefix = "muparserx-4.0.12"
+
+[package]
+name = "cabin-ports/muparserx"
+version = "4.0.12"
+license = "BSD-2-Clause"
+include = ["LICENSE", "Readme.md", "CHANGELOG", "parser"]
+
+# Upstream's static build: every parser/*.cpp, including the ParserTester
+# self-test (mpTest.cpp), with MUP_USE_WIDE_STRING off (CMakeLists.txt,
+# USE_WIDE_STRING). Not ported: wide-character mode, the shared build and the
+# example. Consumers include "mpParser.h" and the other headers by their flat
+# names, as the headers include one another.
+[target.muparserx]
+type = "library"
+sources = [
+  "parser/mpError.cpp",
+  "parser/mpFuncCmplx.cpp",
+  "parser/mpFuncCommon.cpp",
+  "parser/mpFuncMatrix.cpp",
+  "parser/mpFuncNonCmplx.cpp",
+  "parser/mpFuncStr.cpp",
+  "parser/mpICallback.cpp",
+  "parser/mpIOprt.cpp",
+  "parser/mpIOprtBinShortcut.cpp",
+  "parser/mpIPackage.cpp",
+  "parser/mpIToken.cpp",
+  "parser/mpIValReader.cpp",
+  "parser/mpIValue.cpp",
+  "parser/mpIfThenElse.cpp",
+  "parser/mpOprtBinAssign.cpp",
+  "parser/mpOprtBinCommon.cpp",
+  "parser/mpOprtBinShortcut.cpp",
+  "parser/mpOprtCmplx.cpp",
+  "parser/mpOprtIndex.cpp",
+  "parser/mpOprtMatrix.cpp",
+  "parser/mpOprtNonCmplx.cpp",
+  "parser/mpOprtPostfixCommon.cpp",
+  "parser/mpPackageCmplx.cpp",
+  "parser/mpPackageCommon.cpp",
+  "parser/mpPackageMatrix.cpp",
+  "parser/mpPackageNonCmplx.cpp",
+  "parser/mpPackageStr.cpp",
+  "parser/mpPackageUnit.cpp",
+  "parser/mpParser.cpp",
+  "parser/mpParserBase.cpp",
+  "parser/mpParserMessageProvider.cpp",
+  "parser/mpRPN.cpp",
+  "parser/mpScriptTokens.cpp",
+  "parser/mpTest.cpp",
+  "parser/mpTokenReader.cpp",
+  "parser/mpValReader.cpp",
+  "parser/mpValue.cpp",
+  "parser/mpValueCache.cpp",
+  "parser/mpVariable.cpp",
+]
+include-dirs = ["parser"]
+links = "muparserx"
+# Upstream sets C++17 (CMakeLists.txt) and the CHANGELOG states it as the
+# minimum.
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+
+# Upstream links libm where it finds one (CMakeLists.txt).
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
