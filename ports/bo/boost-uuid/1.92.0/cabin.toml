@@ -25,3 +25,9 @@ deps = [
   { name = "cabin-ports/boost-throw-exception", public = true },
   { name = "cabin-ports/boost-type-traits", public = true },
 ]
+
+# Upstream links libatomic for GCC, and for Clang except on Windows and Apple
+# (CMakeLists.txt:25-49): time_generator_v1 keeps its state, a 64-bit
+# timestamp and a clock sequence, in a std::atomic.
+[target.'cfg(any(cxx = "gcc", all(cxx = "clang", not(any(os = "windows", os = "macos", os = "ios")))))'.profile]
+link-libs = ["atomic"]
