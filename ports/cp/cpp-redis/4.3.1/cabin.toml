@@ -3,12 +3,16 @@ url = "https://github.com/cpp-redis/cpp_redis/archive/refs/tags/4.3.1.tar.gz"
 checksum = "sha256:3859289d8254685fc775bda73de03dad27df923423b8ceb375b02d036c03b02f"
 format = "tar.gz"
 strip-prefix = "cpp_redis-4.3.1"
+# client.cpp calls std::this_thread::sleep_for without including <thread>; check-linux
+# rejects it (measured, check-linux run 49759750311): "'sleep_for' is not a member of
+# 'std::this_thread'".  The patch includes <thread>.
+patches = ["patches/0001-include-thread.patch"]
 
 [package]
 name = "cabin-ports/cpp-redis"
 version = "4.3.1"
 license = "MIT"
-include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "sources"]
+include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "patches", "sources"]
 
 [dependencies]
 "cabin-ports/tacopie" = "=2018.1.23"

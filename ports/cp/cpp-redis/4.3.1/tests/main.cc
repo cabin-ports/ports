@@ -12,6 +12,10 @@
 #include <thread>
 #include <vector>
 
+#ifdef _WIN32
+#include <winsock2.h>
+#endif
+
 namespace {
 
 int failures = 0;
@@ -97,6 +101,15 @@ private:
 }  // namespace
 
 int main() {
+#ifdef _WIN32
+  // tacopie's io_service, built by the default client, opens a socket for its
+  // self-pipe: without WSAStartup that throws and the process aborts.  Never
+  // cleaned up: the leaked client below keeps the io_service running.
+  WSADATA data;
+  CHECK(WSAStartup(MAKEWORD(2, 2), &data) == 0);
+#endif
+
+  std::fprintf(stderr, "block 1\n");
   // reply_builder: one stream, every RESP type, popped in order.
   {
     cpp_redis::builders::reply_builder builder;
@@ -142,6 +155,7 @@ int main() {
     CHECK(threw);
   }
 
+  std::fprintf(stderr, "block 2\n");
   // client over the scripted connection: pipelined commands get their replies in order.
   {
     auto tcp = std::make_shared<fake_tcp_client>();
@@ -177,6 +191,7 @@ int main() {
     CHECK(!client.is_connected());
   }
 
+  std::fprintf(stderr, "block 3\n");
   // The default client (tacopie) starts disconnected, refuses to write, and fails
   // the queued command's callback.  Leaked on purpose: clear_callbacks() leaves a
   // detached thread that still touches the client after the callback ran.
