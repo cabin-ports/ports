@@ -3,49 +3,18 @@ url = "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.2.tar.gz"
 checksum = "sha256:95611c6d2703f1772fc01ce74acf4ebcc4bcd4315cede35b343bb90dc43bfd8f"
 format = "tar.gz"
 strip-prefix = "libdnet-libdnet-1.18.2"
+
 # The sources include "config.h", which CMake generates from
 # config.h.cmake.in (CMakeLists.txt:178).  The copy step places acconfig.h,
 # that template's system includes and fallback prototypes, as
-# cabin/config.h, outside the public include directory, and patch 0001
-# replaces its autoheader marker: the profiles below define the check
-# results the sources read.
-# BSD-3-Clause notice of acconfig.h (LICENSE), whose lines 0001 carries (the
-# condition that redistributions of source code retain it):
-# Copyright (c) 2000-2006 Dug Song <dugsong@monkey.org>
-# All rights reserved, all wrongs reversed.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-# 1. Redistributions of source code must retain the above copyright
-#    notice, this list of conditions and the following disclaimer.
-#
-# 2. Redistributions in binary form must reproduce the above
-#    copyright notice, this list of conditions and the following
-#    disclaimer in the documentation and/or other materials provided
-#    with the distribution.
-#
-# 3. The names of the authors and copyright holders may not be used
-#    to endorse or promote products derived from this software
-#    without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED
-# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
-# OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-# DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT,
-# INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-# HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-# STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
-# OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-use-acconfig-h-as-config-h.patch"]
-
+# cabin/config.h, outside the public include directory, and fills its
+# autoheader marker with nothing: the profiles below define the check
+# results the sources read.  config.h.cmake.in itself names 88 values, more
+# than a fill table takes.
 [[package.upstream.copy]]
 from = "acconfig.h"
 to = "cabin/config.h"
+fill = { BOTTOM = "" }
 
 [package]
 name = "cabin-ports/dnet"
@@ -69,7 +38,6 @@ include = [
   "cabin/config.h",
   "include/dnet",
   "include/dnet.h",
-  "patches",
   "src/addr-util.c",
   "src/addr.c",
   "src/arp-bsd.c",
