@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/nemequ/munit/archive/fbbdf1467eb0d04a6ee465def2e529e4c87f2118.tar.gz"
+checksum = "sha256:d0c8bf80b9804d4df5301bd428702352fe7e14f84f22027c3a2c084a0d9f69a7"
+format = "tar.gz"
+strip-prefix = "munit-fbbdf1467eb0d04a6ee465def2e529e4c87f2118"
+
+[package]
+name = "cabin-ports/munit"
+version = "0.4.1"
+license = "MIT AND CC0-1.0"
+include = ["COPYING", "munit.c", "munit.h"]
+
+# 0.4.1 is MUNIT_CURRENT_VERSION (munit.h:34) at the master commit above;
+# upstream's only tag, v0.2.0, is older, and meson.build's version is stale.
+# CC0-1.0 covers the portable-snippets clock in munit.c (lines 295-307).
+# Not ported: example.c.
+[target.munit]
+type = "library"
+sources = ["munit.c"]
+include-dirs = ["."]
+# Upstream builds with -std=c99 (Makefile:5, meson.build:6); munit.c sets its
+# own POSIX feature macros.  C11 is the oldest Cabin can lower for MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+links = "munit"
