@@ -83,6 +83,9 @@ static int check_substitute(void) {
   pcre2_code_8 *re = pcre2_compile_8((PCRE2_SPTR8) "a+", PCRE2_ZERO_TERMINATED,
                                      0, &err, &erroff, NULL);
   if (re == NULL) return fail("compile substitute pattern");
+  /* The JIT is the opt-in jit feature. */
+  if (pcre2_jit_compile_8(re, PCRE2_JIT_COMPLETE) != PCRE2_ERROR_JIT_BADOPTION)
+    return fail("JIT compiled without the jit feature");
   rc = pcre2_substitute_8(re, (PCRE2_SPTR8) "caaab aa", PCRE2_ZERO_TERMINATED,
                           0, PCRE2_SUBSTITUTE_GLOBAL, NULL, NULL,
                           (PCRE2_SPTR8) "<$0>", PCRE2_ZERO_TERMINATED, out,

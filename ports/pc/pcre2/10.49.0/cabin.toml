@@ -28,8 +28,16 @@ to = "src/pcre2_chartables.c"
 name = "cabin-ports/pcre2"
 # Upstream 10.49; Cabin versions have three components.
 version = "10.49.0"
-license = "BSD-3-Clause WITH PCRE2-exception"
-include = ["COPYING", "LICENCE.md", "include", "src"]
+# BSD-2-Clause: the JIT compiler in deps/sljit (its LICENSE; LICENCE.md).
+license = "BSD-3-Clause WITH PCRE2-exception AND BSD-2-Clause"
+include = [
+  "COPYING",
+  "LICENCE.md",
+  "deps/sljit/LICENSE",
+  "deps/sljit/sljit_src",
+  "include",
+  "src",
+]
 # Upstream compiles as C99 (CMakeLists.txt:122); C11 is the oldest
 # standard Cabin can lower for MSVC.
 c-standard = "c11"
@@ -43,9 +51,8 @@ interface-cxx-standard = "c++11"
 # wrapper, CMakeLists.txt:307-311).  Unicode support is on, upstream's
 # default (:408); config.h.generic supplies the rest of upstream's
 # default configuration (LF newline, link size 2, match and heap limits).
-# Not ported: the JIT compiler (SUPPORT_JIT, off by default upstream and
-# in ConanCenter; vcpkg turns it on), pcre2grep, pcre2test, and the
-# Debug-only PCRE2_DEBUG assertions CMake adds.
+# Not ported: pcre2grep, pcre2test, and the Debug-only PCRE2_DEBUG
+# assertions CMake adds.
 [profile]
 defines = [
   "HAVE_CONFIG_H",
@@ -71,6 +78,23 @@ defines = ["HAVE_BUILTIN_MUL_OVERFLOW"]
 
 [target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
 defines = ["HAVE_BUILTIN_ASSUME"]
+
+# The jit feature is upstream's PCRE2_SUPPORT_JIT, off by default
+# (CMakeLists.txt:394): SUPPORT_JIT makes pcre2_jit_compile.c include
+# sljit from deps/, and on Unix the libraries link the threads library
+# (:576-584), which sljit's allocator lock uses; Android's libc holds
+# pthreads and the NDK has no libpthread.  Where sljit has no code
+# generator for the CPU, the jit feature fails to compile, as upstream's
+# JIT build does (pcre2_jit_compile.c:83).
+[features]
+default = []
+jit = []
+
+[target.'cfg(feature = "jit")'.profile]
+defines = ["SUPPORT_JIT"]
+
+[target.'cfg(all(feature = "jit", family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # Each width library compiles PCRE2_SOURCES (CMakeLists.txt:821-853) with
 # its PCRE2_CODE_UNIT_WIDTH.  PCRE2_STATIC is public on the static
