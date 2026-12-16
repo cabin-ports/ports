@@ -16,12 +16,17 @@ license = "libpng-2.0 AND LicenseRef-libpng-1.6.35"
 # notice, whose wording matches no SPDX template (Libpng is an older one).
 # Only the library ships: LICENSE, AUTHORS (the Contributing Authors its
 # copyright notices name), and the sources and headers the target builds.
-# The rest of the release is not built: most of it (the SIMD units, tests,
-# scripts, projects and build files) is under the libpng license too, and
-# contrib/, ci/ and the Autotools-generated files carry other terms.
+# The rest of the release is not built: most of it (the other SIMD units,
+# tests, scripts, projects and build files) is under the libpng license too,
+# and contrib/, ci/ and the Autotools-generated files carry other terms.
 include = [
   "AUTHORS",
   "LICENSE",
+  "arm/arm_init.c",
+  "arm/filter_neon_intrinsics.c",
+  "arm/palette_neon_intrinsics.c",
+  "intel/filter_sse2_intrinsics.c",
+  "intel/intel_init.c",
   "png.c",
   "png.h",
   "pngconf.h",
@@ -56,9 +61,8 @@ include = [
 
 [target.png]
 type = "library"
-# The 15 portable C sources of the reference library. The optional
-# hand-written SIMD units (arm/, intel/, etc.) and the pngtest.c /
-# CLI tools are intentionally excluded — see the SIMD note below.
+# The 15 portable C sources of the reference library; the SIMD units
+# follow below. pngtest.c and the CLI tools are not built.
 sources = [
   "png.c",
   "pngerror.c",
@@ -80,21 +84,41 @@ include-dirs = ["."]
 # Cabin requires an explicit standard for every compiled language;
 # c11 is what this port has always compiled as.
 c-standard = "c11"
-# The portable sources reference the SIMD init hooks
-# (png_init_filter_functions_neon, _sse2, _vsx, _msa, _lsx) whenever the
-# target compiler advertises the extension, but those hooks live in
-# translation units not built above. Compiling the optimizations out keeps
-# the 15-source set self-contained and linkable on every architecture; the
-# C fallbacks are always present.
+deps = ["cabin-ports/zlib"]
+links = "png"
+
+# Hardware optimizations as upstream's CMakeLists.txt enables them by
+# default: the SSE2 row filters on x86, and the NEON row filters and palette
+# expansion on AArch64, each with the define CMake passes and, as there, no
+# instruction-set flag.
+[target.'cfg(any(arch = "x86", arch = "x86_64", arch = "x86_64h"))'.sources]
+png = ["intel/intel_init.c", "intel/filter_sse2_intrinsics.c"]
+
+[target.'cfg(any(arch = "x86", arch = "x86_64", arch = "x86_64h"))'.profile]
+defines = ["PNG_INTEL_SSE_OPT=1"]
+
+[target.'cfg(any(arch = "aarch64", arch = "aarch64_be"))'.sources]
+png = [
+  "arm/arm_init.c",
+  "arm/filter_neon_intrinsics.c",
+  "arm/palette_neon_intrinsics.c",
+]
+
+[target.'cfg(any(arch = "aarch64", arch = "aarch64_be"))'.profile]
+defines = ["PNG_ARM_NEON_OPT=2"]
+
+# Not ported: the PowerPC VSX, MIPS MSA/MMI and LoongArch LSX units, and the
+# 32-bit ARM NEON and RISC-V RVV ones that CMake leaves off by default.
+# pngpriv.h turns an optimization on by itself when the compiler advertises
+# the extension, and its init function lives in a unit not built here, so the
+# other architectures compile them out and use the C filters.
+[target.'cfg(not(any(arch = "x86", arch = "x86_64", arch = "x86_64h", arch = "aarch64", arch = "aarch64_be")))'.profile]
 defines = [
   "PNG_ARM_NEON_OPT=0",
-  "PNG_INTEL_SSE_OPT=0",
   "PNG_LOONGARCH_LSX_OPT=0",
   "PNG_MIPS_MSA_OPT=0",
   "PNG_POWERPC_VSX_OPT=0",
 ]
-deps = ["cabin-ports/zlib"]
-links = "png"
 
 # libpng's gamma and transform math calls pow()/floor() from libm. On
 # Unix that is a separate system library (required on glibc, a no-op on
