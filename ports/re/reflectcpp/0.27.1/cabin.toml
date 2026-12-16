@@ -3,6 +3,33 @@ url = "https://github.com/munich-data-engineering/reflect-cpp/archive/refs/tags/
 checksum = "sha256:c50b221080687b42f852b58e651441d8130107ece17312218e5d31ce081206ea"
 format = "tar.gz"
 strip-prefix = "reflect-cpp-0.27.1"
+# Patch 0001 backports upstream's MSVC 14.52 fix after v0.27.1 (issue #805;
+# commits cc493070 and 8c967003), only its replacement of std::invoke_result
+# with decltype: without it MSVC 14.52 rejects the consumer test (measured,
+# check-windows run 49776981852: view_t.hpp(14): error C3539: a
+# template-argument cannot be a type that contains 'auto').
+# MIT License notice of reflect-cpp, whose lines 0001 carries (the License's
+# condition that copies include it):
+# Copyright (c) 2023-2025 Code17 GmbH
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+patches = ["patches/0001-replace-invoke-result-with-decltype-for-msvc-14.52.patch"]
 
 # include/rfl/thirdparty and src/yyjson.c are upstream's bundled ctre,
 # enchantum and yyjson, which the package leaves out for their ports: the
@@ -149,6 +176,7 @@ include = [
   "include/rfl/yaml.hpp",
   "include/rfl/yas",
   "include/rfl/yas.hpp",
+  "patches",
   "src/reflectcpp.cpp",
   "src/reflectcpp_boost_serialization.cpp",
   "src/reflectcpp_cbor.cpp",
