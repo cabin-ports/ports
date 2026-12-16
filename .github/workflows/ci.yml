@@ -20,10 +20,12 @@ env:
   CABIN_REV: d10d7ea77023683d99aafa50956102e764d8cec2
 
 jobs:
-  smoke-linux:
+  # A second sample of the whole catalog in both orders: the first run's
+  # Linux pair met a source outage, and Windows ran one order only.
+  full-ab-linux:
     runs-on: ubuntu-24.04
     env:
-      PROBE: smoke
+      PROBE: full-ab
     steps: &check
       - uses: actions/checkout@v7.0.1
         with:
@@ -149,138 +151,16 @@ jobs:
           path: ${{ runner.temp }}/probe/out
           retention-days: 7
 
-  # The ports' own checks share these runners: few jobs at once, and one
-  # macOS job at a time.
-
-  smoke-macos:
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-      PROBE: smoke
-    steps: *check
-
-  smoke-windows:
-    runs-on: windows-2025-vs2026
-    env:
-      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
-      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: smoke
-    steps: *check
-
-  full-ab-linux:
-    needs: [smoke-linux]
-    runs-on: ubuntu-24.04
-    env:
-      PROBE: full-ab
-    steps: *check
-
   full-ba-linux:
-    needs: [smoke-linux]
     runs-on: ubuntu-24.04
     env:
       PROBE: full-ba
     steps: *check
 
-  share-fetch:
-    needs: [smoke-linux]
-    runs-on: ubuntu-24.04
-    env:
-      PROBE: share-fetch
-    steps: *check
-
-  share-use-linux:
-    needs: [share-fetch]
-    runs-on: ubuntu-24.04
-    env:
-      PROBE: share-use
-    steps: *check
-
-  fail-linux:
-    needs: [share-fetch]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
-    env:
-      PROBE: fail
-    steps: *check
-
-  small-linux:
-    needs: [fail-linux]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
-    env:
-      PROBE: small
-    steps: *check
-
-  full-ab-windows:
-    needs: [smoke-windows]
+  full-ba-windows:
     runs-on: windows-2025-vs2026
     env:
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: full-ab
-    steps: *check
-
-  fail-windows:
-    needs: [smoke-windows]
-    runs-on: windows-2025-vs2026
-    env:
-      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
-      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: fail
-      PROBE_LATE_OFF: "1"
-    steps: *check
-
-  share-use-windows:
-    needs: [share-fetch, fail-windows]
-    if: ${{ !cancelled() }}
-    runs-on: windows-2025-vs2026
-    env:
-      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
-      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: share-use
-    steps: *check
-
-  small-windows:
-    needs: [share-use-windows]
-    if: ${{ !cancelled() }}
-    runs-on: windows-2025-vs2026
-    env:
-      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
-      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-      PROBE: small
-    steps: *check
-
-  full-ab-macos:
-    needs: [smoke-macos]
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-      PROBE: full-ab
-    steps: *check
-
-  fail-macos:
-    needs: [full-ab-macos]
-    if: ${{ !cancelled() }}
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-      PROBE: fail
-    steps: *check
-
-  share-use-macos:
-    needs: [share-fetch, fail-macos]
-    if: ${{ !cancelled() }}
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-      PROBE: share-use
-    steps: *check
-
-  small-macos:
-    needs: [share-use-macos]
-    if: ${{ !cancelled() }}
-    runs-on: macos-26
-    env:
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-      PROBE: small
+      PROBE: full-ba
     steps: *check
