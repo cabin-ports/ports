@@ -4,54 +4,20 @@ checksum = "sha256:4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628f
 format = "tar.gz"
 strip-prefix = "speex-1.2.1"
 # configure generates the public speex_config_types.h from its template
-# (configure.ac:260-323, 346).  The copy step below copies the template to
-# that name, and patch 0001 fills it in as configure does wherever
-# <stdint.h> provides the exact-width types (measured on macOS arm64 and
-# x86-64).  speex_types.h includes it outside Windows and Apple, which
-# typedef the types themselves.
-# BSD-3-Clause notice of speex_config_types.h.in (COPYING), whose lines
-# 0001 carries (the condition that redistributions of source code retain
-# it):
-# Copyright 2002-2008     Xiph.org Foundation
-# Copyright 2002-2008     Jean-Marc Valin
-# Copyright 2005-2007     Analog Devices Inc.
-# Copyright 2005-2008     Commonwealth Scientific and Industrial Research
-#                         Organisation (CSIRO)
-# Copyright 1993, 2002, 2006 David Rowe
-# Copyright 2003          EpicGames
-# Copyright 1992-1994     Jutta Degener, Carsten Bormann
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-# - Redistributions of source code must retain the above copyright
-# notice, this list of conditions and the following disclaimer.
-#
-# - Redistributions in binary form must reproduce the above copyright
-# notice, this list of conditions and the following disclaimer in the
-# documentation and/or other materials provided with the distribution.
-#
-# - Neither the name of the Xiph.org Foundation nor the names of its
-# contributors may be used to endorse or promote products derived from
-# this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR
-# CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-# EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-# PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-# LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-# NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-# SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-in-speex-config-types-h.patch"]
+# (configure.ac:260-323, 346).  The copy step below fills the template in
+# as configure does wherever <stdint.h> provides the exact-width types
+# (measured on macOS arm64 and x86-64).  speex_types.h includes it outside
+# Windows and Apple, which typedef the types themselves.
 
 [[package.upstream.copy]]
 from = "include/speex/speex_config_types.h.in"
 to = "include/speex/speex_config_types.h"
+[package.upstream.copy.fill]
+INCLUDE_STDINT = "#include <stdint.h>"
+SIZE16 = "int16_t"
+USIZE16 = "uint16_t"
+SIZE32 = "int32_t"
+USIZE32 = "uint32_t"
 
 [package]
 name = "cabin-ports/speex"
@@ -59,7 +25,7 @@ version = "1.2.1"
 license = "BSD-3-Clause AND TU-Berlin-1.0"
 # TU-Berlin-1.0: libspeex/lpc.c, from GSM 06.10; the rest is BSD-3-Clause
 # (COPYING).
-include = ["COPYING", "include", "libspeex", "patches"]
+include = ["COPYING", "include", "libspeex"]
 # Upstream states no standard; C11 is the oldest Cabin can request from
 # MSVC.
 c-standard = "c11"
