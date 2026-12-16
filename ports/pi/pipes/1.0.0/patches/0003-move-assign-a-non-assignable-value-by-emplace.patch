@@ -1,0 +1,17 @@
+--- a/include/pipes/helpers/assignable.hpp
++++ b/include/pipes/helpers/assignable.hpp
+@@ -20,6 +20,14 @@
+     }
+     assignable& operator=(assignable&& other)
+     {
++#if __cplusplus >= 201703L
++        if constexpr (!std::is_move_assignable<optional<T>>::value)
++        {
++            if (this != &other)
++                value_.emplace(std::move(*other.value_));
++        }
++        else
++#endif
+         value_ = std::move(other.value_);
+         return *this;
+     }

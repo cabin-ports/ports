@@ -17,6 +17,11 @@ static int failures = 0;
     }                                                            \
   } while (0)
 
+// One closure type for every factor, so that two pipelines have the same type.
+static auto times(int k) {
+  return [k](int i) { return i * k; };
+}
+
 int main() {
   // filter and transform into push_back.
   {
@@ -83,6 +88,17 @@ int main() {
                 return std::make_pair(w, static_cast<int>(w.size()));
               }) >>= pipes::insert(out);
     CHECK((out == std::map<std::string, int>{{"cabin", 5}, {"map", 3}, {"pipe", 4}}));
+  }
+
+  // Move assignment replaces a pipeline that holds a capturing lambda.
+  {
+    std::vector<int> in{1, 2, 3};
+    std::vector<int> doubled, tripled;
+    auto p = pipes::transform(times(2)) >>= pipes::push_back(doubled);
+    p = pipes::transform(times(3)) >>= pipes::push_back(tripled);
+    in >>= p;
+    CHECK(doubled.empty());
+    CHECK((tripled == std::vector<int>{3, 6, 9}));
   }
 
   return failures == 0 ? 0 : 1;
