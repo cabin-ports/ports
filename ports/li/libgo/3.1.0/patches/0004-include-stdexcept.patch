@@ -1,0 +1,10 @@
+--- a/libgo/common/spinlock.h
++++ b/libgo/common/spinlock.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "config.h"
+ #include <exception>
++#include <stdexcept>
+ 
+ namespace co
+ {
