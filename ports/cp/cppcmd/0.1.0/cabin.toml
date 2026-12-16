@@ -30,6 +30,7 @@ strip-prefix = "cppcmd-0.1.0"
 # SOFTWARE.
 patches = [
   "patches/0001-include-limits.patch",
+  "patches/0002-include-cstdint.patch",
 ]
 
 [package]

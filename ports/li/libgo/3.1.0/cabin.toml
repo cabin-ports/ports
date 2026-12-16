@@ -69,7 +69,7 @@ strip-prefix = "libgo-3.1-stable"
 patches = [
   "patches/0001-add-cmake-config-h.patch",
   "patches/0002-rename-fcontext-symbols.patch",
-  "patches/0004-include-stdexcept.patch",
+  "patches/0003-declare-select-with-c-linkage-on-macos.patch",
 ]
 
 [package]

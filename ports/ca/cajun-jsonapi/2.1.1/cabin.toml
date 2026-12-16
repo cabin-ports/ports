@@ -37,6 +37,7 @@ strip-prefix = "cajun-jsonapi-2.1.1"
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 patches = [
   "patches/0001-include-cstdint.patch",
+  "patches/0002-include-functional.patch",
 ]
 
 [package]

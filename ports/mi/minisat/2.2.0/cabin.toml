@@ -31,6 +31,7 @@ strip-prefix = "minisat-releases-2.2.0"
 # OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 patches = [
   "patches/0001-declare-the-mkLit-default-on-its-definition.patch",
+  "patches/0002-space-before-PRIi64.patch",
 ]
 
 [package]

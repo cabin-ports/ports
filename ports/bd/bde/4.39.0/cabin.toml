@@ -22,7 +22,12 @@ strip-prefix = "bde-4.39.0.0"
 # See the License for the specific language governing permissions and
 # limitations under the License.
 patches = [
+  # cabin-ports/pcre2 puts pcre2.h at its include root.
   "patches/0001-include-pcre2-h-from-the-include-root.patch",
+  # bsls_compilerfeatures.cpp reads Apple clang's version as an LLVM one and
+  # so requires sized deallocation, which Apple clang leaves off by default.
+  # Upstream main (e263b11, 2026-11-11) still has the check.
+  "patches/0002-skip-the-sized-deallocation-check-on-apple-clang.patch",
 ]
 
 [package]

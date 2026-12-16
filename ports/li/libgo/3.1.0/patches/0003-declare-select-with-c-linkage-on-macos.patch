@@ -1,0 +1,11 @@
+--- a/libgo/netio/unix/hook.cpp
++++ b/libgo/netio/unix/hook.cpp
+@@ -1,3 +1,8 @@
++#if defined(__APPLE__)
++extern "C" {
++#include <sys/select.h>
++}
++#endif
+ #include "hook.h"
+ #include <dlfcn.h>
+ #include <fcntl.h>

@@ -41,6 +41,7 @@ strip-prefix = "cppcodec-0.2"
 # IN THE SOFTWARE.
 patches = [
   "patches/0001-parenthesize-numeric-limits-max-and-min.patch",
+  "patches/0002-call-padder-from-encode.patch",
 ]
 
 [package]

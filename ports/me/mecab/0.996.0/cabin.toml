@@ -52,7 +52,7 @@ strip-prefix = "mecab-3a07c4eefaffb4e7a0690a7f4e5e0263d3ddb8a3"
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 patches = [
   "patches/0001-define-wpath-force-for-msvc.patch",
-  "patches/0003-declare-the-static-library-api-on-windows.patch",
+  "patches/0002-include-functional-for-binary-function.patch",
   "patches/0004-keep-errors-without-dllmain-in-a-static-build.patch",
 ]
 

@@ -32,6 +32,7 @@ strip-prefix = "Chipmunk2D-Chipmunk-7.0.3"
 # SOFTWARE.
 patches = [
   "patches/0001-include-sysctl-only-on-apple.patch",
+  "patches/0002-give-empty-structs-a-member.patch",
 ]
 
 [package]
