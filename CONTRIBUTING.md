@@ -61,8 +61,9 @@ Ports reach consumers as published `cabin-ports/*` registry packages
 here is consumed from a user's manifest directly.
 
 To rebuild a port's sources, Cabin downloads the archive, verifies its pinned checksum, safely
-extracts it, applies the declared `[[package.upstream.copy]]` steps and then the declared
-`[package.upstream].patches` as byte-exact unified diffs.
+extracts it, applies the declared `[[package.upstream.copy]]` steps, creates the declared
+`[package.upstream].empty-files`, and then applies the declared `[package.upstream].patches` as
+byte-exact unified diffs.
 
 - Sources must be pinned by URL and SHA-256.  Floating references (`latest`, branches, tag-only
   without integrity) are rejected.
@@ -85,7 +86,63 @@ Each step copies one already-present file in the extracted source to a second in
 Both paths are validated as relative paths inside the source tree, the copy runs after extraction
 and before the manifest is written (so the committed `cabin.toml` always wins), and the source file
 is covered by the archive's pinned SHA-256.  This is a **static file copy**, not a build script: it
-cannot run commands, generate content, or read anything outside the extracted archive.
+cannot run commands or read anything outside the extracted archive, and the only content it
+writes that the archive does not hold is a [filled template](#filling-a-template-with-fill).
+
+### Filling a template with `fill`
+
+Where upstream's build writes a file from a template - CMake's `configure_file`, or the `@NAME@`
+placeholders Meson and Autoconf also substitute - a copy step that carries a `fill` table writes
+the bytes that build would:
+
+```toml
+[[package.upstream.copy]]
+from = "src/h3lib/include/h3api.h.in"
+to = "include/h3/h3api.h"
+fill = { H3_VERSION_MAJOR = "4", H3_VERSION_MINOR = "6", H3_VERSION_PATCH = "0" }
+```
+
+The table names every placeholder and `#cmakedefine` the filled file uses and nothing else, so a
+release that adds or drops one fails to rebuild until the manifest follows
+([Filling a template](https://cabinpkg.com/docs/manifest/#filling-a-template) lists the forms).
+A changed value fails nothing: take each one again for a new version, from upstream's build files
+and not from one machine's configured output.
+
+A filled file is the same on every machine, so never fill in one platform's answer where
+upstream's build probes the platform or the compiler:
+
+- A placeholder that stands only in `#if` lines (`#if @HAVE_FORK@`) takes a preprocessor test,
+  such as `HAVE_FORK = "!defined(_WIN32)"`.
+- A macro that upstream defines either way, as 1 or 0, and that every reader uses only in `#if`
+  takes a parenthesized expression without `defined`, which a macro must not expand to there.  A
+  name the compiler does not define counts as 0 in it: under MSVC
+  `(__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)` is true, and
+  `(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)` is false.
+- Any other value that differs between platforms or compilers needs a patch that states the test.
+  At a `#cmakedefine` only `false` leaves the macro undefined: any string, a test or `"0"`
+  included, defines it on every platform.
+
+A header that only the package's own sources read takes such values from the manifest's `defines`
+where they can give them, as the next section describes.
+
+### Creating empty files with `empty-files`
+
+Some sources include a header that upstream's build generates and that the package's own sources
+alone read, such as a `config.h`.  When the archive does not hold that path and the manifest's
+`defines` give every macro the header would define that those sources read, the port creates it
+empty instead of filling or patching one in:
+
+```toml
+[package.upstream]
+# ... url / checksum / format / strip-prefix ...
+empty-files = ["config.h"]
+```
+
+A generated header that consumers include, directly or through an installed header, stays a file
+that defines the macros they or the package read: a filled template, or a patch that adds it.  Do
+not move those macros to `interface-defines` unless upstream's build passes them to consumers: a
+definition on the command line reaches every file a consumer compiles, whether or not it includes
+the header.
 
 ### Correcting sources with `[package.upstream].patches`
 
@@ -166,9 +223,11 @@ requires it build only
   takes the first of a manifest setting, a copy step ([Upstream sources](#upstream-sources)), a
   patch, or a [build script](#build-scripts) that can express it, except where a script may run
   upstream's own build.  A patch changes only what the build needs, besides the notices a
-  license requires of the recipe ([Licenses and notices](#licenses-and-notices)).  To fill in a
-  template, a copy step places it and the patch edits only what the fill-in changes, unless a
-  patch that adds the whole file is smaller.  A patch never carries an unchanged copy of upstream's files or of
+  license requires of the recipe ([Licenses and notices](#licenses-and-notices)).  A template
+  is filled by a copy step's `fill`.  Where [`fill` cannot state a
+  value](#filling-a-template-with-fill) or read the template, a copy step places it and the patch
+  edits only what the fill-in changes, unless a patch that adds the whole file is smaller.  A
+  patch never carries an unchanged copy of upstream's files or of
   another project's code.  A consumer test carries only the inputs it needs that the package
   does not include, with their origin and notices.  Every patch has a purpose its `cabin.toml`
   states, and a published version's manifest and patches stay as they are for a cosmetic change
