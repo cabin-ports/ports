@@ -1,0 +1,34 @@
+[package.upstream]
+url = "https://github.com/microsoft/inflatelib/archive/refs/tags/v1.0.0.tar.gz"
+checksum = "sha256:e107cdab84e0ebc808f1b553b7c1e7878e6e41d391f983ba000332bd3fc30653"
+format = "tar.gz"
+strip-prefix = "inflatelib-1.0.0"
+
+[package]
+name = "cabin-ports/inflatelib"
+version = "1.0.0"
+license = "MIT"
+include = ["LICENSE", "src/include", "src/lib"]
+
+# Not reproduced: unconditional position-independent code and hidden symbol
+# visibility (src/lib/CMakeLists.txt:41-42; Cabin drops a dependency's raw
+# compiler flags).
+# Not ported: the Doxygen API documentation (INFLATELIB_API_DOC,
+# CMakeLists.txt:11, off by default).
+# C11 is upstream's stated standard (src/lib/CMakeLists.txt:30-33).  The C
+# header is C89 (measured: gcc 16 and clang, -std=c89 -pedantic-errors, the
+# include directory passed as -isystem); inflatelib.hpp needs C++20 for <span>
+# (inflatelib.hpp:17).
+[target.inflatelib]
+type = "library"
+sources = [
+  "src/lib/bitstream.c",
+  "src/lib/huffman_tree.c",
+  "src/lib/inflate.c",
+  "src/lib/window.c",
+]
+include-dirs = ["src/include"]
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++20"
+links = "inflatelib"
