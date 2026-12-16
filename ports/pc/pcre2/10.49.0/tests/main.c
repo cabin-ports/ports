@@ -129,6 +129,38 @@ static int check_compile_error(void) {
   return 0;
 }
 
+/* Group and recursion repeats size their copies with pcre2_chkdint.c's
+   checked multiply; 65534 more copies of a 40000-code-unit group exceed
+   the overflow limit. */
+static int check_group_repeats(void) {
+  static char big[3 + 20000 + sizeof "){0,65535}"];
+  int err;
+  PCRE2_SIZE erroff;
+  PCRE2_SIZE *ov;
+  pcre2_match_data_8 *md;
+  int rc;
+  pcre2_code_8 *re = pcre2_compile_8((PCRE2_SPTR8) "(?:ab){3}(c|d)(?1){2,4}",
+                                     PCRE2_ZERO_TERMINATED, 0, &err, &erroff,
+                                     NULL);
+  if (re == NULL) return fail("compile repeated groups");
+  md = pcre2_match_data_create_from_pattern_8(re, NULL);
+  rc = pcre2_match_8(re, (PCRE2_SPTR8) "xabababcdcdy", PCRE2_ZERO_TERMINATED,
+                     0, 0, md, NULL);
+  ov = pcre2_get_ovector_pointer_8(md);
+  if (rc != 2 || ov[0] != 1 || ov[1] != 11 || ov[2] != 7 || ov[3] != 8)
+    return fail("repeated group match offsets");
+  pcre2_match_data_free_8(md);
+  pcre2_code_free_8(re);
+  memcpy(big, "(?:", 3);
+  memset(big + 3, 'a', 20000);
+  memcpy(big + 3 + 20000, "){0,65535}", sizeof "){0,65535}");
+  if (pcre2_compile_8((PCRE2_SPTR8)big, PCRE2_ZERO_TERMINATED, 0, &err,
+                      &erroff, NULL) != NULL ||
+      err != PCRE2_ERROR_PATTERN_TOO_LARGE)
+    return fail("oversized group repeat not rejected");
+  return 0;
+}
+
 /* U+1F600 is one code unit in 32-bit mode and a surrogate pair in 16-bit
    mode. */
 static int check_utf16(void) {
@@ -203,8 +235,8 @@ static int check_posix(void) {
 
 int main(void) {
   if (check_config() || check_utf8() || check_substitute() || check_dfa() ||
-      check_compile_error() || check_utf16() || check_utf32() ||
-      check_posix())
+      check_compile_error() || check_group_repeats() || check_utf16() ||
+      check_utf32() || check_posix())
     return 1;
   puts("pcre2 ok");
   return 0;

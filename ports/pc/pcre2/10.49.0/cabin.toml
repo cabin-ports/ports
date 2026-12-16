@@ -45,9 +45,7 @@ interface-cxx-standard = "c++11"
 # default configuration (LF newline, link size 2, match and heap limits).
 # Not ported: the JIT compiler (SUPPORT_JIT, off by default upstream and
 # in ConanCenter; vcpkg turns it on), pcre2grep, pcre2test, and the
-# Debug-only PCRE2_DEBUG assertions CMake adds.  config.h.generic leaves
-# the compiler-probe macros (HAVE_BUILTIN_*, HAVE_ATTRIBUTE_UNINITIALIZED)
-# undefined, so the sources use their portable fallbacks.
+# Debug-only PCRE2_DEBUG assertions CMake adds.
 [profile]
 defines = [
   "HAVE_CONFIG_H",
@@ -56,6 +54,23 @@ defines = [
   "SUPPORT_PCRE2_8",
   "SUPPORT_UNICODE",
 ]
+
+# What upstream's compile checks find (CMakeLists.txt:261-276), which
+# config.h.generic leaves undefined.  __builtin_mul_overflow is for GCC
+# and for Apple Clang targeting macOS alone, from the first versions
+# that have it: before LLVM 20, Clang's -O0 code for it calls
+# compiler-rt's __muloti4 on AArch64, which macOS's runtime has and
+# libgcc and MSVC's runtime lack.
+# HAVE_ATTRIBUTE_UNINITIALIZED (:222-225) only defines
+# PCRE2_KEEP_UNINITIALIZED, which no source uses.
+[target.'cfg(any(cc = "gcc", cc = "clang", cc = "apple-clang", cc = "clang-cl"))'.profile]
+defines = ["HAVE_BUILTIN_UNREACHABLE"]
+
+[target.'cfg(any(all(cc = "gcc", cc_version = ">=5"), all(cc = "apple-clang", cc_version = ">=7.3", os = "macos")))'.profile]
+defines = ["HAVE_BUILTIN_MUL_OVERFLOW"]
+
+[target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
+defines = ["HAVE_BUILTIN_ASSUME"]
 
 # Each width library compiles PCRE2_SOURCES (CMakeLists.txt:821-853) with
 # its PCRE2_CODE_UNIT_WIDTH.  PCRE2_STATIC is public on the static
