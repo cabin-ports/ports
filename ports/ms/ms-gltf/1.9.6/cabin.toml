@@ -1,0 +1,93 @@
+[package.upstream]
+url = "https://github.com/microsoft/glTF-SDK/archive/refs/tags/r1.9.6.0.tar.gz"
+checksum = "sha256:f3049d2b8ecebb914f634496918ab645f7ce452a67a5b4210e7354dc7c0059ab"
+format = "tar.gz"
+strip-prefix = "glTF-SDK-r1.9.6.0"
+# build.c is the package's build script, because upstream's build generates
+# what GLTFSDK/Source/Schema.cpp includes: the script writes SchemaJson.h, the
+# schemas of GLTFSDK/schema as string constants, as
+# GLTFSDK/GenerateSchemaJsonHeader.ps1 does, and the target compiles a copy of
+# Schema.cpp beside it, so the header stays private as upstream keeps it.  It
+# needs nothing of the machine.
+# 0001 includes <limits> and <vector> in the seven files that use them without
+# including them, which g++ 16 rejects (measured: "'numeric_limits' is not a
+# member of 'std'"); upstream's d01d1090, after r1.9.6.0, adds four of them.
+# MIT License notice of the files whose lines 0001 carries (LICENSE; the
+# License's condition that copies include it):
+# Copyright (c) Microsoft Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE
+patches = ["patches/0001-include-limits-and-vector.patch"]
+
+[package]
+name = "cabin-ports/ms-gltf"
+# The r1.9.6.0 tag, without its zero fourth component.
+version = "1.9.6"
+# BSL-1.0: thirdPartyNotices.txt states it for "Files with code adopted from
+# Boost", and GLTFSDK/Inc/GLTFSDK/ExtensionHandlers.h credits boost::hash_combine.
+license = "MIT AND BSL-1.0"
+include = [
+  "GLTFSDK/Inc",
+  "GLTFSDK/Source",
+  "GLTFSDK/schema",
+  "LICENSE",
+  "README.md",
+  "patches",
+  "thirdPartyNotices.txt",
+]
+
+[dependencies]
+# The RapidJSON commit External/RapidJSON/CMakeRapidJSONDownload.txt.in pins.
+# Deserialize of a manifest that breaks a schema "dependencies" rule, such as
+# "scene" without "scenes", reaches undefined behavior in its schema.h:2268
+# (measured with UBSan: "reference binding to null pointer"); upstream's
+# 004a5cec, after r1.9.6.0, patches RapidJSON for it.
+"cabin-ports/rapidjson" = "=2022.5.24"
+
+[target.GLTFSDK]
+type = "library"
+sources = [
+  "GLTFSDK/Source/AnimationUtils.cpp",
+  "GLTFSDK/Source/BufferBuilder.cpp",
+  "GLTFSDK/Source/Color.cpp",
+  "GLTFSDK/Source/Deserialize.cpp",
+  "GLTFSDK/Source/Document.cpp",
+  "GLTFSDK/Source/Extension.cpp",
+  "GLTFSDK/Source/ExtensionHandlers.cpp",
+  "GLTFSDK/Source/ExtensionsKHR.cpp",
+  "GLTFSDK/Source/GLBResourceReader.cpp",
+  "GLTFSDK/Source/GLBResourceWriter.cpp",
+  "GLTFSDK/Source/GLTFResourceReader.cpp",
+  "GLTFSDK/Source/GLTFResourceWriter.cpp",
+  "GLTFSDK/Source/Math.cpp",
+  "GLTFSDK/Source/MeshPrimitiveUtils.cpp",
+  "GLTFSDK/Source/MicrosoftGeneratorVersion.cpp",
+  "GLTFSDK/Source/PBRUtils.cpp",
+  "GLTFSDK/Source/ResourceWriter.cpp",
+  "GLTFSDK/Source/SchemaValidation.cpp",
+  "GLTFSDK/Source/Serialize.cpp",
+  "GLTFSDK/Source/Validation.cpp",
+  "GLTFSDK/Source/Version.cpp",
+]
+include-dirs = ["GLTFSDK/Inc"]
+# CMakeLists.txt:17-18.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++14"
+deps = [{ name = "cabin-ports/rapidjson", public = true }]
+links = "GLTFSDK"

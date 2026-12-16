@@ -1,0 +1,70 @@
+--- a/GLTFSDK/Inc/GLTFSDK/PBRUtils.h
++++ b/GLTFSDK/Inc/GLTFSDK/PBRUtils.h
+@@ -5,6 +5,7 @@
+ 
+ #include <GLTFSDK/Color.h>
+ #include <GLTFSDK/ExtensionsKHR.h>
++#include <limits>
+ 
+ namespace Microsoft
+ {
+--- a/GLTFSDK/Inc/GLTFSDK/ResourceReaderUtils.h
++++ b/GLTFSDK/Inc/GLTFSDK/ResourceReaderUtils.h
+@@ -8,6 +8,7 @@
+ #include <string>
+ #include <vector>
+ #include <cmath>
++#include <limits>
+ 
+ namespace Microsoft
+ {
+--- a/GLTFSDK/Inc/GLTFSDK/StreamCacheLRU.h
++++ b/GLTFSDK/Inc/GLTFSDK/StreamCacheLRU.h
+@@ -5,6 +5,7 @@
+ 
+ #include <GLTFSDK/StreamCache.h>
+ 
++#include <limits>
+ #include <list>
+ 
+ namespace Microsoft
+--- a/GLTFSDK/Inc/GLTFSDK/StreamUtils.h
++++ b/GLTFSDK/Inc/GLTFSDK/StreamUtils.h
+@@ -5,6 +5,7 @@
+ 
+ #include <istream>
+ #include <ostream>
++#include <vector>
+ 
+ namespace Microsoft
+ {
+--- a/GLTFSDK/Inc/GLTFSDK/Traverse.h
++++ b/GLTFSDK/Inc/GLTFSDK/Traverse.h
+@@ -5,6 +5,7 @@
+ 
+ #include <GLTFSDK/Document.h>
+ 
++#include <limits>
+ #include <queue>
+ #include <stack>
+ 
+--- a/GLTFSDK/Source/Validation.cpp
++++ b/GLTFSDK/Source/Validation.cpp
+@@ -5,6 +5,7 @@
+ 
+ #include <GLTFSDK/BufferBuilder.h>
+ 
++#include <limits>
+ #include <sstream>
+ 
+ using namespace Microsoft::glTF;
+--- a/GLTFSDK/Source/Version.cpp
++++ b/GLTFSDK/Source/Version.cpp
+@@ -8,6 +8,7 @@
+ #include <set>
+ #include <regex>
+ #include <sstream>
++#include <limits>
+ 
+ using namespace Microsoft::glTF;
+ 
