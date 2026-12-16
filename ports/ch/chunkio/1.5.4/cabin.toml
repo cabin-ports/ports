@@ -3,8 +3,8 @@ url = "https://github.com/fluent/chunkio/archive/refs/tags/v1.5.4.tar.gz"
 checksum = "sha256:70a863851682b19ff6823dd54f8c0d6dfb010864e57d0853e4bf80dd7d2a6d66"
 format = "tar.gz"
 strip-prefix = "chunkio-1.5.4"
-# The copy steps place the two headers CMakeLists.txt configures (:102-110),
-# and patch 0001 fills them in: the version, and the CIO_HAVE_* flags
+# The copy steps place the two headers CMakeLists.txt configures (:102-110);
+# the second fills in the version (:4-7), and patch 0001 the CIO_HAVE_* flags
 # cio_info.h records (cmake/macros.cmake) for the build's defaults and
 # probes (:60-100): the filesystem backend (CIO_BACKEND_FILESYSTEM, on by
 # default), getpagesize everywhere but Windows, and posix_fallocate on Linux
@@ -14,10 +14,9 @@ strip-prefix = "chunkio-1.5.4"
 # take posix_fallocate.  Patch 0002 spells mk_list.h's typeof as __typeof__, which
 # GCC and Clang accept in ISO modes (see c-standard below); MSVC takes the
 # header's _WIN32 container_of, which has none.
-# Apache License 2.0 notice of include/chunkio/cio_info.h.in, include/chunkio/cio_version.h.in and
+# Apache License 2.0 notice of include/chunkio/cio_info.h.in and
 # deps/monkey/include/monkey/mk_core/mk_list.h, whose lines 0001 and 0002 carries (the License's
-# section 4(c), that copies retain it).  include/chunkio/cio_info.h.in and
-# include/chunkio/cio_version.h.in:
+# section 4(c), that copies retain it).  include/chunkio/cio_info.h.in:
 # Copyright 2018-2020 Eduardo Silva <eduardo@monkey.io>
 # deps/monkey/include/monkey/mk_core/mk_list.h:
 # Copyright 2001-2017 Eduardo Silva <eduardo@monkey.io>
@@ -46,6 +45,7 @@ to = "include/chunkio/cio_info.h"
 [[package.upstream.copy]]
 from = "include/chunkio/cio_version.h.in"
 to = "include/chunkio/cio_version.h"
+fill = { CIO_VERSION_MAJOR = "1", CIO_VERSION_MINOR = "5", CIO_VERSION_PATCH = "4", CIO_VERSION_STR = "1.5.4" }
 
 [package]
 name = "cabin-ports/chunkio"
