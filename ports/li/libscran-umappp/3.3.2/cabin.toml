@@ -1,0 +1,55 @@
+[package.upstream]
+# The v3.3.2 tag archive.
+url = "https://github.com/libscran/umappp/archive/refs/tags/v3.3.2.tar.gz"
+checksum = "sha256:43504eda3994f13d613d2597ca7a2ce9d0f0b1774e2aea3427f54d9fb4726e88"
+format = "tar.gz"
+strip-prefix = "umappp-3.3.2"
+
+# Named after vcpkg's port; upstream's repository is libscran/umappp and its
+# CMake package is libscran_umappp (CMakeLists.txt:55-62).
+[package]
+name = "cabin-ports/libscran-umappp"
+version = "3.3.2"
+license = "BSD-2-Clause"
+include = ["LICENSE", "include"]
+
+# Upstream's target links all six unconditionally (CMakeLists.txt:33) at
+# these floors (:25-30; cmake/Config.cmake.in:4-9), and the headers include
+# each of them, Eigen directly (Options.hpp, spectral_init.hpp).  The
+# versions are the ones on main, inside those ranges.
+[dependencies]
+"cabin-ports/eigen3" = "=5.0.1"
+"cabin-ports/knncolle" = "=3.1.1"
+"cabin-ports/ltla-aarand" = "=1.1.0"
+"cabin-ports/ltla-cppirlba" = "=3.1.0"
+"cabin-ports/ltla-sanisizer" = "=0.2.2"
+"cabin-ports/ltla-subpar" = "=0.5.0"
+
+# Header-only, as upstream's CMake interface target libscran::umappp
+# (CMakeLists.txt:11-18): include/ is the include root in the build tree
+# (:15) and the installed headers keep their umappp/ directory (:16, :49-50),
+# so consumers write `#include "umappp/umappp.hpp"` (README.md:22).  C++17 is
+# upstream's interface requirement (target_compile_features cxx_std_17, :18).
+# umappp has no C API.
+#
+# Parallel layout optimization starts std::thread workers
+# (optimize_layout.hpp), which need pthreads that upstream's target does not
+# link.  Folded into libc since glibc 2.34, where the extra -lpthread is a
+# harmless no-op.  Defining UMAPPP_NO_PARALLEL_OPTIMIZATION stays the
+# consumer's to do.  Not ported: the tests, the docs, and the CMake package
+# files.
+[target.libscran-umappp]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
+deps = [
+  { name = "cabin-ports/eigen3", public = true },
+  { name = "cabin-ports/knncolle", public = true },
+  { name = "cabin-ports/ltla-aarand", public = true },
+  { name = "cabin-ports/ltla-cppirlba", public = true },
+  { name = "cabin-ports/ltla-sanisizer", public = true },
+  { name = "cabin-ports/ltla-subpar", public = true },
+]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["pthread"]
