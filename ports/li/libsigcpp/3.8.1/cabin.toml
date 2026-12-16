@@ -5,25 +5,21 @@ url = "https://github.com/libsigcplusplus/libsigcplusplus/archive/refs/tags/3.8.
 checksum = "sha256:d168c799c32c35b8a036484875df7ac692ec1ad2d7de7f9630c8b1b38617e41f"
 format = "tar.gz"
 strip-prefix = "libsigcplusplus-3.8.1"
-# 0001 fills in sigc++config.h as Meson, upstream's primary build, does
-# (meson.build:236-256): version 3.8.1, deprecated API kept.  Apart from its
-# change line, the result is byte-identical to the release's
-# untracked/MSVC_NMake/sigc++config.h.
-# sigc++config.h.meson, whose lines 0001 carries, is under COPYING's LGPL-3.0 and has no notice of
-# its own.
-patches = [
-  "patches/0001-configure-config-header.patch",
-]
 
+# sigc++config.h as upstream's CMake build configures it
+# (CMakeLists.txt:18-27,56): version 3.8.1, deprecated API kept, the values
+# Meson, upstream's primary build, also sets (meson.build:236-256).  Unlike
+# Meson's sigc++config.h.meson, the CMake template has no include guard.
 [[package.upstream.copy]]
-from = "sigc++config.h.meson"
+from = "sigc++config.h.cmake"
 to = "sigc++config.h"
+fill = { SIGCXX_DISABLE_DEPRECATED = false, SIGCXX_MAJOR_VERSION = "3", SIGCXX_MINOR_VERSION = "8", SIGCXX_MICRO_VERSION = "1" }
 
 [package]
 name = "cabin-ports/libsigcpp"
 version = "3.8.1"
 license = "LGPL-3.0-or-later"
-include = ["COPYING", "patches", "sigc++", "sigc++config.h"]
+include = ["COPYING", "sigc++", "sigc++config.h"]
 cxx-standard = "c++17"
 
 # The package is LGPL-3.0-or-later (meson.build:5, COPYING): most files are
