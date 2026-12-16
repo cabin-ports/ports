@@ -1,0 +1,11 @@
+--- a/include/pipes/helpers/optional.hpp
++++ b/include/pipes/helpers/optional.hpp
+@@ -11,7 +11,7 @@
+ {
+ namespace detail
+ {
+-#if __cplusplus >= 201703L
++#if __cplusplus >= 201703L && !(defined(_MSC_VER) && !defined(__clang__))
+     using nullopt_t = std::nullopt_t;
+     static const nullopt_t nullopt = std::nullopt;
+ 

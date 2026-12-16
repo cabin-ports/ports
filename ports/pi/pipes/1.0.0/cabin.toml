@@ -5,8 +5,13 @@ format = "tar.gz"
 strip-prefix = "pipes-1.0.0"
 # send.hpp uses size_t without including <cstddef> (measured: check-linux, "send.hpp:12:18: error: 'size_t' has not been declared").
 # helpers/optional.hpp takes std::optional from C++17 on without including <optional> (measured: check-linux, "optional.hpp:12:28: error: 'nullopt_t' in namespace 'std' does not name a type").
+# With /Zc:__cplusplus, cl takes that C++17 branch too, and its std::optional of a lambda cannot
+# be assigned as helpers/assignable.hpp:23 does (measured, cl 14.52 at C++17: "error C2280:
+# 'std::optional<T> &std::optional<T>::operator =(const std::optional<T> &)': attempting to
+# reference a deleted function"); 0003 keeps cl on the fallback optional it compiles without
+# the switch.
 # MIT License notice of pipes (LICENSE), covering include/pipes/send.hpp and
-# include/pipes/helpers/optional.hpp, whose lines 0001 and 0002 carry (the
+# include/pipes/helpers/optional.hpp, whose lines 0001 to 0003 carry (the
 # License's condition that copies include it):
 # Copyright (c) 2017 Jonathan Boccara
 #
@@ -27,7 +32,11 @@ strip-prefix = "pipes-1.0.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-cstddef.patch", "patches/0002-include-optional.patch"]
+patches = [
+  "patches/0001-include-cstddef.patch",
+  "patches/0002-include-optional.patch",
+  "patches/0003-keep-the-fallback-optional-on-cl.patch",
+]
 
 [package]
 name = "cabin-ports/pipes"
