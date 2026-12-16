@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: true
 
 env:
@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: arch-avx, os: windows-2025-vs2026, rev: f63c4f71fd5e5f3da8d798197f6157dcc66f0b25 }
+          - { label: zc-cplusplus-pipes, os: windows-2025-vs2026, rev: 546d08c4452c2961d91af97fde4c79a475811429, since: e1f09ae96ac56d143ec5e607d747a9975f8ca103 }
     env:
       CABIN_SDK_OPENSSL_DIR: ${{ startsWith(matrix.os, 'windows') && 'C:\Program Files\OpenSSL' || '/opt/homebrew/opt/openssl@3' }}
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
@@ -71,9 +71,11 @@ jobs:
       - name: List the ports
         shell: bash
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      # PORTS_CHANGED_SINCE stays unset: every port is selected.
-      - name: Select every port
+      # An empty PORTS_CHANGED_SINCE selects every port.
+      - name: Select the ports
         shell: bash
+        env:
+          PORTS_CHANGED_SINCE: ${{ matrix.since }}
         run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/selected"
       - name: Verify them
         shell: bash
