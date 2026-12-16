@@ -80,10 +80,33 @@ nsync = [
   "platform/win32/src/pthread_key_win32.cc",
 ]
 
-[target.'cfg(os = "linux")'.profile]
+# On x86_64 platform/x86_64 comes before platform/posix, as in upstream's
+# Makefiles and Bazel build (CMake lists posix first): cputype.h then sets
+# ATM_LD_IS_ACQ_ST_IS_REL_, so acquire loads and release stores use a compiler
+# barrier instead of a full fence where platform/gcc_old and platform/macos
+# read it.
+[target.'cfg(all(os = "linux", arch = "x86_64"))'.profile]
+include-dirs = [
+  "platform/linux",
+  "platform/gcc",
+  "platform/x86_64",
+  "platform/posix",
+  "internal",
+]
+
+[target.'cfg(all(os = "linux", not(arch = "x86_64")))'.profile]
 include-dirs = ["platform/linux", "platform/gcc", "platform/posix", "internal"]
 
-[target.'cfg(os = "macos")'.profile]
+[target.'cfg(all(os = "macos", arch = "x86_64"))'.profile]
+include-dirs = [
+  "platform/macos",
+  "platform/clang",
+  "platform/x86_64",
+  "platform/posix",
+  "internal",
+]
+
+[target.'cfg(all(os = "macos", not(arch = "x86_64")))'.profile]
 include-dirs = ["platform/macos", "platform/clang", "platform/posix", "internal"]
 
 [target.'cfg(all(os = "windows", cc = "msvc", arch = "x86_64"))'.profile]
