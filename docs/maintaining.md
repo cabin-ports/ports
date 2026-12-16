@@ -146,7 +146,11 @@ directory that holds nothing, so each port resolves what it depends on among the
 with it, and prints from the
 [verification record](https://cabinpkg.com/docs/package-format/#verification-records) which
 versions each build resolved.  It hands Cabin the selection as a file (`--manifest-path-file`),
-so no command-line length limits it, and the ports are verified one after another.  CI also passes
+so no command-line length limits it.  CI also passes `--fetch-first`: Cabin downloads the
+upstream archive of every selected port into the job's cache and checks each against its pin
+before it builds any port, so a source that is unreachable, gone, or changed fails the job within
+minutes, with every such port listed, instead of when that port's turn comes.  The ports then
+build from the cache, as many at once as the runner has CPUs.  CI also passes
 `--keep-going`, so a port that fails stops none of the others, and Cabin skips what depends on
 it.  The job then fails, and its summary lists each failed or skipped
 port with Cabin's error code and what the code means: `upstream_unreachable` may pass on a later

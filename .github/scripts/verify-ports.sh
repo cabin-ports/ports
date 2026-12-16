@@ -10,8 +10,10 @@
 # resolved.
 #
 # With `--keep-going` among FLAGS, `cabin` names each port that failed,
-# with its error code, or was skipped for a dependency that did; the
-# script classifies them in the step summary for whoever reads the run.
+# with its error code, or was skipped for a dependency that did; with
+# `--fetch-first`, each whose upstream archive it could not fetch, before
+# it builds any.  The script classifies them in the step summary for
+# whoever reads the run.
 # The classification only reports: the record, written only when every
 # port verified, is what publishing trusts.
 set -euo pipefail
@@ -30,8 +32,9 @@ fi
 # before the system's.  Cabin starts without them.
 git_bash="/$(tr '[:upper:]' '[:lower:]' <<<"${MSYSTEM:-}")/bin:/usr/bin:"
 
-# Cabin's closing list: "N of the M packages were not verified:", then
-# a line per port, "  `name version` failed: <code>" or "... skipped: <why>".
+# Cabin's closing list: a line that ends "packages were not verified:",
+# then a line per port, "  `name version` failed: <code>" or
+# "... skipped: <why>".
 classify() {
   awk '
     / packages were not verified:$/ { listed = 1; next }
