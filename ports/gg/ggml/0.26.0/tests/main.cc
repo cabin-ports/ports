@@ -1,6 +1,7 @@
-// C++ consumer: drives the CPU backend through ggml-backend, ggml-alloc and
-// gguf, holding everything in ggml-cpp.h's owning pointers, and checks the
-// results against sums computed here.
+// C++ consumer: drives the CPU backend, and the BLAS backend where the port
+// builds it, through ggml-backend, ggml-alloc and gguf, holding everything in
+// ggml-cpp.h's owning pointers, and checks the results against sums computed
+// here.
 #include <ggml.h>
 #include <ggml-alloc.h>
 #include <ggml-backend.h>
@@ -13,6 +14,10 @@
 #include <cstring>
 #include <string>
 #include <vector>
+
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
 
 namespace {
 
@@ -178,6 +183,71 @@ void test_repack(ggml_backend_dev_t dev, ggml_backend_t backend) {
   std::printf("ggml (C++): repacked Q4_0 kernel checked\n");
 }
 
+// The BLAS backend, which the port builds on macOS and iOS: its registered
+// device multiplies W x through Accelerate's cblas_sgemm, converting F16
+// weights to F32 first.  Each size is at least 32, the smallest the device
+// takes, and the integer values make every product exact in F32.
+void test_blas() {
+  ggml_backend_dev_t dev = ggml_backend_dev_by_name("BLAS");
+#if defined(__APPLE__) && (TARGET_OS_OSX || TARGET_OS_IOS)
+  CHECK(dev != nullptr);
+#endif
+  if (!dev) {
+    std::printf("ggml (C++): no BLAS backend in this build\n");
+    return;
+  }
+  CHECK(ggml_backend_dev_backend_reg(dev) == ggml_backend_reg_by_name("BLAS"));
+  CHECK(ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_ACCEL);
+  CHECK(std::string(ggml_backend_dev_description(dev)) == "Accelerate");
+  ggml_backend_ptr backend(ggml_backend_dev_init(dev, nullptr));
+  CHECK(backend != nullptr && std::string(ggml_backend_name(backend.get())) == "BLAS");
+  if (!backend) return;
+
+  constexpr int K = 40, M = 36, N = 33;
+  std::vector<float> w(K * M), x(K * N);
+  for (int i = 0; i < K * M; ++i) w[i] = float(i * 7 % 11 - 5);
+  for (int i = 0; i < K * N; ++i) x[i] = float(i * 5 % 13 - 6);
+
+  for (ggml_type type : {GGML_TYPE_F32, GGML_TYPE_F16}) {
+    ggml_context_ptr data = metadata_context();
+    ggml_tensor *wt = ggml_new_tensor_2d(data.get(), type, K, M);
+    ggml_tensor *xt = ggml_new_tensor_2d(data.get(), GGML_TYPE_F32, K, N);
+    ggml_backend_buffer_ptr buffer(ggml_backend_alloc_ctx_tensors(data.get(), backend.get()));
+    CHECK(buffer != nullptr);
+    if (!buffer) continue;
+    if (type == GGML_TYPE_F16) {
+      std::vector<ggml_fp16_t> h(w.size());
+      ggml_fp32_to_fp16_row(w.data(), h.data(), K * M);
+      ggml_backend_tensor_set(wt, h.data(), 0, ggml_nbytes(wt));
+    } else {
+      ggml_backend_tensor_set(wt, w.data(), 0, ggml_nbytes(wt));
+    }
+    ggml_backend_tensor_set(xt, x.data(), 0, ggml_nbytes(xt));
+
+    ggml_context_ptr ops = metadata_context();
+    ggml_tensor *y = ggml_mul_mat(ops.get(), wt, xt);
+    CHECK(ggml_backend_supports_op(backend.get(), y));
+    ggml_cgraph *graph = ggml_new_graph(ops.get());
+    ggml_build_forward_expand(graph, y);
+    ggml_gallocr_ptr results = compute(backend.get(), graph);
+    CHECK(results != nullptr);
+    if (!results) continue;
+
+    std::vector<float> got(M * N);
+    ggml_backend_tensor_get(y, got.data(), 0, ggml_nbytes(y));
+    int wrong = 0;
+    for (int n = 0; n < N; ++n) {
+      for (int m = 0; m < M; ++m) {
+        int dot = 0;
+        for (int k = 0; k < K; ++k) dot += int(w[m * K + k]) * int(x[n * K + k]);
+        if (got[n * M + m] != float(dot)) ++wrong;
+      }
+    }
+    CHECK(wrong == 0);
+  }
+  std::printf("ggml (C++): BLAS backend checked\n");
+}
+
 // A GGUF file built in memory: key-value pairs and one tensor, read back.
 void test_gguf() {
   const float values[] = {1.5f, -2.0f, 3.25f, 0.0f};
@@ -229,6 +299,7 @@ int main() {
     test_mul_mat(backend.get());
     test_repack(dev, backend.get());
   }
+  test_blas();
   test_gguf();
   std::printf("ggml (C++): %s\n", failures == 0 ? "ok" : "FAILED");
   return failures == 0 ? 0 : 1;
