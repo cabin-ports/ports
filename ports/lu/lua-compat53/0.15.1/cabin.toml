@@ -1,0 +1,30 @@
+[package.upstream]
+url = "https://github.com/lunarmodules/lua-compat-5.3/archive/refs/tags/v0.15.1.tar.gz"
+checksum = "sha256:16c4bd7b72a156e3b575ce2b5ebe2ec00611a14c485dd15dc3814647a589c7f8"
+format = "tar.gz"
+strip-prefix = "lua-compat-5.3-0.15.1"
+
+[package]
+name = "cabin-ports/lua-compat53"
+version = "0.15.1"
+license = "MIT"
+include = ["LICENSE", "README.md", "c-api"]
+
+# The C API shim (c-api/), used as upstream's README describes: without
+# COMPAT53_PREFIX, compat-5.3.h includes compat-5.3.c itself.  Not ported: the
+# Lua 5.3 library backports in the package root and compat53/, which upstream
+# builds only as runtime Lua modules (rockspecs/compat53-0.15.1-1.rockspec).
+# Upstream states no language standard; the interface standards are those of
+# the Lua port, at which the consumer tests build (measured).
+# With Lua 5.5.1, the only Lua in the catalog, the header does nothing beyond
+# lua_assert and LUA_KFUNCTION (README.md: "When run under Lua 5.3+, this module
+# does nothing"), so its Lua 5.1 and 5.2 shims are not exercised.
+[target.lua-compat53]
+type = "header-only"
+include-dirs = ["c-api"]
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+deps = [{ name = "cabin-ports/lua", public = true }]
+
+[dependencies]
+"cabin-ports/lua" = "=5.5.1"
