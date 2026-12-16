@@ -11,6 +11,10 @@
 #include <memory>
 #include <string>
 
+#ifndef OPENTRACING_BUILD_DYNAMIC_LOADING
+#error "opentracing/config.h does not enable dynamic loading"
+#endif
+
 namespace ot = opentracing;
 namespace mt = opentracing::mocktracer;
 
