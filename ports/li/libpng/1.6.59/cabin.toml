@@ -115,10 +115,10 @@ defines = ["PNG_ARM_NEON_OPT=2"]
 
 # CMake assumes VSX even on older PowerPC targets. Use its setting only
 # when the compiler targets VSX. Undefined identifiers are zero in #if.
-[target.'cfg(any(arch = "powerpc", arch = "powerpc64"))'.sources]
+[target.'cfg(any(arch = "powerpc", arch = "powerpcle", arch = "ppc", arch = "ppcle", arch = "powerpc64"))'.sources]
 png = ["powerpc/powerpc_init.c", "powerpc/filter_vsx_intrinsics.c"]
 
-[target.'cfg(any(arch = "powerpc", arch = "powerpc64"))'.profile]
+[target.'cfg(any(arch = "powerpc", arch = "powerpcle", arch = "ppc", arch = "ppcle", arch = "powerpc64"))'.profile]
 defines = ["PNG_POWERPC_VSX_OPT=(2*__VSX__)"]
 
 # Cabin folds both byte orders into the same arch. CMake enables these
@@ -144,7 +144,7 @@ png = ["loongarch/loongarch_lsx_init.c", "loongarch/filter_lsx_intrinsics.c"]
 
 # Suppress pngpriv.h's auto-detection where the corresponding init units
 # are absent. CMake leaves 32-bit ARM NEON and RISC-V RVV off by default.
-[target.'cfg(not(any(arch = "aarch64", arch = "aarch64_be", arch = "powerpc", arch = "powerpc64", arch = "mips", arch = "mips64", all(arch = "loongarch64", os = "linux"))))'.profile]
+[target.'cfg(not(any(arch = "aarch64", arch = "aarch64_be", arch = "powerpc", arch = "powerpcle", arch = "ppc", arch = "ppcle", arch = "powerpc64", arch = "mips", arch = "mips64", all(arch = "loongarch64", os = "linux"))))'.profile]
 defines = [
   "PNG_ARM_NEON_OPT=0",
   "PNG_LOONGARCH_LSX_OPT=0",
