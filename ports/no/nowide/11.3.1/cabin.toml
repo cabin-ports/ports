@@ -1,0 +1,57 @@
+[package.upstream]
+url = "https://github.com/boostorg/nowide/releases/download/v11.3.1/nowide_standalone_v11.3.1.tar.gz"
+checksum = "sha256:eaec4d331e3961f5eeb10c46a11691d62047900a7a40765b0f23cdd3181e6ca6"
+format = "tar.gz"
+strip-prefix = "nowide_standalone_v11.3.1"
+
+[package]
+name = "cabin-ports/nowide"
+version = "11.3.1"
+license = "BSL-1.0"
+include = ["LICENSE", "include", "src"]
+
+[dependencies]
+"cabin-ports/boost-filesystem" = { version = "=1.92.0", optional = true }
+
+[features]
+boost-filesystem = ["dep:cabin-ports/boost-filesystem"]
+
+# CMakeLists.txt requires C++11. C++14 is the first mode Cabin can request
+# from MSVC. Keep the default static build and src/filebuf.cpp's large-file
+# APIs (fseeko/ftello on Unix, _fseeki64/_ftelli64 on MSVC).
+# Cabin omits CMake's hidden visibility flags for registry dependencies.
+# Shared libraries linking this archive may export Nowide symbols.
+[target.nowide]
+type = "library"
+sources = [
+  "src/console_buffer.cpp",
+  "src/cstdio.cpp",
+  "src/cstdlib.cpp",
+  "src/filebuf.cpp",
+  "src/iostream.cpp",
+  "src/stat.cpp",
+]
+include-dirs = ["include"]
+defines = ["NOWIDE_NO_LIB"]
+interface-defines = ["NOWIDE_NO_LIB"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "nowide"
+
+# Only nowide/filesystem.hpp needs Boost.Filesystem and its C++14 minimum.
+[target.nowide_filesystem]
+type = "header-only"
+required-features = ["boost-filesystem"]
+interface-cxx-standard = "c++14"
+deps = [
+  { name = "nowide", public = true },
+  { name = "cabin-ports/boost-filesystem", public = true },
+]
+
+# nowide::args calls CommandLineToArgvW.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["shell32"]
+
+# Only the Windows console streams use CMake's init_priority probe.
+[target.'cfg(all(os = "windows", any(cxx = "gcc", cxx = "clang", cxx = "clang-cl")))'.profile]
+defines = ["NOWIDE_HAS_INIT_PRIORITY"]
