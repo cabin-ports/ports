@@ -5,8 +5,10 @@
 #include <edl/geometrytools.h>
 #include <edl/interpolationcurve.h>
 #include <edl/profile.h>
+#include <edl/shortdeltavector.h>
 
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 
 namespace {
@@ -57,6 +59,16 @@ int main() {
 
   check(edl::almostEqual(0.1 + 0.2, 0.3), "almostEqual(0.1 + 0.2, 0.3)");
   check(!edl::almostEqual(1.0, 1.0 + 1e-9), "!almostEqual(1, 1 + 1e-9)");
+
+  using Deltas = ShortDeltaVector<std::uint64_t>;
+  const std::uint64_t word = 0x0102030405060708ULL;
+  const auto* native = reinterpret_cast<const unsigned char*>(&word);
+  check(Deltas::m_IsBigEndian == (native[0] == 1), "native byte order");
+  std::uint8_t bytes[8];
+  Deltas::rawSet(word, bytes, 8);
+  for (unsigned i = 0; i < 8; ++i)
+    check(bytes[i] == 8 - i, "little-endian delta");
+  check(Deltas::get(bytes, 8) == word, "read delta");
 
   // The constructor's default points are cleared; without sub-sampling the
   // curve is linear between (0, 0), (1, 1) and (2, 4).
