@@ -1,6 +1,6 @@
 // Drives Nano::Signal through member, const member, free-function and functor
 // slots, overload selection, automatic disconnection, return accumulation,
-// reentrant disconnection and the thread-safe policy.
+// and reentrant disconnection. All checks run on one thread.
 #include <nano_signal_slot.hpp>
 
 #include <cstdio>
@@ -40,14 +40,29 @@ struct Counter_TS : Nano::Observer<Nano::TS_Policy<>> {
   void add(int v) { total += v; }
 };
 
-struct Counter_Safe : Nano::Observer<Nano::ST_Policy_Safe> {
-  Nano::Signal<void(int), Nano::ST_Policy_Safe>* sig = nullptr;
-  int hits = 0;
-  void once(int) {
-    ++hits;
-    sig->disconnect<&Counter_Safe::once>(*this);
-  }
-};
+template <typename Policy>
+void check_reentrant_disconnect() {
+  struct Counter_Safe : Nano::Observer<Policy> {
+    Nano::Signal<void(int), Policy>* sig = nullptr;
+    int hits = 0;
+    void once(int) {
+      ++hits;
+      sig->template disconnect<&Counter_Safe::once>(*this);
+    }
+  };
+
+  Counter_Safe sf1, sf2;
+  Nano::Signal<void(int), Policy> ss;
+  sf1.sig = sf2.sig = &ss;
+  ss.template connect<&Counter_Safe::once>(sf1);
+  ss.template connect<&Counter_Safe::once>(sf2);
+  ss.fire(1);
+  CHECK(sf1.hits == 1);
+  CHECK(sf2.hits == 1);
+  ss.fire(1);
+  CHECK(sf1.hits + sf2.hits == 2);
+  CHECK(ss.is_empty());
+}
 
 }  // namespace
 
@@ -124,15 +139,22 @@ int main() {
 
   // disconnect_all drops every connection of an observer.
   s.connect<&Counter::add>(c);
-  r.connect<&Counter::twice>(c);
+  CHECK(!s.is_empty());
   c.disconnect_all();
   CHECK(c.is_empty());
   CHECK(s.is_empty());
+  CHECK(o1.is_empty());
+  CHECK(o2.is_empty());
+  CHECK(r.is_empty());
   c.total = 0;
   s.fire(1);
+  o1.fire(1);
+  o2.fire(1, 1);
   CHECK(c.total == 0);
+  int calls = 0;
+  r.fire_accumulate([&](int) { ++calls; }, 3);
+  CHECK(calls == 0);
 
-  // The thread-safe policy gives the same results.
   Counter_TS t;
   Nano::Signal<void(int), Nano::TS_Policy<>> ts;
   ts.connect<&Counter_TS::add>(t);
@@ -140,19 +162,8 @@ int main() {
   ts.fire(7);
   CHECK(t.total == 12);
 
-  // The safe single-thread policy lets every slot run although each one
-  // disconnects itself while the signal is firing.
-  Counter_Safe sf1, sf2;
-  Nano::Signal<void(int), Nano::ST_Policy_Safe> ss;
-  sf1.sig = sf2.sig = &ss;
-  ss.connect<&Counter_Safe::once>(sf1);
-  ss.connect<&Counter_Safe::once>(sf2);
-  ss.fire(1);
-  CHECK(sf1.hits == 1);
-  CHECK(sf2.hits == 1);
-  ss.fire(1);
-  CHECK(sf1.hits + sf2.hits == 2);
-  CHECK(ss.is_empty());
+  check_reentrant_disconnect<Nano::ST_Policy_Safe>();
+  check_reentrant_disconnect<Nano::TS_Policy_Safe<>>();
 
   if (failures != 0) return 1;
   std::puts("nano-signal-slot: ok");
