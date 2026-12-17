@@ -2,109 +2,110 @@
 url = "https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz"
 checksum = "sha256:f5ec19151c0f4f15ca018c22b17b6f6739a672a4fc0c085b692aef69a154ebef"
 format = "tar.gz"
-strip-prefix = "hiredis-1.5.1"
-
-# The headers upstream's CMake build installs (CMakeLists.txt:129-133, :208,
-# :135-136), under the hiredis/ directory it installs them in, so consumers
-# write <hiredis/hiredis.h> as with its installed package (README.md:683);
-# the archive root, with the tests and examples, stays off the include path.
-# The qt, redismoduleapi and libsdevent adapters are left out: 16 copy steps at most.
-[[package.upstream.copy]]
-from = "alloc.h"
-to = "include/hiredis/alloc.h"
+# Keep the archive prefix so cabin install --lib includes the targets
+# of patch 0001's three forwarding headers without exposing bare names.
+# That leaves enough of the 16 copy steps for all installed adapters,
+# including qt.h itself so moc sees Q_OBJECT. Consumers supply their SDKs.
+patches = ["patches/0001-forward-core-headers.patch"]
 
 [[package.upstream.copy]]
-from = "async.h"
-to = "include/hiredis/async.h"
+from = "hiredis-1.5.1/async.h"
+to = "hiredis/async.h"
 
 [[package.upstream.copy]]
-from = "hiredis.h"
-to = "include/hiredis/hiredis.h"
+from = "hiredis-1.5.1/hiredis.h"
+to = "hiredis/hiredis.h"
 
 [[package.upstream.copy]]
-from = "hiredis_ssl.h"
-to = "include/hiredis/hiredis_ssl.h"
+from = "hiredis-1.5.1/hiredis_ssl.h"
+to = "hiredis/hiredis_ssl.h"
 
 [[package.upstream.copy]]
-from = "read.h"
-to = "include/hiredis/read.h"
+from = "hiredis-1.5.1/sockcompat.h"
+to = "hiredis/sockcompat.h"
 
 [[package.upstream.copy]]
-from = "sds.h"
-to = "include/hiredis/sds.h"
+from = "hiredis-1.5.1/adapters/ae.h"
+to = "hiredis/adapters/ae.h"
 
 [[package.upstream.copy]]
-from = "sockcompat.h"
-to = "include/hiredis/sockcompat.h"
+from = "hiredis-1.5.1/adapters/glib.h"
+to = "hiredis/adapters/glib.h"
 
 [[package.upstream.copy]]
-from = "adapters/ae.h"
-to = "include/hiredis/adapters/ae.h"
+from = "hiredis-1.5.1/adapters/ivykis.h"
+to = "hiredis/adapters/ivykis.h"
 
 [[package.upstream.copy]]
-from = "adapters/glib.h"
-to = "include/hiredis/adapters/glib.h"
+from = "hiredis-1.5.1/adapters/libev.h"
+to = "hiredis/adapters/libev.h"
 
 [[package.upstream.copy]]
-from = "adapters/ivykis.h"
-to = "include/hiredis/adapters/ivykis.h"
+from = "hiredis-1.5.1/adapters/libevent.h"
+to = "hiredis/adapters/libevent.h"
 
 [[package.upstream.copy]]
-from = "adapters/libev.h"
-to = "include/hiredis/adapters/libev.h"
+from = "hiredis-1.5.1/adapters/libhv.h"
+to = "hiredis/adapters/libhv.h"
 
 [[package.upstream.copy]]
-from = "adapters/libevent.h"
-to = "include/hiredis/adapters/libevent.h"
+from = "hiredis-1.5.1/adapters/libsdevent.h"
+to = "hiredis/adapters/libsdevent.h"
 
 [[package.upstream.copy]]
-from = "adapters/libhv.h"
-to = "include/hiredis/adapters/libhv.h"
+from = "hiredis-1.5.1/adapters/libuv.h"
+to = "hiredis/adapters/libuv.h"
 
 [[package.upstream.copy]]
-from = "adapters/libuv.h"
-to = "include/hiredis/adapters/libuv.h"
+from = "hiredis-1.5.1/adapters/macosx.h"
+to = "hiredis/adapters/macosx.h"
 
 [[package.upstream.copy]]
-from = "adapters/macosx.h"
-to = "include/hiredis/adapters/macosx.h"
+from = "hiredis-1.5.1/adapters/poll.h"
+to = "hiredis/adapters/poll.h"
 
 [[package.upstream.copy]]
-from = "adapters/poll.h"
-to = "include/hiredis/adapters/poll.h"
+from = "hiredis-1.5.1/adapters/qt.h"
+to = "hiredis/adapters/qt.h"
+
+[[package.upstream.copy]]
+from = "hiredis-1.5.1/adapters/redismoduleapi.h"
+to = "hiredis/adapters/redismoduleapi.h"
 
 [package]
 name = "cabin-ports/hiredis"
 version = "1.5.1"
 # COPYING is BSD-3-Clause.  ffc.h, which read.c includes (read.c:51-67), is
 # MIT (ffc.h:1, full text in the file).
-license = "BSD-3-Clause AND MIT"
+# adapters/qt.h carries its own BSD-2-Clause terms.
+license = "BSD-3-Clause AND MIT AND BSD-2-Clause"
 include = [
-  "COPYING",
-  "alloc.c",
-  "alloc.h",
-  "async.c",
-  "async.h",
-  "async_private.h",
-  "dict.c",
-  "dict.h",
-  "ffc.h",
-  "fmacros.h",
-  "hiredis.c",
-  "hiredis.h",
-  "hiredis_ssl.h",
-  "include",
-  "net.c",
-  "net.h",
-  "read.c",
-  "read.h",
-  "sds.c",
-  "sds.h",
-  "sdsalloc.h",
-  "sockcompat.c",
-  "sockcompat.h",
-  "ssl.c",
-  "win32.h",
+  "hiredis",
+  "hiredis-1.5.1/COPYING",
+  "hiredis-1.5.1/alloc.c",
+  "hiredis-1.5.1/alloc.h",
+  "hiredis-1.5.1/async.c",
+  "hiredis-1.5.1/async.h",
+  "hiredis-1.5.1/async_private.h",
+  "hiredis-1.5.1/dict.c",
+  "hiredis-1.5.1/dict.h",
+  "hiredis-1.5.1/ffc.h",
+  "hiredis-1.5.1/fmacros.h",
+  "hiredis-1.5.1/hiredis.c",
+  "hiredis-1.5.1/hiredis.h",
+  "hiredis-1.5.1/hiredis_ssl.h",
+  "hiredis-1.5.1/net.c",
+  "hiredis-1.5.1/net.h",
+  "hiredis-1.5.1/read.c",
+  "hiredis-1.5.1/read.h",
+  "hiredis-1.5.1/sds.c",
+  "hiredis-1.5.1/sds.h",
+  "hiredis-1.5.1/sdsalloc.h",
+  "hiredis-1.5.1/sockcompat.c",
+  "hiredis-1.5.1/sockcompat.h",
+  "hiredis-1.5.1/ssl.c",
+  "hiredis-1.5.1/win32.h",
+  "patches",
 ]
 # hiredis is C99 (CMakeLists.txt:38); C11 is the oldest standard Cabin can
 # request from MSVC.  The headers include <stdint.h>, which C++ has from
@@ -140,22 +141,22 @@ link-libs = ["m"]
 [target.hiredis]
 type = "library"
 sources = [
-  "alloc.c",
-  "async.c",
-  "hiredis.c",
-  "net.c",
-  "read.c",
-  "sds.c",
-  "sockcompat.c",
+  "hiredis-1.5.1/alloc.c",
+  "hiredis-1.5.1/async.c",
+  "hiredis-1.5.1/hiredis.c",
+  "hiredis-1.5.1/net.c",
+  "hiredis-1.5.1/read.c",
+  "hiredis-1.5.1/sds.c",
+  "hiredis-1.5.1/sockcompat.c",
 ]
-include-dirs = ["include"]
+include-dirs = ["."]
 links = "hiredis"
 
 # Upstream's hiredis_ssl.
 [target.hiredis-ssl]
 type = "library"
-sources = ["ssl.c"]
-include-dirs = ["include"]
+sources = ["hiredis-1.5.1/ssl.c"]
+include-dirs = ["."]
 deps = [
   { name = "hiredis", public = true },
   { name = "cabin-ports/openssl:ssl", public = true },

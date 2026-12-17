@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/hiredis/alloc.h
+@@ -0,0 +1 @@
++#include "../hiredis-1.5.1/alloc.h"
+--- /dev/null
++++ b/hiredis/read.h
+@@ -0,0 +1 @@
++#include "../hiredis-1.5.1/read.h"
+--- /dev/null
++++ b/hiredis/sds.h
+@@ -0,0 +1 @@
++#include "../hiredis-1.5.1/sds.h"
