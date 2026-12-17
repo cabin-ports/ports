@@ -12,6 +12,11 @@ include = ["LICENSE", "lib/include", "lib/src"]
 
 # lib/CMakeLists.txt builds the C11 runtime independently of the Python
 # generator. The public header includes <stdint.h> and <stdbool.h>.
+#
+# pbtools.h declares pbtools_repeated_numeric_scalar_info_decode and
+# pbtools_repeated_varint_info_decode, but upstream defines neither.
+# With too little workspace, decoding can omit repeated submessages
+# and still report that it consumed the entire input.
 [target.pbtools]
 type = "library"
 links = "pbtools"
