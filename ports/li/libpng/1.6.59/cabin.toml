@@ -27,6 +27,11 @@ include = [
   "arm/palette_neon_intrinsics.c",
   "intel/filter_sse2_intrinsics.c",
   "intel/intel_init.c",
+  "loongarch/filter_lsx_intrinsics.c",
+  "loongarch/loongarch_lsx_init.c",
+  "mips/filter_mmi_inline_assembly.c",
+  "mips/filter_msa_intrinsics.c",
+  "mips/mips_init.c",
   "png.c",
   "png.h",
   "pngconf.h",
@@ -49,6 +54,8 @@ include = [
   "pngwrite.c",
   "pngwtran.c",
   "pngwutil.c",
+  "powerpc/filter_vsx_intrinsics.c",
+  "powerpc/powerpc_init.c",
 ]
 
 # libpng's encoder/decoder call into zlib for the DEFLATE stream, so
@@ -87,10 +94,7 @@ c-standard = "c11"
 deps = ["cabin-ports/zlib"]
 links = "png"
 
-# Hardware optimizations as upstream's CMakeLists.txt enables them by
-# default: the SSE2 row filters on x86, and the NEON row filters and palette
-# expansion on AArch64, each with the define CMake passes and, as there, no
-# instruction-set flag.
+# Use CMake's default SSE2 and NEON settings without changing the CPU baseline.
 [target.'cfg(any(arch = "x86", arch = "x86_64", arch = "x86_64h"))'.sources]
 png = ["intel/intel_init.c", "intel/filter_sse2_intrinsics.c"]
 
@@ -107,12 +111,38 @@ png = [
 [target.'cfg(any(arch = "aarch64", arch = "aarch64_be"))'.profile]
 defines = ["PNG_ARM_NEON_OPT=2"]
 
-# Not ported: the PowerPC VSX, MIPS MSA/MMI and LoongArch LSX units, and the
-# 32-bit ARM NEON and RISC-V RVV ones that CMake leaves off by default.
-# pngpriv.h turns an optimization on by itself when the compiler advertises
-# the extension, and its init function lives in a unit not built here, so the
-# other architectures compile them out and use the C filters.
-[target.'cfg(not(any(arch = "x86", arch = "x86_64", arch = "x86_64h", arch = "aarch64", arch = "aarch64_be")))'.profile]
+# CMake assumes VSX even on older PowerPC targets. Use its setting only
+# when the compiler targets VSX. Undefined identifiers are zero in #if.
+[target.'cfg(any(arch = "powerpc", arch = "powerpc64"))'.sources]
+png = ["powerpc/powerpc_init.c", "powerpc/filter_vsx_intrinsics.c"]
+
+[target.'cfg(any(arch = "powerpc", arch = "powerpc64"))'.profile]
+defines = ["PNG_POWERPC_VSX_OPT=(2*__VSX__)"]
+
+# Cabin folds both byte orders into the same arch. CMake enables these
+# only on little-endian MIPS. pngpriv.h checks the ISA and MMI ABI.
+# The MMI filter also uses Loongson EXT loads and stores.
+[target.'cfg(any(arch = "mips", arch = "mips64"))'.sources]
+png = [
+  "mips/mips_init.c",
+  "mips/filter_msa_intrinsics.c",
+  "mips/filter_mmi_inline_assembly.c",
+]
+
+[target.'cfg(any(arch = "mips", arch = "mips64"))'.profile]
+defines = [
+  "PNG_MIPS_MSA_OPT=(2*__MIPSEL__)",
+  "PNG_MIPS_MMI_OPT=(__MIPSEL__*__mips_loongson_ext)",
+]
+
+# The LSX initializer uses Linux getauxval. Cabin cannot apply -mlsx to
+# just these two files, so let pngpriv.h check compiler support first.
+[target.'cfg(all(arch = "loongarch64", os = "linux"))'.sources]
+png = ["loongarch/loongarch_lsx_init.c", "loongarch/filter_lsx_intrinsics.c"]
+
+# Suppress pngpriv.h's auto-detection where the corresponding init units
+# are absent. CMake leaves 32-bit ARM NEON and RISC-V RVV off by default.
+[target.'cfg(not(any(arch = "aarch64", arch = "aarch64_be", arch = "powerpc", arch = "powerpc64", arch = "mips", arch = "mips64", all(arch = "loongarch64", os = "linux"))))'.profile]
 defines = [
   "PNG_ARM_NEON_OPT=0",
   "PNG_LOONGARCH_LSX_OPT=0",
