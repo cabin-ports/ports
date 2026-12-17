@@ -14,7 +14,8 @@ include = ["LICENSE", "include"]
 # On Apple Clang and GCC, parsi/fn/expect.hpp needs parsi/charset.hpp first,
 # as in parsi/parsi.hpp. anyof resumes at the failed parser's cursor.
 # With runtime bounds, repeat counts zero matches even when it consumes input.
-# Unbounded repeat can loop forever if its parser succeeds without advancing.
+# With runtime bounds or no upper bound, repeat can loop forever if its
+# parser succeeds without advancing.
 [target.parsi]
 type = "header-only"
 include-dirs = ["include"]
