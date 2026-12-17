@@ -1,0 +1,5 @@
+--- a/src/utils/err.c
++++ b/src/utils/err.c
+@@ -30 +30 @@
+-#ifdef NN_HAVE_BACKTRACE
++#if defined NN_HAVE_BACKTRACE && (!defined __ANDROID__ || __ANDROID_API__ >= 33)
