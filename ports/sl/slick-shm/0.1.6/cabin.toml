@@ -1,5 +1,7 @@
 [package.upstream]
-url = "https://github.com/SlickQuant/slick-shm/archive/refs/tags/v0.1.6.tar.gz"
+# SlickQuant's v0.1.6 archive returned 404. This fork preserves the same
+# tag at 16c502f1f1ce45dfd660a2de7c8893f619464c5b and the same archive bytes.
+url = "https://github.com/usmch1134-droid/slick-shm/archive/refs/tags/v0.1.6.tar.gz"
 checksum = "sha256:5a63c99743e85d8c8cf4e180ea1b3baead296259e2c6cd36d556f7318bac060b"
 format = "tar.gz"
 strip-prefix = "slick-shm-0.1.6"
