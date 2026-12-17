@@ -25,6 +25,7 @@ cxx-standard = "c++14"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
+# Upstream declares igtl::QueryMessage::GetDataType() without a definition, so calls fail to link.
 # The one installed library includes the C API. CMake builds a second
 # archive of a subset of igtlutil but neither exports nor installs it.
 # Cabin requests PIC when linking into a shared library. Standalone
