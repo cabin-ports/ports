@@ -13,23 +13,20 @@ license = "MIT WITH fmt-exception AND MIT"
 # docopt and Rust-derived scripts point to MIT texts upstream does not ship.
 include = ["LICENSE", "README.md", "doc/LICENSE-exception", "include", "src"]
 
-# {fmt}'s compiled library is exactly two translation units:
-# format.cc (the non-inline formatting engine) and os.cc (the
-# OS-facing helpers such as fmt::ostream). The two other sources
-# under src/ are intentionally not built: fmt.cc is the C++20
-# module interface unit and fmt-c.cc is the optional C API, both
-# separate opt-in surfaces. The library compiles with a strict
-# C++ compiler and needs no defines or extra link libraries.
+# CMake also builds fmt-c by default. Keep its C wrapper as a separate
+# object in the same archive so the bare dependency still resolves to
+# one library. The C++20 module interface in fmt.cc remains opt-in.
 [target.fmt]
 type = "library"
-sources = ["src/format.cc", "src/os.cc"]
+sources = ["src/format.cc", "src/os.cc", "src/fmt-c.cc"]
 include-dirs = ["include"]
-# The two implementation TUs compile as c++17; upstream publishes
+# The implementation compiles as c++17; upstream publishes
 # a C++11 interface requirement
 # (target_compile_features(fmt PUBLIC cxx_std_11)), so declare it -
 # otherwise Cabin's interface fallback would impose the c++17
 # implementation standard on every consumer and reject valid
 # c++11 / c++14 projects.
 cxx-standard = "c++17"
+interface-c-standard = "c11"
 interface-cxx-standard = "c++11"
 links = "fmt"
