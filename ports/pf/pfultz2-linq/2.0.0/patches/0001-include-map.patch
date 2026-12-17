@@ -1,0 +1,4 @@
+--- a/linq/extensions/detail/make_map.h
++++ b/linq/extensions/detail/make_map.h
+@@ -14,0 +15 @@
++#include <map>
