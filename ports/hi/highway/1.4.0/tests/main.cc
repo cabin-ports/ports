@@ -107,19 +107,38 @@ static size_t CheckLibraryDispatch() {
   return tested;
 }
 
+template <class T>
+static bool Same(T a, T b) {
+  return a == b;
+}
+
+// Highway's key/value equality compares only the key.
+static bool Same(hwy::K32V32 a, hwy::K32V32 b) {
+  return a.key == b.key && a.value == b.value;
+}
+
+static bool Same(hwy::K64V64 a, hwy::K64V64 b) {
+  return a.key == b.key && a.value == b.value;
+}
+
 template <class T, class Order>
 static void CheckOrder(T first, T second, T third, Order order) {
+  const auto check_order = [&](const T* keys) {
+    CHECK(Same(keys[0], first) && Same(keys[1], second) && Same(keys[2], third));
+  };
+
   T keys[] = {third, first, second};
   hwy::VQSort(keys, 3, order);
-  CHECK(keys[0] == first && keys[1] == second && keys[2] == third);
+  check_order(keys);
 
   T partial[] = {second, third, first};
   hwy::VQPartialSort(partial, 3, 2, order);
-  CHECK(partial[0] == first && partial[1] == second);
+  check_order(partial);
 
   T selected[] = {third, first, second};
   hwy::VQSelect(selected, 3, 1, order);
-  CHECK(selected[1] == second);
+  // With three distinct keys, the median and both partitions are unique.
+  check_order(selected);
 }
 
 template <class T>
@@ -140,7 +159,7 @@ static void CheckVQSort() {
   if (hwy::HaveFloat16()) {
     CheckOrders(hwy::F16FromF32(-1), hwy::F16FromF32(0), hwy::F16FromF32(1));
   }
-  CheckOrders<hwy::K32V32>({3, 1}, {2, 2}, {1, 3});
+  if (HWY_IS_LITTLE_ENDIAN) CheckOrders<hwy::K32V32>({3, 1}, {2, 2}, {1, 3});
   if (hwy::DispatchedTarget() != HWY_SCALAR) {
     CheckOrders<hwy::uint128_t>({1, 0}, {2, 0}, {0, 1});
     CheckOrders<hwy::K64V64>({3, 1}, {2, 2}, {1, 3});

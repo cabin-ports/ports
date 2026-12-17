@@ -101,9 +101,11 @@ include = [
 # 473-485) make RVV the RISC-V baseline, as the opt-in HWY_CMAKE_ARM7
 # does NEON for 32-bit Arm; Cabin cannot raise a package's baseline ISA,
 # so on RISC-V this port reaches RVV only through runtime dispatch, which
-# needs Clang 19 or later (hwy/detect_targets.h:791-798).  On HWY_SCALAR
-# (e.g. GCC before 16 without a SIMD baseline), upstream's sort and
-# selection for uint128_t and K64V64 silently leave the input unchanged.
+# needs Clang 19 or later (hwy/detect_targets.h:791-798).
+# On HWY_SCALAR, uint128_t and K64V64 have no static specialization
+# and the dynamically dispatched sort and selection do nothing.
+# K32V32 requires little endian: the sorter takes the high 32 bits
+# as the key, which on big-endian hosts reads the value instead.
 [target.hwy]
 type = "library"
 sources = [
