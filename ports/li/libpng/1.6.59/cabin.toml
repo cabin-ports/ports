@@ -94,14 +94,14 @@ c-standard = "c11"
 deps = ["cabin-ports/zlib"]
 links = "png"
 
-# Use CMake's default SSE2 and NEON settings without changing the CPU baseline.
+# Use CMake's defaults for x86 SSE2 and AArch64 NEON.
 [target.'cfg(any(arch = "x86", arch = "x86_64", arch = "x86_64h"))'.sources]
 png = ["intel/intel_init.c", "intel/filter_sse2_intrinsics.c"]
 
 [target.'cfg(any(arch = "x86", arch = "x86_64", arch = "x86_64h"))'.profile]
 defines = ["PNG_INTEL_SSE_OPT=1"]
 
-[target.'cfg(any(arch = "aarch64", arch = "aarch64_be"))'.sources]
+[target.'cfg(any(arch = "aarch64", arch = "aarch64_be", arch = "arm", arch = "thumb"))'.sources]
 png = [
   "arm/arm_init.c",
   "arm/filter_neon_intrinsics.c",
@@ -110,6 +110,14 @@ png = [
 
 [target.'cfg(any(arch = "aarch64", arch = "aarch64_be"))'.profile]
 defines = ["PNG_ARM_NEON_OPT=2"]
+
+# Follow configure on ARM32 when the compiler targets NEON. Keep big-endian
+# ARM32 scalar because the NEON filters corrupt three-byte pixels there.
+[target.'cfg(any(arch = "arm", arch = "thumb"))'.profile]
+defines = ["PNG_ARM_NEON_OPT=(2*(__ARMEL__&&(__ARM_NEON||__ARM_NEON__)))"]
+
+[target.'cfg(not(any(arch = "aarch64", arch = "aarch64_be", arch = "arm", arch = "thumb")))'.profile]
+defines = ["PNG_ARM_NEON_OPT=0"]
 
 # CMake assumes VSX even on older PowerPC targets. Use its setting only
 # when the compiler targets VSX. Undefined identifiers are zero in #if.
@@ -144,7 +152,6 @@ png = ["loongarch/loongarch_lsx_init.c", "loongarch/filter_lsx_intrinsics.c"]
 # are absent. CMake leaves 32-bit ARM NEON and RISC-V RVV off by default.
 [target.'cfg(not(any(arch = "aarch64", arch = "aarch64_be", arch = "powerpc", arch = "powerpc64", arch = "mips", arch = "mips64", all(arch = "loongarch64", os = "linux"))))'.profile]
 defines = [
-  "PNG_ARM_NEON_OPT=0",
   "PNG_LOONGARCH_LSX_OPT=0",
   "PNG_MIPS_MSA_OPT=0",
   "PNG_POWERPC_VSX_OPT=0",
