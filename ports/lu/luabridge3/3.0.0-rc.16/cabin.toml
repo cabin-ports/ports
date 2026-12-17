@@ -16,9 +16,10 @@ include = ["LICENSE.txt", "Source/LuaBridge"]
 [dependencies]
 "cabin-ports/lua" = "=5.5.1"
 
-# detail/Config.h requires C++17 and Lua headers first. With standard library
-# support, its C++20 branch enables Span.h. Its C++23 branch skips the C++20
-# branch and enables FlatMap.h, FlatSet.h and StdExpected.h.
+# detail/Config.h requires C++17 and Lua headers first. Its C++23 branch
+# skips the C++20 branch, so span, ranges and the coroutine API are off
+# by default. It enables flat_map, flat_set and expected conversions when
+# the standard library supports them.
 [target.luabridge3]
 type = "header-only"
 include-dirs = ["Source"]
