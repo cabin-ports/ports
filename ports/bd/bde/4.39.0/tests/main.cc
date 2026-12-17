@@ -2,6 +2,7 @@
 #include <bbldc_basicisma30360.h>
 #include <bdldfp_decimal.h>
 #include <bdldfp_decimalutil.h>
+#include <bdldfp_uint128.h>
 #include <bdlde_crc32c.h>
 #include <bdlpcre_regex.h>
 #include <bdlt_date.h>
@@ -59,6 +60,14 @@ int main() {
   bsl::ostringstream os;
   os << a + b;
   CHECK(os.str() == "0.3");
+
+  // The Intel library writes both words and bdldfp reads them independently.
+  bdldfp::Uint128 significand;
+  int sign, exponent;
+  bdldfp::DecimalUtil::decompose(&sign, &significand, &exponent,
+                                bdldfp::Decimal128(-42));
+  CHECK(sign == -1 && exponent == 0);
+  CHECK(significand.high() == 0 && significand.low() == 42);
 
   // bdlde: the CRC-32C check value of "123456789".
   CHECK(bdlde::Crc32c::calculate("123456789", 9) == 0xE3069283u);
