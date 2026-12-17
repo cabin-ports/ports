@@ -3016,8 +3016,10 @@ c-standard = "c11"
 links = "bbryu"
 
 # thirdparty/inteldfp/LIBRARY/CMakeLists.txt's sources and private defines.
-# Upstream probes BID_BIG_ENDIAN; 0 holds on every little-endian host, and
-# big-endian hosts are not supported.
+# Match the Decimal128 word order that bdldfp reads.  BID_BIG_ENDIAN is
+# used only in #if, where cl's missing byte-order macros both evaluate to 0.
+# Intel's separate float128 emulation can still assume little-endian words.
+# Decimal64 exp(1) returned zero on big-endian PowerPC64 with Clang 23.
 [target.inteldfp]
 type = "library"
 sources = [
@@ -3261,7 +3263,7 @@ sources = [
 ]
 include-dirs = ["thirdparty/inteldfp/LIBRARY/src"]
 defines = [
-  "BID_BIG_ENDIAN=0",
+  "BID_BIG_ENDIAN=(__BYTE_ORDER__!=0&&__BYTE_ORDER__==__ORDER_BIG_ENDIAN__)",
   "DECIMAL_CALL_BY_REFERENCE=0",
   "DECIMAL_GLOBAL_EXCEPTION_FLAGS=0",
   "DECIMAL_GLOBAL_ROUNDING=1",
