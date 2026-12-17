@@ -3,6 +3,13 @@ url = "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v2.0.0.tar.gz"
 checksum = "sha256:51ca1c3b02648ea4b965d65b0e586891981f2e8184b056520e38ad70bcc43dd8"
 format = "tar.gz"
 strip-prefix = "streamvbyte-2.0.0"
+# Upstream's aarch64 Makefile supplies __ARM_NEON__. A Linux AArch64
+# cfg cannot see -mgeneral-regs-only. Check the compiler's __ARM_NEON
+# instead so the scalar build still works when SIMD is disabled.
+# AUTHORS attribution for the NEON guards 0001 replaces in
+# src/streamvbyte_encode.c and src/streamvbyte_decode.c (Apache-2.0, 4(c)):
+# Daniel Lemire, Kendall Willets, Alexander Gallego, @aqrit, Vladimir Kazanov
+patches = ["patches/0001-detect-linux-aarch64-neon.patch"]
 
 [package]
 name = "cabin-ports/streamvbyte"
@@ -11,22 +18,22 @@ license = "Apache-2.0 AND BSD-3-Clause"
 # src/ ships whole: the encoders and decoders #include their x64 and ARM
 # kernels (src/*_x64_*.c, src/streamvbyte_arm_*.c) and the shuffle
 # tables from it.  AUTHORS is upstream's list of copyright holders.
-include = ["AUTHORS", "LICENSE", "include", "src"]
+# Cabin requires include to retain the declared patch.
+include = ["AUTHORS", "LICENSE", "include", "patches", "src"]
 
 # Upstream's static streamvbyte library.  src/streamvbytedelta.c is not one
 # of upstream's sources and is not built.
 #
 # On x86-64 the library picks its SSE4.1 kernels at run time, so it needs no
-# ISA flags.  The NEON kernels build only where the compiler itself defines
-# __ARM_NEON__, as Apple Clang does on arm64; GCC and Clang on aarch64 Linux
-# compile the scalar kernels (same output, slower), as upstream's CMake
-# build effectively does.  Windows on arm64 does not build: under _MSC_VER
+# ISA flags.  NEON builds where __ARM_NEON__ is defined (Apple arm64,
+# for example) and on little-endian Linux AArch64 with __ARM_NEON.
+# Other ARM builds stay scalar. Both vector decoders rely on the
+# STREAMVBYTE_PADDING bytes specified in streamvbyte.h.
+# Windows on arm64 does not build: under _MSC_VER
 # the library includes x86-only intrinsics headers.  Big-endian targets are
 # not supported upstream.
 #
-# Not reproduced: position-independent code (Cabin drops a dependency's raw
-# compiler flags), so the archive is not built for linking into a shared
-# object.
+# Unlike upstream's CMake build, a standalone static archive may lack PIC.
 [target.streamvbyte]
 type = "library"
 sources = [
