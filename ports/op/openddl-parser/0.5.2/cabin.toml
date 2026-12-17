@@ -13,6 +13,9 @@ license = "MIT"
 # undefined, so that header fails to compile on its own.
 include = ["CREDITS", "LICENSE", "code", "include"]
 
+# Calling Property() fails to link. Upstream defines only Property(Text *).
+# OpenDDLExport::exportContext() skips each node's first child and can
+# report success while writing only closing braces for the others.
 [target.openddlparser]
 type = "library"
 sources = [
