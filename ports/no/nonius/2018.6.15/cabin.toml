@@ -18,7 +18,7 @@ name = "cabin-ports/nonius"
 version = "2018.6.15"
 # The HTML reporter includes MIT-licensed cpptempl and embeds Plotly (doc/index.md).
 license = "CC0-1.0 AND MIT"
-include = ["COPYING.txt", "include", "tpl/lib/plotly/LICENSE"]
+include = ["COPYING.txt", "include", "patches", "tpl/lib/plotly/LICENSE"]
 # doc/index.md requires C++11, but Boost.Math and Boost.LexicalCast 1.92 need
 # C++14. With Apple Clang 21 and libc++, C++20 fails on std::result_of in
 # detail/complete_invoke.h++.
