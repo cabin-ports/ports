@@ -1,0 +1,10 @@
+--- a/src/jansson_private.h
++++ b/src/jansson_private.h
+@@ -14,3 +14,7 @@
+ #include "jansson_private_config.h"
+ #endif
++#if !defined(WORDS_BIGENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define WORDS_BIGENDIAN 1
++#endif
+ #include "strbuffer.h"

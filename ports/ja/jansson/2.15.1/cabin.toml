@@ -13,6 +13,9 @@ strip-prefix = "jansson-2.15.1"
 # MSVC do not define, so they count without atomics, as cl must.  A C and a
 # C++ compiler that target two Windows environments, such as MinGW-w64 GCC
 # and Clang targeting MSVC, disagree and are not supported.
+# CMake tests byte order for dtoa. Cabin groups both PowerPC64 byte
+# orders under one architecture, so patch 0002 asks the compiler.
+#
 # MIT License notice of cmake/jansson_config.h.cmake, whose lines 0001 carries (the License's
 # condition that copies include it):
 # Copyright (c) 2010-2016 Petri Lehtinen <petri@digip.org>
@@ -34,7 +37,10 @@ strip-prefix = "jansson-2.15.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
-patches = ["patches/0001-configure-jansson-config-h.patch"]
+patches = [
+  "patches/0001-configure-jansson-config-h.patch",
+  "patches/0002-detect-big-endian.patch",
+]
 
 [[package.upstream.copy]]
 from = "cmake/jansson_config.h.cmake"
@@ -71,8 +77,8 @@ interface-cxx-standard = "c++11"
 # read only on its own platform.  The CryptoAPI is resolved at run time, so
 # no library is linked for it.
 #
-# Big-endian targets are not supported: WORDS_BIGENDIAN is never set, so
-# dtoa.c would misformat reals.  Not ported: the shared library and
+# Big-endian targets need compiler byte-order macros or an explicit
+# WORDS_BIGENDIAN definition.  Not ported: the shared library and
 # JANSSON_STATIC_CRT.  Not reproduced: position-independent code (Cabin
 # drops a dependency's raw compiler flags), so the archive is not built
 # for linking into a shared object.
