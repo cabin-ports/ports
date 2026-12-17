@@ -1,0 +1,28 @@
+[package.upstream]
+url = "https://github.com/hoshimoe/NekoThreadPool/archive/refs/tags/v1.0.3.tar.gz"
+checksum = "sha256:3510f0322eeae6164a1fa85b0c7c40dedeb29f7023fd39c8e7b57d1fd21924bd"
+format = "tar.gz"
+strip-prefix = "NekoThreadPool-1.0.3"
+
+[package]
+name = "cabin-ports/neko-threadpool"
+version = "1.0.3"
+license = "MIT OR Apache-2.0"
+include = ["LICENSE", "include"]
+
+[dependencies]
+"cabin-ports/neko-schema" = "=1.1.6"
+
+# CMakeLists.txt requires C++20 for the default NekoThreadPool target.
+# Upstream installs neko.thread.cppm even with its module target off.
+# The port leaves it off because the NekoSchema port lacks the required
+# neko.schema module.
+[target.neko-threadpool]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
+deps = [{ name = "cabin-ports/neko-schema", public = true }]
+
+# Some Unix systems need libpthread for std::thread. Android has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
