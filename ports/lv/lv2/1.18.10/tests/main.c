@@ -1,13 +1,55 @@
-#include <lv2/atom/atom.h>
-#include <lv2/atom/forge.h>
-#include <lv2/atom/util.h>
-#include <lv2/core/lv2.h>
-#include <lv2/core/lv2_util.h>
-#include <lv2/log/log.h>
-#include <lv2/log/logger.h>
-#include <lv2/midi/midi.h>
-#include <lv2/urid/urid.h>
-#include <lv2/worker/worker.h>
+/* Check legacy paths before other headers can pull in their dependencies. */
+#include <lv2/lv2plug.in/ns/ext/atom/atom.h>
+#include <lv2/lv2plug.in/ns/ext/urid/urid.h>
+#include <lv2/lv2plug.in/ns/lv2core/attributes.h>
+#include <lv2/lv2plug.in/ns/lv2core/lv2.h>
+#if !defined(LV2_ATOM_URI) || !defined(LV2_URID_URI) || \
+    !defined(LV2_DEPRECATED) || !defined(LV2_CORE_URI)
+#error "Missing legacy atom, URID, attributes or core API"
+#endif
+
+#include <lv2/lv2plug.in/ns/ext/atom/util.h>
+#include <lv2/lv2plug.in/ns/ext/event/event.h>
+#include <lv2/lv2plug.in/ns/ext/log/log.h>
+#if !defined(LV2_ATOM_SEQUENCE_FOREACH) || !defined(LV2_EVENT_URI) || \
+    !defined(LV2_LOG_URI)
+#error "Missing legacy atom utility, event or log API"
+#endif
+
+#include <lv2/lv2plug.in/ns/ext/atom/forge.h>
+#include <lv2/lv2plug.in/ns/ext/buf-size/buf-size.h>
+#include <lv2/lv2plug.in/ns/ext/data-access/data-access.h>
+#include <lv2/lv2plug.in/ns/ext/dynmanifest/dynmanifest.h>
+#include <lv2/lv2plug.in/ns/ext/event/event-helpers.h>
+#include <lv2/lv2plug.in/ns/ext/instance-access/instance-access.h>
+#include <lv2/lv2plug.in/ns/ext/log/logger.h>
+#include <lv2/lv2plug.in/ns/ext/midi/midi.h>
+#include <lv2/lv2plug.in/ns/ext/morph/morph.h>
+#include <lv2/lv2plug.in/ns/ext/options/options.h>
+#include <lv2/lv2plug.in/ns/ext/parameters/parameters.h>
+#include <lv2/lv2plug.in/ns/ext/patch/patch.h>
+#include <lv2/lv2plug.in/ns/ext/port-groups/port-groups.h>
+#include <lv2/lv2plug.in/ns/ext/port-props/port-props.h>
+#include <lv2/lv2plug.in/ns/ext/presets/presets.h>
+#include <lv2/lv2plug.in/ns/ext/resize-port/resize-port.h>
+#include <lv2/lv2plug.in/ns/ext/state/state.h>
+#include <lv2/lv2plug.in/ns/ext/time/time.h>
+#include <lv2/lv2plug.in/ns/ext/uri-map/uri-map.h>
+#include <lv2/lv2plug.in/ns/ext/worker/worker.h>
+#include <lv2/lv2plug.in/ns/extensions/ui/ui.h>
+#include <lv2/lv2plug.in/ns/extensions/units/units.h>
+#include <lv2/lv2plug.in/ns/lv2core/lv2_util.h>
+
+static const char* const namespaces[] = {
+    LV2_ATOM_URI,            LV2_BUF_SIZE_URI,      LV2_CORE_URI,
+    LV2_DATA_ACCESS_URI,     LV2_DYN_MANIFEST_URI,  LV2_EVENT_URI,
+    LV2_INSTANCE_ACCESS_URI, LV2_LOG_URI,           LV2_MIDI_URI,
+    LV2_MORPH_URI,           LV2_OPTIONS_URI,       LV2_PARAMETERS_URI,
+    LV2_PATCH_URI,           LV2_PORT_GROUPS_URI,   LV2_PORT_PROPS_URI,
+    LV2_PRESETS_URI,         LV2_RESIZE_PORT_URI,   LV2_STATE_URI,
+    LV2_TIME_URI,            LV2_UI_URI,            LV2_UNITS_URI,
+    LV2_URI_MAP_URI,         LV2_URID_URI,          LV2_WORKER_URI,
+};
 
 #include <stdarg.h>
 #include <stdbool.h>
@@ -60,6 +102,14 @@ static int fail(const char* what) {
 }
 
 int main(void) {
+  if (lv2_event_pad_size(9) != 16) return fail("event padding");
+
+  UriTable ids = {{NULL}, 0};
+  for (size_t i = 0; i < sizeof namespaces / sizeof *namespaces; ++i) {
+    if (map_uri(&ids, namespaces[i]) != i + 1)
+      return fail("distinct namespace URIs");
+  }
+
   UriTable table = {{NULL}, 0};
   LV2_URID_Map map = {&table, map_uri};
   LastMessage last = {0, ""};
