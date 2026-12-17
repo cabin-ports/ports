@@ -169,8 +169,9 @@ sources = [
   "src/utils/wire.c",
 ]
 include-dirs = ["include"]
-# Upstream states no standard: c11 is the oldest one cl accepts, and the
-# headers are C89 and C++98 (measured, -pedantic-errors).
+# README.md requires C89 support on POSIX. The library builds as C11,
+# the oldest C standard Cabin can request from MSVC. The public headers
+# pass -pedantic-errors in C89 and C++98 modes with Apple Clang.
 c-standard = "c11"
 interface-c-standard = "c89"
 interface-cxx-standard = "c++98"
