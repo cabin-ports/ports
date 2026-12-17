@@ -87,7 +87,8 @@ include-dirs = ["src"]
 
 # Upstream links threads on every platform but Apple, Haiku and Windows
 # (CMakeLists.txt:136-137; premake5.lua:56-59 adds Apple).
-[target.'cfg(family = "unix")'.profile]
+# On Android, Threads::Threads uses libc's pthreads without a separate library.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # CMakeLists.txt:130-131 links these on every Apple platform; the sources call
