@@ -1,0 +1,45 @@
+[package.upstream]
+url = "https://github.com/oatpp/oatpp-sqlite/archive/refs/tags/1.3.0-latest.tar.gz"
+checksum = "sha256:f17b35609cd147b2f08f7a7bec09fc378677921b276e5107f1501dc289bb6fc5"
+format = "tar.gz"
+strip-prefix = "oatpp-sqlite-1.3.0-latest"
+
+[package]
+name = "cabin-ports/oatpp-sqlite"
+# CMakeLists.txt declares module version 1.3.0 at the 1.3.0-latest tag.
+version = "1.3.0"
+license = "Apache-2.0"
+# Upstream defaults to external SQLite (OATPP_SQLITE_AMALGAMATION=OFF).
+include = ["LICENSE", "src/oatpp-sqlite"]
+
+[dependencies]
+# oatpp's 1.3.1 tag reports 1.3.0 to CMake, matching the module's request.
+"cabin-ports/oatpp" = "=1.3.1"
+"cabin-ports/sqlite3" = "=3.53.2"
+
+[target.oatpp-sqlite]
+type = "library"
+sources = [
+  "src/oatpp-sqlite/Connection.cpp",
+  "src/oatpp-sqlite/ConnectionProvider.cpp",
+  "src/oatpp-sqlite/Executor.cpp",
+  "src/oatpp-sqlite/QueryResult.cpp",
+  "src/oatpp-sqlite/Utils.cpp",
+  "src/oatpp-sqlite/mapping/Deserializer.cpp",
+  "src/oatpp-sqlite/mapping/ResultMapper.cpp",
+  "src/oatpp-sqlite/mapping/Serializer.cpp",
+  "src/oatpp-sqlite/mapping/type/Blob.cpp",
+  "src/oatpp-sqlite/ql_template/Parser.cpp",
+  "src/oatpp-sqlite/ql_template/TemplateValueProvider.cpp",
+]
+include-dirs = ["src"]
+# src/CMakeLists.txt requires C++11. C++14 is Cabin's minimum for MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "oatpp-sqlite"
+deps = [
+  { name = "cabin-ports/oatpp:oatpp", public = true },
+  # cmake/module-utils.cmake also links oatpp-test privately to the adapter.
+  "cabin-ports/oatpp:oatpp-test",
+  { name = "cabin-ports/sqlite3", public = true },
+]
