@@ -3,6 +3,9 @@ url = "https://github.com/libnonius/nonius/archive/6396b7ad6685843eea63754ffa567
 checksum = "sha256:a0b45e46de41310d1ea52f10125e8dc3bf8ac85481613bff6740ef02456da2c6"
 format = "tar.gz"
 strip-prefix = "nonius-6396b7ad6685843eea63754ffa567dd66353c1a8"
+# execution_plan.h++ relies on transitive includes for std::generate_n and
+# std::back_inserter. GCC on Linux cannot find std::generate_n.
+patches = ["patches/0001-include-algorithm-and-iterator.patch"]
 
 # Expose the documented runner entry point without amalgamating the headers.
 [[package.upstream.copy]]
