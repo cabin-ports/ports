@@ -294,9 +294,9 @@ deps = [{ name = "jerry-core", public = true }]
 [target.'cfg(family = "unix")'.profile]
 link-libs = ["m"]
 
-# FreeBSD and NetBSD expose tm_gmtoff. Follow upstream's Clang exclusion
+# These BSDs expose tm_gmtoff. Follow upstream's Clang exclusion
 # there (jerry-port/CMakeLists.txt:71-76) and keep the existing Linux path.
-[target.'cfg(any(os = "linux", all(cc = "gcc", any(os = "freebsd", os = "netbsd"))))'.profile]
+[target.'cfg(any(os = "linux", all(cc = "gcc", any(os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly"))))'.profile]
 defines = ["HAVE_TM_GMTOFF"]
 
 # Upstream defines JERRY_NDEBUG in every configuration but Debug (jerry-core/CMakeLists.txt:544).
