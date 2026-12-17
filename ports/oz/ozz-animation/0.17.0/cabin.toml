@@ -1,0 +1,131 @@
+[package.upstream]
+url = "https://github.com/guillaumeblanc/ozz-animation/archive/refs/tags/0.17.0.tar.gz"
+checksum = "sha256:22b4401c77a2be68acb0a8aa2e857f94dbaccfed3ab25e304a1ddea4c546e86b"
+format = "tar.gz"
+strip-prefix = "ozz-animation-0.17.0"
+
+[package]
+name = "cabin-ports/ozz-animation"
+version = "0.17.0"
+# tiny_gltf.h includes Zlib-licensed base64 and BSL-1.0 URI decoding.
+# Its json.hpp includes Abseil code under Apache-2.0. JsonCpp offers MIT.
+license = "MIT AND Zlib AND BSL-1.0 AND Apache-2.0"
+include = ["AUTHORS.md", "CHANGES.md", "LICENSE.md", "README.md", "extern/jsoncpp", "include", "src"]
+# build-utils/cmake/compiler_settings.cmake requires C++17.
+cxx-standard = "c++17"
+
+# Upstream's static build without the Autodesk FBX SDK. The SDK-dependent
+# ozz_animation_fbx and fbx2ozz targets are unavailable. To override automatic
+# SIMD selection, define OZZ_BUILD_SIMD_REF for both libraries and consumers.
+[profile]
+include-dirs = ["src"]
+
+[target.'cfg(cxx = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
+
+[target.ozz_base]
+type = "library"
+links = "ozz_base"
+include-dirs = ["include"]
+sources = [
+  "src/base/memory/allocator.cc",
+  "src/base/platform.cc",
+  "src/base/log.cc",
+  "src/base/containers/string_archive.cc",
+  "src/base/encode/group_varint.cc",
+  "src/base/io/archive.cc",
+  "src/base/io/stream.cc",
+  "src/base/maths/box.cc",
+  "src/base/maths/simd_math.cc",
+  "src/base/maths/math_archive.cc",
+  "src/base/maths/soa_math_archive.cc",
+  "src/base/maths/simd_math_archive.cc",
+]
+
+[target.ozz_options]
+type = "library"
+links = "ozz_options"
+sources = ["src/options/options.cc"]
+deps = [{ name = "ozz_base", public = true }]
+
+[target.ozz_animation]
+type = "library"
+links = "ozz_animation"
+sources = [
+  "src/animation/runtime/animation.cc",
+  "src/animation/runtime/animation_utils.cc",
+  "src/animation/runtime/blending_job.cc",
+  "src/animation/runtime/ik_aim_job.cc",
+  "src/animation/runtime/ik_two_bone_job.cc",
+  "src/animation/runtime/local_to_model_job.cc",
+  "src/animation/runtime/motion_blending_job.cc",
+  "src/animation/runtime/sampling_job.cc",
+  "src/animation/runtime/skeleton.cc",
+  "src/animation/runtime/skeleton_utils.cc",
+  "src/animation/runtime/track.cc",
+  "src/animation/runtime/track_sampling_job.cc",
+  "src/animation/runtime/track_triggering_job.cc",
+]
+deps = [{ name = "ozz_base", public = true }]
+
+[target.ozz_geometry]
+type = "library"
+links = "ozz_geometry"
+sources = ["src/geometry/runtime/skinning_job.cc"]
+deps = [{ name = "ozz_base", public = true }]
+
+[target.ozz_animation_offline]
+type = "library"
+links = "ozz_animation_offline"
+sources = [
+  "src/animation/offline/raw_animation.cc",
+  "src/animation/offline/raw_animation_archive.cc",
+  "src/animation/offline/raw_animation_utils.cc",
+  "src/animation/offline/animation_builder.cc",
+  "src/animation/offline/animation_optimizer.cc",
+  "src/animation/offline/additive_animation_builder.cc",
+  "src/animation/offline/motion_extractor.cc",
+  "src/animation/offline/raw_skeleton.cc",
+  "src/animation/offline/raw_skeleton_archive.cc",
+  "src/animation/offline/skeleton_builder.cc",
+  "src/animation/offline/raw_track.cc",
+  "src/animation/offline/raw_track_utils.cc",
+  "src/animation/offline/track_builder.cc",
+  "src/animation/offline/track_optimizer.cc",
+]
+deps = [{ name = "ozz_animation", public = true }]
+
+# The bundled JsonCpp changes string handling and member order (README.ozz)
+# while retaining the JsonCpp symbol namespace.
+[target.json]
+type = "library"
+links = "jsoncpp"
+include-dirs = ["extern/jsoncpp/dist"]
+sources = ["extern/jsoncpp/dist/jsoncpp.cpp"]
+
+[target.ozz_animation_tools]
+type = "library"
+links = "ozz_animation_tools"
+sources = [
+  "src/animation/offline/tools/import2ozz.cc",
+  "src/animation/offline/tools/import2ozz_anim.cc",
+  "src/animation/offline/tools/import2ozz_config.cc",
+  "src/animation/offline/tools/import2ozz_skel.cc",
+  "src/animation/offline/tools/import2ozz_track.cc",
+]
+deps = [
+  { name = "ozz_animation_offline", public = true },
+  { name = "ozz_options", public = true },
+  { name = "json", public = true },
+]
+
+# Upstream already ships the reference.json its post-build step generates.
+[target.dump2ozz]
+type = "executable"
+sources = ["src/animation/offline/tools/dump2ozz.cc"]
+deps = ["ozz_animation_tools", "ozz_options"]
+
+[target.gltf2ozz]
+type = "executable"
+sources = ["src/animation/offline/gltf/gltf2ozz.cc"]
+deps = ["ozz_animation_tools"]
