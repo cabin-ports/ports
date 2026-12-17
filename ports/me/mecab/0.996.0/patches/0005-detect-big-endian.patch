@@ -1,0 +1,9 @@
+--- a/mecab/src/ucs.h
++++ b/mecab/src/ucs.h
+@@ -8,0 +9,6 @@
++// Changed for cabin-ports on 2026-12-17 to detect the target byte order.
++#if !defined(WORDS_BIGENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define WORDS_BIGENDIAN 1
++#endif
++

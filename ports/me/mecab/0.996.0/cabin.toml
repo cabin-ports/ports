@@ -17,6 +17,10 @@ strip-prefix = "mecab-3a07c4eefaffb4e7a0690a7f4e5e0263d3ddb8a3"
 # buffer: upstream keeps them in a TLS slot that only a DLL's DllMain
 # allocates (:44-80), so mecab_strerror(NULL) and MeCab::getLastError()
 # returned "Unknown Error" (measured: check-windows).
+# Patch 0005 restores configure.in:30's WORDS_BIGENDIAN in ucs.h for
+# UTF-16 decoding. Use the compiler since Cabin groups both PowerPC64
+# byte orders together. Upstream reverses explicit UTF-16BE and UTF-16LE
+# on little-endian targets.
 # BSD-3-Clause notice of mecab/src/common.h, mecab/src/dictionary.cpp,
 # mecab/src/libmecab.cpp and mecab/src/mecab.h and its copy include/mecab.h,
 # whose lines the patches carry (the license's condition that redistributed
@@ -55,6 +59,7 @@ patches = [
   "patches/0002-include-functional-for-binary-function.patch",
   "patches/0003-declare-the-static-library-api-on-windows.patch",
   "patches/0004-keep-errors-without-dllmain-in-a-static-build.patch",
+  "patches/0005-detect-big-endian.patch",
 ]
 
 # Only the public header goes on consumers' include path; mecab/src/ also
@@ -127,9 +132,7 @@ interface-defines = ["MECAB_STATIC"]
 links = "mecab"
 
 # MECAB_DEFAULT_RC is configure's $sysconfdir/mecabrc under its default
-# prefix.  WORDS_BIGENDIAN (configure.in:30) is not set, as Cabin's cfg has
-# no byte-order key; only ucs.h:69-98 reads it, so a big-endian host decodes
-# UTF-16 text as a little-endian one does.
+# prefix.
 [target.'cfg(family = "unix")'.profile]
 defines = [
   "HAVE_DIRENT_H",
