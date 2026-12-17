@@ -1,0 +1,6 @@
+--- a/include/ctrack.hpp
++++ b/include/ctrack.hpp
+@@ -20,0 +21,3 @@
++#if !defined(_MSVC_STL_VERSION) && !defined(CTRACK_DISABLE_EXECUTION_POLICY)
++#define CTRACK_DISABLE_EXECUTION_POLICY 1
++#endif
