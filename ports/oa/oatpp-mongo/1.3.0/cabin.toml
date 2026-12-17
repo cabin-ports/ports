@@ -1,0 +1,45 @@
+[package.upstream]
+url = "https://github.com/oatpp/oatpp-mongo/archive/refs/tags/1.3.0-latest.tar.gz"
+checksum = "sha256:d1a3e5877162f4f90bc7a098f1ebc3cf88944429465071fb76e2ab82cdb78b9c"
+format = "tar.gz"
+strip-prefix = "oatpp-mongo-1.3.0-latest"
+
+[package]
+name = "cabin-ports/oatpp-mongo"
+# The 1.3.0-latest tag sets OATPP_THIS_MODULE_VERSION to 1.3.0 in CMakeLists.txt.
+version = "1.3.0"
+license = "Apache-2.0"
+include = ["LICENSE", "src/oatpp-mongo"]
+
+[dependencies]
+# oatpp's 1.3.1 tag reports 1.3.0 to CMake, matching its ExactVersion check.
+"cabin-ports/oatpp" = "=1.3.1"
+
+# Upstream's default static build includes the experimental database driver.
+[target.oatpp-mongo]
+type = "library"
+sources = [
+  "src/oatpp-mongo/bson/Types.cpp",
+  "src/oatpp-mongo/bson/Utils.cpp",
+  "src/oatpp-mongo/bson/mapping/Deserializer.cpp",
+  "src/oatpp-mongo/bson/mapping/ObjectMapper.cpp",
+  "src/oatpp-mongo/bson/mapping/Serializer.cpp",
+  "src/oatpp-mongo/bson/type/ObjectId.cpp",
+  "src/oatpp-mongo/driver/command/Delete.cpp",
+  "src/oatpp-mongo/driver/command/Find.cpp",
+  "src/oatpp-mongo/driver/command/Insert.cpp",
+  "src/oatpp-mongo/driver/command/Update.cpp",
+  "src/oatpp-mongo/driver/wire/Connection.cpp",
+  "src/oatpp-mongo/driver/wire/Message.cpp",
+  "src/oatpp-mongo/driver/wire/OpMsg.cpp",
+]
+include-dirs = ["src"]
+# src/CMakeLists.txt requires C++11. Cabin's oldest MSVC mode is C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "oatpp-mongo"
+# cmake/module-utils.cmake links both libraries. Public headers use oatpp.
+deps = [
+  { name = "cabin-ports/oatpp:oatpp", public = true },
+  "cabin-ports/oatpp:oatpp-test",
+]
