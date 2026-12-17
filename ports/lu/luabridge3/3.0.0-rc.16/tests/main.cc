@@ -1,9 +1,11 @@
 #include <lua.hpp>
 
 #include <LuaBridge/LuaBridge.h>
+#include <LuaBridge/Vector.h>
 
 #include <cstdio>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -62,6 +64,8 @@ int main() {
     check(luabridge::getGlobal(L, "s").unsafe_cast<std::string>() == "luabridge", "string args");
     check(counter == 9, "property setter");
   }
+  counter = 17;
+  run(L, "assert(t.counter == 17)");
 
   if (run(L, "p = Point(3, 4); p:scale(2); v = p:sum() * 3; px = p.x") == LUA_OK) {
     check(luabridge::getGlobal(L, "v").unsafe_cast<int>() == 42, "class methods");
@@ -69,6 +73,10 @@ int main() {
     Point* p = luabridge::getGlobal(L, "p").unsafe_cast<Point*>();
     check(p != nullptr && p->x == 6 && p->y == 8, "userdata is the C++ object");
   }
+
+  run(L, "function swap(v) return {v[2], v[1]} end");
+  auto swapped = luabridge::getGlobal(L, "swap").call<std::vector<int>>(std::vector<int>{3, 7});
+  check(swapped && *swapped == std::vector<int>{7, 3}, "vector round trip");
 
   run(L, "function twice(n) return n * 2 end");
   auto twice = luabridge::getGlobal(L, "twice").call<int>(21);

@@ -6,7 +6,7 @@ strip-prefix = "LuaBridge3-3.0-rc16"
 
 [package]
 name = "cabin-ports/luabridge3"
-# Upstream's tag is 3.0-rc16, a release candidate; it has no X.Y.Z tag.
+# The version follows tag 3.0-rc16. LuaBridge.h defines LUABRIDGE_VERSION as 301.
 version = "3.0.0-rc.16"
 license = "MIT"
 include = ["LICENSE.txt", "Source/LuaBridge"]
@@ -16,8 +16,9 @@ include = ["LICENSE.txt", "Source/LuaBridge"]
 [dependencies]
 "cabin-ports/lua" = "=5.5.1"
 
-# Source/LuaBridge/detail/Config.h:15-17 requires C++17.  Consumers include
-# Lua's headers before LuaBridge's (Config.h:25-35).
+# detail/Config.h requires C++17 and Lua headers first. With standard library
+# support, its C++20 branch enables Span.h. Its C++23 branch skips the C++20
+# branch and enables FlatMap.h, FlatSet.h and StdExpected.h.
 [target.luabridge3]
 type = "header-only"
 include-dirs = ["Source"]
