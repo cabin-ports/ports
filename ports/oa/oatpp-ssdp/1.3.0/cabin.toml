@@ -1,0 +1,36 @@
+[package.upstream]
+url = "https://github.com/oatpp/oatpp-ssdp/archive/refs/tags/1.3.0-latest.tar.gz"
+checksum = "sha256:fe4e9d3804ce98c2e596fc298157d9dac3d17e5094213a70f90a545fa2f813c6"
+format = "tar.gz"
+strip-prefix = "oatpp-ssdp-1.3.0-latest"
+
+[package]
+name = "cabin-ports/oatpp-ssdp"
+# The 1.3.0-latest tag sets OATPP_THIS_MODULE_VERSION to 1.3.0 in CMakeLists.txt.
+version = "1.3.0"
+license = "Apache-2.0"
+include = ["LICENSE", "src/oatpp-ssdp"]
+
+[dependencies]
+# Oat++ 1.3.1 reports 1.3.0 in Environment.hpp, the exact CMake version this module requests.
+"cabin-ports/oatpp" = "=1.3.1"
+
+[target.oatpp-ssdp]
+type = "library"
+sources = [
+  "src/oatpp-ssdp/SimpleSsdpUdpStreamProvider.cpp",
+  "src/oatpp-ssdp/SimpleUdpStreamProvider.cpp",
+  "src/oatpp-ssdp/SsdpMessage.cpp",
+  "src/oatpp-ssdp/SsdpStreamHandler.cpp",
+  "src/oatpp-ssdp/UdpStream.cpp",
+]
+include-dirs = ["src"]
+# src/CMakeLists.txt requires C++11. Cabin's oldest MSVC implementation mode is C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "oatpp-ssdp"
+# cmake/module-utils.cmake links both. The public headers expose only oatpp.
+deps = [
+  { name = "cabin-ports/oatpp:oatpp", public = true },
+  "cabin-ports/oatpp:oatpp-test",
+]
