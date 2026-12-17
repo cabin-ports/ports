@@ -1,0 +1,23 @@
+[package.upstream]
+url = "https://github.com/s9w/oof/archive/9af9c9d3ded1c4c3e83d65e96101b3c7bdec38f1.tar.gz"
+checksum = "sha256:d1f60ce3031f7335f6c836f8207d95b73470aa1a7e268f9ed268ffc2c5049b2e"
+format = "tar.gz"
+strip-prefix = "oof-9af9c9d3ded1c4c3e83d65e96101b3c7bdec38f1"
+
+[package]
+name = "cabin-ports/oof"
+# Upstream declares no version, so use the pinned commit's UTC date.
+version = "2024.9.21"
+license = "MIT"
+include = ["LICENSE", "oof.h"]
+
+# Upstream's readme.md specifies C++20. Define OOF_IMPL before including
+# oof.h in exactly one translation unit.
+# Keep screen<T>::clear(), sequence-to-string conversions and sequence
+# streaming in that unit. From other units, clear() can fail to link on
+# Clang, and conversions and streaming can fail to link when the
+# implementation is compiled with -O2.
+[target.oof]
+type = "header-only"
+include-dirs = ["."]
+interface-cxx-standard = "c++20"
