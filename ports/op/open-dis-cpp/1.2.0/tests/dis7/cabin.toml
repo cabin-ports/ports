@@ -1,0 +1,12 @@
+[package]
+name = "dis7"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/open-dis-cpp" = { version = "=1.2.0", default-features = false, features = ["dis7"] }
+
+[target.dis7]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/open-dis-cpp:OpenDIS7"]

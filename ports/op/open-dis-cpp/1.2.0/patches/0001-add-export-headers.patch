@@ -1,0 +1,86 @@
+--- /dev/null
++++ b/src/dis6/opendis6_export.h
+@@ -0,0 +1,40 @@
++#ifndef OPENDIS6_EXPORT_H
++#define OPENDIS6_EXPORT_H
++
++#ifndef OPENDIS6_EXPORT
++#  if defined(OPENDIS6_STATIC_DEFINE)
++#    define OPENDIS6_EXPORT
++#  elif defined(_WIN32) || defined(__CYGWIN__)
++#    ifdef OpenDIS6_EXPORTS
++#      define OPENDIS6_EXPORT __declspec(dllexport)
++#    else
++#      define OPENDIS6_EXPORT __declspec(dllimport)
++#    endif
++#  else
++#    define OPENDIS6_EXPORT __attribute__((visibility("default")))
++#  endif
++#endif
++
++#ifndef OPENDIS6_NO_EXPORT
++#  if defined(OPENDIS6_STATIC_DEFINE) || defined(_WIN32) || defined(__CYGWIN__)
++#    define OPENDIS6_NO_EXPORT
++#  else
++#    define OPENDIS6_NO_EXPORT __attribute__((visibility("hidden")))
++#  endif
++#endif
++
++#ifndef OPENDIS6_DEPRECATED
++#  ifdef _WIN32
++#    define OPENDIS6_DEPRECATED __declspec(deprecated)
++#  else
++#    define OPENDIS6_DEPRECATED __attribute__((__deprecated__))
++#  endif
++#endif
++#ifndef OPENDIS6_DEPRECATED_EXPORT
++#  define OPENDIS6_DEPRECATED_EXPORT OPENDIS6_EXPORT OPENDIS6_DEPRECATED
++#endif
++#ifndef OPENDIS6_DEPRECATED_NO_EXPORT
++#  define OPENDIS6_DEPRECATED_NO_EXPORT OPENDIS6_NO_EXPORT OPENDIS6_DEPRECATED
++#endif
++
++#endif
+--- /dev/null
++++ b/src/dis7/opendis7_export.h
+@@ -0,0 +1,40 @@
++#ifndef OPENDIS7_EXPORT_H
++#define OPENDIS7_EXPORT_H
++
++#ifndef OPENDIS7_EXPORT
++#  if defined(OPENDIS7_STATIC_DEFINE)
++#    define OPENDIS7_EXPORT
++#  elif defined(_WIN32) || defined(__CYGWIN__)
++#    ifdef OpenDIS7_EXPORTS
++#      define OPENDIS7_EXPORT __declspec(dllexport)
++#    else
++#      define OPENDIS7_EXPORT __declspec(dllimport)
++#    endif
++#  else
++#    define OPENDIS7_EXPORT __attribute__((visibility("default")))
++#  endif
++#endif
++
++#ifndef OPENDIS7_NO_EXPORT
++#  if defined(OPENDIS7_STATIC_DEFINE) || defined(_WIN32) || defined(__CYGWIN__)
++#    define OPENDIS7_NO_EXPORT
++#  else
++#    define OPENDIS7_NO_EXPORT __attribute__((visibility("hidden")))
++#  endif
++#endif
++
++#ifndef OPENDIS7_DEPRECATED
++#  ifdef _WIN32
++#    define OPENDIS7_DEPRECATED __declspec(deprecated)
++#  else
++#    define OPENDIS7_DEPRECATED __attribute__((__deprecated__))
++#  endif
++#endif
++#ifndef OPENDIS7_DEPRECATED_EXPORT
++#  define OPENDIS7_DEPRECATED_EXPORT OPENDIS7_EXPORT OPENDIS7_DEPRECATED
++#endif
++#ifndef OPENDIS7_DEPRECATED_NO_EXPORT
++#  define OPENDIS7_DEPRECATED_NO_EXPORT OPENDIS7_NO_EXPORT OPENDIS7_DEPRECATED
++#endif
++
++#endif
