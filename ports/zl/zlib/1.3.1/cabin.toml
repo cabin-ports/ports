@@ -77,3 +77,8 @@ links = "z"
 # fails with `C1083: Cannot open include file: 'unistd.h'`.
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_UNISTD_H=1"]
+
+# Strict C11 hides O_CLOEXEC on glibc. Without it gzopen silently
+# ignores the 'e' mode that the default configure build supports.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L"]
