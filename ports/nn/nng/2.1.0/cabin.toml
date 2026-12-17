@@ -3,6 +3,10 @@ url = "https://github.com/nanomsg/nng/archive/refs/tags/v2.1.0.tar.gz"
 checksum = "sha256:e2fdcdf126b530e331b4727812b710629cdb5d90d230ce8f080e2eb520299d8d"
 format = "tar.gz"
 strip-prefix = "nng-2.1.0"
+# Cabin cannot probe the target libc. Use glibc's headers to select
+# arc4random (2.36+) and strlcpy (2.38+) as CMake does, keeping getentropy
+# and NNG's own string copy on older versions.
+patches = ["patches/0001-glibc-functions.patch"]
 
 [package]
 name = "cabin-ports/nng"
@@ -10,7 +14,7 @@ version = "2.1.0"
 # src/supplemental/websocket/sha1.c is Paul E. Jones' SHA-1 code, as
 # modified by upstream, under his Freeware Public License.
 license = "MIT AND LicenseRef-Paul-E-Jones-FPL"
-include = ["LICENSE.txt", "include", "src"]
+include = ["LICENSE.txt", "include", "patches", "src"]
 
 # The static libnng of upstream's default CMake build: every protocol, the
 # inproc, ipc, tcp, socket, udp and ws transports, and the HTTP and
@@ -153,6 +157,7 @@ nng = [
   "src/platform/posix/posix_ipclisten.c",
   "src/platform/posix/posix_peerid.c",
   "src/platform/posix/posix_pipe.c",
+  "src/platform/posix/posix_rand_arc4random.c",
   "src/platform/posix/posix_resolv_gai.c",
   "src/platform/posix/posix_sockaddr.c",
   "src/platform/posix/posix_socketpair.c",
@@ -171,10 +176,7 @@ nng = [
 ]
 
 [target.'cfg(os = "macos")'.sources]
-nng = [
-  "src/platform/posix/posix_pollq_kqueue.c",
-  "src/platform/posix/posix_rand_arc4random.c",
-]
+nng = ["src/platform/posix/posix_pollq_kqueue.c"]
 
 [target.'cfg(os = "windows")'.sources]
 nng = [
@@ -238,10 +240,7 @@ defines = [
 ]
 link-libs = ["pthread"]
 
-# On glibc 2.25 to 2.35 with GCC's libatomic.  Newer glibc adds
-# arc4random_buf (2.36) and strlcpy (2.38), which upstream's checks would
-# then pick up; leaving them out keeps one define set that builds against
-# older glibc too.
+# On glibc 2.25 or later with GCC's libatomic.
 [target.'cfg(os = "linux")'.profile]
 defines = [
   "NNG_HAVE_ABSTRACT_SOCKETS",

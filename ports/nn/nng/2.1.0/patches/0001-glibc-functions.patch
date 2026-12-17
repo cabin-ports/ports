@@ -1,0 +1,19 @@
+--- a/src/core/defs.h
++++ b/src/core/defs.h
+@@ -18,0 +19,9 @@
++
++#if defined(NNG_PLATFORM_LINUX) && defined(__GLIBC_PREREQ) && defined(__USE_MISC)
++#if __GLIBC_PREREQ(2, 36)
++#define NNG_HAVE_ARC4RANDOM 1
++#endif
++#if __GLIBC_PREREQ(2, 38)
++#define NNG_HAVE_STRLCPY 1
++#endif
++#endif
+--- a/src/platform/posix/posix_rand_getentropy.c
++++ b/src/platform/posix/posix_rand_getentropy.c
+@@ -24,0 +25 @@
++#include "core/defs.h"
+@@ -27 +28 @@
+-#ifdef NNG_HAVE_GETENTROPY
++#if defined(NNG_HAVE_GETENTROPY) && !defined(NNG_HAVE_ARC4RANDOM)
