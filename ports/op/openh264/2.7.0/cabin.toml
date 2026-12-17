@@ -18,6 +18,7 @@ include = [
   "codec/api/wels/codec_app_def.h",
   "codec/api/wels/codec_def.h",
   "codec/api/wels/codec_ver.h",
+  "codec/common/arm",
   "codec/common/arm64",
   "codec/common/inc/asmdefs_mmi.h",
   "codec/common/inc/copy_mb.h",
@@ -48,11 +49,13 @@ include = [
   "codec/common/inc/WelsThreadLib.h",
   "codec/common/inc/WelsThreadPool.h",
   "codec/common/src",
+  "codec/decoder/core/arm",
   "codec/decoder/core/arm64",
   "codec/decoder/core/inc",
   "codec/decoder/core/src",
   "codec/decoder/plus/inc",
   "codec/decoder/plus/src/welsDecoderExt.cpp",
+  "codec/encoder/core/arm",
   "codec/encoder/core/arm64",
   "codec/encoder/core/inc",
   "codec/encoder/core/src",
@@ -60,6 +63,7 @@ include = [
   "codec/encoder/plus/src/welsEncoderExt.cpp",
   "codec/processing/interface",
   "codec/processing/src/adaptivequantization",
+  "codec/processing/src/arm",
   "codec/processing/src/arm64",
   "codec/processing/src/backgrounddetection",
   "codec/processing/src/common",
@@ -89,12 +93,9 @@ interface-cxx-standard = "c++11"
 # tests, the shared library's .def and .rc files, and Meson's warning
 # flags.
 #
-# The x86 SIMD is NASM-only, so x86 and x86_64 build upstream's USE_ASM=No
-# configuration in C++.  So do 32-bit ARM, where Meson defines HAVE_NEON
-# for C only (meson.build:79-83), so its C++ never calls the NEON assembly;
-# LoongArch, whose kernels need -mlsx and -mlasx; Windows on ARM64, where
-# Meson assembles the code but leaves HAVE_NEON_AARCH64 undefined in C++;
-# and RISC-V and POWER, which have no kernels.
+# x86 needs NASM and LoongArch needs -mlsx and -mlasx, so both use
+# upstream's USE_ASM=No configuration. Windows ARM64 follows Meson, which
+# leaves HAVE_NEON_AARCH64 undefined in C++. RISC-V and POWER have no kernels.
 [target.openh264]
 type = "header-only"
 include-dirs = ["codec/api"]
@@ -221,6 +222,39 @@ include-dirs = [
   "codec/processing/src/scrolldetection",
   "codec/processing/src/vaacalc",
 ]
+
+# The release Makefile passes HAVE_NEON to both C++ and assembly
+# (build/arch.mk), while Meson sets it only for C. Linux cpu.cpp checks
+# /proc/cpuinfo at runtime. Match explicit little-endian ARMv7 targets
+# because arch = "arm" also covers older and big-endian CPUs.
+[target.'cfg(any(target = "armv7-linux-gnueabihf", target = "armv7-unknown-linux-gnueabihf", target = "armv7-linux-musleabihf", target = "armv7-unknown-linux-musleabihf"))'.sources]
+openh264_common = [
+  "codec/common/arm/copy_mb_neon.S",
+  "codec/common/arm/deblocking_neon.S",
+  "codec/common/arm/expand_picture_neon.S",
+  "codec/common/arm/intra_pred_common_neon.S",
+  "codec/common/arm/mc_neon.S",
+  "codec/processing/src/arm/adaptive_quantization.S",
+  "codec/processing/src/arm/down_sample_neon.S",
+  "codec/processing/src/arm/pixel_sad_neon.S",
+  "codec/processing/src/arm/vaa_calc_neon.S",
+]
+openh264_decoder = [
+  "codec/decoder/core/arm/block_add_neon.S",
+  "codec/decoder/core/arm/intra_pred_neon.S",
+]
+openh264_encoder = [
+  "codec/encoder/core/arm/intra_pred_neon.S",
+  "codec/encoder/core/arm/intra_pred_sad_3_opt_neon.S",
+  "codec/encoder/core/arm/memory_neon.S",
+  "codec/encoder/core/arm/pixel_neon.S",
+  "codec/encoder/core/arm/reconstruct_neon.S",
+  "codec/encoder/core/arm/svc_motion_estimation.S",
+]
+
+[target.'cfg(any(target = "armv7-linux-gnueabihf", target = "armv7-unknown-linux-gnueabihf", target = "armv7-linux-musleabihf", target = "armv7-unknown-linux-musleabihf"))'.profile]
+defines = ["HAVE_NEON"]
+include-dirs = ["codec/common/arm"]
 
 # meson.build:84-88 and the libraries' aarch64 lists.
 [target.'cfg(all(arch = "aarch64", not(family = "windows")))'.sources]
