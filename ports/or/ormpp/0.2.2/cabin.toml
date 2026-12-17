@@ -1,0 +1,60 @@
+[package.upstream]
+url = "https://github.com/qicosmos/ormpp/archive/refs/tags/0.2.2.tar.gz"
+checksum = "sha256:29786f9b2afec42f263c659e720f2e82219b8a4b68303fbcdb473aa45d7355c5"
+format = "tar.gz"
+strip-prefix = "ormpp-0.2.2"
+
+[package]
+name = "cabin-ports/ormpp"
+# The 0.2.2 release still reports 0.2.0 in ormpp/version.hpp.
+version = "0.2.2"
+# iguana bundles MIT itoa, CC0 tl::expected and dual-licensed Dragonbox.
+# iguana/json_util.hpp refers to an absent glaze.hpp for licensing.
+# The iguana port identifies the Glaze code as MIT WITH fmt-exception.
+# The frozen port records CC-BY-SA-3.0 for the Wikipedia implementations
+# credited in frozen/algorithm.h.
+# sqlite3.c carries SQLite's blessing and BSD-3-Clause SQLCipher code.
+license = "Apache-2.0 AND MIT AND MIT WITH fmt-exception AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND CC0-1.0 AND CC-BY-SA-3.0 AND blessing AND BSD-3-Clause"
+include = [
+  "LICENSE",
+  "ormpp",
+  "iguana",
+  "frozen",
+  "thirdparty/sqlite3/sqlite3.c",
+  "thirdparty/sqlite3/sqlite3.h",
+  "thirdparty/sqlite3/sqlite3ext.h",
+]
+
+# cmake/build.cmake requires C++20. The bundled iguana and frozen headers
+# share include paths with the standalone libraries. Avoid mixing versions.
+# Optional MySQL/MariaDB and PostgreSQL adapters need their client libraries.
+# Async MySQL needs standalone Asio and OpenSSL, and mysql_async_wrapper.hpp
+# also needs async_simple and cinatra.
+[target.ormpp]
+type = "header-only"
+include-dirs = ["ormpp", "."]
+interface-cxx-standard = "c++20"
+interface-defines = ["ORMPP_ENABLE_SQLITE3"]
+deps = [{ name = "sqlite3", public = true }]
+
+# thirdparty/CMakeLists.txt builds the bundled SQLite 3.49.1 by default.
+# SQLCipher requires a separate OpenSSL-enabled build. Defining
+# SQLITE_HAS_CODEC in a consumer alone leaves sqlite3_key unresolved.
+[target.sqlite3]
+type = "library"
+sources = ["thirdparty/sqlite3/sqlite3.c"]
+include-dirs = ["thirdparty/sqlite3"]
+links = "sqlite3"
+# C11 is Cabin's minimum on MSVC. sqlite3.h uses long long.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
+link-libs = ["dl"]
