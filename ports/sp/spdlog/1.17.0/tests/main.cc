@@ -1,7 +1,9 @@
+#include <spdlog/details/os.h>
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/sinks/ostream_sink.h>
 #include <spdlog/spdlog.h>
 
+#include <cstdio>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -25,5 +27,12 @@ int main() {
   logger.set_level(spdlog::level::debug);
   logger.debug("now shown");
   if (out.str().find("[debug] test: now shown\n") == std::string::npos) return 2;
+
+  // Exercise the write path shared by the file sinks, including an embedded zero.
+  std::unique_ptr<std::FILE, decltype(&std::fclose)> file(std::tmpfile(), &std::fclose);
+  if (!file || !spdlog::details::os::fwrite_bytes("a\0b", 3, file.get())) return 3;
+  std::rewind(file.get());
+  if (std::fgetc(file.get()) != 'a' || std::fgetc(file.get()) != 0 ||
+      std::fgetc(file.get()) != 'b' || std::fgetc(file.get()) != EOF) return 4;
   return 0;
 }
