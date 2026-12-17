@@ -170,6 +170,14 @@ summaries, lists of settings or ports, or script source into prose.
 - Prefer one port per pull request. Merge prerequisite ports separately
   before their dependents. Keep unrelated ports, shared tooling changes,
   and Cabin revision updates out of individual port PRs.
+- Define what each PR must deliver. It must be correct, safe, useful,
+  and independently verifiable even if no follow-up ever lands. Keep
+  fixes, tests, and documentation needed for that outcome in the PR.
+  Put further improvements in separate PRs, even in the same files.
+  Do not expand a PR just to reduce the number of PRs.
+- Prioritize finishing the required checks and reviews for open PRs.
+  When authorized, enqueue each PR as soon as it meets all requirements
+  for queue entry. Do not wait for the rest of the task to finish.
 - Do not bypass failing checks or weaken CI to make a port mergeable.
   Merge only after the required checks and reviews pass.
 - When a candidate cannot be completed safely, record the blocker,
