@@ -1,0 +1,38 @@
+[package.upstream]
+url = "https://github.com/JustWhit3/osmanip/archive/refs/tags/v4.6.1.tar.gz"
+checksum = "sha256:5454cb0caced1fb9af90666001f2874786a33e6830024cb41c99a5b4ab966f1c"
+format = "tar.gz"
+strip-prefix = "osmanip-4.6.1"
+
+[package]
+name = "cabin-ports/osmanip"
+version = "4.6.1"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+[target.osmanip]
+type = "library"
+sources = [
+  "src/graphics/canvas.cpp",
+  "src/graphics/plot_2D.cpp",
+  "src/manipulators/colsty.cpp",
+  "src/manipulators/common.cpp",
+  "src/manipulators/cursor.cpp",
+  "src/manipulators/decorator.cpp",
+  "src/utility/generic.cpp",
+  "src/utility/iostream.cpp",
+  "src/utility/output_redirector.cpp",
+  "src/utility/sstream.cpp",
+  "src/utility/strings.cpp",
+  "src/utility/windows.cpp",
+]
+include-dirs = ["include"]
+# CMakeLists.txt requires C++17. In C++23, libc++ rejects the nullptr
+# default argument for std::string in utility/generic.hpp.
+cxx-standard = "c++17"
+interface-cxx-standard = { min = "c++17", max = "c++20" }
+links = "osmanip"
+
+# Upstream links Threads::Threads for the progress bar and redirection examples.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
