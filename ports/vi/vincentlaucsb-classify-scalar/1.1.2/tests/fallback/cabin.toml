@@ -1,0 +1,12 @@
+[package]
+name = "fallback"
+version = "0.0.0"
+
+[dependencies]
+"cabin-ports/vincentlaucsb-classify-scalar" = "=1.1.2"
+
+[target.fallback]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/vincentlaucsb-classify-scalar"]
+cxx-standard = "c++17"

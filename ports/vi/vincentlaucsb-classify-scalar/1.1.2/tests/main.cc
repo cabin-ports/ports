@@ -104,6 +104,12 @@ int main() {
 #ifdef CLASSIFY_SCALAR_HAS_CXX17
   check(classify_scalar::classify_scalar(std::string_view{"42"}) == scalar_int8,
         "string_view overload");
+#if (defined(__cpp_lib_to_chars) && __cpp_lib_to_chars >= 201611L) || \
+    (defined(_LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT) && \
+     _LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT)
+  // The fallback rejects exponents below -308 even for representable values.
+  expect("100e-309", scalar_float);
+#endif
 #endif
 
   if (failures != 0) {
