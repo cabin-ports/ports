@@ -25,6 +25,18 @@ static int failures = 0;
     }                                                            \
   } while (0)
 
+static int transport_id(const char *name) {
+  struct nn_symbol_properties symbol;
+  const int size = sizeof symbol;
+  int i;
+  for (i = 0; nn_symbol_info(i, &symbol, size) == size; ++i) {
+    if (symbol.ns == NN_NS_TRANSPORT && strcmp(symbol.name, name) == 0) {
+      return symbol.value;
+    }
+  }
+  return 0; /* Transport IDs are negative. */
+}
+
 static int open_socket(int protocol) {
   int s = nn_socket(AF_SP, protocol);
   int timeout = 5000;
@@ -43,10 +55,17 @@ static void check_recv(int s, const char *expected) {
 }
 
 int main(void) {
+  int ipc = transport_id("NN_IPC");
+  int unix_id = transport_id("NN_UNIX");
+  int winpipe = transport_id("NN_WINPIPE");
+  CHECK(ipc == NN_IPC);
+  CHECK(unix_id == NN_UNIX);
 #ifdef _WIN32
-  CHECK(NN_IPC == NN_WINPIPE);
+  CHECK(winpipe == NN_WINPIPE);
+  CHECK(ipc == winpipe);
 #else
-  CHECK(NN_IPC == NN_UNIX);
+  CHECK(winpipe == 0);
+  CHECK(ipc == unix_id);
 #endif
 
   /* PAIR over inproc, both directions; the reply is received zero-copy. */
@@ -93,7 +112,8 @@ int main(void) {
     CHECK(nn_socket(AF_SP, 12345) == -1 && nn_errno() == EINVAL);
     s = open_socket(NN_PAIR);
     CHECK(nn_bind(s, "nosuch://x") == -1 && nn_errno() == EPROTONOSUPPORT);
-    /* IPC rejects empty addresses before opening a socket or named pipe. */
+    /* The sandbox forbids sockets, so skip live IPC, TCP and WebSocket
+       endpoints. IPC rejects empty addresses before opening a socket or pipe. */
     CHECK(nn_bind(s, "ipc://") == -1 && nn_errno() == EINVAL);
     CHECK(nn_connect(s, "unix://") == -1 && nn_errno() == EINVAL);
     CHECK(nn_close(s) == 0);

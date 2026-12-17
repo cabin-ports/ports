@@ -26,6 +26,17 @@ static int failures = 0;
     }                                                                   \
   } while (0)
 
+static int transport_id(const char *name) {
+  nn_symbol_properties symbol;
+  const int size = sizeof symbol;
+  for (int i = 0; nn_symbol_info(i, &symbol, size) == size; ++i) {
+    if (symbol.ns == NN_NS_TRANSPORT && std::strcmp(symbol.name, name) == 0) {
+      return symbol.value;
+    }
+  }
+  return 0; // Transport IDs are negative.
+}
+
 static int open_socket(int protocol) {
   int s = nn_socket(AF_SP, protocol);
   int timeout = 5000;
@@ -45,12 +56,20 @@ static std::string receive(int s) {
 }
 
 int main() {
+  int ipc = transport_id("NN_IPC");
+  int unix_id = transport_id("NN_UNIX");
+  int winpipe = transport_id("NN_WINPIPE");
+  CHECK(ipc == NN_IPC);
+  CHECK(unix_id == NN_UNIX);
 #ifdef _WIN32
-  CHECK(NN_IPC == NN_WINPIPE);
+  CHECK(winpipe == NN_WINPIPE);
+  CHECK(ipc == winpipe);
 #else
-  CHECK(NN_IPC == NN_UNIX);
+  CHECK(winpipe == 0);
+  CHECK(ipc == unix_id);
 #endif
 
+  // The sandbox forbids sockets, so skip live IPC, TCP and WebSocket endpoints.
   // PAIR over inproc, both directions.
   {
     int a = open_socket(NN_PAIR);
