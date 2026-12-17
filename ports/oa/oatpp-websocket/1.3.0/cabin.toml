@@ -1,0 +1,43 @@
+[package.upstream]
+url = "https://github.com/oatpp/oatpp-websocket/archive/refs/tags/1.3.0-latest.tar.gz"
+checksum = "sha256:99b10fa34aa803a26b8696cca0332ee33cabe31f2fe2c8de2e7fc3b83f9b91fd"
+format = "tar.gz"
+strip-prefix = "oatpp-websocket-1.3.0-latest"
+
+[package]
+name = "cabin-ports/oatpp-websocket"
+# The 1.3.0-latest tag declares 1.3.0 in CMakeLists.txt.
+version = "1.3.0"
+# SHA1.cpp and SHA1.hpp declare their implementation public domain.
+license = "Apache-2.0 AND LicenseRef-PublicDomain"
+include = ["LICENSE", "src/oatpp-websocket"]
+# src/CMakeLists.txt requires C++11. Cabin can request C++14 or later from MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+[dependencies]
+# The 1.3.1 tag reports 1.3.0, the exact version oatpp's CMake config matches.
+"cabin-ports/oatpp" = "=1.3.1"
+
+# Upstream's default static library. In a static-only build Cabin uses
+# MSVC's default /MT runtime, while upstream defaults to /MD.
+[target.oatpp-websocket]
+type = "library"
+sources = [
+  "src/oatpp-websocket/AsyncConnectionHandler.cpp",
+  "src/oatpp-websocket/AsyncWebSocket.cpp",
+  "src/oatpp-websocket/ConnectionHandler.cpp",
+  "src/oatpp-websocket/Connector.cpp",
+  "src/oatpp-websocket/Frame.cpp",
+  "src/oatpp-websocket/Handshaker.cpp",
+  "src/oatpp-websocket/SHA1.cpp",
+  "src/oatpp-websocket/Utils.cpp",
+  "src/oatpp-websocket/WebSocket.cpp",
+]
+include-dirs = ["src"]
+links = "oatpp-websocket"
+# Public headers include oatpp. OATPP_LINK_TEST_LIBRARY also links oatpp-test by default.
+deps = [
+  { name = "cabin-ports/oatpp:oatpp", public = true },
+  "cabin-ports/oatpp:oatpp-test",
+]
