@@ -4,13 +4,14 @@ checksum = "sha256:e72241ac9524bb653ae52ced768b508045d4438726a303f10181a38f764a4
 format = "tar.gz"
 strip-prefix = "highway-1.4.0"
 
-# LICENSE offers Apache-2.0 or BSD-3-Clause.  Only the core library
-# below is published.  hwy/stats.h is left out with hwy/stats.cc, which
-# only upstream's Bazel build compiles (BUILD:200-207), not its CMake one.
+# LICENSE offers Apache-2.0 or BSD-3-Clause.  VQSort's HeapSort also
+# carries Apache-2.0 for the LLVM code (vqsort-inl.h:159).
+# hwy/stats.h is left out with hwy/stats.cc, which only upstream's Bazel
+# build compiles (BUILD:200-207), not its CMake one.
 [package]
 name = "cabin-ports/highway"
 version = "1.4.0"
-license = "Apache-2.0 OR BSD-3-Clause"
+license = "Apache-2.0"
 include = [
   "LICENSE",
   "hwy/abort.h",
@@ -45,27 +46,62 @@ include = [
   "hwy/profiler.cc",
   "hwy/targets.cc",
   "hwy/timer.cc",
+  "hwy/contrib/algo/copy-inl.h",
+  "hwy/contrib/sort/order.h",
+  "hwy/contrib/sort/shared-inl.h",
+  "hwy/contrib/sort/sorting_networks-inl.h",
+  "hwy/contrib/sort/traits-inl.h",
+  "hwy/contrib/sort/traits128-inl.h",
+  "hwy/contrib/sort/vqsort-inl.h",
+  "hwy/contrib/sort/vqsort.h",
+  "hwy/contrib/sort/vqsort_128a.cc",
+  "hwy/contrib/sort/vqsort_128d.cc",
+  "hwy/contrib/sort/vqsort_f16a.cc",
+  "hwy/contrib/sort/vqsort_f16d.cc",
+  "hwy/contrib/sort/vqsort_f32a.cc",
+  "hwy/contrib/sort/vqsort_f32d.cc",
+  "hwy/contrib/sort/vqsort_f64a.cc",
+  "hwy/contrib/sort/vqsort_f64d.cc",
+  "hwy/contrib/sort/vqsort_i16a.cc",
+  "hwy/contrib/sort/vqsort_i16d.cc",
+  "hwy/contrib/sort/vqsort_i32a.cc",
+  "hwy/contrib/sort/vqsort_i32d.cc",
+  "hwy/contrib/sort/vqsort_i64a.cc",
+  "hwy/contrib/sort/vqsort_i64d.cc",
+  "hwy/contrib/sort/vqsort_kv128a.cc",
+  "hwy/contrib/sort/vqsort_kv128d.cc",
+  "hwy/contrib/sort/vqsort_kv64a.cc",
+  "hwy/contrib/sort/vqsort_kv64d.cc",
+  "hwy/contrib/sort/vqsort_u16a.cc",
+  "hwy/contrib/sort/vqsort_u16d.cc",
+  "hwy/contrib/sort/vqsort_u32a.cc",
+  "hwy/contrib/sort/vqsort_u32d.cc",
+  "hwy/contrib/sort/vqsort_u64a.cc",
+  "hwy/contrib/sort/vqsort_u64d.cc",
+  "hwy/contrib/sort/vqsort.cc",
 ]
 
 # The static hwy library upstream's CMake builds (HWY_SOURCES,
 # CMakeLists.txt:251-304).  Runtime dispatch needs no per-file flags:
 # under GCC and Clang, hwy/ops/set_macros-inl.h gives each target's code
 # its own target attributes, and MSVC exposes every intrinsic without
-# one.  Not ported: the hwy_contrib library (HWY_ENABLE_CONTRIB,
-# CMakeLists.txt:215-249: VQSort, thread_pool, image, math, ...), so
-# hwy/auto_tune.h needs HWY_AUTOTUNE_STDSORT defined; and the hwy_test
-# library, tests and examples.
+# one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter from
+# hwy_contrib (CMakeLists.txt:215-249) in the same static archive so a
+# dependency on highway still selects hwy unambiguously.  The remaining
+# contrib components, hwy_test, tests and examples are not ported.
 #
 # Not reproduced: upstream's private compile flags (CMakeLists.txt:
 # 313-507).  No core source depends on the warnings, __DATE__ redaction,
 # -fmerge-all-constants, -fmath-errno, Clang's -fno-vectorize
-# -fno-slp-vectorize, /bigobj, or exceptions and RTTI off
+# -fno-slp-vectorize, or exceptions and RTTI off
 # (-fno-exceptions; /GR- /EHs-c- -D_HAS_EXCEPTIONS=0).  The whole-build
 # -march flags of HWY_CMAKE_RVV (on by default, CMakeLists.txt:75-76,
 # 473-485) make RVV the RISC-V baseline, as the opt-in HWY_CMAKE_ARM7
 # does NEON for 32-bit Arm; Cabin cannot raise a package's baseline ISA,
 # so on RISC-V this port reaches RVV only through runtime dispatch, which
-# needs Clang 19 or later (hwy/detect_targets.h:791-798).
+# needs Clang 19 or later (hwy/detect_targets.h:791-798).  On HWY_SCALAR
+# upstream's sort and selection routines for uint128_t and K64V64 leave
+# the input unchanged: these keys require 128-bit SIMD.
 [target.hwy]
 type = "library"
 sources = [
@@ -78,6 +114,31 @@ sources = [
   "hwy/profiler.cc",
   "hwy/targets.cc",
   "hwy/timer.cc",
+  "hwy/contrib/sort/vqsort_128a.cc",
+  "hwy/contrib/sort/vqsort_128d.cc",
+  "hwy/contrib/sort/vqsort_f16a.cc",
+  "hwy/contrib/sort/vqsort_f16d.cc",
+  "hwy/contrib/sort/vqsort_f32a.cc",
+  "hwy/contrib/sort/vqsort_f32d.cc",
+  "hwy/contrib/sort/vqsort_f64a.cc",
+  "hwy/contrib/sort/vqsort_f64d.cc",
+  "hwy/contrib/sort/vqsort_i16a.cc",
+  "hwy/contrib/sort/vqsort_i16d.cc",
+  "hwy/contrib/sort/vqsort_i32a.cc",
+  "hwy/contrib/sort/vqsort_i32d.cc",
+  "hwy/contrib/sort/vqsort_i64a.cc",
+  "hwy/contrib/sort/vqsort_i64d.cc",
+  "hwy/contrib/sort/vqsort_kv128a.cc",
+  "hwy/contrib/sort/vqsort_kv128d.cc",
+  "hwy/contrib/sort/vqsort_kv64a.cc",
+  "hwy/contrib/sort/vqsort_kv64d.cc",
+  "hwy/contrib/sort/vqsort_u16a.cc",
+  "hwy/contrib/sort/vqsort_u16d.cc",
+  "hwy/contrib/sort/vqsort_u32a.cc",
+  "hwy/contrib/sort/vqsort_u32d.cc",
+  "hwy/contrib/sort/vqsort_u64a.cc",
+  "hwy/contrib/sort/vqsort_u64d.cc",
+  "hwy/contrib/sort/vqsort.cc",
 ]
 include-dirs = ["."]
 # Upstream compiles the library as C++17 where available and requires

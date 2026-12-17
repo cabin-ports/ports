@@ -7,6 +7,8 @@
 #include <stdio.h>
 
 #include "hwy/aligned_allocator.h"
+#include "hwy/auto_tune.h"
+#include "hwy/contrib/sort/vqsort.h"
 #include "hwy/highway.h"
 #include "hwy/per_target.h"
 #include "hwy/targets.h"
@@ -105,8 +107,21 @@ static size_t CheckLibraryDispatch() {
   return tested;
 }
 
+static void CheckVQSort() {
+  constexpr int n = 257;
+  int32_t keys[n];
+  for (int i = 0; i < n; ++i) keys[i] = (i * 97) % n;
+  hwy::VQSort(keys, n, hwy::SortAscending());
+  for (int i = 0; i < n; ++i) CHECK(keys[i] == i);
+
+  hwy::CostDistribution costs;
+  for (int i = 0; i < 5; ++i) costs.Notify(i == 1 ? 40.0 : 4.0);
+  CHECK(costs.EstimateCost() == 4.0);
+}
+
 int main() {
   CheckStaticTarget();
+  CheckVQSort();
   const size_t tested = CheckLibraryDispatch();
 #if HWY_ARCH_X86_64 || HWY_ARCH_ARM_A64
   // SSE2 or NEON is the baseline there, besides the portable fallback.
