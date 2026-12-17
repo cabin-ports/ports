@@ -8,7 +8,9 @@
 
 #include "hwy/aligned_allocator.h"
 #include "hwy/auto_tune.h"
+#if HWY_CXX_LANG >= 201703L
 #include "hwy/contrib/algo/count-inl.h"
+#endif
 #include "hwy/contrib/algo/find-inl.h"
 #include "hwy/contrib/algo/minmax-inl.h"
 #include "hwy/contrib/dot/dot-inl.h"
@@ -41,7 +43,9 @@ void CheckAlgorithms() {
   const hn::ScalableTag<float> d;
   const float x[] = {2, -3, 4, 2, 7, -1, 0, 1, 4};
   const float y[] = {1, -1, 2, 3, 4, 5, 6, 7, 8};
+#if HWY_CXX_LANG >= 201703L
   CHECK(hn::Count(d, 4.0f, x, 9) == 2);
+#endif
   CHECK(hn::Find(d, -1.0f, x, 9) == 5);
   CHECK(hn::MinValue(d, x, 9) == -3);
   CHECK(hn::Dot::Compute<0>(d, x, y, 9) == 81);
