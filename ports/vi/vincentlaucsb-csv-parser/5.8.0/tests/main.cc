@@ -67,6 +67,16 @@ int main() {
   check(first["note"].get_sv() == "a, b\nc", "first row note view");
   check(first[2].get<long long>() == 3, "positional access");
 
+#if (defined(__cpp_lib_to_chars) && __cpp_lib_to_chars >= 201611L) || \
+    (defined(_LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT) && \
+     _LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT)
+  // The fallback rejects exponents below -308 even for representable values.
+  csv::CSVField small("100e-309");
+  double value = 0;
+  check(small.is_float() && small.try_get(value) && value == 1e-307,
+        "representable value with a large negative exponent");
+#endif
+
   const std::string expected =
       "name,note,qty,price\n"
       "foo,\"a, b\nc\",3,1.5\n"

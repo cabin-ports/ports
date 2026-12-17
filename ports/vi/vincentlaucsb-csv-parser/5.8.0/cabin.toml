@@ -3,6 +3,10 @@ url = "https://github.com/vincentlaucsb/csv-parser/archive/refs/tags/v5.8.0.tar.
 checksum = "sha256:395b32a447b7cdf682293fd408f77ddf0bda799abf3e49c604da237fac453b03"
 format = "tar.gz"
 strip-prefix = "csv-parser-5.8.0"
+# Upstream probes floating std::from_chars for the library and its clients.
+# The bundled classify_scalar misses libc++ targets that support it without
+# __cpp_lib_to_chars. Use libc++'s deployment check, as in the standalone port.
+patches = ["patches/0001-detect-libcxx-floating-from-chars.patch"]
 
 # vcpkg's name.  Built as upstream's regular multi-header form (the
 # single-header file is a generated release asset, not in the archive).
@@ -12,7 +16,7 @@ strip-prefix = "csv-parser-5.8.0"
 name = "cabin-ports/vincentlaucsb-csv-parser"
 version = "5.8.0"
 license = "MIT AND BSL-1.0"
-include = ["LICENSE", "README.md", "include"]
+include = ["LICENSE", "README.md", "include", "patches"]
 
 # Consumers include <csv.hpp>.
 [target.csv]
