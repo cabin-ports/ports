@@ -27,8 +27,9 @@ static int open_socket(int protocol) {
 static void check_recv(int s, const char *expected) {
   char buf[64];
   int n = nn_recv(s, buf, sizeof buf, 0);
-  CHECK(n == (int)strlen(expected));
-  CHECK(n >= 0 && memcmp(buf, expected, (size_t)n) == 0);
+  size_t len = strlen(expected);
+  CHECK(n >= 0 && (size_t)n == len && len <= sizeof buf &&
+        memcmp(buf, expected, len) == 0);
 }
 
 int main(void) {
@@ -44,8 +45,7 @@ int main(void) {
     check_recv(a, "hello");
     CHECK(nn_send(a, "world!", 6, 0) == 6);
     n = nn_recv(b, &msg, NN_MSG, 0);
-    CHECK(n == 6);
-    CHECK(msg != NULL && memcmp(msg, "world!", 6) == 0);
+    CHECK(n == 6 && msg != NULL && memcmp(msg, "world!", 6) == 0);
     if (msg != NULL) {
       CHECK(nn_freemsg(msg) == 0);
     }

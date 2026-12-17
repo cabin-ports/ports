@@ -28,7 +28,10 @@ static int open_socket(int protocol) {
 static std::string receive(int s) {
   char buf[64];
   int n = nn_recv(s, buf, sizeof buf, 0);
-  return n < 0 ? std::string("<error>") : std::string(buf, static_cast<std::size_t>(n));
+  if (n < 0 || static_cast<std::size_t>(n) > sizeof buf) {
+    return "<error>";
+  }
+  return std::string(buf, static_cast<std::size_t>(n));
 }
 
 int main() {
