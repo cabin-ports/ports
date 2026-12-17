@@ -13,6 +13,10 @@ include = ["LICENSE", "oof.h"]
 
 # Upstream's readme.md specifies C++20. Define OOF_IMPL before including
 # oof.h in exactly one translation unit.
+# Keep screen<T>::clear(), sequence-to-string conversions and sequence
+# streaming in that unit. From other units, clear() can fail to link on
+# Clang, and conversions and streaming can fail to link when the
+# implementation is compiled with -O2.
 [target.oof]
 type = "header-only"
 include-dirs = ["."]
