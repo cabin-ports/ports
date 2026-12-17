@@ -12,6 +12,9 @@ include = ["LICENSE", "nano_function.hpp", "nano_mutex.hpp", "nano_observer.hpp"
 
 # Header-only: consumers write `#include <nano_signal_slot.hpp>`.
 # C++17 is upstream's stated standard (README.md).
+# With -I, Apple Clang 21.0.0 rejects `function::template bind(instance)` in
+# nano_signal_slot.hpp (lines 47 and 99). Cabin uses -I for path dependencies
+# and -isystem for registry dependencies, where Clang suppresses this diagnostic.
 [target.nano-signal-slot]
 type = "header-only"
 include-dirs = ["."]
