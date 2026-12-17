@@ -8,6 +8,10 @@
 
 #include "hwy/aligned_allocator.h"
 #include "hwy/auto_tune.h"
+#include "hwy/contrib/algo/count-inl.h"
+#include "hwy/contrib/algo/find-inl.h"
+#include "hwy/contrib/algo/minmax-inl.h"
+#include "hwy/contrib/dot/dot-inl.h"
 #include "hwy/contrib/sort/vqsort.h"
 #include "hwy/highway.h"
 #include "hwy/per_target.h"
@@ -32,6 +36,16 @@ namespace HWY_NAMESPACE {
 namespace hn = hwy::HWY_NAMESPACE;
 
 size_t VectorBytes() { return hn::Lanes(hn::ScalableTag<uint8_t>()); }
+
+void CheckAlgorithms() {
+  const hn::ScalableTag<float> d;
+  const float x[] = {2, -3, 4, 2, 7, -1, 0, 1, 4};
+  const float y[] = {1, -1, 2, 3, 4, 5, 6, 7, 8};
+  CHECK(hn::Count(d, 4.0f, x, 9) == 2);
+  CHECK(hn::Find(d, -1.0f, x, 9) == 5);
+  CHECK(hn::MinValue(d, x, 9) == -3);
+  CHECK(hn::Dot::Compute<0>(d, x, y, 9) == 81);
+}
 
 // out[i] = a[i] * b[i] + c[i], whole vectors then a scalar tail; returns
 // the sum of out.
@@ -178,6 +192,7 @@ static void CheckVQSort() {
 
 int main() {
   CheckStaticTarget();
+  probe::HWY_NAMESPACE::CheckAlgorithms();
   CheckVQSort();
   const size_t tested = CheckLibraryDispatch();
 #if HWY_ARCH_X86_64 || HWY_ARCH_ARM_A64

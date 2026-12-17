@@ -6,12 +6,13 @@ strip-prefix = "highway-1.4.0"
 
 # LICENSE offers Apache-2.0 or BSD-3-Clause.  VQSort's HeapSort also
 # carries Apache-2.0 for the LLVM code (vqsort-inl.h:159).
+# random-inl.h retains the original generator's CC0-1.0 terms.
 # hwy/stats.h is left out with hwy/stats.cc, which only upstream's Bazel
 # build compiles (BUILD:200-207), not its CMake one.
 [package]
 name = "cabin-ports/highway"
 version = "1.4.0"
-license = "Apache-2.0"
+license = "Apache-2.0 AND CC0-1.0"
 include = [
   "LICENSE",
   "hwy/abort.h",
@@ -47,6 +48,15 @@ include = [
   "hwy/targets.cc",
   "hwy/timer.cc",
   "hwy/contrib/algo/copy-inl.h",
+  "hwy/contrib/algo/count-inl.h",
+  "hwy/contrib/algo/find-inl.h",
+  "hwy/contrib/algo/minmax-inl.h",
+  "hwy/contrib/algo/transform-inl.h",
+  "hwy/contrib/bit_pack/bit_pack-inl.h",
+  "hwy/contrib/dot/dot-inl.h",
+  "hwy/contrib/math/fast_math-inl.h",
+  "hwy/contrib/math/math-inl.h",
+  "hwy/contrib/random/random-inl.h",
   "hwy/contrib/sort/order.h",
   "hwy/contrib/sort/shared-inl.h",
   "hwy/contrib/sort/sorting_networks-inl.h",
@@ -79,6 +89,7 @@ include = [
   "hwy/contrib/sort/vqsort_u64a.cc",
   "hwy/contrib/sort/vqsort_u64d.cc",
   "hwy/contrib/sort/vqsort.cc",
+  "hwy/contrib/unroller/unroller-inl.h",
 ]
 
 # The static hwy library upstream's CMake builds (HWY_SOURCES,
