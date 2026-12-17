@@ -1,0 +1,312 @@
+--- a/include/openzl/codecs/zl_conversion.h
++++ b/include/openzl/codecs/zl_conversion.h
+@@ -38,5 +38,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_serial_to_struct \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_struct)
+@@ -62,5 +59,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT2           \
+-    (ZL_NodeID)                                     \
+-    {                                               \
+-        ZL_StandardNodeID_convert_serial_to_struct2 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT2 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_struct2)
+@@ -74,5 +68,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT4           \
+-    (ZL_NodeID)                                     \
+-    {                                               \
+-        ZL_StandardNodeID_convert_serial_to_struct4 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT4 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_struct4)
+@@ -86,5 +77,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT8           \
+-    (ZL_NodeID)                                     \
+-    {                                               \
+-        ZL_StandardNodeID_convert_serial_to_struct8 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_STRUCT8 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_struct8)
+@@ -101,5 +89,2 @@
+-#define ZL_NODE_CONVERT_STRUCT_TO_SERIAL           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_struct_to_serial \
+-    }
++#define ZL_NODE_CONVERT_STRUCT_TO_SERIAL \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_struct_to_serial)
+@@ -114,5 +99,2 @@
+-#define ZL_NODE_CONVERT_STRUCT_TO_NUM_LE           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_struct_to_num_le \
+-    }
++#define ZL_NODE_CONVERT_STRUCT_TO_NUM_LE \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_struct_to_num_le)
+@@ -127,5 +109,2 @@
+-#define ZL_NODE_CONVERT_STRUCT_TO_NUM_BE           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_struct_to_num_be \
+-    }
++#define ZL_NODE_CONVERT_STRUCT_TO_NUM_BE \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_struct_to_num_be)
+@@ -143,5 +122,2 @@
+-#define ZL_NODE_CONVERT_NUM_TO_STRUCT_LE           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_num_to_struct_le \
+-    }
++#define ZL_NODE_CONVERT_NUM_TO_STRUCT_LE \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_num_to_struct_le)
+@@ -155,5 +131,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM8           \
+-    (ZL_NodeID)                                  \
+-    {                                            \
+-        ZL_StandardNodeID_convert_serial_to_num8 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM8 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num8)
+@@ -170,5 +143,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE16           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_le16 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE16 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_le16)
+@@ -182,5 +152,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE32           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_le32 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE32 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_le32)
+@@ -194,5 +161,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE64           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_le64 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_LE64 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_le64)
+@@ -209,5 +173,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE16           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_be16 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE16 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_be16)
+@@ -221,5 +182,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE32           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_be32 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE32 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_be32)
+@@ -233,5 +191,2 @@
+-#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE64           \
+-    (ZL_NodeID)                                      \
+-    {                                                \
+-        ZL_StandardNodeID_convert_serial_to_num_be64 \
+-    }
++#define ZL_NODE_CONVERT_SERIAL_TO_NUM_BE64 \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_serial_to_num_be64)
+@@ -268,5 +223,2 @@
+-#define ZL_NODE_CONVERT_NUM_TO_SERIAL_LE           \
+-    (ZL_NodeID)                                    \
+-    {                                              \
+-        ZL_StandardNodeID_convert_num_to_serial_le \
+-    }
++#define ZL_NODE_CONVERT_NUM_TO_SERIAL_LE \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_convert_num_to_serial_le)
+--- a/include/openzl/codecs/zl_parse_int.h
++++ b/include/openzl/codecs/zl_parse_int.h
+@@ -37,5 +37,2 @@
+-#define ZL_GRAPH_TRY_PARSE_INT           \
+-    (ZL_GraphID)                         \
+-    {                                    \
+-        ZL_StandardGraphID_try_parse_int \
+-    }
++#define ZL_GRAPH_TRY_PARSE_INT \
++    ZL_MAKE_GRAPH_ID(ZL_StandardGraphID_try_parse_int)
+--- a/include/openzl/codecs/zl_quantize.h
++++ b/include/openzl/codecs/zl_quantize.h
+@@ -30,5 +30,2 @@
+-#define ZL_NODE_QUANTIZE_OFFSETS           \
+-    (ZL_NodeID)                            \
+-    {                                      \
+-        ZL_StandardNodeID_quantize_offsets \
+-    }
++#define ZL_NODE_QUANTIZE_OFFSETS \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_quantize_offsets)
+@@ -47,5 +44,2 @@
+-#define ZL_NODE_QUANTIZE_LENGTHS           \
+-    (ZL_NodeID)                            \
+-    {                                      \
+-        ZL_StandardNodeID_quantize_lengths \
+-    }
++#define ZL_NODE_QUANTIZE_LENGTHS \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_quantize_lengths)
+--- a/include/openzl/codecs/zl_sddl.h
++++ b/include/openzl/codecs/zl_sddl.h
+@@ -97,5 +97,2 @@
+-#define ZL_GRAPH_SDDL                                       \
+-    (ZL_GraphID)                                            \
+-    {                                                       \
+-        ZL_StandardGraphID_simple_data_description_language \
+-    }
++#define ZL_GRAPH_SDDL \
++    ZL_MAKE_GRAPH_ID(ZL_StandardGraphID_simple_data_description_language)
+--- a/include/openzl/codecs/zl_sddl2.h
++++ b/include/openzl/codecs/zl_sddl2.h
+@@ -34,5 +34,2 @@
+-#define ZL_GRAPH_SDDL2                                         \
+-    (ZL_GraphID)                                               \
+-    {                                                          \
+-        ZL_StandardGraphID_simple_data_description_language_v2 \
+-    }
++#define ZL_GRAPH_SDDL2 \
++    ZL_MAKE_GRAPH_ID(ZL_StandardGraphID_simple_data_description_language_v2)
+--- a/include/openzl/codecs/zl_tokenize.h
++++ b/include/openzl/codecs/zl_tokenize.h
+@@ -90,5 +90,2 @@
+-#define ZL_NODE_TOKENIZE_STRUCT           \
+-    (ZL_NodeID)                           \
+-    {                                     \
+-        ZL_StandardNodeID_tokenize_struct \
+-    }
++#define ZL_NODE_TOKENIZE_STRUCT \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_tokenize_struct)
+@@ -104,5 +101,2 @@
+-#define ZL_NODE_TOKENIZE_NUMERIC           \
+-    (ZL_NodeID)                            \
+-    {                                      \
+-        ZL_StandardNodeID_tokenize_numeric \
+-    }
++#define ZL_NODE_TOKENIZE_NUMERIC \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_tokenize_numeric)
+@@ -118,5 +112,2 @@
+-#define ZL_NODE_TOKENIZE_STRING           \
+-    (ZL_NodeID)                           \
+-    {                                     \
+-        ZL_StandardNodeID_tokenize_string \
+-    }
++#define ZL_NODE_TOKENIZE_STRING \
++    ZL_MAKE_NODE_ID(ZL_StandardNodeID_tokenize_string)
+--- a/cpp/include/openzl/cpp/Exception.hpp
++++ b/cpp/include/openzl/cpp/Exception.hpp
+@@ -170,3 +170,3 @@
+         assert(!error_);
+-        error_ = (ZL_Error){ ._code = code, ._info = {} };
++        error_ = ZL_Error{ ._code = code, ._info = {} };
+         return std::move(*this);
+--- a/src/openzl/shared/portability.h
++++ b/src/openzl/shared/portability.h
+@@ -11,2 +11,3 @@
+ #if defined(__cplusplus)
++#    define ZL_LITERAL(type) type
+ #    define ZL_C_DECL extern "C"
+@@ -17,2 +18,3 @@
+ #else
++#    define ZL_LITERAL(type) (type)
+ #    define ZL_C_DECL
+--- a/src/openzl/common/errors_internal.h
++++ b/src/openzl/common/errors_internal.h
+@@ -168,3 +168,3 @@
+     dy = (ZL_DynamicErrorInfo*)(((uintptr_t)dy) | 1);
+-    return (ZL_ErrorInfo){ ._dy = dy };
++    return ZL_LITERAL(ZL_ErrorInfo){ ._dy = dy };
+ }
+@@ -174,3 +174,3 @@
+     ZL_ASSERT(!((uintptr_t)st & 1));
+-    return (ZL_ErrorInfo){ ._st = st };
++    return ZL_LITERAL(ZL_ErrorInfo){ ._st = st };
+ }
+--- a/src/openzl/common/detail/table.h
++++ b/src/openzl/common/detail/table.h
+@@ -119,3 +119,3 @@
+     {                                                                          \
+-        return (Table_){ GenericTable_create(NULL, maxCapacity) };             \
++        return ZL_LITERAL(Table_){ GenericTable_create(NULL, maxCapacity) };   \
+     }                                                                          \
+@@ -125,3 +125,3 @@
+     {                                                                          \
+-        return (Table_){ GenericTable_create(arena, maxCapacity) };            \
++        return ZL_LITERAL(Table_){ GenericTable_create(arena, maxCapacity) };  \
+     }                                                                          \
+@@ -201,3 +201,3 @@
+                 &table->table_, entry, kPolicy_, Detail_##Table_##_reserve);   \
+-        return (Table_##_Insert){ (Entry_*)insert.ptr,                         \
++        return ZL_LITERAL(Table_##_Insert){ (Entry_*)insert.ptr,               \
+                                   insert.inserted,                             \
+@@ -211,3 +211,3 @@
+                 &table->table_, &entry, kPolicy_, Detail_##Table_##_reserve);  \
+-        return (Table_##_Insert){ (Entry_*)insert.ptr,                         \
++        return ZL_LITERAL(Table_##_Insert){ (Entry_*)insert.ptr,               \
+                                   insert.inserted,                             \
+@@ -228,3 +228,3 @@
+     {                                                                          \
+-        return (Table_##_Iter){ GenericTable_iter(&table->table_, kPolicy_) }; \
++        return ZL_LITERAL(Table_##_Iter){ GenericTable_iter(&table->table_, kPolicy_) }; \
+     }                                                                          \
+@@ -233,3 +233,3 @@
+     {                                                                          \
+-        return (Table_##_IterMut){ GenericTable_iter(                          \
++        return ZL_LITERAL(Table_##_IterMut){ GenericTable_iter(                \
+                 &table->table_, kPolicy_) };                                   \
+@@ -260,3 +260,3 @@
+     {                                                                          \
+-        return (Table_##_Iter){ iter.iter_ };                                  \
++        return ZL_LITERAL(Table_##_Iter){ iter.iter_ };                        \
+     }                                                                          \
+@@ -768,3 +768,3 @@
+         if (!outlinedReserveFn(table, table->tableSize + 1)) {
+-            return (GenericTable_Insert){ NULL, false, true };
++            return ZL_LITERAL(GenericTable_Insert){ NULL, false, true };
+         }
+@@ -777,3 +777,3 @@
+         ++table->tableSize;
+-        return (GenericTable_Insert){ bucket, true, false };
++        return ZL_LITERAL(GenericTable_Insert){ bucket, true, false };
+     }
+@@ -783,3 +783,3 @@
+         if (kPolicy.eqFn(entry, bucket)) {
+-            return (GenericTable_Insert){ bucket, false, false };
++            return ZL_LITERAL(GenericTable_Insert){ bucket, false, false };
+         }
+@@ -796,3 +796,3 @@
+         if (newChainIndex == ZL_TABLE_NEXT_CHAIN_EMPTY) {
+-            return (GenericTable_Insert){ NULL, false, true };
++            return ZL_LITERAL(GenericTable_Insert){ NULL, false, true };
+         }
+@@ -810,3 +810,3 @@
+         ++table->tableSize;
+-        return (GenericTable_Insert){ bucket, true, false };
++        return ZL_LITERAL(GenericTable_Insert){ bucket, true, false };
+     }
+--- a/src/openzl/shared/string_view.h
++++ b/src/openzl/shared/string_view.h
+@@ -71,3 +71,3 @@
+     ZL_ASSERT((rLen <= (sv->size - pos)) && (pos <= sv->size));
+-    return (StringView){ sv->data + pos, rLen };
++    return ZL_LITERAL(StringView){ sv->data + pos, rLen };
+ }
+@@ -81,3 +81,3 @@
+ {
+-    return (StringView){ data, size };
++    return ZL_LITERAL(StringView){ data, size };
+ }
+@@ -92,3 +92,3 @@
+     size_t size = strlen(cstr);
+-    return (StringView){ cstr, size };
++    return ZL_LITERAL(StringView){ cstr, size };
+ }

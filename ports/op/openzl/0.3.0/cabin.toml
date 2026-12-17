@@ -1,0 +1,422 @@
+[package.upstream]
+url = "https://github.com/meta/openzl/archive/refs/tags/v0.3.0.tar.gz"
+checksum = "sha256:6e105e5c49187ebf63e0bf62fb3ecb22b628248c0bf55bd40ace434721f394f5"
+format = "tar.gz"
+strip-prefix = "openzl-0.3.0"
+# OpenZL's LICENSE requires this notice for source redistributions.
+# Patch 0001 carries initializers from graph_registry.c and the conversion
+# and tokenize encode_*_binding.h headers. Patches 0002 and 0003 carry
+# definitions from shared/portability.h. Patch 0003 also carries codec ID
+# macros from zl_{conversion,parse_int,quantize,sddl,sddl2,tokenize}.h and
+# initializers from Exception.hpp, errors_internal.h, table.h and string_view.h.
+# Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without modification,
+# are permitted provided that the following conditions are met:
+#
+#  * Redistributions of source code must retain the above copyright notice,
+#    this list of conditions and the following disclaimer.
+#
+#  * Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+#  * Neither the name Facebook, nor Meta, nor the names of its contributors may
+#    be used to endorse or promote products derived from this software without
+#    specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = [
+  # MSVC rejects struct-valued compound literals in the static graph and
+  # encoder registries (C2099). Initialize the fields directly.
+  "patches/0001-use-braces-for-static-registry-initializers.patch",
+  # PivCo's runtime-dispatched AVX2 code needs the unaligned vector types
+  # on baseline MSVC x64 even when __AVX2__ is unset.
+  "patches/0002-declare-unaligned-vector-types-on-msvc-x64.patch",
+  # MSVC C++ rejects C99 compound literals. Use OpenZL's ID constructors
+  # in the public codecs and C++ aggregate syntax in the other headers
+  # compiled by the bindings.
+  "patches/0003-use-cxx-aggregate-syntax-in-the-bindings.patch",
+]
+
+[package]
+name = "cabin-ports/openzl"
+version = "0.3.0"
+# The private xxhash.h is BSD-2-Clause, shared/detail/pdqsort-inl.h is
+# Zlib and common/assertion.h credits its fallback static assertion to
+# code under the GNU All-Permissive License.
+license = "BSD-3-Clause AND BSD-2-Clause AND Zlib AND FSFAP"
+include = ["LICENSE", "cpp/include", "cpp/src", "include", "patches", "src"]
+
+[dependencies]
+# OpenZL uses zstd's version-specific static API. Its LZ4 codec uses the
+# block and HC APIs available in both upstream's 1.10 and the catalog's 1.11.
+"cabin-ports/zstd" = "=1.5.7"
+"cabin-ports/lz4" = "=1.11.0"
+
+[profile]
+include-dirs = ["src", "cpp/src"]
+defines = ["_REENTRANT"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["_GNU_SOURCE"]
+link-libs = ["m", "pthread"]
+
+[target.'cfg(family = "windows")'.profile]
+defines = ["WIN32_LEAN_AND_MEAN", "NOMINMAX"]
+
+# The installed static libraries require a 64-bit target. The checked-in
+# zl_config.h enables introspection and lets FSE select its assembly path.
+# The standalone CLI, training tools and custom_parsers targets are outside
+# the installed library package.
+[target.openzl]
+type = "library"
+sources = [
+  "src/openzl/codecs/bitSplit/common_bitSplit_kernel.c",
+  "src/openzl/codecs/bitSplit/decode_bitSplit_binding.c",
+  "src/openzl/codecs/bitSplit/decode_bitSplit_kernel.c",
+  "src/openzl/codecs/bitSplit/encode_bitSplit_binding.c",
+  "src/openzl/codecs/bitSplit/encode_bitSplit_kernel.c",
+  "src/openzl/codecs/bitSplit/encode_bitsplit_bf16_binding.c",
+  "src/openzl/codecs/bitSplit/encode_bitsplit_fp_binding.c",
+  "src/openzl/codecs/bitSplit/encode_bitsplit_top8_binding.c",
+  "src/openzl/codecs/bitpack/common_bitpack_kernel.c",
+  "src/openzl/codecs/bitpack/decode_bitpack_binding.c",
+  "src/openzl/codecs/bitpack/encode_bitpack_binding.c",
+  "src/openzl/codecs/bitunpack/decode_bitunpack_binding.c",
+  "src/openzl/codecs/bitunpack/encode_bitunpack_binding.c",
+  "src/openzl/codecs/common/fast_table.c",
+  "src/openzl/codecs/common/fast_table16.c",
+  "src/openzl/codecs/common/fast_tag_table.c",
+  "src/openzl/codecs/common/window.c",
+  "src/openzl/codecs/concat/decode_concat_binding.c",
+  "src/openzl/codecs/concat/encode_concat_binding.c",
+  "src/openzl/codecs/constant/decode_constant_binding.c",
+  "src/openzl/codecs/constant/decode_constant_kernel.c",
+  "src/openzl/codecs/constant/encode_constant_binding.c",
+  "src/openzl/codecs/constant/encode_constant_kernel.c",
+  "src/openzl/codecs/conversion/decode_conversion_binding.c",
+  "src/openzl/codecs/conversion/encode_conversion_binding.c",
+  "src/openzl/codecs/conversion/encode_setStringSizes_binding.c",
+  "src/openzl/codecs/conversion/graph_conversion.c",
+  "src/openzl/codecs/decoder_registry.c",
+  "src/openzl/codecs/dedup/decode_dedup_binding.c",
+  "src/openzl/codecs/dedup/encode_dedup_binding.c",
+  "src/openzl/codecs/delta/decode_delta_binding.c",
+  "src/openzl/codecs/delta/decode_delta_kernel.c",
+  "src/openzl/codecs/delta/encode_delta_binding.c",
+  "src/openzl/codecs/delta/encode_delta_kernel.c",
+  "src/openzl/codecs/dispatchN_byTag/decode_dispatchN_byTag_binding.c",
+  "src/openzl/codecs/dispatchN_byTag/decode_dispatchN_byTag_kernel.c",
+  "src/openzl/codecs/dispatchN_byTag/encode_dispatchN_byTag_binding.c",
+  "src/openzl/codecs/dispatchN_byTag/encode_dispatchN_byTag_kernel.c",
+  "src/openzl/codecs/dispatch_by_tag/decode_dispatch_by_tag_kernel.c",
+  "src/openzl/codecs/dispatch_by_tag/encode_dispatch_by_tag_kernel.c",
+  "src/openzl/codecs/dispatch_string/decode_dispatch_string_binding.c",
+  "src/openzl/codecs/dispatch_string/decode_dispatch_string_kernel.c",
+  "src/openzl/codecs/dispatch_string/encode_dispatch_string_binding.c",
+  "src/openzl/codecs/dispatch_string/encode_dispatch_string_kernel.c",
+  "src/openzl/codecs/divide_by/decode_divide_by_binding.c",
+  "src/openzl/codecs/divide_by/decode_divide_by_kernel.c",
+  "src/openzl/codecs/divide_by/encode_divide_by_binding.c",
+  "src/openzl/codecs/divide_by/encode_divide_by_kernel.c",
+  "src/openzl/codecs/encoder_registry.c",
+  "src/openzl/codecs/entropy/decode_entropy_binding.c",
+  "src/openzl/codecs/entropy/decode_huffman_kernel.c",
+  "src/openzl/codecs/entropy/deprecated/decode_entropy_decompress.c",
+  "src/openzl/codecs/entropy/deprecated/decode_fse_kernel.c",
+  "src/openzl/codecs/entropy/deprecated/decode_huf_avx2_decompress.c",
+  "src/openzl/codecs/entropy/deprecated/encode_entropy_compress.c",
+  "src/openzl/codecs/entropy/deprecated/encode_fse_kernel.c",
+  "src/openzl/codecs/entropy/deprecated/encode_huf_avx2_compress.c",
+  "src/openzl/codecs/entropy/encode_entropy_binding.c",
+  "src/openzl/codecs/entropy/encode_entropy_selector.c",
+  "src/openzl/codecs/entropy/encode_huffman_kernel.c",
+  "src/openzl/codecs/flatpack/decode_flatpack_binding.c",
+  "src/openzl/codecs/flatpack/decode_flatpack_kernel.c",
+  "src/openzl/codecs/flatpack/encode_flatpack_binding.c",
+  "src/openzl/codecs/flatpack/encode_flatpack_kernel.c",
+  "src/openzl/codecs/float_deconstruct/decode_float_deconstruct_binding.c",
+  "src/openzl/codecs/float_deconstruct/decode_float_deconstruct_kernel.c",
+  "src/openzl/codecs/float_deconstruct/encode_float_deconstruct_binding.c",
+  "src/openzl/codecs/float_deconstruct/encode_float_deconstruct_kernel.c",
+  "src/openzl/codecs/interleave/decode_interleave_binding.c",
+  "src/openzl/codecs/interleave/encode_interleave_binding.c",
+  "src/openzl/codecs/lz/decode_field_lz.c",
+  "src/openzl/codecs/lz/decode_lz_binding.c",
+  "src/openzl/codecs/lz/decode_lz_kernel.c",
+  "src/openzl/codecs/lz/encode_field_lz.c",
+  "src/openzl/codecs/lz/encode_field_lz_literals_selector.c",
+  "src/openzl/codecs/lz/encode_field_lz_sequences.c",
+  "src/openzl/codecs/lz/encode_lz_binding.c",
+  "src/openzl/codecs/lz/encode_lz_kernel.c",
+  "src/openzl/codecs/lz/encode_match_finder_fast_field_lz.c",
+  "src/openzl/codecs/lz/encode_match_finder_greedy_field_lz.c",
+  "src/openzl/codecs/lz4/decode_lz4_binding.c",
+  "src/openzl/codecs/lz4/encode_lz4_binding.c",
+  "src/openzl/codecs/merge_sorted/decode_merge_sorted_binding.c",
+  "src/openzl/codecs/merge_sorted/decode_merge_sorted_kernel.c",
+  "src/openzl/codecs/merge_sorted/encode_merge_sorted_binding.c",
+  "src/openzl/codecs/merge_sorted/encode_merge_sorted_kernel.c",
+  "src/openzl/codecs/mux_lengths/decode_mux_lengths_binding.c",
+  "src/openzl/codecs/mux_lengths/decode_mux_lengths_kernel.c",
+  "src/openzl/codecs/mux_lengths/encode_mux_lengths_binding.c",
+  "src/openzl/codecs/mux_lengths/encode_mux_lengths_kernel.c",
+  "src/openzl/codecs/parse_int/decode_parse_int_binding.c",
+  "src/openzl/codecs/parse_int/decode_parse_int_kernel.c",
+  "src/openzl/codecs/parse_int/encode_parse_int_binding.c",
+  "src/openzl/codecs/parse_int/encode_parse_int_kernel.c",
+  "src/openzl/codecs/partition/common_partition.c",
+  "src/openzl/codecs/partition/decode_partition_binding.c",
+  "src/openzl/codecs/partition/decode_partition_bitpack_fusion.c",
+  "src/openzl/codecs/partition/decode_partition_kernel.c",
+  "src/openzl/codecs/partition/encode_partition_binding.c",
+  "src/openzl/codecs/partition/encode_partition_bitpack.c",
+  "src/openzl/codecs/partition/encode_partition_kernel.c",
+  "src/openzl/codecs/pivco_huffman/arch/decode_pivco_arch.c",
+  "src/openzl/codecs/pivco_huffman/arch/decode_pivco_arm.c",
+  "src/openzl/codecs/pivco_huffman/arch/decode_pivco_avx2.c",
+  "src/openzl/codecs/pivco_huffman/arch/decode_pivco_avx512.c",
+  "src/openzl/codecs/pivco_huffman/arch/encode_pivco_arch.c",
+  "src/openzl/codecs/pivco_huffman/arch/encode_pivco_arm.c",
+  "src/openzl/codecs/pivco_huffman/arch/encode_pivco_avx2.c",
+  "src/openzl/codecs/pivco_huffman/arch/encode_pivco_avx512.c",
+  "src/openzl/codecs/pivco_huffman/common_pivco_kernel.c",
+  "src/openzl/codecs/pivco_huffman/decode_pivco_binding.c",
+  "src/openzl/codecs/pivco_huffman/decode_pivco_kernel.c",
+  "src/openzl/codecs/pivco_huffman/encode_pivco_binding.c",
+  "src/openzl/codecs/pivco_huffman/encode_pivco_kernel.c",
+  "src/openzl/codecs/prefix/decode_prefix_binding.c",
+  "src/openzl/codecs/prefix/decode_prefix_kernel.c",
+  "src/openzl/codecs/prefix/encode_prefix_binding.c",
+  "src/openzl/codecs/prefix/encode_prefix_kernel.c",
+  "src/openzl/codecs/quantize/common_quantize.c",
+  "src/openzl/codecs/quantize/decode_quantize_binding.c",
+  "src/openzl/codecs/quantize/decode_quantize_kernel.c",
+  "src/openzl/codecs/quantize/encode_quantize_binding.c",
+  "src/openzl/codecs/quantize/encode_quantize_kernel.c",
+  "src/openzl/codecs/range_pack/decode_range_pack_binding.c",
+  "src/openzl/codecs/range_pack/decode_range_pack_kernel.c",
+  "src/openzl/codecs/range_pack/encode_range_pack_binding.c",
+  "src/openzl/codecs/range_pack/encode_range_pack_kernel.c",
+  "src/openzl/codecs/rolz/decode_experimental_dec.c",
+  "src/openzl/codecs/rolz/decode_fast_dec.c",
+  "src/openzl/codecs/rolz/decode_rolz_binding.c",
+  "src/openzl/codecs/rolz/decode_rolz_kernel.c",
+  "src/openzl/codecs/rolz/encode_experimental_enc.c",
+  "src/openzl/codecs/rolz/encode_fast_enc.c",
+  "src/openzl/codecs/rolz/encode_match_finder_double_fast_lc.c",
+  "src/openzl/codecs/rolz/encode_match_finder_lazy.c",
+  "src/openzl/codecs/rolz/encode_rolz_binding.c",
+  "src/openzl/codecs/rolz/encode_rolz_kernel.c",
+  "src/openzl/codecs/rolz/encode_rolz_sequences.c",
+  "src/openzl/codecs/sentinel/decode_sentinel_binding.c",
+  "src/openzl/codecs/sentinel/decode_sentinel_kernel.c",
+  "src/openzl/codecs/sentinel/encode_sentinel_binding.c",
+  "src/openzl/codecs/sentinel/encode_sentinel_kernel.c",
+  "src/openzl/codecs/sparse_num/decode_sparse_num_binding.c",
+  "src/openzl/codecs/sparse_num/decode_sparse_num_kernel.c",
+  "src/openzl/codecs/sparse_num/encode_sparse_num_binding.c",
+  "src/openzl/codecs/sparse_num/encode_sparse_num_kernel.c",
+  "src/openzl/codecs/splitByStruct/decode_splitByStruct_binding.c",
+  "src/openzl/codecs/splitByStruct/decode_splitByStruct_kernel.c",
+  "src/openzl/codecs/splitByStruct/encode_splitByStruct_binding.c",
+  "src/openzl/codecs/splitByStruct/encode_splitByStruct_kernel.c",
+  "src/openzl/codecs/splitN/decode_splitN_binding.c",
+  "src/openzl/codecs/splitN/decode_splitN_kernel.c",
+  "src/openzl/codecs/splitN/encode_splitN_binding.c",
+  "src/openzl/codecs/splitN/encode_split_byrange_binding.c",
+  "src/openzl/codecs/tokenize/decode_tokenize2to1_kernel.c",
+  "src/openzl/codecs/tokenize/decode_tokenize4to2_kernel.c",
+  "src/openzl/codecs/tokenize/decode_tokenizeVarto4_kernel.c",
+  "src/openzl/codecs/tokenize/decode_tokenize_binding.c",
+  "src/openzl/codecs/tokenize/decode_tokenize_kernel.c",
+  "src/openzl/codecs/tokenize/encode_tokenize2to1_kernel.c",
+  "src/openzl/codecs/tokenize/encode_tokenize4to2_kernel.c",
+  "src/openzl/codecs/tokenize/encode_tokenizeVarto4_kernel.c",
+  "src/openzl/codecs/tokenize/encode_tokenize_binding.c",
+  "src/openzl/codecs/tokenize/encode_tokenize_kernel.c",
+  "src/openzl/codecs/tokenize/encode_tokenize_kernel_sort.c",
+  "src/openzl/codecs/transpose/decode_transpose_binding.c",
+  "src/openzl/codecs/transpose/decode_transpose_kernel.c",
+  "src/openzl/codecs/transpose/encode_transpose_binding.c",
+  "src/openzl/codecs/transpose/encode_transpose_kernel.c",
+  "src/openzl/codecs/zigzag/decode_zigzag_binding.c",
+  "src/openzl/codecs/zigzag/decode_zigzag_kernel.c",
+  "src/openzl/codecs/zigzag/encode_zigzag_binding.c",
+  "src/openzl/codecs/zigzag/encode_zigzag_kernel.c",
+  "src/openzl/codecs/zstd/common_zstd.c",
+  "src/openzl/codecs/zstd/decode_zstd_binding.c",
+  "src/openzl/codecs/zstd/encode_zstd_binding.c",
+  "src/openzl/common/a1cbor_helpers.c",
+  "src/openzl/common/allocation.c",
+  "src/openzl/common/errors.c",
+  "src/openzl/common/limits.c",
+  "src/openzl/common/logging.c",
+  "src/openzl/common/materializer_ctx.c",
+  "src/openzl/common/opaque.c",
+  "src/openzl/common/operation_context.c",
+  "src/openzl/common/refcount.c",
+  "src/openzl/common/sha256.c",
+  "src/openzl/common/stream.c",
+  "src/openzl/common/unique_id.c",
+  "src/openzl/common/wire_format.c",
+  "src/openzl/compress/cctx.c",
+  "src/openzl/compress/cdictmgr.c",
+  "src/openzl/compress/cgraph.c",
+  "src/openzl/compress/cnode.c",
+  "src/openzl/compress/cnodes.c",
+  "src/openzl/compress/codec_output_cache.c",
+  "src/openzl/compress/compress2.c",
+  "src/openzl/compress/compressor_serialization.c",
+  "src/openzl/compress/dyngraph_interface.c",
+  "src/openzl/compress/enc_interface.c",
+  "src/openzl/compress/encode_frameheader.c",
+  "src/openzl/compress/gcparams.c",
+  "src/openzl/compress/graph_registry.c",
+  "src/openzl/compress/graphmgr.c",
+  "src/openzl/compress/graphs/automated_compressor_explorer.c",
+  "src/openzl/compress/graphs/generic_clustering_graph.c",
+  "src/openzl/compress/graphs/sddl/simple_data_description_language.c",
+  "src/openzl/compress/graphs/sddl/simple_data_description_language_source_code.c",
+  "src/openzl/compress/graphs/sddl2/sddl2.c",
+  "src/openzl/compress/graphs/sddl2/sddl2_disasm.c",
+  "src/openzl/compress/graphs/sddl2/sddl2_interpreter.c",
+  "src/openzl/compress/graphs/sddl2/sddl2_vm.c",
+  "src/openzl/compress/graphs/small_lengths_graph.c",
+  "src/openzl/compress/graphs/split_graph.c",
+  "src/openzl/compress/implicit_conversion.c",
+  "src/openzl/compress/localparams.c",
+  "src/openzl/compress/name.c",
+  "src/openzl/compress/nodemgr.c",
+  "src/openzl/compress/rtgraphs.c",
+  "src/openzl/compress/segmenter.c",
+  "src/openzl/compress/segmenters/segmenter_numeric.c",
+  "src/openzl/compress/segmenters/segmenter_serial.c",
+  "src/openzl/compress/selector.c",
+  "src/openzl/compress/selectors/ml/features.c",
+  "src/openzl/compress/selectors/ml/gbt.c",
+  "src/openzl/compress/selectors/ml/ml_selector_graph.c",
+  "src/openzl/compress/selectors/ml/mlselector.c",
+  "src/openzl/compress/selectors/selector_brute_force.c",
+  "src/openzl/compress/selectors/selector_compress.c",
+  "src/openzl/compress/selectors/selector_constant.c",
+  "src/openzl/compress/selectors/selector_genericLZ.c",
+  "src/openzl/compress/selectors/selector_numeric.c",
+  "src/openzl/compress/selectors/selector_store.c",
+  "src/openzl/compress/selectors/transformer/cardinality.c",
+  "src/openzl/compress/selectors/transformer/generated/score_numeric16.c",
+  "src/openzl/compress/selectors/transformer/generated/score_numeric32.c",
+  "src/openzl/compress/selectors/transformer/generated/score_numeric64.c",
+  "src/openzl/compress/selectors/transformer/generated/score_numeric8.c",
+  "src/openzl/compress/selectors/transformer/generic_numeric_decide16.c",
+  "src/openzl/compress/selectors/transformer/generic_numeric_decide32.c",
+  "src/openzl/compress/selectors/transformer/generic_numeric_decide64.c",
+  "src/openzl/compress/selectors/transformer/generic_numeric_decide8.c",
+  "src/openzl/compress/selectors/transformer/numeric_extract.c",
+  "src/openzl/compress/selectors/transformer/numeric_stats.c",
+  "src/openzl/compress/selectors/transformer/static_core_select.c",
+  "src/openzl/compress/selectors/transformer/static_fallback_select.c",
+  "src/openzl/compress/selectors/transformer/static_index_select.c",
+  "src/openzl/compress/selectors/transformer/wide_arith.c",
+  "src/openzl/compress/trStates.c",
+  "src/openzl/decompress/decode_frameheader.c",
+  "src/openzl/decompress/decoder_fusion.c",
+  "src/openzl/decompress/decompress2.c",
+  "src/openzl/decompress/dictx.c",
+  "src/openzl/decompress/dtransforms.c",
+  "src/openzl/decompress/gdparams.c",
+  "src/openzl/decompress/reflection.c",
+  "src/openzl/dict/bundle.c",
+  "src/openzl/dict/dict.c",
+  "src/openzl/dict/dictloader.c",
+  "src/openzl/dict/fatbundle_dictloader.c",
+  "src/openzl/fse/common/debug.c",
+  "src/openzl/fse/common/entropy_common.c",
+  "src/openzl/fse/common/error_private.c",
+  "src/openzl/fse/compress/fse_compress.c",
+  "src/openzl/fse/compress/hist.c",
+  "src/openzl/fse/compress/huf_compress.c",
+  "src/openzl/fse/decompress/fse_decompress.c",
+  "src/openzl/fse/decompress/huf_decompress.c",
+  "src/openzl/shared/a1cbor.c",
+  "src/openzl/shared/base64.c",
+  "src/openzl/shared/clustering_common.c",
+  "src/openzl/shared/clustering_compress.c",
+  "src/openzl/shared/data_stats.c",
+  "src/openzl/shared/detail/pdqsort1.c",
+  "src/openzl/shared/detail/pdqsort2.c",
+  "src/openzl/shared/detail/pdqsort4.c",
+  "src/openzl/shared/detail/pdqsort8.c",
+  "src/openzl/shared/estimate.c",
+  "src/openzl/shared/histogram.c",
+  "src/openzl/shared/numeric_operations.c",
+]
+include-dirs = ["include"]
+# Upstream requests C11. zl_graph_api.h uses anonymous unions and the
+# C++ error helpers in zl_errors_detail.h use C++17 nested namespaces.
+c-standard = "c11"
+interface-c-standard = "c11"
+interface-cxx-standard = "c++17"
+links = "openzl"
+# openzl_deps is a public link of the C library.
+deps = [
+  { name = "cabin-ports/zstd", public = true },
+  { name = "cabin-ports/lz4", public = true },
+]
+
+# FSE's portability_macros.h gates both the assembler and its callers
+# on GNU-compatible Linux and Apple targets with BMI2 dispatch or support.
+[target.'cfg(all(arch = "x86_64", family = "unix"))'.sources]
+openzl = ["src/openzl/fse/decompress/huf_decompress_amd64.S"]
+
+[target.openzl_cpp]
+type = "library"
+sources = [
+  "cpp/src/openzl/cpp/CCtx.cpp",
+  "cpp/src/openzl/cpp/CompressIntrospectionHooks.cpp",
+  "cpp/src/openzl/cpp/Compressor.cpp",
+  "cpp/src/openzl/cpp/CustomDecoder.cpp",
+  "cpp/src/openzl/cpp/CustomEncoder.cpp",
+  "cpp/src/openzl/cpp/DCtx.cpp",
+  "cpp/src/openzl/cpp/DecompressIntrospectionHooks.cpp",
+  "cpp/src/openzl/cpp/DictLoader.cpp",
+  "cpp/src/openzl/cpp/Exception.cpp",
+  "cpp/src/openzl/cpp/FatBundleDictLoader.cpp",
+  "cpp/src/openzl/cpp/FrameInfo.cpp",
+  "cpp/src/openzl/cpp/FunctionGraph.cpp",
+  "cpp/src/openzl/cpp/Input.cpp",
+  "cpp/src/openzl/cpp/LocalParams.cpp",
+  "cpp/src/openzl/cpp/Output.cpp",
+  "cpp/src/openzl/cpp/Selector.cpp",
+  "cpp/src/openzl/cpp/codecs/Zstd.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/CborHelpers.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/ChunkTraceCore.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/Codec.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/CompressChunkTrace.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/CompressTracer.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/CompressionTraceHooks.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/DecompressChunkTrace.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/DecompressTracer.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/DecompressionTraceHooks.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/Graph.cpp",
+  "cpp/src/openzl/cpp/experimental/trace/StreamVisualizer.cpp",
+]
+include-dirs = ["cpp/include"]
+# CMake requests C++17 with extensions. The public graph metadata uses
+# C++20 designated initializers, and the bindings and their consumers
+# must agree on the span type in the ABI.
+cxx-standard = "c++20"
+interface-c-standard = "none"
+interface-cxx-standard = "c++20"
+links = "openzl_cpp"
+deps = [{ name = "openzl", public = true }]

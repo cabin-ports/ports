@@ -1,0 +1,19 @@
+--- a/src/openzl/shared/portability.h
++++ b/src/openzl/shared/portability.h
+@@ -303,4 +303,8 @@
+ #    endif
+-#    if defined(_MSC_VER)
+-#        include <intrin.h>
++#else
++#    define ZL_HAS_AVX2 0
++#endif
++
++#if defined(_MSC_VER) && (defined(__AVX2__) || (defined(_M_X64) && !defined(__clang__)))
++#    include <immintrin.h>
+ // MSVC doesn't define __m256i_u and __m128i_u types like GCC/Clang do.
+@@ -310,5 +314,2 @@
+ typedef __m128i __m128i_u;
+-#    endif
+-#else
+-#    define ZL_HAS_AVX2 0
+ #endif
