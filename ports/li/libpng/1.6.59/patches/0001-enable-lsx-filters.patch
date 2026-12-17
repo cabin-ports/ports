@@ -1,17 +1,19 @@
 --- a/pngpriv.h
 +++ b/pngpriv.h
-@@ -202,0 +203,8 @@
+@@ -202,0 +203,9 @@
++/* Changed for cabin-ports on 2026-12-17 to detect support for LSX filters. */
 +#if !defined(PNG_LOONGARCH_LSX_OPT) && defined(__loongarch64) && \
 +    defined(__linux__) && defined(__loongarch_double_float) && \
 +    __GNUC__ >= 15 && !defined(__clang__)
-+#  if __has_include(<lsxintrin.h>)
++#  if __has_include(<lsxintrin.h>) && __has_include(<sys/auxv.h>)
 +#    define PNG_LOONGARCH_LSX_OPT 1
 +#  endif
 +#endif
 +
 --- a/loongarch/filter_lsx_intrinsics.c
 +++ b/loongarch/filter_lsx_intrinsics.c
-@@ -19,0 +20,3 @@
+@@ -19,0 +20,4 @@
++/* Changed for cabin-ports on 2026-12-17 to target LSX only in this file. */
 +#ifndef __loongarch_sx
 +# pragma GCC target ("lsx")
 +#endif
