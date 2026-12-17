@@ -87,21 +87,23 @@ include = [
 # its own target attributes, and MSVC exposes every intrinsic without
 # one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter from
 # hwy_contrib (CMakeLists.txt:215-249) in the same static archive so a
-# dependency on highway still selects hwy unambiguously.  The remaining
-# contrib components, hwy_test, tests and examples are not ported.
+# dependency on highway still selects hwy unambiguously.  Do not link a
+# second copy of the sorter from hwy_contrib.  The remaining contrib
+# components, hwy_test, tests and examples are not ported.
 #
 # Not reproduced: upstream's private compile flags (CMakeLists.txt:
-# 313-507).  No core source depends on the warnings, __DATE__ redaction,
+# 313-507).  Neither core nor sort depends on the warnings, __DATE__ redaction,
 # -fmerge-all-constants, -fmath-errno, Clang's -fno-vectorize
 # -fno-slp-vectorize, or exceptions and RTTI off
-# (-fno-exceptions; /GR- /EHs-c- -D_HAS_EXCEPTIONS=0).  The whole-build
-# -march flags of HWY_CMAKE_RVV (on by default, CMakeLists.txt:75-76,
+# (-fno-exceptions; /GR- /EHs-c- -D_HAS_EXCEPTIONS=0).  The sorter uses
+# thread_local but needs none of hwy_contrib's thread libraries or flags.
+# The -march flags of HWY_CMAKE_RVV (on by default, CMakeLists.txt:75-76,
 # 473-485) make RVV the RISC-V baseline, as the opt-in HWY_CMAKE_ARM7
 # does NEON for 32-bit Arm; Cabin cannot raise a package's baseline ISA,
 # so on RISC-V this port reaches RVV only through runtime dispatch, which
 # needs Clang 19 or later (hwy/detect_targets.h:791-798).  On HWY_SCALAR
-# upstream's sort and selection routines for uint128_t and K64V64 leave
-# the input unchanged: these keys require 128-bit SIMD.
+# (e.g. GCC before 16 without a SIMD baseline), upstream's sort and
+# selection for uint128_t and K64V64 silently leave the input unchanged.
 [target.hwy]
 type = "library"
 sources = [
