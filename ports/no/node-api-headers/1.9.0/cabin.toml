@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/nodejs/node-api-headers/archive/refs/tags/v1.9.0.tar.gz"
+checksum = "sha256:071f773bd10479f865f6828b86fe8232d63e255290d9bbb7a0ec487c57310231"
+format = "tar.gz"
+strip-prefix = "node-api-headers-1.9.0"
+
+[package]
+name = "cabin-ports/node-api-headers"
+version = "1.9.0"
+license = "MIT"
+include = ["LICENSE", "include", "def"]
+
+# The host supplies Node-API functions. Windows add-ons define
+# BUILDING_NODE_EXTENSION before including node_api.h and supply the host's
+# import library separately. Upstream ships .def files but builds no library.
+[target.node-api-headers]
+type = "header-only"
+include-dirs = ["include"]
+# Measured with Clang and GCC. Trailing enum commas in js_native_api_types.h
+# require C99 and C++11 in strict mode.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
