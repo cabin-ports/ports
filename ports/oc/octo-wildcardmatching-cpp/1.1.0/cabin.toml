@@ -13,9 +13,13 @@ include = ["LICENSE", "include", "src"]
 # CMakeLists.txt sets C++17 and requests PIC unconditionally. Off Windows,
 # Cabin requests -fPIC when linking into a shared library or plugin and
 # drops the dependency's private -Werror=return-type and -Werror=switch.
+# Only upstream's Conan recipe excludes clang with libc++ and Visual Studio
+# with /MT or /MTd. Like CMake, this port leaves WIN_ENV undefined, so the
+# default path separator is '/' even on Windows.
 [target.octo-wildcardmatching-cpp]
 type = "library"
 sources = ["src/wildcard-path-matcher.cpp"]
 include-dirs = ["include"]
 cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
 links = "octo-wildcardmatching-cpp"
