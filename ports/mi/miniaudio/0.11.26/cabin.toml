@@ -7,20 +7,57 @@ strip-prefix = "miniaudio-0.11.26"
 [package]
 name = "cabin-ports/miniaudio"
 version = "0.11.26"
-license = "Unlicense OR MIT-0"
-include = ["LICENSE", "miniaudio.c", "miniaudio.h"]
+# verblib.h and voclib.h identify public-domain Freeverb, stereo width
+# and biquad filter code.
+license = "(Unlicense OR MIT-0) AND LicenseRef-PublicDomain"
+include = [
+  "LICENSE",
+  "miniaudio.c",
+  "miniaudio.h",
+  "extras/nodes/ma_channel_combiner_node/ma_channel_combiner_node.c",
+  "extras/nodes/ma_channel_combiner_node/ma_channel_combiner_node.h",
+  "extras/nodes/ma_channel_separator_node/ma_channel_separator_node.c",
+  "extras/nodes/ma_channel_separator_node/ma_channel_separator_node.h",
+  "extras/nodes/ma_ltrim_node/ma_ltrim_node.c",
+  "extras/nodes/ma_ltrim_node/ma_ltrim_node.h",
+  "extras/nodes/ma_reverb_node/ma_reverb_node.c",
+  "extras/nodes/ma_reverb_node/ma_reverb_node.h",
+  "extras/nodes/ma_reverb_node/verblib.h",
+  "extras/nodes/ma_vocoder_node/ma_vocoder_node.c",
+  "extras/nodes/ma_vocoder_node/ma_vocoder_node.h",
+  "extras/nodes/ma_vocoder_node/voclib.h",
+]
 
 # Upstream's default build of miniaudio.c: every backend, loading the audio
 # libraries, frameworks and DLLs at run time (so for Apple notarization macOS
 # apps take the entitlements route miniaudio.h documents, not
 # MA_NO_RUNTIME_LINKING).  The MA_* options configure miniaudio.c when it is
-# built, so consumers should not define them.  Not packaged: extras/, whose
-# extra nodes and libvorbis and libopus decoders upstream builds as separate
-# libraries.  iOS and tvOS are not supported: upstream compiles miniaudio.c as
-# Objective-C there.
+# built, so consumers should not define them. iOS and tvOS are unsupported
+# because upstream compiles miniaudio.c as Objective-C there.
+#
+# Keep the five default extra nodes as separate objects in the static
+# archive so the bare dependency still resolves to one library. Leave
+# VERBLIB_IMPLEMENTATION and VOCLIB_IMPLEMENTATION to those objects, and
+# keep verblib_max_sample_rate_multiplier at its default for ABI compatibility.
+# The omitted libvorbis and libopus decoders require external libraries.
+#
+# Upstream's ltrim node uses a frame offset as a sample offset when
+# skipping silence, so multichannel output can start at the wrong sample.
+# A graph read can hang if the input never exceeds the trim threshold.
 [target.miniaudio]
 type = "library"
-sources = ["miniaudio.c"]
+sources = [
+  "miniaudio.c",
+  "extras/nodes/ma_channel_combiner_node/ma_channel_combiner_node.c",
+  "extras/nodes/ma_channel_separator_node/ma_channel_separator_node.c",
+  "extras/nodes/ma_ltrim_node/ma_ltrim_node.c",
+  "extras/nodes/ma_reverb_node/ma_reverb_node.c",
+  "extras/nodes/ma_vocoder_node/ma_vocoder_node.c",
+]
+# Use the source layout, e.g. <extras/nodes/ma_ltrim_node/ma_ltrim_node.h>.
+# Like <miniaudio.h>, these paths omit CMake's installed miniaudio/ prefix.
+# Adding the per-node include paths from the CMake build tree would flatten
+# the installed headers and break their ../../../miniaudio.h includes.
 include-dirs = ["."]
 # Upstream's CI builds strict C89; C11 is the oldest standard Cabin can lower
 # for MSVC.
