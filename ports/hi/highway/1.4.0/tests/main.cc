@@ -19,6 +19,7 @@
 #include "hwy/contrib/thread_pool/topology.h"
 #include "hwy/highway.h"
 #include "hwy/per_target.h"
+#include "hwy/stats.h"
 #include "hwy/targets.h"
 
 #if HWY_OS_WIN
@@ -216,11 +217,23 @@ static void CheckImage() {
   CHECK(image.ConstRow(1)[0] == 456);
 }
 
+static void CheckStats() {
+  hwy::Stats first, second;
+  first.Notify(2);
+  second.Notify(4);
+  first.Assimilate(second);
+  CHECK(first.Count() == 2);
+  CHECK(first.Mean() == 3);
+  CHECK(first.Variance() == 2);
+  CHECK(!first.ToString().empty());
+}
+
 int main() {
   CheckStaticTarget();
   probe::HWY_NAMESPACE::CheckAlgorithms();
   CheckVQSort();
   CheckImage();
+  CheckStats();
 #if !HWY_ARCH_WASM
   const size_t total = hwy::TotalLogicalProcessors();
   CHECK(total > 0 && total <= hwy::kMaxLogicalProcessors);

@@ -13,8 +13,6 @@ patches = ["patches/0001-windows-topology.patch"]
 # LICENSE offers Apache-2.0 or BSD-3-Clause.  VQSort's HeapSort also
 # carries Apache-2.0 for the LLVM code (vqsort-inl.h:159).
 # random-inl.h retains the original generator's CC0-1.0 terms.
-# hwy/stats.h is left out with hwy/stats.cc, which only upstream's Bazel
-# build compiles (BUILD:200-207), not its CMake one.
 [package]
 name = "cabin-ports/highway"
 version = "1.4.0"
@@ -39,6 +37,7 @@ include = [
   "hwy/print.h",
   "hwy/profiler.h",
   "hwy/robust_statistics.h",
+  "hwy/stats.h",
   "hwy/targets.h",
   "hwy/timer-inl.h",
   "hwy/timer.h",
@@ -51,6 +50,7 @@ include = [
   "hwy/perf_counters.cc",
   "hwy/print.cc",
   "hwy/profiler.cc",
+  "hwy/stats.cc",
   "hwy/targets.cc",
   "hwy/timer.cc",
   "hwy/contrib/algo/copy-inl.h",
@@ -113,6 +113,10 @@ include = [
 # Do not link a second copy from hwy_contrib.  The standalone contrib
 # headers are included.  Thread pool, MatVec, hwy_test, tests and
 # examples are not ported.
+# thread_pool.h includes stats.h, which CMake omits. Include the stats
+# library from BUILD:200-207 so Assimilate and ToString also link.
+# Keep at least one field in Stats::ToString to initialize its buffer.
+# Avoid Bins::Print where uint32_t differs from size_t (it uses %zu).
 # On Linux, Topology and DataCaches() assume sysfs CPU lists shorter
 # than 200 bytes. Except on RISC-V, CPU IDs outside the reported range
 # (at most 1024 logical processors) can abort the process.
@@ -153,6 +157,7 @@ sources = [
   "hwy/perf_counters.cc",
   "hwy/print.cc",
   "hwy/profiler.cc",
+  "hwy/stats.cc",
   "hwy/targets.cc",
   "hwy/timer.cc",
   "hwy/contrib/image/image.cc",
