@@ -4,6 +4,20 @@ checksum = "sha256:22b4401c77a2be68acb0a8aa2e857f94dbaccfed3ab25e304a1ddea4c546e
 format = "tar.gz"
 strip-prefix = "ozz-animation-0.17.0"
 
+# Cabin excludes dist directories from packages. Keep the JsonCpp layout
+# under a dedicated include root containing only its amalgamated files.
+[[package.upstream.copy]]
+from = "extern/jsoncpp/dist/jsoncpp.cpp"
+to = "extern/jsoncpp/amalgamated/jsoncpp.cpp"
+
+[[package.upstream.copy]]
+from = "extern/jsoncpp/dist/json/json.h"
+to = "extern/jsoncpp/amalgamated/json/json.h"
+
+[[package.upstream.copy]]
+from = "extern/jsoncpp/dist/json/json-forwards.h"
+to = "extern/jsoncpp/amalgamated/json/json-forwards.h"
+
 [package]
 name = "cabin-ports/ozz-animation"
 version = "0.17.0"
@@ -96,12 +110,13 @@ sources = [
 deps = [{ name = "ozz_animation", public = true }]
 
 # The bundled JsonCpp changes string handling and member order (README.ozz)
-# while retaining the JsonCpp symbol namespace.
+# but keeps the JsonCpp symbols. Its links claim prevents this package from
+# sharing a dependency graph with another jsoncpp provider.
 [target.json]
 type = "library"
 links = "jsoncpp"
-include-dirs = ["extern/jsoncpp/dist"]
-sources = ["extern/jsoncpp/dist/jsoncpp.cpp"]
+include-dirs = ["extern/jsoncpp/amalgamated"]
+sources = ["extern/jsoncpp/amalgamated/jsoncpp.cpp"]
 
 [target.ozz_animation_tools]
 type = "library"
@@ -119,12 +134,7 @@ deps = [
   { name = "json", public = true },
 ]
 
-# Upstream already ships the reference.json its post-build step generates.
-[target.dump2ozz]
-type = "executable"
-sources = ["src/animation/offline/tools/dump2ozz.cc"]
-deps = ["ozz_animation_tools", "ozz_options"]
-
+# The uninstalled dump2ozz helper only generates the bundled reference.json.
 [target.gltf2ozz]
 type = "executable"
 sources = ["src/animation/offline/gltf/gltf2ozz.cc"]

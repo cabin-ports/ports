@@ -69,7 +69,10 @@ int main() {
   if (!skin.Run()) {
     return 4;
   }
-  // The tip inherits the root's interpolated x, which uses a SIMD reciprocal estimate.
-  const bool moved = std::abs(result[0] - 3.f) < 0.001f;
-  return moved && result[1] == 5.f && result[2] == 3.f ? 0 : 5;
+  // Sampling uses 15-bit quantization for rotation components and a SIMD
+  // reciprocal estimate for interpolation, so every coordinate can drift.
+  const bool positioned = std::abs(result[0] - 3.f) < 0.001f &&
+                          std::abs(result[1] - 5.f) < 0.001f &&
+                          std::abs(result[2] - 3.f) < 0.001f;
+  return positioned ? 0 : 5;
 }
