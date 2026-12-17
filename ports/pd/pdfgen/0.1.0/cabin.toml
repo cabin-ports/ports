@@ -1,0 +1,25 @@
+[package.upstream]
+url = "https://github.com/AndreRenaud/PDFGen/archive/refs/tags/0.1.0.tar.gz"
+checksum = "sha256:606f6dfab90e80ccb21bab558351c783e3791dc85217ada766c1aa352917aea8"
+format = "tar.gz"
+strip-prefix = "PDFGen-0.1.0"
+
+[package]
+name = "cabin-ports/pdfgen"
+version = "0.1.0"
+license = "Unlicense"
+include = ["LICENSE", "pdfgen.c", "pdfgen.h"]
+# The Makefile uses --std=c1x. Trailing commas in pdfgen.h's enums
+# require C99 or C++11.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# This release rejects grayscale PNGs and PNGs with an alpha channel.
+# It omits the palette when embedding indexed PNGs and supports only
+# a subset of UTF-8 text.
+[target.pdfgen]
+type = "library"
+sources = ["pdfgen.c"]
+include-dirs = ["."]
+links = "pdfgen"
