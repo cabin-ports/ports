@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/src/xmp_endian.h
+@@ -0,0 +1,4 @@
++#if !defined(WORDS_BIGENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define WORDS_BIGENDIAN 1
++#endif
+--- a/src/common.h
++++ b/src/common.h
+@@ -2,0 +3,1 @@
++#include "xmp_endian.h"
+--- a/src/miniz.h
++++ b/src/miniz.h
+@@ -2,0 +3,1 @@
++#include "xmp_endian.h"

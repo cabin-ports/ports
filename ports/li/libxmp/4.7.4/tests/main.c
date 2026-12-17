@@ -58,6 +58,8 @@ int main(void)
 	CHECK(ctx != NULL);
 	CHECK(xmp_load_module_from_memory(ctx, module, module_size) == 0);
 	xmp_get_module_info(ctx, &mi);
+	CHECK(memcmp(mi.md5, "\x7d\x7e\x85\x05\x7e\xae\xf6\x13"
+	                     "\x13\x8e\xf9\x47\x6f\xf4\x39\x82", sizeof mi.md5) == 0);
 	CHECK(strcmp(mi.mod->name, "cabin-ports C") == 0);
 	CHECK(mi.mod->chn == 4);
 	CHECK(mi.mod->pat == 1);
