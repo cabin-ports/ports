@@ -1,0 +1,234 @@
+[package.upstream]
+url = "https://github.com/nanomsg/nanomsg/archive/refs/tags/1.3.0.tar.gz"
+checksum = "sha256:acf65c0ef312f431aa3c4cb114326781c999ec0c977067f3a1f0c81b5ec8710f"
+format = "tar.gz"
+strip-prefix = "nanomsg-1.3.0"
+
+# The headers CMakeLists.txt:485-495 installs to include/nanomsg.
+[[package.upstream.copy]]
+from = "src/nn.h"
+to = "include/nanomsg/nn.h"
+
+[[package.upstream.copy]]
+from = "src/inproc.h"
+to = "include/nanomsg/inproc.h"
+
+[[package.upstream.copy]]
+from = "src/ipc.h"
+to = "include/nanomsg/ipc.h"
+
+[[package.upstream.copy]]
+from = "src/unix.h"
+to = "include/nanomsg/unix.h"
+
+[[package.upstream.copy]]
+from = "src/winpipe.h"
+to = "include/nanomsg/winpipe.h"
+
+[[package.upstream.copy]]
+from = "src/tcp.h"
+to = "include/nanomsg/tcp.h"
+
+[[package.upstream.copy]]
+from = "src/ws.h"
+to = "include/nanomsg/ws.h"
+
+[[package.upstream.copy]]
+from = "src/pair.h"
+to = "include/nanomsg/pair.h"
+
+[[package.upstream.copy]]
+from = "src/pubsub.h"
+to = "include/nanomsg/pubsub.h"
+
+[[package.upstream.copy]]
+from = "src/reqrep.h"
+to = "include/nanomsg/reqrep.h"
+
+[[package.upstream.copy]]
+from = "src/pipeline.h"
+to = "include/nanomsg/pipeline.h"
+
+[[package.upstream.copy]]
+from = "src/survey.h"
+to = "include/nanomsg/survey.h"
+
+[[package.upstream.copy]]
+from = "src/bus.h"
+to = "include/nanomsg/bus.h"
+
+[package]
+name = "cabin-ports/nanomsg"
+version = "1.3.0"
+license = "MIT"
+include = ["AUTHORS", "COPYING", "README.md", "include", "src"]
+
+# The static library as upstream's CMake build compiles it with
+# NN_STATIC_LIB, which it also passes to consumers (src/CMakeLists.txt:
+# 342-344), and its other options at their defaults.  Not ported: the
+# shared library, the nanocat tool, and systems other than Linux with
+# glibc, macOS and Windows, whose probe results the profiles below do not
+# reproduce.
+[target.nanomsg]
+type = "library"
+sources = [
+  "src/aio/ctx.c",
+  "src/aio/fsm.c",
+  "src/aio/pool.c",
+  "src/aio/timer.c",
+  "src/aio/timerset.c",
+  "src/aio/usock.c",
+  "src/aio/worker.c",
+  "src/core/ep.c",
+  "src/core/global.c",
+  "src/core/pipe.c",
+  "src/core/poll.c",
+  "src/core/sock.c",
+  "src/core/sockbase.c",
+  "src/core/symbol.c",
+  "src/devices/device.c",
+  "src/protocols/bus/bus.c",
+  "src/protocols/bus/xbus.c",
+  "src/protocols/pair/pair.c",
+  "src/protocols/pair/xpair.c",
+  "src/protocols/pipeline/pull.c",
+  "src/protocols/pipeline/push.c",
+  "src/protocols/pipeline/xpull.c",
+  "src/protocols/pipeline/xpush.c",
+  "src/protocols/pubsub/pub.c",
+  "src/protocols/pubsub/sub.c",
+  "src/protocols/pubsub/trie.c",
+  "src/protocols/pubsub/xpub.c",
+  "src/protocols/pubsub/xsub.c",
+  "src/protocols/reqrep/rep.c",
+  "src/protocols/reqrep/req.c",
+  "src/protocols/reqrep/task.c",
+  "src/protocols/reqrep/xrep.c",
+  "src/protocols/reqrep/xreq.c",
+  "src/protocols/survey/respondent.c",
+  "src/protocols/survey/surveyor.c",
+  "src/protocols/survey/xrespondent.c",
+  "src/protocols/survey/xsurveyor.c",
+  "src/protocols/utils/dist.c",
+  "src/protocols/utils/excl.c",
+  "src/protocols/utils/fq.c",
+  "src/protocols/utils/lb.c",
+  "src/protocols/utils/priolist.c",
+  "src/transports/inproc/binproc.c",
+  "src/transports/inproc/cinproc.c",
+  "src/transports/inproc/inproc.c",
+  "src/transports/inproc/ins.c",
+  "src/transports/inproc/msgqueue.c",
+  "src/transports/inproc/sinproc.c",
+  "src/transports/ipc/aipc.c",
+  "src/transports/ipc/bipc.c",
+  "src/transports/ipc/cipc.c",
+  "src/transports/ipc/ipc.c",
+  "src/transports/ipc/sipc.c",
+  "src/transports/tcp/atcp.c",
+  "src/transports/tcp/btcp.c",
+  "src/transports/tcp/ctcp.c",
+  "src/transports/tcp/stcp.c",
+  "src/transports/tcp/tcp.c",
+  "src/transports/utils/backoff.c",
+  "src/transports/utils/base64.c",
+  "src/transports/utils/dns.c",
+  "src/transports/utils/iface.c",
+  "src/transports/utils/literal.c",
+  "src/transports/utils/port.c",
+  "src/transports/utils/streamhdr.c",
+  "src/transports/ws/aws.c",
+  "src/transports/ws/bws.c",
+  "src/transports/ws/cws.c",
+  "src/transports/ws/sha1.c",
+  "src/transports/ws/sws.c",
+  "src/transports/ws/ws_handshake.c",
+  "src/transports/ws/ws.c",
+  "src/utils/alloc.c",
+  "src/utils/atomic.c",
+  "src/utils/chunk.c",
+  "src/utils/chunkref.c",
+  "src/utils/clock.c",
+  "src/utils/closefd.c",
+  "src/utils/condvar.c",
+  "src/utils/efd.c",
+  "src/utils/err.c",
+  "src/utils/hash.c",
+  "src/utils/list.c",
+  "src/utils/msg.c",
+  "src/utils/mutex.c",
+  "src/utils/once.c",
+  "src/utils/queue.c",
+  "src/utils/random.c",
+  "src/utils/sem.c",
+  "src/utils/sleep.c",
+  "src/utils/strcasecmp.c",
+  "src/utils/strcasestr.c",
+  "src/utils/strncasecmp.c",
+  "src/utils/thread.c",
+  "src/utils/wire.c",
+]
+include-dirs = ["include"]
+# README.md requires C89 support on POSIX. The library builds as C11,
+# the oldest C standard Cabin can request from MSVC. The public headers
+# pass -pedantic-errors in C89 and C++98 modes with Apple Clang.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "nanomsg"
+defines = ["NN_MAX_SOCKETS=512", "NN_STATIC_LIB"]
+interface-defines = ["NN_STATIC_LIB"]
+
+# The definitions of CMakeLists.txt:137-286 and src/CMakeLists.txt:265-323
+# that the sources read, with what its probes find on Linux with glibc, on
+# macOS and on Windows, and the libraries its probes link.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "_GNU_SOURCE",
+  "_POSIX_PTHREAD_SEMANTICS",
+  "_REENTRANT",
+  "_THREAD_SAFE",
+  "NN_HAVE_BACKTRACE=1",
+  "NN_HAVE_CLOCK_MONOTONIC=1",
+  "NN_HAVE_GCC_ATOMIC_BUILTINS",
+  "NN_HAVE_MSG_CONTROL=1",
+  "NN_HAVE_POLL=1",
+  "NN_HAVE_UNIX_SOCKETS=1",
+]
+
+[target.'cfg(all(family = "unix", not(os = "linux")))'.profile]
+link-libs = ["pthread"]
+
+# CMake skips SO_REUSEADDR on legacy WSL when the kernel release
+# contains "Microsoft". This profile sets it on all Linux kernels.
+[target.'cfg(os = "linux")'.profile]
+defines = [
+  "NN_HAVE_ACCEPT4=1",
+  "NN_HAVE_GETADDRINFO_A=1",
+  "NN_HAVE_PIPE2=1",
+  "NN_HAVE_SEMAPHORE",
+  "NN_USE_EPOLL",
+  "NN_USE_EVENTFD",
+]
+# Static libanl can depend on libpthread, so keep pthread last.
+link-libs = ["anl", "rt", "pthread"]
+
+# pipe2, which macOS 27 adds, is left to efd_pipe.inc's pipe and fcntl
+# path (:54-66), so the library builds with older SDKs.
+[target.'cfg(os = "macos")'.profile]
+defines = ["NN_HAVE_OSX", "NN_USE_KQUEUE", "NN_USE_PIPE"]
+
+# This profile requires an SDK with afunix.h because it selects the
+# native sockaddr_un in src/utils/win.h.
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "_CRT_SECURE_NO_WARNINGS",
+  "_WIN32_WINNT=0x0600",
+  "NN_HAVE_AFUNIX_H=1",
+  "NN_HAVE_WINDOWS",
+  "NN_USE_WINSOCK",
+]
+link-libs = ["ws2_32", "mswsock", "advapi32"]
+
+[target.'cfg(family = "unix")'.sources]
+nanomsg = ["src/aio/poller.c"]
