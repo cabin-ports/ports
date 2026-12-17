@@ -24,6 +24,7 @@ include = ["LICENCE", "include", "src"]
 type = "library"
 links = "opentrackio-cpp"
 cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
 sources = ["src/OpenTrackIOProperties.cpp", "src/OpenTrackIOSample.cpp"]
 include-dirs = ["include"]
 deps = [{ name = "cabin-ports/nlohmann_json", public = true }]
