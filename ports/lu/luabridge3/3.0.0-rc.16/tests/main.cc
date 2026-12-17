@@ -32,7 +32,9 @@ struct Point {
 int run(lua_State* L, const char* chunk) {
   int rc = luaL_dostring(L, chunk);
   if (rc != LUA_OK) {
-    std::fprintf(stderr, "luabridge3 test: %s: %s\n", chunk, lua_tostring(L, -1));
+    const char* message = lua_tostring(L, -1);
+    std::fprintf(stderr, "luabridge3 test: %s: %s\n", chunk,
+                 message ? message : "non-string Lua error");
     ++failures;
   }
   return rc;
@@ -42,6 +44,8 @@ int run(lua_State* L, const char* chunk) {
 
 int main() {
   lua_State* L = luaL_newstate();
+  if (!L)
+    return 1;
   luaL_openlibs(L);
 
   int counter = 0;
@@ -60,18 +64,22 @@ int main() {
       .endClass();
 
   if (run(L, "r = t.add(2, 40); s = t.cat('lua', 'bridge'); t.counter = 9") == LUA_OK) {
-    check(luabridge::getGlobal(L, "r").unsafe_cast<int>() == 42, "namespace function");
-    check(luabridge::getGlobal(L, "s").unsafe_cast<std::string>() == "luabridge", "string args");
+    auto r = luabridge::getGlobal(L, "r").cast<int>();
+    auto s = luabridge::getGlobal(L, "s").cast<std::string>();
+    check(r && *r == 42, "namespace function");
+    check(s && *s == "luabridge", "string args");
     check(counter == 9, "property setter");
   }
   counter = 17;
   run(L, "assert(t.counter == 17)");
 
   if (run(L, "p = Point(3, 4); p:scale(2); v = p:sum() * 3; px = p.x") == LUA_OK) {
-    check(luabridge::getGlobal(L, "v").unsafe_cast<int>() == 42, "class methods");
-    check(luabridge::getGlobal(L, "px").unsafe_cast<int>() == 6, "member property");
-    Point* p = luabridge::getGlobal(L, "p").unsafe_cast<Point*>();
-    check(p != nullptr && p->x == 6 && p->y == 8, "userdata is the C++ object");
+    auto v = luabridge::getGlobal(L, "v").cast<int>();
+    auto px = luabridge::getGlobal(L, "px").cast<int>();
+    auto p = luabridge::getGlobal(L, "p").cast<Point*>();
+    check(v && *v == 42, "class methods");
+    check(px && *px == 6, "member property");
+    check(p && *p && (*p)->x == 6 && (*p)->y == 8, "userdata is the C++ object");
   }
 
   run(L, "function swap(v) return {v[2], v[1]} end");
