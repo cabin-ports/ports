@@ -1,0 +1,109 @@
+[package.upstream]
+url = "https://codeberg.org/lars_uffmann/OpenXLSX/archive/v0.5.3.tar.gz"
+checksum = "sha256:6ce19123c66e47b7000386e5d8c4db877c6a6556f31596c496a99311ae42b5ef"
+format = "tar.gz"
+strip-prefix = "openxlsx"
+# The miniz port's amalgamated miniz.h includes the ZIP API. Patch 0001
+# removes the extra include of the unshipped miniz_zip.h.
+# BSD-3-Clause notice for the lines from OpenXLSX/headers/detail/Zippy.hpp
+# in patch 0001, retained under its source redistribution clause.
+# Copyright (c) 2018, Kenneth Troldal Balslev
+#
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+# - Redistributions of source code must retain the above copyright
+#   notice, this list of conditions and the following disclaimer.
+# - Redistributions in binary form must reproduce the above copyright
+#   notice, this list of conditions and the following disclaimer in the
+#   documentation and/or other materials provided with the distribution.
+# - Neither the name of the author nor the
+#   names of any contributors may be used to endorse or promote products
+#   derived from this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+# ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+# LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+# ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+# SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-use-amalgamated-miniz.patch"]
+
+[[package.upstream.copy]]
+from = "gnu-make-crutch/OpenXLSX-Exports-static.hpp"
+to = "OpenXLSX/headers/OpenXLSX-Exports.hpp"
+
+[package]
+name = "cabin-ports/openxlsx"
+# The release tag and README.md say 0.5.3. CMakeLists.txt still says 0.5.2.
+version = "0.5.3"
+license = "BSD-3-Clause"
+include = [
+  "LICENSE.md",
+  "OpenXLSX/OpenXLSX.hpp",
+  "OpenXLSX/headers",
+  "OpenXLSX/sources",
+  "patches",
+]
+
+[dependencies]
+"cabin-ports/miniz" = "=3.1.2"
+# Cabin resolves target deps unconditionally, so all platforms build
+# Nowide. Only Windows uses it for UTF-8 paths.
+"cabin-ports/nowide" = "=11.3.1"
+"cabin-ports/pugixml" = "=1.16.0"
+
+# OpenXLSX/CMakeLists.txt requires C++17. This build needs its integer
+# <charconv> support, which CMake probes for on older standard libraries.
+# Cabin omits CMake's hidden visibility flags, so shared libraries linking
+# this archive may export OpenXLSX symbols.
+[target.OpenXLSX]
+type = "library"
+sources = [
+  "OpenXLSX/sources/XLCell.cpp",
+  "OpenXLSX/sources/XLCellIterator.cpp",
+  "OpenXLSX/sources/XLCellRange.cpp",
+  "OpenXLSX/sources/XLCellReference.cpp",
+  "OpenXLSX/sources/XLCellValue.cpp",
+  "OpenXLSX/sources/XLColor.cpp",
+  "OpenXLSX/sources/XLColumn.cpp",
+  "OpenXLSX/sources/XLComments.cpp",
+  "OpenXLSX/sources/XLContentTypes.cpp",
+  "OpenXLSX/sources/XLDateTime.cpp",
+  "OpenXLSX/sources/XLDocument.cpp",
+  "OpenXLSX/sources/XLDrawing.cpp",
+  "OpenXLSX/sources/XLFormula.cpp",
+  "OpenXLSX/sources/XLMergeCells.cpp",
+  "OpenXLSX/sources/XLProperties.cpp",
+  "OpenXLSX/sources/XLRelationships.cpp",
+  "OpenXLSX/sources/XLRow.cpp",
+  "OpenXLSX/sources/XLRowData.cpp",
+  "OpenXLSX/sources/XLSharedStrings.cpp",
+  "OpenXLSX/sources/XLSheet.cpp",
+  "OpenXLSX/sources/XLStyles.cpp",
+  "OpenXLSX/sources/XLTables.cpp",
+  "OpenXLSX/sources/XLWorkbook.cpp",
+  "OpenXLSX/sources/XLXmlData.cpp",
+  "OpenXLSX/sources/XLXmlFile.cpp",
+  "OpenXLSX/sources/XLXmlParser.cpp",
+  "OpenXLSX/sources/XLZipArchive.cpp",
+]
+include-dirs = ["OpenXLSX", "OpenXLSX/headers"]
+cxx-standard = "c++17"
+defines = ["OPENXLSX_STATIC_DEFINE", "CHARCONV_ENABLED"]
+interface-defines = ["OPENXLSX_STATIC_DEFINE"]
+links = "OpenXLSX"
+deps = ["cabin-ports/miniz", "cabin-ports/nowide:nowide", "cabin-ports/pugixml"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["ENABLE_NOWIDE"]
+
+# Only the implementation uses the alternative token 'not'. Cabin builds
+# it with cl's /std:c++17 without the /permissive- that CMake adds.
+[target.'cfg(cxx = "msvc")'.profile]
+defines = ["not=!"]

@@ -1,0 +1,6 @@
+--- a/OpenXLSX/headers/detail/Zippy.hpp
++++ b/OpenXLSX/headers/detail/Zippy.hpp
+@@ -54,3 +54,2 @@
+ #include <miniz.h>
+-#include <miniz_zip.h>
+ #include <random>
