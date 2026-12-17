@@ -1,0 +1,20 @@
+[package.upstream]
+url = "https://github.com/nlohmann/fifo_map/archive/refs/tags/v1.0.1.tar.gz"
+checksum = "sha256:cbf8ed2551a16989e5cf25b74d0fb98cb5828f25acbebe3825c992d13dd37f13"
+format = "tar.gz"
+strip-prefix = "fifo_map-1.0.1"
+
+[package]
+name = "cabin-ports/nlohmann-fifo-map"
+version = "1.0.1"
+license = "MIT"
+include = ["LICENSE.MIT", "src"]
+
+# Avoid copy assignment and swap. The comparator can point to the other map's
+# key table, making insertion order unreliable. That pointer dangles when the
+# other map is destroyed.
+[target.fifo_map]
+type = "header-only"
+include-dirs = ["src"]
+# Upstream's CMakeLists.txt builds the unit tests with C++11.
+interface-cxx-standard = "c++11"
