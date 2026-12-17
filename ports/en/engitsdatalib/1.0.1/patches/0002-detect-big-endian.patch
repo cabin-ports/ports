@@ -1,0 +1,15 @@
+--- a/edl/shortdeltavector.h
++++ b/edl/shortdeltavector.h
+@@ -28,0 +29,6 @@
++#if !defined(PLATFORM_BIG_ENDIAN) && !defined(PLATFORM_LITTLE_ENDIAN) && \
++    defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && \
++    __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define PLATFORM_BIG_ENDIAN 1
++#define EDL_UNDEF_PLATFORM_BIG_ENDIAN
++#endif
+@@ -546,0 +553,5 @@
++#ifdef EDL_UNDEF_PLATFORM_BIG_ENDIAN
++#undef EDL_UNDEF_PLATFORM_BIG_ENDIAN
++#undef PLATFORM_BIG_ENDIAN
++#endif
++
