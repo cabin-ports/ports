@@ -3,6 +3,12 @@ url = "https://github.com/google/highway/archive/refs/tags/1.4.0.tar.gz"
 checksum = "sha256:e72241ac9524bb653ae52ced768b508045d4438726a303f10181a38f764a453c"
 format = "tar.gz"
 strip-prefix = "highway-1.4.0"
+# Patch 0001 reads the group masks from the Windows record on older
+# SDKs and MinGW-w64 12, which lack the GroupMasks array.
+# Earlier SDKs also lack names for two processor relationships.
+# hwy/contrib/thread_pool/topology.cc lines in 0001 (Apache-2.0, 4(c)):
+# Copyright 2024 Google LLC
+patches = ["patches/0001-windows-topology.patch"]
 
 # LICENSE offers Apache-2.0 or BSD-3-Clause.  VQSort's HeapSort also
 # carries Apache-2.0 for the LLVM code (vqsort-inl.h:159).
@@ -91,19 +97,28 @@ include = [
   "hwy/contrib/sort/vqsort_u64a.cc",
   "hwy/contrib/sort/vqsort_u64d.cc",
   "hwy/contrib/sort/vqsort.cc",
+  "hwy/contrib/thread_pool/topology.cc",
+  "hwy/contrib/thread_pool/topology.h",
   "hwy/contrib/unroller/unroller-inl.h",
+  "patches",
 ]
 
 # The static hwy library upstream's CMake builds (HWY_SOURCES,
 # CMakeLists.txt:251-304).  Runtime dispatch needs no per-file flags:
 # under GCC and Clang, hwy/ops/set_macros-inl.h gives each target's code
 # its own target attributes, and MSVC exposes every intrinsic without
-# one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter and
-# image support from hwy_contrib (CMakeLists.txt:215-249) in the same
-# static archive so a dependency on highway still selects hwy unambiguously.
+# one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter, image
+# and topology support from hwy_contrib (CMakeLists.txt:215-249) in the
+# same static archive so a dependency on highway still selects hwy unambiguously.
 # Do not link a second copy from hwy_contrib.  The standalone contrib
-# headers are included.  Thread pool, topology, MatVec, hwy_test, tests
-# and examples are not ported.
+# headers are included.  Thread pool, MatVec, hwy_test, tests and
+# examples are not ported.
+# On Linux, Topology and DataCaches() assume sysfs CPU lists shorter
+# than 200 bytes. Except on RISC-V, CPU IDs outside the reported range
+# (at most 1024 logical processors) can abort the process.
+# Avoid both APIs on Windows with multiple processor groups. Upstream
+# uses each mask's position as its group ID, which can misassign cores,
+# abort or cause division by zero.
 # Image expects Highway allocation metadata even for external storage.
 # Image3's direct plane row accessors discard const and fail to compile.
 # Use Plane(c).MutableRow(y) or Plane(c).ConstRow(y) instead.
@@ -174,6 +189,11 @@ include-dirs = ["."]
 cxx-standard = "c++17"
 interface-cxx-standard = "c++11"
 links = "hwy"
+
+# On WebAssembly, topology.cc requires Emscripten's threading API,
+# which WASI does not provide.
+[target.'cfg(not(family = "wasm"))'.sources]
+hwy = ["hwy/contrib/thread_pool/topology.cc"]
 
 # Upstream links libatomic where 1- or 8-byte std::atomic operations are
 # not lock-free (cmake/FindAtomics.cmake, CMakeLists.txt:558): GCC on
