@@ -1,0 +1,16 @@
+--- a/src/cbor/internal/encoders.c
++++ b/src/cbor/internal/encoders.c
+@@ -10,0 +11,5 @@
++
++#if !defined(IS_BIG_ENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define IS_BIG_ENDIAN 1
++#endif
+--- a/src/cbor/internal/loaders.c
++++ b/src/cbor/internal/loaders.c
+@@ -10,0 +11,5 @@
++
++#if !defined(IS_BIG_ENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define IS_BIG_ENDIAN 1
++#endif
