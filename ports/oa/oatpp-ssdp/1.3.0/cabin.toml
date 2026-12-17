@@ -18,6 +18,9 @@ include = ["LICENSE", "src/oatpp-ssdp"]
 # If joining the multicast group fails, upstream passes the port number to
 # %s while logging and can crash before throwing. The recvfrom error log
 # uses an incomplete %l conversion.
+# UdpStream::write returns the requested byte count even if sendto fails.
+# On Windows, a failed bind passes the Winsock handle to _close, which can
+# close an unrelated file descriptor or invoke the CRT invalid parameter handler.
 [target.oatpp-ssdp]
 type = "library"
 sources = [
