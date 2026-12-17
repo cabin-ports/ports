@@ -83,8 +83,8 @@ sources = [
   "src/unicode_fold3_key.c",
 ]
 include-dirs = ["include"]
-# Upstream sets no standard. C11 is the oldest cl accepts. Both public
-# headers compile as C89 and C++98.
+# Upstream sets no standard. C11 is the oldest cl accepts.
 c-standard = "c11"
-interface-c-standard = "c89"
-interface-cxx-standard = "c++98"
+# Trailing commas in oniguruma.h's enums require C99 and C++11 in strict mode.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
