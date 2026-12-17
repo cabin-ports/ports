@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/libnonius/nonius/archive/6396b7ad6685843eea63754ffa567dd66353c1a8.tar.gz"
+checksum = "sha256:a0b45e46de41310d1ea52f10125e8dc3bf8ac85481613bff6740ef02456da2c6"
+format = "tar.gz"
+strip-prefix = "nonius-6396b7ad6685843eea63754ffa567dd66353c1a8"
+# execution_plan.h++ relies on transitive includes for std::generate_n and
+# std::back_inserter. GCC on Linux cannot find std::generate_n.
+patches = ["patches/0001-include-algorithm-and-iterator.patch"]
+
+# Expose the documented runner entry point without amalgamating the headers.
+[[package.upstream.copy]]
+from = "include/nonius/nonius_single.h++"
+to = "include/nonius.h++"
+
+[package]
+name = "cabin-ports/nonius"
+# This unversioned snapshot uses the commit date.
+version = "2018.6.15"
+# The HTML reporter includes MIT-licensed cpptempl and embeds Plotly (doc/index.md).
+license = "CC0-1.0 AND MIT"
+include = ["COPYING.txt", "include", "patches", "tpl/lib/plotly/LICENSE"]
+# doc/index.md requires C++11, but Boost.Math and Boost.LexicalCast 1.92 need
+# C++14. With Apple Clang 21 and libc++, C++20 fails on std::result_of in
+# detail/complete_invoke.h++.
+interface-cxx-standard = { min = "c++14", max = "c++17" }
+
+[dependencies]
+"cabin-ports/boost-algorithm" = "=1.92.0"
+"cabin-ports/boost-chrono" = { version = "=1.92.0", optional = true }
+"cabin-ports/boost-lexical-cast" = "=1.92.0"
+"cabin-ports/boost-math" = "=1.92.0"
+"cabin-ports/boost-optional" = "=1.92.0"
+
+[features]
+boost-chrono = ["dep:cabin-ports/boost-chrono"]
+
+# With multiple samples, the default analysis has a data race because both
+# jackknife tasks reorder the same range. The CSV reporter skips analysis.
+# The JUnit reporter emits unclosed <property> elements, so its XML fails to parse.
+[target.nonius]
+type = "header-only"
+include-dirs = ["include"]
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-lexical-cast", public = true },
+  { name = "cabin-ports/boost-math", public = true },
+  { name = "cabin-ports/boost-optional", public = true },
+]
+
+[target.nonius_boost_chrono]
+type = "header-only"
+required-features = ["boost-chrono"]
+interface-defines = ["NONIUS_USE_BOOST_CHRONO"]
+deps = [
+  { name = "nonius", public = true },
+  { name = "cabin-ports/boost-chrono", public = true },
+]
+
+# Android provides pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]

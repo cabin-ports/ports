@@ -1,0 +1,9 @@
+--- a/include/nonius/execution_plan.h++
++++ b/include/nonius/execution_plan.h++
+@@ -20,3 +20,6 @@
+ #include <nonius/detail/benchmark_function.h++>
+ #include <nonius/detail/repeat.h++>
+ #include <nonius/detail/run_for_at_least.h++>
++
++#include <algorithm>
++#include <iterator>
