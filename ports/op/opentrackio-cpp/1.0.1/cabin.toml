@@ -1,0 +1,30 @@
+[package.upstream]
+url = "https://github.com/mosys/opentrackio-cpp/archive/refs/tags/1.0.1.tar.gz"
+checksum = "sha256:079b3998e9e1e12e5b7a3c72f2f177bbc48f7da5220cd0f6dfd556056ba5663f"
+format = "tar.gz"
+strip-prefix = "opentrackio-cpp-1.0.1"
+
+[package]
+name = "cabin-ports/opentrackio-cpp"
+# Use the release tag. CMakeLists.txt and conanfile.py still say 0.9.1.
+version = "1.0.1"
+license = "MIT"
+include = ["LICENCE", "include", "src"]
+
+[dependencies]
+# CMake accepts an external nlohmann_json. Pin the public dependency because
+# its version enters the ABI. Conan and the bundled fallback use 3.11.3.
+"cabin-ports/nlohmann_json" = "=3.12.0"
+
+# CMakeLists.txt requires C++20 publicly. Cabin uses the default static
+# library's release name in every profile, without CMake's Debug suffix.
+# Upstream parses timing.mode "unknown" as internal without an error.
+# Generating JSON for a lens without distortion throws std::bad_optional_access.
+[target.opentrackio-cpp]
+type = "library"
+links = "opentrackio-cpp"
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+sources = ["src/OpenTrackIOProperties.cpp", "src/OpenTrackIOSample.cpp"]
+include-dirs = ["include"]
+deps = [{ name = "cabin-ports/nlohmann_json", public = true }]
