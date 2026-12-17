@@ -2936,10 +2936,18 @@ interface-cxx-standard = { min = "c++17", max = "c++17" }
 
 [dependencies]
 # vcpkg's BDE_USE_EXTERNAL_PCRE2 build: bdlpcre uses cabin-ports/pcre2
-# instead of the copy of PCRE2 10.45 in thirdparty/pcre2, with the JIT
-# that copy compiles everywhere but SunOS (its CMakeLists.txt:48-54);
-# the feature is requested on every platform.
-"cabin-ports/pcre2" = { version = "=10.49.0", features = ["jit"] }
+# instead of the copy of PCRE2 10.45 in thirdparty/pcre2.
+# The default build needs the PCRE2 packaging revision with jit (#1214).
+"cabin-ports/pcre2" = "=10.49.0"
+
+# BDE enables JIT except on SunOS (thirdparty/pcre2/CMakeLists.txt:48-54).
+# Cabin cannot vary this request by OS. Disable BDE's default features
+# on SunOS or a CPU without a sljit backend, such as SPARC, where the
+# JIT fails to build. Without JIT, avoid k_FLAG_JIT and isJitAvailable()
+# on non-SPARC CPUs, where bdlpcre assumes the JIT is present.
+[features]
+default = ["jit"]
+jit = ["cabin-ports/pcre2/jit"]
 
 # BdeBuildSystem's per-configuration flags (BdeInternalTargets.cmake:
 # bbs_add_target_bde_flags): they select the bsls_assert and bsls_review
