@@ -32,7 +32,7 @@ license = "MIT AND BSD-3-Clause"
 # - src/cbor/common.h:51-60 and :71-73: debug-print macros after Jonathan
 #   Leffler's Stack Overflow answer 1644898, CC BY-SA; no term is declared
 #   for a few lines of a standard do-while idiom.
-include = ["LICENSE.md", "src"]
+include = ["LICENSE.md", "patches", "src"]
 # Upstream builds as C23 where the compiler accepts C's [[nodiscard]], else
 # as C99, or MSVC's default; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
