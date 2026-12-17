@@ -1,0 +1,6 @@
+--- a/include/external/classify_scalar.hpp
++++ b/include/external/classify_scalar.hpp
+@@ -141,0 +142,3 @@
++#elif defined(_LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT) && \
++      _LIBCPP_AVAILABILITY_HAS_FROM_CHARS_FLOATING_POINT
++#define CLASSIFY_SCALAR_HAS_STD_FLOAT_FROM_CHARS
