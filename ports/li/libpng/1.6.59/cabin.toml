@@ -56,6 +56,8 @@ include = [
   "pngwutil.c",
   "powerpc/filter_vsx_intrinsics.c",
   "powerpc/powerpc_init.c",
+  "riscv/filter_rvv_intrinsics.c",
+  "riscv/riscv_init.c",
 ]
 
 # libpng's encoder/decoder call into zlib for the DEFLATE stream, so
@@ -149,6 +151,15 @@ defines = [
   "PNG_MIPS_MSA_OPT=0",
   "PNG_POWERPC_VSX_OPT=0",
 ]
+
+# Configure probes RVV on RV64. pngpriv.h requires the compiler to target
+# V 1.0. The averaging filter needs the rounding argument added in v0.12
+# of the vector intrinsics.
+[target.'cfg(arch = "riscv64")'.sources]
+png = ["riscv/riscv_init.c", "riscv/filter_rvv_intrinsics.c"]
+
+[target.'cfg(arch = "riscv64")'.profile]
+defines = ["PNG_RISCV_RVV_OPT=(__riscv_v_intrinsic>=12000&&__has_include(<riscv_vector.h>))"]
 
 # libpng's gamma and transform math calls pow()/floor() from libm. On
 # Unix that is a separate system library (required on glibc, a no-op on
