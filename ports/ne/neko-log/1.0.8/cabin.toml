@@ -1,0 +1,32 @@
+[package.upstream]
+url = "https://github.com/hoshimoe/NekoLog/archive/refs/tags/v1.0.8.tar.gz"
+checksum = "sha256:d72f30cd3d538c76eaa12a529edfdb361404c27acdcc2bfd0d775a71190e9a47"
+format = "tar.gz"
+strip-prefix = "NekoLog-1.0.8"
+
+[package]
+name = "cabin-ports/neko-log"
+version = "1.0.8"
+license = "MIT OR Apache-2.0"
+# The optional neko.log module (off by default) imports neko.schema,
+# which the header-only neko-schema port does not provide.
+include = ["LICENSE", "include/neko/log/nlog.hpp"]
+
+[dependencies]
+"cabin-ports/neko-schema" = "=1.1.6"
+
+# CMakeLists.txt requires C++20 and nlog.hpp checks for std::format.
+# Synchronous Logger::log filters by the logger's level only, even
+# when an appender sets a higher threshold.
+# Prefer the synchronous default. At async shutdown, stopLogLoop()
+# can race with runLogLoop()'s unlocked read of the logging mode.
+[target.neko-log]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
+deps = [{ name = "cabin-ports/neko-schema", public = true }]
+
+# The logger uses mutexes and a condition variable. Android provides
+# pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
