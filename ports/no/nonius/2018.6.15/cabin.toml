@@ -53,5 +53,6 @@ deps = [
   { name = "cabin-ports/boost-chrono", public = true },
 ]
 
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
