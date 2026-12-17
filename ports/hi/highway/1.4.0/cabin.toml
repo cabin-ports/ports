@@ -104,6 +104,9 @@ include = [
 # Do not link a second copy from hwy_contrib.  The standalone contrib
 # headers are included.  Thread pool, topology, MatVec, hwy_test, tests
 # and examples are not ported.
+# Image expects Highway allocation metadata even for external storage.
+# Image3's direct plane row accessors discard const and fail to compile.
+# Use Plane(c).MutableRow(y) or Plane(c).ConstRow(y) instead.
 # VectorXoshiro stores full vectors.  Use multiples of the active 64-bit
 # lane count for bulk requests and CachedXoshiro cache sizes.
 #
