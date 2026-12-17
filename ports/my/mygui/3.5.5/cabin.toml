@@ -29,6 +29,9 @@ interface-c-standard = "none"
 interface-cxx-standard = "c++17"
 
 [dependencies]
+# Pin the tested catalog versions. MyGUI accepts system pugixml and
+# UTF8-CPP without version constraints, so the port uses utfcpp 4.2.1
+# in place of the v4.1.1 that MyGUI fetches by default.
 "cabin-ports/freetype" = "=2.15.0"
 "cabin-ports/pugixml" = "=1.16.0"
 "cabin-ports/utfcpp" = "=4.2.1"

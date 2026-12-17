@@ -1,7 +1,10 @@
 #include <MyGUI.h>
 #include <MyGUI_DummyPlatform.h>
 #include <MyGUI_ResourceTrueTypeFont.h>
+#include <MyGUI_UString.h>
+#include <MyGUI_XmlDocument.h>
 
+#include <sstream>
 #include <utility>
 #include <vector>
 
@@ -35,5 +38,16 @@ int main() {
   const std::vector<std::pair<MyGUI::Char, MyGUI::Char>> expected{
       {'A', 'H'}, {'S', 'Z'}};
   const bool split = font.getCodePointRanges() == expected;
-  return anchored && capped && snapped && split ? 0 : 1;
+
+  constexpr char utf8[] = "caf\xc3\xa9";
+  MyGUI::UString text;
+  text.assign(utf8);
+  const bool roundtrip = text.length() == 4 && text.asUTF8() == utf8;
+
+  std::istringstream xml("<Widget name='Main'/>");
+  MyGUI::xml::Document document;
+  auto root = document.open(xml) ? document.getRoot() : nullptr;
+  const bool parsed = root != nullptr && root->getName() == "Widget" &&
+                      root->findAttribute("name") == "Main";
+  return anchored && capped && snapped && split && roundtrip && parsed ? 0 : 1;
 }
