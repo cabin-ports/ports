@@ -1,0 +1,116 @@
+--- /dev/null
++++ b/include/xpack/bson.h
+@@ -0,0 +1 @@
++#include "../../bson.h"
+--- /dev/null
++++ b/include/xpack/bson_builder.h
+@@ -0,0 +1 @@
++#include "../../bson_builder.h"
+--- /dev/null
++++ b/include/xpack/bson_decoder.h
+@@ -0,0 +1 @@
++#include "../../bson_decoder.h"
+--- /dev/null
++++ b/include/xpack/bson_encoder.h
+@@ -0,0 +1 @@
++#include "../../bson_encoder.h"
+--- /dev/null
++++ b/include/xpack/bson_type.h
+@@ -0,0 +1 @@
++#include "../../bson_type.h"
+--- /dev/null
++++ b/include/xpack/config.h
+@@ -0,0 +1 @@
++#include "../../config.h"
+--- /dev/null
++++ b/include/xpack/extend.h
+@@ -0,0 +1 @@
++#include "../../extend.h"
+--- /dev/null
++++ b/include/xpack/json.h
+@@ -0,0 +1 @@
++#include "../../json.h"
+--- /dev/null
++++ b/include/xpack/json_data.h
+@@ -0,0 +1 @@
++#include "../../json_data.h"
+--- /dev/null
++++ b/include/xpack/json_decoder.h
+@@ -0,0 +1 @@
++#include "../../json_decoder.h"
+--- /dev/null
++++ b/include/xpack/json_encoder.h
+@@ -0,0 +1 @@
++#include "../../json_encoder.h"
+--- /dev/null
++++ b/include/xpack/l1l2_expand.h
+@@ -0,0 +1 @@
++#include "../../l1l2_expand.h"
+--- /dev/null
++++ b/include/xpack/mysql.h
+@@ -0,0 +1 @@
++#include "../../mysql.h"
+--- /dev/null
++++ b/include/xpack/mysql_decoder.h
+@@ -0,0 +1 @@
++#include "../../mysql_decoder.h"
+--- /dev/null
++++ b/include/xpack/numeric.h
+@@ -0,0 +1 @@
++#include "../../numeric.h"
+--- /dev/null
++++ b/include/xpack/rapidjson_custom.h
+@@ -0,0 +1 @@
++#include "../../rapidjson_custom.h"
+--- /dev/null
++++ b/include/xpack/sqlite.h
+@@ -0,0 +1 @@
++#include "../../sqlite.h"
+--- /dev/null
++++ b/include/xpack/sqlite_decoder.h
+@@ -0,0 +1 @@
++#include "../../sqlite_decoder.h"
+--- /dev/null
++++ b/include/xpack/traits.h
+@@ -0,0 +1 @@
++#include "../../traits.h"
+--- /dev/null
++++ b/include/xpack/util.h
+@@ -0,0 +1 @@
++#include "../../util.h"
+--- /dev/null
++++ b/include/xpack/xdecoder.h
+@@ -0,0 +1 @@
++#include "../../xdecoder.h"
+--- /dev/null
++++ b/include/xpack/xencoder.h
+@@ -0,0 +1 @@
++#include "../../xencoder.h"
+--- /dev/null
++++ b/include/xpack/xml.h
+@@ -0,0 +1 @@
++#include "../../xml.h"
+--- /dev/null
++++ b/include/xpack/xml_decoder.h
+@@ -0,0 +1 @@
++#include "../../xml_decoder.h"
+--- /dev/null
++++ b/include/xpack/xml_encoder.h
+@@ -0,0 +1 @@
++#include "../../xml_encoder.h"
+--- /dev/null
++++ b/include/xpack/xpack.h
+@@ -0,0 +1 @@
++#include "../../xpack.h"
+--- /dev/null
++++ b/include/xpack/yaml.h
+@@ -0,0 +1 @@
++#include "../../yaml.h"
+--- /dev/null
++++ b/include/xpack/yaml_decoder.h
+@@ -0,0 +1 @@
++#include "../../yaml_decoder.h"
+--- /dev/null
++++ b/include/xpack/yaml_encoder.h
+@@ -0,0 +1 @@
++#include "../../yaml_encoder.h"

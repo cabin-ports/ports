@@ -1,0 +1,6 @@
+--- a/xml_decoder.h
++++ b/xml_decoder.h
+@@ -27 +27,2 @@
+-#include "rapidxml/rapidxml.hpp"
++// Changed for cabin-ports on 2026-12-16: use the RapidXML port's header path.
++#include <rapidxml.hpp>

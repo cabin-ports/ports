@@ -1,0 +1,86 @@
+[package.upstream]
+url = "https://github.com/xyz347/xpack/archive/refs/tags/v1.0.6.tar.gz"
+checksum = "sha256:76ccd82b0f0ddaae93d2340b2fa49e3245c2eb15c147f4736e27e8b05616085d"
+format = "tar.gz"
+strip-prefix = "xpack-1.0.6"
+# The 29 root headers exceed Cabin's 16 copy steps. Patch 0001 forwards
+# xpack/ includes to them without putting config.h on the include path.
+# Patch 0002 uses the RapidXML port's flat header layout.
+# Apache License 2.0 notice of xml_decoder.h, whose lines 0002 carries
+# (section 4(c) requires retaining it):
+# Copyright (C) 2021 Duowan Inc. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+patches = [
+  "patches/0001-add-xpack-include-forwarders.patch",
+  "patches/0002-include-rapidxml.patch",
+]
+
+[package]
+name = "cabin-ports/xpack"
+version = "1.0.6"
+# json_data.h:30 identifies code copied from RapidJSON, whose MIT terms
+# upstream states in rapidjson/rapidjson.h.
+license = "Apache-2.0 AND MIT"
+include = [
+  "LICENSE",
+  "bson.h",
+  "bson_builder.h",
+  "bson_decoder.h",
+  "bson_encoder.h",
+  "bson_type.h",
+  "config.h",
+  "extend.h",
+  "include",
+  "json.h",
+  "json_data.h",
+  "json_decoder.h",
+  "json_encoder.h",
+  "l1l2_expand.h",
+  "mysql.h",
+  "mysql_decoder.h",
+  "numeric.h",
+  "patches",
+  "rapidjson_custom.h",
+  "sqlite.h",
+  "sqlite_decoder.h",
+  "traits.h",
+  "util.h",
+  "xdecoder.h",
+  "xencoder.h",
+  "xml.h",
+  "xml_decoder.h",
+  "xml_encoder.h",
+  "xpack.h",
+  "yaml.h",
+  "yaml_decoder.h",
+  "yaml_encoder.h",
+]
+
+[dependencies]
+# json_data.h needs the three-argument Value copy constructor added after 1.1.0.
+"cabin-ports/rapidjson" = "=2022.5.24"
+"cabin-ports/rapidxml" = "=1.13.0"
+
+# Consumers supply the optional adapters' dependencies (yaml-cpp, libbson-1.0,
+# libmysqlclient, SQLite 2's <sqlite.h> or Qt Core with XPACK_SUPPORT_QT).
+# The BSON and MySQL headers also use strptime.
+[target.xpack]
+type = "header-only"
+include-dirs = ["include"]
+# The default in example/makefile and gtest/makefile.
+interface-cxx-standard = "c++11"
+deps = [
+  { name = "cabin-ports/rapidjson", public = true },
+  { name = "cabin-ports/rapidxml", public = true },
+]
