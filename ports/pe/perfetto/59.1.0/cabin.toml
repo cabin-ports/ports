@@ -1,0 +1,32 @@
+[package.upstream]
+url = "https://github.com/google/perfetto/releases/download/v59.1/perfetto-cpp-sdk-src.zip"
+checksum = "sha256:79951246078ea0406eb4c7c6bb71dbbc31849d5dc13de2c0697995c7acfd0b04"
+format = "zip"
+
+[package]
+name = "cabin-ports/perfetto"
+# The C++ SDK release v59.1 with a zero patch component.
+version = "59.1.0"
+# BSD-2-Clause covers the OpenBSD tree code in perfetto.cc (src/base/intrusive_tree.cc).
+license = "Apache-2.0 AND BSD-2-Clause"
+
+# examples/sdk/CMakeLists.txt requires C++17. The SDK defaults leave the
+# optional zlib, zstd and RE2 backends off (perfetto.h).
+[target.perfetto]
+type = "library"
+links = "perfetto"
+sources = ["perfetto.cc"]
+include-dirs = ["."]
+cxx-standard = "c++17"
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# Android provides pthreads in libc. The SDK uses dlsym to find mallopt.
+[target.'cfg(os = "android")'.profile]
+link-libs = ["log", "dl"]
+
+# Keep windows.h from defining min and max or pulling in Winsock 1.
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32_LEAN_AND_MEAN", "NOMINMAX"]
+link-libs = ["ws2_32"]
