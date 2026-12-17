@@ -1,0 +1,67 @@
+[package.upstream]
+url = "https://github.com/RossBencina/oscpack/archive/refs/tags/release_1_1_0.tar.gz"
+checksum = "sha256:6e4a77f93e1b3329ad0a7e8af949e151be126ef05e4393d6cf2daf50592fe81f"
+format = "tar.gz"
+strip-prefix = "oscpack-release_1_1_0"
+# Patch 0001 selects int for osc::int32 on LP64 and adjusts the matching
+# overloads. Otherwise OutboundPacketStream aborts on macOS arm64, where
+# long is 64 bits. The patch keeps long for osc::int64 on x86-64 only
+# under LP64, since long is 32 bits on MinGW-w64.
+# The installed OscHostEndianness.h needs to recognize MSVC's _WIN32.
+# Cabin cannot pass CMake's WIN32 define to consumers on Windows alone.
+# MIT notice of osc/OscTypes.h, OscOutboundPacketStream.h, OscReceivedElements.h
+# and OscHostEndianness.h, whose lines 0001 carries (copies must include it).
+# Copyright (c) 2004-2013 Ross Bencina <rossb@audiomulch.com>
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files
+# (the "Software"), to deal in the Software without restriction,
+# including without limitation the rights to use, copy, modify, merge,
+# publish, distribute, sublicense, and/or sell copies of the Software,
+# and to permit persons to whom the Software is furnished to do so,
+# subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+# ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+# CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+# WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-detect-lp64-and-win32.patch"]
+
+[package]
+name = "cabin-ports/oscpack"
+version = "1.1.0"
+license = "MIT"
+include = ["LICENSE", "README", "ip", "osc", "patches"]
+
+# CMake's default static library. Big-endian builds fail because three
+# readers in OscReceivedElements.cpp refer to an undeclared argument_.
+[target.oscpack]
+type = "library"
+links = "oscpack"
+include-dirs = ["."]
+# Upstream sets no standard. C++14 is MSVC's oldest mode. The headers
+# need C++11 for a trailing enum comma (measured with -pedantic-errors).
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+sources = [
+  "ip/IpEndpointName.cpp",
+  "osc/OscOutboundPacketStream.cpp",
+  "osc/OscPrintReceivedElements.cpp",
+  "osc/OscReceivedElements.cpp",
+  "osc/OscTypes.cpp",
+]
+
+[target.'cfg(not(os = "windows"))'.sources]
+oscpack = ["ip/posix/NetworkingUtils.cpp", "ip/posix/UdpSocket.cpp"]
+
+[target.'cfg(os = "windows")'.sources]
+oscpack = ["ip/win32/NetworkingUtils.cpp", "ip/win32/UdpSocket.cpp"]
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32", "winmm"]
