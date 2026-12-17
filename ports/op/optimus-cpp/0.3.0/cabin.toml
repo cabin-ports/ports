@@ -1,0 +1,20 @@
+[package.upstream]
+url = "https://github.com/kafeg/optimus-cpp/archive/refs/tags/0.3.0.tar.gz"
+checksum = "sha256:704ef695d1ef18c6cdf1012a1f4c2509bb81d8979a2ee393d7161d1363e75e95"
+format = "tar.gz"
+strip-prefix = "optimus-cpp-0.3.0"
+
+[package]
+name = "cabin-ports/optimus-cpp"
+version = "0.3.0"
+license = "MIT"
+include = ["LICENSE", "README.md", "src"]
+
+[target.optimus-cpp]
+type = "library"
+links = "optimus-cpp"
+sources = ["src/optimus.cpp"]
+include-dirs = ["src"]
+# CMakeLists.txt requires C++11. MSVC's oldest selectable standard is C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
