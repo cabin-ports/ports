@@ -18,6 +18,8 @@ include = ["LICENSE", "include/neko/log/nlog.hpp"]
 # CMakeLists.txt requires C++20 and nlog.hpp checks for std::format.
 # Synchronous Logger::log filters by the logger's level only, even
 # when an appender sets a higher threshold.
+# Prefer the synchronous default. At async shutdown, stopLogLoop()
+# can race with runLogLoop()'s unlocked read of the logging mode.
 [target.neko-log]
 type = "header-only"
 include-dirs = ["include"]
