@@ -1,0 +1,14 @@
+--- a/src/hvf/hvf.c
++++ b/src/hvf/hvf.c
+@@ -20,0 +21,11 @@
++
++/* Changed for cabin-ports on 2026-12-17 to detect and link Apple's HVF library. */
++#if defined(__APPLE__) && defined(__clang__)
++#include <TargetConditionals.h>
++#if (TARGET_OS_OSX || TARGET_OS_IOS) && __has_include(<hvf/Scaler.h>) && \
++    __has_include(<../lib/libhvf.tbd>)
++#define FT_CONFIG_OPTION_HVF
++#define HVF_RUNTIME_AVAILABLE 1
++__asm__(".linker_option \"-lhvf\"");
++#endif
++#endif

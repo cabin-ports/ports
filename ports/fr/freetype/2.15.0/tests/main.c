@@ -2,6 +2,11 @@
 #include FT_FREETYPE_H
 #include FT_BZIP2_H
 #include FT_GZIP_H
+#include FT_MODULE_H
+
+#if defined(__APPLE__) && defined(__clang__)
+#include <TargetConditionals.h>
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -172,6 +177,32 @@ int main(void) {
   if (FT_Init_FreeType(&library)) return fail("init");
   FT_Library_Version(library, &major, &minor, &patch);
   if (major != 2 || minor != 15 || patch != 0) return fail("version");
+
+#if defined(__APPLE__) && defined(__clang__)
+#if (TARGET_OS_OSX || TARGET_OS_IOS) && __has_include(<hvf/Scaler.h>) && \
+    __has_include(<../lib/libhvf.tbd>)
+  if (__builtin_available(macOS 15.4, iOS 18.4, *)) {
+    /* Hand-built SFNT directory with a head and an hvgl table. Index -1
+       asks the driver to identify the format without rendering a glyph. */
+    unsigned char sfnt[104] = {
+        0, 1, 0, 0, 0, 2, 0, 32, 0, 1, 0, 0,
+        'h', 'e', 'a', 'd', 0, 0, 0, 0, 0, 0, 0, 44, 0, 0, 0, 54,
+        'h', 'v', 'g', 'l', 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 4,
+        0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x5f, 0x0f, 0x3c, 0xf5};
+    FT_Open_Args args = {0};
+    args.flags = FT_OPEN_MEMORY | FT_OPEN_DRIVER;
+    args.memory_base = sfnt;
+    args.memory_size = sizeof sfnt;
+    args.driver = FT_Get_Module(library, "hvf");
+    if (!args.driver || FT_Open_Face(library, &args, -1, &face))
+      return fail("identify HVF");
+    FT_Done_Face(face);
+    sfnt[28] = 'x';
+    if (!FT_Open_Face(library, &args, -1, &face))
+      return fail("accepted SFNT without hvgl");
+  }
+#endif
+#endif
 
   /* WOFF2 decoding goes through brotli, the sbix PNG through libpng. */
   if (FT_New_Memory_Face(library, kWoff2, sizeof kWoff2, 0, &face))
