@@ -53,5 +53,5 @@ deps = [
 link-libs = ["shell32"]
 
 # Only the Windows console streams use CMake's init_priority probe.
-[target.'cfg(all(os = "windows", any(cxx = "gcc", cxx = "clang", cxx = "clang-cl")))'.profile]
+[target.'cfg(all(os = "windows", any(cxx = "gcc", cxx = "clang", cxx = "apple-clang", cxx = "clang-cl")))'.profile]
 defines = ["NOWIDE_HAS_INIT_PRIORITY"]
