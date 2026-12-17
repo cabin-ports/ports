@@ -75,6 +75,8 @@ include = [
 # Consumers supply the optional adapters' dependencies (yaml-cpp, libbson-1.0,
 # libmysqlclient, SQLite 2's <sqlite.h> or Qt Core with XPACK_SUPPORT_QT).
 # The BSON and MySQL headers also use strptime.
+# Avoid mysql::decode(result, field, scalar). A successful fetch of the
+# first row leaves the column index uninitialized.
 [target.xpack]
 type = "header-only"
 include-dirs = ["."]
