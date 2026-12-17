@@ -1,0 +1,79 @@
+--- /dev/null
++++ b/configured/igtlConfigure.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#if defined(IGTL_GNU_NO_VECTORIZE) && defined(__GNUC__) && !defined(__clang__)
++#pragma GCC optimize("no-tree-vectorize")
++#endif
++
++#define OpenIGTLink_PROTOCOL_VERSION_1 1
++#define OpenIGTLink_PROTOCOL_VERSION_2 2
++#define OpenIGTLink_PROTOCOL_VERSION_3 3
++#define OpenIGTLink_PROTOCOL_VERSION 3
++#define OpenIGTLink_HEADER_VERSION 2
++
++#ifdef _WIN32
++#define OpenIGTLink_PLATFORM_WIN32
++#define OpenIGTLink_USE_WIN32_THREADS
++#ifndef WIN32
++#define WIN32
++#endif
++#define IGTLCommon_EXPORTS
++#else
++#define OpenIGTLink_USE_PTHREADS
++#define OpenIGTLink_HAVE_GETSOCKNAME_WITH_SOCKLEN_T
++#if defined(__APPLE__)
++#define OpenIGTLink_PLATFORM_MACOSX
++#elif defined(__linux__)
++#define OpenIGTLink_PLATFORM_LINUX
++#elif defined(__sun)
++#define OpenIGTLink_PLATFORM_SUNOS
++#endif
++#endif
++#define OpenIGTLink_HAVE_STRNLEN
+--- /dev/null
++++ b/configured/igtl_typeconfig.h
+@@ -0,0 +1,38 @@
++#pragma once
++#include "igtlConfigure.h"
++
++#define CMAKE_SIZEOF_CHAR
++#define CMAKE_SIZEOF_INT
++#define CMAKE_SIZEOF_SHORT
++#define CMAKE_SIZEOF_LONG
++#define CMAKE_SIZEOF_FLOAT
++#define CMAKE_SIZEOF_DOUBLE
++#define CMAKE_SIZEOF_LONG_LONG
++#define CMAKE_SIZEOF_INT64_T
++#define CMAKE_SIZEOF_VOID_P
++#ifdef _WIN32
++#define CMAKE_SIZEOF___INT64
++#endif
++
++#define IGTL_TYPE_USE_LONG_LONG 1
++#define IGTL_SIZEOF_CHAR 1
++#if defined(_MSC_VER) && !defined(__clang__)
++#define IGTL_SIZEOF_INT 4
++#define IGTL_SIZEOF_SHORT 2
++#define IGTL_SIZEOF_LONG 4
++#define IGTL_SIZEOF_FLOAT 4
++#define IGTL_SIZEOF_DOUBLE 8
++#define IGTL_SIZEOF_LONG_LONG 8
++typedef char igtl_check_msvc_sizes[
++    sizeof(int) == IGTL_SIZEOF_INT && sizeof(short) == IGTL_SIZEOF_SHORT &&
++    sizeof(long) == IGTL_SIZEOF_LONG && sizeof(float) == IGTL_SIZEOF_FLOAT &&
++    sizeof(double) == IGTL_SIZEOF_DOUBLE &&
++    sizeof(long long) == IGTL_SIZEOF_LONG_LONG ? 1 : -1];
++#else
++#define IGTL_SIZEOF_INT __SIZEOF_INT__
++#define IGTL_SIZEOF_SHORT __SIZEOF_SHORT__
++#define IGTL_SIZEOF_LONG __SIZEOF_LONG__
++#define IGTL_SIZEOF_FLOAT __SIZEOF_FLOAT__
++#define IGTL_SIZEOF_DOUBLE __SIZEOF_DOUBLE__
++#define IGTL_SIZEOF_LONG_LONG __SIZEOF_LONG_LONG__
++#endif
+--- /dev/null
++++ b/configured/igtlTypeConfig.h
+@@ -0,0 +1,1 @@
++#include "igtl_typeconfig.h"
