@@ -77,6 +77,9 @@ int main(void) {
     CHECK(nn_socket(AF_SP, 12345) == -1 && nn_errno() == EINVAL);
     s = open_socket(NN_PAIR);
     CHECK(nn_bind(s, "nosuch://x") == -1 && nn_errno() == EPROTONOSUPPORT);
+    /* IPC rejects empty addresses before opening a socket or named pipe. */
+    CHECK(nn_bind(s, "ipc://") == -1 && nn_errno() == EINVAL);
+    CHECK(nn_connect(s, "unix://") == -1 && nn_errno() == EINVAL);
     CHECK(nn_close(s) == 0);
     CHECK(strcmp(nn_strerror(ETERM), "Nanomsg library was terminated") == 0);
     CHECK(strcmp(nn_strerror(EFSM), "Operation cannot be performed in this state") == 0);

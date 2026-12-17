@@ -196,6 +196,8 @@ defines = [
 ]
 link-libs = ["pthread"]
 
+# CMake skips SO_REUSEADDR on legacy WSL when the kernel release
+# contains "Microsoft". This profile sets it on all Linux kernels.
 [target.'cfg(os = "linux")'.profile]
 defines = [
   "NN_HAVE_ACCEPT4=1",
@@ -212,6 +214,8 @@ link-libs = ["anl", "rt"]
 [target.'cfg(os = "macos")'.profile]
 defines = ["NN_HAVE_OSX", "NN_USE_KQUEUE", "NN_USE_PIPE"]
 
+# This profile requires an SDK with afunix.h because it selects the
+# native sockaddr_un in src/utils/win.h.
 [target.'cfg(os = "windows")'.profile]
 defines = [
   "_CRT_SECURE_NO_WARNINGS",
