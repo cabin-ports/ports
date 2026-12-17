@@ -3,7 +3,7 @@
 @@ -42,0 +43,7 @@
 +            /* Changed for cabin-ports on 2026-12-17 to detect target clones. */
 +            #if defined(__linux__) && defined(__GLIBC_PREREQ) && defined(__has_attribute) && \
-+                defined(__GNUC__) && __GNUC__ >= 6 && !defined(SPNG_ENABLE_TARGET_CLONES)
++                ((defined(__GNUC__) && __GNUC__ >= 6) || defined(__clang__)) && !defined(SPNG_ENABLE_TARGET_CLONES)
 +                #if __GLIBC_PREREQ(2, 12) && __has_attribute(target_clones) && __has_attribute(ifunc)
 +                    #define SPNG_ENABLE_TARGET_CLONES 1
 +                #endif
