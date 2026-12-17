@@ -15,7 +15,8 @@ c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
-# This release rejects grayscale and alpha PNGs and supports only
+# This release rejects grayscale PNGs and PNGs with an alpha channel.
+# It omits the palette when embedding indexed PNGs and supports only
 # a subset of UTF-8 text.
 [target.pdfgen]
 type = "library"

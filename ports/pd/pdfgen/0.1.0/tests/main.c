@@ -1,6 +1,7 @@
 #include <pdfgen.h>
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static int check_document(FILE *file) {
@@ -25,9 +26,19 @@ static int check_document(FILE *file) {
 }
 
 int main(void) {
-    FILE *file = tmpfile();
+    /* MSVC's tmpfile() can require write access to the drive root. */
+    const char *dir = getenv("CABIN_PROFILE_DIR");
+    if (!dir || !*dir)
+        return 1;
+    char path[4096];
+    int n = snprintf(path, sizeof path, "%s/port-probe-pdfgen-c.tmp", dir);
+    if (n < 0 || (size_t)n >= sizeof path)
+        return 1;
+    FILE *file = fopen(path, "w+bx");
     if (!file)
         return 1;
     int ok = check_document(file);
-    return fclose(file) != 0 || !ok;
+    int closed = fclose(file);
+    int removed = remove(path);
+    return !ok || closed != 0 || removed != 0;
 }
