@@ -5,7 +5,9 @@
 #include <extras/nodes/ma_reverb_node/ma_reverb_node.h>
 #include <extras/nodes/ma_vocoder_node/ma_vocoder_node.h>
 
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 
 namespace {
@@ -63,6 +65,91 @@ void test_channel_converter()
     ma_channel_converter_uninit(&converter, NULL);
 }
 
+void require_success(ma_result result)
+{
+    if (result != MA_SUCCESS) {
+        std::fprintf(stderr, "node graph: %s\n", ma_result_description(result));
+        std::exit(1);
+    }
+}
+
+void test_effects()
+{
+    const int frames = 4096;
+    static float input[3 * frames];
+    static float leading[frames + 2] = {0, 0.1f, 0.5f, -0.5f};
+    static float output[3 * frames];
+    // An impulse, a square-wave carrier and a modulator silent for half the test.
+    input[0] = 1;
+    for (int i = 0; i < frames; ++i) {
+        input[3 * i + 1] = (i / 32) % 2 ? 0.5f : -0.5f;
+        if (i >= frames / 2) input[3 * i + 2] = (i / 48) % 2 ? 0.5f : -0.5f;
+    }
+
+    ma_node_graph graph;
+    ma_node_graph_config config = ma_node_graph_config_init(3);
+    require_success(ma_node_graph_init(&config, NULL, &graph));
+    ma_audio_buffer_ref audio, mono;
+    require_success(ma_audio_buffer_ref_init(ma_format_f32, 3, input, frames, &audio));
+    require_success(ma_audio_buffer_ref_init(ma_format_f32, 1, leading, frames + 2, &mono));
+    ma_data_source_node signal, padded;
+    ma_data_source_node_config data = ma_data_source_node_config_init(&audio);
+    require_success(ma_data_source_node_init(&graph, &data, NULL, &signal));
+    data = ma_data_source_node_config_init(&mono);
+    require_success(ma_data_source_node_init(&graph, &data, NULL, &padded));
+
+    ma_channel_separator_node separator;
+    ma_channel_combiner_node combiner;
+    ma_ltrim_node trim;
+    static ma_reverb_node reverb;
+    static ma_vocoder_node vocoder;
+    ma_channel_separator_node_config split = ma_channel_separator_node_config_init(3);
+    ma_channel_combiner_node_config join = ma_channel_combiner_node_config_init(3);
+    ma_ltrim_node_config threshold = ma_ltrim_node_config_init(1, 0.25f);
+    ma_reverb_node_config room = ma_reverb_node_config_init(1, 44100);
+    ma_vocoder_node_config voice = ma_vocoder_node_config_init(1, 44100);
+    require_success(ma_channel_separator_node_init(&graph, &split, NULL, &separator));
+    require_success(ma_channel_combiner_node_init(&graph, &join, NULL, &combiner));
+    require_success(ma_ltrim_node_init(&graph, &threshold, NULL, &trim));
+    require_success(ma_reverb_node_init(&graph, &room, NULL, &reverb));
+    require_success(ma_vocoder_node_init(&graph, &voice, NULL, &vocoder));
+
+    require_success(ma_node_attach_output_bus(&signal, 0, &separator, 0));
+    require_success(ma_node_attach_output_bus(&separator, 0, &reverb, 0));
+    require_success(ma_node_attach_output_bus(&separator, 1, &vocoder, 0));
+    require_success(ma_node_attach_output_bus(&separator, 2, &vocoder, 1));
+    require_success(ma_node_attach_output_bus(&padded, 0, &trim, 0));
+    require_success(ma_node_attach_output_bus(&reverb, 0, &combiner, 0));
+    require_success(ma_node_attach_output_bus(&vocoder, 0, &combiner, 1));
+    require_success(ma_node_attach_output_bus(&trim, 0, &combiner, 2));
+    require_success(ma_node_attach_output_bus(&combiner, 0, ma_node_graph_get_endpoint(&graph), 0));
+
+    ma_uint64 read = 0;
+    require_success(ma_node_graph_read_pcm_frames(&graph, output, frames, &read));
+    check(read == frames, "render all three effects");
+    check(output[2] == 0.5f && output[5] == -0.5f, "trim the two quiet mono frames");
+    // At 44.1 kHz the wet impulse first returns after 1000 frames.
+    // Sum absolute samples so opposite phases cannot cancel each other.
+    double early = 0, tail = 0, quiet = 0, voiced = 0;
+    for (int i = 0; i < frames; ++i) {
+        (i < 1000 ? early : tail) += std::fabs(output[3 * i]);
+        (i < frames / 2 ? quiet : voiced) += std::fabs(output[3 * i + 1]);
+    }
+    check(early < 1e-6 && tail > 1 && tail < 100, "delayed reverb tail");
+    check(quiet < 1e-6 && voiced > 1 && voiced < 100, "vocoder follows the modulator");
+
+    ma_channel_combiner_node_uninit(&combiner, NULL);
+    ma_vocoder_node_uninit(&vocoder, NULL);
+    ma_reverb_node_uninit(&reverb, NULL);
+    ma_ltrim_node_uninit(&trim, NULL);
+    ma_channel_separator_node_uninit(&separator, NULL);
+    ma_data_source_node_uninit(&padded, NULL);
+    ma_data_source_node_uninit(&signal, NULL);
+    ma_audio_buffer_ref_uninit(&mono);
+    ma_audio_buffer_ref_uninit(&audio);
+    ma_node_graph_uninit(&graph, NULL);
+}
+
 } // namespace
 
 int main()
@@ -74,6 +161,7 @@ int main()
     test_channel_converter();
     check(ma_reverb_node_config_init(2, 48000).sampleRate == 48000, "reverb sample rate");
     check(ma_vocoder_node_config_init(1, 44100).channels == 1, "mono vocoder");
+    test_effects();
     if (failures != 0) {
         std::fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

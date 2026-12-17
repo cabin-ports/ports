@@ -54,7 +54,8 @@ sources = [
   "extras/nodes/ma_reverb_node/ma_reverb_node.c",
   "extras/nodes/ma_vocoder_node/ma_vocoder_node.c",
 ]
-# Include nodes as <extras/nodes/ma_ltrim_node/ma_ltrim_node.h>, for example.
+# Use the source layout, e.g. <extras/nodes/ma_ltrim_node/ma_ltrim_node.h>.
+# Like <miniaudio.h>, these paths omit CMake's installed miniaudio/ prefix.
 # Adding the per-node include paths from the CMake build tree would flatten
 # the installed headers and break their ../../../miniaudio.h includes.
 include-dirs = ["."]
