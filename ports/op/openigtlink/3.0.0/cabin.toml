@@ -1,0 +1,122 @@
+[package.upstream]
+url = "https://github.com/openigtlink/OpenIGTLink/archive/refs/tags/v3.0.tar.gz"
+checksum = "sha256:8eaf7b9895172152c1e1014e5d06a2a1c7588c00a03c0623be570a87a3a74b9e"
+format = "tar.gz"
+strip-prefix = "OpenIGTLink-3.0"
+# Patch 0001 supplies CMake's three configuration headers with protocols
+# 2 and 3 enabled (header version 2). The two type headers share the
+# compiler's target sizes, checked against sizeof on MSVC. The socket
+# and string probes assume socklen_t off Windows and strnlen throughout.
+patches = ["patches/0001-configure-openigtlink.patch"]
+
+[package]
+name = "cabin-ports/openigtlink"
+# CMakeLists.txt gives the v3.0 tag its patch version.
+version = "3.0.0"
+# igtlMacro.h cites a verbatim Boost macro and its original documentation. Separate terms remain unresolved.
+license = "BSD-3-Clause"
+include = ["LICENSE.txt", "Source", "configured", "patches"]
+# Upstream specifies no standard. C11 and C++14 are Cabin's MSVC floors.
+# Both public type headers use long long (measured with GCC -pedantic-errors).
+# Clang 21 with -pedantic-errors also rejects igtl_util.h's non-prototype
+# declaration of igtl_is_little_endian before C23.
+c-standard = "c11"
+cxx-standard = "c++14"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+# Upstream declares igtl::QueryMessage::GetDataType() without a definition, so calls fail to link.
+# The one installed library includes the C API. CMake builds a second
+# archive of a subset of igtlutil but neither exports nor installs it.
+# Cabin requests PIC when linking into a shared library. Standalone
+# static archives may lack CMake's default GNU -fPIC.
+[target.OpenIGTLink]
+type = "library"
+sources = [
+  "Source/igtlBindMessage.cxx",
+  "Source/igtlCapabilityMessage.cxx",
+  "Source/igtlClientSocket.cxx",
+  "Source/igtlColorTableMessage.cxx",
+  "Source/igtlCommandMessage.cxx",
+  "Source/igtlConditionVariable.cxx",
+  "Source/igtlFastMutexLock.cxx",
+  "Source/igtlImageMessage.cxx",
+  "Source/igtlImageMessage2.cxx",
+  "Source/igtlImageMetaMessage.cxx",
+  "Source/igtlLabelMetaMessage.cxx",
+  "Source/igtlLightObject.cxx",
+  "Source/igtlMath.cxx",
+  "Source/igtlMessageBase.cxx",
+  "Source/igtlMessageFactory.cxx",
+  "Source/igtlMultiThreader.cxx",
+  "Source/igtlMutexLock.cxx",
+  "Source/igtlNDArrayMessage.cxx",
+  "Source/igtlOSUtil.cxx",
+  "Source/igtlObject.cxx",
+  "Source/igtlObjectFactoryBase.cxx",
+  "Source/igtlPointMessage.cxx",
+  "Source/igtlPolyDataMessage.cxx",
+  "Source/igtlPositionMessage.cxx",
+  "Source/igtlQuaternionTrackingDataMessage.cxx",
+  "Source/igtlQueryMessage.cxx",
+  "Source/igtlSensorMessage.cxx",
+  "Source/igtlServerSocket.cxx",
+  "Source/igtlSessionManager.cxx",
+  "Source/igtlSimpleFastMutexLock.cxx",
+  "Source/igtlSocket.cxx",
+  "Source/igtlStatusMessage.cxx",
+  "Source/igtlStringMessage.cxx",
+  "Source/igtlTimeStamp.cxx",
+  "Source/igtlTrackingDataMessage.cxx",
+  "Source/igtlTrajectoryMessage.cxx",
+  "Source/igtlTransformMessage.cxx",
+  "Source/igtlUnit.cxx",
+  "Source/igtlutil/igtl_bind.c",
+  "Source/igtlutil/igtl_capability.c",
+  "Source/igtlutil/igtl_colortable.c",
+  "Source/igtlutil/igtl_command.c",
+  "Source/igtlutil/igtl_header.c",
+  "Source/igtlutil/igtl_image.c",
+  "Source/igtlutil/igtl_imgmeta.c",
+  "Source/igtlutil/igtl_lbmeta.c",
+  "Source/igtlutil/igtl_ndarray.c",
+  "Source/igtlutil/igtl_point.c",
+  "Source/igtlutil/igtl_polydata.c",
+  "Source/igtlutil/igtl_position.c",
+  "Source/igtlutil/igtl_qtdata.c",
+  "Source/igtlutil/igtl_qtrans.c",
+  "Source/igtlutil/igtl_query.c",
+  "Source/igtlutil/igtl_sensor.c",
+  "Source/igtlutil/igtl_status.c",
+  "Source/igtlutil/igtl_string.c",
+  "Source/igtlutil/igtl_tdata.c",
+  "Source/igtlutil/igtl_trajectory.c",
+  "Source/igtlutil/igtl_transform.c",
+  "Source/igtlutil/igtl_unit.c",
+  "Source/igtlutil/igtl_util.c",
+]
+include-dirs = ["configured", "Source", "Source/igtlutil"]
+links = "OpenIGTLink"
+
+# CMake disables GCC tree vectorization to prevent a release-build crash
+# in igtl_image_convert_byte_order. Registry builds drop raw flags, so
+# 0001 applies the pragma privately to GCC sources. A Clang C compiler
+# paired with GNU C++ keeps Clang's vectorization settings.
+[target.'cfg(cxx = "gcc")'.profile]
+defines = ["IGTL_GNU_NO_VECTORIZE"]
+
+[target.'cfg(family = "windows")'.profile]
+link-libs = ["ws2_32", "wsock32"]
+
+[target.'cfg(family = "unix")'.profile]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(any(os = "solaris", os = "illumos"))'.profile]
+link-libs = ["rt", "nsl", "socket"]
+
+[target.'cfg(os = "nto")'.profile]
+link-libs = ["c", "socket"]
