@@ -1,0 +1,33 @@
+[package.upstream]
+url = "https://github.com/oatpp/oatpp-consul/archive/refs/tags/1.3.0-latest.tar.gz"
+checksum = "sha256:327998def82144cd1dcf74de94b777f2594358db084b6ba906506652b8db74bc"
+format = "tar.gz"
+strip-prefix = "oatpp-consul-1.3.0-latest"
+
+# Avoid Client::Error::getHttpErrorCode() in 1.3.0. The constructor leaves
+# the HTTP status field uninitialized.
+[package]
+name = "cabin-ports/oatpp-consul"
+# The 1.3.0-latest tag declares 1.3.0 in CMakeLists.txt.
+version = "1.3.0"
+license = "Apache-2.0"
+include = ["LICENSE", "src/oatpp-consul"]
+
+[dependencies]
+# The oatpp 1.3.1 tag reports the 1.3.0 CMake version this module requires.
+"cabin-ports/oatpp" = "=1.3.1"
+
+# Only upstream's default static build (BUILD_SHARED_LIBS=OFF) is packaged.
+[target.oatpp-consul]
+type = "library"
+sources = ["src/oatpp-consul/Client.cpp"]
+include-dirs = ["src"]
+# src/CMakeLists.txt requires C++11. Cabin's oldest MSVC mode is C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "oatpp-consul"
+# cmake/module-utils.cmake links both libraries. Public headers use only oatpp.
+deps = [
+  { name = "cabin-ports/oatpp:oatpp", public = true },
+  "cabin-ports/oatpp:oatpp-test",
+]
