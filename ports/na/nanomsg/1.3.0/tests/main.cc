@@ -1,6 +1,16 @@
 #include <nanomsg/nn.h>
+#include <nanomsg/inproc.h>
+#include <nanomsg/ipc.h>
+#include <nanomsg/unix.h>
+#include <nanomsg/winpipe.h>
+#include <nanomsg/tcp.h>
+#include <nanomsg/ws.h>
 #include <nanomsg/pair.h>
+#include <nanomsg/pubsub.h>
 #include <nanomsg/reqrep.h>
+#include <nanomsg/pipeline.h>
+#include <nanomsg/survey.h>
+#include <nanomsg/bus.h>
 
 #include <cstdio>
 #include <cstring>
@@ -35,6 +45,12 @@ static std::string receive(int s) {
 }
 
 int main() {
+#ifdef _WIN32
+  CHECK(NN_IPC == NN_WINPIPE);
+#else
+  CHECK(NN_IPC == NN_UNIX);
+#endif
+
   // PAIR over inproc, both directions.
   {
     int a = open_socket(NN_PAIR);
