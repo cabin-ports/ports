@@ -13,6 +13,7 @@ patches = ["patches/0001-configure-openigtlink.patch"]
 name = "cabin-ports/openigtlink"
 # CMakeLists.txt gives the v3.0 tag its patch version.
 version = "3.0.0"
+# igtlMacro.h cites a verbatim Boost macro and its original documentation. Separate terms remain unresolved.
 license = "BSD-3-Clause"
 include = ["LICENSE.txt", "Source", "configured", "patches"]
 # Upstream specifies no standard. C11 and C++14 are Cabin's MSVC floors.
