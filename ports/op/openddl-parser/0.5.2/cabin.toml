@@ -1,0 +1,33 @@
+[package.upstream]
+url = "https://github.com/kimkulling/openddl-parser/archive/refs/tags/v0.5.2.tar.gz"
+checksum = "sha256:8058caacdc989a010c2ad3ab62df99f9f3034b4981649c5fb832efa6fbf10c36"
+format = "tar.gz"
+strip-prefix = "openddl-parser-0.5.2"
+
+[package]
+name = "cabin-ports/openddl-parser"
+# At tag v0.5.2, CMake and OpenDDLParser::getVersion() still report 0.4.0.
+version = "0.5.2"
+license = "MIT"
+# Upstream installs TPoolAllocator.h but leaves CPPCORE_NONE_COPYING
+# undefined, so that header fails to compile on its own.
+include = ["CREDITS", "LICENSE", "code", "include"]
+
+[target.openddlparser]
+type = "library"
+sources = [
+  "code/OpenDDLCommon.cpp",
+  "code/OpenDDLExport.cpp",
+  "code/OpenDDLParser.cpp",
+  "code/OpenDDLStream.cpp",
+  "code/DDLNode.cpp",
+  "code/Value.cpp",
+]
+include-dirs = ["include"]
+# CMake requires C++11. C++14 is Cabin's lowest build standard on MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+# OpenDDLCommon.h uses this spelling to suppress DLL imports on Windows.
+defines = ["OPENDDL_STATIC_LIBARY"]
+interface-defines = ["OPENDDL_STATIC_LIBARY"]
+links = "openddlparser"
