@@ -26,6 +26,9 @@ include = ["AUTHORS", "COPYING", "README.md", "include", "patches", "src"]
 # CMake's default shared library leaves both POSIX APIs and statistics off.
 # It builds KOI8-R but omits src/koi8.c, so the header's
 # ONIG_ENCODING_KOI8 does not link. Cabin uses an unversioned library name.
+# oniggnu.h still declares re_recompile_pattern, which upstream removed.
+# The MSVC DLL does not export onig_null_warn (ONIG_NULL_WARN) or
+# onig_new_without_alloc.
 [target.onig]
 type = "shared-library"
 links = "onig"
