@@ -5,7 +5,26 @@
 #include <cstdio>
 #include <cstring>
 
+#if defined(__linux__) && !defined(__ANDROID__)
+#include <fcntl.h>
+#include <unistd.h>
+#ifdef O_CLOEXEC
+static bool check_cloexec(const char* mode, bool expected) {
+    // In this single-threaded process the next open reuses the lowest free fd.
+    int fd = open("/dev/null", O_RDONLY);
+    if (fd < 0 || close(fd) != 0) return false;
+    gzFile file = gzopen("/dev/null", mode);
+    if (!file) return false;
+    int flags = fcntl(fd, F_GETFD);
+    return gzclose(file) == Z_OK && flags >= 0 && ((flags & FD_CLOEXEC) != 0) == expected;
+}
+#endif
+#endif
+
 int main() {
+#if defined(__linux__) && !defined(__ANDROID__) && defined(O_CLOEXEC)
+    if (!check_cloexec("r", false) || !check_cloexec("re", true)) return 1;
+#endif
     if (std::strcmp(zlibVersion(), ZLIB_VERSION) != 0) {
         std::fprintf(stderr, "header %s, library %s\n", ZLIB_VERSION, zlibVersion());
         return 1;
