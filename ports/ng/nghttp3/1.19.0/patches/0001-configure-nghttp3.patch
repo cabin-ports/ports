@@ -1,0 +1,20 @@
+--- /dev/null
++++ b/lib/config.h
+@@ -0,0 +1,4 @@
++#undef NDEBUG
++#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#  define WORDS_BIGENDIAN 1
++#endif
+--- a/lib/includes/nghttp3/version.h
++++ b/lib/includes/nghttp3/version.h
+@@ -34 +34 @@
+-#define NGHTTP3_VERSION "@PACKAGE_VERSION@"
++#define NGHTTP3_VERSION "1.19.0"
+@@ -44 +44 @@
+-#define NGHTTP3_VERSION_NUM @PACKAGE_VERSION_NUM@
++#define NGHTTP3_VERSION_NUM 0x011300
+--- a/lib/nghttp3_http.c
++++ b/lib/nghttp3_http.c
+@@ -40 +40 @@
+-#include "sfparse/sfparse.h"
++#include <sfparse.h>
