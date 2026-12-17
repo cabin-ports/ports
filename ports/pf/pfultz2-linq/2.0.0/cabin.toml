@@ -31,6 +31,8 @@ type = "header-only"
 include-dirs = ["."]
 # Measured with Apple Clang and libc++. C++20 removes std::result_of,
 # used in detail/result_of.h and select_many.h.
+# With Boost 1.92.0, the README's LINQ(...) where and select examples fail
+# to preprocess on Apple Clang in C++11 through C++17. The pipe extensions work.
 # Upstream documents partial MSVC support in README.md under Requirements.
 interface-cxx-standard = { min = "c++11", max = "c++17" }
 deps = [
