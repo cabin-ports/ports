@@ -6,10 +6,17 @@
 #include <sstream>
 #include <string>
 
+#ifdef __ANDROID__
+#include <spdlog/sinks/android_sink.h>
+#endif
+
 int main() {
   std::ostringstream out;
   auto sink = std::make_shared<spdlog::sinks::ostream_sink_mt>(out);
   spdlog::logger logger("test", sink);
+#ifdef __ANDROID__
+  logger.sinks().push_back(std::make_shared<spdlog::sinks::android_sink_mt>());
+#endif
   // An explicit end of line: spdlog's default is "\r\n" on Windows.
   logger.set_formatter(std::unique_ptr<spdlog::formatter>(
       new spdlog::pattern_formatter("[%l] %n: %v", spdlog::pattern_time_type::local, "\n")));
