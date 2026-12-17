@@ -1,0 +1,17 @@
+[package.upstream]
+url = "https://github.com/nevergiveupcpp/obfuscxx/archive/refs/tags/v1.3.7.tar.gz"
+checksum = "sha256:8089a5ef041cd7a15aacca24ee7288bd2125227030fef1143e3b953cd75238af"
+format = "tar.gz"
+strip-prefix = "obfuscxx-1.3.7"
+
+[package]
+name = "cabin-ports/obfuscxx"
+version = "1.3.7"
+license = "Apache-2.0"
+include = ["LICENSE", "include"]
+
+# README.md requires C++20 and SIMD support (SSE2 or AVX2 on x86, NEON on ARM64).
+[target.obfuscxx]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
