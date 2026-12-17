@@ -17,6 +17,10 @@ include = ["LICENSE", "src", "patches"]
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
 
+# Upstream 1.2.0 declares DataStream::operator<<(bool) and operator>>(bool&)
+# in both libraries and ElectromagneticEmissionSystemData::getEmissionsPadding2
+# and setEmissionsPadding2 in OpenDIS7 without definitions. Calls fail to link.
+
 # Both libraries build by default. Choose one target for DIS::EntityID and
 # other classes with the same name but incompatible layouts.
 [features]
