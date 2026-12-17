@@ -195,6 +195,8 @@ defines = [
   "NN_HAVE_POLL=1",
   "NN_HAVE_UNIX_SOCKETS=1",
 ]
+
+[target.'cfg(all(family = "unix", not(os = "linux")))'.profile]
 link-libs = ["pthread"]
 
 # CMake skips SO_REUSEADDR on legacy WSL when the kernel release
@@ -208,7 +210,8 @@ defines = [
   "NN_USE_EPOLL",
   "NN_USE_EVENTFD",
 ]
-link-libs = ["anl", "rt"]
+# Static libanl can depend on libpthread, so keep pthread last.
+link-libs = ["anl", "rt", "pthread"]
 
 # pipe2, which macOS 27 adds, is left to efd_pipe.inc's pipe and fcntl
 # path (:54-66), so the library builds with older SDKs.
