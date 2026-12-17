@@ -1,0 +1,43 @@
+[package.upstream]
+url = "https://github.com/hoshimoe/NekoSystem/archive/refs/tags/v1.0.3.tar.gz"
+checksum = "sha256:401bfa068e7d1da490a4467d733c774ae1da2672ebf92e2cf7528c66c7ed0f93"
+format = "tar.gz"
+strip-prefix = "NekoSystem-1.0.3"
+
+[package]
+name = "cabin-ports/neko-system"
+version = "1.0.3"
+license = "MIT OR Apache-2.0"
+include = ["LICENSE", "include", "src"]
+
+[dependencies]
+"cabin-ports/neko-function" = "=1.0.12"
+"cabin-ports/neko-schema" = "=1.1.6"
+
+# CMakeLists.txt builds NekoSystem as a C++20 static library. It installs
+# neko.system.cppm even with the separate NekoSystem_module target off by
+# default. That target is unavailable here because the dependency ports
+# lack the neko.schema and neko.function modules it imports.
+[target.NekoSystem]
+type = "library"
+links = "NekoSystem"
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+include-dirs = ["include"]
+deps = [
+  { name = "cabin-ports/neko-schema", public = true },
+  { name = "cabin-ports/neko-function", public = true },
+]
+
+[target.'cfg(family = "windows")'.sources]
+NekoSystem = ["src/neko/system/memoryinfo_windows.cpp", "src/neko/system/platform_windows.cpp"]
+
+[target.'cfg(family = "unix")'.sources]
+NekoSystem = ["src/neko/system/platform_unix.cpp"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.sources]
+NekoSystem = ["src/neko/system/memoryinfo_macos.cpp"]
+
+# Upstream requires <sys/sysinfo.h> on every non-Apple Unix.
+[target.'cfg(all(family = "unix", not(any(os = "macos", os = "ios"))))'.sources]
+NekoSystem = ["src/neko/system/memoryinfo_linux.cpp"]
