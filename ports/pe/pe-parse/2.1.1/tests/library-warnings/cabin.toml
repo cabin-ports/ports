@@ -1,0 +1,12 @@
+[package]
+name = "library-warnings"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/pe-parse" = { version = "=2.1.1", default-features = false, features = ["library-warnings"] }
+
+[target.library-warnings]
+type = "test"
+sources = ["main.cc"]
+deps = ["cabin-ports/pe-parse"]

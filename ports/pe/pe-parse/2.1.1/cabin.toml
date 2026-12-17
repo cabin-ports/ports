@@ -1,0 +1,55 @@
+[package.upstream]
+url = "https://github.com/trailofbits/pe-parse/archive/refs/tags/v2.1.1.tar.gz"
+checksum = "sha256:74c4012274e6e15128a8cf4453f63bb11155bcc14ad56ca7594a259ae8ae0202"
+format = "tar.gz"
+strip-prefix = "pe-parse-2.1.1"
+# Replace CMake's MSVC auto-export with DLL annotations on the public functions.
+# Select the Unicode source by _MSC_VER like UCharString in to_string.h.
+# Cabin's source conditions can also report env = "msvc" for native MinGW.
+patches = ["patches/0001-msvc.patch"]
+
+[package]
+name = "cabin-ports/pe-parse"
+version = "2.1.1"
+# dump-pe bundles the BSD-3-Clause header vendor/argh.h.
+license = "MIT AND BSD-3-Clause"
+include = [
+  "LICENSE",
+  "dump-pe/main.cpp",
+  "dump-pe/vendor/argh.h",
+  "pe-parser-library/include",
+  "pe-parser-library/src",
+  "patches",
+]
+# cmake/compilation_flags.cmake requires C++17. The headers need C++11 (measured).
+cxx-standard = "c++17"
+interface-cxx-standard = "c++11"
+
+[features]
+default = ["tools"]
+tools = []
+library-warnings = []
+
+[target.'cfg(feature = "library-warnings")'.profile]
+defines = ["PEPARSE_LIBRARY_WARNINGS=1"]
+
+# On MSVC, upstream's from_utf16 reserves storage without resizing the
+# result, so nonempty UTF-16 input is not reliably converted.
+[target.pe-parse]
+type = "shared-library"
+links = "pe-parse"
+defines = ["PEPARSE_EXPORTS"]
+include-dirs = ["pe-parser-library/include"]
+sources = [
+  "pe-parser-library/src/buffer.cpp",
+  "pe-parser-library/src/parse.cpp",
+  "pe-parser-library/src/unicode_codecvt.cpp",
+  "pe-parser-library/src/unicode_winapi.cpp",
+]
+
+[target.dump-pe]
+type = "executable"
+required-features = ["tools"]
+sources = ["dump-pe/main.cpp"]
+defines = ['PEPARSE_VERSION="2.1.1"']
+deps = ["pe-parse"]
