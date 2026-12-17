@@ -54,6 +54,7 @@ version = "0.3.0"
 # The private xxhash.h is BSD-2-Clause, shared/detail/pdqsort-inl.h is
 # Zlib and common/assertion.h credits its fallback static assertion to
 # code under the GNU All-Permissive License.
+# 13 experimental/trace files say "Confidential and proprietary". The conflict with LICENSE is unresolved.
 license = "BSD-3-Clause AND BSD-2-Clause AND Zlib AND FSFAP"
 include = ["LICENSE", "cpp/include", "cpp/src", "include", "patches", "src"]
 
