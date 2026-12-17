@@ -20,6 +20,9 @@ include-dirs = ["src"]
 # C++ callers must wrap the headers in extern "C". Upstream declares
 # process_stats_collect and process_stats_print in i_platform.h but
 # supplies neither function in 1.1.0.
+# If any thread mutates a shared IArray, synchronize all access externally.
+# get and find unlock before reading the item. On POSIX, put writes under
+# a shared lock.
 [target.collection]
 type = "library"
 sources = ["src/array.c", "src/dictionary.c"]
