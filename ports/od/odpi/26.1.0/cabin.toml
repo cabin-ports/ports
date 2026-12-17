@@ -7,7 +7,8 @@ strip-prefix = "odpi-26.1.0"
 [package]
 name = "cabin-ports/odpi"
 version = "26.1.0"
-license = "UPL-1.0 OR Apache-2.0"
+# LICENSE.txt also offers any later version of the UPL.
+license = "UPL-1.0+ OR Apache-2.0"
 include = ["LICENSE.txt", "NOTICE.txt", "embed/dpi.c", "include", "src"]
 
 # Creating a context dynamically loads Oracle Client 19.1 or later. On Linux

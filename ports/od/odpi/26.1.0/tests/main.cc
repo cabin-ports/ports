@@ -1,15 +1,16 @@
 #include <dpi.h>
-#include <cstdint>
+#include <cstring>
 
 int main() {
-  dpiData data{};
-  dpiData_setInt64(&data, INT64_MAX);
-  if (dpiData_getIsNull(&data) || dpiData_getInt64(&data) != INT64_MAX) return 1;
+  dpiContext* context = nullptr;
+  dpiErrorInfo error{};
+  const char prefix[] = "DPI-1020:";
 
-  dpiData_setNull(&data);
-  if (!dpiData_getIsNull(&data)) return 2;
-
-  dpiData_setInt64(&data, 0);
-  if (dpiData_getIsNull(&data) || dpiData_getInt64(&data) != 0) return 3;
+  int status = dpiContext_createWithParams(DPI_MAJOR_VERSION,
+                                           DPI_MINOR_VERSION + 1, nullptr,
+                                           &context, &error);
+  if (status != DPI_FAILURE) return 1;
+  if (!error.message || error.messageLength < sizeof(prefix) - 1) return 2;
+  if (std::memcmp(error.message, prefix, sizeof(prefix) - 1) != 0) return 3;
   return 0;
 }
