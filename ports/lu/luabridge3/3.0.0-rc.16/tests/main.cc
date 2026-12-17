@@ -83,7 +83,8 @@ int main() {
   check(twice && *twice == 42, "call a Lua function");
 
   auto bad = luabridge::getGlobal(L, "twice").call<int>("x");
-  check(!bad, "a Lua error is returned");
+  check(!bad && bad.error() == luabridge::ErrorCode::LuaFunctionCallFailed,
+        "a Lua call error is returned");
 
   {
     // LuaRefs must be released before lua_close.
