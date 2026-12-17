@@ -55,7 +55,7 @@ static int damage_is_rejected(void) {
   return 1;
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) || (defined(__MINGW32__) && !defined(__clang__))
 static int parallel_blocks(void) {
   enum { BLOCK = 70000 };
   struct bz3_state *states[2];
@@ -96,7 +96,7 @@ int main(void) {
   ok = round_trip("incompressible", N, 0) && ok;
   ok = round_trip("tiny", 5, 0) && ok;
   ok = damage_is_rejected() && ok;
-#ifndef _WIN32
+#if !defined(_WIN32) || (defined(__MINGW32__) && !defined(__clang__))
   ok = parallel_blocks() && ok;
 #endif
   return ok ? 0 : 1;

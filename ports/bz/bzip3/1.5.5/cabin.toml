@@ -36,8 +36,9 @@ interface-c-standard = "c99"
 interface-cxx-standard = "c++98"
 links = "bzip3"
 
-# CMakeLists.txt:13-18 enables pthread on every platform but MSVC; it
-# provides bz3_encode_blocks and bz3_decode_blocks.
-[target.'cfg(family = "unix")'.profile]
+# CMakeLists.txt:14-19 enables the parallel block API on MinGW too.
+# Without --target, Cabin reports the MSVC environment even for GCC,
+# so match GCC directly. Clang needs an explicit MinGW target here.
+[target.'cfg(any(family = "unix", all(os = "windows", any(cc = "gcc", env = "gnu"))))'.profile]
 defines = ["PTHREAD"]
 link-libs = ["pthread"]
