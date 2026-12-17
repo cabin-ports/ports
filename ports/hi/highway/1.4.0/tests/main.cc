@@ -22,6 +22,13 @@
 #include "hwy/stats.h"
 #include "hwy/targets.h"
 
+#if !HWY_ARCH_WASM
+#include <atomic>
+#include <thread>
+
+#include "hwy/contrib/thread_pool/thread_pool.h"
+#endif
+
 #if HWY_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -228,6 +235,22 @@ static void CheckStats() {
   CHECK(!first.ToString().empty());
 }
 
+#if !HWY_ARCH_WASM
+static void CheckThreadPool() {
+  const size_t workers = hwy::ThreadPool::MaxThreads() ? 2 : 1;
+  hwy::ThreadPool pool(workers - 1);
+  CHECK(pool.NumWorkers() == workers);
+  const auto caller = std::this_thread::get_id();
+  std::atomic<unsigned> ran(0);
+  pool.Run(0, workers, [&](uint64_t task, size_t worker) {
+    if (task < workers && task == worker &&
+        (worker == 0) == (std::this_thread::get_id() == caller))
+      ran.fetch_or(1u << worker);
+  });
+  CHECK(ran.load() == (1u << workers) - 1);
+}
+#endif
+
 int main() {
   CheckStaticTarget();
   probe::HWY_NAMESPACE::CheckAlgorithms();
@@ -235,6 +258,7 @@ int main() {
   CheckImage();
   CheckStats();
 #if !HWY_ARCH_WASM
+  CheckThreadPool();
   const size_t total = hwy::TotalLogicalProcessors();
   CHECK(total > 0 && total <= hwy::kMaxLogicalProcessors);
 #if HWY_OS_WIN
