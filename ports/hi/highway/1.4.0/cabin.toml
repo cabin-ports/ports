@@ -106,6 +106,9 @@ include = [
 # and the dynamically dispatched sort and selection do nothing.
 # K32V32 requires little endian: the sorter takes the high 32 bits
 # as the key, which on big-endian hosts reads the value instead.
+# The heap fallback (including scalar and non-debug MSVC builds)
+# assumes nonempty input and 0 < k < n for partial sorts. Skip empty
+# ranges and use VQSort for the full range (vqsort-inl.h:161-236).
 [target.hwy]
 type = "library"
 sources = [
