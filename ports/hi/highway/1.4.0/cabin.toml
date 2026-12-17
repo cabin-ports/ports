@@ -54,6 +54,8 @@ include = [
   "hwy/contrib/algo/transform-inl.h",
   "hwy/contrib/bit_pack/bit_pack-inl.h",
   "hwy/contrib/dot/dot-inl.h",
+  "hwy/contrib/image/image.cc",
+  "hwy/contrib/image/image.h",
   "hwy/contrib/math/fast_math-inl.h",
   "hwy/contrib/math/math-inl.h",
   "hwy/contrib/random/random-inl.h",
@@ -96,12 +98,15 @@ include = [
 # CMakeLists.txt:251-304).  Runtime dispatch needs no per-file flags:
 # under GCC and Clang, hwy/ops/set_macros-inl.h gives each target's code
 # its own target attributes, and MSVC exposes every intrinsic without
-# one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter from
-# hwy_contrib (CMakeLists.txt:215-249) in the same static archive so a
-# dependency on highway still selects hwy unambiguously.  Do not link a
-# second copy of the sorter from hwy_contrib.  The standalone contrib
-# headers are included.  Image, thread pool, topology, MatVec, hwy_test,
-# tests and examples are not ported.
+# one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter and
+# image support from hwy_contrib (CMakeLists.txt:215-249) in the same
+# static archive so a dependency on highway still selects hwy unambiguously.
+# Do not link a second copy from hwy_contrib.  The standalone contrib
+# headers are included.  Thread pool, topology, MatVec, hwy_test, tests
+# and examples are not ported.
+# Image expects Highway allocation metadata even for external storage.
+# Image3's direct plane row accessors discard const and fail to compile.
+# Use Plane(c).MutableRow(y) or Plane(c).ConstRow(y) instead.
 # VectorXoshiro stores full vectors.  Use multiples of the active 64-bit
 # lane count for bulk requests and CachedXoshiro cache sizes.
 #
@@ -135,6 +140,7 @@ sources = [
   "hwy/profiler.cc",
   "hwy/targets.cc",
   "hwy/timer.cc",
+  "hwy/contrib/image/image.cc",
   "hwy/contrib/sort/vqsort_128a.cc",
   "hwy/contrib/sort/vqsort_128d.cc",
   "hwy/contrib/sort/vqsort_f16a.cc",

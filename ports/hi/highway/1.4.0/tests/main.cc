@@ -14,6 +14,7 @@
 #include "hwy/contrib/algo/find-inl.h"
 #include "hwy/contrib/algo/minmax-inl.h"
 #include "hwy/contrib/dot/dot-inl.h"
+#include "hwy/contrib/image/image.h"
 #include "hwy/contrib/sort/vqsort.h"
 #include "hwy/highway.h"
 #include "hwy/per_target.h"
@@ -194,10 +195,21 @@ static void CheckVQSort() {
   CHECK(costs.EstimateCost() == 4.0);
 }
 
+static void CheckImage() {
+  hwy::Image<uint16_t> image(17, 2);
+  image.MutableRow(0)[16] = 123;
+  image.MutableRow(1)[0] = 456;
+  CHECK(image.ConstRow(0)[16] == 123);
+  image.ShrinkTo(1, 2);
+  CHECK(image.xsize() == 1 && image.ysize() == 2);
+  CHECK(image.ConstRow(1)[0] == 456);
+}
+
 int main() {
   CheckStaticTarget();
   probe::HWY_NAMESPACE::CheckAlgorithms();
   CheckVQSort();
+  CheckImage();
   const size_t tested = CheckLibraryDispatch();
 #if HWY_ARCH_X86_64 || HWY_ARCH_ARM_A64
   // SSE2 or NEON is the baseline there, besides the portable fallback.
