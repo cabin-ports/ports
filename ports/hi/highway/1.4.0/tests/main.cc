@@ -16,9 +16,20 @@
 #include "hwy/contrib/dot/dot-inl.h"
 #include "hwy/contrib/image/image.h"
 #include "hwy/contrib/sort/vqsort.h"
+#include "hwy/contrib/thread_pool/topology.h"
 #include "hwy/highway.h"
 #include "hwy/per_target.h"
 #include "hwy/targets.h"
+
+#if HWY_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601
+#endif
+#include <windows.h>
+#endif
 
 static int failures = 0;
 
@@ -210,6 +221,16 @@ int main() {
   probe::HWY_NAMESPACE::CheckAlgorithms();
   CheckVQSort();
   CheckImage();
+#if !HWY_ARCH_WASM
+  const size_t total = hwy::TotalLogicalProcessors();
+  CHECK(total > 0 && total <= hwy::kMaxLogicalProcessors);
+#if HWY_OS_WIN
+  if (GetActiveProcessorGroupCount() == 1) {
+    const hwy::Topology topology;
+    if (!topology.packages.empty()) CHECK(topology.lps.size() == total);
+  }
+#endif
+#endif
   const size_t tested = CheckLibraryDispatch();
 #if HWY_ARCH_X86_64 || HWY_ARCH_ARM_A64
   // SSE2 or NEON is the baseline there, besides the portable fallback.

@@ -1,0 +1,43 @@
+--- a/hwy/contrib/thread_pool/topology.cc
++++ b/hwy/contrib/thread_pool/topology.cc
+@@ -0,0 +1 @@
++// Changed for cabin-ports on 2026-12-17 to build with older Windows headers.
+@@ -37,0 +39 @@
++#include <iterator>
+@@ -101,0 +104,5 @@
++#ifndef NTDDI_WIN10_CO
++constexpr auto RelationProcessorDie = static_cast<LOGICAL_PROCESSOR_RELATIONSHIP>(5);
++constexpr auto RelationNumaNodeEx = static_cast<LOGICAL_PROCESSOR_RELATIONSHIP>(6);
++#endif
++
+@@ -683,0 +691,18 @@
++// New SDKs expose the variable-length mask array directly.
++template <class R>
++auto GroupMasks(const SLPI&, const R& r, int) -> decltype((r.GroupMasks)) {
++  return r.GroupMasks;
++}
++
++// Older headers declare only the first mask in the Cache/NumaNode union.
++template <class R>
++std::vector<GROUP_AFFINITY> GroupMasks(const SLPI& info, const R& r, long) {
++  const size_t offset = offsetof(SLPI, Cache) + offsetof(R, GroupMask);
++  const size_t count = GroupCount(r);
++  const size_t bytes = count * sizeof(GROUP_AFFINITY);
++  HWY_ASSERT(offset + bytes <= info.Size);
++  std::vector<GROUP_AFFINITY> masks(count);
++  memcpy(masks.data(), reinterpret_cast<const uint8_t*>(&info) + offset, bytes);
++  return masks;
++}
++
+@@ -756 +781,2 @@
+-    foreach_cluster(GroupCount(cr), cr.GroupMasks);
++    const auto& masks = GroupMasks(info, cr, 0);
++    foreach_cluster(GroupCount(cr), std::data(masks));
+@@ -818 +844,2 @@
+-    ForeachBit(num_groups, nn.GroupMasks, lps, __LINE__,
++    const auto& masks = GroupMasks(info, nn, 0);
++    ForeachBit(num_groups, std::data(masks), lps, __LINE__,
+@@ -1076 +1103,2 @@
+-      size_t shared_with = NumBits(GroupCount(cr), cr.GroupMasks);
++      const auto& masks = GroupMasks(info, cr, 0);
++      size_t shared_with = NumBits(GroupCount(cr), std::data(masks));
