@@ -1,0 +1,12 @@
+[package]
+name = "dis6"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/open-dis-cpp" = { version = "=1.2.0", default-features = false, features = ["dis6"] }
+
+[target.dis6]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/open-dis-cpp:OpenDIS6"]
