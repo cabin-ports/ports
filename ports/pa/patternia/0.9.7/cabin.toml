@@ -1,0 +1,21 @@
+[package.upstream]
+url = "https://github.com/sentomk/patternia/archive/refs/tags/v0.9.7.tar.gz"
+checksum = "sha256:e9a822d06d65a97e9ffb5bd90615a3dd1e4281c56552b12615528bec5341dda3"
+format = "tar.gz"
+strip-prefix = "patternia-0.9.7"
+
+[package]
+name = "cabin-ports/patternia"
+version = "0.9.7"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# CMakeLists.txt requires C++17. CheckCompilerVersion.cmake defaults to
+# GCC 11+, Clang 12+, Apple Clang 14+, MSVC 19.30+ or clang-cl 18+ with
+# the MSVC 19.30+ toolset.
+# With -I and -pedantic-errors, Clang rejects the $ identifier and,
+# in C++17, the message in [[nodiscard]].
+[target.patternia]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++17"
