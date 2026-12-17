@@ -5,6 +5,7 @@
 #include <lv2/atom/atom.h>
 #include <lv2/atom/forge.h>
 #include <lv2/atom/util.h>
+#include <lv2/lv2plug.in/ns/extensions/units/units.h>
 #include <lv2/urid/urid.h>
 
 #include <cstdint>
@@ -106,7 +107,7 @@ int main() {
 
   LV2_Atom_Forge forge;
   lv2_atom_forge_init(&forge, &map);
-  const LV2_URID eg_target = map_uri(&uris, "http://example.org/target");
+  const LV2_URID eg_target = map_uri(&uris, LV2_UNITS__hz);
 
   // Walk a tuple of mixed atoms in order.
   alignas(8) uint8_t buf_a[256];

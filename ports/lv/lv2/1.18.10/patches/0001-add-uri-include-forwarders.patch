@@ -1,0 +1,210 @@
+diff --git a/include/lv2/lv2plug.in/ns/ext/atom/atom.h b/include/lv2/lv2plug.in/ns/ext/atom/atom.h
+new file mode 100644
+index 0000000..85e5b44
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/atom/atom.h
+@@ -0,0 +1 @@
++#include <lv2/atom/atom.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/atom/forge.h b/include/lv2/lv2plug.in/ns/ext/atom/forge.h
+new file mode 100644
+index 0000000..e9f15bd
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/atom/forge.h
+@@ -0,0 +1 @@
++#include <lv2/atom/forge.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/atom/util.h b/include/lv2/lv2plug.in/ns/ext/atom/util.h
+new file mode 100644
+index 0000000..fe2861b
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/atom/util.h
+@@ -0,0 +1 @@
++#include <lv2/atom/util.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/buf-size/buf-size.h b/include/lv2/lv2plug.in/ns/ext/buf-size/buf-size.h
+new file mode 100644
+index 0000000..135cdb7
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/buf-size/buf-size.h
+@@ -0,0 +1 @@
++#include <lv2/buf-size/buf-size.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/data-access/data-access.h b/include/lv2/lv2plug.in/ns/ext/data-access/data-access.h
+new file mode 100644
+index 0000000..334a337
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/data-access/data-access.h
+@@ -0,0 +1 @@
++#include <lv2/data-access/data-access.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/dynmanifest/dynmanifest.h b/include/lv2/lv2plug.in/ns/ext/dynmanifest/dynmanifest.h
+new file mode 100644
+index 0000000..78c800d
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/dynmanifest/dynmanifest.h
+@@ -0,0 +1 @@
++#include <lv2/dynmanifest/dynmanifest.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/event/event-helpers.h b/include/lv2/lv2plug.in/ns/ext/event/event-helpers.h
+new file mode 100644
+index 0000000..e2a2876
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/event/event-helpers.h
+@@ -0,0 +1 @@
++#include <lv2/event/event-helpers.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/event/event.h b/include/lv2/lv2plug.in/ns/ext/event/event.h
+new file mode 100644
+index 0000000..6b60632
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/event/event.h
+@@ -0,0 +1 @@
++#include <lv2/event/event.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/instance-access/instance-access.h b/include/lv2/lv2plug.in/ns/ext/instance-access/instance-access.h
+new file mode 100644
+index 0000000..6ebad75
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/instance-access/instance-access.h
+@@ -0,0 +1 @@
++#include <lv2/instance-access/instance-access.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/log/log.h b/include/lv2/lv2plug.in/ns/ext/log/log.h
+new file mode 100644
+index 0000000..e9755fc
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/log/log.h
+@@ -0,0 +1 @@
++#include <lv2/log/log.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/log/logger.h b/include/lv2/lv2plug.in/ns/ext/log/logger.h
+new file mode 100644
+index 0000000..886b52b
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/log/logger.h
+@@ -0,0 +1 @@
++#include <lv2/log/logger.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/midi/midi.h b/include/lv2/lv2plug.in/ns/ext/midi/midi.h
+new file mode 100644
+index 0000000..46068b8
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/midi/midi.h
+@@ -0,0 +1 @@
++#include <lv2/midi/midi.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/morph/morph.h b/include/lv2/lv2plug.in/ns/ext/morph/morph.h
+new file mode 100644
+index 0000000..5cc8a72
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/morph/morph.h
+@@ -0,0 +1 @@
++#include <lv2/morph/morph.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/options/options.h b/include/lv2/lv2plug.in/ns/ext/options/options.h
+new file mode 100644
+index 0000000..3acb7ce
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/options/options.h
+@@ -0,0 +1 @@
++#include <lv2/options/options.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/parameters/parameters.h b/include/lv2/lv2plug.in/ns/ext/parameters/parameters.h
+new file mode 100644
+index 0000000..dd97bf0
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/parameters/parameters.h
+@@ -0,0 +1 @@
++#include <lv2/parameters/parameters.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/patch/patch.h b/include/lv2/lv2plug.in/ns/ext/patch/patch.h
+new file mode 100644
+index 0000000..af8983c
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/patch/patch.h
+@@ -0,0 +1 @@
++#include <lv2/patch/patch.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/port-groups/port-groups.h b/include/lv2/lv2plug.in/ns/ext/port-groups/port-groups.h
+new file mode 100644
+index 0000000..a2a1f13
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/port-groups/port-groups.h
+@@ -0,0 +1 @@
++#include <lv2/port-groups/port-groups.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/port-props/port-props.h b/include/lv2/lv2plug.in/ns/ext/port-props/port-props.h
+new file mode 100644
+index 0000000..9bd2001
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/port-props/port-props.h
+@@ -0,0 +1 @@
++#include <lv2/port-props/port-props.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/presets/presets.h b/include/lv2/lv2plug.in/ns/ext/presets/presets.h
+new file mode 100644
+index 0000000..1b71c08
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/presets/presets.h
+@@ -0,0 +1 @@
++#include <lv2/presets/presets.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/resize-port/resize-port.h b/include/lv2/lv2plug.in/ns/ext/resize-port/resize-port.h
+new file mode 100644
+index 0000000..0b5fcf5
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/resize-port/resize-port.h
+@@ -0,0 +1 @@
++#include <lv2/resize-port/resize-port.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/state/state.h b/include/lv2/lv2plug.in/ns/ext/state/state.h
+new file mode 100644
+index 0000000..e075b65
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/state/state.h
+@@ -0,0 +1 @@
++#include <lv2/state/state.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/time/time.h b/include/lv2/lv2plug.in/ns/ext/time/time.h
+new file mode 100644
+index 0000000..b071bd0
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/time/time.h
+@@ -0,0 +1 @@
++#include <lv2/time/time.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/uri-map/uri-map.h b/include/lv2/lv2plug.in/ns/ext/uri-map/uri-map.h
+new file mode 100644
+index 0000000..3ad4c12
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/uri-map/uri-map.h
+@@ -0,0 +1 @@
++#include <lv2/uri-map/uri-map.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/urid/urid.h b/include/lv2/lv2plug.in/ns/ext/urid/urid.h
+new file mode 100644
+index 0000000..50175ab
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/urid/urid.h
+@@ -0,0 +1 @@
++#include <lv2/urid/urid.h>
+diff --git a/include/lv2/lv2plug.in/ns/ext/worker/worker.h b/include/lv2/lv2plug.in/ns/ext/worker/worker.h
+new file mode 100644
+index 0000000..1e1981f
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/ext/worker/worker.h
+@@ -0,0 +1 @@
++#include <lv2/worker/worker.h>
+diff --git a/include/lv2/lv2plug.in/ns/extensions/ui/ui.h b/include/lv2/lv2plug.in/ns/extensions/ui/ui.h
+new file mode 100644
+index 0000000..3a88304
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/extensions/ui/ui.h
+@@ -0,0 +1 @@
++#include <lv2/ui/ui.h>
+diff --git a/include/lv2/lv2plug.in/ns/extensions/units/units.h b/include/lv2/lv2plug.in/ns/extensions/units/units.h
+new file mode 100644
+index 0000000..f17f912
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/extensions/units/units.h
+@@ -0,0 +1 @@
++#include <lv2/units/units.h>
+diff --git a/include/lv2/lv2plug.in/ns/lv2core/attributes.h b/include/lv2/lv2plug.in/ns/lv2core/attributes.h
+new file mode 100644
+index 0000000..556f3f1
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/lv2core/attributes.h
+@@ -0,0 +1 @@
++#include <lv2/core/attributes.h>
+diff --git a/include/lv2/lv2plug.in/ns/lv2core/lv2.h b/include/lv2/lv2plug.in/ns/lv2core/lv2.h
+new file mode 100644
+index 0000000..9607085
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/lv2core/lv2.h
+@@ -0,0 +1 @@
++#include <lv2/core/lv2.h>
+diff --git a/include/lv2/lv2plug.in/ns/lv2core/lv2_util.h b/include/lv2/lv2plug.in/ns/lv2core/lv2_util.h
+new file mode 100644
+index 0000000..a916e08
+--- /dev/null
++++ b/include/lv2/lv2plug.in/ns/lv2core/lv2_util.h
+@@ -0,0 +1 @@
++#include <lv2/core/lv2_util.h>
