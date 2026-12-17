@@ -1,0 +1,39 @@
+[package.upstream]
+url = "https://github.com/oracle/odpi/archive/refs/tags/v26.1.0.tar.gz"
+checksum = "sha256:22e245171ecbc0684f385905985f9c70a09d02c9079d316a654a229f7abdb179"
+format = "tar.gz"
+strip-prefix = "odpi-26.1.0"
+
+[package]
+name = "cabin-ports/odpi"
+version = "26.1.0"
+# LICENSE.txt also offers any later version of the UPL.
+license = "UPL-1.0+ OR Apache-2.0"
+include = ["LICENSE.txt", "NOTICE.txt", "embed/dpi.c", "include", "src"]
+
+# Creating a context dynamically loads Oracle Client 19.1 or later. On Linux
+# and macOS the loader looks for libclntsh.so or libclntsh.dylib respectively.
+# In 26.1.0, releasing a sparse vector leaves its cached index buffer allocated.
+#
+# Cabin uses an unversioned SONAME (libodpic.so). Programs linked against
+# the sample Makefile's libodpic.so.26 need relinking.
+[target.odpic]
+type = "shared-library"
+links = "odpic"
+# Upstream's embedding file includes every source in both sample Makefiles.
+sources = ["embed/dpi.c"]
+include-dirs = ["include"]
+# Upstream specifies no dialect. C11 is the oldest Cabin can select for MSVC.
+# dpi.h uses <stdint.h> and ULL literals in DPI_ORACLE_VERSION_TO_NUMBER.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["DPI_EXPORTS"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(any(os = "linux", os = "android", os = "solaris", os = "illumos"))'.profile]
+link-libs = ["dl"]
