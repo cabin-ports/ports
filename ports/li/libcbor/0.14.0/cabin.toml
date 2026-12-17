@@ -3,6 +3,9 @@ url = "https://github.com/PJK/libcbor/archive/refs/tags/v0.14.0.tar.gz"
 checksum = "sha256:a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae"
 format = "tar.gz"
 strip-prefix = "libcbor-0.14.0"
+# CMake sets IS_BIG_ENDIAN privately for the memcpy paths. Cabin's
+# architecture names can cover both byte orders, so ask the compiler.
+patches = ["patches/0001-detect-big-endian.patch"]
 
 # The two headers CMake generates, from the copies upstream keeps under
 # examples/bazel: the default static library's values.  They keep restrict
@@ -38,11 +41,10 @@ interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
 # The static library CMake builds by default.  Not ported: the shared
-# library, tests, examples, and CMake and pkg-config files.  Not reproduced:
-# CBOR_HAS_NODISCARD_ATTRIBUTE, set with the C23 switch, without which GCC
-# and Clang warn through warn_unused_result instead; the Debug build's
-# DEBUG=true, which enables CBOR_ASSERT; and IS_BIG_ENDIAN, with which
-# big-endian targets copy integers with memcpy instead of shifting bytes.
+# library, tests, examples, and CMake and pkg-config files.  CMake sets
+# CBOR_HAS_NODISCARD_ATTRIBUTE with the C23 switch.  Without it, GCC and
+# Clang warn through warn_unused_result.
+# The port omits the Debug build's DEBUG=true, which enables CBOR_ASSERT.
 [target.cbor]
 type = "library"
 sources = [
