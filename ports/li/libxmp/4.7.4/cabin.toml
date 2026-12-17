@@ -3,6 +3,10 @@ url = "https://github.com/libxmp/libxmp/releases/download/libxmp-4.7.4/libxmp-4.
 checksum = "sha256:a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9"
 format = "tar.gz"
 strip-prefix = "libxmp-4.7.4"
+# Restore CMake's WORDS_BIGENDIAN check using the compiler, since Cabin
+# groups both PowerPC64 byte orders together. miniz.h tests byte order
+# before including common.h, so both need the private configuration.
+patches = ["patches/0001-detect-big-endian.patch"]
 
 [package]
 name = "cabin-ports/libxmp"
@@ -13,13 +17,13 @@ version = "4.7.4"
 # LicenseRef-PublicDomain: the components docs/CREDITS lists as public domain
 # (MD5, XZ Embedded, stb_vorbis, ptpopen and others).
 license = "MIT AND 0BSD AND ISC AND BSD-3-Clause AND LicenseRef-PublicDomain"
-include = ["docs/COPYING", "docs/CREDITS", "include", "src"]
+include = ["docs/COPYING", "docs/CREDITS", "include", "patches", "src"]
 
 # The sources of upstream's static xmp library (CMakeLists.txt:69,
 # cmake/libxmp-sources.cmake) with its default depackers and ProWizard
 # (LIBXMP_DISABLE_DEPACKERS and LIBXMP_DISABLE_PROWIZARD off).  Not ported:
-# libxmp-lite and the shared library.  Cabin has no byte-order cfg, so
-# WORDS_BIGENDIAN is never defined: big-endian targets are not supported.
+# libxmp-lite and the shared library. Big-endian compilers without
+# byte-order macros need an explicit WORDS_BIGENDIAN definition.
 # The sources include their headers
 # relative to src/; xmp.h is the installed header.
 [target.xmp]
