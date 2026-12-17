@@ -10,6 +10,9 @@ version = "1.0.1"
 license = "MIT"
 include = ["LICENSE.MIT", "src"]
 
+# Avoid copy assignment and swap. The comparator can point to the other map's
+# key table, making insertion order unreliable. That pointer dangles when the
+# other map is destroyed.
 [target.fifo_map]
 type = "header-only"
 include-dirs = ["src"]
