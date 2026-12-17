@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/hexorer/parsi/archive/refs/tags/v0.1.0.tar.gz"
+checksum = "sha256:de31153dce9bf8a786323175f07ede43071b350d107d9418ef061ee87d131baa"
+format = "tar.gz"
+strip-prefix = "parsi-0.1.0"
+
+[package]
+name = "cabin-ports/parsi"
+version = "0.1.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# CMakeLists.txt requires cxx_std_20.
+# On Apple Clang and GCC, parsi/fn/expect.hpp needs parsi/charset.hpp first,
+# as in parsi/parsi.hpp. anyof resumes at the failed parser's cursor.
+# With runtime bounds, repeat counts zero matches even when it consumes input.
+# With runtime bounds or no upper bound, repeat can loop forever if its
+# parser succeeds without advancing.
+[target.parsi]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
