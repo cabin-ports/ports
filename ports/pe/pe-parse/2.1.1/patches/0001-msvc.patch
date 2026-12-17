@@ -1,0 +1,92 @@
+--- a/pe-parser-library/include/pe-parse/to_string.h
++++ b/pe-parser-library/include/pe-parse/to_string.h
+@@ -19,0 +20,9 @@ from_utf16
++#if !defined(_MSC_VER)
++#define PEPARSE_API
++#elif defined(PEPARSE_EXPORTS)
++#define PEPARSE_API __declspec(dllexport)
++#else
++#define PEPARSE_API __declspec(dllimport)
++#endif
++
++PEPARSE_API
+--- a/pe-parser-library/include/pe-parse/parse.h
++++ b/pe-parser-library/include/pe-parse/parse.h
+@@ -154,0 +155 @@ readByte
++PEPARSE_API
+@@ -155,0 +157 @@ readWord
++PEPARSE_API
+@@ -156,0 +159 @@ readDword
++PEPARSE_API
+@@ -157,0 +161 @@ readQword
++PEPARSE_API
+@@ -158,0 +163 @@ readChar16
++PEPARSE_API
+@@ -160,0 +166 @@ readFileToFileBuffer
++PEPARSE_API
+@@ -161,0 +168 @@ makeBufferFromPointer
++PEPARSE_API
+@@ -162,0 +170 @@ splitBuffer
++PEPARSE_API
+@@ -164,0 +173 @@ deleteBuffer
++PEPARSE_API
+@@ -165,0 +175 @@ bufLen
++PEPARSE_API
+@@ -184,0 +195 @@ GetRichObjectType
++PEPARSE_API
+@@ -185,0 +197 @@ GetRichProductName
++PEPARSE_API
+@@ -188,0 +201 @@ GetPEErr
++PEPARSE_API
+@@ -191,0 +205 @@ GetPEErrString
++PEPARSE_API
+@@ -194,0 +209 @@ GetPEErrLoc
++PEPARSE_API
+@@ -197,0 +213 @@ ParsePEFromFile
++PEPARSE_API
+@@ -199,0 +216 @@ ParsePEFromPointer
++PEPARSE_API
+@@ -200,0 +218 @@ ParsePEFromBuffer
++PEPARSE_API
+@@ -203,0 +222 @@ DestructParsedPE
++PEPARSE_API
+@@ -207,0 +227 @@ IterRich
++PEPARSE_API
+@@ -211,0 +232 @@ IterRsrc
++PEPARSE_API
+@@ -218,0 +240 @@ IterImpVAString
++PEPARSE_API
+@@ -222,0 +245 @@ IterRelocs
++PEPARSE_API
+@@ -226,0 +250 @@ IterDebugs
++PEPARSE_API
+@@ -236,0 +261 @@ IterSymbols
++PEPARSE_API
+@@ -243,0 +269 @@ IterExpVA
++PEPARSE_API
+@@ -255,0 +282 @@ IterExpFull
++PEPARSE_API
+@@ -263,0 +291 @@ IterSec
++PEPARSE_API
+@@ -266,0 +295 @@ ReadByteAtVA
++PEPARSE_API
+@@ -269,0 +299 @@ GetEntryPoint
++PEPARSE_API
+@@ -272,0 +303 @@ GetMachineAsString
++PEPARSE_API
+@@ -275,0 +307 @@ GetSubsystemAsString
++PEPARSE_API
+@@ -278,0 +311 @@ GetDataDirectoryEntry
++PEPARSE_API
+--- a/pe-parser-library/src/unicode_codecvt.cpp
++++ b/pe-parser-library/src/unicode_codecvt.cpp
+@@ -24,0 +25 @@
++#ifndef _MSC_VER
+@@ -36,0 +38 @@
++#endif
+--- a/pe-parser-library/src/unicode_winapi.cpp
++++ b/pe-parser-library/src/unicode_winapi.cpp
+@@ -24,0 +25 @@
++#ifdef _MSC_VER
+@@ -56,0 +58 @@
++#endif
