@@ -1,0 +1,22 @@
+[package.upstream]
+url = "https://github.com/jibsen/parg/archive/refs/tags/v1.0.3.tar.gz"
+checksum = "sha256:cd54a94b4138735f6c9fbdf426a9caa8ffd5bc90988eb02f493bc86de61ce5ad"
+format = "tar.gz"
+strip-prefix = "parg-1.0.3"
+
+[package]
+name = "cabin-ports/parg"
+version = "1.0.3"
+license = "MIT-0"
+include = ["LICENSE", "parg.c", "parg.h"]
+# README.md specifies ANSI C. C11 is the oldest C standard Cabin can
+# request from MSVC. The header compiles as strict C89 and C++98.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+
+[target.parg]
+type = "library"
+sources = ["parg.c"]
+include-dirs = ["."]
+links = "parg"
