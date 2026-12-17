@@ -1,0 +1,87 @@
+[package.upstream]
+url = "https://github.com/kkos/oniguruma/archive/refs/tags/v6.9.10.tar.gz"
+checksum = "sha256:ad92309d0d13eebc27f6592e875f3efbfa3dda2bf6da5952e00f0a2120c921a8"
+format = "tar.gz"
+strip-prefix = "oniguruma-6.9.10"
+# Supply the private config.h that CMake generates, using make_win.bat's
+# configuration for MSVC and the compiler's target sizes and headers elsewhere.
+patches = ["patches/0001-add-config-h.patch"]
+
+# Install just the two public headers so consumers do not pick up src/config.h.
+[[package.upstream.copy]]
+from = "src/oniguruma.h"
+to = "include/oniguruma.h"
+
+[[package.upstream.copy]]
+from = "src/oniggnu.h"
+to = "include/oniggnu.h"
+
+[package]
+name = "cabin-ports/oniguruma"
+version = "6.9.10"
+# src/st.c and src/st.h declare the hash table public domain.
+license = "BSD-2-Clause AND LicenseRef-PublicDomain"
+include = ["AUTHORS", "COPYING", "README.md", "include", "patches", "src"]
+
+# CMake's default shared library leaves both POSIX APIs and statistics off.
+# It builds KOI8-R but omits src/koi8.c, so the header's
+# ONIG_ENCODING_KOI8 does not link. Cabin uses an unversioned library name.
+[target.onig]
+type = "shared-library"
+links = "onig"
+sources = [
+  "src/regerror.c",
+  "src/regparse.c",
+  "src/regext.c",
+  "src/regcomp.c",
+  "src/regexec.c",
+  "src/reggnu.c",
+  "src/regenc.c",
+  "src/regsyntax.c",
+  "src/regtrav.c",
+  "src/regversion.c",
+  "src/st.c",
+  "src/onig_init.c",
+  "src/unicode.c",
+  "src/ascii.c",
+  "src/utf8.c",
+  "src/utf16_be.c",
+  "src/utf16_le.c",
+  "src/utf32_be.c",
+  "src/utf32_le.c",
+  "src/euc_jp.c",
+  "src/sjis.c",
+  "src/iso8859_1.c",
+  "src/iso8859_2.c",
+  "src/iso8859_3.c",
+  "src/iso8859_4.c",
+  "src/iso8859_5.c",
+  "src/iso8859_6.c",
+  "src/iso8859_7.c",
+  "src/iso8859_8.c",
+  "src/iso8859_9.c",
+  "src/iso8859_10.c",
+  "src/iso8859_11.c",
+  "src/iso8859_13.c",
+  "src/iso8859_14.c",
+  "src/iso8859_15.c",
+  "src/iso8859_16.c",
+  "src/euc_tw.c",
+  "src/euc_kr.c",
+  "src/big5.c",
+  "src/gb18030.c",
+  "src/koi8_r.c",
+  "src/cp1251.c",
+  "src/euc_jp_prop.c",
+  "src/sjis_prop.c",
+  "src/unicode_unfold_key.c",
+  "src/unicode_fold1_key.c",
+  "src/unicode_fold2_key.c",
+  "src/unicode_fold3_key.c",
+]
+include-dirs = ["include"]
+# Upstream sets no standard. C11 is the oldest cl accepts. Both public
+# headers compile as C89 and C++98.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
