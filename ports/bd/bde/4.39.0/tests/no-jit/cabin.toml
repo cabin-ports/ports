@@ -1,0 +1,12 @@
+[package]
+name = "no-jit"
+version = "0.0.0"
+cxx-standard = "c++17"
+
+[dependencies]
+"cabin-ports/bde" = { version = "=4.39.0", default-features = false }
+
+[target.no-jit]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/bde:bdl"]

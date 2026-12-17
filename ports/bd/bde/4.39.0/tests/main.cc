@@ -12,6 +12,7 @@
 #include <bsl_sstream.h>
 #include <bsl_string.h>
 #include <bsl_string_view.h>
+#include <bsl_utility.h>
 #include <bsl_vector.h>
 
 #include <cstdio>
@@ -71,6 +72,21 @@ int main() {
   CHECK(0 == re.match(&groups, bsl::string_view("ref 12-345")));
   CHECK(groups.size() == 3 && groups[1] == "12" && groups[2] == "345");
   CHECK(0 != re.prepare(&error, &offset, "(unclosed"));
+  // The same match through PCRE2's interpreter and through its JIT.
+  CHECK(bdlpcre::RegEx::isJitAvailable());
+  const char subject[] = "a=; key=none; n=42;";
+  for (int flags : {0, int(bdlpcre::RegEx::k_FLAG_JIT)}) {
+    bsl::pair<size_t, size_t> m(0, 0);
+    if (0 != re.prepare(&error, &offset, "(\\w+)=(\\d+|none);", flags)) {
+      std::printf("FAIL prepare, flags %d: %s\n", flags, error.c_str());
+      ++failures;
+    } else if (0 != re.match(&m, subject, sizeof subject - 1) ||
+               m.first != 4 || m.second != 9) {
+      std::printf("FAIL match, flags %d: offset %zu, length %zu\n", flags,
+                  m.first, m.second);
+      ++failures;
+    }
+  }
 
   // bbl: ISMA 30/360 counts every whole month as 30 days.
   CHECK(bbldc::BasicIsma30360::daysDiff(bdlt::Date(2024, 1, 15),
