@@ -1,7 +1,13 @@
 #include <miniaudio.h>
+#include <extras/nodes/ma_channel_combiner_node/ma_channel_combiner_node.h>
+#include <extras/nodes/ma_channel_separator_node/ma_channel_separator_node.h>
+#include <extras/nodes/ma_ltrim_node/ma_ltrim_node.h>
+#include <extras/nodes/ma_reverb_node/ma_reverb_node.h>
+#include <extras/nodes/ma_vocoder_node/ma_vocoder_node.h>
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
@@ -229,6 +235,77 @@ static void test_null_device(void)
     ma_context_uninit(&context);
 }
 
+static void require_success(ma_result result, const char *what)
+{
+    if (result != MA_SUCCESS) {
+        fprintf(stderr, "FAIL: %s: %s\n", what, ma_result_description(result));
+        exit(1);
+    }
+}
+
+static void test_extra_nodes(void)
+{
+    static const float input[] = {-0.75f, 0.5f, 0, 0, 0.25f, -0.5f, -1.0f, 0.125f};
+    static const float swapped[] = {0.5f, -0.75f, 0, 0, -0.5f, 0.25f, 0.125f, -1.0f};
+    static ma_reverb_node reverb;
+    static ma_vocoder_node vocoder;
+    ma_node_graph_config graph_config = ma_node_graph_config_init(2);
+    ma_ltrim_node_config trim_config = ma_ltrim_node_config_init(2, 0.25f);
+    ma_channel_separator_node_config split = ma_channel_separator_node_config_init(2);
+    ma_channel_combiner_node_config join = ma_channel_combiner_node_config_init(2);
+    ma_reverb_node_config room = ma_reverb_node_config_init(2, 48000);
+    ma_vocoder_node_config voice = ma_vocoder_node_config_init(2, 48000);
+    ma_node_graph graph;
+    ma_audio_buffer_ref buffer;
+    ma_data_source_node_config data;
+    ma_data_source_node source;
+    ma_ltrim_node trim;
+    ma_channel_separator_node separator;
+    ma_channel_combiner_node combiner;
+    ma_uint64 read = 0;
+    float output[8] = {0};
+    int i;
+
+    require_success(ma_node_graph_init(&graph_config, NULL, &graph), "stereo graph init");
+    require_success(ma_audio_buffer_ref_init(ma_format_f32, 2, input, 4, &buffer), "audio buffer");
+    data = ma_data_source_node_config_init(&buffer);
+    require_success(ma_data_source_node_init(&graph, &data, NULL, &source), "source init");
+    require_success(ma_ltrim_node_init(&graph, &trim_config, NULL, &trim), "trim init");
+    require_success(ma_channel_separator_node_init(&graph, &split, NULL, &separator), "separator init");
+    require_success(ma_channel_combiner_node_init(&graph, &join, NULL, &combiner), "combiner init");
+    require_success(ma_reverb_node_init(&graph, &room, NULL, &reverb), "reverb init");
+    require_success(ma_vocoder_node_init(&graph, &voice, NULL, &vocoder), "vocoder init");
+    check(ma_node_get_output_channels(&reverb, 0) == 2, "stereo reverb");
+    check(ma_node_get_input_bus_count(&vocoder) == 2 &&
+              ma_node_get_input_channels(&vocoder, 0) == 2 &&
+              ma_node_get_input_channels(&vocoder, 1) == 1,
+          "vocoder takes a stereo source and a mono excitation signal");
+
+    check(trim_config.threshold == 0.25f, "trim threshold");
+    check(ma_node_get_output_bus_count(&separator) == 2, "split stereo into two buses");
+    check(ma_node_get_output_channels(&combiner, 0) == 2, "recombine to stereo");
+    require_success(ma_node_attach_output_bus(&source, 0, &trim, 0), "feed trim");
+    require_success(ma_node_attach_output_bus(&trim, 0, &separator, 0), "feed separator");
+    require_success(ma_node_attach_output_bus(&separator, 0, &combiner, 1), "left to right");
+    require_success(ma_node_attach_output_bus(&separator, 1, &combiner, 0), "right to left");
+    require_success(ma_node_attach_output_bus(&combiner, 0, ma_node_graph_get_endpoint(&graph), 0),
+                    "route to endpoint");
+    require_success(ma_node_graph_read_pcm_frames(&graph, output, 4, &read), "render stereo graph");
+    check(read == 4, "render all frames including interior silence");
+    for (i = 0; i < 8; ++i) {
+        check(output[i] == swapped[i], "stereo channels swapped");
+    }
+
+    ma_vocoder_node_uninit(&vocoder, NULL);
+    ma_reverb_node_uninit(&reverb, NULL);
+    ma_channel_combiner_node_uninit(&combiner, NULL);
+    ma_channel_separator_node_uninit(&separator, NULL);
+    ma_ltrim_node_uninit(&trim, NULL);
+    ma_data_source_node_uninit(&source, NULL);
+    ma_audio_buffer_ref_uninit(&buffer);
+    ma_node_graph_uninit(&graph, NULL);
+}
+
 int main(void)
 {
     static ma_int16 square[FRAMES];
@@ -236,6 +313,7 @@ int main(void)
     check(strcmp(ma_version_string(), "0.11.26") == 0, "ma_version_string");
     test_waveforms(square);
     test_wav_round_trip(square);
+    test_extra_nodes();
     test_null_device();
     if (failures != 0) {
         fprintf(stderr, "%d check(s) failed\n", failures);

@@ -1,4 +1,9 @@
 #include <miniaudio.h>
+#include <extras/nodes/ma_channel_combiner_node/ma_channel_combiner_node.h>
+#include <extras/nodes/ma_channel_separator_node/ma_channel_separator_node.h>
+#include <extras/nodes/ma_ltrim_node/ma_ltrim_node.h>
+#include <extras/nodes/ma_reverb_node/ma_reverb_node.h>
+#include <extras/nodes/ma_vocoder_node/ma_vocoder_node.h>
 
 #include <cstdio>
 #include <cstring>
@@ -67,6 +72,8 @@ int main()
           "version macros match ma_version_string()");
     test_ring_buffer();
     test_channel_converter();
+    check(ma_reverb_node_config_init(2, 48000).sampleRate == 48000, "reverb sample rate");
+    check(ma_vocoder_node_config_init(1, 44100).channels == 1, "mono vocoder");
     if (failures != 0) {
         std::fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;
