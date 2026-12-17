@@ -21,6 +21,10 @@ interface-cxx-standard = "c++11"
 # in both libraries and ElectromagneticEmissionSystemData::getEmissionsPadding2
 # and setEmissionsPadding2 in OpenDIS7 without definitions. Calls fail to link.
 
+# In OpenDIS6, Convert::ARTICULATION_PARAMETER_TYPE_METRIC_NUMBER_OF_BITS
+# works by value. Taking its address or binding a reference to it may fail
+# to link because upstream omits the out-of-class definition.
+
 # Both libraries build by default. Choose one target for DIS::EntityID and
 # other classes with the same name but incompatible layouts.
 [features]
