@@ -3,6 +3,10 @@ url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.g
 checksum = "sha256:41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
 format = "tar.gz"
 strip-prefix = "libxlsxwriter-1.2.5"
+# Restore CMake's private LXW_BIG_ENDIAN setting (CMakeLists.txt:343-348)
+# where worksheet.c reads image dimensions. Cabin groups both PowerPC64
+# byte orders together, so use the compiler's target byte order.
+patches = ["patches/0001-detect-big-endian.patch"]
 
 [package]
 name = "cabin-ports/libxlsxwriter"
@@ -18,6 +22,7 @@ license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT"
 include = [
   "License.txt",
   "include",
+  "patches",
   "src",
   "third_party/md5/md5.c",
   "third_party/md5/md5.h",
@@ -49,8 +54,7 @@ interface-cxx-standard = "c++98"
 # include/xlsxwriter/packager.h, which no public header includes, reaches
 # zlib, so the dependency stays private.  Not ported: the options
 # USE_SYSTEM_MINIZIP, USE_STANDARD_TMPFILE, USE_OPENSSL_MD5, USE_NO_MD5,
-# USE_DTOA_LIBRARY, USE_MEM_FILE and IOAPI_NO_64.  Not set: LXW_BIG_ENDIAN,
-# which CMake defines on big-endian hosts (:343-348).
+# USE_DTOA_LIBRARY, USE_MEM_FILE and IOAPI_NO_64.
 [target.xlsxwriter]
 type = "library"
 sources = [

@@ -1,0 +1,8 @@
+--- a/src/worksheet.c
++++ b/src/worksheet.c
+@@ -13,0 +14,5 @@
++#if !defined(LXW_BIG_ENDIAN) && defined(__BYTE_ORDER__) && \
++    defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#define LXW_BIG_ENDIAN 1
++#endif
++
