@@ -1,0 +1,55 @@
+--- /dev/null
++++ b/include/OsqpEigen/Export.hpp
+@@ -0,0 +1,7 @@
++#pragma once
++
++#if defined(_WIN32) && defined(OsqpEigen_EXPORTS)
++#define OSQP_EIGEN_API __declspec(dllexport)
++#else
++#define OSQP_EIGEN_API
++#endif
+--- a/include/OsqpEigen/Data.hpp
++++ b/include/OsqpEigen/Data.hpp
+@@ -17,2 +17,3 @@
+ // OsqpEigen
++#include <OsqpEigen/Export.hpp>
+ #include <OsqpEigen/SparseMatrixHelper.hpp>
+@@ -27,3 +28,3 @@
+  */
+-class Data
++class OSQP_EIGEN_API Data
+ {
+--- a/include/OsqpEigen/Debug.hpp
++++ b/include/OsqpEigen/Debug.hpp
+@@ -3,2 +3,3 @@
+ 
++#include <OsqpEigen/Export.hpp>
+ #include <iostream>
+@@ -7,3 +8,3 @@
+ {
+-std::ostream& debugStream();
++OSQP_EIGEN_API std::ostream& debugStream();
+ } // namespace OsqpEigen
+--- a/include/OsqpEigen/Settings.hpp
++++ b/include/OsqpEigen/Settings.hpp
+@@ -10,2 +10,4 @@
+ 
++#include <OsqpEigen/Export.hpp>
++
+ // OSQP
+@@ -24,3 +26,3 @@
+  */
+-class Settings
++class OSQP_EIGEN_API Settings
+ {
+--- a/include/OsqpEigen/Solver.hpp
++++ b/include/OsqpEigen/Solver.hpp
+@@ -22,2 +22,3 @@
+ #include <OsqpEigen/Data.hpp>
++#include <OsqpEigen/Export.hpp>
+ #include <OsqpEigen/Settings.hpp>
+@@ -32,3 +33,3 @@
+  */
+-class Solver
++class OSQP_EIGEN_API Solver
+ {

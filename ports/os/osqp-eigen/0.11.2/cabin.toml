@@ -1,0 +1,71 @@
+[package.upstream]
+url = "https://github.com/gbionics/osqp-eigen/archive/refs/tags/v0.11.2.tar.gz"
+checksum = "sha256:93f165468be4e717748e7c3d09f41b4f0fd640fcc350ee4b7f0779dad9968e03"
+format = "tar.gz"
+strip-prefix = "osqp-eigen-0.11.2"
+# Patch 0001 replaces CMake's automatic Windows exports with dllexport
+# on the three public classes and debugStream(). Consumers keep the
+# original declarations so they can instantiate the member templates.
+# LICENSE condition 1 requires the following notice for the lines of
+# Data.hpp, Debug.hpp, Settings.hpp and Solver.hpp carried by 0001.
+# BSD 3-Clause License
+#
+# Copyright (c) 2022, Fondazione Istituto Italiano di Tecnologia
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+patches = ["patches/0001-export-windows-api.patch"]
+
+[package]
+name = "cabin-ports/osqp-eigen"
+version = "0.11.2"
+license = "BSD-3-Clause"
+include = ["LICENSE", "include", "patches", "src"]
+# CMakeLists.txt requires cxx_std_14 for the library and its consumers.
+cxx-standard = "c++14"
+
+# cmake/OsqpEigenDependencies.cmake accepts osqpstatic alone, even
+# for a shared OsqpEigen. OSQP 1.0.0 passes both of its API probes.
+[dependencies]
+"cabin-ports/eigen3" = "=5.0.1"
+"cabin-ports/osqp" = "=1.0.0"
+
+[target.OsqpEigen]
+type = "shared-library"
+links = "OsqpEigen"
+sources = ["src/Data.cpp", "src/Settings.cpp", "src/Solver.cpp", "src/Debug.cpp"]
+include-dirs = ["include"]
+defines = [
+  "OsqpEigen_EXPORTS",
+  "OSQP_EIGEN_DEBUG_OUTPUT",
+  "OSQP_EIGEN_OSQP_IS_V1",
+  "OSQP_EIGEN_OSQP_IS_V1_FINAL",
+]
+interface-defines = ["OSQP_EIGEN_OSQP_IS_V1", "OSQP_EIGEN_OSQP_IS_V1_FINAL"]
+deps = [
+  { name = "cabin-ports/osqp", public = true },
+  { name = "cabin-ports/eigen3", public = true },
+]
