@@ -1,0 +1,172 @@
+[package.upstream]
+url = "https://github.com/MyGUI/mygui/archive/refs/tags/v3.5.5.tar.gz"
+checksum = "sha256:9500f10dfde5064f4df77d4ed51a940e820949d6676831dc50b13d2ede6cb5a7"
+format = "tar.gz"
+strip-prefix = "mygui-3.5.5"
+# MyGUI_Prerequest.h includes MyGUI_Config.h in the engine and its
+# consumers. The patch supplies CMake's static configuration, keeping
+# FreeType and deprecated APIs enabled and MSDF fonts disabled.
+patches = ["patches/0001-add-mygui-config.patch"]
+
+[package]
+name = "cabin-ports/mygui"
+version = "3.5.5"
+license = "MIT"
+include = [
+  "AUTHORS",
+  "COPYING.MIT",
+  "Docs/src/license.txt",
+  "MyGUIEngine/include",
+  "MyGUIEngine/src",
+  "Platforms/DummyPlatform/include",
+  "Platforms/DummyPlatform/src",
+  "README.md",
+  "patches",
+]
+# MyGUIEngine/CMakeLists.txt requires C++17 publicly.
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+
+[dependencies]
+# Pin the tested catalog versions. MyGUI accepts system pugixml and
+# UTF8-CPP without version constraints, so the port uses utfcpp 4.2.1
+# in place of the v4.1.1 that MyGUI fetches by default.
+"cabin-ports/freetype" = "=2.15.0"
+"cabin-ports/pugixml" = "=1.16.0"
+"cabin-ports/utfcpp" = "=4.2.1"
+
+# Upstream defaults to a shared engine. BUILD_SHARED_LIBS=OFF gives the
+# archive its Static suffix. Cabin enables PIC for archives linked into
+# shared libraries but omits CMake's hidden visibility flags, so those
+# libraries may export extra symbols.
+[target.MyGUIEngineStatic]
+type = "library"
+links = "MyGUIEngine"
+include-dirs = ["MyGUIEngine/include"]
+cxx-pch = "MyGUIEngine/include/MyGUI_Precompiled.h"
+defines = ["MYGUI_BUILD"]
+deps = ["cabin-ports/freetype", "cabin-ports/pugixml", "cabin-ports/utfcpp"]
+sources = [
+  "MyGUIEngine/src/MyGUI_ActionController.cpp",
+  "MyGUIEngine/src/MyGUI_Align.cpp",
+  "MyGUIEngine/src/MyGUI_Any.cpp",
+  "MyGUIEngine/src/MyGUI_BackwardCompatibility.cpp",
+  "MyGUIEngine/src/MyGUI_BiIndexBase.cpp",
+  "MyGUIEngine/src/MyGUI_Button.cpp",
+  "MyGUIEngine/src/MyGUI_Canvas.cpp",
+  "MyGUIEngine/src/MyGUI_ChildSkinInfo.cpp",
+  "MyGUIEngine/src/MyGUI_ClipboardManager.cpp",
+  "MyGUIEngine/src/MyGUI_WindowsClipboardHandler.cpp",
+  "MyGUIEngine/src/MyGUI_Colour.cpp",
+  "MyGUIEngine/src/MyGUI_ComboBox.cpp",
+  "MyGUIEngine/src/MyGUI_ConsoleLogListener.cpp",
+  "MyGUIEngine/src/MyGUI_Constants.cpp",
+  "MyGUIEngine/src/MyGUI_ControllerEdgeHide.cpp",
+  "MyGUIEngine/src/MyGUI_ControllerFadeAlpha.cpp",
+  "MyGUIEngine/src/MyGUI_CommonStateInfo.cpp",
+  "MyGUIEngine/src/MyGUI_ControllerManager.cpp",
+  "MyGUIEngine/src/MyGUI_ControllerPosition.cpp",
+  "MyGUIEngine/src/MyGUI_ControllerRepeatClick.cpp",
+  "MyGUIEngine/src/MyGUI_CoordConverter.cpp",
+  "MyGUIEngine/src/MyGUI_DDContainer.cpp",
+  "MyGUIEngine/src/MyGUI_DataFileStream.cpp",
+  "MyGUIEngine/src/MyGUI_DataManager.cpp",
+  "MyGUIEngine/src/MyGUI_DataStream.cpp",
+  "MyGUIEngine/src/MyGUI_Delegate.cpp",
+  "MyGUIEngine/src/MyGUI_EditBox.cpp",
+  "MyGUIEngine/src/MyGUI_EditText.cpp",
+  "MyGUIEngine/src/MyGUI_Exception.cpp",
+  "MyGUIEngine/src/MyGUI_FactoryManager.cpp",
+  "MyGUIEngine/src/MyGUI_FileLogListener.cpp",
+  "MyGUIEngine/src/MyGUI_FontManager.cpp",
+  "MyGUIEngine/src/MyGUI_GeometryUtility.cpp",
+  "MyGUIEngine/src/MyGUI_Gui.cpp",
+  "MyGUIEngine/src/MyGUI_IDataStream.cpp",
+  "MyGUIEngine/src/MyGUI_IObject.cpp",
+  "MyGUIEngine/src/MyGUI_IResource.cpp",
+  "MyGUIEngine/src/MyGUI_ISerializable.cpp",
+  "MyGUIEngine/src/MyGUI_ImageBox.cpp",
+  "MyGUIEngine/src/MyGUI_InputManager.cpp",
+  "MyGUIEngine/src/MyGUI_ItemBox.cpp",
+  "MyGUIEngine/src/MyGUI_LanguageManager.cpp",
+  "MyGUIEngine/src/MyGUI_LayerItem.cpp",
+  "MyGUIEngine/src/MyGUI_LayerManager.cpp",
+  "MyGUIEngine/src/MyGUI_LayerNode.cpp",
+  "MyGUIEngine/src/MyGUI_LayoutManager.cpp",
+  "MyGUIEngine/src/MyGUI_LevelLogFilter.cpp",
+  "MyGUIEngine/src/MyGUI_ListBox.cpp",
+  "MyGUIEngine/src/MyGUI_LogManager.cpp",
+  "MyGUIEngine/src/MyGUI_LogSource.cpp",
+  "MyGUIEngine/src/MyGUI_MainSkin.cpp",
+  "MyGUIEngine/src/MyGUI_MaskPickInfo.cpp",
+  "MyGUIEngine/src/MyGUI_MenuBar.cpp",
+  "MyGUIEngine/src/MyGUI_MenuControl.cpp",
+  "MyGUIEngine/src/MyGUI_MenuItem.cpp",
+  "MyGUIEngine/src/MyGUI_MultiListBox.cpp",
+  "MyGUIEngine/src/MyGUI_MultiListItem.cpp",
+  "MyGUIEngine/src/MyGUI_OverlappedLayer.cpp",
+  "MyGUIEngine/src/MyGUI_PointerManager.cpp",
+  "MyGUIEngine/src/MyGUI_PolygonalSkin.cpp",
+  "MyGUIEngine/src/MyGUI_PopupMenu.cpp",
+  "MyGUIEngine/src/MyGUI_Precompiled.cpp",
+  "MyGUIEngine/src/MyGUI_ProgressBar.cpp",
+  "MyGUIEngine/src/MyGUI_RenderItem.cpp",
+  "MyGUIEngine/src/MyGUI_RenderManager.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceImageSet.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceImageSetPointer.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceLayout.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceManager.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceManualFont.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceManualPointer.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceSkin.cpp",
+  "MyGUIEngine/src/MyGUI_ResourceTrueTypeFont.cpp",
+  "MyGUIEngine/src/MyGUI_RotatingSkin.cpp",
+  "MyGUIEngine/src/MyGUI_ScrollBar.cpp",
+  "MyGUIEngine/src/MyGUI_ScrollView.cpp",
+  "MyGUIEngine/src/MyGUI_ScrollViewBase.cpp",
+  "MyGUIEngine/src/MyGUI_SharedLayer.cpp",
+  "MyGUIEngine/src/MyGUI_SharedLayerNode.cpp",
+  "MyGUIEngine/src/MyGUI_SimpleText.cpp",
+  "MyGUIEngine/src/MyGUI_SkinItem.cpp",
+  "MyGUIEngine/src/MyGUI_SkinManager.cpp",
+  "MyGUIEngine/src/MyGUI_StringUtility.cpp",
+  "MyGUIEngine/src/MyGUI_SubSkin.cpp",
+  "MyGUIEngine/src/MyGUI_SubWidgetBinding.cpp",
+  "MyGUIEngine/src/MyGUI_SubWidgetManager.cpp",
+  "MyGUIEngine/src/MyGUI_TabControl.cpp",
+  "MyGUIEngine/src/MyGUI_TabItem.cpp",
+  "MyGUIEngine/src/MyGUI_TextBox.cpp",
+  "MyGUIEngine/src/MyGUI_TextIterator.cpp",
+  "MyGUIEngine/src/MyGUI_TextView.cpp",
+  "MyGUIEngine/src/MyGUI_TextureUtility.cpp",
+  "MyGUIEngine/src/MyGUI_TileRect.cpp",
+  "MyGUIEngine/src/MyGUI_Timer.cpp",
+  "MyGUIEngine/src/MyGUI_ToolTipManager.cpp",
+  "MyGUIEngine/src/MyGUI_UString.cpp",
+  "MyGUIEngine/src/MyGUI_Widget.cpp",
+  "MyGUIEngine/src/MyGUI_WidgetContainer.cpp",
+  "MyGUIEngine/src/MyGUI_WidgetInput.cpp",
+  "MyGUIEngine/src/MyGUI_WidgetManager.cpp",
+  "MyGUIEngine/src/MyGUI_WidgetUserData.cpp",
+  "MyGUIEngine/src/MyGUI_Window.cpp",
+  "MyGUIEngine/src/MyGUI_XmlDocument.cpp",
+]
+
+# MYGUI_RENDERSYSTEM=1 selects upstream's headless platform. Renderers
+# are separate libraries. The graphics backends (including the default
+# OpenGL 3.x), tools, demos, media and C# wrapper are outside this port.
+[target."MyGUI.DummyPlatform"]
+type = "library"
+links = "MyGUI.DummyPlatform"
+include-dirs = ["Platforms/DummyPlatform/include"]
+deps = [{ name = "MyGUIEngineStatic", public = true }]
+sources = [
+  "Platforms/DummyPlatform/src/MyGUI_DummyDataManager.cpp",
+  "Platforms/DummyPlatform/src/MyGUI_DummyRenderManager.cpp",
+]
+
+# WindowsClipboardHandler uses User32. MyGUI_Timer.cpp requests winmm
+# with a pragma on MSVC and uses gettimeofday elsewhere.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["user32"]
