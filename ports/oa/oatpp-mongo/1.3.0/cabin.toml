@@ -16,6 +16,9 @@ include = ["LICENSE", "src/oatpp-mongo"]
 "cabin-ports/oatpp" = "=1.3.1"
 
 # Upstream's default static build includes the experimental database driver.
+# Upstream BSON numeric reads assume unaligned loads work. Avoid decoding
+# doubles with BO_TYPE::NETWORK (automatic for big-endian doubles) because
+# Utils::readFloat64 can access memory out of bounds.
 [target.oatpp-mongo]
 type = "library"
 sources = [
