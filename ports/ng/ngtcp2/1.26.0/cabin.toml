@@ -1,0 +1,90 @@
+[package.upstream]
+# The release tarball includes the configured ngtcp2/version.h.
+url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.gz"
+checksum = "sha256:85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f"
+format = "tar.gz"
+strip-prefix = "ngtcp2-1.26.0"
+
+[package]
+name = "cabin-ports/ngtcp2"
+version = "1.26.0"
+license = "MIT"
+include = ["AUTHORS", "COPYING", "lib"]
+
+# The static core from lib/CMakeLists.txt. The shared library, TLS helpers
+# and examples are separate targets outside this port. Cabin leaves
+# assertions to the build profile and does not hide the archive's symbols
+# when it is linked into a shared library.
+[target.ngtcp2]
+type = "library"
+sources = [
+  "lib/ngtcp2_pkt.c",
+  "lib/ngtcp2_conv.c",
+  "lib/ngtcp2_str.c",
+  "lib/ngtcp2_vec.c",
+  "lib/ngtcp2_buf.c",
+  "lib/ngtcp2_conn.c",
+  "lib/ngtcp2_mem.c",
+  "lib/ngtcp2_pq.c",
+  "lib/ngtcp2_map.c",
+  "lib/ngtcp2_rob.c",
+  "lib/ngtcp2_ppe.c",
+  "lib/ngtcp2_crypto.c",
+  "lib/ngtcp2_err.c",
+  "lib/ngtcp2_range.c",
+  "lib/ngtcp2_acktr.c",
+  "lib/ngtcp2_rtb.c",
+  "lib/ngtcp2_frame_chain.c",
+  "lib/ngtcp2_strm.c",
+  "lib/ngtcp2_idtr.c",
+  "lib/ngtcp2_gaptr.c",
+  "lib/ngtcp2_ringbuf.c",
+  "lib/ngtcp2_log.c",
+  "lib/ngtcp2_qlog.c",
+  "lib/ngtcp2_cid.c",
+  "lib/ngtcp2_ksl.c",
+  "lib/ngtcp2_cc.c",
+  "lib/ngtcp2_bbr.c",
+  "lib/ngtcp2_addr.c",
+  "lib/ngtcp2_path.c",
+  "lib/ngtcp2_pv.c",
+  "lib/ngtcp2_pmtud.c",
+  "lib/ngtcp2_version.c",
+  "lib/ngtcp2_rst.c",
+  "lib/ngtcp2_wf.c",
+  "lib/ngtcp2_opl.c",
+  "lib/ngtcp2_balloc.c",
+  "lib/ngtcp2_objalloc.c",
+  "lib/ngtcp2_unreachable.c",
+  "lib/ngtcp2_transport_params.c",
+  "lib/ngtcp2_settings.c",
+  "lib/ngtcp2_callbacks.c",
+  "lib/ngtcp2_dcidtr.c",
+  "lib/ngtcp2_pcg.c",
+  "lib/ngtcp2_ratelim.c",
+  "lib/ngtcp2_conn_info.c",
+  "lib/ngtcp2_fmt.c",
+]
+include-dirs = ["lib/includes"]
+defines = ["BUILDING_NGTCP2", "NGTCP2_STATICLIB"]
+interface-defines = ["NGTCP2_STATICLIB"]
+# README.rst requires C11 to build. The public header uses inttypes.h and ULL literals.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "ngtcp2"
+
+# unistd.h enables diagnostics in ngtcp2_unreachable.c. Windows uses
+# _write and intrinsic byte swaps, so the core needs no Winsock library.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_ARPA_INET_H", "HAVE_NETINET_IN_H", "HAVE_UNISTD_H"]
+
+# _DEFAULT_SOURCE exposes the endian conversions and explicit_bzero
+# (glibc 2.25 or later) in strict C11. Outside Linux, ngtcp2_net.h
+# assumes little-endian byte order.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE", "HAVE_ENDIAN_H", "HAVE_DECL_BE64TOH=1", "HAVE_EXPLICIT_BZERO"]
+
+# Darwin exposes memset_s only when Annex K is requested before string.h.
+[target.'cfg(os = "macos")'.profile]
+defines = ["__APPLE_USE_RFC_3542", "__STDC_WANT_LIB_EXT1__=1", "HAVE_MEMSET_S"]
