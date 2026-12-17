@@ -15,6 +15,9 @@ include = ["LICENSE", "src/oatpp-ssdp"]
 # Oat++ 1.3.1 reports 1.3.0 in Environment.hpp, the exact CMake version this module requests.
 "cabin-ports/oatpp" = "=1.3.1"
 
+# If joining the multicast group fails, upstream passes the port number to
+# %s while logging and can crash before throwing. The recvfrom error log
+# uses an incomplete %l conversion.
 [target.oatpp-ssdp]
 type = "library"
 sources = [
