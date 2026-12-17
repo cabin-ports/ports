@@ -2,9 +2,9 @@
 url = "https://github.com/xyz347/xpack/archive/refs/tags/v1.0.6.tar.gz"
 checksum = "sha256:76ccd82b0f0ddaae93d2340b2fa49e3245c2eb15c147f4736e27e8b05616085d"
 format = "tar.gz"
-strip-prefix = "xpack-1.0.6"
-# The 29 root headers exceed Cabin's 16 copy steps. Patch 0001 forwards
-# xpack/ includes to them without putting config.h on the include path.
+# Keep the archive prefix so cabin install --lib copies both the xpack/
+# forwarders and their targets without exposing bare config.h or sqlite.h.
+# Patch 0001 forwards all 29 headers, beyond Cabin's 16 copy steps.
 # Patch 0002 uses the RapidXML port's flat header layout.
 # Apache License 2.0 notice of xml_decoder.h, whose lines 0002 carries
 # (section 4(c) requires retaining it):
@@ -33,38 +33,38 @@ version = "1.0.6"
 # upstream states in rapidjson/rapidjson.h.
 license = "Apache-2.0 AND MIT"
 include = [
-  "LICENSE",
-  "bson.h",
-  "bson_builder.h",
-  "bson_decoder.h",
-  "bson_encoder.h",
-  "bson_type.h",
-  "config.h",
-  "extend.h",
-  "include",
-  "json.h",
-  "json_data.h",
-  "json_decoder.h",
-  "json_encoder.h",
-  "l1l2_expand.h",
-  "mysql.h",
-  "mysql_decoder.h",
-  "numeric.h",
   "patches",
-  "rapidjson_custom.h",
-  "sqlite.h",
-  "sqlite_decoder.h",
-  "traits.h",
-  "util.h",
-  "xdecoder.h",
-  "xencoder.h",
-  "xml.h",
-  "xml_decoder.h",
-  "xml_encoder.h",
-  "xpack.h",
-  "yaml.h",
-  "yaml_decoder.h",
-  "yaml_encoder.h",
+  "xpack",
+  "xpack-1.0.6/LICENSE",
+  "xpack-1.0.6/bson.h",
+  "xpack-1.0.6/bson_builder.h",
+  "xpack-1.0.6/bson_decoder.h",
+  "xpack-1.0.6/bson_encoder.h",
+  "xpack-1.0.6/bson_type.h",
+  "xpack-1.0.6/config.h",
+  "xpack-1.0.6/extend.h",
+  "xpack-1.0.6/json.h",
+  "xpack-1.0.6/json_data.h",
+  "xpack-1.0.6/json_decoder.h",
+  "xpack-1.0.6/json_encoder.h",
+  "xpack-1.0.6/l1l2_expand.h",
+  "xpack-1.0.6/mysql.h",
+  "xpack-1.0.6/mysql_decoder.h",
+  "xpack-1.0.6/numeric.h",
+  "xpack-1.0.6/rapidjson_custom.h",
+  "xpack-1.0.6/sqlite.h",
+  "xpack-1.0.6/sqlite_decoder.h",
+  "xpack-1.0.6/traits.h",
+  "xpack-1.0.6/util.h",
+  "xpack-1.0.6/xdecoder.h",
+  "xpack-1.0.6/xencoder.h",
+  "xpack-1.0.6/xml.h",
+  "xpack-1.0.6/xml_decoder.h",
+  "xpack-1.0.6/xml_encoder.h",
+  "xpack-1.0.6/xpack.h",
+  "xpack-1.0.6/yaml.h",
+  "xpack-1.0.6/yaml_decoder.h",
+  "xpack-1.0.6/yaml_encoder.h",
 ]
 
 [dependencies]
@@ -77,7 +77,7 @@ include = [
 # The BSON and MySQL headers also use strptime.
 [target.xpack]
 type = "header-only"
-include-dirs = ["include"]
+include-dirs = ["."]
 # The default in example/makefile and gtest/makefile.
 interface-cxx-standard = "c++11"
 deps = [
