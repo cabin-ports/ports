@@ -1,0 +1,9 @@
+--- a/src/utils/efd_pipe.inc
++++ b/src/utils/efd_pipe.inc
+@@ -32,0 +33,6 @@
++#if defined NN_HAVE_OSX && defined __MAC_27_0 && __DARWIN_C_LEVEL >= 200809L && \
++    __MAC_OS_X_VERSION_MAX_ALLOWED >= __MAC_27_0 && \
++    __MAC_OS_X_VERSION_MIN_REQUIRED >= __MAC_27_0
++#define NN_HAVE_PIPE2 1
++#endif
++
