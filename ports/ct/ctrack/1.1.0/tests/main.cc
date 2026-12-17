@@ -3,6 +3,12 @@
 #include <chrono>
 #include <cstdio>
 #include <thread>
+#include <type_traits>
+
+#ifdef _MSVC_STL_VERSION
+static_assert(std::is_same_v<decltype(ctrack::execution_policy),
+                             decltype(std::execution::par_unseq)>);
+#endif
 
 static int failures = 0;
 
