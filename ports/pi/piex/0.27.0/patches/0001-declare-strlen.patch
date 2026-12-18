@@ -1,0 +1,5 @@
+--- a/src/image_type_recognition/image_type_recognition_lite.cc
++++ b/src/image_type_recognition/image_type_recognition_lite.cc
+@@ -26,0 +27,2 @@
++// Changed for cabin-ports on 2026-12-17 to declare strlen.
++#include <string.h>
