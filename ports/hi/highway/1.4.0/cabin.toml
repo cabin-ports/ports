@@ -6,17 +6,24 @@ strip-prefix = "highway-1.4.0"
 # Patch 0001 reads the group masks from the Windows record on older
 # SDKs and MinGW-w64 12, which lack the GroupMasks array.
 # Earlier SDKs also lack names for two processor relationships.
-# hwy/contrib/thread_pool/topology.cc lines in 0001 (Apache-2.0, 4(c)):
+# Patch 0002 passes a void* to FreeBSD's _umtx_op, which does not
+# accept a volatile void*.
+# hwy/contrib/thread_pool/topology.cc and futex.h lines in 0001 and
+# 0002 (Apache-2.0, 4(c)):
 # Copyright 2024 Google LLC
-patches = ["patches/0001-windows-topology.patch"]
+patches = [
+  "patches/0001-windows-topology.patch",
+  "patches/0002-freebsd-umtx.patch",
+]
 
 # LICENSE offers Apache-2.0 or BSD-3-Clause.  VQSort's HeapSort also
 # carries Apache-2.0 for the LLVM code (vqsort-inl.h:159).
+# thread_pool.h identifies modified BSD-3-Clause code from JPEG XL.
 # random-inl.h retains the original generator's CC0-1.0 terms.
 [package]
 name = "cabin-ports/highway"
 version = "1.4.0"
-license = "Apache-2.0 AND CC0-1.0"
+license = "Apache-2.0 AND BSD-3-Clause AND CC0-1.0"
 include = [
   "LICENSE",
   "hwy/abort.h",
@@ -97,6 +104,10 @@ include = [
   "hwy/contrib/sort/vqsort_u64a.cc",
   "hwy/contrib/sort/vqsort_u64d.cc",
   "hwy/contrib/sort/vqsort.cc",
+  "hwy/contrib/thread_pool/futex.h",
+  "hwy/contrib/thread_pool/spin.h",
+  "hwy/contrib/thread_pool/thread_pool.cc",
+  "hwy/contrib/thread_pool/thread_pool.h",
   "hwy/contrib/thread_pool/topology.cc",
   "hwy/contrib/thread_pool/topology.h",
   "hwy/contrib/unroller/unroller-inl.h",
@@ -108,11 +119,13 @@ include = [
 # under GCC and Clang, hwy/ops/set_macros-inl.h gives each target's code
 # its own target attributes, and MSVC exposes every intrinsic without
 # one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter, image
-# and topology support from hwy_contrib (CMakeLists.txt:215-249) in the
-# same static archive so a dependency on highway still selects hwy unambiguously.
+# and thread pool (including topology) from hwy_contrib (CMakeLists.txt:
+# 215-249) in the same archive to keep bare highway dependencies unambiguous.
 # Do not link a second copy from hwy_contrib.  The standalone contrib
-# headers are included.  Thread pool, MatVec, hwy_test, tests and
-# examples are not ported.
+# headers are included.  MatVec, hwy_test, tests and examples are not ported.
+# Leave PROFILER_ENABLED at its default of 0. It changes the layout
+# of the pool's shared state. To avoid private Apple APIs, define
+# HWY_DISABLE_FUTEX before including the pool.
 # thread_pool.h includes stats.h, which CMake omits. Include the stats
 # library from BUILD:200-207 so Assimilate and ToString also link.
 # Keep at least one field in Stats::ToString to initialize its buffer.
@@ -195,10 +208,33 @@ cxx-standard = "c++17"
 interface-cxx-standard = "c++11"
 links = "hwy"
 
-# On WebAssembly, topology.cc requires Emscripten's threading API,
+# Both sources need Emscripten's threading API on WebAssembly,
 # which WASI does not provide.
 [target.'cfg(not(family = "wasm"))'.sources]
-hwy = ["hwy/contrib/thread_pool/topology.cc"]
+hwy = [
+  "hwy/contrib/thread_pool/thread_pool.cc",
+  "hwy/contrib/thread_pool/topology.cc",
+]
+
+# The thread pool uses std::thread. On Android pthreads are in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# Cabin cannot probe for the Windows 8 SDK calls and import library
+# as CMake does. MSVC and clang-cl autolink synchronization.lib.
+# MinGW GCC needs libsynchronization.a even for core-only clients.
+# Other Windows drivers must supply the import library themselves.
+# For older targets or missing SDK support, turn off default features
+# on all dependency edges and define HWY_DISABLE_FUTEX in pool clients.
+[features]
+default = ["win32-futex"]
+win32-futex = []
+
+[target.'cfg(all(os = "windows", not(feature = "win32-futex")))'.profile]
+defines = ["HWY_DISABLE_FUTEX"]
+
+[target.'cfg(all(os = "windows", cxx = "gcc", feature = "win32-futex"))'.profile]
+link-libs = ["synchronization"]
 
 # Upstream links libatomic where 1- or 8-byte std::atomic operations are
 # not lock-free (cmake/FindAtomics.cmake, CMakeLists.txt:558): GCC on

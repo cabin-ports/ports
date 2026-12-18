@@ -1,0 +1,13 @@
+[package]
+name = "no-win32-futex"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[target.'cfg(os = "windows")'.dependencies]
+"cabin-ports/highway" = { version = "=1.4.0", default-features = false }
+
+[target.no-win32-futex]
+type = "test"
+sources = ["main.cc"]
+defines = ["HWY_DISABLE_FUTEX"]
+deps = ["cabin-ports/highway"]
