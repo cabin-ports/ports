@@ -92,6 +92,8 @@ include = [
   "lib/hmac-md5.h",
   "lib/hmac.c",
   "lib/init.c",
+  "lib/krb5-wrapper.c",
+  "lib/krb5-wrapper.h",
   "lib/libsmb2.c",
   "lib/md4.h",
   "lib/md4c.c",
@@ -150,15 +152,22 @@ include = [
 # MSVC.
 c-standard = "c11"
 
+# macOS supplies the two frameworks used by upstream's default build.
+# Disable default features for --without-libkrb5 or an SDK without them.
+# Other systems need a separate probe for compatible GSS and krb5 libraries.
+[features]
+default = ["macos-kerberos"]
+macos-kerberos = []
+
 [profile]
 include-dirs = ["include", "include/smb2"]
 # cmake/ConfigureChecks.cmake adds it on every platform.
 defines = ["_FILE_OFFSET_BITS=64"]
 
 # The library lib/CMakeLists.txt builds off the consoles and ESP-IDF:
-# SMB2_CORE_SOURCES and aes_apple.c.  Not ported: Kerberos (krb5-wrapper.c),
-# SMB over QUIC and SMB Direct, which need system libraries no port provides;
-# the OpenSSL backend, off by default; libdcerpc; the shared library; utils,
+# SMB2_CORE_SOURCES and aes_apple.c, with Kerberos on macOS. Excludes
+# SMB over QUIC and SMB Direct, which need system libraries no port provides,
+# the optional OpenSSL backend, libdcerpc, the shared library, utils,
 # examples and tests.
 [target.smb2]
 type = "library"
@@ -264,6 +273,15 @@ defines = [
 # aes128ccm.c calls (check-linux fails without it).
 [target.'cfg(os = "linux")'.profile]
 defines = ["HAVE_GETRANDOM", "HAVE_SYS_RANDOM_H", "_DEFAULT_SOURCE"]
+
+# Like lib/Makefile.am, compile the wrapper even with Kerberos disabled.
+# The file guards its implementation with HAVE_LIBKRB5.
+[target.'cfg(os = "macos")'.sources]
+smb2 = ["lib/krb5-wrapper.c"]
+
+[target.'cfg(all(os = "macos", feature = "macos-kerberos"))'.profile]
+defines = ["HAVE_GSS_GSS_H", "HAVE_LIBKRB5"]
+frameworks = ["GSS", "Kerberos"]
 
 [target.'cfg(os = "macos")'.profile]
 defines = [
