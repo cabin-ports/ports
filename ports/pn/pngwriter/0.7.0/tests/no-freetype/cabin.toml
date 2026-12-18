@@ -1,0 +1,12 @@
+[package]
+name = "no-freetype"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/pngwriter" = { version = "=0.7.0", default-features = false, features = ["no-freetype"] }
+
+[target.no-freetype]
+type = "test"
+sources = ["main.cc"]
+deps = ["cabin-ports/pngwriter:PNGwriter-no-freetype"]
