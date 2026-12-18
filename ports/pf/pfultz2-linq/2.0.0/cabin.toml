@@ -1,0 +1,51 @@
+[package.upstream]
+url = "https://github.com/pfultz2/Linq/archive/refs/tags/v2.0.tar.gz"
+checksum = "sha256:4c0acd31c28ef81b8f37b30f489a4b64c2025e3262bcc458a78e45b7335c7ba0"
+format = "tar.gz"
+strip-prefix = "Linq-2.0"
+# With libc++, make_map.h uses std::multimap before group_by.h includes <map>.
+patches = ["patches/0001-include-map.patch"]
+
+[package]
+name = "cabin-ports/pfultz2-linq"
+version = "2.0.0"
+license = "BSL-1.0"
+include = ["linq.h", "linq", "patches"]
+
+[dependencies]
+"cabin-ports/boost-config" = "=1.92.0"
+"cabin-ports/boost-core" = "=1.92.0"
+"cabin-ports/boost-fusion" = "=1.92.0"
+"cabin-ports/boost-iterator" = "=1.92.0"
+"cabin-ports/boost-mpl" = "=1.92.0"
+"cabin-ports/boost-optional" = "=1.92.0"
+"cabin-ports/boost-preprocessor" = "=1.92.0"
+"cabin-ports/boost-range" = "=1.92.0"
+"cabin-ports/boost-tuple" = "=1.92.0"
+"cabin-ports/boost-type-traits" = "=1.92.0"
+"cabin-ports/boost-unordered" = "=1.92.0"
+"cabin-ports/boost-utility" = "=1.92.0"
+
+[target.linq]
+type = "header-only"
+include-dirs = ["."]
+# Measured with Apple Clang and libc++. C++20 removes std::result_of,
+# used in detail/result_of.h and select_many.h.
+# With Boost 1.92.0, the README's LINQ(...) where and select examples fail
+# to preprocess on Apple Clang in C++11 through C++17. The pipe extensions work.
+# Upstream documents partial MSVC support in README.md under Requirements.
+interface-cxx-standard = { min = "c++11", max = "c++17" }
+deps = [
+  { name = "cabin-ports/boost-config", public = true },
+  { name = "cabin-ports/boost-core", public = true },
+  { name = "cabin-ports/boost-fusion", public = true },
+  { name = "cabin-ports/boost-iterator", public = true },
+  { name = "cabin-ports/boost-mpl", public = true },
+  { name = "cabin-ports/boost-optional", public = true },
+  { name = "cabin-ports/boost-preprocessor", public = true },
+  { name = "cabin-ports/boost-range", public = true },
+  { name = "cabin-ports/boost-tuple", public = true },
+  { name = "cabin-ports/boost-type-traits", public = true },
+  { name = "cabin-ports/boost-unordered", public = true },
+  { name = "cabin-ports/boost-utility", public = true },
+]
