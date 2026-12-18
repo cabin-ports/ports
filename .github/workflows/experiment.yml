@@ -1,0 +1,87 @@
+name: Experiment (never merge)
+
+# Verifies every port with candidate Cabin commits that are not on
+# cabinpkg/cabin's main.  This workflow exists only on a draft pull
+# request that is closed, never merged.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  candidate:
+    name: ${{ matrix.label }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: zc-wave-with-flag, os: windows-2025-vs2026, rev: 648f99833d287183cfc7b3f17ff7db8c569e2120, since: 'HEAD^2~5' }
+          - { label: zc-wave-without-flag, os: windows-2025-vs2026, rev: 23eddf674708c1dd8c32fc9c69b4e2efde156cf4, since: 'HEAD^2~5' }
+    env:
+      CABIN_SDK_OPENSSL_DIR: ${{ startsWith(matrix.os, 'windows') && 'C:\Program Files\OpenSSL' || '/opt/homebrew/opt/openssl@3' }}
+      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          toolchain: "1.100.1"
+          cache: false
+          rustflags: ""
+      - name: Install the candidate cabin
+        shell: bash
+        env:
+          CABIN_REV: ${{ matrix.rev }}
+        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+      - name: Set up MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1.13.0
+      - name: Drop the image's Microsoft APT source
+        if: runner.os == 'Linux'
+        run: sudo rm /etc/apt/sources.list.d/microsoft-prod.list
+      - name: Start MySQL and install Redis, OpenCL, and libudev
+        if: runner.os == 'Linux'
+        run: |
+          sudo systemctl start mysql.service
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev
+      - name: Put the image's OpenSSL first on PATH
+        if: runner.os == 'Windows'
+        shell: bash
+        run: printf '%s\n' 'C:\Program Files\OpenSSL\bin' >> "$GITHUB_PATH"
+      - name: Name the image's Python for build scripts
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Add-Content $env:GITHUB_ENV ("CABIN_SDK_PYTHON_DIR=" + (Split-Path (Get-Command python).Source))
+      - name: Install MPI
+        uses: mpi4py/setup-mpi@v1.4.5
+        with:
+          mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
+      - name: List the ports
+        shell: bash
+        run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
+      # An empty PORTS_CHANGED_SINCE selects every port.
+      - name: Select the ports
+        shell: bash
+        env:
+          PORTS_CHANGED_SINCE: ${{ matrix.since }}
+        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/selected"
+      - name: Verify them
+        shell: bash
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going

@@ -9,6 +9,11 @@ workflows:
         - 'actions/setup-go@v7.1.0'
         - 'ilammy/msvc-dev-cmd@v1.13.0'
         - 'mpi4py/setup-mpi@v1.4.5'
+    '.github/workflows/experiment.yml':
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+        - 'actions/checkout@v7.0.1'
+        - 'ilammy/msvc-dev-cmd@v1.13.0'
+        - 'mpi4py/setup-mpi@v1.4.5'
     '.github/workflows/publish.yml':
         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
         - 'actions/checkout@v7.0.1'
