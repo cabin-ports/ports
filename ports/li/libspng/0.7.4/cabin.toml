@@ -6,10 +6,11 @@ checksum = "sha256:47ec02be6c0a6323044600a9221b049f63e1953faf816903e7383d4dc4234
 format = "tar.gz"
 strip-prefix = "libspng-0.7.4"
 # Patch 0001 restores Meson's AVX2 dispatch for the Up filter on
-# x86-64 Linux with glibc and GCC or Clang. Check headers because Cabin
-# also reports native musl hosts as gnu. The recipe cannot run
-# Meson's link probe, so the linker must support GNU IFUNC unless
-# the build defines SPNG_DISABLE_OPT.
+# x86-64 Linux with glibc and GCC or Clang, and macOS with Clang.
+# Check headers because Cabin also reports native musl hosts as gnu.
+# Cabin cannot run Meson's link probe. Unless SPNG_DISABLE_OPT is
+# defined, the linker needs GNU IFUNC on Linux or Clang's Mach-O
+# resolver on macOS when the compiler exposes both attributes.
 patches = ["patches/0001-detect-target-clones.patch"]
 
 # "BSD-2-Clause AND libpng-2.0" (spng/spng.c:1): LICENSE covers libspng,
