@@ -1,0 +1,27 @@
+[package.upstream]
+url = "https://github.com/sago007/PlatformFolders/archive/refs/tags/4.3.0.tar.gz"
+checksum = "sha256:4d1c3139882c55f4f1206d89157a699224476e17fbeda68d891ddfb61f901ffd"
+format = "tar.gz"
+strip-prefix = "PlatformFolders-4.3.0"
+
+[package]
+name = "cabin-ports/platform-folders"
+# The release tag and CHANGELOG.md agree on 4.3.0. CMakeLists.txt still says 4.2.0.
+version = "4.3.0"
+license = "MIT"
+include = ["LICENSE", "sago"]
+
+[target.platform_folders]
+type = "library"
+sources = ["sago/platform_folders.cpp"]
+# CMake installs the header under sago/ and exposes it directly in the build tree.
+include-dirs = [".", "sago"]
+# CMake requires C++11. C++14 is the oldest standard Cabin can request from MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "platform_folders"
+
+# CMake supplies these libraries for SHGetKnownFolderPath, CoTaskMemFree and the folder IDs.
+[target.'cfg(os = "windows")'.profile]
+defines = ["_WIN32_WINNT=0x0601", "WINVER=0x0601"]
+link-libs = ["shell32", "ole32", "uuid"]
