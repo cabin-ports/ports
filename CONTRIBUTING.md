@@ -381,3 +381,11 @@ retiring an entire port removes the whole `ports/<prefix>/<name>/` directory.
 A version found to have a blocker ([Pull requests](#pull-requests)) after it entered the catalog is
 removed the same way, together with the versions that require it.  Only the maintainers decide such
 a removal; a pull request that finds a restriction states the evidence and waits for their decision.
+
+### Restoring the SlickQuant ports
+
+The release archives for `slick-queue` 2.3.0 and `slick-stream-buffer` 2.1.0 returned HTTP 404
+from both GitHub and codeload.  Searches of public forks, the Internet Archive and source caches
+found no copy matching either pin.  A build with an empty cache cannot fetch either archive.
+To restore one, recover its recipe and consumer test from `99854af37`, verify a fresh public
+download against the original SHA-256 and run the [checks](#checks).
