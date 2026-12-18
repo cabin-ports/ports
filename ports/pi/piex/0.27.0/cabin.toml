@@ -1,0 +1,56 @@
+[package.upstream]
+url = "https://github.com/google/piex/archive/refs/tags/v0.27.tar.gz"
+checksum = "sha256:10d81f58fb81784676552447ab37e8f82f7998752533e5299690837a9295138c"
+format = "tar.gz"
+strip-prefix = "piex-0.27"
+# The CR3 detector calls strlen without its header, which fails with GCC.
+patches = ["patches/0001-declare-strlen.patch"]
+
+[package]
+name = "cabin-ports/piex"
+# Upstream tags this release v0.27.
+version = "0.27.0"
+license = "Apache-2.0"
+include = ["LICENSE", "patches", "src"]
+# The headers and three support libraries compile as C++11. Cabin's
+# oldest implementation standard for MSVC is C++14.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+[target.binary_parse]
+type = "library"
+sources = [
+  "src/binary_parse/cached_paged_byte_array.cc",
+  "src/binary_parse/range_checked_byte_ptr.cc",
+]
+include-dirs = ["."]
+links = "binary_parse"
+
+[target.image_type_recognition]
+type = "library"
+sources = ["src/image_type_recognition/image_type_recognition_lite.cc"]
+include-dirs = ["."]
+deps = [{ name = "binary_parse", public = true }]
+links = "image_type_recognition"
+
+[target.tiff_directory]
+type = "library"
+sources = ["src/tiff_directory/tiff_directory.cc"]
+include-dirs = ["."]
+deps = ["binary_parse"]
+links = "tiff_directory"
+
+# In v0.27 the TIFF parser follows SubIFDs only for offsets of type LONG.
+# It skips offsets of type IFD (13), so DNG metadata there can be missed.
+[target.piex]
+type = "library"
+sources = ["src/piex.cc", "src/piex_cr3.cc", "src/tiff_parser.cc"]
+include-dirs = ["."]
+# piex_cr3.cc uses C++20 designated initializers.
+cxx-standard = "c++20"
+deps = [
+  "binary_parse",
+  { name = "image_type_recognition", public = true },
+  { name = "tiff_directory", public = true },
+]
+links = "piex"
