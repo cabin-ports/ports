@@ -1,0 +1,61 @@
+[package.upstream]
+url = "https://github.com/pngwriter/pngwriter/archive/refs/tags/0.7.0.tar.gz"
+checksum = "sha256:82d46eef109f434f95eba9cf5908710ae4e75f575fd3858178ad06e800152825"
+format = "tar.gz"
+strip-prefix = "pngwriter-0.7.0"
+
+[package]
+name = "cabin-ports/pngwriter"
+version = "0.7.0"
+license = "GPL-2.0-or-later"
+include = ["doc/LICENSE", "src"]
+# README.md warns against reading untrusted PNGs.
+
+# Upstream specifies C++98 in README.md. The FreeType port requires C++11
+# from consumers. C++14 is the first mode Cabin can request from MSVC.
+cxx-standard = "c++14"
+interface-c-standard = "none"
+
+[dependencies]
+"cabin-ports/freetype" = { version = "^2.15", optional = true }
+"cabin-ports/libpng" = "^1.6"
+"cabin-ports/zlib" = "^1.3"
+
+# Match CMake's AUTO with FreeType available. To omit it, disable defaults,
+# enable no-freetype and link PNGwriter-no-freetype. Link only one target
+# per program because both export the same symbols.
+[features]
+default = ["freetype"]
+freetype = ["dep:cabin-ports/freetype"]
+no-freetype = []
+
+[target.PNGwriter]
+type = "library"
+links = "PNGwriter"
+required-features = ["freetype"]
+sources = ["src/pngwriter.cc"]
+include-dirs = ["src"]
+interface-cxx-standard = "c++11"
+defines = ["USE_FREETYPE"]
+interface-defines = ["USE_FREETYPE"]
+deps = [
+  { name = "cabin-ports/freetype", public = true },
+  { name = "cabin-ports/libpng", public = true },
+  { name = "cabin-ports/zlib", public = true },
+]
+
+[target.PNGwriter-no-freetype]
+type = "library"
+required-features = ["no-freetype"]
+sources = ["src/pngwriter.cc"]
+include-dirs = ["src"]
+interface-cxx-standard = "c++98"
+defines = ["NO_FREETYPE"]
+interface-defines = ["NO_FREETYPE"]
+deps = [
+  { name = "cabin-ports/libpng", public = true },
+  { name = "cabin-ports/zlib", public = true },
+]
+
+[target.'cfg(not(os = "windows"))'.profile]
+link-libs = ["m"]
