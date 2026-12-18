@@ -71,6 +71,7 @@ include = [
   "hwy/contrib/image/image.h",
   "hwy/contrib/math/fast_math-inl.h",
   "hwy/contrib/math/math-inl.h",
+  "hwy/contrib/matvec/matvec-inl.h",
   "hwy/contrib/random/random-inl.h",
   "hwy/contrib/sort/order.h",
   "hwy/contrib/sort/shared-inl.h",
@@ -121,8 +122,12 @@ include = [
 # one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter, image
 # and thread pool (including topology) from hwy_contrib (CMakeLists.txt:
 # 215-249) in the same archive to keep bare highway dependencies unambiguous.
-# Do not link a second copy from hwy_contrib.  The standalone contrib
-# headers are included.  MatVec, hwy_test, tests and examples are not ported.
+# Do not link a second copy from hwy_contrib. Leave out hwy_test,
+# tests and examples.
+# MatVec streams whole vectors. Use a 64-byte aligned output buffer
+# and a vector width that divides 64 bytes to avoid overrunning a chunk.
+# On x86 use ThreadPool(0) for MatVec. Only the caller flushes its
+# streaming stores before reading the result.
 # Leave PROFILER_ENABLED at its default of 0. It changes the layout
 # of the pool's shared state. To avoid private Apple APIs, define
 # HWY_DISABLE_FUTEX before including the pool.

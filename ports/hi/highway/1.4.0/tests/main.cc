@@ -26,6 +26,7 @@
 #include <atomic>
 #include <thread>
 
+#include "hwy/contrib/matvec/matvec-inl.h"
 #include "hwy/contrib/thread_pool/thread_pool.h"
 #endif
 
@@ -58,6 +59,26 @@ namespace HWY_NAMESPACE {
 namespace hn = hwy::HWY_NAMESPACE;
 
 size_t VectorBytes() { return hn::Lanes(hn::ScalableTag<uint8_t>()); }
+
+#if !HWY_ARCH_WASM
+void CheckMatVec() {
+  // Exercise two 64-byte output chunks and a remainder row.
+  if (16 % hn::Lanes(hn::ScalableTag<float>()) != 0) return;
+  float mat[33 * 17] = {}, vec[17] = {};
+  alignas(64) float out[33] = {};
+  vec[0] = 2;
+  vec[1] = 3;
+  vec[16] = -1;
+  for (size_t i = 0; i < 33; ++i) {
+    mat[i * 17] = static_cast<float>(i + 1);
+    mat[i * 17 + 1] = 2;
+    mat[i * 17 + 16] = 1;
+  }
+  hwy::ThreadPool pool(0);
+  hn::MatVec<33, 17>(mat, vec, out, pool);
+  for (size_t i = 0; i < 33; ++i) CHECK(out[i] == 2 * i + 7);
+}
+#endif
 
 void CheckAlgorithms() {
   const hn::ScalableTag<float> d;
@@ -259,6 +280,7 @@ int main() {
   CheckStats();
 #if !HWY_ARCH_WASM
   CheckThreadPool();
+  probe::HWY_NAMESPACE::CheckMatVec();
   const size_t total = hwy::TotalLogicalProcessors();
   CHECK(total > 0 && total <= hwy::kMaxLogicalProcessors);
 #if HWY_OS_WIN
