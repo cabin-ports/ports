@@ -53,3 +53,7 @@ links = "Catch2"
 
 [target.'cfg(feature = "custom-main")'.profile]
 defines = ["CATCH_AMALGAMATED_CUSTOM_MAIN"]
+
+# The amalgamation calls __android_log_write with either entry point.
+[target.'cfg(os = "android")'.profile]
+link-libs = ["log"]
