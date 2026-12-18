@@ -1,0 +1,57 @@
+[package.upstream]
+url = "https://github.com/mrtazz/plustache/archive/refs/tags/0.4.0.tar.gz"
+checksum = "sha256:83960c412a7c176664c48ba4d718e72b5d39935b24dc13d7b0f0840b98b06824"
+format = "tar.gz"
+strip-prefix = "plustache-0.4.0"
+# Patch 0001 adds the installed version.h as m4 generates it. Makefile.packaging.mk
+# takes VERSION from the Git tag, overriding configure.ac's 0.3.0.
+# MIT notice for the lines from m4/version.h.m4 in patch 0001, as required for copies.
+# Copyright (c) 2010 Daniel Schauenberg
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files (the
+# "Software"), to deal in the Software without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to
+# the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+# LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+# OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+# WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+patches = ["patches/0001-version-header.patch"]
+
+[package]
+name = "cabin-ports/plustache"
+version = "0.4.0"
+license = "MIT"
+include = ["LICENSE", "include", "patches", "src/context.cpp", "src/template.cpp"]
+# Upstream specifies no standard. C++14 is Cabin's floor for MSVC.
+# The headers work with C++11 (measured), as both Boost ports require.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+
+# template.hpp includes both. Boost.Regex 1.92 provides the C++ API header-only.
+[dependencies]
+"cabin-ports/boost-algorithm" = "=1.92.0"
+"cabin-ports/boost-regex" = "=1.92.0"
+
+# The static library built by both Libtool and MSVC. Cabin cannot express
+# Libtool's shared library versioning (-version-info 2:1:1). Makefile.am
+# always requests -fPIC. Cabin adds it when linking into a shared library.
+[target.plustache]
+type = "library"
+links = "plustache"
+sources = ["src/template.cpp", "src/context.cpp"]
+include-dirs = ["include"]
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-regex", public = true },
+]
