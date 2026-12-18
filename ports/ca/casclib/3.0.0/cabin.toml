@@ -6,6 +6,9 @@ strip-prefix = "CascLib-3.0"
 # Patch 0001 includes <assert.h> instead of <cassert> in the macOS block of
 # the consumers' CascPort.h, which a C consumer cannot compile (measured on
 # macOS arm64: 'cassert' file not found).
+# Patch 0002 enables CMake's Unicode mismatch check only in the Windows
+# branch of the installed header. Cabin cannot vary interface-defines by
+# platform, so consumers see the macro after including CascPort.h.
 # MIT License notice of CascLib (LICENSE), covering src/CascPort.h, whose lines
 # 0001 carries (the License's condition that copies include it):
 # Copyright (c) 2014 Ladislav Zezula
@@ -27,7 +30,10 @@ strip-prefix = "CascLib-3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-assert-h-for-c-consumers.patch"]
+patches = [
+  "patches/0001-include-assert-h-for-c-consumers.patch",
+  "patches/0002-windows-unicode-check.patch",
+]
 
 # The two headers upstream installs (CMakeLists.txt:179); src/ also holds the
 # private headers.
@@ -92,14 +98,12 @@ link-libs = ["pthread"]
 
 # Upstream's CMake also links wininet on Windows, which no source uses.
 [target.'cfg(os = "windows")'.profile]
+defines = ["CASCLIB_DETECT_UNICODE_MISMATCHES"]
 link-libs = ["ws2_32"]
 
 # The static library of upstream's CMakeLists.txt, built against the zlib
 # port as with its CASC_USE_SYSTEM_ZLIB.  Not ported: the shared library and
-# the Windows-only CASC_UNICODE option (off by default).  CMake makes
-# CASCLIB_DETECT_UNICODE_MISMATCHES public on Windows only; interface-defines
-# cannot vary by platform, so elsewhere too CascLib.h then rejects a consumer
-# that defines _UNICODE.
+# the Windows-only CASC_UNICODE option (off by default).
 # Upstream states no standard.  The headers compile as C99 and C++98
 # (measured: clang and GCC -pedantic-errors, the headers on -isystem as Cabin
 # passes them); c11 and c++14 are the oldest standards cl accepts.
@@ -147,12 +151,10 @@ defines = [
   "CASC_USE_SYSTEM_ZLIB",
   "CASCLIB_NO_AUTO_LINK_LIBRARY",
   "CASCLIB_NODEBUG",
-  "CASCLIB_DETECT_UNICODE_MISMATCHES",
 ]
 interface-defines = [
   "CASCLIB_NO_AUTO_LINK_LIBRARY",
   "CASCLIB_NODEBUG",
-  "CASCLIB_DETECT_UNICODE_MISMATCHES",
 ]
 # src/overwatch/aes.cpp exports libcrypto's AES_set_encrypt_key and AES_set_decrypt_key.
 links = "crypto"

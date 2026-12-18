@@ -1,3 +1,7 @@
+// Outside Windows, TCHAR stays narrow even in a client using _UNICODE.
+#if !defined(_WIN32) && !defined(_WIN64) && !defined(_UNICODE)
+#define _UNICODE
+#endif
 #include <CascLib.h>
 
 #include <cstdio>
