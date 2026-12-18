@@ -3,20 +3,21 @@ url = "https://github.com/ph3at/libenvpp/archive/refs/tags/v1.5.3.tar.gz"
 checksum = "sha256:c928547f93626b692aeba609d2bcd051da695a3dc05e0fe45e52f34ed6ce02b5"
 format = "tar.gz"
 strip-prefix = "libenvpp-1.5.3"
+patches = ["patches/0001-windows-conversions.patch"]
 
 [package]
 name = "cabin-ports/libenvpp"
 version = "1.5.3"
 license = "Apache-2.0"
-include = ["LICENSE", "NOTICE", "README.md", "include", "source"]
+include = ["LICENSE", "NOTICE", "README.md", "include", "patches", "source"]
 
 # C++17 is CMakeLists.txt:38.  Both platform sources are listed as in
 # upstream's CMake; each is guarded by its LIBENVPP_PLATFORM_* macro.
 # LIBENVPP_CHECKS_ENABLED=0 and LIBENVPP_TESTS_ENABLED=0 are upstream's
 # PUBLIC values for a release build with its default LIBENVPP_CHECKS=OFF.
-# Cabin's interface-defines cannot be cfg-gated, so the platform macros reach
-# only this package's own compiles; consumers lose just the convert_string
-# declarations of detail/environment.hpp, which only the Windows source uses.
+# Cabin cannot condition interface-defines on the target. The patch detects
+# Windows in detail/environment.hpp so clients see both convert_string
+# overloads. The platform macros are not exported as compiler options.
 [target.libenvpp]
 type = "library"
 sources = [
