@@ -1,7 +1,10 @@
+#include <spdlog/details/os.h>
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/sinks/ostream_sink.h>
 #include <spdlog/spdlog.h>
 
+#include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -32,5 +35,18 @@ int main() {
   logger.set_level(spdlog::level::debug);
   logger.debug("now shown");
   if (out.str().find("[debug] test: now shown\n") == std::string::npos) return 2;
+
+  // MSVC's tmpfile can require write access to the drive root.
+  const char* dir = std::getenv("CABIN_PROFILE_DIR");
+  if (!dir || !*dir) return 3;
+  const std::string path = std::string(dir) + "/port-probe-spdlog.tmp";
+  std::FILE* file = std::fopen(path.c_str(), "w+b");
+  if (!file) return 4;
+  const bool wrote = spdlog::details::os::fwrite_bytes("a\0b", 3, file);
+  std::rewind(file);
+  const bool matched = std::fgetc(file) == 'a' && std::fgetc(file) == 0 &&
+                       std::fgetc(file) == 'b' && std::fgetc(file) == EOF && std::feof(file);
+  const int closed = std::fclose(file);
+  if (std::remove(path.c_str()) != 0 || closed != 0 || !wrote || !matched) return 5;
   return 0;
 }

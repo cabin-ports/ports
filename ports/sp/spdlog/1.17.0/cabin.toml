@@ -3,6 +3,11 @@ url = "https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz"
 checksum = "sha256:d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744"
 format = "tar.gz"
 strip-prefix = "spdlog-1.17.0"
+# CMakeLists.txt:250-262 probes stdio for unlocked writes. Check the
+# consumer's CRT headers instead of assuming availability from the OS.
+# Other C libraries retain fwrite even if they offer an unlocked call.
+patches = ["patches/0001-detect-unlocked-writes.patch"]
+
 [package]
 name = "cabin-ports/spdlog"
 version = "1.17.0"
@@ -11,15 +16,9 @@ version = "1.17.0"
 license = "MIT AND MIT WITH fmt-exception"
 # logos/ holds a JetBrains logo that no grant covers, so only the
 # headers and the license ship.
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
-# spdlog is consumed in its upstream-default header-only form. The
-# opt-in compiled variant (src/*.cpp with SPDLOG_COMPILED_LIB) is
-# intentionally not offered: it requires every consumer TU to see
-# the same SPDLOG_COMPILED_LIB define, and Cabin propagates include
-# dirs across dependency edges but not defines. The bundled {fmt}
-# copy under include/spdlog/fmt/bundled is used for the same reason
-# (external fmt needs SPDLOG_FMT_EXTERNAL in consumer TUs).
+# Use upstream's spdlog_header_only target with its bundled {fmt}.
 [target.spdlog]
 type = "header-only"
 include-dirs = ["include"]
