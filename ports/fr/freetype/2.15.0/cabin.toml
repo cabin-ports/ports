@@ -3,6 +3,12 @@ url = "https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.
 checksum = "sha256:9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64"
 format = "tar.gz"
 strip-prefix = "freetype-2.15.0"
+# 0001 changes src/hvf/hvf.c to detect the macOS or iOS SDK's HVF
+# header and library stub for both Apple and upstream Clang and keep
+# the runtime check (CMakeLists.txt:338-367,565-568). Only the driver
+# object requests libhvf through Mach-O autolinking. A manifest link-libs
+# entry would break older SDKs. Other compilers keep the fallback driver.
+patches = ["patches/0001-detect-apple-hvf.patch"]
 
 [package]
 name = "cabin-ports/freetype"
@@ -19,6 +25,7 @@ include = [
   "docs/FTL.TXT",
   "docs/GPLv2.TXT",
   "include",
+  "patches",
   "src",
 ]
 
@@ -27,8 +34,7 @@ include = [
 # instead of the bundled copy, bzip2, libpng for PNG color glyphs, and
 # brotli for WOFF2.  Cabin cannot gate a target's dependency on a feature,
 # so they are always on.  Run-time HarfBuzz loading is kept on Linux only
-# (see the last profile table); Apple's HVF library is not ported, so HVF
-# stays off.
+# (see the last profile table).
 [dependencies]
 "cabin-ports/brotli" = "^1.2"
 "cabin-ports/bzip2" = "^1.0.8"
