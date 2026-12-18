@@ -112,6 +112,10 @@ include = [
   "hwy/contrib/thread_pool/topology.cc",
   "hwy/contrib/thread_pool/topology.h",
   "hwy/contrib/unroller/unroller-inl.h",
+  "hwy/tests/hwy_gtest.h",
+  "hwy/tests/test_util-inl.h",
+  "hwy/tests/test_util.cc",
+  "hwy/tests/test_util.h",
   "patches",
 ]
 
@@ -122,8 +126,9 @@ include = [
 # one.  hwy/auto_tune.h uses VQSort by default.  Keep the sorter, image
 # and thread pool (including topology) from hwy_contrib (CMakeLists.txt:
 # 215-249) in the same archive to keep bare highway dependencies unambiguous.
-# Do not link a second copy from hwy_contrib. Leave out hwy_test,
-# tests and examples.
+# Do not link a second copy from hwy_contrib. Include the installed
+# hwy_test helpers in the same archive. Clients of hwy_gtest.h or
+# test_util-inl.h supply GoogleTest or set HWY_TEST_STANDALONE=1.
 # MatVec streams whole vectors. Use a 64-byte aligned output buffer
 # and a vector width that divides 64 bytes to avoid overrunning a chunk.
 # On x86 use ThreadPool(0) for MatVec. Only the caller flushes its
@@ -204,6 +209,7 @@ sources = [
   "hwy/contrib/sort/vqsort_u64a.cc",
   "hwy/contrib/sort/vqsort_u64d.cc",
   "hwy/contrib/sort/vqsort.cc",
+  "hwy/tests/test_util.cc",
 ]
 include-dirs = ["."]
 # Upstream builds as C++17 where available and advertises C++11 to

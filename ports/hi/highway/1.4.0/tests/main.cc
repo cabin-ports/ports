@@ -2,6 +2,7 @@
 // targets the library generates, including the portable fallback every
 // CPU supports (EMU128, or SCALAR under GCC before 16).
 #define HWY_COMPILE_ALL_ATTAINABLE
+#define HWY_TEST_STANDALONE 1
 
 #include <stdint.h>
 #include <stdio.h>
@@ -21,6 +22,7 @@
 #include "hwy/per_target.h"
 #include "hwy/stats.h"
 #include "hwy/targets.h"
+#include "hwy/tests/test_util-inl.h"
 
 #if !HWY_ARCH_WASM
 #include <atomic>
@@ -245,6 +247,15 @@ static void CheckImage() {
   CHECK(image.ConstRow(1)[0] == 456);
 }
 
+static void CheckBytesEqual() {
+  const unsigned char a[] = {1, 0, 2, 3};
+  const unsigned char b[] = {1, 0, 3, 4};
+  size_t pos = sizeof(a);
+  CHECK(hwy::BytesEqual(a, b, 2));
+  CHECK(!hwy::BytesEqual(a, b, sizeof(a), &pos));
+  CHECK(pos == 2);
+}
+
 static void CheckStats() {
   hwy::Stats first, second;
   first.Notify(2);
@@ -277,6 +288,7 @@ int main() {
   probe::HWY_NAMESPACE::CheckAlgorithms();
   CheckVQSort();
   CheckImage();
+  CheckBytesEqual();
   CheckStats();
 #if !HWY_ARCH_WASM
   CheckThreadPool();
