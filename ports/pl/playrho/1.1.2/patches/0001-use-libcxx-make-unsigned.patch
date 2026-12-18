@@ -1,0 +1,6 @@
+--- a/PlayRho/Common/Wider.hpp
++++ b/PlayRho/Common/Wider.hpp
+@@ -97 +97,2 @@
+-#if defined(PLAYRHO_INT128) && defined(PLAYRHO_UINT128)
++// Changed for cabin-ports on 2026-12-17: use libc++'s make_unsigned for __int128_t.
++#if defined(PLAYRHO_INT128) && defined(PLAYRHO_UINT128) && !defined(_LIBCPP_VERSION)
