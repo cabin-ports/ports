@@ -1,0 +1,9 @@
+--- a/include/minizip/ioapi.h
++++ b/include/minizip/ioapi.h
+@@ -47,0 +48,6 @@
++/* Changed for cabin-ports on 2026-12-17 to expose the macOS stdio aliases. */
++#if defined(__APPLE__) && defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) && \
++    !defined(USE_FILE32API) && !defined(MINIZIP_FOPEN_NO_64) && \
++    !defined(fopen64) && !defined(ftello64) && !defined(fseeko64)
++#define USE_FILE32API 1
++#endif

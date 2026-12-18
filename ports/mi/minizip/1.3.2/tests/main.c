@@ -105,6 +105,12 @@ static int reads_the_reference_archive(void) {
     unzFile uf;
     int ok;
     if (!write_file(reference_zip, sizeof reference_zip)) return fail("writing the reference archive");
+#if defined(__APPLE__) && defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__)
+    FILE* f = fopen64(path, "rb");
+    if (f == NULL) return fail("fopen64");
+    ok = fseeko64(f, 0, SEEK_END) == 0 && ftello64(f) == (long)sizeof reference_zip;
+    if (fclose(f) != 0 || !ok) return fail("reference archive size");
+#endif
     uf = unzOpen64(path);
     if (uf == NULL) return fail("unzOpen64 on the reference archive");
     ok = unzGetGlobalInfo64(uf, &gi) == UNZ_OK && gi.number_entry == 3 &&
