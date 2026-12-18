@@ -11,10 +11,13 @@ patches = ["patches/0001-use-libcxx-make-unsigned.patch"]
 name = "cabin-ports/playrho"
 version = "1.1.2"
 # PlayRho/Common/propagate_const.hpp carries the MIT license.
-license = "Zlib AND MIT"
+# Shape.hpp and Joint.hpp link the LLVM license for TypeCast without
+# identifying the original LLVM revision.
+license = "Zlib AND MIT AND Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE.txt", "PlayRho", "patches"]
 # PlayRho/CMakeLists.txt requires C++17 for the library and its consumers.
 cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
 
 # Upstream's default static build uses the float Real in the shipped
 # Common/Real.hpp. Keep USE_BOOST_UNITS undefined to match the library ABI.
@@ -108,5 +111,7 @@ interface-defines = [
 ]
 links = "PlayRho"
 
+# Cabin drops raw cxxflags from registry packages, so MSVC uses its
+# default conformance mode even though CMake requests /permissive-.
 [target.'cfg(any(cxx = "msvc", cxx = "clang-cl"))'.profile]
 defines = ["_SCL_SECURE_NO_WARNINGS"]
