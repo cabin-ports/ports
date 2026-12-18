@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/include/plustache/version.h
+@@ -0,0 +1,4 @@
++#ifndef INCLUDE_PLUSTACHE_VERSION_H_
++#define INCLUDE_PLUSTACHE_VERSION_H_
++#define PLUSTACHE_VERSION "0.4.0"
++#endif  // INCLUDE_PLUSTACHE_VERSION_H_
