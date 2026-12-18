@@ -1,0 +1,7 @@
+--- a/include/libenvpp/detail/environment.hpp
++++ b/include/libenvpp/detail/environment.hpp
+@@ -1,0 +2,4 @@
++// Changed for cabin-ports on 2026-12-17 to detect Windows in consumer builds.
++#if defined(_WIN32) && !defined(LIBENVPP_PLATFORM_WINDOWS)
++#define LIBENVPP_PLATFORM_WINDOWS 1
++#endif
