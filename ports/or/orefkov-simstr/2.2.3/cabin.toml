@@ -1,0 +1,32 @@
+[package.upstream]
+url = "https://github.com/orefkov/simstr/archive/refs/tags/rel2.2.3.tar.gz"
+checksum = "sha256:ecbb112d1b1948c2fcbf9938a821f443b1d951e36a5aabcb319b75c5b342ad93"
+format = "tar.gz"
+strip-prefix = "simstr-rel2.2.3"
+
+[package]
+name = "cabin-ports/orefkov-simstr"
+version = "2.2.3"
+license = "MIT"
+include = ["LICENSE", "include", "src"]
+
+# CMake links simdutf publicly and accepts an installed version without
+# a version constraint. Only the FetchContent fallback pins 7.5.0.
+[dependencies]
+"cabin-ports/simdutf" = "=9.3.3"
+
+# Upstream's default static library. Cabin omits CMake's hidden visibility
+# flags, so a shared object linking this archive may export simstr symbols.
+# On MSVC, Cabin passes /utf-8 but adds neither /Zc:strictStrings nor /natvis.
+[target.simstr]
+type = "library"
+sources = ["src/sstring.cpp", "src/simple_unicode.cpp"]
+include-dirs = ["include"]
+# CMakeLists.txt requires C++20. GCC and Clang reject sstring.h's
+# anonymous structs with -pedantic-errors.
+cxx-standard = "c++20"
+interface-cxx-standard = "c++20"
+# The C API in simple_unicode.h uses C99's <stdint.h>.
+interface-c-standard = "c99"
+links = "simstr"
+deps = [{ name = "cabin-ports/simdutf", public = true }]
