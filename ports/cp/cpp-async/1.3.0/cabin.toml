@@ -1,0 +1,17 @@
+[package.upstream]
+url = "https://github.com/microsoft/cpp-async/archive/refs/tags/v1.3.0.tar.gz"
+checksum = "sha256:288dd870b17b88cab0da97636ad594f574ed1262e2a16d681190eb857d9056c7"
+format = "tar.gz"
+strip-prefix = "cpp-async-1.3.0"
+
+[package]
+name = "cabin-ports/cpp-async"
+version = "1.3.0"
+license = "MIT"
+include = ["LICENSE", "include"]
+
+# C++20 is upstream's stated floor (README.md).
+[target.cpp-async]
+type = "header-only"
+include-dirs = ["include"]
+interface-cxx-standard = "c++20"
