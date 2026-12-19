@@ -3,6 +3,7 @@ url = "https://downloads.sourceforge.net/libpng/libpng-1.6.59.tar.gz"
 checksum = "sha256:86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad"
 format = "tar.gz"
 strip-prefix = "libpng-1.6.59"
+patches = ["patches/0001-enable-lsx-filters.patch"]
 
 [[package.upstream.copy]]
 from = "scripts/pnglibconf.h.prebuilt"
@@ -32,6 +33,7 @@ include = [
   "mips/filter_mmi_inline_assembly.c",
   "mips/filter_msa_intrinsics.c",
   "mips/mips_init.c",
+  "patches/0001-enable-lsx-filters.patch",
   "png.c",
   "png.h",
   "pngconf.h",
@@ -137,8 +139,9 @@ defines = [
   "PNG_MIPS_MMI_OPT=(__MIPSEL__*__mips_loongson_ext)",
 ]
 
-# The LSX initializer uses Linux getauxval. Cabin cannot apply -mlsx to
-# just these two files, so let pngpriv.h check compiler support first.
+# The initializer checks Linux HWCAP at runtime. Cabin cannot apply -mlsx
+# per source, so the patch uses GCC 15's target pragma just for the filters
+# on generic double-float builds. Other compilers need LSX already enabled.
 [target.'cfg(all(arch = "loongarch64", os = "linux"))'.sources]
 png = ["loongarch/loongarch_lsx_init.c", "loongarch/filter_lsx_intrinsics.c"]
 
