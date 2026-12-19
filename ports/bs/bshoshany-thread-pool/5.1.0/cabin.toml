@@ -34,9 +34,7 @@ include-dirs = ["include"]
 # std::move_only_function and concepts through feature-test macros.
 interface-cxx-standard = "c++17"
 
-# The workers are std::thread or std::jthread (:371, 381): pthreads on
-# Unix, which ConanCenter's recipe links on Linux and FreeBSD.  Folded
-# into libc since glibc 2.34, where the extra -lpthread is a harmless
-# no-op.
-[target.'cfg(family = "unix")'.profile]
+# The workers use std::thread or std::jthread. Android provides pthreads
+# in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
