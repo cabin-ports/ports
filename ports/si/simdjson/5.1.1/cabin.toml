@@ -77,5 +77,6 @@ links = "simdjson"
 include-dirs = ["src"]
 
 # Upstream links Threads::Threads publicly for parse_many's worker thread.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
