@@ -2,6 +2,9 @@
 // I/O callbacks (zipOpen2_64 / unzOpen2_64), seeks with the position APIs,
 // reads an entry raw and inflates it with zlib, and rebuilds a missing
 // central directory with mztools' unzRepair.
+#if defined(__APPLE__) && defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__)
+#define MINIZIP_FOPEN_NO_64 1
+#endif
 #include <minizip/mztools.h>
 #include <minizip/unzip.h>
 #include <minizip/zip.h>
@@ -11,6 +14,12 @@
 #include <cstring>
 #include <string>
 #include <vector>
+
+#if defined(__APPLE__) && defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__)
+#include <type_traits>
+static_assert(std::is_same<decltype(&ftello64), decltype(&ftello)>::value, "off_t tell callback");
+static_assert(std::is_same<decltype(&fseeko64), decltype(&fseeko)>::value, "off_t seek callback");
+#endif
 
 namespace {
 
