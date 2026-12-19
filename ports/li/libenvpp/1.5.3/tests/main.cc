@@ -71,6 +71,7 @@ int main() {
 
   // Direct lookup reads the real process environment through the platform sources.
 #ifdef _WIN32
+  static_assert(LIBENVPP_PLATFORM_WINDOWS == 1 && LIBENVPP_PLATFORM_UNIX == 0);
   const std::string utf8("A\0\xe6\xb0\xb4", 5);
   const std::wstring wide(L"A\0\u6c34", 3);
   CHECK(env::detail::convert_string(utf8) == wide);
@@ -79,6 +80,7 @@ int main() {
   CHECK(_putenv_s("CABIN_LIBENVPP_REAL", "17") == 0);
   CHECK(_putenv_s("CABIN_LIBENVPP_SURELY_UNSET", "") == 0);
 #else
+  static_assert(LIBENVPP_PLATFORM_WINDOWS == 0 && LIBENVPP_PLATFORM_UNIX == 1);
   CHECK(setenv("CABIN_LIBENVPP_REAL", "17", 1) == 0);
   CHECK(unsetenv("CABIN_LIBENVPP_SURELY_UNSET") == 0);
 #endif
