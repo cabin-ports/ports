@@ -4,12 +4,15 @@ url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.
 checksum = "sha256:85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f"
 format = "tar.gz"
 strip-prefix = "ngtcp2-1.26.0"
+# Patch 0001 restores CMake's byte-order check for the 64-bit fallback.
+# The same architecture can be little- or big-endian.
+patches = ["patches/0001-detect-big-endian.patch"]
 
 [package]
 name = "cabin-ports/ngtcp2"
 version = "1.26.0"
 license = "MIT"
-include = ["AUTHORS", "COPYING", "lib"]
+include = ["AUTHORS", "COPYING", "lib", "patches"]
 
 # The static core from lib/CMakeLists.txt. The shared library, TLS helpers
 # and examples are separate targets outside this port. Cabin leaves
@@ -80,8 +83,7 @@ links = "ngtcp2"
 defines = ["HAVE_ARPA_INET_H", "HAVE_NETINET_IN_H", "HAVE_UNISTD_H"]
 
 # _DEFAULT_SOURCE exposes the endian conversions and explicit_bzero
-# (glibc 2.25 or later) in strict C11. Outside Linux, ngtcp2_net.h
-# assumes little-endian byte order.
+# (glibc 2.25 or later) in strict C11.
 [target.'cfg(os = "linux")'.profile]
 defines = ["_DEFAULT_SOURCE", "HAVE_ENDIAN_H", "HAVE_DECL_BE64TOH=1", "HAVE_EXPLICIT_BZERO"]
 
