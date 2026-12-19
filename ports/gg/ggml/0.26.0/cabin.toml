@@ -261,11 +261,12 @@ defines = ["_GLIBCXX_ASSERTIONS"]
 # CMakeLists.txt:14-21) and registered (src/ggml-backend-reg.cpp:159-161):
 # here on macOS and iOS, the platforms Cabin links frameworks for.  The
 # backend is a fourth library upstream (src/CMakeLists.txt:394-395); the
-# defines this library adds for the others do nothing in ggml-blas.cpp, and
-# GGML_USE_BLAS, public on ggml there (:435-436), stays private here, since
-# Cabin's interface defines cannot depend on the platform.
+# defines this library adds for the others do nothing in ggml-blas.cpp.
 [target.'cfg(any(os = "macos", os = "ios"))'.sources]
 ggml = ["src/ggml-blas/ggml-blas.cpp"]
+
+[target.'cfg(any(os = "macos", os = "ios"))'.interface-defines]
+ggml = ["GGML_USE_BLAS"]
 
 [target.'cfg(any(os = "macos", os = "ios"))'.profile]
 defines = [

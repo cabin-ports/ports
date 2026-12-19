@@ -1,6 +1,10 @@
 // C consumer: builds graphs in a ggml context, runs them on the CPU backend,
 // and checks the values against sums computed here.
 #include <ggml.h>
+#include <ggml-backend.h>
+#ifdef GGML_USE_BLAS
+#include <ggml-blas.h>
+#endif
 #include <ggml-cpu.h>
 
 #include <math.h>
@@ -139,6 +143,12 @@ static void test_quantized(void) {
 int main(void) {
   CHECK(strcmp(ggml_version(), "0.26.0") == 0);
   CHECK(strcmp(ggml_commit(), "unknown") == 0);
+  ggml_backend_reg_t blas = ggml_backend_reg_by_name("BLAS");
+#ifdef GGML_USE_BLAS
+  CHECK(blas != NULL && blas == ggml_backend_blas_reg());
+#else
+  CHECK(blas == NULL);
+#endif
   test_fp16();
   test_graph();
   test_quantized();
