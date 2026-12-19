@@ -42,7 +42,6 @@ deps = [{ name = "cabin-ports/ltla-sanisizer", public = true }]
 
 # The std::thread scheme needs pthreads, which upstream's target does not
 # link: its tests get them through GoogleTest (tests/CMakeLists.txt:26-30).
-# Folded into libc since glibc 2.34, where the extra -lpthread is a
-# harmless no-op.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
