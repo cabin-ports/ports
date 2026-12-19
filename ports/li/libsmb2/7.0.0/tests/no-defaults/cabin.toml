@@ -1,12 +1,12 @@
 [package]
-name = "no-kerberos"
+name = "no-defaults"
 version = "0.0.0"
 c-standard = "c11"
 
-[target.'cfg(os = "macos")'.dependencies]
+[target.'cfg(family = "unix")'.dependencies]
 "cabin-ports/libsmb2" = { version = "=7.0.0", default-features = false }
 
-[target.no-kerberos]
+[target.no-defaults]
 type = "test"
 sources = ["main.c"]
 deps = ["cabin-ports/libsmb2"]

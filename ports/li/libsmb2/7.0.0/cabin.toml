@@ -153,11 +153,12 @@ include = [
 c-standard = "c11"
 
 # macOS supplies the two frameworks used by upstream's default build.
-# Disable default features for --without-libkrb5 or an SDK without them.
+# Omit macos-kerberos for --without-libkrb5 or an SDK without them.
 # Other systems need a separate probe for compatible GSS and krb5 libraries.
 [features]
-default = ["macos-kerberos"]
+default = ["macos-kerberos", "tcp-linger"]
 macos-kerberos = []
+tcp-linger = []
 
 [profile]
 include-dirs = ["include", "include/smb2"]
@@ -235,6 +236,11 @@ interface-defines = ["HAVE_STDINT_H=1", "HAVE_TIME_H=1"]
 # anonymous union, which C11 introduced.
 interface-c-standard = "c11"
 links = "smb2"
+
+# configure.ac and Apple's config.h leave TCP close behavior to the OS.
+# An undefined option selects --without-lingering-TCP-sockets in socket.c.
+[target.'cfg(all(family = "unix", feature = "tcp-linger"))'.profile]
+defines = ["CONFIGURE_OPTION_TCP_LINGER=1"]
 
 # The results of cmake/ConfigureChecks.cmake and of the random-source checks
 # in CMakeLists.txt that the sources read, in place of config.h.
