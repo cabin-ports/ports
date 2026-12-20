@@ -23,7 +23,8 @@ type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++14"
 
-# Upstream's Meson dependency links threads, which those spinlocks need before
-# glibc 2.34; its optional libatomic for Clang is left to consumers.
-[target.'cfg(family = "unix")'.profile]
+# Meson links threads for the spinlocks. These need libpthread before
+# glibc 2.34 and use libc on Android. Consumers supply libatomic if
+# Clang needs it.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
