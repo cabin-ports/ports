@@ -29,8 +29,9 @@ include-dirs = ["."]
 # README.md:250-257 and CMakeLists.txt:34: C++20.
 interface-cxx-standard = "c++20"
 
-# Upstream links Threads::Threads (CMakeLists.txt:296).
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads::Threads (CMakeLists.txt:296). Android
+# supplies pthreads in libc without a separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Upstream also links libatomic where its probe, the 128-bit compare-exchange
