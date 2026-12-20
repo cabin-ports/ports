@@ -35,5 +35,6 @@ deps = [
 
 # Upstream links Threads::Threads (CMakeLists.txt:31-32); model.hpp's
 # predict_multi runs fplus::transform_parallelly, which uses std::async.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
