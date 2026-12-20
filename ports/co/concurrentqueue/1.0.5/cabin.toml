@@ -47,9 +47,9 @@ interface-cxx-standard = "c++11"
 # where thread_local is enabled the queue's thread-exit notifier takes
 # std::mutex locks (concurrentqueue.h:213-225, 625, 639-643): pthreads,
 # which upstream's own build compiles with (build/makefile:7) and
-# ConanCenter's recipe links.  Folded into libc since glibc 2.34, where
-# the extra -lpthread is a harmless no-op.
-[target.'cfg(family = "unix")'.profile]
+# ConanCenter's recipe links. Android provides pthreads in libc
+# without a separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # The semaphore's timed wait calls clock_gettime
