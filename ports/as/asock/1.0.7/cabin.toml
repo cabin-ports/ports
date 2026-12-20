@@ -46,5 +46,5 @@ link-libs = ["ws2_32"]
 
 # Upstream's sample and test builds link pthread on Linux and macOS
 # (sample/CMakeLists.txt, test/CMakeLists.txt); nothing mentions Android.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
