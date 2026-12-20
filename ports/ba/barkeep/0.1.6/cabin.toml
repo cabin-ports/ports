@@ -43,8 +43,7 @@ type = "header-only"
 include-dirs = ["."]
 interface-cxx-standard = "c++17"
 
-# Displays render on a std::thread (barkeep.h:229): pthreads on Unix, which
-# upstream's own build links (meson.build:12).  Folded into libc since
-# glibc 2.34, where the extra -lpthread is a harmless no-op.
-[target.'cfg(family = "unix")'.profile]
+# Displays render on a std::thread (barkeep.h:229, meson.build:12).
+# Android supplies pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
