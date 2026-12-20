@@ -32,7 +32,8 @@ interface-cxx-standard = "c++14"
 
 # The standard library's async starts a thread (chaiscript_stdlib.hpp:57);
 # upstream links -pthread on every Unix (CMakeLists.txt:247-260).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # The engine calls dladdr on construction (language/chaiscript_engine.hpp:293)
