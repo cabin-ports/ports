@@ -34,6 +34,8 @@ int main(void) {
   CHECK(enkiGetNumTaskThreads(ets) == THREADS);
 
   task = enkiCreateTaskSet(ets, sum_range);
+  enkiSetPriorityTaskSet(task, ENKITS_TASK_PRIORITIES_NUM - 1);
+  CHECK(enkiGetParamsTaskSet(task).priority == ENKITS_TASK_PRIORITIES_NUM - 1);
   enkiAddTaskSetArgs(ets, task, NULL, 1000);
   enkiWaitForTaskSet(ets, task);
   CHECK(enkiIsTaskSetComplete(ets, task));

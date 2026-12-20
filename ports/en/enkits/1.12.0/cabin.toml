@@ -20,6 +20,8 @@ include = ["License.txt", "src"]
 type = "library"
 sources = ["src/TaskScheduler.cpp", "src/TaskScheduler_c.cpp"]
 include-dirs = ["src"]
+# CMake exports the scheduler's priority count. Only the C++ header supplies a default.
+interface-defines = ["ENKITS_TASK_PRIORITIES_NUM=3"]
 links = "enkiTS"
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
