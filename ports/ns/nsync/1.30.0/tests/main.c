@@ -48,6 +48,13 @@ static void signaller(struct shared *s) {
   nsync_mu_unlock(&s->mu);
 }
 
+static void reader(nsync_mu *mu) {
+  CHECK(nsync_mu_rtrylock(mu) != 0);
+  CHECK(nsync_mu_is_reader(mu) != 0);
+  CHECK(nsync_mu_trylock(mu) == 0);
+  nsync_mu_runlock(mu);
+}
+
 #if defined(_WIN32)
 typedef HANDLE thread;
 static DWORD WINAPI worker_main(LPVOID arg) {
@@ -58,9 +65,12 @@ static DWORD WINAPI signaller_main(LPVOID arg) {
   signaller((struct shared *)arg);
   return 0;
 }
-static thread start(int signals, struct shared *s) {
-  thread t =
-      CreateThread(NULL, 0, signals ? signaller_main : worker_main, s, 0, NULL);
+static DWORD WINAPI reader_main(LPVOID arg) {
+  reader((nsync_mu *)arg);
+  return 0;
+}
+static thread start(LPTHREAD_START_ROUTINE run, void *arg) {
+  thread t = CreateThread(NULL, 0, run, arg, 0, NULL);
   CHECK(t != NULL);
   return t;
 }
@@ -78,10 +88,13 @@ static void *signaller_main(void *arg) {
   signaller((struct shared *)arg);
   return NULL;
 }
-static thread start(int signals, struct shared *s) {
+static void *reader_main(void *arg) {
+  reader((nsync_mu *)arg);
+  return NULL;
+}
+static thread start(void *(*run)(void *), void *arg) {
   thread t;
-  CHECK(pthread_create(&t, NULL, signals ? signaller_main : worker_main, s) ==
-        0);
+  CHECK(pthread_create(&t, NULL, run, arg) == 0);
   return t;
 }
 static void join(thread t) { CHECK(pthread_join(t, NULL) == 0); }
@@ -132,10 +145,9 @@ static void test_mu(void) {
   CHECK(nsync_mu_rtrylock(&mu) == 0);
   nsync_mu_unlock(&mu);
   CHECK(nsync_mu_rtrylock(&mu) != 0);
-  CHECK(nsync_mu_rtrylock(&mu) != 0);
+  /* Each read share must belong to a different thread. */
+  join(start(reader_main, &mu));
   CHECK(nsync_mu_is_reader(&mu) != 0);
-  CHECK(nsync_mu_trylock(&mu) == 0);
-  nsync_mu_runlock(&mu);
   CHECK(nsync_mu_trylock(&mu) == 0);
   nsync_mu_runlock(&mu);
   CHECK(nsync_mu_trylock(&mu) != 0);
@@ -158,7 +170,7 @@ static void test_threads(void) {
   CHECK(nsync_counter_value(s.done) == THREADS);
 
   for (i = 0; i != THREADS; i++) {
-    threads[i] = start(0, &s);
+    threads[i] = start(worker_main, &s);
   }
   nsync_mu_lock(&s.mu);
   CHECK(nsync_mu_wait_with_deadline(&s.mu, &total_reached, &s, NULL,
@@ -182,7 +194,7 @@ static void test_threads(void) {
   CHECK(nsync_mu_trylock(&s.mu) == 0);
 
   /* Another thread's signal ends the wait. */
-  t = start(1, &s);
+  t = start(signaller_main, &s);
   while (!s.ready) {
     CHECK(nsync_cv_wait_with_deadline(&s.cv, &s.mu, in_ms(10000), NULL) == 0);
   }
