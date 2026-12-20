@@ -19,5 +19,6 @@ interface-cxx-standard = "c++14"
 
 # The default build takes std::mutex and std::thread::get_id
 # (logfault.h:40-44, 259); upstream's CMakeLists.txt finds Threads.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
