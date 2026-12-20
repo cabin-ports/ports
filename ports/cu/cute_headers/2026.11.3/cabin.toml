@@ -43,4 +43,8 @@ interface-cxx-standard = "c++98"
 # cute_c2.h calls sqrtf, sinf and cosf from libm, and cute_sync.h's POSIX
 # backend uses pthreads.
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
