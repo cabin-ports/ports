@@ -71,5 +71,5 @@ links = "gul14"
 
 # ThreadPool.cc uses std::thread (upstream: dependency('threads'),
 # src/meson.build:106).
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
