@@ -34,7 +34,7 @@ type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++14"
 
-# Upstream links Threads::Threads: the *_parallelly functions and
-# side_effects.hpp use std::async and std::thread.
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads::Threads for *_parallelly and side_effects.hpp.
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
