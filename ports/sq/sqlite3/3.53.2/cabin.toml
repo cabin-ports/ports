@@ -59,16 +59,14 @@ defines = [
   "SQLITE_ENABLE_COLUMN_METADATA=1",
 ]
 
-# The default (threadsafe) build links pthreads; SQLite also calls
-# dlopen for run-time extension loading and a few libm routines.
-# These are system libraries with no pkg-config `.pc` file, so they
-# are declared as propagating `link-libs` that reach every consumer's
-# link line (emitted as `-lpthread -ldl -lm` after the archive).
-# Windows uses Win32 primitives and needs none of them, so the set
-# is gated to Unix. (`single-threaded` drops the pthread *need* at
-# compile time; the harmless unused `-lpthread` is left in place.)
+# The default serialized build uses pthreads on Unix. Android supplies
+# them in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# Extension loading and math functions need these even with single-threaded.
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["pthread", "dl", "m"]
+link-libs = ["dl", "m"]
 
 [target.'cfg(feature = "single-threaded")'.profile]
 defines = ["SQLITE_THREADSAFE=0"]
