@@ -71,10 +71,13 @@ c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
-# configure defines HAVE_PTHREAD_H when pthread.h exists and links -lpthread;
-# mxml-private.c then keeps the per-thread globals in pthread keys.
+# Keep the pthread keys that mxml-private.c uses for per-thread globals
+# when configure finds pthread.h.
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_PTHREAD_H=1"]
+
+# On Android configure selects -pthread and libc provides the symbols.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # configure.ac:283 on Linux: the full set of Linux APIs under strict -std.
