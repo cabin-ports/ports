@@ -83,5 +83,9 @@ links = "q"
 
 # Upstream's build links dl and pthread for GNU and clang (cmake/compilersetup.cmake) and has
 # no Android case.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread", "dl"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["dl"]
