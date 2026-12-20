@@ -57,5 +57,6 @@ cxx-standard = "c++20"
 interface-cxx-standard = "c++20"
 
 # The library starts std::threads; upstream links no thread library.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
