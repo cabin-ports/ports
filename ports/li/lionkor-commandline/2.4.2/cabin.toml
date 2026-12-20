@@ -18,6 +18,9 @@ interface-c-standard = "none"
 # links Threads::Threads, and gets user32 (GetKeyState) from CMake's defaults.
 [target.'cfg(family = "unix")'.profile]
 defines = ["PLATFORM_LINUX=1"]
+
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "windows")'.profile]
