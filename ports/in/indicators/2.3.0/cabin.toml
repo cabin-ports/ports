@@ -67,7 +67,7 @@ type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++11"
 
-# Upstream links Threads::Threads into its interface target: pthreads on
-# Unix, folded into libc since glibc 2.34.
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads::Threads into its interface target.
+# Android supplies pthreads in libc and has no separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
