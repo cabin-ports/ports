@@ -94,7 +94,7 @@ defines = ["__APPLE_USE_RFC_2292"]
 defines = ["_GNU_SOURCE", "HAVE_SYS_QUEUE_H", "HAVE_NETINET_IP_ICMP_H"]
 
 # meson.build:48 and the -pthread of configure.ac:51-67.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # usrsctplib/CMakeLists.txt:179-182.
