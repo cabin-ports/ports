@@ -175,6 +175,21 @@ summaries, lists of settings or ports, or script source into prose.
   fixes, tests, and documentation needed for that outcome in the PR.
   Put further improvements in separate PRs, even in the same files.
   Do not expand a PR just to reduce the number of PRs.
+- Before implementing a change, opening its PR, or entering the queue,
+  compare it with freshly fetched `origin/main`, visible worktrees and
+  unpublished changes, handoffs, and all open and queued PRs. Recheck
+  affected work after relevant merges.
+- Changes are independent only if either can land first and both
+  remain correct together. Check behavior, interfaces, dependencies,
+  and proof obligations across files. Independent changes may proceed
+  concurrently in separate worktrees and branches. A shared file alone
+  requires no owner release or user confirmation. Respect port ownership,
+  assigned responsibilities, explicit reservations, and holds.
+- If changes conflict or might conflict, preserve others' work and
+  coordinate or sequence only the affected changes. Resume them once
+  prerequisites are verified. Resolve routine conflicts on your own
+  branch within existing permissions. Rerun affected checks and obtain
+  fresh review as required.
 - Prioritize finishing the required checks and reviews for open PRs.
   When authorized, enqueue each PR as soon as it meets all requirements
   for queue entry. Do not wait for the rest of the task to finish.
@@ -182,7 +197,7 @@ summaries, lists of settings or ports, or script source into prose.
   Merge only after the required checks and reviews pass.
 - When a candidate cannot be completed safely, record the blocker,
   evidence, attempted fixes, and conditions for resuming it. Continue
-  with independent candidates rather than waiting for user input.
+  independent work. Ask only for decisions or authorization still needed.
 - Keep campaign inventories, progress logs, review artifacts, and
   temporary worktrees outside this repository. Do not commit
   campaign-specific state.
