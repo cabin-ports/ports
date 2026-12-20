@@ -31,5 +31,7 @@ interface-cxx-standard = "c++17"
 # Partitioning and concurrency_breadth_first_search run std::threads
 # (Partitioner.hpp:190, BestFirstSearch_impl.hpp:244): pthreads on Unix,
 # which upstream's examples link.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc. Clang can reject the umbrella header
+# at Partitioner.hpp:130 (deleted Globals assignment) even when Graph.h works.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
