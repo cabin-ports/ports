@@ -25,5 +25,6 @@ interface-cxx-standard = "c++11"
 # The implementation runs a std::thread pool unless VHACD_DISABLE_THREADING
 # is set; upstream links pthread on every non-Windows OS
 # (app/CMakeLists.txt:17-21).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
