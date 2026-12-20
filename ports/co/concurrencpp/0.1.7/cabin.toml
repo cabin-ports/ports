@@ -68,8 +68,8 @@ sources = [
 include-dirs = ["include"]
 links = "concurrencpp"
 
-# CMakeLists.txt:108-109 links Threads::Threads and names no Android exception.
-[target.'cfg(family = "unix")'.profile]
+# CMakeLists.txt:108-109 links Threads::Threads. Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # CMakeLists.txt:111-112 links librt where CMake finds one, as on Linux.
