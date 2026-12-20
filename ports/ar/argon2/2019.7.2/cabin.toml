@@ -39,5 +39,5 @@ argon2 = ["src/ref.c"]
 
 # Upstream builds with -std=c89 (Makefile:40).
 # Makefile:42-46 builds with -pthread unless NO_THREADS=1.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
