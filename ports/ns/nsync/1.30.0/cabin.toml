@@ -19,6 +19,7 @@ include = [
   "platform/macos",
   "platform/msvc",
   "platform/posix",
+  "platform/s390x/cputype.h",
   "platform/win32",
   "platform/x86_32/cputype.h",
   "platform/x86_64",
@@ -110,8 +111,8 @@ include-dirs = [
 [target.'cfg(all(os = "android", not(any(arch = "x86", arch = "x86_64"))))'.profile]
 include-dirs = ["platform/linux", "platform/clang", "internal", "platform/posix"]
 
-# Put the x86 CPU header before platform/posix, as in upstream's
-# Makefiles and Bazel build (CMake lists posix first). This sets
+# Put the x86 and s390x headers before platform/posix, as in the Makefiles
+# and Bazel build (CMake uses the POSIX fallback on Linux). This sets
 # ATM_LD_IS_ACQ_ST_IS_REL_, so acquire loads and release stores use a compiler
 # barrier instead of a full fence where platform/gcc_old and platform/macos
 # read it.
@@ -133,7 +134,16 @@ include-dirs = [
   "internal",
 ]
 
-[target.'cfg(all(os = "linux", not(any(arch = "x86", arch = "x86_64"))))'.profile]
+[target.'cfg(all(os = "linux", arch = "s390x"))'.profile]
+include-dirs = [
+  "platform/linux",
+  "platform/gcc",
+  "platform/s390x",
+  "platform/posix",
+  "internal",
+]
+
+[target.'cfg(all(os = "linux", not(any(arch = "s390x", arch = "x86", arch = "x86_64"))))'.profile]
 include-dirs = ["platform/linux", "platform/gcc", "platform/posix", "internal"]
 
 [target.'cfg(all(os = "macos", arch = "x86_64"))'.profile]
