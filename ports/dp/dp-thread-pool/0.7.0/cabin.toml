@@ -55,5 +55,5 @@ interface-cxx-standard = "c++20"
 
 # Workers are std::jthread (thread_pool.h:47); upstream links Threads::Threads
 # (CMakeLists.txt:68).
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
