@@ -48,9 +48,9 @@ interface-cxx-standard = "c++11"
 # On non-Apple Unix the blocking queues' semaphore is POSIX sem_t
 # (atomicops.h:375-376, 513-594): pthreads, which upstream's test and
 # benchmark builds compile with (-pthread: tests/unittests/makefile:24)
-# and ConanCenter's recipe links.  Folded into libc since glibc 2.34,
-# where the extra -lpthread is a harmless no-op.
-[target.'cfg(family = "unix")'.profile]
+# and ConanCenter's recipe links. Android provides pthreads in libc
+# without a separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # The timed waits call clock_gettime (atomicops.h:565), in librt before
