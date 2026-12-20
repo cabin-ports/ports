@@ -109,9 +109,12 @@ links = "zen"
 # builds also get libm from the toolchain, which the fmod calls in int128u.cpp
 # and int128s.cpp need on Linux.  _FILE_OFFSET_BITS=64 is upstream's LARGE_FILES
 # default (CMakeLists.txt:133-137), which CMake adds only where the platform needs it.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_GMTIME_R", "HAVE_LOCALTIME_R", "_FILE_OFFSET_BITS=64"]
-link-libs = ["pthread", "m"]
+link-libs = ["m"]
 
 # OS_Utils.cpp calls ShellExecute and the SHBrowseForFolder family (shell32)
 # and SetWindowText and SendMessage (user32), which CMake's default MSVC
