@@ -65,7 +65,8 @@ defines = ["RELEASE=1"]
 defines = ["_DEFAULT_SOURCE"]
 link-libs = ["pthread"]
 
-[target.'cfg(all(family = "unix", not(os = "linux")))'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(any(os = "linux", os = "android"))))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "windows")'.profile]
