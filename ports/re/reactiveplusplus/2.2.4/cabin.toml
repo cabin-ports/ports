@@ -23,5 +23,6 @@ type = "header-only"
 include-dirs = ["src/rpp"]
 interface-cxx-standard = "c++20"
 
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
