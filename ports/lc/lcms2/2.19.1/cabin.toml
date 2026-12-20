@@ -74,7 +74,11 @@ defines = [
   "HAVE_GMTIME_R=1",
   "HasTHREADS=1",
 ]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # Strict -std=c11 hides glibc's gmtime_r; upstream compiles in the
 # compiler's default GNU dialect.
