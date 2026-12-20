@@ -25,6 +25,6 @@ type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++20"
 
-# Upstream links Threads::Threads into its interface target.
-[target.'cfg(family = "unix")'.profile]
+# Upstream defaults to Threads::Threads. Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
