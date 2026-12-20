@@ -42,5 +42,6 @@ interface-cxx-standard = "c++11"
 links = "EtcLib"
 
 # Image::Encode runs its worker threads with std::async.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
