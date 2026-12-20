@@ -107,7 +107,8 @@ interface-defines = ["NOMINMAX"]
 links = "dispenso"
 deps = [{ name = "cabin-ports/concurrentqueue", public = true }]
 
-[target.'cfg(family = "unix")'.profile]
+# Threads::Threads needs no separate libpthread on Android.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # WaitOnAddress and timeBeginPeriod (dispenso/CMakeLists.txt:115-117).
