@@ -61,5 +61,5 @@ interface-defines = ["LIBASYNC_STATIC"]
 
 # Upstream links Threads::Threads (CMakeLists.txt:76-78) and says nothing of
 # Android.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
