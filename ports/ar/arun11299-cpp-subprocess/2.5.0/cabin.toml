@@ -20,6 +20,6 @@ type = "header-only"
 include-dirs = ["."]
 interface-cxx-standard = "c++11"
 
-# Upstream links Threads::Threads (CMakeLists.txt:9-11).
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads::Threads. Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
