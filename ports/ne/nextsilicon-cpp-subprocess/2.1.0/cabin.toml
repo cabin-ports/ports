@@ -23,7 +23,7 @@ type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++11"
 
-# std::async needs the threads library on older glibc; upstream links
-# Threads::Threads (CMakeLists.txt:9-11).
-[target.'cfg(family = "unix")'.profile]
+# Threads::Threads supplies pthreads for std::async on older glibc.
+# Android supplies them in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
