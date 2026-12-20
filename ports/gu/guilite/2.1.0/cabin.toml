@@ -24,5 +24,6 @@ interface-cxx-standard = "c++98"
 # semaphores (GuiLite.h:3495-3746) on Linux and Apple.  On macOS sem_init fails
 # with ENOSYS (measured), so a blocking c_fifo::read, which start_real_timer
 # uses, busy-waits there: about 0.57 s of CPU in 1 s blocked.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
