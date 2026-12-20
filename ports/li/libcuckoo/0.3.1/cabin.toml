@@ -22,7 +22,7 @@ type = "header-only"
 include-dirs = ["."]
 interface-cxx-standard = "c++11"
 
-# Upstream links Threads::Threads into its interface target: resizes and
-# locked tables can start worker threads.
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads::Threads because resizes and locked tables can
+# start workers. Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
