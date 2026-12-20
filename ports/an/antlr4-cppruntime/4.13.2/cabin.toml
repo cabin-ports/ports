@@ -201,7 +201,8 @@ interface-defines = ["ANTLR4CPP_STATIC"]
 links = "antlr4-runtime"
 
 # Upstream links Threads on unix for std::call_once (runtime/CMakeLists.txt).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "macos")'.profile]
