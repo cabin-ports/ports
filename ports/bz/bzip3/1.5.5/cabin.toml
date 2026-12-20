@@ -39,6 +39,10 @@ links = "bzip3"
 # CMakeLists.txt:14-19 enables the parallel block API on MinGW too.
 # Without --target, Cabin reports the MSVC environment even for GCC,
 # so match GCC directly. Clang needs an explicit MinGW target here.
-[target.'cfg(any(family = "unix", all(os = "windows", any(cc = "gcc", env = "gnu"))))'.profile]
+[target.'cfg(any(all(family = "unix", not(os = "android")), all(os = "windows", any(cc = "gcc", env = "gnu"))))'.profile]
 defines = ["PTHREAD"]
 link-libs = ["pthread"]
+
+# Android provides pthreads in libc. Keep the parallel block API enabled.
+[target.'cfg(os = "android")'.profile]
+defines = ["PTHREAD"]
