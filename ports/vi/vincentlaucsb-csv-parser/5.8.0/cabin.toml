@@ -43,5 +43,6 @@ interface-cxx-standard = "c++17"
 
 # The reader runs a parser thread (std::thread); CMakeLists.txt:94-100 links
 # Threads::Threads and names no Android exception.
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
