@@ -23,5 +23,6 @@ interface-cxx-standard = "c++03"
 
 # Defining NANORT_USE_CPP11_FEATURE (which needs C++11) turns on the threaded
 # BVH build.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
