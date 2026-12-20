@@ -173,12 +173,13 @@ interface-cxx-standard = "c++11"
 links = "oatpp-test"
 deps = [{ name = "oatpp", public = true }]
 
-# Upstream links Threads publicly, Winsock on Windows, and libatomic on
-# every other system except Apple and FreeBSD (src/CMakeLists.txt:309-330);
-# this port links libatomic on Linux only.
-[target.'cfg(family = "unix")'.profile]
+# Upstream links Threads publicly (src/CMakeLists.txt:309-330).
+# Android provides pthreads in libc without a separate libpthread.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
+# Upstream adds libatomic except on Windows, Apple and FreeBSD.
+# This port links it on Linux only.
 [target.'cfg(os = "linux")'.profile]
 link-libs = ["atomic"]
 
