@@ -46,4 +46,8 @@ include-dirs = ["src"]
 interface-c-standard = "c99"
 
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
