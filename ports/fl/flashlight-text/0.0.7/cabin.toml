@@ -51,5 +51,6 @@ interface-defines = ["FL_TEXT_DLL", "FL_TEXT_USE_KENLM=0"]
 
 # Tokenizer's std::async workers; upstream links Threads
 # (tokenizer/CMakeLists.txt:10-11).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
