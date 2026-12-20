@@ -16,7 +16,6 @@ include = ["License.txt", "src"]
 # Interface C++11 is README.md:13; the library itself is built as C++14, the
 # floor of cl.  Upstream states no C standard: TaskScheduler_c.h uses //
 # comments and <stdint.h>, hence C99.  Not ported: example/.
-# Upstream links pthread only under if( UNIX ) (CMakeLists.txt:73-80).
 [target.enkiTS]
 type = "library"
 sources = ["src/TaskScheduler.cpp", "src/TaskScheduler_c.cpp"]
@@ -26,5 +25,7 @@ cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
 interface-c-standard = "c99"
 
-[target.'cfg(family = "unix")'.profile]
+# Upstream uses -pthread on Unix (CMakeLists.txt:75-80).
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
