@@ -34,10 +34,9 @@ include = ["LICENSE", "include"]
 #
 # Parallel layout optimization starts std::thread workers
 # (optimize_layout.hpp), which need pthreads that upstream's target does not
-# link.  Folded into libc since glibc 2.34, where the extra -lpthread is a
-# harmless no-op.  Defining UMAPPP_NO_PARALLEL_OPTIMIZATION stays the
-# consumer's to do.  Not ported: the tests, the docs, and the CMake package
-# files.
+# link. Android supplies pthreads in libc without a separate libpthread.
+# Consumers can still define UMAPPP_NO_PARALLEL_OPTIMIZATION.
+# The port omits upstream tests, docs and CMake package files.
 [target.libscran-umappp]
 type = "header-only"
 include-dirs = ["include"]
@@ -51,5 +50,5 @@ deps = [
   { name = "cabin-ports/ltla-subpar", public = true },
 ]
 
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
