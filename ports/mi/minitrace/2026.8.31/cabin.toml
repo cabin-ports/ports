@@ -32,7 +32,8 @@ defines = ["MTR_ENABLED"]
 interface-defines = ["MTR_ENABLED"]
 links = "minitrace"
 
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Strict -std=c11 hides glibc's strdup (measured: check-linux, "minitrace.c:487:52: warning: implicit declaration of function 'strdup'").
