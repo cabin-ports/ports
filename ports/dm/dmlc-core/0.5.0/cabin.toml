@@ -63,8 +63,12 @@ links = "dmlc"
 
 # std::thread (threadediter.h) and POSIX semaphores
 # (blockingconcurrentqueue.h); the Makefile links -pthread -lm (Makefile:15).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread", "m"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["m"]
 
 # clock_gettime, in librt before glibc 2.17; the Makefile links -lrt on
 # Linux but not Android (make/dmlc.mk:27-35).
