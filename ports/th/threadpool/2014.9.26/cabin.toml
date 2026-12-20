@@ -22,7 +22,6 @@ include-dirs = ["."]
 # at C++17.
 interface-cxx-standard = { min = "c++11", max = "c++17" }
 
-# The workers are std::thread, pthreads on Unix.  Upstream has no build files
-# and says nothing about Android.
-[target.'cfg(family = "unix")'.profile]
+# std::thread uses pthreads, which Android supplies in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
