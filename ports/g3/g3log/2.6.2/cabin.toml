@@ -45,7 +45,8 @@ g3log = ["src/crashhandler_windows.cpp", "src/stacktrace_windows.cpp"]
 
 # Threads (Build.cmake:101-102), and the library FindBacktrace finds for
 # backtrace() where the C library lacks it (:107-110).
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc. The crash handler needs backtrace (API 33+).
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(any(os = "freebsd", os = "netbsd", os = "dragonfly"))'.profile]
