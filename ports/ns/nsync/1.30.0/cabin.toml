@@ -20,6 +20,7 @@ include = [
   "platform/msvc",
   "platform/posix",
   "platform/win32",
+  "platform/x86_32/cputype.h",
   "platform/x86_64",
   "public",
 ]
@@ -34,8 +35,8 @@ cxx-standard = "c++14"
 # interface-cxx-standard: under C++ the headers declare the API in namespace
 # nsync (public/nsync_cpp.h), which only upstream's separate C++ build,
 # nsync_cpp, defines.
-# Not ported: nsync_cpp, the tests, and the platforms other than Linux, macOS
-# and Windows with MSVC that CMakeLists.txt and BUILD select.
+# Not ported: nsync_cpp, the tests, and the platforms other than Android,
+# Linux, macOS and Windows with MSVC that CMakeLists.txt and BUILD select.
 [target.nsync]
 type = "library"
 sources = [
@@ -61,6 +62,10 @@ interface-c-standard = "c11"
 interface-cxx-standard = "none"
 links = "nsync"
 
+# Upstream's BUILD pairs Linux headers with POSIX semaphores on Android.
+[target.'cfg(os = "android")'.sources]
+nsync = ["platform/posix/src/nsync_semaphore_sem_t.c"]
+
 [target.'cfg(os = "linux")'.sources]
 nsync = ["platform/linux/src/nsync_semaphore_futex.c"]
 
@@ -79,6 +84,31 @@ nsync = [
   "platform/win32/src/pthread_cond_timedwait_win32.c",
   "platform/win32/src/pthread_key_win32.cc",
 ]
+
+# Android's NDK uses Clang and provides pthreads in libc.
+[target.'cfg(os = "android")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L"]
+
+[target.'cfg(all(os = "android", arch = "x86"))'.profile]
+include-dirs = [
+  "platform/linux",
+  "platform/clang",
+  "platform/x86_32",
+  "internal",
+  "platform/posix",
+]
+
+[target.'cfg(all(os = "android", arch = "x86_64"))'.profile]
+include-dirs = [
+  "platform/linux",
+  "platform/clang",
+  "platform/x86_64",
+  "internal",
+  "platform/posix",
+]
+
+[target.'cfg(all(os = "android", not(any(arch = "x86", arch = "x86_64"))))'.profile]
+include-dirs = ["platform/linux", "platform/clang", "internal", "platform/posix"]
 
 # On x86_64 platform/x86_64 comes before platform/posix, as in upstream's
 # Makefiles and Bazel build (CMake lists posix first): cputype.h then sets
@@ -121,5 +151,5 @@ include-dirs = [
 [target.'cfg(all(os = "windows", cc = "msvc", not(arch = "x86_64")))'.profile]
 include-dirs = ["platform/win32", "platform/msvc", "platform/posix", "internal"]
 
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
