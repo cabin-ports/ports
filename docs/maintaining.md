@@ -146,14 +146,19 @@ directory that holds nothing, so each port resolves what it depends on among the
 with it, and prints from the
 [verification record](https://cabinpkg.com/docs/package-format/#verification-records) which
 versions each build resolved.  It hands Cabin the selection as a file (`--manifest-path-file`),
-so no command-line length limits it, and the ports are verified one after another.  CI also passes
-`--keep-going`, so a port that fails stops none of the others, and Cabin skips what depends on
-it.  The job then fails, and its summary lists each failed or skipped
-port with Cabin's error code and what the code means: `upstream_unreachable` may pass on a later
+so no command-line length limits it.
+
+CI passes `--fetch-first` and `--keep-going`.  Cabin fetches the selected upstream archives
+into the job's cache and checks their SHA-256 hashes before the first build.  If any fetch or
+checksum check fails, Cabin lists the affected ports and stops the whole batch.  Otherwise,
+independent builds run in parallel and reuse the checked archives.  If a build fails, Cabin
+skips its dependents and continues with independent ports.
+
+In either case the job fails.  The step summary lists failed ports with their error
+codes and skipped ports with the reason.  `upstream_unreachable` may pass on a later
 run, `upstream_not_found` means the port's URL lost its archive and the port needs maintenance,
 and `upstream_checksum_mismatch` is an integrity failure to investigate, never retried away or
-fixed by changing the pin.  The list only reports; the record is written only when every port
-verified.
+fixed by changing the pin.  Cabin writes the record only when every port verifies.
 
 ### Merge queue
 
