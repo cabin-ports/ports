@@ -27,7 +27,8 @@ include-dirs = ["."]
 interface-cxx-standard = "c++11"
 interface-defines = ["CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO"]
 
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "macos")'.profile]
