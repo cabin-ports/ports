@@ -88,6 +88,8 @@ defines = [
   "UDFREAD_API_EXPORT",
   "_POSIX_C_SOURCE=200809L",
 ]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(all(family = "unix", not(any(os = "macos", os = "ios"))))'.profile]
