@@ -92,5 +92,6 @@ cppcoro = [
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["ws2_32", "mswsock", "synchronization"]
 
-[target.'cfg(family = "unix")'.profile]
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]

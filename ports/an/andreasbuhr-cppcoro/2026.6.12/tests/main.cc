@@ -9,7 +9,8 @@
 #include <cppcoro/task.hpp>
 #include <cppcoro/when_all.hpp>
 
-#if defined(_WIN32) || defined(__linux__)
+// Android defines __linux__, but upstream builds its I/O layer only on Windows and Linux.
+#if defined(_WIN32) || (defined(__linux__) && !defined(__ANDROID__))
 #define HAVE_IO_LAYER 1
 #include <cppcoro/io_service.hpp>
 #include <cppcoro/read_write_file.hpp>
