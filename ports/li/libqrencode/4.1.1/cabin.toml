@@ -84,6 +84,9 @@ links = "qrencode"
 # table setup with a mutex under it.  Windows builds without the mutex.
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_LIBPTHREAD=1"]
+
+# Android supplies pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Strict -std=c11 hides glibc's strdup, which split.c:284 calls.
