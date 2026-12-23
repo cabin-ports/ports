@@ -91,5 +91,6 @@ link-libs = ["wsock32", "ws2_32", "shlwapi"]
 
 # Threads::Threads (CMakeLists.txt:342-348, skipped on Apple, where libSystem
 # provides pthreads).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
