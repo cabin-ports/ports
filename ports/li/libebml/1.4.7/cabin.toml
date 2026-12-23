@@ -7,10 +7,10 @@ format = "tar.gz"
 strip-prefix = "libebml-release-1.4.7"
 # ebml/EbmlConfig.h:18 includes ebml_export.h, which CMake's
 # generate_export_header writes (CMakeLists.txt:167-172).  The patch adds
-# it as CMake 4.4.5 writes it for the static library, with EBML_DLL_API
-# and EBML_NO_EXPORT empty under EBML_STATIC_DEFINE, and the value it
-# writes for Windows (EBML_DEPRECATED, which nothing uses) left to the
-# preprocessor.
+# a header that stands in for it for the static build, defining
+# EBML_DLL_API, the only macro the sources use, empty.  Not reproduced:
+# EBML_NO_EXPORT, EBML_DEPRECATED, EBML_DEPRECATED_EXPORT and
+# EBML_DEPRECATED_NO_EXPORT.
 patches = ["patches/0001-add-the-generated-export-header.patch"]
 
 [package]
