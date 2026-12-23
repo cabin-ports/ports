@@ -3,14 +3,16 @@ url = "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.18.1.tar.gz"
 checksum = "sha256:0779bd4f00175ff2f722f9dc43b542bea3bc606ed079e7099fa8a18627c2ddc9"
 format = "tar.gz"
 strip-prefix = "rabbitmq-c-0.18.1"
-# Patch 0001 adds the two headers CMake generates, as it writes them for
-# the static library: include/rabbitmq-c/export.h, which every public
-# header includes (generate_export_header, librabbitmq/CMakeLists.txt), with
-# AMQP_EXPORT and AMQP_NO_EXPORT empty under AMQP_STATIC; and
+# Patch 0001 adds the two headers CMake generates, for the static library:
+# include/rabbitmq-c/export.h, which every public header includes
+# (generate_export_header, librabbitmq/CMakeLists.txt), as a stand-in that
+# defines only the macros the sources use, AMQP_EXPORT empty and
+# AMQP_DEPRECATED_EXPORT composed with AMQP_DEPRECATED as CMake does; and
 # librabbitmq/config.h from cmake/config.h.in, with HAVE_POLL off Windows,
 # HAVE_SELECT on Windows, and AMQ_PLATFORM, which CMake takes from the
 # target system name, chosen by the compiler's predefined macros.  The
 # compiler-dependent values are left to the preprocessor.
+# Not reproduced: AMQP_NO_EXPORT and AMQP_DEPRECATED_NO_EXPORT.
 # ENABLE_SSL_ENGINE_API follows OPENSSL_NO_ENGINE, which OpenSSL 4 defines
 # because it removed ENGINE; upstream turns it on when the OpenSSL it finds
 # has ENGINE_new.  Against OpenSSL 4, amqp_set_ssl_engine and
