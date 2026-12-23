@@ -40,6 +40,6 @@ interface-cxx-standard = { min = "c++14", max = "c++17" }
 deps = [{ name = "cabin-ports/cereal", public = true }]
 
 # CMakeLists.txt:196-203 adds -pthread off Windows for the default
-# std::async/std::thread parallel_for; it has no Android exception.
-[target.'cfg(family = "unix")'.profile]
+# std::async/std::thread parallel_for.  Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
