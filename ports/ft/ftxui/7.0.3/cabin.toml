@@ -140,5 +140,6 @@ defines = ["UNICODE", "_UNICODE"]
 
 # Upstream's installed CMake config requires Threads (cmake/ftxui-config.cmake.in:4);
 # its sources use std::mutex and std::condition_variable.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
