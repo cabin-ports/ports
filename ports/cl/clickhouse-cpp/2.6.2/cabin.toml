@@ -80,5 +80,6 @@ defines = ["WIN32", "_CRT_SECURE_NO_WARNINGS"]
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["wsock32", "ws2_32"]
 
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
