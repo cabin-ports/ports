@@ -6,9 +6,6 @@ strip-prefix = "CascLib-3.0"
 # Patch 0001 includes <assert.h> instead of <cassert> in the macOS block of
 # the consumers' CascPort.h, which a C consumer cannot compile (measured on
 # macOS arm64: 'cassert' file not found).
-# Patch 0002 enables CMake's Unicode mismatch check only in the Windows
-# branch of the installed header. Cabin cannot vary interface-defines by
-# platform, so consumers see the macro after including CascPort.h.
 # MIT License notice of CascLib (LICENSE), covering src/CascPort.h, whose lines
 # 0001 carries (the License's condition that copies include it):
 # Copyright (c) 2014 Ladislav Zezula
@@ -30,10 +27,7 @@ strip-prefix = "CascLib-3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = [
-  "patches/0001-include-assert-h-for-c-consumers.patch",
-  "patches/0002-windows-unicode-check.patch",
-]
+patches = ["patches/0001-include-assert-h-for-c-consumers.patch"]
 
 # The two headers upstream installs (CMakeLists.txt:179); src/ also holds the
 # private headers.
@@ -100,6 +94,11 @@ link-libs = ["pthread"]
 [target.'cfg(os = "windows")'.profile]
 defines = ["CASCLIB_DETECT_UNICODE_MISMATCHES"]
 link-libs = ["ws2_32"]
+
+# CMake's definition is public (CMakeLists.txt:81-91, :175), so Windows
+# consumers get it as the library's own sources do above.
+[target.'cfg(os = "windows")'.interface-defines]
+casc = ["CASCLIB_DETECT_UNICODE_MISMATCHES"]
 
 # The static library of upstream's CMakeLists.txt, built against the zlib
 # port as with its CASC_USE_SYSTEM_ZLIB.  Not ported: the shared library and

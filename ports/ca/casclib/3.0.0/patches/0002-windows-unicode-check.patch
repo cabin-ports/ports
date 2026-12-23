@@ -1,6 +1,0 @@
---- a/include/CascPort.h
-+++ b/include/CascPort.h
-@@ -60,0 +61,3 @@
-+  #ifndef CASCLIB_DETECT_UNICODE_MISMATCHES
-+    #define CASCLIB_DETECT_UNICODE_MISMATCHES 1
-+  #endif
