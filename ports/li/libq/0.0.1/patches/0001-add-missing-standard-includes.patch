@@ -102,18 +102,6 @@
  #include <type_traits>
  #include <tuple>
  #include <memory>
---- a/libs/q/src/block.cpp
-+++ b/libs/q/src/block.cpp
-@@ -18,6 +18,9 @@
- #include <q/exception.hpp>
- 
- #include <cstring>
-+// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
-+#include <stdexcept>
- #include <algorithm>
- 
- namespace q {
 --- a/libs/q/src/blocking_dispatcher.cpp
 +++ b/libs/q/src/blocking_dispatcher.cpp
 @@ -4,6 +4,8 @@
@@ -125,18 +113,6 @@
  
  namespace q {
  
---- a/libs/q/src/detail/numeric.hpp
-+++ b/libs/q/src/detail/numeric.hpp
-@@ -18,6 +18,9 @@
- #define LIBQ_INTERNAL_NUMERIC_HPP
- 
- #include <q/pp.hpp>
-+// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
-+#include <type_traits>
- 
- #ifdef LIBQ_ON_WINDOWS
- #	include <intrin.h>
 --- a/libs/q/src/stacktrace.cpp
 +++ b/libs/q/src/stacktrace.cpp
 @@ -24,6 +24,8 @@
