@@ -78,6 +78,9 @@ link-libs = ["ws2_32"]
 
 [target.'cfg(family = "unix")'.profile]
 include-dirs = ["librabbitmq/unix"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # clock_gettime needs librt on older glibc (CLOCK_GETTIME_NEEDS_LIBRT).
