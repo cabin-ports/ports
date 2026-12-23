@@ -4,15 +4,12 @@ url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.
 checksum = "sha256:85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f"
 format = "tar.gz"
 strip-prefix = "ngtcp2-1.26.0"
-# Patch 0001 restores CMake's byte-order check for the 64-bit fallback.
-# The same architecture can be little- or big-endian.
-patches = ["patches/0001-detect-big-endian.patch"]
 
 [package]
 name = "cabin-ports/ngtcp2"
 version = "1.26.0"
 license = "MIT"
-include = ["AUTHORS", "COPYING", "lib", "patches"]
+include = ["AUTHORS", "COPYING", "lib"]
 
 # The static core from lib/CMakeLists.txt. The shared library, TLS helpers
 # and examples are separate targets outside this port. Cabin leaves
@@ -76,6 +73,14 @@ c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 links = "ngtcp2"
+
+# CMakeLists.txt's byte-order check, which ngtcp2_net.h's 64-bit conversions
+# read where there is no be64toh.
+# Cabin's endian key follows the build machine or --target, not the compiler
+# or its flags, and is "unknown" for some targets (armv7b, for one), which
+# then, outside Linux, convert as little-endian ones.
+[target.'cfg(endian = "big")'.profile]
+defines = ["WORDS_BIGENDIAN=1"]
 
 # unistd.h enables diagnostics in ngtcp2_unreachable.c. Windows uses
 # _write and intrinsic byte swaps, so the core needs no Winsock library.
