@@ -195,9 +195,9 @@ requires it build only
   supplies the same way and offers no `vendored` build of, and which the port's library requires
   with `public = true`.  The package then has two library targets, so whatever requires it names
   the one it means (`cabin-ports/boost-python:boost_python`).
-- The default build has to pass CI on Linux, macOS, and Windows and the publish workflow's
-  verification, on runner images that hold the library.  Where pkg-config does not supply it there,
-  the workflows set the port's `CABIN_SDK_<NAME>_DIR` first, in a pull request of their own.
+- The default build has to work on Linux, macOS, and Windows, and to pass CI and the publish
+  workflow's verification on runner images that hold the library.  Where pkg-config does not supply
+  it there, the workflows set the port's `CABIN_SDK_<NAME>_DIR` first, in a pull request of their own.
 - A script may run upstream's own build (`Configure`, `make`) on the port's sources where the
   manifest would otherwise have to restate it.  [Upstream fidelity](#upstream-fidelity) holds for
   that build as for any target: the configuration upstream intends, with nothing left out to make
@@ -414,8 +414,9 @@ selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
 - Every change lands through a pull request and the merge queue as one squash commit; commit
   subjects follow [Conventional Commits](https://www.conventionalcommits.org/) (for example,
   `feat(ports): add zlib 1.3.1`).
-- A pull request merges only once CI passes on Linux, macOS, and Windows and review approves it.
-  Never weaken a check to make a port mergeable.
+- A pull request merges only once CI passes on every platform it checks
+  ([CI](docs/maintaining.md#ci)) and review approves it.  Never weaken a check to make a port
+  mergeable.
 - A port version in the catalog that passes validation is eligible for publication, and while
   automatic publishing is on, a merged port publishes by default
   ([Enabling and disabling](docs/publishing.md#enabling-and-disabling)).  Upstream bugs and

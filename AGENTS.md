@@ -128,11 +128,13 @@ summaries, lists of settings or ports, or script source into prose.
   freshness check, or packaging revisions only as a reviewed policy change.
 - `ci.yml` runs on `pull_request`, `merge_group`, and a daily `schedule` on `main`, and restores no
   Actions cache: any job on `main` that runs port code could write one.  Its `required` job is the
-  only required check and must fail unless every job it gates succeeded: every gated job is a job of
-  its own, never a matrix leg, and no step of `required` carries an `if:` (docs/maintaining.md,
-  "CI").  Its `pin` job keeps the Cabin pin a single commit on `cabinpkg/cabin`'s `main`.  Its
-  verification narrows only from a verified event base (`PORTS_CHANGED_SINCE`); anything unverified
-  verifies every port, never none.
+  only required check and must fail unless every job it gates succeeded, or `select` succeeded and
+  left the platform jobs nothing to verify: every gated job is a job of its own, never a matrix leg,
+  and no step of `required` carries an `if:` (docs/maintaining.md, "CI").  Its `select` job keeps
+  the Cabin pin a single commit on `cabinpkg/cabin`'s `main`, and runs no port code.  Its
+  verification narrows only from a verified event base (`PORTS_CHANGED_SINCE`), and in a merge group
+  by what the pull request's own passing run verified with identical bytes
+  (`untested-ports.sh`); anything unverified is verified, never skipped.
 - `.github/workflows/actions.lock` is generated: after adding or editing a workflow or `uses:`
   line, run `gh actions-lock --no-narrow` with the extension version `ci.yml` pins and commit the
   result; never edit it by hand.  `uses:` lines name an exact release tag.
