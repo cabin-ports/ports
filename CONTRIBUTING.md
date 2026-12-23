@@ -119,9 +119,9 @@ upstream's build probes the platform or the compiler:
   not expand to there.  A name the compiler does not define counts as 0 in it: under MSVC
   `(__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)` is true.  Test for big endian with
   `(__BYTE_ORDER__ != 0 && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)`, and for little endian with
-  `(__BYTE_ORDER__ == 0 || __BYTE_ORDER__ != __ORDER_BIG_ENDIAN__)`.  A shorter test can fail in an
-  installed header, because one that the consumer includes earlier may define only some of these
-  names.
+  `(__BYTE_ORDER__ == 0 || __BYTE_ORDER__ != __ORDER_BIG_ENDIAN__)`.  A test against
+  `__ORDER_LITTLE_ENDIAN__` alone can fail in an installed header: a header that the consumer
+  includes earlier may define that name but not `__BYTE_ORDER__`.
 - Any other value that differs between platforms or compilers needs a patch that states the test.
   So does one at a `#cmakedefine01`, which takes only `true` or `false`.  At a `#cmakedefine` only
   `false` leaves the macro undefined: any string, a test or `"0"` included, defines it on every
