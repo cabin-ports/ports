@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/include/cmark_export.h
+@@ -0,0 +1,6 @@
++#ifndef CMARK_EXPORT_H
++#define CMARK_EXPORT_H
++
++#define CMARK_EXPORT
++
++#endif

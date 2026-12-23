@@ -4,40 +4,12 @@ checksum = "sha256:f9bc5ca38bcb0b727f0056100fac4d743e768872e3bacec7746de28f5700d
 format = "tar.gz"
 strip-prefix = "cmark-0.31.2"
 
-# Patch 0001 fills the version template as CMake's configure_file does and
-# adds cmark_export.h as generate_export_header writes it for the static
-# library (src/CMakeLists.txt:2-3, 47-48): CMARK_EXPORT and CMARK_NO_EXPORT
-# are empty under CMARK_STATIC_DEFINE, and CMARK_DEPRECATED, which nothing
-# uses, takes the value CMake writes for Windows or elsewhere.
-# BSD-2-Clause notice of cmark_version.h.in, whose lines 0001 carries (the
-# License's conditions on source copies), from COPYING:
-# Copyright (c) 2014, John MacFarlane
-#
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
-#
-#     * Redistributions of source code must retain the above copyright
-#       notice, this list of conditions and the following disclaimer.
-#
-#     * Redistributions in binary form must reproduce the above
-#       copyright notice, this list of conditions and the following
-#       disclaimer in the documentation and/or other materials provided
-#       with the distribution.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-the-version-header-and-add-the-export-header.patch"]
+# cmark.h includes cmark_export.h, which CMake's generate_export_header writes
+# (src/CMakeLists.txt:47-48).  Patch 0001 adds a header that stands in for it
+# for the static build, defining CMARK_EXPORT, the only macro the sources use,
+# empty.  Not reproduced: CMARK_NO_EXPORT, CMARK_DEPRECATED,
+# CMARK_DEPRECATED_EXPORT and CMARK_DEPRECATED_NO_EXPORT.
+patches = ["patches/0001-add-the-export-header.patch"]
 
 # Upstream installs cmark.h, cmark_export.h and cmark_version.h flat into
 # include/ (src/CMakeLists.txt:73-78); copying them to include/ keeps the
@@ -46,9 +18,12 @@ patches = ["patches/0001-fill-the-version-header-and-add-the-export-header.patch
 from = "src/cmark.h"
 to = "include/cmark.h"
 
+# cmark_version.h is filled as configure_file writes it
+# (src/CMakeLists.txt:2-3), with the version of project() (CMakeLists.txt:3-5).
 [[package.upstream.copy]]
 from = "src/cmark_version.h.in"
 to = "include/cmark_version.h"
+fill = { PROJECT_VERSION_MAJOR = "0", PROJECT_VERSION_MINOR = "31", PROJECT_VERSION_PATCH = "2" }
 
 [package]
 name = "cabin-ports/cmark"
@@ -89,6 +64,7 @@ sources = [
   "src/xml.c",
 ]
 include-dirs = ["include"]
+# Upstream passes it for a static build (src/CMakeLists.txt:38-41).
 defines = ["CMARK_STATIC_DEFINE"]
 interface-defines = ["CMARK_STATIC_DEFINE"]
 interface-c-standard = "c99"
