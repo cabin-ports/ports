@@ -1,0 +1,91 @@
+[package.upstream]
+url = "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz"
+checksum = "sha256:02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+format = "tar.gz"
+strip-prefix = "zlib-1.4"
+
+[package]
+name = "cabin-ports/zlib"
+version = "1.4.0"
+license = "Zlib"
+# Only the library ships: contrib/ is third-party code (README), some
+# of it with no grant, such as contrib/delphi's Borland units.
+include = [
+  "LICENSE",
+  "README",
+  "adler32.c",
+  "compress.c",
+  "crc32.c",
+  "crc32.h",
+  "deflate.c",
+  "deflate.h",
+  "gzclose.c",
+  "gzguts.h",
+  "gzlib.c",
+  "gzread.c",
+  "gzwrite.c",
+  "infback.c",
+  "inffast.c",
+  "inffast.h",
+  "inffixed.h",
+  "inflate.c",
+  "inflate.h",
+  "inftrees.c",
+  "inftrees.h",
+  "trees.c",
+  "trees.h",
+  "uncompr.c",
+  "zconf.h",
+  "zlib.h",
+  "zutil.c",
+  "zutil.h",
+]
+
+[target.z]
+type = "library"
+sources = [
+  "adler32.c",
+  "compress.c",
+  "crc32.c",
+  "deflate.c",
+  "gzclose.c",
+  "gzlib.c",
+  "gzread.c",
+  "gzwrite.c",
+  "infback.c",
+  "inffast.c",
+  "inflate.c",
+  "inftrees.c",
+  "trees.c",
+  "uncompr.c",
+  "zutil.c",
+]
+include-dirs = ["."]
+# Cabin requires an explicit standard for every compiled language;
+# c11 is what this port has always compiled as.
+c-standard = "c11"
+# Upstream names no standard; zlib.h compiles as either of these (measured).
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "z"
+
+# Match configure's visibility check for GCC and Clang. ZLIB_INTERNAL
+# keeps calls such as inflate_fast local when linked into a shared library.
+[target.'cfg(all(any(os = "linux", os = "macos"), any(cc = "gcc", cc = "clang", cc = "apple-clang")))'.profile]
+defines = ["HAVE_HIDDEN=1"]
+
+# The gz*.c sources take read, close and lseek from <unistd.h>, which
+# zconf.h includes when upstream's configure step finds the header.
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_UNISTD_H=1"]
+
+# Strict C11 hides O_CLOEXEC on glibc.  Without it gzopen silently
+# ignores the 'e' mode that the default configure build supports.
+#
+# _LARGEFILE64_SOURCE sets the size of the file position in the public
+# gzFile_s, so CMake defines it for zlib and its consumers alike.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200809L", "_LARGEFILE64_SOURCE=1"]
+
+[target.'cfg(os = "linux")'.interface-defines]
+z = ["_LARGEFILE64_SOURCE=1"]
