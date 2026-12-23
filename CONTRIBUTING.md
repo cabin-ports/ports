@@ -118,7 +118,9 @@ upstream's build probes the platform or the compiler:
   reader uses only in `#if` takes a parenthesized expression without `defined`, which a macro must
   not expand to there.  A name the compiler does not define counts as 0 in it: under MSVC
   `(__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)` is true, and
-  `(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)` is false.
+  `(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)` is false.  In an installed header, test
+  `_MSC_VER` too, as in `(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__ && !_MSC_VER)`: a header that
+  the consumer includes earlier may define only some of these names.
 - Any other value that differs between platforms or compilers needs a patch that states the test.
   So does one at a `#cmakedefine01`, which takes only `true` or `false`.  At a `#cmakedefine` only
   `false` leaves the macro undefined: any string, a test or `"0"` included, defines it on every
