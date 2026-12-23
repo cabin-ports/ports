@@ -35,5 +35,6 @@ deps = [
 
 # impl/ioctx_on_thread_pool.hpp starts std::thread pools; upstream's library
 # target does not propagate a threads library.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
