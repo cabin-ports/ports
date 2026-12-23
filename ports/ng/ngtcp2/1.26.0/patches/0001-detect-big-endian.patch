@@ -1,0 +1,7 @@
+--- a/lib/ngtcp2_net.h
++++ b/lib/ngtcp2_net.h
+@@ -64,0 +65,4 @@
++#  if !defined(WORDS_BIGENDIAN) && defined(__BYTE_ORDER__) && \
++      defined(__ORDER_BIG_ENDIAN__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++#    define WORDS_BIGENDIAN 1
++#  endif
