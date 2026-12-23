@@ -111,4 +111,8 @@ links = "box3d"
 
 # libm as upstream links it; pthread for timer.c's worker threads.
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
