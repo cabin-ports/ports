@@ -1,8 +1,0 @@
---- a/include/spdlog/common.h
-+++ b/include/spdlog/common.h
-@@ -18,0 +19,5 @@
-+#if defined(__BIONIC__) && defined(__USE_BSD) && defined(__ANDROID_API__) && \
-+    __ANDROID_API__ >= 28 && !defined(SPDLOG_FWRITE_UNLOCKED)
-+#define SPDLOG_FWRITE_UNLOCKED 1
-+#endif
-+
