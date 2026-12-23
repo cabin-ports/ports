@@ -35,13 +35,15 @@ does not yet serve cannot publish.
 
 ## CI
 
-`ci.yml` runs on pull requests, in the merge queue, and daily on `main`.  Its `pin` job checks the
-Cabin pin; its `check-linux`, `check-macos`, and `check-windows` jobs each install the pinned
-`cabin` and verify the ports the change selects (the [checks](../CONTRIBUTING.md#checks)) on their
-platform; and its `lint` job runs `shellcheck` and `shfmt -d -i 2` over `.github/scripts/`,
-`actionlint` over the workflows, `.github/scripts/check-inline-runs.sh`, which flags inline control
-flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions maintainability"), and
-`gh actions-lock --verify`.  CI's verification is selective (below), except in the scheduled run.
+`ci.yml` runs on pull requests, in the merge queue, and daily on `main`.  Its `select` job checks
+the Cabin pin and the layout of `ports/` and decides, once for every platform, which ports the run
+verifies (below); its `check-linux`, `check-macos`, and `check-windows` jobs each install the pinned
+`cabin` and verify those ports (the [checks](../CONTRIBUTING.md#checks)) on their platform, and are
+skipped when there are none; and its `lint` job runs `shellcheck` and `shfmt -d -i 2` over
+`.github/scripts/`, `actionlint` over the workflows, `.github/scripts/check-inline-runs.sh`, which
+flags inline control flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions
+maintainability"), and `gh actions-lock --verify`.  CI's verification is selective (below), except
+in the scheduled run.
 
 The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
 it shows what no commit records, an archive gone upstream or an image change that breaks a port,
@@ -52,11 +54,11 @@ code could write an entry that every pull request and merge group would extract 
 anything.
 
 Its `required` job is the only required check and is green only when every one of those jobs
-succeeded: it judges each by its `needs` result, so a failed, cancelled, or skipped job fails the
-check.  The platforms are separate jobs rather than one matrix because a matrix has a single
-`needs` result for all its legs, and that result has not shown a leg that was cancelled before any
-runner picked it up.  Re-running only the failed jobs can still turn the check green: the new
-attempt keeps the jobs that succeeded.
+succeeded: it judges each by its `needs` result, so a failed or cancelled job fails the check, and
+so does a skipped one unless `select` succeeded and found nothing to verify.  The platforms are
+separate jobs rather than one matrix because a matrix has a single `needs` result for all its legs,
+and that result has not shown a leg that was cancelled before any runner picked it up.  Re-running
+only the failed jobs can still turn the check green: the new attempt keeps the jobs that succeeded.
 
 Each `lint` step runs locally, from the repository root, exactly as `ci.yml` writes it, given
 `shellcheck` and Go: `go run` fetches the `shfmt` and `actionlint` versions the job pins, and the
@@ -171,3 +173,16 @@ queue requires every entry to pass, not just a group's head (its `ALLGREEN` grou
 So a selective run proves only its printed selection, and an existing port broken by newer runner
 images surfaces at the next scheduled run.  Like every run, it tests default features only, and what
 the selected ports' consumer packages request.
+
+A merge group also leaves out what its pull request's own run already verified on every platform.
+Most often `main` moved only in other ports since, and verifying the same bytes again would cost the
+queue three platforms, one of them a macOS runner that may never come.  The title of a pull
+request's run ends with the merge commit it tested, and `.github/scripts/untested-ports.sh` runs the
+selection a second time from that commit: a port that is not in both selections either equals its
+version on `main` or equals what passed, its dependencies included.  A pin, workflow, or script that
+changed on `main` since that commit puts every port in the second selection, so nothing is left out.
+The run counts only if all of it passed for the pull request's current head and its base was on
+`main`; a run of a pull request stacked on another branch did not verify that branch.  When the
+script finds no such run, it warns, and the group verifies its whole selection.  The run may be days
+old, so a runner image or an upstream archive that changed in between surfaces, as for every port
+already on `main`, at the next scheduled run.

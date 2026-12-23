@@ -1,5 +1,10 @@
 name: CI
 
+# A pull request's run ends its title with the merge commit it tests:
+# its merge group reads there what is already verified
+# (.github/scripts/untested-ports.sh).
+run-name: ${{ github.event_name == 'pull_request' && format('{0} ({1})', github.event.pull_request.title, github.sha) || '' }}
+
 # The merge queue's run is the authoritative pre-merge validation;
 # `required` is the only required check.
 on:
@@ -22,29 +27,6 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  # The Cabin commit .github/cabin-rev pins; every job installs the
-  # `cabin` binary from it (docs/maintaining.md, "Cabin revision").
-  pin:
-    runs-on: ubuntu-slim
-    outputs:
-      cabin-rev: ${{ steps.rev.outputs.cabin-rev }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            .github/cabin-rev
-            .github/scripts/
-          sparse-checkout-cone-mode: false
-      # The pin must be one full commit on cabinpkg/cabin's main. A
-      # fork-only commit resolves through the parent URL too, and
-      # publish.yml runs the pinned cabin beside the OIDC token.
-      - id: rev
-        name: Check the pinned Cabin commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .github/scripts/cabin-rev.sh --on-main
-
   lint:
     runs-on: ubuntu-24.04
     steps:
@@ -68,23 +50,90 @@ jobs:
           gh extension install github/gh-actions-lock --pin v0.4.1
           gh actions-lock --verify
 
-  # `cabin publish --dry-run` of every port the change needs: its recipe
-  # is staged, the package rebuilt from it, and its consumer tests run,
-  # on each platform the ports must support (docs/maintaining.md, "CI").
-  # One job per platform, never a matrix: `needs` has one result per job.
-  # Each names its image: a label that moves to a new release by itself
-  # brings a toolchain no port was checked with.
-  check-linux:
-    needs: pin
+  # Which ports the run verifies, once for every platform: the choice
+  # reads manifests and Git history, never the host.  It runs no port
+  # code.
+  select:
     runs-on: ubuntu-24.04
-    steps: &check
+    outputs:
+      cabin-rev: ${{ steps.rev.outputs.cabin-rev }}
+      work: ${{ steps.untested.outputs.work }}
+      selected: ${{ steps.upload.outputs.artifact-id }}
+    steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           # The selection compares the tested commit with its base.
           fetch-depth: 0
+      # The pin must be one full commit on cabinpkg/cabin's main. A
+      # fork-only commit resolves through the parent URL too, and
+      # publish.yml runs the pinned cabin beside the OIDC token.
+      - id: rev
+        name: Check the pinned Cabin commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/cabin-rev.sh --on-main
       # No caches: a pull request's saves are restorable only by that
       # pull request, so they almost never hit and only evict others.
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          toolchain: "1.100.1"
+          cache: false
+          rustflags: ""
+      - name: Install the pinned cabin
+        env:
+          CABIN_REV: ${{ steps.rev.outputs.cabin-rev }}
+        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+
+      # The test merge's first parent, or the merge group's base.
+      # Unverified, the variable stays unset and every port is checked.
+      - name: Find the selection's comparison base
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
+        run: .github/scripts/dry-run-base.sh
+      - name: List the ports
+        run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
+      - name: Check where they are and what their tests require
+        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/cabin/bin/cabin"
+      - name: Select the ports the change needs
+        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/needed"
+      - id: untested
+        name: Leave out what the pull request's run verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP_REF: ${{ github.event.merge_group.head_ref }}
+        run: .github/scripts/untested-ports.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/needed" >"$RUNNER_TEMP/selected"
+      - id: upload
+        if: steps.untested.outputs.work == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: selected
+          path: ${{ runner.temp }}/selected
+          # As long as GitHub lets a failed job run again.
+          retention-days: 30
+
+  # `cabin publish --dry-run` of every selected port: its recipe is
+  # staged, the package rebuilt from it, and its consumer tests run, on
+  # each platform the ports must support (docs/maintaining.md, "CI").
+  # One job per platform, never a matrix: `needs` has one result per job.
+  # Each names its image: a label that moves to a new release by itself
+  # brings a toolchain no port was checked with.
+  check-linux:
+    needs: select
+    if: needs.select.outputs.work == 'true'
+    runs-on: ubuntu-24.04
+    steps: &check
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # By id: another artifact can take a name, never an id.
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.select.outputs.selected }}
+          path: ${{ runner.temp }}
+      # No caches, as in `select`.
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           toolchain: "1.100.1"
@@ -96,7 +145,7 @@ jobs:
       - name: Install the pinned cabin
         shell: bash
         env:
-          CABIN_REV: ${{ needs.pin.outputs.cabin-rev }}
+          CABIN_REV: ${{ needs.select.outputs.cabin-rev }}
         run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
 
       - name: Set up MSVC environment
@@ -146,28 +195,6 @@ jobs:
         with:
           mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
 
-      # The test merge's first parent, or the merge group's base.
-      # Unverified, the variable stays unset and every port is checked.
-      - name: Find the selection's comparison base
-        shell: bash
-        env:
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          GROUP_BASE: ${{ github.event.merge_group.base_sha }}
-          GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
-        run: .github/scripts/dry-run-base.sh
-
-      - name: List the ports
-        shell: bash
-        run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
-
-      - name: Check where they are and what their tests require
-        shell: bash
-        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/cabin/bin/cabin"
-
-      - name: Select the ports to verify
-        shell: bash
-        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/selected"
-
       # Against a registry that holds nothing: a port finds what it
       # depends on among the ports verified with it.
       - name: Verify them
@@ -183,7 +210,8 @@ jobs:
   # Which of the image's OpenSSL installations a build script links.
   # On Linux pkg-config finds the distribution's.
   check-macos:
-    needs: pin
+    needs: select
+    if: needs.select.outputs.work == 'true'
     runs-on: macos-26
     env:
       CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
@@ -192,7 +220,8 @@ jobs:
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.
   check-windows:
-    needs: pin
+    needs: select
+    if: needs.select.outputs.work == 'true'
     runs-on: windows-2025-vs2026
     env:
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
@@ -200,16 +229,17 @@ jobs:
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
     steps: *check
 
-  # The required check: green only when every job it needs succeeded.
-  # Its steps carry no `if:`; a skipped step would read as green.  `jq -e`
-  # exits 0 only on `true`: a failed, cancelled, or skipped job fails it.
+  # The required check: green only when every job it needs succeeded, or
+  # `select` succeeded and left the platforms nothing to verify.  Its
+  # steps carry no `if:`; a skipped step would read as green.  `jq -e`
+  # exits 0 only on `true`: any other result of any job fails it.
   required:
-    needs: [pin, lint, check-linux, check-macos, check-windows]
+    needs: [lint, select, check-linux, check-macos, check-windows]
     if: always()
     runs-on: ubuntu-slim
     permissions: {}
     steps:
-      - name: Fail unless every job succeeded
+      - name: Fail unless every job succeeded or had nothing to verify
         env:
           NEEDS: ${{ toJSON(needs) }}
-        run: jq -en --argjson needs "$NEEDS" '$needs != {} and all($needs[]; .result == "success")'
+        run: jq -en --argjson needs "$NEEDS" '$needs.lint.result == "success" and $needs.select.result == "success" and all($needs[]; .result == "success" or (.result == "skipped" and $needs.select.outputs.work == "false"))'
