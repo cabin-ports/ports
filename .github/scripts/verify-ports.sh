@@ -3,7 +3,7 @@
 #
 # Verifies the port versions LIST names, one manifest a line, as
 # `cabin publish --dry-run FLAGS` verifies what it would
-# publish: it stages each recipe, rebuilds the package from it, and runs
+# publish: it stages each package, rebuilds a recipe's sources, and runs
 # its consumer tests.  FLAGS name the registry a port reads what it
 # depends on from, when that is not among the ports verified with it.
 # The `$RUNNER_TEMP/record.json` it leaves says what the builds

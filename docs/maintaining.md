@@ -12,7 +12,8 @@ The ports were imported from `cabinpkg/cabin`'s `ports/` at commit
 `cabin publish` verifies and publishes the ports, from **one pinned commit** of `cabinpkg/cabin`:
 `.github/cabin-rev` holds its full id, every workflow installs the `cabin` binary from that
 commit, and no script looks for `cabin` on `PATH`.  Staging, the rebuild from a recipe, the
-consumer tests, and the registry client therefore come from a single Cabin revision.  CI fails
+consumer tests, and the registry client therefore come from a single Cabin revision; only
+`tools/prepare-source` pins its own ([Source packages](#source-packages)).  CI fails
 unless the file holds one commit that is on `cabinpkg/cabin`'s `main`.  The workflows build that
 `cabin` with the Rust toolchain their `setup-rust-toolchain` steps name in `toolchain`, which
 moves by hand.
@@ -42,8 +43,8 @@ verifies (below); its `check-linux`, `check-macos`, and `check-windows` jobs eac
 skipped when there are none; and its `lint` job runs `shellcheck` and `shfmt -d -i 2` over
 `.github/scripts/`, `actionlint` over the workflows, `.github/scripts/check-inline-runs.sh`, which
 flags inline control flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions
-maintainability"), and `gh actions-lock --verify`.  CI's verification is selective (below), except
-in the scheduled run.
+maintainability"), `gh actions-lock --verify`, and `cargo fmt`, `clippy`, and `test` on
+`tools/prepare-source`.  CI's verification is selective (below), except in the scheduled run.
 
 While GitHub's hosted macOS runners are
 [short of capacity](https://github.com/orgs/community/discussions/211885), only the scheduled run
@@ -66,9 +67,10 @@ separate jobs rather than one matrix because a matrix has a single `needs` resul
 and that result has not shown a leg that was cancelled before any runner picked it up.  Re-running
 only the failed jobs can still turn the check green: the new attempt keeps the jobs that succeeded.
 
-Each `lint` step runs locally, from the repository root, exactly as `ci.yml` writes it, given
-`shellcheck` and Go: `go run` fetches the `shfmt` and `actionlint` versions the job pins, and the
-`yq` version `.github/scripts/check-inline-runs.sh` pins.
+Each `lint` step runs locally exactly as `ci.yml` writes it, in the directory it names or else the
+repository root, given `shellcheck`, Go, and the Rust toolchain the job installs: `go run` fetches
+the `shfmt` and `actionlint` versions the job pins, and the `yq` version
+`.github/scripts/check-inline-runs.sh` pins.
 
 The jobs that lint and build name their runner's image (`ubuntu-24.04`, `macos-26`,
 `windows-2025-vs2026`), and so does every job of `publish.yml`.  A label such as `ubuntu-latest`
@@ -167,6 +169,25 @@ codes and skipped ports with the reason.  `upstream_unreachable` may pass on a l
 run, `upstream_not_found` means the port's URL lost its archive and the port needs maintenance,
 and `upstream_checksum_mismatch` is an integrity failure to investigate, never retried away or
 fixed by changing the pin.  Cabin writes the record only when every port verifies.
+
+### Source packages
+
+A source package is an ordinary Cabin package that holds a port's complete sources, so building it
+downloads nothing from upstream.  `tools/prepare-source` makes one from a port: it has Cabin
+rebuild the port's tree from the pinned upstream archive, as every consumer build of the recipe
+does, then removes the patches and `[package.upstream]`, which that tree no longer needs.  The
+comments on `[package.upstream]` go with it, and the tool prints them: a notice the package must
+carry belongs above another part of the manifest.  It runs nothing of the port's.
+
+After the selection is verified, each check job prepares the source package of every selected
+version whose directory holds a `package.sha256` (`.github/scripts/prepare-sources.sh`) and runs
+the port's consumer tests against it with `verify-ports.sh`.  The registry and the cache of that
+run hold nothing, so a package that needs a version without a `package.sha256` fails.  The archive
+must have the checksum `package.sha256` names (`check-sources.sh`), so every platform verifies
+the same bytes, the reviewed ones.  The publish workflow does not upload source packages yet.
+
+The tool takes Cabin's rebuild from the commit its `Cargo.toml` pins, which moves by hand and
+apart from `.github/cabin-rev`.  The `lint` job checks and tests it.
 
 ### Merge queue
 
