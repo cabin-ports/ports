@@ -45,5 +45,6 @@ deps = [
 
 # context::start() runs a std::thread (include/nudb/impl/context.ipp:31);
 # upstream's CMake finds Threads everywhere but MSVC (CMakeLists.txt:28-31).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
