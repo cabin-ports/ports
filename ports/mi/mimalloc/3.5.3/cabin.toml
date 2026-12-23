@@ -119,7 +119,7 @@ defines = ["MI_GUARDED=2", "MI_PROFILE=2"]
 # Upstream links pthread and, where it exists, rt (below); it also links
 # libatomic where it exists, which mimalloc's word-sized atomics do not need
 # on x86_64 or arm64.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Upstream compiles in CMake's default GNU dialect, under which glibc
