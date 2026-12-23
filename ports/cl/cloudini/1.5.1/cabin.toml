@@ -54,5 +54,6 @@ deps = ["cabin-ports/lz4", "cabin-ports/zstd"]
 
 # PointcloudEncoder runs a worker thread; upstream links Threads::Threads
 # PUBLIC (CMakeLists.txt:172-183).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
