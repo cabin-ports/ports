@@ -4,44 +4,48 @@ checksum = "sha256:c08d14832e8dcf8f06840405824a4f9611a0cb3daed0198946326c740941c
 format = "tar.gz"
 strip-prefix = "liblo-0.36"
 # Upstream tags this release 0.36.
-# Copy steps place the templates CMake configures, and patch 0001 fills them
-# in as CMake's build does with threads on, leaving the platform-specific
-# values (byte order, Windows or POSIX) to the preprocessor.
-# LGPL-2.1 section 1 notices of lo/lo.h.in and lo/lo_endian.h.in, whose lines 0001 carries (the
-# License's condition that copies keep them):
-# Copyright (C) 2014 Steve Harris et al. (see AUTHORS)
-#
-# This program is free software; you can redistribute it and/or
-# modify it under the terms of the GNU Lesser General Public License
-# as published by the Free Software Foundation; either version 2.1
-# of the License, or (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU Lesser General Public License for more details.
-#
-# cmake/config.h.in, whose lines 0001 carries, is under COPYING's LGPL-2.1 and has no notice of
-# its own.
-patches = ["patches/0001-fill-in-the-generated-headers.patch"]
+# Copy steps fill the templates CMake configures as its non-MSVC build does
+# with threads on.
 
 [[package.upstream.copy]]
 from = "lo/lo.h.in"
 to = "lo/lo.h"
+fill = { THREADS_INCLUDE = "#include \"lo/lo_serverthread.h\"" }
 
+# The compiler decides the byte order CMake measures.  cl predefines neither
+# operand: there LO_BIGENDIAN works only in #if, as 0 != 0, little endian.
 [[package.upstream.copy]]
 from = "lo/lo_endian.h.in"
 to = "lo/lo_endian.h"
+fill = { LO_BIGENDIAN = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)" }
 
 [[package.upstream.copy]]
 from = "cmake/config.h.in"
 to = "src/config.h"
 
+# HAVE_SELECT is on for POSIX and Windows alike (CMake assumes it on
+# Windows), and CMake's PRINTF_LL probe, built but never run, finds "ll" with
+# any C99 compiler.  The probe results that differ between POSIX and Windows
+# are off here and come from the cfg profile defines below, which reach only
+# the library's own sources.
+[package.upstream.copy.fill]
+PACKAGE_NAME = "liblo"
+PACKAGE_VERSION = "0.36"
+LO_SO_VERSION = "{14, 1, 7}"
+HAVE_POLL = false
+HAVE_SELECT = true
+HAVE_GETIFADDRS = false
+HAVE_INET_PTON = false
+HAVE_LIBPTHREAD = false
+HAVE_WIN32_THREADS = false
+ENABLE_THREADS = true
+PRINTF_LL = "ll"
+
 [package]
 name = "cabin-ports/liblo"
 version = "0.36.0"
 license = "LGPL-2.1-or-later"
-include = ["AUTHORS", "COPYING", "README", "lo", "patches", "src"]
+include = ["AUTHORS", "COPYING", "README", "lo", "src"]
 # CMakeLists.txt:38 and :331 state C11 and C++11, the former for a target
 # that is never set.  The headers need C99 (inline, stdint.h, compound
 # literals in lo_osc_types.h).
@@ -79,6 +83,7 @@ defines = ["_DEFAULT_SOURCE"]
 # _CRT_DECLARE_NONSTDC_NAMES keeps strdup declared under /std:c11.
 [target.'cfg(os = "windows")'.profile]
 defines = [
+  "HAVE_WIN32_THREADS",
   "WIN32",
   "_CRT_DECLARE_NONSTDC_NAMES=1",
   "_CRT_NONSTDC_NO_DEPRECATE",
@@ -87,6 +92,14 @@ defines = [
   "_WINSOCK_DEPRECATED_NO_WARNINGS",
 ]
 link-libs = ["iphlpapi", "ws2_32", "wsock32"]
+
+[target.'cfg(not(family = "windows"))'.profile]
+defines = [
+  "HAVE_GETIFADDRS",
+  "HAVE_INET_PTON",
+  "HAVE_LIBPTHREAD",
+  "HAVE_POLL",
+]
 
 [target.'cfg(family = "unix")'.profile]
 link-libs = ["m"]
