@@ -3,33 +3,14 @@ url = "https://github.com/gul-cpp/gul17/archive/refs/tags/v26.10.0.tar.gz"
 checksum = "sha256:d8163c6a14a58c5bb064866747b74ab08faa3fe095f7d93986e0cbfa47a029b7"
 format = "tar.gz"
 strip-prefix = "gul17-26.10.0"
-# Patch 0001 fills in the version string that src/meson.build:36-40 substitutes
-# into version.cc.in (the project version from LIBNO).
-# MIT License notice of src/version.cc.in, whose lines 0001 carries (the
-# License's condition that copies include it):
-# Copyright 2018-2024 Deutsches Elektronen-Synchrotron (DESY), Hamburg
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy of this
-# software and associated documentation files (the "Software"), to deal in the Software
-# without restriction, including without limitation the rights to use, copy, modify,
-# merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
-# permit persons to whom the Software is furnished to do so, subject to the following
-# conditions:
-#
-# The above copyright notice and this permission notice shall be included in all copies
-# or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
-# INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-# PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-# HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-# CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
-# THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-fill-in-version-cc.patch"]
 
+# Meson configures version.cc from version.cc.in (src/meson.build:34-40)
+# with the project version (:23), which it reads from LIBNO
+# (meson.build:12-18).
 [[package.upstream.copy]]
 from = "src/version.cc.in"
 to = "src/version.cc"
+fill = { FULL_VERSION = "26.10.0" }
 
 [package]
 name = "cabin-ports/gul17"
@@ -39,7 +20,7 @@ version = "26.10.0"
 # Stack Overflow answer by epatel for the hexdump layout; its copyright
 # significance is uncertain.
 license = "MIT AND BSL-1.0 AND CC0-1.0 AND CC-BY-SA-3.0"
-include = ["LICENSE.md", "debian/copyright", "include", "patches", "src"]
+include = ["LICENSE.md", "debian/copyright", "include", "src"]
 cxx-standard = "c++17"
 
 # Sources as src/meson.build:3-13 lists them, plus the generated version.cc
