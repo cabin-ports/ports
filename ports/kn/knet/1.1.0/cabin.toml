@@ -90,6 +90,8 @@ defines = ["KNET_ENABLE_LOG", "KNET_SOCKET_STAT"]
 
 [target.'cfg(family = "unix")'.profile]
 defines = ["_GNU_SOURCE"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "linux")'.profile]
