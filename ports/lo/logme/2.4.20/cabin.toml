@@ -3,6 +3,8 @@ url = "https://github.com/efmsoft/logme/archive/refs/tags/v2.4.20.tar.gz"
 checksum = "sha256:ef3b8665e195fe37a9a95e5e6fc4020220daec835d51a8315818b8235e45700a"
 format = "tar.gz"
 strip-prefix = "logme-2.4.20"
+# Bionic declares fwrite_unlocked from API 28, which no cfg can test.
+patches = ["patches/0001-detect-android-unlocked-writes.patch"]
 
 [package]
 name = "cabin-ports/logme"
@@ -65,6 +67,7 @@ include = [
   "logme/include/Logme/Time",
   "logme/include/Logme/WindowsEventLog",
   "logme/source",
+  "patches",
 ]
 # C++20 is upstream's stated standard (README.md:342-344, CMakeLists.txt:31-33).
 cxx-standard = "c++20"
@@ -222,7 +225,8 @@ link-libs = ["advapi32", "ws2_32"]
 defines = ["LOGME_HAS_FWRITE_UNLOCKED"]
 
 # Threads and CMAKE_DL_LIBS outside Windows (logme/CMakeLists.txt:58-63).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(any(os = "linux", os = "android"))'.profile]
