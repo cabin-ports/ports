@@ -3,42 +3,13 @@ url = "https://github.com/github/cmark-gfm/archive/refs/tags/0.29.0.gfm.14.tar.g
 checksum = "sha256:1c1acf50c5e9939e170b6e017ec06fcf94abeb383670b819d091a285b7ba11fe"
 format = "tar.gz"
 strip-prefix = "cmark-gfm-0.29.0.gfm.14"
-# Patch 0001 fills the version and config templates as CMake's configure_file
-# does (src/CMakeLists.txt:70-71, 186-197), leaving HAVE___BUILTIN_EXPECT and
-# HAVE___ATTRIBUTE__ to the profiles below, and adds cmark-gfm_export.h as
-# generate_export_header writes it for the static library (:137-140):
-# CMARK_GFM_EXPORT and CMARK_GFM_NO_EXPORT are empty under
-# CMARK_GFM_STATIC_DEFINE, and CMARK_GFM_DEPRECATED, which nothing uses,
-# takes the value CMake writes for Windows or elsewhere.
-# BSD-2-Clause notice of src/cmark-gfm_version.h.in and src/config.h.in, whose
-# lines 0001 carries (the License's condition on source copies), from COPYING:
-# Copyright (c) 2014, John MacFarlane
-#
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
-#
-#     * Redistributions of source code must retain the above copyright
-#       notice, this list of conditions and the following disclaimer.
-#
-#     * Redistributions in binary form must reproduce the above
-#       copyright notice, this list of conditions and the following
-#       disclaimer in the documentation and/or other materials provided
-#       with the distribution.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-the-version-and-config-headers-and-add-the-export-header.patch"]
+# cmark-gfm.h includes cmark-gfm_export.h, which CMake's
+# generate_export_header writes (src/CMakeLists.txt:137-140).  Patch 0001 adds
+# a header that stands in for it for the static build, defining
+# CMARK_GFM_EXPORT, the only macro the sources use, empty.  Not reproduced:
+# CMARK_GFM_NO_EXPORT, CMARK_GFM_DEPRECATED, CMARK_GFM_DEPRECATED_EXPORT and
+# CMARK_GFM_DEPRECATED_NO_EXPORT.
+patches = ["patches/0001-add-the-export-header.patch"]
 
 # Upstream installs cmark-gfm.h, cmark-gfm-extension_api.h, cmark-gfm_export.h,
 # cmark-gfm_version.h and cmark-gfm-core-extensions.h flat into include/
@@ -56,13 +27,21 @@ to = "include/cmark-gfm-extension_api.h"
 from = "extensions/cmark-gfm-core-extensions.h"
 to = "include/cmark-gfm-core-extensions.h"
 
+# cmark-gfm_version.h and config.h are filled from the templates upstream's
+# configure_file rules read (src/CMakeLists.txt:70-71, 195-197), with the
+# version CMakeLists.txt:4-7 sets.
 [[package.upstream.copy]]
 from = "src/cmark-gfm_version.h.in"
 to = "include/cmark-gfm_version.h"
+fill = { PROJECT_VERSION_MAJOR = "0", PROJECT_VERSION_MINOR = "29", PROJECT_VERSION_PATCH = "0", PROJECT_VERSION_GFM = "14" }
 
+# <stdbool.h> is a C99 and C11 header, so HAVE_STDBOOL_H is set; the
+# compiler probes HAVE___BUILTIN_EXPECT and HAVE___ATTRIBUTE__ are left
+# undefined here, for the compiler-conditional profile below to define.
 [[package.upstream.copy]]
 from = "src/config.h.in"
 to = "src/config.h"
+fill = { HAVE_STDBOOL_H = true, HAVE___BUILTIN_EXPECT = false, HAVE___ATTRIBUTE__ = false }
 
 [package]
 name = "cabin-ports/cmark-gfm"
@@ -120,8 +99,9 @@ sources = [
   "src/xml.c",
 ]
 include-dirs = ["include"]
+# Upstream compiles both static libraries with it, as a private flag
+# (src/CMakeLists.txt:124, extensions/CMakeLists.txt:49).
 defines = ["CMARK_GFM_STATIC_DEFINE"]
-interface-defines = ["CMARK_GFM_STATIC_DEFINE"]
 # cmark-gfm keeps cmark's C function names (cmark_parser_new,
 # cmark_markdown_to_html, ...), so Cabin refuses a graph that also holds
 # cabin-ports/cmark.
@@ -140,6 +120,7 @@ sources = [
   "extensions/tagfilter.c",
   "extensions/tasklist.c",
 ]
+defines = ["CMARK_GFM_STATIC_DEFINE"]
 deps = [{ name = "cmark-gfm", public = true }]
 links = "cmark-gfm-extensions"
 
