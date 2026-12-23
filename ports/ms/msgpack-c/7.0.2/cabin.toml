@@ -6,7 +6,7 @@ strip-prefix = "msgpack-c-7.0.2"
 # Copy steps place the two headers CMake configures (CMakeLists.txt:48-58).
 # The compiler decides the byte order CMake measures (:38-46).  cl, always
 # little endian, predefines neither operand: there the macros work only in #if,
-# and the test for 0 holds when a header included earlier defines just one.
+# where the test for 0 keeps 0 == 0 from meaning big endian.
 
 [[package.upstream.copy]]
 from = "cmake/sysdep.h.in"
