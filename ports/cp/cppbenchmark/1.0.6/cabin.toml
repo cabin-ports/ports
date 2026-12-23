@@ -52,7 +52,8 @@ cxx-standard = "c++17"
 interface-cxx-standard = "c++11"
 
 # Upstream links Threads::Threads (CMakeLists.txt:36).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # system.cpp reads the registry (RegOpenKeyExA); upstream gets advapi32 from
