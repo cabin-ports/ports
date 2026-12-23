@@ -5,8 +5,10 @@ format = "tar.gz"
 strip-prefix = "cppfs-1.3.0"
 # The public headers include cppfs/cppfs_api.h, which CMake's
 # generate_export_header writes (source/cppfs/CMakeLists.txt:173-176).  The
-# patch adds it as CMake writes it for the static library, with CPPFS_API and
-# CPPFS_NO_EXPORT empty under CPPFS_STATIC_DEFINE.
+# patch adds a header that stands in for it for the static build, defining
+# CPPFS_API, the only macro the sources use, empty.  Not reproduced:
+# CPPFS_NO_EXPORT, CPPFS_DEPRECATED, CPPFS_DEPRECATED_EXPORT and
+# CPPFS_DEPRECATED_NO_EXPORT.
 patches = ["patches/0001-add-the-generated-export-header.patch"]
 
 [package]
@@ -52,6 +54,8 @@ sources = [
   "source/cppfs/source/Url.cpp",
 ]
 include-dirs = ["source/cppfs/include"]
+# Upstream makes it public for its static build
+# (source/cppfs/CMakeLists.txt:262); nothing reads it.
 defines = ["CPPFS_STATIC_DEFINE"]
 interface-defines = ["CPPFS_STATIC_DEFINE"]
 interface-cxx-standard = "c++11"
