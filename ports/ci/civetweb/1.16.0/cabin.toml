@@ -71,7 +71,8 @@ defines = ["NO_SSL"]
 [target.'cfg(feature = "zlib")'.profile]
 defines = ["USE_ZLIB"]
 
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "windows")'.profile]
