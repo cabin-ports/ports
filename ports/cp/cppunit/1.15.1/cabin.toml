@@ -4,12 +4,18 @@ checksum = "sha256:89c5c6665337f56fd2db36bc3805a5619709d51fb136e51937072f63fcc71
 format = "tar.gz"
 strip-prefix = "cppunit-1.15.1"
 # Portability.h includes <cppunit/config-auto.h>, which configure generates,
-# with every compiler but MSVC and Borland (:8-19).  Patch 0001 adds it as
-# configure writes it on macOS; the macros any header or source reads come
-# out the same with GCC and Clang on Linux.  MSVC reads the shipped
-# config/config-msvc6.h instead, which has no CPPUNIT_VERSION, so there
-# Portability.h's fallback reports "1.15.0" (:22-24), as upstream's Visual
-# Studio build does.
+# with every compiler but MSVC and Borland (:8-19).  Patch 0001 adds a
+# stand-in that defines only the macros the headers and sources read, as
+# configure writes them on macOS; they come out the same with GCC and Clang
+# on Linux.  Not reproduced in it (each with the prefix CPPUNIT_):
+# HAVE_CMATH, HAVE_CXX11, HAVE_DLERROR, HAVE_DLFCN_H, HAVE_INTTYPES_H,
+# HAVE_MEMORY_H, HAVE_STDINT_H, HAVE_STDLIB_H, HAVE_STRINGS_H, HAVE_STRING_H,
+# HAVE_SYS_STAT_H, HAVE_SYS_TYPES_H, HAVE_UNISTD_H, LT_OBJDIR, NDEBUG,
+# PACKAGE, PACKAGE_BUGREPORT, PACKAGE_NAME, PACKAGE_STRING, PACKAGE_TARNAME,
+# PACKAGE_URL, PACKAGE_VERSION.
+# MSVC reads the shipped config/config-msvc6.h instead, which has no
+# CPPUNIT_VERSION, so there Portability.h's fallback reports "1.15.0"
+# (:22-24), as upstream's Visual Studio build does.
 patches = ["patches/0001-add-the-generated-config-auto-h.patch"]
 
 [package]
