@@ -49,7 +49,11 @@ links = "redisx"
 deps = [{ name = "cabin-ports/libxchange", public = true }]
 
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # On Windows, a refused connect ends the process through the CRT's
 # invalid-parameter handler (measured, check-windows).
