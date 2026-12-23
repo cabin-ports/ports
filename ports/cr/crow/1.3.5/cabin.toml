@@ -34,5 +34,6 @@ interface-defines = ["ASIO_NO_DEPRECATED"]
 deps = [{ name = "cabin-ports/asio", public = true }]
 
 # Crow serves from threads; upstream's cmake/Findasio.cmake links Threads::Threads.
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
