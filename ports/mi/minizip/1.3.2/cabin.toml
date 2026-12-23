@@ -3,6 +3,7 @@ url = "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz
 checksum = "sha256:bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
 format = "tar.gz"
 strip-prefix = "zlib-1.3.2"
+patches = ["patches/0001-macos-stdio.patch"]
 
 # The headers upstream installs, under include/minizip as its autotools
 # build and vcpkg place them.  contrib/minizip itself is not exported: its
@@ -55,6 +56,7 @@ include = [
   "contrib/minizip/zip.c",
   "contrib/minizip/zip.h",
   "include",
+  "patches",
 ]
 
 [dependencies]
@@ -84,13 +86,13 @@ interface-cxx-standard = "c++11"
 links = "minizip"
 deps = [{ name = "cabin-ports/zlib", public = true }]
 
-# The definitions CMake's configure checks yield on each platform.  CMake
-# makes _LARGEFILE64_SOURCE and USE_FILE32API public, but Cabin's
-# interface-defines cannot vary by platform, so they stay private here; no
-# minizip declaration depends on either.  Unlike with CMake's package,
-# Linux consumers do not get zlib.h's *64 declarations (gzopen64,
-# gzseek64, ...) or glibc's off64_t from it, and macOS consumers do not get
-# the fopen64/ftello64/fseeko64 aliases.
+# A public USE_FILE32API definition would override a macOS client's
+# MINIZIP_FOPEN_NO_64 or its own stdio aliases. Set CMake's default
+# in the installed ioapi.h only when the client leaves the choice open.
+# CMake's BOOL:NOT expression sets it even where fopen64 exists. Exporting
+# it everywhere would narrow offsets for Windows clients. Linux clients
+# still need _LARGEFILE64_SOURCE before system headers for glibc's off64_t
+# and zlib.h's *64 declarations.
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_UNISTD_H=1"]
 
