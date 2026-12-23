@@ -53,7 +53,11 @@ links = "hdr_histogram_static"
 # found, libm (src/CMakeLists.txt:93-95).
 [target.'cfg(family = "unix")'.profile]
 defines = ["_GNU_SOURCE"]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # Upstream links libatomic only where the 64-bit __atomic builtins do not link
 # (src/CMakeLists.txt:6-26); approximated by architecture, as highway does.
