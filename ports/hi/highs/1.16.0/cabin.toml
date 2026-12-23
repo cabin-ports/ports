@@ -343,7 +343,8 @@ defines = [
 defines = ["WIN32"]
 
 # Threads::Threads (highs/CMakeLists.txt:504).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # CMAKE_DL_LIBS (highs/CMakeLists.txt:505), for the dlopen of the extras.
