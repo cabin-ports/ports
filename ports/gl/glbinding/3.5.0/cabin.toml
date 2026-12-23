@@ -6,52 +6,57 @@ strip-prefix = "glbinding-3.5.0"
 # The public headers include <glbinding/glbinding_api.h>,
 # <glbinding/glbinding_features.h> and their glbinding-aux counterparts,
 # which CMake writes (source/glbinding/CMakeLists.txt:185-206,
-# source/glbinding-aux/CMakeLists.txt:155-176).  0001 adds the six headers,
-# and the installed glbinding/glbinding-version.h (source/CMakeLists.txt:7,
-# :46-47), as CMake 4.4.5 writes them for the static libraries:
-# <target>_export.h by generate_export_header, with the value it writes for
-# Windows (<TARGET>_DEPRECATED, which nothing uses) left to the preprocessor;
-# <target>_api.h from source/codegeneration/template_api.h.in, which the
-# MSVC template matches under <TARGET>_STATIC_DEFINE; <target>_features.h by
-# write_compiler_detection_header; and glbinding-version.h from
-# source/version.h.in with the revision "0" of a build without Git
-# information (CMakeLists.txt:70-80).
-# Upstream's SYSTEM_<CMAKE_SYSTEM_NAME> is a PUBLIC definition
-# (cmake/CompileOptions.cmake:52-54), and Function.h, the one public header
-# that reads it, takes WINAPI (__stdcall) from SYSTEM_WINDOWS for the
-# function-pointer type consumers call through.  Cabin's interface-defines
-# cannot depend on the platform (Cabin's docs/manifest.md:220), so 0002 has
-# Function.h also take _WIN32 for SYSTEM_WINDOWS.
-# MIT License notice (LICENSE) of source/codegeneration/template_api.h.in,
-# source/version.h.in and source/glbinding/include/glbinding/Function.h,
-# whose lines 0001 carries in both <target>_api.h and glbinding-version.h
-# and 0002 in Function.h (the License's condition that copies include it):
-# Copyright (c) 2014-2023 Computer Graphics Systems Group at the
-# Hasso-Plattner-Institute, Digital Engineering Company, University of
-# Potsdam and CG Internals, Germany.
-#
-# Permission is hereby granted, free of charge, to any person obtaining a
-# copy of this software and associated documentation files (the
-# "Software"), to deal in the Software without restriction, including
-# without limitation the rights to use, copy, modify, merge, publish,
-# distribute, sublicense, and/or sell copies of the Software, and to permit
-# persons to whom the Software is furnished to do so, subject to the
-# following conditions:
-#
-# The above copyright notice and this permission notice shall be included in
-# all copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-# DEALINGS IN THE SOFTWARE.
-patches = [
-  "patches/0001-add-the-generated-headers.patch",
-  "patches/0002-take-system-windows-from-win32-in-function-h.patch",
-]
+# source/glbinding-aux/CMakeLists.txt:155-176).  0001 adds stand-ins for
+# <target>_export.h, which <target>_api.h includes, and glbinding_features.h,
+# defining only the macros the package reads, with the values CMake writes
+# for the static libraries: GLBINDING_API and GLBINDING_AUX_API empty, and
+# GLBINDING_CONSTEXPR and GLBINDING_THREAD_LOCAL as constexpr and
+# thread_local, which write_compiler_detection_header's tests give every
+# compiler that can build the port (MSVC from 19.00; Cabin's c++14 needs
+# 19.10).  glbinding-aux_features.h, whose macros nothing reads, is empty.
+# Not reproduced: the generated headers' other macros (<TARGET>_NO_EXPORT,
+# <TARGET>_DEPRECATED*, <TARGET>_COMPILER_*, <TARGET>_SIMULATE_VERSION_*,
+# <TARGET>_NOEXCEPT*, GLBINDING_AUX_CONSTEXPR, GLBINDING_AUX_THREAD_LOCAL)
+# and their #error for compilers other than AppleClang, Clang, GCC and MSVC.
+patches = ["patches/0001-add-the-generated-headers.patch"]
+empty-files = ["source/glbinding-aux/include/glbinding-aux/glbinding-aux_features.h"]
+
+# <target>_api.h as CMake configures it
+# (cmake/GenerateTemplateExportHeader.cmake:6-12) from
+# source/codegeneration/template_api.h.in, which the MSVC template matches
+# under <TARGET>_STATIC_DEFINE, with the target names
+# (source/glbinding/CMakeLists.txt:36-47,
+# source/glbinding-aux/CMakeLists.txt:29-40).
+[[package.upstream.copy]]
+from = "source/codegeneration/template_api.h.in"
+to = "source/glbinding/include/glbinding/glbinding_api.h"
+fill = { target = "glbinding", target_id = "GLBINDING" }
+
+[[package.upstream.copy]]
+from = "source/codegeneration/template_api.h.in"
+to = "source/glbinding-aux/include/glbinding-aux/glbinding-aux_api.h"
+fill = { target = "glbinding-aux", target_id = "GLBINDING_AUX" }
+
+# The installed glbinding/glbinding-version.h (source/CMakeLists.txt:7,
+# :46-47), with the project's meta information (CMakeLists.txt:87-103) and
+# the revision "0" of a build without Git information (CMakeLists.txt:70-80).
+[[package.upstream.copy]]
+from = "source/version.h.in"
+to = "source/glbinding/include/glbinding/glbinding-version.h"
+
+[package.upstream.copy.fill]
+META_PROJECT_ID = "GLBINDING"
+META_PROJECT_NAME = "glbinding"
+META_PROJECT_DESCRIPTION = "A C++ binding for the OpenGL API, generated using the gl.xml specification."
+META_AUTHOR_ORGANIZATION = "CG Internals GmbH"
+META_AUTHOR_DOMAIN = "https://github.com/cginternals/glbinding/"
+META_AUTHOR_MAINTAINER = "opensource@cginternals.com"
+META_VERSION_MAJOR = "3"
+META_VERSION_MINOR = "5"
+META_VERSION_PATCH = "0"
+META_VERSION_REVISION = "0"
+META_VERSION = "3.5.0"
+META_NAME_VERSION = "glbinding v3.5.0 (0)"
 
 [package]
 name = "cabin-ports/glbinding"
@@ -184,11 +189,17 @@ interface-defines = ["GLBINDING_AUX_STATIC_DEFINE"]
 links = "glbinding-aux"
 deps = [{ name = "glbinding", public = true }]
 
-# Upstream's SYSTEM_<CMAKE_SYSTEM_NAME> (cmake/CompileOptions.cmake:52-54)
-# for the package's own compiles: getProcAddress.cpp reads it for Windows and
-# macOS.  Consumers' Function.h takes _WIN32 instead (patch 0002).
+# Upstream's SYSTEM_<CMAKE_SYSTEM_NAME> (cmake/CompileOptions.cmake:52-54),
+# a PUBLIC definition (source/glbinding/CMakeLists.txt:281-283), for the
+# package's own compiles: getProcAddress.cpp reads it for Windows and macOS.
+# Consumers get only SYSTEM_WINDOWS, the one a public header reads:
+# Function.h takes WINAPI (__stdcall) from it for the function-pointer type
+# consumers call through.
 [target.'cfg(os = "windows")'.profile]
 defines = ["SYSTEM_WINDOWS"]
+
+[target.'cfg(os = "windows")'.interface-defines]
+glbinding = ["SYSTEM_WINDOWS"]
 
 [target.'cfg(os = "macos")'.profile]
 defines = ["SYSTEM_DARWIN"]
