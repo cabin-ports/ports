@@ -27,7 +27,8 @@ interface-cxx-standard = "c++20"
 
 # graphqlservice starts threads; upstream links Threads::Threads to it
 # (CMakeLists.txt:113, src/CMakeLists.txt:332-335).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # The static libraries upstream builds (src/CMakeLists.txt:120-389);
