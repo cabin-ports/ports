@@ -12,12 +12,13 @@ from = "lo/lo.h.in"
 to = "lo/lo.h"
 fill = { THREADS_INCLUDE = "#include \"lo/lo_serverthread.h\"" }
 
-# The compiler decides the byte order CMake measures.  cl predefines neither
-# operand: there LO_BIGENDIAN works only in #if, as 0 != 0, little endian.
+# The compiler decides the byte order CMake measures.  cl, always little
+# endian, predefines neither operand: there LO_BIGENDIAN works only in #if,
+# where the test for 0 keeps 0 == 0 from meaning big endian.
 [[package.upstream.copy]]
 from = "lo/lo_endian.h.in"
 to = "lo/lo_endian.h"
-fill = { LO_BIGENDIAN = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)" }
+fill = { LO_BIGENDIAN = "(__BYTE_ORDER__ != 0 && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)" }
 
 [[package.upstream.copy]]
 from = "cmake/config.h.in"
