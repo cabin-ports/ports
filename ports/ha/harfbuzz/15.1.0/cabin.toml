@@ -626,7 +626,7 @@ links = "harfbuzz"
 deps = [{ name = "cabin-ports/freetype", public = true }]
 
 # meson's header and function probes as they come out on Unix; the library
-# links libm and the threads library there.
+# links libm there, and the threads library too except on Android.
 [target.'cfg(family = "unix")'.profile]
 defines = [
   "HAVE_ATEXIT=1",
@@ -640,10 +640,14 @@ defines = [
   "HAVE_UNISTD_H=1",
   "HAVE_USELOCALE=1",
 ]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
 
-# glibc and musl declare sincos and sincosf under _GNU_SOURCE.
-[target.'cfg(os = "linux")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# glibc, musl and Bionic declare sincos and sincosf under _GNU_SOURCE.
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
 defines = ["HAVE_SINCOS=1", "HAVE_SINCOSF=1"]
 
 # hb.hh includes <xlocale.h> for uselocale.
