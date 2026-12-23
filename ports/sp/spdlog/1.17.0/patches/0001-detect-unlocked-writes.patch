@@ -1,0 +1,11 @@
+--- a/include/spdlog/common.h
++++ b/include/spdlog/common.h
+@@ -18,0 +19,8 @@
++#if !defined(SPDLOG_FWRITE_UNLOCKED) && \
++    ((defined(__GLIBC__) && defined(__USE_MISC) && !defined(__UCLIBC__)) || \
++     (defined(__BIONIC__) && defined(__USE_BSD) && defined(__ANDROID_API__) && \
++      __ANDROID_API__ >= 28) || \
++     (defined(_WIN32) && (defined(_MSC_VER) || defined(_UCRT))))
++#define SPDLOG_FWRITE_UNLOCKED 1
++#endif
++

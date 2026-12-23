@@ -1,17 +1,20 @@
+#include <spdlog/details/os.h>
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/sinks/ostream_sink.h>
 #include <spdlog/spdlog.h>
 
+#include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <sstream>
 #include <string>
 
 #ifdef __ANDROID__
-#include <spdlog/details/os.h>
 #include <spdlog/sinks/android_sink.h>
+#endif
 
-#include <cstdio>
-#include <cstring>
+#if (defined(__GLIBC__) || defined(_MSC_VER)) && !defined(SPDLOG_FWRITE_UNLOCKED)
+#error "unlocked writes were not detected"
 #endif
 
 int main() {
@@ -20,13 +23,6 @@ int main() {
   spdlog::logger logger("test", sink);
 #ifdef __ANDROID__
   logger.sinks().push_back(std::make_shared<spdlog::sinks::android_sink_mt>());
-#if defined(__BIONIC__) && defined(__ANDROID_API__) && __ANDROID_API__ >= 23
-  char bytes[4] = {};
-  std::FILE* file = fmemopen(bytes, sizeof(bytes), "w");
-  if (!file) return 3;
-  const bool wrote = spdlog::details::os::fwrite_bytes("a\0b", 3, file);
-  if (std::fclose(file) != 0 || !wrote || std::memcmp(bytes, "a\0b", 3) != 0) return 4;
-#endif
 #endif
   // An explicit end of line: spdlog's default is "\r\n" on Windows.
   logger.set_formatter(std::unique_ptr<spdlog::formatter>(
@@ -43,5 +39,18 @@ int main() {
   logger.set_level(spdlog::level::debug);
   logger.debug("now shown");
   if (out.str().find("[debug] test: now shown\n") == std::string::npos) return 2;
+
+  // MSVC's tmpfile can require write access to the drive root.
+  const char* dir = std::getenv("CABIN_PROFILE_DIR");
+  if (!dir || !*dir) return 3;
+  const std::string path = std::string(dir) + "/port-probe-spdlog.tmp";
+  std::FILE* file = std::fopen(path.c_str(), "w+b");
+  if (!file) return 4;
+  const bool wrote = spdlog::details::os::fwrite_bytes("a\0b", 3, file);
+  std::rewind(file);
+  const bool matched = std::fgetc(file) == 'a' && std::fgetc(file) == 0 &&
+                       std::fgetc(file) == 'b' && std::fgetc(file) == EOF && std::feof(file);
+  const int closed = std::fclose(file);
+  if (std::remove(path.c_str()) != 0 || closed != 0 || !wrote || !matched) return 5;
   return 0;
 }
