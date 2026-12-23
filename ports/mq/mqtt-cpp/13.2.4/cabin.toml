@@ -141,9 +141,9 @@ deps = [
   { name = "cabin-ports/boost-variant", public = true },
 ]
 
-# Upstream's interface library links Threads::Threads (include/CMakeLists.txt);
-# nothing in its build mentions Android.
-[target.'cfg(family = "unix")'.profile]
+# Upstream's interface library links Threads::Threads (include/CMakeLists.txt).
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.mqtt_cpp_tls]
