@@ -4,6 +4,10 @@
 #endif
 #include <CascLib.h>
 
+#if defined(_WIN32) && !defined(CASCLIB_DETECT_UNICODE_MISMATCHES)
+#error "Windows consumers compile with CMake's Unicode mismatch check"
+#endif
+
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
