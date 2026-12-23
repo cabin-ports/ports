@@ -134,7 +134,11 @@ links = "tcod"
 # CMakeLists.txt:177-188: Threads (LIBTCOD_THREADS is on by default) and libm
 # except under MSVC.
 [target.'cfg(family = "unix")'.profile]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # CMakeLists.txt:201-203.
 [target.'cfg(env = "msvc")'.profile]
