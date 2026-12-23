@@ -7,7 +7,11 @@
 #include <string>
 
 #ifdef __ANDROID__
+#include <spdlog/details/os.h>
 #include <spdlog/sinks/android_sink.h>
+
+#include <cstdio>
+#include <cstring>
 #endif
 
 int main() {
@@ -16,6 +20,13 @@ int main() {
   spdlog::logger logger("test", sink);
 #ifdef __ANDROID__
   logger.sinks().push_back(std::make_shared<spdlog::sinks::android_sink_mt>());
+#if defined(__BIONIC__) && defined(__ANDROID_API__) && __ANDROID_API__ >= 23
+  char bytes[4] = {};
+  std::FILE* file = fmemopen(bytes, sizeof(bytes), "w");
+  if (!file) return 3;
+  const bool wrote = spdlog::details::os::fwrite_bytes("a\0b", 3, file);
+  if (std::fclose(file) != 0 || !wrote || std::memcmp(bytes, "a\0b", 3) != 0) return 4;
+#endif
 #endif
   // An explicit end of line: spdlog's default is "\r\n" on Windows.
   logger.set_formatter(std::unique_ptr<spdlog::formatter>(

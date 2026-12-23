@@ -3,6 +3,10 @@ url = "https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz"
 checksum = "sha256:d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744"
 format = "tar.gz"
 strip-prefix = "spdlog-1.17.0"
+# CMake probes stdio for unlocked writes. Bionic declares fwrite_unlocked
+# with BSD extensions from API 28. Keep fwrite on older Android devices.
+patches = ["patches/0001-android-unlocked-writes.patch"]
+
 [package]
 name = "cabin-ports/spdlog"
 version = "1.17.0"
@@ -11,7 +15,7 @@ version = "1.17.0"
 license = "MIT AND MIT WITH fmt-exception"
 # logos/ holds a JetBrains logo that no grant covers, so only the
 # headers and the license ship.
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 # spdlog is consumed in its upstream-default header-only form. The
 # opt-in compiled variant (src/*.cpp with SPDLOG_COMPILED_LIB) is
