@@ -1,13 +1,3 @@
---- a/mDNSShared/dnssd_clientstub.c
-+++ b/mDNSShared/dnssd_clientstub.c
-@@ -69,6 +69,7 @@
- static int g_initWinsock = 0;
-     #define LOG_WARNING kDebugLevelWarning
-     #define LOG_INFO kDebugLevelInfo
-+    #define LOG_ERR kDebugLevelError
- static void syslog( int priority, const char * message, ...)
- {
-     va_list args;
 --- a/mDNSShared/dnssd_ipc.c
 +++ b/mDNSShared/dnssd_ipc.c
 @@ -275,7 +275,7 @@
