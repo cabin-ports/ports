@@ -5,42 +5,9 @@ format = "tar.gz"
 strip-prefix = "pcre-8.45"
 # Both builds configure pcrecpp's pcrecpparg.h and pcre_stringpiece.h from
 # their .in templates (configure.ac:483-575, CMakeLists.txt:244-264 and
-# :429-437).  The copy steps below place them and patch 0001 fills in
-# what configure writes with Apple Clang and with GCC 16 (measured on
-# macOS): long long and unsigned long long present, type_traits.h and
-# bits/type_traits.h absent.
-# BSD licence notice of pcrecpparg.h.in and pcre_stringpiece.h.in, whose
-# lines 0001 carries (the licence's condition that redistributions of
-# source code retain it):
-# Copyright (c) 2005, Google Inc.
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are
-# met:
-#
-#     * Redistributions of source code must retain the above copyright
-# notice, this list of conditions and the following disclaimer.
-#     * Redistributions in binary form must reproduce the above
-# copyright notice, this list of conditions and the following disclaimer
-# in the documentation and/or other materials provided with the
-# distribution.
-#     * Neither the name of Google Inc. nor the names of its
-# contributors may be used to endorse or promote products derived from
-# this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-configure-pcrecpp-headers.patch"]
+# :429-437).  The copy steps below fill in what configure writes with
+# Apple Clang and with GCC 16 (measured on macOS): long long and unsigned
+# long long present, type_traits.h and bits/type_traits.h absent.
 
 # The hand-build steps of NON-AUTOTOOLS-BUILD: the generic config.h,
 # pcre.h, and default character tables.  The two public headers go to
@@ -75,10 +42,12 @@ to = "include/pcre_scanner.h"
 [[package.upstream.copy]]
 from = "pcrecpparg.h.in"
 to = "include/pcrecpparg.h"
+fill = { pcre_have_long_long = "1", pcre_have_ulong_long = "1" }
 
 [[package.upstream.copy]]
 from = "pcre_stringpiece.h.in"
 to = "include/pcre_stringpiece.h"
+fill = { pcre_have_type_traits = "0", pcre_have_bits_type_traits = "0" }
 
 [package]
 name = "cabin-ports/pcre"
@@ -91,7 +60,6 @@ include = [
   "LICENCE",
   "config.h",
   "include",
-  "patches",
   "pcre_internal.h",
   "ucp.h",
   "pcre_byte_order.c",
