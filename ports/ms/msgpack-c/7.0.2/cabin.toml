@@ -4,18 +4,19 @@ checksum = "sha256:6ae50f69612871aa01de76bec904165cd2a2fc30ff9f653f2f60a663c5c1a
 format = "tar.gz"
 strip-prefix = "msgpack-c-7.0.2"
 # Copy steps place the two headers CMake configures (CMakeLists.txt:48-58).
-# The compiler decides the byte order CMake measures (:38-46).  cl predefines
-# neither operand: there the macros work only in #if, as 0 == 0, little endian.
+# The compiler decides the byte order CMake measures (:38-46).  cl, always
+# little endian, predefines neither operand, and a header included earlier may
+# define just one, so _MSC_VER decides there.  The macros work only in #if.
 
 [[package.upstream.copy]]
 from = "cmake/sysdep.h.in"
 to = "include/msgpack/sysdep.h"
-fill = { MSGPACK_ENDIAN_BIG_BYTE = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)", MSGPACK_ENDIAN_LITTLE_BYTE = "(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)" }
+fill = { MSGPACK_ENDIAN_BIG_BYTE = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__ && !_MSC_VER)", MSGPACK_ENDIAN_LITTLE_BYTE = "(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ || _MSC_VER)" }
 
 [[package.upstream.copy]]
 from = "cmake/pack_template.h.in"
 to = "include/msgpack/pack_template.h"
-fill = { MSGPACK_ENDIAN_BIG_BYTE = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)", MSGPACK_ENDIAN_LITTLE_BYTE = "(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)" }
+fill = { MSGPACK_ENDIAN_BIG_BYTE = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__ && !_MSC_VER)", MSGPACK_ENDIAN_LITTLE_BYTE = "(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ || _MSC_VER)" }
 
 [package]
 name = "cabin-ports/msgpack-c"
