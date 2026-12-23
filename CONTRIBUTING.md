@@ -112,15 +112,17 @@ A filled file is the same on every machine, so never fill in one platform's answ
 upstream's build probes the platform or the compiler:
 
 - A placeholder that stands only in `#if` lines (`#if @HAVE_FORK@`) takes a preprocessor test,
-  such as `HAVE_FORK = "!defined(_WIN32)"`.
-- A macro that upstream defines either way, as 1 or 0, and that every reader uses only in `#if`
-  takes a parenthesized expression without `defined`, which a macro must not expand to there.  A
-  name the compiler does not define counts as 0 in it: under MSVC
+  such as `HAVE_FORK = "!defined(_WIN32)"`.  Put a test with an operator between operands, such as
+  `||` or `==`, in parentheses: `#if !@NAME@` would otherwise negate only the first operand.
+- A macro that upstream's `#define NAME @NAME@` defines either way, as 1 or 0, and that every
+  reader uses only in `#if` takes a parenthesized expression without `defined`, which a macro must
+  not expand to there.  A name the compiler does not define counts as 0 in it: under MSVC
   `(__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)` is true, and
   `(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)` is false.
 - Any other value that differs between platforms or compilers needs a patch that states the test.
-  At a `#cmakedefine` only `false` leaves the macro undefined: any string, a test or `"0"`
-  included, defines it on every platform.
+  So does one at a `#cmakedefine01`, which takes only `true` or `false`.  At a `#cmakedefine` only
+  `false` leaves the macro undefined: any string, a test or `"0"` included, defines it on every
+  platform.
 
 A header that only the package's own sources read takes such values from the manifest's `defines`
 where they can give them, as the next section describes.
