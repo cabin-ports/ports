@@ -3,15 +3,17 @@ url = "https://github.com/chadwickbureau/chadwick/archive/refs/tags/v0.11.0.tar.
 checksum = "sha256:f3f88f9e84602e184bd9baeffcb27d62f4cb0bd6efd25500909da396df4f8781"
 format = "tar.gz"
 strip-prefix = "chadwick-0.11.0"
-# Patch 0001 includes <stdio.h> in the five installed headers that use FILE
-# without it (book.h, file.h, game.h, league.h, roster.h); <chadwick/chadwick.h>
-# included first failed with "unknown type name 'FILE'" (measured).
+# Patch 0001 includes <stdio.h> in three of the five installed headers that use
+# FILE without it (file.h, game.h, roster.h); <chadwick/chadwick.h> included
+# first failed with "unknown type name 'FILE'" (measured).  league.h gets the
+# header from roster.h, which it includes, and book.h from game.h, which it needs
+# first (measured).
 # Patch 0002 defines ssize_t for cl in src/cwlib/file.c, which uses it without
 # a definition; check-windows failed with "file.c(36): error C2061: syntax
 # error: identifier 'cw_getline'" (measured).
-# GPL-2.0 section 1 notices of src/cwlib/book.h, file.h, game.h, league.h, roster.h and file.c,
+# GPL-2.0 section 1 notices of src/cwlib/file.h, game.h, roster.h and file.c,
 # whose lines 0001 (the headers, copied to include/chadwick/) and 0002 (file.c) carry (the License's
-# condition that copies keep them).  The six are identical:
+# condition that copies keep them).  The four are identical:
 # Copyright (c) 2002-2026, Dr T L Turocy (ted.turocy@gmail.com)
 #                          Chadwick Baseball Bureau (http://www.chadwick-bureau.com)
 #
