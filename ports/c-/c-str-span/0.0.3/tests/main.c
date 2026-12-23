@@ -1,6 +1,7 @@
 #include <c_str_span.h>
 #include <c_str_spanConfig.h>
 #include <stdio.h>
+#include <string.h>
 
 #define CHECK(c)                                                               \
   do {                                                                         \
@@ -21,6 +22,7 @@ int main(void) {
 
   CHECK(az_span_size(s) == 12);
   CHECK(C_STR_SPAN_VERSION_MAJOR == 0 && C_STR_SPAN_VERSION_PATCH == 3);
+  CHECK(C_STR_SPAN_VERSION_MINOR == 0 && strcmp(C_STR_SPAN_VERSION, "0.0.3") == 0);
 
   CHECK(az_span_atou32(AZ_SPAN_FROM_STR("4294967295"), &u) == AZ_OK);
   CHECK(u == 4294967295u);
