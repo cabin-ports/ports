@@ -3,30 +3,6 @@ url = "https://github.com/sahlberg/libsmb2/archive/refs/tags/libsmb2-7.0.0.tar.g
 checksum = "sha256:494c238c7b067781d5ceaa89bb588add88d3e6ad3733fb1f65d296ac23fc5590"
 format = "tar.gz"
 strip-prefix = "libsmb2-libsmb2-7.0.0"
-# Patch 0001 makes public/smb2/libsmb2.h take its Windows branches under
-# _WIN32 too.  Upstream tests _WINDOWS, which CMake's default MSVC flags
-# define and cl does not, and a target's interface-defines cannot be
-# platform-conditional, so a Windows consumer would declare t_socket as int
-# against a library built with SOCKET (measured: clang
-# --target=x86_64-pc-windows-msvc, "typedef int t_socket").  Its first line is
-# the change notice LGPL-2.1 section 2(a) asks for.
-# LGPL-2.1 notice of include/smb2/libsmb2.h (copied to public/smb2/libsmb2.h),
-# whose lines 0001 carries (the License's condition that copies keep it):
-# Copyright (C) 2016 by Ronnie Sahlberg <ronniesahlberg@gmail.com>
-#
-# This program is free software; you can redistribute it and/or modify
-# it under the terms of the GNU Lesser General Public License as published by
-# the Free Software Foundation; either version 2.1 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU Lesser General Public License for more details.
-#
-# You should have received a copy of the GNU Lesser General Public License
-# along with this program; if not, see <http://www.gnu.org/licenses/>.
-patches = ["patches/0001-take-the-windows-branches-under-_WIN32.patch"]
 
 # The headers upstream installs (CMakeLists.txt:349-355), copied to public/
 # so that libsmb2-private.h, portable-endian.h and the other private headers
@@ -145,7 +121,6 @@ include = [
   "lib/timestamps.c",
   "lib/unicode.c",
   "lib/usha.c",
-  "patches",
   "public",
 ]
 # Upstream states no C standard; C11 is the oldest Cabin can request from
@@ -322,6 +297,12 @@ defines = [
   "STDC_HEADERS",
 ]
 link-libs = ["ws2_32"]
+
+# smb2/libsmb2.h includes winsock and declares t_socket as SOCKET under
+# _WINDOWS, not _WIN32.  CMake's default MSVC flags give consumers _WINDOWS;
+# MinGW consumers get it too, as the profile above gives the library.
+[target.'cfg(os = "windows")'.interface-defines]
+smb2 = ["_WINDOWS"]
 
 # _U_ as lib/CMakeLists.txt sets it.
 [target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
