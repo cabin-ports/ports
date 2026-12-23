@@ -39,9 +39,9 @@ interface-cxx-standard = "c++11"
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["ws2_32"]
 
-# Upstream's tests link pthread (tests/CMakeLists.txt); nothing in its build
-# mentions Android.
-[target.'cfg(family = "unix")'.profile]
+# Upstream's tests link pthread (tests/CMakeLists.txt).  Android provides
+# pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Upstream's TLS build: net/SSLHelper.hpp includes OpenSSL only under
