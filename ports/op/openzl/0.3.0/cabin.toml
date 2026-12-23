@@ -70,7 +70,11 @@ defines = ["_REENTRANT"]
 
 [target.'cfg(family = "unix")'.profile]
 defines = ["_GNU_SOURCE"]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 [target.'cfg(family = "windows")'.profile]
 defines = ["WIN32_LEAN_AND_MEAN", "NOMINMAX"]
