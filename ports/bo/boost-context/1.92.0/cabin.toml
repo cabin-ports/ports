@@ -71,14 +71,14 @@ deps = [
 [target.'cfg(family = "unix")'.sources]
 boost_context = ["src/posix/stack_traits.cpp"]
 
-[target.'cfg(all(os = "linux", arch = "x86_64"))'.sources]
+[target.'cfg(all(any(os = "linux", os = "android"), arch = "x86_64"))'.sources]
 boost_context = [
   "src/asm/jump_x86_64_sysv_elf_gas.S",
   "src/asm/make_x86_64_sysv_elf_gas.S",
   "src/asm/ontop_x86_64_sysv_elf_gas.S",
 ]
 
-[target.'cfg(all(os = "linux", arch = "aarch64"))'.sources]
+[target.'cfg(all(any(os = "linux", os = "android"), arch = "aarch64"))'.sources]
 boost_context = [
   "src/asm/jump_arm64_aapcs_elf_gas.S",
   "src/asm/make_arm64_aapcs_elf_gas.S",
