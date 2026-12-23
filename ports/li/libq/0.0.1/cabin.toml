@@ -12,8 +12,7 @@ strip-prefix = "q-0117848bb3e6f0b130b546bc5851caf5f95f8b7e"
 # libs/q/include/q/thread.hpp, libs/q/include/q/type_traits/arguments.hpp,
 # libs/q/include/q/type_traits/core.hpp, libs/q/src/stacktrace.cpp and libs/q/src/threadpool.cpp:
 # Copyright 2013 Gustaf Räntilä
-# libs/q/include/q/bit_flags.hpp, libs/q/include/q/block.hpp, libs/q/include/q/function.hpp,
-# libs/q/src/block.cpp and libs/q/src/detail/numeric.hpp:
+# libs/q/include/q/bit_flags.hpp, libs/q/include/q/block.hpp and libs/q/include/q/function.hpp:
 # Copyright 2016 Gustaf Räntilä
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
