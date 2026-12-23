@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "all: every port, changed bytes as packaging revisions. new: every version the registry does not hold, never a revision"
+        description: "Of the versions with a package.sha256, all: every one, changed bytes as packaging revisions. new: those the registry does not hold, never a revision"
         type: choice
         options:
           - all
@@ -107,7 +107,8 @@ jobs:
         run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/tools"
       - name: List the ports
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/tools/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      # A push uploads the versions it changed; a dispatch, every port.
+      # A push uploads the versions it changed; a dispatch, every one
+      # with a package.sha256.
       # The list travels with the tools, so `publish` takes it by id too.
       - id: select
         name: Select the versions to upload
@@ -122,12 +123,49 @@ jobs:
           path: ${{ runner.temp }}/tools/bin/
           retention-days: 1
 
+  # Makes the source packages the run uploads from the pinned upstream
+  # archives, with the tool it builds for that.  It runs nothing of
+  # theirs, holds no OIDC token, and is a job of its own so that neither
+  # the cabin `build` hands to `publish` nor the token is within reach
+  # of their files or of the tool.
+  sources:
+    needs: build
+    if: needs.build.outputs.work == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      sources: ${{ steps.sources.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.tools }}
+          path: ${{ runner.temp }}/tools
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          toolchain: "1.100.1"
+          cache: false
+          rustflags: ""
+      - name: Install prepare-source
+        run: cargo install --locked --debug --path tools/prepare-source --root "$RUNNER_TEMP/prepare"
+      - name: Prepare the source packages
+        run: .github/scripts/prepare-sources.sh "$RUNNER_TEMP/prepare/bin/prepare-source" "$RUNNER_TEMP/tools/selected" "$RUNNER_TEMP/upstream" "$RUNNER_TEMP/sources"
+      - id: sources
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sources
+          path: ${{ runner.temp }}/sources/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
   # The only job that builds ports and runs their consumer tests, so it
   # holds no OIDC token and may push nothing: `cabin publish --dry-run`
   # verifies what the run would upload, against the registry it would
   # upload to, and records it for `publish`.
   prepare:
-    needs: build
+    needs: [build, sources]
     if: needs.build.outputs.work == 'true'
     runs-on: ubuntu-24.04
     steps:
@@ -138,6 +176,10 @@ jobs:
         with:
           name: publish-tools
           path: ${{ runner.temp }}/tools
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: sources
+          path: ${{ runner.temp }}/sources
       - run: chmod +x "$RUNNER_TEMP/tools/cabin"
 
       # What `check-linux` gives the consumer tests (`ci.yml`).
@@ -153,10 +195,12 @@ jobs:
         with:
           mpi: openmpi
 
+      - name: List their source packages
+        run: .github/scripts/source-manifests.sh "$RUNNER_TEMP/tools/selected" "$RUNNER_TEMP/sources" >"$RUNNER_TEMP/manifests"
       - name: Verify them
         env:
           CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/tools/selected" -Z remote-registry --index-url "$REGISTRY"
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/tools/cabin" "$RUNNER_TEMP/manifests" -Z remote-registry --index-url "$REGISTRY" --consumer-tests ../tests
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: record
@@ -192,10 +236,11 @@ jobs:
         run: cargo workflow-await-deploy --repository cabinpkg/cabin --sha "$CABIN_REV"
 
   # Builds nothing and runs no port code: `cabin publish --verified`
-  # stages this commit again and uploads a version only as `prepare`
-  # verified it in this run.
+  # stages what `sources` made again and uploads a version only as
+  # `prepare` verified it in this run, and `check-sources.sh` lets the
+  # run upload only the archives this commit names as reviewed.
   publish:
-    needs: [build, prepare, await-deploy]
+    needs: [build, sources, prepare, await-deploy]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -218,8 +263,8 @@ jobs:
       # record is only read, by its fixed name into a directory of its
       # own: an id would be `prepare`'s to give. The client prints no
       # text of it and uploads nothing it does not vouch for. The cabin
-      # binary and the list come by id: another artifact can take a
-      # name, never an id.
+      # binary, the list, and the source packages come by id: another
+      # artifact can take a name, never an id.
       - uses: actions/download-artifact@v8.0.2
         with:
           name: record
@@ -228,6 +273,10 @@ jobs:
         with:
           artifact-ids: ${{ needs.build.outputs.tools }}
           path: ${{ runner.temp }}/tools
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.sources.outputs.sources }}
+          path: ${{ runner.temp }}/sources
       - run: chmod +x "$RUNNER_TEMP/tools/cabin"
       # Rereads both variables as of this job's start: turning either off
       # before then stops a push run here; only PORTS_PUBLISH_ENABLED
@@ -248,6 +297,15 @@ jobs:
         env:
           MODE: ${{ steps.mode.outputs.mode }}
         run: .github/scripts/fresh-ports.sh "$MODE" "$RUNNER_TEMP/tools/selected" >"$RUNNER_TEMP/fresh"
+      # Against the whole selection, which the record covers: it may name
+      # no other package either, since `--verified` looks one up by what
+      # its own manifest declares.
+      - name: Check that they are the reviewed archives
+        if: steps.fresh.outputs.go == 'true'
+        run: .github/scripts/check-sources.sh "$RUNNER_TEMP/record/record.json" "$RUNNER_TEMP/tools/selected"
+      - name: List their source packages
+        if: steps.fresh.outputs.go == 'true'
+        run: .github/scripts/source-manifests.sh "$RUNNER_TEMP/fresh" "$RUNNER_TEMP/sources" >"$RUNNER_TEMP/manifests"
       # One invocation for the whole list: the client renews its token
       # when the list outlasts it, and `--skip-existing` makes a rerun
       # after a failure upload only what the registry lacks.
@@ -255,7 +313,7 @@ jobs:
         if: steps.fresh.outputs.go == 'true'
         env:
           ONLY: ${{ steps.mode.outputs.mode == 'all' && '--new-revision' || '--skip-existing' }}
-        run: '"$RUNNER_TEMP/tools/cabin" -Z remote-registry publish --verified "$RUNNER_TEMP/record/record.json" --manifest-path-file "$RUNNER_TEMP/fresh" --index-url "$REGISTRY" --retry-rate-limits "$ONLY"'
+        run: '"$RUNNER_TEMP/tools/cabin" -Z remote-registry publish --verified "$RUNNER_TEMP/record/record.json" --manifest-path-file "$RUNNER_TEMP/manifests" --consumer-tests ../tests --index-url "$REGISTRY" --retry-rate-limits "$ONLY"'
 
   exchange-check:
     # Dispatch-only probe of the registered binding end to end (config

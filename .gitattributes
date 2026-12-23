@@ -1,4 +1,4 @@
-# A recipe's files publish verbatim, and its patches apply byte-exactly:
+# A port's files reach its package byte for byte, and its patches apply byte-exactly:
 # never convert line endings under ports/.
 ports/** -text
 # Git Bash runs these on Windows too, and fails on CRLF line endings.

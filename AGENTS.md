@@ -19,10 +19,9 @@ summaries, lists of settings or ports, or script source into prose.
   `ports/` above a version directory, an entry under `ports/` that is no regular file, and a
   manifest that declares another name or version than its directory
   (`.github/scripts/check-layout.sh`).
-- A port's `cabin.toml`, declared patches, and build script are published verbatim as its recipe,
-  and nothing else of its directory is, so every edit to them, including a comment, changes
-  archive bytes.  Do not fold a
-  port correction into unrelated work;
+- A port's `cabin.toml`, declared patches, and build script are its recipe, from which its source
+  package is made, so an edit to them, even to a comment in `cabin.toml`, can change archive bytes.
+  Do not fold a port correction into unrelated work;
   a correction to a published version ships as a packaging revision of the same upstream version.
 - `package.sha256` in a port's directory records the maintainers' review of its source package
   (CONTRIBUTING.md, "Port layout").  Never add one, or update its checksum, without that review.
@@ -47,21 +46,21 @@ summaries, lists of settings or ports, or script source into prose.
   license terms upstream states.
   Do not assume that a successful default-feature consumer test validates
   non-default features or unsupported configurations.
-- Publish by default.  Never keep a version out of the catalog for an
+- Accept by default.  Never keep a version out of the catalog for an
   ordinary upstream bug, a gap in upstream's notices, or an open
   question; CONTRIBUTING.md ("Upstream fidelity", "Licenses and
   notices", and "Pull requests") gives the rules and the grounds for
   declining a version.
-- Ports are distributed as recipes: the manifest and its declared
-  patches, from which the user's Cabin rebuilds the package out of the
-  pinned upstream archive.  Keep upstream's license files, notices,
-  and credits intact, and add no license text, notices file, or
-  attribution for upstream's code beyond what the recipe's own
-  contents require: a port does not repair upstream's notices, and
-  whoever redistributes sources or builds meets their licenses.
-  `license` states the terms of the package the user's Cabin rebuilds,
-  never the recipe's own files, and has no term for code the package
-  does not contain.
+- A port in the catalog is a recipe: the manifest and its declared
+  patches, from which Cabin rebuilds the package out of the pinned
+  upstream archive.  The registry distributes the rebuilt package, and
+  only of a version whose `package.sha256` records a review of it.
+  Keep upstream's license files, notices, and credits intact, and add
+  no license text, notices file, or attribution for upstream's code
+  beyond what the recipe's own contents require: a port does not
+  repair upstream's notices.  `license` states the terms of the
+  package, never the recipe's own files, and has no term for code the
+  package does not contain.
 - Take a port's license terms from what upstream declares: its
   license and notice files, the headers of the files the package
   includes, and the third-party terms it documents.  That is the whole
@@ -94,7 +93,7 @@ summaries, lists of settings or ports, or script source into prose.
   security, or publication safety. Avoid duplicating existing documentation.
 - Do not impose comment-count limits or remove useful context merely
   to reduce line counts. Preserve legally required notices.
-- A comment-only change to a published port changes its package bytes,
+- A comment-only change to a published port can change its package bytes,
   so do not make one as cleanup alone; a comment that a correction
   needs ships with it as a packaging revision.
 
@@ -116,8 +115,10 @@ summaries, lists of settings or ports, or script source into prose.
   neither to another job, and never widen what a privileged job executes.  Only `prepare` builds
   ports and runs their consumer tests, with no OIDC token and no write permission.  No job after
   it restores a cache or executes anything `prepare` could have written, and `publish` takes the
-  artifact of `build` only by the id it output.  `publish` installs no toolchain or dependency and
-  runs only `.github/scripts/` at `github.workflow_sha`, checked out with
+  artifacts of `build` and `sources` only by the ids they output.  `sources` alone reads upstream's
+  archives, with the tool it builds, and `publish` uploads no archive but the one the commit's
+  `package.sha256` names.  `publish` installs no toolchain or dependency and runs only
+  `.github/scripts/` at `github.workflow_sha`, checked out with
   `persist-credentials: false`, and the `cabin` the credential-free `build` job installed:
   `cabin publish --verified` uploads only what `prepare` verified in the same run from the same
   commit.
@@ -126,9 +127,9 @@ summaries, lists of settings or ports, or script source into prose.
   `PORTS_AUTO_PUBLISH`.  Setting either, dispatching an upload, and rerunning a publish run are
   operator decisions, never part of routine work.  A `new` run passes `--skip-existing` and never
   `--new-revision`: a correction to an uploaded version ships only through an `all` dispatch.
-  While both are `true`, a merged port publishes on its push, so a version that must not be
-  distributed never enters the catalog.  Change the modes, `new`'s `--skip-existing`, the
-  freshness check, or packaging revisions only as a reviewed policy change.
+  While both are `true`, a merged version with a `package.sha256` publishes on its push, so one
+  whose sources must not be distributed never gets that file.  Change the modes, `new`'s
+  `--skip-existing`, the freshness check, or packaging revisions only as a reviewed policy change.
 - `ci.yml` runs on `pull_request`, `merge_group`, and a daily `schedule` on `main`, and restores no
   Actions cache: any job on `main` that runs port code could write one.  Its `required` job is the
   only required check and must fail unless every job it gates succeeded, or `select` succeeded and

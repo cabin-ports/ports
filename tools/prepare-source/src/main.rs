@@ -2,14 +2,16 @@
 //!
 //! Writes the source package of a port: what Cabin rebuilds from the
 //! port and the upstream archive it pins, without the declarations and
-//! patches that rebuilt it.  CACHE is the artifact cache that holds the
-//! archive.  Runs nothing of the port's and uses no network.
+//! patches that rebuilt it.  CACHE is the artifact cache the archive is
+//! read from, or downloaded to with `curl` when missing.  Runs nothing
+//! of the port's.
 
 use std::{
     env,
     error::Error,
     fs,
     path::{Path, PathBuf},
+    process::Command,
 };
 
 use cabin_artifact::{cache::ArtifactCache, recipe::Recipe};
@@ -30,8 +32,30 @@ fn main() -> Result<()> {
 fn prepare(port: &Path, cache: &ArtifactCache, out: &Path) -> Result<()> {
     let recipe = Recipe::load(port)?;
     let upstream = recipe.upstream();
+    let archive = cache.upstream_path(upstream);
+    if !archive.exists() {
+        // `rebuild` checks its checksum.
+        let status = Command::new("curl")
+            .args([
+                "-gsSfL",
+                "--proto",
+                "=https",
+                "--retry",
+                "5",
+                "--max-time",
+                "600",
+                "--create-dirs",
+                "-o",
+            ])
+            .arg(&archive)
+            .arg(upstream.url().as_str())
+            .status()?;
+        if !status.success() {
+            return Err(format!("cannot download {}: {status}", upstream.url().as_str()).into());
+        }
+    }
     fs::create_dir(out)?;
-    recipe.rebuild(&cache.upstream_path(upstream), out)?;
+    recipe.rebuild(&archive, out)?;
     for patch in upstream.patches() {
         fs::remove_file(out.join(patch))?;
     }

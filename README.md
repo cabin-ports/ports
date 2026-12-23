@@ -4,7 +4,7 @@ This repository holds the curated **foundation ports** of
 [Cabin](https://github.com/cabinpkg/cabin), a package manager and build system for C and C++.  A
 foundation port makes an existing C/C++ library that does not yet ship its own `cabin.toml`
 available through Cabin: it pins the library's upstream source archive and describes how Cabin
-builds it.  Each port is published to the Cabin registry as a `cabin-ports/<name>` package.
+builds it.  The Cabin registry holds the published ports as `cabin-ports/<name>` packages.
 
 ## Using foundation ports
 
@@ -32,8 +32,9 @@ ports/<prefix>/<name>/<version>/  one port: cabin.toml, optional patches/, build
 
 `<prefix>` is the first two characters of the port's name, as in `ports/zl/zlib/1.3.1/`.
 [CONTRIBUTING.md](CONTRIBUTING.md) ("Port layout") describes a port's files.  `cabin publish`, from
-the pinned Cabin commit, rebuilds every port from its upstream archive, runs its consumer tests,
-and publishes its recipe to the registry.
+the pinned Cabin commit, rebuilds every port from its upstream archive and runs its consumer tests.
+The registry gets the complete sources of each version whose sources the maintainers have reviewed
+([docs/publishing.md](docs/publishing.md), "Source distribution").
 
 ## Contributing
 

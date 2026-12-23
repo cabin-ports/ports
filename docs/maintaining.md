@@ -184,7 +184,8 @@ version whose directory holds a `package.sha256` (`.github/scripts/prepare-sourc
 the port's consumer tests against it with `verify-ports.sh`.  The registry and the cache of that
 run hold nothing, so a package that needs a version without a `package.sha256` fails.  The archive
 must have the checksum `package.sha256` names (`check-sources.sh`), so every platform verifies
-the same bytes, the reviewed ones.  The publish workflow does not upload source packages yet.
+the same bytes, the reviewed ones, and [publishing](publishing.md#source-distribution) uploads
+nothing else.
 
 The tool takes Cabin's rebuild from the commit its `Cargo.toml` pins, which moves by hand and
 apart from `.github/cabin-rev`.  The `lint` job checks and tests it.
