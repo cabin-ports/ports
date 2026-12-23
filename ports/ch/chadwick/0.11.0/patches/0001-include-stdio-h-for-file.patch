@@ -1,14 +1,3 @@
---- a/include/chadwick/book.h
-+++ b/include/chadwick/book.h
-@@ -23,6 +23,8 @@
- 
- #ifndef CW_BOOK_H
- #define CW_BOOK_H
-+/* Changed for cabin-ports on 2026-11-26: include <stdio.h> for FILE. */
-+#include <stdio.h>
- 
- /*
-  * Structures and functions for manipulating lists of games ("scorebooks")
 --- a/include/chadwick/file.h
 +++ b/include/chadwick/file.h
 @@ -23,6 +23,8 @@
@@ -31,17 +20,6 @@
  
  /*
   * Structures and functions for manipulating games
---- a/include/chadwick/league.h
-+++ b/include/chadwick/league.h
-@@ -24,6 +24,8 @@
- 
- #ifndef CW_LEAGUE_H
- #define CW_LEAGUE_H
-+/* Changed for cabin-ports on 2026-11-26: include <stdio.h> for FILE. */
-+#include <stdio.h>
- 
- #include "roster.h"
- 
 --- a/include/chadwick/roster.h
 +++ b/include/chadwick/roster.h
 @@ -23,6 +23,8 @@
