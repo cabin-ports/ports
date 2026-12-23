@@ -83,7 +83,9 @@ defines = ["HAVE_UNISTD_H=1"]
 # ignores the 'e' mode that the default configure build supports.
 #
 # _LARGEFILE64_SOURCE sets the size of the file position in the public
-# gzFile_s, so CMake defines it for zlib and its consumers alike.
+# gzFile_s, so CMake defines it for zlib and its consumers alike.  Not
+# so here on Android: zconf.h finds no _LFS64_LARGEFILE there, and the
+# size would follow each consumer's own off_t.
 [target.'cfg(os = "linux")'.profile]
 defines = ["_POSIX_C_SOURCE=200809L", "_LARGEFILE64_SOURCE=1"]
 

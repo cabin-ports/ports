@@ -1,5 +1,10 @@
 #include <zlib.h>
 
+#if defined(__linux__) && !defined(__ANDROID__) && !defined(_LARGEFILE64_SOURCE)
+// Only a 32-bit build would otherwise notice.
+#error "zlib's interface define does not reach its consumer"
+#endif
+
 int check_combine(void);
 
 int main(void) {
