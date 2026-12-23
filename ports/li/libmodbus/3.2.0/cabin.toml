@@ -5,22 +5,22 @@ url = "https://github.com/stephane/libmodbus/releases/download/v3.2.0/libmodbus-
 checksum = "sha256:72239f319b9b8483e3d393c5a60865d734fcff18a8abbb2486e389834a2f6ef1"
 format = "tar.gz"
 strip-prefix = "libmodbus-3.2.0"
-# The sources include <config.h>, which configure generates and
-# src/Makefile.am:5 also force-includes.  Patch 0001 adds a config.h without
-# definitions under cabin/, outside the public include directory, and the
-# profiles below define what configure finds.  Patch 0002 gives both copies
-# of modbus.h vcpkg's STATIC_LIBMODBUS branch: under MSVC the header otherwise
-# declares the API dllimport, for a DLL (:24-30), and Cabin builds a static
-# library.
+# Patch 0002 gives both copies of modbus.h vcpkg's STATIC_LIBMODBUS branch:
+# under MSVC the header otherwise declares the API dllimport, for a DLL
+# (:24-30), and Cabin builds a static library.
 # LGPL-2.1 section 1 notice of src/modbus.h and its copy include/modbus.h,
 # whose lines 0002 carries (the License's condition that copies keep it):
 # Copyright © Stéphane Raimbault <stephane.raimbault@gmail.com>
 #
 # SPDX-License-Identifier: LGPL-2.1-or-later
 patches = [
-  "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
   "patches/0002-declare-the-static-library-api-on-msvc.patch",
 ]
+# The sources include <config.h>, which configure generates and
+# src/Makefile.am:5 also force-includes.  The empty config.h under cabin/,
+# outside the public include directory, stands in for it, and the profiles
+# below define what configure finds.
+empty-files = ["cabin/config.h"]
 
 # The headers src/Makefile.am:36-38 installs; src/ also holds the private
 # headers, so it is not the consumer include root.
