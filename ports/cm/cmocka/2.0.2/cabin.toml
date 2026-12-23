@@ -3,25 +3,6 @@ url = "https://gitlab.com/cmocka/cmocka/-/archive/cmocka-2.0.2/cmocka-cmocka-2.0
 checksum = "sha256:bba20112c8293d938b24dd1ca701389a9cf0f2143e8f8e8365e55359637cd2a9"
 format = "tar.gz"
 strip-prefix = "cmocka-cmocka-2.0.2"
-# CMake configures cmocka_version.h from cmocka_version.h.cmake
-# (include/CMakeLists.txt:3-5).  The last copy step places the template
-# and patch 0001 fills in its three version numbers.
-# Apache License 2.0 notice of include/cmocka_version.h.cmake (copied to public/cmocka_version.h),
-# whose lines 0001 carries (the License's section 4(c), that copies retain it):
-# Copyright 2022      Andreas Schneider <asn@cryptomilk.org>
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-patches = ["patches/0001-fill-in-cmocka-version-h.patch"]
 
 # The three headers upstream installs (include/CMakeLists.txt:7-14),
 # copied to public/ so that cmocka_private.h, which sits beside them in
@@ -34,15 +15,19 @@ to = "public/cmocka.h"
 from = "include/cmocka_pbc.h"
 to = "public/cmocka_pbc.h"
 
+# CMake configures cmocka_version.h from cmocka_version.h.cmake
+# (include/CMakeLists.txt:3-5) with the version of project()
+# (CMakeLists.txt:17).
 [[package.upstream.copy]]
 from = "include/cmocka_version.h.cmake"
 to = "public/cmocka_version.h"
+fill = { cmocka_VERSION_MAJOR = "2", cmocka_VERSION_MINOR = "0", cmocka_VERSION_PATCH = "2" }
 
 [package]
 name = "cabin-ports/cmocka"
 version = "2.0.2"
 license = "Apache-2.0"
-include = ["AUTHORS", "LICENSE", "include", "patches", "public", "src"]
+include = ["AUTHORS", "LICENSE", "include", "public", "src"]
 # Upstream builds C99 (src/CMakeLists.txt:52-55); C11 is the oldest
 # standard Cabin can lower for MSVC.
 c-standard = "c11"
