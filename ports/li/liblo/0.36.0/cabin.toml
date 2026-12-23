@@ -13,12 +13,12 @@ to = "lo/lo.h"
 fill = { THREADS_INCLUDE = "#include \"lo/lo_serverthread.h\"" }
 
 # The compiler decides the byte order CMake measures.  cl, always little
-# endian, predefines neither operand, and a header included earlier may define
-# just one, so _MSC_VER decides there.  LO_BIGENDIAN works only in #if.
+# endian, predefines neither operand: there LO_BIGENDIAN works only in #if, and
+# the test for 0 holds when a header included earlier defines just one.
 [[package.upstream.copy]]
 from = "lo/lo_endian.h.in"
 to = "lo/lo_endian.h"
-fill = { LO_BIGENDIAN = "(__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__ && !_MSC_VER)" }
+fill = { LO_BIGENDIAN = "(__BYTE_ORDER__ != 0 && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)" }
 
 [[package.upstream.copy]]
 from = "cmake/config.h.in"
