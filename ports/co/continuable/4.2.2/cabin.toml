@@ -15,7 +15,7 @@ include = ["LICENSE.txt", "Readme.md", "include"]
 
 # Consumers write <continuable/continuable.hpp>.  C++14 is upstream's floor
 # (Readme.md:19).  Upstream links Threads unconditionally (CMakeLists.txt:80-82,
-# 108) and says nothing about Android.  Optional features are the consumer's
+# 108); Android provides pthreads in libc.  Optional features are the consumer's
 # CONTINUABLE_WITH_* macros, identically in every translation unit.
 # include/continuable/detail/features.hpp:90 credits boost::asio for the
 # coroutine detection conditions; its copyright significance is uncertain.
@@ -26,5 +26,6 @@ include-dirs = ["include"]
 interface-cxx-standard = "c++14"
 deps = [{ name = "cabin-ports/function2", public = true }]
 
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
