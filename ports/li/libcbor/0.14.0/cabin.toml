@@ -3,9 +3,6 @@ url = "https://github.com/PJK/libcbor/archive/refs/tags/v0.14.0.tar.gz"
 checksum = "sha256:a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae"
 format = "tar.gz"
 strip-prefix = "libcbor-0.14.0"
-# CMake sets IS_BIG_ENDIAN privately for the memcpy paths. Cabin's
-# architecture names can cover both byte orders, so ask the compiler.
-patches = ["patches/0001-detect-big-endian.patch"]
 
 # The two headers CMake generates, from the copies upstream keeps under
 # examples/bazel: the default static library's values.  They keep restrict
@@ -32,7 +29,7 @@ license = "MIT AND BSD-3-Clause"
 # - src/cbor/common.h:51-60 and :71-73: debug-print macros after Jonathan
 #   Leffler's Stack Overflow answer 1644898, CC BY-SA; no term is declared
 #   for a few lines of a standard do-while idiom.
-include = ["LICENSE.md", "patches", "src"]
+include = ["LICENSE.md", "src"]
 # Upstream builds as C23 where the compiler accepts C's [[nodiscard]], else
 # as C99, or MSVC's default; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
@@ -71,6 +68,13 @@ sources = [
 ]
 include-dirs = ["src"]
 links = "cbor"
+
+# CMake's test_big_endian, which src/CMakeLists.txt passes privately.
+# Cabin's endian key follows the build machine or --target, not the compiler
+# or its flags, and is "unknown" for some targets (armv7b, for one), which
+# then build as little-endian.
+[target.'cfg(endian = "big")'.profile]
+defines = ["IS_BIG_ENDIAN=1"]
 
 # What CMake's compile check finds everywhere but cl.  Upstream makes it
 # public, but only the sources read it.
