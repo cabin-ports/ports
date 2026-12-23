@@ -232,7 +232,11 @@ defines = [
 # <sys/param.h>, and pthreads for the multithreaded encoder; libm for lround.
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_FSEEKO", "HAVE_PTHREAD=1", "HAVE_SYS_PARAM_H"]
-link-libs = ["m", "pthread"]
+link-libs = ["m"]
+
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
 
 # glibc's <byteswap.h>.
 [target.'cfg(os = "linux")'.profile]
