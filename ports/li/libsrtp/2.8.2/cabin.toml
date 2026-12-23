@@ -3,46 +3,53 @@ url = "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.2.tar.gz"
 checksum = "sha256:02e8326e12381e27a205ded888a803c6ff55ec7be170cd5e5506251f731fee92"
 format = "tar.gz"
 strip-prefix = "libsrtp-2.8.2"
-# The library's sources include config.h, which CMakeLists.txt generates
-# from config_in_cmake.h.  Patch 0001 adds cabin/config.h in its place, with
-# the template's constants and SSE block and the byte order that
-# test_big_endian finds, which a cfg cannot tell on every arch; the
-# profiles below define the HAVE_* macros that the library's sources read,
-# as upstream's checks find them.
-# BSD-3-Clause notice of config_in_cmake.h (LICENSE), whose lines 0001
-# carries (the condition that redistributions of source code retain it):
-# Copyright (c) 2001-2017 Cisco Systems, Inc.
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-#   Redistributions of source code must retain the above copyright
-#   notice, this list of conditions and the following disclaimer.
-#
-#   Redistributions in binary form must reproduce the above
-#   copyright notice, this list of conditions and the following
-#   disclaimer in the documentation and/or other materials provided
-#   with the distribution.
-#
-#   Neither the name of the Cisco Systems, Inc. nor the names of its
-#   contributors may be used to endorse or promote products derived
-#   from this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
-# FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
-# COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
-# INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-# HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-# STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
-# OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+# The library's sources include config.h, which CMakeLists.txt configures
+# from config_in_cmake.h.  false leaves a check's macro to the profiles
+# below, which define those the library's sources read; only a source
+# without HAVE_UINT64_T reads the sizes.  CPU_CISC is the template's own, on
+# every architecture.
+[[package.upstream.copy]]
+from = "config_in_cmake.h"
+to = "cabin/config.h"
+
+[package.upstream.copy.fill]
+PACKAGE_VERSION = "2.8.2"
+PACKAGE_STRING = "libsrtp2 2.8.2"
+ENABLE_DEBUG_LOGGING = false
+ERR_REPORTING_FILE = false
+ERR_REPORTING_STDOUT = false
+OPENSSL = false
+MBEDTLS = false
+NSS = false
+GCM = false
+HAVE_X86 = false
+WORDS_BIGENDIAN = false
+HAVE_ARPA_INET_H = false
+HAVE_BYTESWAP_H = false
+HAVE_INTTYPES_H = false
+HAVE_MACHINE_TYPES_H = false
+HAVE_NETINET_IN_H = false
+HAVE_STDINT_H = false
+HAVE_STDLIB_H = false
+HAVE_SYS_INT_TYPES_H = false
+HAVE_SYS_SOCKET_H = false
+HAVE_SYS_TYPES_H = false
+HAVE_UNISTD_H = false
+HAVE_WINDOWS_H = false
+HAVE_WINSOCK2_H = false
+HAVE_INET_ATON = false
+HAVE_INET_PTON = false
+HAVE_SIGACTION = false
+HAVE_USLEEP = false
+HAVE_UINT8_T = false
+HAVE_UINT16_T = false
+HAVE_UINT32_T = false
+HAVE_UINT64_T = false
+HAVE_INT32_T = false
+SIZEOF_UNSIGNED_LONG_CODE = ""
+SIZEOF_UNSIGNED_LONG_LONG_CODE = ""
+HAVE_INLINE = true
+HAVE___INLINE = false
 
 # The headers upstream installs to include/srtp2 (CMakeLists.txt and
 # meson.build), so consumers include <srtp2/srtp.h>.
@@ -76,13 +83,11 @@ include = [
   "crypto/math",
   "crypto/replay",
   "include",
-  "patches",
   "srtp",
 ]
 # Upstream builds C99 with extensions on (CMakeLists.txt:5-7).  C11 is the
-# oldest standard Cabin can request from MSVC, and Cabin rejects
-# gnu-extensions there, so the build is strict C11.  Upstream states no C++
-# standard: C++98 is measured.
+# oldest standard Cabin can request from MSVC, and this port builds strict
+# C11 everywhere.  Upstream states no C++ standard: C++98 is measured.
 c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++98"
@@ -169,6 +174,13 @@ defines = [
   "HAVE_UINT64_T",
   "HAVE_UINT8_T",
 ]
+
+# CMakeLists.txt's test_big_endian.
+# Cabin's endian key follows the build machine or --target, not the compiler
+# or its flags, and is "unknown" for some targets (armv7b, for one), which
+# then build as little-endian.
+[target.'cfg(endian = "big")'.profile]
+defines = ["WORDS_BIGENDIAN=1"]
 
 [target.'cfg(family = "unix")'.profile]
 defines = ["HAVE_NETINET_IN_H"]
