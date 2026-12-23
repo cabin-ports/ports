@@ -5,9 +5,6 @@ format = "tar.gz"
 strip-prefix = "librsync-2.3.4"
 # CMakeLists.txt:474-477 installs these two headers under include/, which
 # keeps src/ and its private headers off consumers' include path.
-# Patch 0001 adds the src/config.h that CMake fills in from src/config.h.in
-# (CMakeLists.txt:371), as every library source includes it.
-patches = ["patches/0001-add-a-config-h-for-the-cmake-build.patch"]
 
 [[package.upstream.copy]]
 from = "src/librsync.h"
@@ -17,11 +14,52 @@ to = "include/librsync.h"
 from = "src/librsync_export.h"
 to = "include/librsync_export.h"
 
+# The src/config.h that CMake fills in from src/config.h.in
+# (CMakeLists.txt:371), as every library source includes it.  false leaves a
+# check's macro to the defines below, which differ by platform.
+[[package.upstream.copy]]
+from = "src/config.h.in"
+to = "src/config.h"
+
+[package.upstream.copy.fill]
+AC_APPLE_UNIVERSAL_BUILD = false
+DO_RS_TRACE = false
+HAVE_SYS_FILE_H = false
+HAVE_SYS_STAT_H = false
+HAVE_SYS_TYPES_H = false
+HAVE_UNISTD_H = false
+HAVE_IO_H = false
+HAVE_FCNTL_H = false
+HAVE_MCHECK_H = false
+HAVE_ZLIB_H = false
+HAVE_BZLIB_H = false
+HAVE___FUNC__ = false
+HAVE___FUNCTION__ = false
+HAVE_FSEEKO = false
+HAVE_FSEEKO64 = false
+HAVE__FSEEKI64 = false
+HAVE_FSTAT64 = false
+HAVE__FSTATI64 = false
+HAVE_FILENO = false
+HAVE__FILENO = false
+PROJECT_NAME = "librsync"
+SIZEOF_LONG = false
+SIZEOF_LONG_LONG = false
+SIZEOF_SIZE_T = false
+SIZEOF_OFF_T = false
+SIZEOF_OFF64_T = false
+SIZEOF_UNSIGNED_INT = false
+SIZEOF_UNSIGNED_LONG = false
+SIZEOF_UNSIGNED_SHORT = false
+HAVE_PRINTF_Z = false
+LIBRSYNC_VERSION = "2.3.4"
+WORDS_BIGENDIAN = false
+
 [package]
 name = "cabin-ports/librsync"
 version = "2.3.4"
 license = "LGPL-2.1-or-later"
-include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "THANKS", "include", "patches",
+include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "THANKS", "include",
   "src/base64.c",
   "src/buf.c",
   "src/buf.h",
@@ -84,8 +122,8 @@ interface-cxx-standard = "c++98"
 # libb2's BLAKE2b as the USE_LIBB2 option builds it (CMakeLists.txt:195-213)
 # instead of src/blake2: that copy's unprefixed blake2b_* symbols are the
 # ones cabin-ports/libb2 exports too.  The CMake checks' results (config.h.in)
-# are the defines below; DO_RS_TRACE is off, as in a release build, and
-# WORDS_BIGENDIAN is derived in patch 0001.  LIBRSYNC_STATIC_DEFINE is
+# are the defines below; DO_RS_TRACE is off, as in a release build.
+# LIBRSYNC_STATIC_DEFINE is
 # public, as CMakeLists.txt:437 makes it, so consumers do not dllimport.
 # Not ported: the rdiff tool and ENABLE_COMPRESSION, which upstream calls
 # non-functional (CMakeLists.txt:64-69).
@@ -143,6 +181,14 @@ defines = [
   "HAVE_SYS_FILE_H=1",
   "HAVE_UNISTD_H=1",
 ]
+
+# CMake's TEST_BIG_ENDIAN (CMakeLists.txt:127-128), which mdfour.c reads.
+# Its big-endian branch assembles each word from bytes, which is right in
+# either order, so a target whose order Cabin's endian key leaves "unknown"
+# (armv7b, for one) takes it too.  The key follows the build machine or
+# --target, not the compiler or its flags.
+[target.'cfg(not(endian = "little"))'.profile]
+defines = ["WORDS_BIGENDIAN=1"]
 
 # CMakeLists.txt:119-125 turns HAVE_PRINTF_Z off on Windows.
 [target.'cfg(os = "windows")'.profile]
