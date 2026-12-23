@@ -207,13 +207,17 @@ jobs:
           TEMP: ${{ runner.temp }}
         run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going --fetch-first
 
-  # Which of the image's OpenSSL installations a build script links.
-  # On Linux pkg-config finds the distribution's.
+  # Only the scheduled run has it while GitHub's hosted macOS runners are
+  # short of capacity: https://github.com/orgs/community/discussions/211885
+  # To resume in pull requests and merge groups, drop the event from the
+  # `if:` and add the job to the `needs` of `required`.
   check-macos:
     needs: select
-    if: needs.select.outputs.work == 'true'
+    if: github.event_name == 'schedule' && needs.select.outputs.work == 'true'
     runs-on: macos-26
     env:
+      # Which of the image's OpenSSL installations a build script links.
+      # On Linux pkg-config finds the distribution's.
       CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
     steps: *check
 
@@ -234,7 +238,7 @@ jobs:
   # steps carry no `if:`; a skipped step would read as green.  `jq -e`
   # exits 0 only on `true`: any other result of any job fails it.
   required:
-    needs: [lint, select, check-linux, check-macos, check-windows]
+    needs: [lint, select, check-linux, check-windows]
     if: always()
     runs-on: ubuntu-slim
     permissions: {}

@@ -24,7 +24,7 @@ To move the pin, in one pull request:
 2. Run the [checks](../CONTRIBUTING.md#checks) with a `cabin` installed from the new commit.
 
 Nothing else moves the pin: it never follows Cabin's `main`, and Cabin's own CI verifies no
-catalog, so the pull request's CI - which verifies every port on Linux, macOS, and Windows with
+catalog, so the pull request's CI - which verifies every port on each platform it checks with
 `cabin` installed from the new commit - is the merge gate that checks that commit against every
 port.  Merge it once that CI and review pass; merging re-publishes nothing (see
 [Publishing](publishing.md)).
@@ -44,6 +44,11 @@ skipped when there are none; and its `lint` job runs `shellcheck` and `shfmt -d 
 flags inline control flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions
 maintainability"), and `gh actions-lock --verify`.  CI's verification is selective (below), except
 in the scheduled run.
+
+While GitHub's hosted macOS runners are
+[short of capacity](https://github.com/orgs/community/discussions/211885), only the scheduled run
+has `check-macos`, and `required` does not wait for it: a pull request merges without a check on
+macOS.  A port still has to build there, and one that does not surfaces at the next scheduled run.
 
 The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
 it shows what no commit records, an archive gone upstream or an image change that breaks a port,
@@ -176,11 +181,11 @@ the selected ports' consumer packages request.
 
 A merge group also leaves out what its pull request's own run already verified on every platform.
 Most often `main` moved only in other ports since, and verifying the same bytes again would cost the
-queue three platforms, one of them a macOS runner that may never come.  The title of a pull
-request's run ends with the merge commit it tested, and `.github/scripts/untested-ports.sh` runs the
-selection a second time from that commit: a port that is not in both selections either equals its
-version on `main` or equals what passed, its dependencies included.  A pin, workflow, or script that
-changed on `main` since that commit puts every port in the second selection, so nothing is left out.
+queue a runner on every platform.  The title of a pull request's run ends with the merge commit it
+tested, and `.github/scripts/untested-ports.sh` runs the selection a second time from that commit: a
+port that is not in both selections either equals its version on `main` or equals what passed, its
+dependencies included.  A pin, workflow, or script that changed on `main` since that commit puts
+every port in the second selection, so nothing is left out.
 The run counts only if all of it passed for the pull request's current head and its base was on
 `main`; a run of a pull request stacked on another branch did not verify that branch.  When the
 script finds no such run, it warns, and the group verifies its whole selection.  The run may be days
