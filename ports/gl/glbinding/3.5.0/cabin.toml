@@ -200,7 +200,8 @@ defines = ["_SCL_SECURE_NO_WARNINGS", "_CRT_SECURE_NO_WARNINGS"]
 
 # Upstream's -pthread (cmake/CompileOptions.cmake:155-159, :168-173) and
 # CMAKE_DL_LIBS, dl on Linux (:184-190).
-[target.'cfg(family = "unix")'.profile]
+# Android provides pthreads in libc.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 [target.'cfg(os = "linux")'.profile]
