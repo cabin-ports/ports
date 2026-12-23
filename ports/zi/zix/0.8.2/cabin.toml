@@ -116,20 +116,23 @@ defines = [
 [target.'cfg(any(os = "macos", os = "ios", os = "openbsd"))'.profile]
 defines = ["HAVE_POSIX_FADVISE=0"]
 
+# zix_config.h assumes copy_file_range on Linux. Bionic provides it
+# from API 34, and Meson's link check selects the fallback below that.
+[target.'cfg(os = "android")'.profile]
+defines = ["HAVE_COPY_FILE_RANGE=(__ANDROID_API__>=34)"]
+
 # Meson's threads dependency.
-[target.'cfg(family = "unix")'.profile]
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
 
 # Meson's default_library=static build; ZIX_STATIC keeps attributes.h from
 # declaring the API dllimport on Windows.  Not ported: the shared library.
 # Not reproduced: hidden symbol visibility (meson.build:486), since Cabin
 # drops a dependency's raw compiler flags.  Not reproduced: Meson's implicit
-# _FILE_OFFSET_BITS=64 (everywhere but MSVC and Apple), because filesystem.h
-# picks ZixFileOffset by it and Cabin cannot give consumers a
-# platform-conditional define; on 32-bit Unix and MinGW, where off_t then
-# stays 32 bits, zix's stat-based calls cannot handle files of 2 GiB or
-# more, and a 32-bit consumer that defines it reads ZixFileOffset as 64
-# bits while the library returns 32.  Limitation: unlike the other
+# _FILE_OFFSET_BITS=64 (everywhere but MSVC and Apple).  Where off_t is 32
+# bits, zix's stat-based calls cannot handle files of 2 GiB or more, and a
+# 32-bit consumer that defines it alone reads ZixFileOffset as 64 bits
+# while the library returns 32.  Limitation: unlike the other
 # headers, include/zix/bump_allocator.h has no extern "C" block (upstream
 # main too), so C++ code cannot link zix_bump_allocator().  With MSVC, the
 # ring buffer supports only x86 and x64 (src/ring.c:19).
