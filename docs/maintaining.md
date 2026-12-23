@@ -47,8 +47,9 @@ in the scheduled run.
 
 While GitHub's hosted macOS runners are
 [short of capacity](https://github.com/orgs/community/discussions/211885), only the scheduled run
-has `check-macos`, and `required` does not wait for it: a pull request merges without a check on
-macOS.  A port still has to build there, and one that does not surfaces at the next scheduled run.
+has `check-macos`, and `required` does not need it: a pull request, one that moves the macOS image
+included, merges without a check on macOS.  A port still has to build there, and one that does not
+surfaces at the next scheduled run, which may be after it was published.
 
 The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
 it shows what no commit records, an archive gone upstream or an image change that breaks a port,
@@ -58,7 +59,7 @@ GitHub scopes a cache to a branch, not to the job that saved it, so any job on `
 code could write an entry that every pull request and merge group would extract before verifying
 anything.
 
-Its `required` job is the only required check and is green only when every one of those jobs
+Its `required` job is the only required check and is green only when every job it needs
 succeeded: it judges each by its `needs` result, so a failed or cancelled job fails the check, and
 so does a skipped one unless `select` succeeded and found nothing to verify.  The platforms are
 separate jobs rather than one matrix because a matrix has a single `needs` result for all its legs,
