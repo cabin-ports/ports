@@ -162,7 +162,7 @@ include-dirs = ["public"]
 interface-c-standard = "c89"
 interface-cxx-standard = "c++98"
 # In strict C, glibc declares caddr_t and u_int, which the public headers use,
-# only under _DEFAULT_SOURCE (measured: check-linux, libnfs-zdr.h:90 "unknown
+# only under _DEFAULT_SOURCE (measured: check-linux, libnfs-zdr.h:89 "unknown
 # type name 'caddr_t'").
 interface-defines = ["_DEFAULT_SOURCE"]
 links = "nfs"
