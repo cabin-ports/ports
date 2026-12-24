@@ -46,9 +46,10 @@ interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 links = "streamvbyte"
 
-# GCC and Clang define only __ARM_NEON on AArch64 outside Apple, so upstream
-# passes this itself (CMakeLists.txt:101-103, Makefile:8-10).  A build with
-# -mgeneral-regs-only fails, as upstream's does.
+# GCC and Clang define only __ARM_NEON on AArch64 outside Apple.  Upstream's
+# Makefile (:8-10) passes this; its CMakeLists.txt (:101-103, :118) gives it to
+# target_link_libraries, which no compile sees.  A build with
+# -mgeneral-regs-only fails, as the Makefile's does.
 [target.'cfg(all(arch = "aarch64", any(os = "linux", os = "android")))'.profile]
 defines = ["__ARM_NEON__=1"]
 
