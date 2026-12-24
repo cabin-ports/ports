@@ -6,15 +6,20 @@ strip-prefix = "RxCpp-4.1.1"
 # GCC 14 and later check non-dependent assignments in templates (GCC PR
 # c++/18474), so every file that includes rxcpp fails on
 # on_error_notification's operator=, which assigns to a const member; the
-# patch deletes it as upstream's unmerged ReactiveX/RxCpp#606 does.  The
+# patch 0001 deletes it as upstream's unmerged ReactiveX/RxCpp#606 does.  The
 # struct is private to notification<T>, which holds it only through
-# shared_ptr.  The patch's comment line is the change notice Apache-2.0
-# section 4(b) requires.
-# Apache License 2.0 notice of Rx/v2/src/rxcpp/rx-notification.hpp, whose lines 0001 carries (the
-# License's section 4(c), that copies retain it):
+# shared_ptr.  0002 includes <iterator> for std::inserter, which LLVM 23's
+# libc++ does not supply through the other headers (measured: macOS,
+# rx-subject.hpp:69).  Each patch's comment line is the change notice
+# Apache-2.0 section 4(b) requires.
+# Apache License 2.0 notice of Rx/v2/src/rxcpp/rx-notification.hpp and rx-includes.hpp, whose lines
+# 0001 and 0002 carry (the License's section 4(c), that copies retain it):
 # Copyright (c) Microsoft Open Technologies, Inc. All rights reserved. See License.txt in the
 # project root for license information.
-patches = ["patches/0001-delete-on-error-notification-assignment.patch"]
+patches = [
+  "patches/0001-delete-on-error-notification-assignment.patch",
+  "patches/0002-include-iterator.patch",
+]
 
 [package]
 name = "cabin-ports/rxcpp"

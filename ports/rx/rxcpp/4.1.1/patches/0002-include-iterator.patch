@@ -1,0 +1,11 @@
+--- a/Rx/v2/src/rxcpp/rx-includes.hpp
++++ b/Rx/v2/src/rxcpp/rx-includes.hpp
+@@ -189,6 +189,8 @@
+ #include <chrono>
+ #include <condition_variable>
+ #include <initializer_list>
++// Changed for cabin-ports on 2026-12-24: include <iterator> for std::inserter.
++#include <iterator>
+ #include <typeinfo>
+ #include <tuple>
+ #include <unordered_set>
