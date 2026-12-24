@@ -1,0 +1,151 @@
+[package.upstream]
+url = "https://github.com/uclouvain/openjpeg/archive/refs/tags/v2.5.4.tar.gz"
+checksum = "sha256:a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+format = "tar.gz"
+strip-prefix = "openjpeg-2.5.4"
+# CMake writes this private header; [profile] defines what it would.
+empty-files = ["src/lib/openjp2/opj_config_private.h"]
+
+# The two headers upstream installs get a directory of their own: the private
+# ones beside openjpeg.h have names such as event.h, image.h, and thread.h.
+[[package.upstream.copy]]
+from = "src/lib/openjp2/openjpeg.h"
+to = "include/openjpeg.h"
+
+[[package.upstream.copy]]
+from = "src/lib/openjp2/opj_config.h.cmake.in"
+to = "include/opj_config.h"
+fill = { OPENJPEG_VERSION_MAJOR = "2", OPENJPEG_VERSION_MINOR = "5", OPENJPEG_VERSION_BUILD = "4" }
+
+[package]
+name = "cabin-ports/openjpeg"
+version = "2.5.4"
+description = "Read and write JPEG 2000 images, and read High-Throughput JPEG 2000."
+homepage = "https://www.openjpeg.org/"
+repository = "https://github.com/uclouvain/openjpeg"
+keywords = ["jpeg2000", "image", "codec", "graphics"]
+license = "BSD-2-Clause"
+include = [
+  "LICENSE",
+  "include/openjpeg.h",
+  "include/opj_config.h",
+  "src/lib/openjp2/bio.c",
+  "src/lib/openjp2/bio.h",
+  "src/lib/openjp2/cio.c",
+  "src/lib/openjp2/cio.h",
+  "src/lib/openjp2/dwt.c",
+  "src/lib/openjp2/dwt.h",
+  "src/lib/openjp2/event.c",
+  "src/lib/openjp2/event.h",
+  "src/lib/openjp2/function_list.c",
+  "src/lib/openjp2/function_list.h",
+  "src/lib/openjp2/ht_dec.c",
+  "src/lib/openjp2/image.c",
+  "src/lib/openjp2/image.h",
+  "src/lib/openjp2/invert.c",
+  "src/lib/openjp2/invert.h",
+  "src/lib/openjp2/j2k.c",
+  "src/lib/openjp2/j2k.h",
+  "src/lib/openjp2/jp2.c",
+  "src/lib/openjp2/jp2.h",
+  "src/lib/openjp2/mct.c",
+  "src/lib/openjp2/mct.h",
+  "src/lib/openjp2/mqc.c",
+  "src/lib/openjp2/mqc.h",
+  "src/lib/openjp2/mqc_inl.h",
+  "src/lib/openjp2/openjpeg.c",
+  "src/lib/openjp2/openjpeg.h",
+  "src/lib/openjp2/opj_clock.c",
+  "src/lib/openjp2/opj_clock.h",
+  "src/lib/openjp2/opj_codec.h",
+  "src/lib/openjp2/opj_common.h",
+  "src/lib/openjp2/opj_config_private.h",
+  "src/lib/openjp2/opj_includes.h",
+  "src/lib/openjp2/opj_intmath.h",
+  "src/lib/openjp2/opj_malloc.c",
+  "src/lib/openjp2/opj_malloc.h",
+  "src/lib/openjp2/pi.c",
+  "src/lib/openjp2/pi.h",
+  "src/lib/openjp2/sparse_array.c",
+  "src/lib/openjp2/sparse_array.h",
+  "src/lib/openjp2/t1.c",
+  "src/lib/openjp2/t1.h",
+  "src/lib/openjp2/t1_ht_luts.h",
+  "src/lib/openjp2/t1_luts.h",
+  "src/lib/openjp2/t2.c",
+  "src/lib/openjp2/t2.h",
+  "src/lib/openjp2/tcd.c",
+  "src/lib/openjp2/tcd.h",
+  "src/lib/openjp2/tgt.c",
+  "src/lib/openjp2/tgt.h",
+  "src/lib/openjp2/thread.c",
+  "src/lib/openjp2/thread.h",
+  "src/lib/openjp2/tls_keys.h",
+]
+
+# The codec library.  Not ported: the JPIP library and the programs, the
+# opj_compress and opj_decompress tools included.  Upstream's release builds
+# with GCC add -ffast-math, which this one does not.
+[target.openjp2]
+type = "library"
+sources = [
+  "src/lib/openjp2/bio.c",
+  "src/lib/openjp2/cio.c",
+  "src/lib/openjp2/dwt.c",
+  "src/lib/openjp2/event.c",
+  "src/lib/openjp2/function_list.c",
+  "src/lib/openjp2/ht_dec.c",
+  "src/lib/openjp2/image.c",
+  "src/lib/openjp2/invert.c",
+  "src/lib/openjp2/j2k.c",
+  "src/lib/openjp2/jp2.c",
+  "src/lib/openjp2/mct.c",
+  "src/lib/openjp2/mqc.c",
+  "src/lib/openjp2/openjpeg.c",
+  "src/lib/openjp2/opj_clock.c",
+  "src/lib/openjp2/opj_malloc.c",
+  "src/lib/openjp2/pi.c",
+  "src/lib/openjp2/sparse_array.c",
+  "src/lib/openjp2/t1.c",
+  "src/lib/openjp2/t2.c",
+  "src/lib/openjp2/tcd.c",
+  "src/lib/openjp2/tgt.c",
+  "src/lib/openjp2/thread.c",
+]
+include-dirs = ["include"]
+defines = ['OPJ_PACKAGE_VERSION="2.5.4"']
+# C11 is the oldest standard Cabin can request from MSVC.  openjpeg.h needs
+# C99's stdint.h.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "openjp2"
+
+[target.'cfg(os = "windows")'.interface-defines]
+openjp2 = ["OPJ_STATIC"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "MUTEX_pthread",
+  "OPJ_HAVE_FSEEKO=1",
+  "OPJ_HAVE_POSIX_MEMALIGN",
+  "_FILE_OFFSET_BITS=64",
+  "_LARGEFILE_SOURCE",
+]
+link-libs = ["m"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+# The private header defines this everywhere, but only after thread.c has read
+# unistd.h: on the command line it would hide macOS's number of processors.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_POSIX_C_SOURCE=200112L"]
+
+# CMake defines WIN32 for MSVC, and opj_includes.h needs it for files of more
+# than 2 GiB.
+[target.'cfg(os = "windows")'.profile]
+defines = ["MUTEX_win32", "OPJ_HAVE__ALIGNED_MALLOC", "OPJ_STATIC", "WIN32"]
+
+[target.'cfg(endian = "big")'.profile]
+defines = ["OPJ_BIG_ENDIAN"]
