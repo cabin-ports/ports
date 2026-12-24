@@ -1,0 +1,118 @@
+[package.upstream]
+url = "https://github.com/glfw/glfw/releases/download/3.5.1/glfw-3.5.1.zip"
+checksum = "sha256:ea79bc5feffc254c87291980c2d0bce9acebb68c4983b79f961dcd2cb8a611a0"
+format = "zip"
+strip-prefix = "glfw-3.5.1"
+
+# build.c is the package's build script, because upstream's build generates
+# the Wayland protocol headers on Linux: the script runs wayland-scanner on
+# deps/wayland and defines HAVE_MEMFD_CREATE where the C library has it.  A
+# Linux build needs wayland-scanner (1.15 or newer), and the development
+# files of wayland-client, xkbcommon (0.5.0 or newer), Xlib, Xrandr,
+# Xinerama, Xcursor, Xi, and Xext where the compiler looks by itself; GLFW
+# loads the libraries when it runs.  On macOS and Windows the script does
+# nothing.
+[package]
+name = "cabin-ports/glfw"
+version = "3.5.1"
+description = "Create windows with OpenGL or Vulkan and read input."
+homepage = "https://www.glfw.org/"
+repository = "https://github.com/glfw/glfw"
+documentation = "https://www.glfw.org/docs/latest/"
+keywords = ["window", "opengl", "vulkan", "input", "gamepad"]
+# deps/wayland is under the MIT License.  src/init.c and src/x11_window.c
+# hold a function their comments credit to public-domain code.
+license = "Zlib AND MIT"
+include = [
+  "CONTRIBUTORS.md",
+  "LICENSE.md",
+  "README.md",
+  "deps/wayland",
+  "include",
+  "src",
+]
+
+# src/CMakeLists.txt with its default options.  Not ported: the BSDs.
+# glfw3.h includes the system's OpenGL header unless the consumer defines
+# GLFW_INCLUDE_NONE.
+[target.glfw3]
+type = "library"
+sources = [
+  "src/context.c",
+  "src/egl_context.c",
+  "src/init.c",
+  "src/input.c",
+  "src/monitor.c",
+  "src/null_init.c",
+  "src/null_joystick.c",
+  "src/null_monitor.c",
+  "src/null_window.c",
+  "src/osmesa_context.c",
+  "src/platform.c",
+  "src/vulkan.c",
+  "src/window.c",
+]
+include-dirs = ["include"]
+# Upstream builds C99 (src/CMakeLists.txt:128); C11 is the oldest standard
+# Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "glfw3"
+
+[target.'cfg(os = "linux")'.sources]
+glfw3 = [
+  "src/glx_context.c",
+  "src/linux_joystick.c",
+  "src/posix_module.c",
+  "src/posix_poll.c",
+  "src/posix_thread.c",
+  "src/posix_time.c",
+  "src/wl_init.c",
+  "src/wl_monitor.c",
+  "src/wl_window.c",
+  "src/x11_init.c",
+  "src/x11_monitor.c",
+  "src/x11_window.c",
+  "src/xkb_unicode.c",
+]
+
+[target.'cfg(os = "macos")'.sources]
+glfw3 = [
+  "src/cocoa_init.m",
+  "src/cocoa_joystick.m",
+  "src/cocoa_monitor.m",
+  "src/cocoa_window.m",
+  "src/macos_time.c",
+  "src/nsgl_context.m",
+  "src/posix_module.c",
+  "src/posix_thread.c",
+]
+
+[target.'cfg(os = "windows")'.sources]
+glfw3 = [
+  "src/wgl_context.c",
+  "src/win32_init.c",
+  "src/win32_joystick.c",
+  "src/win32_module.c",
+  "src/win32_monitor.c",
+  "src/win32_thread.c",
+  "src/win32_time.c",
+  "src/win32_window.c",
+]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["_GLFW_WAYLAND", "_GLFW_X11", "_DEFAULT_SOURCE"]
+link-libs = ["dl", "m", "pthread", "rt"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["_GLFW_COCOA"]
+frameworks = ["Cocoa", "CoreFoundation", "IOKit", "QuartzCore"]
+
+# Upstream names gdi32; shell32 and user32 come from CMake's default libraries.
+[target.'cfg(os = "windows")'.profile]
+defines = ["_GLFW_WIN32", "UNICODE", "_UNICODE"]
+link-libs = ["gdi32", "shell32", "user32"]
+
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
