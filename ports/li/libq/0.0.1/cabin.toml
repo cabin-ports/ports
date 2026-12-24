@@ -9,8 +9,7 @@ strip-prefix = "q-0117848bb3e6f0b130b546bc5851caf5f95f8b7e"
 # Apache License 2.0 notice of the files below, whose lines 0001 carries (the License's section
 # 4(c), that copies retain it).  They differ only in the copyright line.
 # libs/q/include/q/pp.hpp, libs/q/include/q/promise/all.hpp, libs/q/include/q/stacktrace.hpp,
-# libs/q/include/q/thread.hpp, libs/q/include/q/type_traits/arguments.hpp,
-# libs/q/include/q/type_traits/core.hpp, libs/q/src/stacktrace.cpp and libs/q/src/threadpool.cpp:
+# libs/q/include/q/type_traits/arguments.hpp and libs/q/include/q/type_traits/core.hpp:
 # Copyright 2013 Gustaf Räntilä
 # libs/q/include/q/bit_flags.hpp, libs/q/include/q/block.hpp and libs/q/include/q/function.hpp:
 # Copyright 2016 Gustaf Räntilä

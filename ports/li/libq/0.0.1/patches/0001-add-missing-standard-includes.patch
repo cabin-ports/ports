@@ -1,11 +1,10 @@
 --- a/libs/q/include/q/bit_flags.hpp
 +++ b/libs/q/include/q/bit_flags.hpp
-@@ -18,6 +18,9 @@
+@@ -18,6 +18,8 @@
  #define LIBQ_BIT_FLAGS_HPP
  
  #include <q/type_traits.hpp>
 +// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
 +#include <stdexcept>
  
  #include <cstring>
@@ -24,12 +23,11 @@
  
 --- a/libs/q/include/q/function.hpp
 +++ b/libs/q/include/q/function.hpp
-@@ -19,6 +19,10 @@
+@@ -19,6 +19,9 @@
  
  #include <q/pp.hpp>
  #include <q/functional.hpp>
 +// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
 +#include <mutex>
 +#include <stdexcept>
  
@@ -37,12 +35,11 @@
  #	pragma warning( push )
 --- a/libs/q/include/q/pp.hpp
 +++ b/libs/q/include/q/pp.hpp
-@@ -16,6 +16,9 @@
+@@ -16,6 +16,8 @@
  
  #ifndef LIBQ_PP_HPP
  #define LIBQ_PP_HPP
 +// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
 +#include <type_traits>
  
  #ifdef _WIN32
@@ -68,17 +65,6 @@
 +#include <cstdint>
  #include <vector>
  #include <string>
- 
---- a/libs/q/include/q/thread.hpp
-+++ b/libs/q/include/q/thread.hpp
-@@ -20,6 +20,8 @@
- #include <q/async_termination.hpp>
- 
- #include <q/detail/lib.hpp>
-+// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <atomic>
- 
- namespace q {
  
 --- a/libs/q/include/q/type_traits/arguments.hpp
 +++ b/libs/q/include/q/type_traits/arguments.hpp
@@ -113,25 +99,3 @@
  
  namespace q {
  
---- a/libs/q/src/stacktrace.cpp
-+++ b/libs/q/src/stacktrace.cpp
-@@ -24,6 +24,8 @@
- #include <atomic>
- #include <sstream>
- #include <cstring>
-+// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <cstdint>
- #include <string>
- 
- namespace q {
---- a/libs/q/src/threadpool.cpp
-+++ b/libs/q/src/threadpool.cpp
-@@ -19,6 +19,8 @@
- #include <q/time_set.hpp>
- 
- #include <thread>
-+// Changed for cabin-ports on 2026-12-03: add missing standard includes.
-+#include <atomic>
- #include <queue>
- #include <condition_variable>
- #include <sstream>
