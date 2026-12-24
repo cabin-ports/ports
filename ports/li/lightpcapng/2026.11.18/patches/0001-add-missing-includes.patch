@@ -8,15 +8,3 @@
  
  struct light_pcapng_t;
  typedef struct light_pcapng_t* light_pcapng;
---- a/src/light_io.c
-+++ b/src/light_io.c
-@@ -29,6 +29,9 @@
- #include <stdlib.h>
- #include <stdbool.h>
- #include <string.h>
-+#ifndef _WIN32
-+#include <strings.h>
-+#endif
- 
- #if _WIN32
- // https://stackoverflow.com/a/5820836

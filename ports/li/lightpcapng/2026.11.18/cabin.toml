@@ -2,10 +2,10 @@
 url = "https://github.com/Technica-Engineering/LightPcapNg/archive/9f53b171d7ae70c6dc771b1e364a17b457183c90.tar.gz"
 checksum = "sha256:7f5d39557eefe190e377fee5975d5ddbcbac09810a49e4342cdd8eb8670f5f30"
 format = "tar.gz"
-# glibc at -std=c11 leaves struct timespec incomplete in light_pcapng_ext.h
-# and does not declare strcasecmp in light_io.c; both get the missing include
-# (measured: check-linux, "field 'timestamp' has incomplete type").
-# MIT License notice of include/light_pcapng_ext.h and src/light_io.c, whose
+# glibc at -std=c11 leaves struct timespec incomplete in light_pcapng_ext.h,
+# which gets the missing include (measured: check-linux, "field 'timestamp' has
+# incomplete type").
+# MIT License notice of include/light_pcapng_ext.h, whose
 # lines 0001 carries (the License's condition that copies include it):
 # Copyright (c) 2020 Technica Engineering GmbH
 # Copyright (c) 2016 Radu Velea, radu.velea@gmail.com
@@ -37,6 +37,9 @@ version = "2026.11.18"
 license = "MIT"
 include = ["LICENSE", "include", "patches", "src"]
 c-standard = "c11"
+# Upstream sets no C_STANDARD, so its build uses the compiler's GNU dialect;
+# light_io.c needs it for glibc's <string.h> to declare strcasecmp.
+gnu-extensions = "if-available"
 # Upstream states none.  Measured: clang -fsyntax-only -pedantic-errors on the
 # public headers fails at -std=c89 (// comments) and passes at c99 on macOS;
 # c11 because glibc declares the struct timespec the header embeds only from C11.
