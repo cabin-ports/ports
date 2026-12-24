@@ -4,44 +4,12 @@ checksum = "sha256:b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d
 format = "tar.gz"
 strip-prefix = "miniupnpc-2.3.5"
 # CMake configures miniupnpcstrings.h from miniupnpcstrings.h.cmake
-# (CMakeLists.txt:65).  The last copy step places that template beside the
-# sources that include it, and patch 0001 fills in MINIUPNPC_VERSION_STRING
-# as "2.3.5" and OS_STRING, CMake's CMAKE_SYSTEM_NAME, from predefined
-# macros: "Windows", "Darwin" (every Apple OS), "Android", "Linux",
-# "FreeBSD", "NetBSD", "OpenBSD", "DragonFly", "SunOS" or "Haiku", else
-# "Unknown".  The two strings only go into the User-Agent of the library's
-# HTTP requests (minisoap.c:94, miniwget.c:465).
-# BSD-3-Clause notice of miniupnpcstrings.h.cmake (LICENSE), whose lines
-# 0001 carries (the condition that redistributions of source code retain
-# it):
-# Copyright (c) 2005-2026, Thomas BERNARD
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
-#
-# 1. Redistributions of source code must retain the above copyright notice, this
-#    list of conditions and the following disclaimer.
-#
-# 2. Redistributions in binary form must reproduce the above copyright notice,
-#    this list of conditions and the following disclaimer in the documentation
-#    and/or other materials provided with the distribution.
-#
-# 3. Neither the name of the copyright holder nor the names of its
-#    contributors may be used to endorse or promote products derived from
-#    this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-in-miniupnpcstrings-h.patch"]
+# (CMakeLists.txt:65).  Only the library's sources read it, so it is created
+# empty and its macros are defines.  OS_STRING is CMake's CMAKE_SYSTEM_NAME,
+# given per cfg os below, "Darwin" for Apple systems; it and the two version
+# strings only go into the User-Agent of the library's HTTP requests
+# (minisoap.c:94, miniwget.c:465).
+empty-files = ["src/miniupnpcstrings.h"]
 
 # The headers upstream installs under include/miniupnpc/
 # (CMakeLists.txt:287-299), so consumers write <miniupnpc/miniupnpc.h> as
@@ -86,15 +54,11 @@ to = "public/miniupnpc/upnperrors.h"
 from = "include/upnpreplyparse.h"
 to = "public/miniupnpc/upnpreplyparse.h"
 
-[[package.upstream.copy]]
-from = "miniupnpcstrings.h.cmake"
-to = "src/miniupnpcstrings.h"
-
 [package]
 name = "cabin-ports/miniupnpc"
 version = "2.3.5"
 license = "BSD-3-Clause"
-include = ["Changelog.txt", "LICENSE", "README", "include", "patches", "public", "src"]
+include = ["Changelog.txt", "LICENSE", "README", "include", "public", "src"]
 # Upstream sets no standard; C11 is the oldest standard Cabin can request
 # from MSVC.
 c-standard = "c11"
@@ -122,7 +86,13 @@ sources = [
   "src/upnpreplyparse.c",
 ]
 include-dirs = ["public"]
-defines = ["MINIUPNP_STATICLIB"]
+defines = [
+  "MINIUPNP_STATICLIB",
+  'MINIUPNPC_VERSION_STRING="2.3.5"',
+  "UPNP_VERSION_MAJOR=1",
+  "UPNP_VERSION_MINOR=1",
+  'UPNP_VERSION_STRING="UPnP/1.1"',
+]
 # Public for the static library (CMakeLists.txt:119): without it,
 # miniupnpc_declspec.h declares the API dllimport on Windows.
 interface-defines = ["MINIUPNP_STATICLIB"]
@@ -156,13 +126,13 @@ defines = [
 defines = ["_XOPEN_SOURCE=600"]
 
 [target.'cfg(os = "netbsd")'.profile]
-defines = ["_NETBSD_SOURCE"]
+defines = ["_NETBSD_SOURCE", 'OS_STRING="NetBSD"']
 
 [target.'cfg(any(os = "macos", os = "ios"))'.profile]
-defines = ["_DARWIN_C_SOURCE"]
+defines = ["_DARWIN_C_SOURCE", 'OS_STRING="Darwin"']
 
 [target.'cfg(os = "windows")'.profile]
-defines = ["_WIN32_WINNT=0x0501"]
+defines = ["_WIN32_WINNT=0x0501", 'OS_STRING="Windows"']
 link-libs = ["iphlpapi", "ws2_32"]
 
 [target.'cfg(cc = "msvc")'.profile]
@@ -170,7 +140,28 @@ defines = ["_CRT_SECURE_NO_WARNINGS", "_WINSOCK_DEPRECATED_NO_WARNINGS"]
 
 # The libraries CMakeLists.txt:86-100 links.
 [target.'cfg(any(os = "solaris", os = "illumos"))'.profile]
+defines = ['OS_STRING="SunOS"']
 link-libs = ["socket", "nsl", "resolv"]
 
 [target.'cfg(os = "haiku")'.profile]
+defines = ['OS_STRING="Haiku"']
 link-libs = ["network"]
+
+# OS_STRING where no table above gives it.
+[target.'cfg(os = "linux")'.profile]
+defines = ['OS_STRING="Linux"']
+
+[target.'cfg(os = "android")'.profile]
+defines = ['OS_STRING="Android"']
+
+[target.'cfg(os = "freebsd")'.profile]
+defines = ['OS_STRING="FreeBSD"']
+
+[target.'cfg(os = "openbsd")'.profile]
+defines = ['OS_STRING="OpenBSD"']
+
+[target.'cfg(os = "dragonfly")'.profile]
+defines = ['OS_STRING="DragonFly"']
+
+[target.'cfg(not(any(os = "windows", os = "macos", os = "ios", os = "linux", os = "android", os = "freebsd", os = "netbsd", os = "openbsd", os = "dragonfly", os = "solaris", os = "illumos", os = "haiku")))'.profile]
+defines = ['OS_STRING="Unknown"']
