@@ -1,4 +1,6 @@
-#define NGHTTP2_NO_SSIZE_T
+#ifdef _MSC_VER
+#define ssize_t intptr_t
+#endif
 #include <nghttp2/nghttp2.h>
 
 #include <stdio.h>
@@ -161,9 +163,10 @@ int main(void) {
   nghttp2_session_del(client);
   nghttp2_session_del(server);
 
-  /* A server refuses a client that does not speak HTTP/2. */
-  CHECK(nghttp2_session_mem_recv2(other, (const uint8_t *)http1,
-                                  sizeof(http1) - 1) ==
+  /* A server refuses a client that does not speak HTTP/2.  This function
+     returns ssize_t. */
+  CHECK(nghttp2_session_mem_recv(other, (const uint8_t *)http1,
+                                 sizeof(http1) - 1) ==
         NGHTTP2_ERR_BAD_CLIENT_MAGIC);
   nghttp2_session_del(other);
   return 0;

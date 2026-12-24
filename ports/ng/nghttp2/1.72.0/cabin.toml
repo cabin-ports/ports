@@ -83,10 +83,11 @@ include = [
 "cabin-ports/sfparse" = "=2026.6.4"
 
 # The library of lib/CMakeLists.txt, built static.  Not ported: the programs
-# and the HPACK tools.  With MSVC, which has no ssize_t, the library takes int
-# for it as upstream does.  A consumer there defines NGHTTP2_NO_SSIZE_T, or
-# ssize_t as int, before it includes <nghttp2/nghttp2.h>: a wider ssize_t
-# compiles, but misreads the results of the functions that return one.
+# and the HPACK tools.  MSVC has no ssize_t.  The library takes the signed type
+# as wide as size_t there, as curl does, and not upstream's int.  A consumer
+# defines NGHTTP2_NO_SSIZE_T, or ssize_t of that width, before it includes
+# <nghttp2/nghttp2.h>: another width compiles, but the results of the
+# functions that return one are misread.
 [target.nghttp2]
 type = "library"
 sources = [
@@ -146,4 +147,4 @@ defines = ["_DEFAULT_SOURCE"]
 defines = ["HAVE_GETTICKCOUNT64", "HAVE_WINDOWS_H"]
 
 [target.'cfg(env = "msvc")'.profile]
-defines = ["ssize_t=int"]
+defines = ["ssize_t=intptr_t"]
