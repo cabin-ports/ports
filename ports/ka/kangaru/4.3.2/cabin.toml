@@ -3,12 +3,15 @@ url = "https://github.com/gracicot/kangaru/archive/refs/tags/v4.3.2.tar.gz"
 checksum = "sha256:ed2dec53087fe4c5fbfc7f7ffcb0e963b3e0a7f27699338c4bc5a116193113b8"
 format = "tar.gz"
 strip-prefix = "kangaru-4.3.2"
-# CMake generates include/kangaru/detail/config.hpp from
-# cmake/config/config.hpp.in, which #cmakedefines three options.  Patch 0001
-# adds it with only the template's include guard; the target defines the
-# option upstream recommends (CMakeLists.txt:26-31) and the vcpkg and
-# conan-center recipes enable.
-patches = ["patches/0001-add-the-generated-config-header.patch"]
+
+# Configured as CMakeLists.txt:33-37 does, with KANGARU_REVERSE_DESTRUCTION
+# on: the option upstream recommends (CMakeLists.txt:26-31) and every CMake
+# preset sets.  The other two keep their option() defaults, off, though the
+# export and dev presets turn KANGARU_HASH_TYPE_ID on.
+[[package.upstream.copy]]
+from = "cmake/config/config.hpp.in"
+to = "include/kangaru/detail/config.hpp"
+fill = { KGR_KANGARU_REVERSE_DESTRUCTION = true, KGR_KANGARU_NOEXCEPTION = false, KGR_KANGARU_HASH_TYPE_ID = false }
 
 [package]
 name = "cabin-ports/kangaru"
@@ -18,10 +21,9 @@ version = "4.3.2"
 # significance is uncertain.
 license = "MIT"
 # Not ported: the tests, examples, benchmarks, docs and packaging.
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "README.md", "include"]
 
 [target.kangaru]
 type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++11"
-interface-defines = ["KGR_KANGARU_REVERSE_DESTRUCTION"]
