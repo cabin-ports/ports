@@ -1,0 +1,23 @@
+[package]
+name = "apple"
+version = "0.0.0"
+
+[target.'cfg(os = "macos")'.dependencies]
+"cabin-ports/imgui" = { version = "=1.93.1", features = [
+  "metal",
+  "metal4",
+  "opengl2",
+  "osx",
+] }
+
+[target.apple]
+type = "test"
+sources = ["src/main.mm"]
+deps = [
+  "cabin-ports/imgui:imgui_impl_metal",
+  "cabin-ports/imgui:imgui_impl_metal4",
+  "cabin-ports/imgui:imgui_impl_opengl2",
+  "cabin-ports/imgui:imgui_impl_osx",
+]
+cxx-standard = "c++17"
+objc-arc = true

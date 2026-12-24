@@ -21,13 +21,31 @@ keywords = ["gui", "imgui", "tools", "graphics", "games"]
 license = "MIT AND CC-BY-4.0 AND Unlicense AND LicenseRef-PublicDomain"
 include = [
   "LICENSE.txt",
+  "backends/imgui_impl_dx10.cpp",
+  "backends/imgui_impl_dx10.h",
+  "backends/imgui_impl_dx11.cpp",
+  "backends/imgui_impl_dx11.h",
+  "backends/imgui_impl_dx12.cpp",
+  "backends/imgui_impl_dx12.h",
+  "backends/imgui_impl_dx9.cpp",
+  "backends/imgui_impl_dx9.h",
   "backends/imgui_impl_glfw.cpp",
   "backends/imgui_impl_glfw.h",
+  "backends/imgui_impl_metal.h",
+  "backends/imgui_impl_metal.mm",
+  "backends/imgui_impl_metal4.h",
+  "backends/imgui_impl_metal4.mm",
   "backends/imgui_impl_null.cpp",
   "backends/imgui_impl_null.h",
+  "backends/imgui_impl_opengl2.cpp",
+  "backends/imgui_impl_opengl2.h",
   "backends/imgui_impl_opengl3.cpp",
   "backends/imgui_impl_opengl3.h",
   "backends/imgui_impl_opengl3_loader.h",
+  "backends/imgui_impl_osx.h",
+  "backends/imgui_impl_osx.mm",
+  "backends/imgui_impl_win32.cpp",
+  "backends/imgui_impl_win32.h",
   "docs/README.md",
   "imconfig.h",
   "imgui.cpp",
@@ -46,11 +64,12 @@ include = [
 
 # Upstream has no build system: a project compiles the sources with the
 # backends it uses.  This library has the null and OpenGL 3 backends, which
-# need no other package, and the std::string helpers of misc/cpp.  A consumer
-# lists it as cabin-ports/imgui:imgui, because the package has a second
-# library.  Not ported: the other backends and misc/freetype.  It is built with
-# upstream's imconfig.h, so a consumer must not change a setting of it that
-# alters the library's types.
+# need no other package, and the std::string helpers of misc/cpp.  Each other
+# backend is a library of its own, behind the feature its name ends in: a
+# consumer enables `dx11` and lists cabin-ports/imgui:imgui_impl_dx11.  Not
+# ported: the backends for Allegro, Android, GLUT, QNX, SDL, Vulkan, and
+# WebGPU, and misc/freetype.  All are built with upstream's imconfig.h, so a
+# consumer must not change a setting of it that alters the library's types.
 [target.imgui]
 type = "library"
 sources = [
@@ -71,10 +90,8 @@ interface-c-standard = "none"
 interface-cxx-standard = "c++11"
 links = "imgui"
 
-# The GLFW backend, for a consumer that enables the `glfw` feature.  It calls
-# no OpenGL, and GLFW_INCLUDE_NONE keeps glfw3.h from including the system's
-# OpenGL header.  Not built or run by the default dry-run, which enables no
-# feature.
+# The GLFW backend calls no OpenGL, and GLFW_INCLUDE_NONE keeps glfw3.h from
+# including the system's OpenGL header.  The port's tests do not build this library.
 [target.imgui_impl_glfw]
 type = "library"
 sources = ["backends/imgui_impl_glfw.cpp"]
@@ -87,12 +104,127 @@ interface-cxx-standard = "c++11"
 links = "imgui_impl_glfw"
 required-features = ["glfw"]
 
+# On Linux, this needs the system's OpenGL headers and library.
+[target.imgui_impl_opengl2]
+type = "library"
+sources = ["backends/imgui_impl_opengl2.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_opengl2"
+required-features = ["opengl2"]
+
+# For Windows.
+[target.imgui_impl_win32]
+type = "library"
+sources = ["backends/imgui_impl_win32.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_win32"
+required-features = ["win32"]
+
+[target.imgui_impl_dx9]
+type = "library"
+sources = ["backends/imgui_impl_dx9.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_dx9"
+required-features = ["dx9"]
+
+[target.imgui_impl_dx10]
+type = "library"
+sources = ["backends/imgui_impl_dx10.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_dx10"
+required-features = ["dx10"]
+
+[target.imgui_impl_dx11]
+type = "library"
+sources = ["backends/imgui_impl_dx11.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_dx11"
+required-features = ["dx11"]
+
+[target.imgui_impl_dx12]
+type = "library"
+sources = ["backends/imgui_impl_dx12.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_dx12"
+required-features = ["dx12"]
+
+# For macOS, and imgui_impl_metal and imgui_impl_metal4 for iOS too.  Metal 4
+# came with the SDKs of macOS 26 and iOS 26.
+[target.imgui_impl_osx]
+type = "library"
+sources = ["backends/imgui_impl_osx.mm"]
+include-dirs = ["backends"]
+objc-arc = true
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_osx"
+required-features = ["osx"]
+
+[target.imgui_impl_metal]
+type = "library"
+sources = ["backends/imgui_impl_metal.mm"]
+include-dirs = ["backends"]
+objc-arc = true
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_metal"
+required-features = ["metal"]
+
+[target.imgui_impl_metal4]
+type = "library"
+sources = ["backends/imgui_impl_metal4.mm"]
+include-dirs = ["backends"]
+objc-arc = true
+deps = [{ name = "imgui", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_metal4"
+required-features = ["metal4"]
+
 [dependencies]
 "cabin-ports/glfw" = { version = "=3.5.1", optional = true }
 
 [features]
 default = []
+dx10 = []
+dx11 = []
+dx12 = []
+dx9 = []
 glfw = ["dep:cabin-ports/glfw"]
+metal = []
+metal4 = []
+opengl2 = []
+osx = []
+win32 = []
 
 # The OpenGL 3 backend loads the system's OpenGL when it starts, except on
 # Android and iOS, where it calls OpenGL ES 3 directly.
@@ -108,3 +240,35 @@ frameworks = ["OpenGLES"]
 # imgui.cpp names these in MSVC pragmas (:16333, :16474, :16521).
 [target.'cfg(os = "windows")'.profile]
 link-libs = ["imm32", "shell32", "user32"]
+
+[target.'cfg(all(feature = "opengl2", os = "linux"))'.profile]
+link-libs = ["GL"]
+
+[target.'cfg(all(feature = "opengl2", os = "macos"))'.profile]
+frameworks = ["OpenGL"]
+
+[target.'cfg(all(feature = "opengl2", os = "windows"))'.profile]
+link-libs = ["opengl32"]
+
+# What the backends name in MSVC pragmas, Direct3D, and DXGI.  These go to the
+# link of every program that uses the package, so each also names its platform.
+[target.'cfg(all(feature = "win32", os = "windows"))'.profile]
+link-libs = ["dwmapi", "gdi32"]
+
+[target.'cfg(all(feature = "dx9", os = "windows"))'.profile]
+link-libs = ["d3d9"]
+
+[target.'cfg(all(feature = "dx10", os = "windows"))'.profile]
+link-libs = ["d3d10", "d3dcompiler"]
+
+[target.'cfg(all(feature = "dx11", os = "windows"))'.profile]
+link-libs = ["d3d11", "d3dcompiler"]
+
+[target.'cfg(all(feature = "dx12", os = "windows"))'.profile]
+link-libs = ["d3d12", "d3dcompiler", "dxgi"]
+
+[target.'cfg(all(feature = "osx", os = "macos"))'.profile]
+frameworks = ["Cocoa", "GameController"]
+
+[target.'cfg(any(feature = "metal", feature = "metal4"))'.profile]
+frameworks = ["Foundation", "Metal"]
