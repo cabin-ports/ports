@@ -53,7 +53,9 @@ sources = [
   "src/window.c",
 ]
 include-dirs = ["include"]
-c-standard = "c99"
+# Upstream builds C99 (src/CMakeLists.txt:128); C11 is the oldest standard
+# Cabin can request from MSVC.
+c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++98"
 links = "glfw3"
