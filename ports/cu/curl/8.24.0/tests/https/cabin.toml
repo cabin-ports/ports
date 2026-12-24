@@ -1,0 +1,12 @@
+[package]
+name = "https"
+version = "0.0.0"
+c-standard = "c11"
+
+[dependencies]
+"cabin-ports/curl" = "=8.24.0"
+
+[target.https]
+type = "test"
+sources = ["src/main.c"]
+deps = ["cabin-ports/curl"]
