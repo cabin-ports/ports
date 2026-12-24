@@ -12,23 +12,28 @@ license = "MIT AND Unlicense"
 include = ["LICENSE", "miniz.c", "miniz.h"]
 
 # The amalgamation is a single translation unit: miniz.c plus the
-# miniz.h header. The library compiles with a strict C compiler and needs no
-# extra link libraries. Note the release version (3.1.2) and the
-# MZ_VERSION string in miniz.h ("11.3.2", miniz's internal zlib-style
-# version) intentionally differ upstream.
+# miniz.h header. The library needs no extra link libraries. Note the
+# release version (3.1.2) and the MZ_VERSION string in miniz.h
+# ("11.3.2", miniz's internal zlib-style version) intentionally differ
+# upstream.
 [target.miniz]
 type = "library"
 sources = ["miniz.c"]
 include-dirs = ["."]
 # Cabin requires an explicit standard for every compiled language;
-# c11 is what this port has always compiled as.
+# c11 is what this port has always compiled as.  It compiles in the
+# compiler's GNU dialect where it has one, as upstream's CMake build
+# does (C90 with CMake's default extensions, CMakeLists.txt:15 at the
+# 3.1.2 tag): strict C11's __STRICT_ANSI__ would empty MZ_FORCEINLINE
+# (miniz.h:120-128) and make the fallback file-I/O branch seek with
+# ftell and fseek (miniz.c:3224-3230).
 c-standard = "c11"
-# A strict -std=c11 makes glibc hide the POSIX ftello / fseeko that
-# miniz's Linux file-I/O path calls, and GCC 14+ rejects the implicit
-# declarations. _LARGEFILE64_SOURCE is the define miniz.h prescribes
-# for glibc: it switches miniz to the fopen64 / ftello64 / fseeko64
-# path, which glibc declares regardless of the standard, and it is
-# inert on macOS, the BSDs and MSVC.
+gnu-extensions = "if-available"
+# _LARGEFILE64_SOURCE is the define miniz.h prescribes for glibc
+# (miniz.h:112-114): it switches miniz to the fopen64 / ftello64 /
+# fseeko64 path, as upstream's CMake build does on GCC through
+# _GNU_SOURCE (CMakeLists.txt:170-171), and it is inert on macOS, the
+# BSDs and MSVC.
 defines = ["_LARGEFILE64_SOURCE=1"]
 # Not "z": miniz objects export only mz_* symbols (the zlib-style
 # names are header-level wrappers for consumers), so it never
