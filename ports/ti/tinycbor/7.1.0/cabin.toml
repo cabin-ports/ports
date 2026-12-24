@@ -3,32 +3,6 @@ url = "https://github.com/intel/tinycbor/archive/refs/tags/v7.1.tar.gz"
 checksum = "sha256:08c0a4c0a983000806f3d8c1599ec07995789ae49e9a23034db4cbfccc81c2e5"
 format = "tar.gz"
 strip-prefix = "tinycbor-7.1"
-# Patch 0001 fills the version template as configure_file does.  The version
-# is the v7.1 tag's; CMakeLists.txt:27 still says 7.0, and the filled header
-# follows it.
-# MIT License notice of src/tinycbor-version.h.in (copied to include/tinycbor/tinycbor-version.h),
-# whose lines 0001 carries (the License's condition that copies include it):
-# Copyright (C) 2025 Intel Corporation
-# SPDX-License-Identifier: MIT
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
-patches = ["patches/0001-fill-in-version-header.patch"]
 
 # Upstream installs cbor.h and the two generated headers to include/tinycbor
 # (CMakeLists.txt:187-192); the copies reproduce that layout so that both
@@ -50,15 +24,19 @@ to = "include/tinycbor/cborjson.h"
 from = "src/tinycbor-export.h.in"
 to = "include/tinycbor/tinycbor-export.h"
 
+# The copy step fills the version template as configure_file does.  The version
+# is the v7.1 tag's; CMakeLists.txt:27 still says 7.0, and the filled header
+# follows it.
 [[package.upstream.copy]]
 from = "src/tinycbor-version.h.in"
 to = "include/tinycbor/tinycbor-version.h"
+fill = { PROJECT_VERSION_MAJOR = "7", PROJECT_VERSION_MINOR = "0" }
 
 [package]
 name = "cabin-ports/tinycbor"
 version = "7.1.0"
 license = "MIT"
-include = ["LICENSE", "README", "include", "patches", "src"]
+include = ["LICENSE", "README", "include", "src"]
 
 # The library as upstream's CMake default builds it (CMakeLists.txt:49-78):
 # floating point and the CBOR-to-JSON converter on, freestanding off.  Not
