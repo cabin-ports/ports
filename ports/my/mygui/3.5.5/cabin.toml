@@ -3,10 +3,14 @@ url = "https://github.com/MyGUI/mygui/archive/refs/tags/v3.5.5.tar.gz"
 checksum = "sha256:9500f10dfde5064f4df77d4ed51a940e820949d6676831dc50b13d2ede6cb5a7"
 format = "tar.gz"
 strip-prefix = "mygui-3.5.5"
+
 # MyGUI_Prerequest.h includes MyGUI_Config.h in the engine and its
-# consumers. The patch supplies CMake's static configuration, keeping
-# FreeType and deprecated APIs enabled and MSDF fonts disabled.
-patches = ["patches/0001-add-mygui-config.patch"]
+# consumers: CMake's static configuration, with FreeType and deprecated
+# APIs enabled and MSDF fonts disabled.
+[[package.upstream.copy]]
+from = "MyGUIEngine/include/MyGUI_Config.h.in"
+to = "MyGUIEngine/include/MyGUI_Config.h"
+fill = { MYGUI_STATIC = true, MYGUI_DONT_USE_OBSOLETE = false, MYGUI_USE_FREETYPE = true, MYGUI_MSDF_FONTS = false }
 
 [package]
 name = "cabin-ports/mygui"
@@ -21,7 +25,6 @@ include = [
   "Platforms/DummyPlatform/include",
   "Platforms/DummyPlatform/src",
   "README.md",
-  "patches",
 ]
 # MyGUIEngine/CMakeLists.txt requires C++17 publicly.
 cxx-standard = "c++17"

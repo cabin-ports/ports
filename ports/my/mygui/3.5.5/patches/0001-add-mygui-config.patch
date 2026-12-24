@@ -1,6 +1,0 @@
---- /dev/null
-+++ b/MyGUIEngine/include/MyGUI_Config.h
-@@ -0,0 +1,3 @@
-+#pragma once
-+#define MYGUI_STATIC
-+#define MYGUI_USE_FREETYPE
