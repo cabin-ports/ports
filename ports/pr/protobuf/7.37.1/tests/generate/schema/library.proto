@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package library;
+
+message Book {
+  enum Format {
+    FORMAT_UNSPECIFIED = 0;
+    FORMAT_PAPER = 1;
+    FORMAT_AUDIO = 2;
+  }
+
+  string title = 1;
+  Format format = 2;
+  repeated sint32 ratings = 3;
+}
+
+message Shelf {
+  repeated Book books = 1;
+  map<string, int64> loans = 2;
+  bytes stamp = 3;
+}
