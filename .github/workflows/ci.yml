@@ -207,6 +207,12 @@ jobs:
           TEMP: ${{ runner.temp }}
         run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going --fetch-first
 
+      # Cabin builds a package without `[package.upstream]` as it is and
+      # leaves out its consumer tests.  Every port declares the table.
+      - name: Check that each was verified as a recipe
+        shell: bash
+        run: jq -e 'all(.packages[]; .upstream)' "$RUNNER_TEMP/record.json"
+
   # Only the scheduled run has it while GitHub's hosted macOS runners are
   # short of capacity: https://github.com/orgs/community/discussions/211885
   # To resume in pull requests and merge groups, drop the event from the
