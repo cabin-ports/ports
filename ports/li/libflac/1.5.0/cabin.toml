@@ -104,12 +104,10 @@ interface-cxx-standard = "c++11"
 # whether HAVE_LROUND is defined, and config.h always defines it.
 #
 # Not reproduced: FLAC__OVERFLOW_DETECT, which CMake adds only to Debug and
-# RelWithDebInfo builds; the hardening and floating-point flags and
+# RelWithDebInfo builds; and the hardening and floating-point flags and
 # -mstackrealign on i686, since Cabin drops a registry package's raw
-# compiler flags; and MSVC's /arch:AVX2 on the AVX2 and FMA sources, which
-# Cabin's typed per-source instruction sets do not pass to cl, as cl
-# compiles their intrinsics without it.  The float flags only let the
-# encoder's analysis round differently; coding stays lossless.
+# compiler flags.  The float flags only let the encoder's analysis round
+# differently; coding stays lossless.
 [profile]
 include-dirs = ["include", "src/libFLAC/include"]
 defines = [
@@ -184,6 +182,15 @@ include-dirs = ["public"]
 interface-defines = ["FLAC__NO_DLL"]
 links = "FLAC"
 deps = ["cabin-ports/libogg"]
+
+# Upstream passes /arch:AVX2 to these four under MSVC; elsewhere their
+# functions name their own targets.  The encoder calls the FMA kernels on
+# CPUs with FMA but no AVX2 too, so that source stays at AVX.
+[target.flac.instruction-sets]
+"src/libFLAC/fixed_intrin_avx2.c" = ["avx2"]
+"src/libFLAC/lpc_intrin_avx2.c" = ["avx2"]
+"src/libFLAC/lpc_intrin_fma.c" = ["avx"]
+"src/libFLAC/stream_encoder_intrin_avx2.c" = ["avx2"]
 
 # UTF-8 file names for the file-based APIs on Windows.
 [target.'cfg(os = "windows")'.sources]
