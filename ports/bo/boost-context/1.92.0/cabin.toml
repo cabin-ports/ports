@@ -85,6 +85,72 @@ boost_context = [
   "src/asm/ontop_arm64_aapcs_elf_gas.S",
 ]
 
+[target.'cfg(all(any(os = "linux", os = "android"), arch = "x86"))'.sources]
+boost_context = [
+  "src/asm/jump_i386_sysv_elf_gas.S",
+  "src/asm/make_i386_sysv_elf_gas.S",
+  "src/asm/ontop_i386_sysv_elf_gas.S",
+]
+
+[target.'cfg(all(any(os = "linux", os = "android"), arch = "arm"))'.sources]
+boost_context = [
+  "src/asm/jump_arm_aapcs_elf_gas.S",
+  "src/asm/make_arm_aapcs_elf_gas.S",
+  "src/asm/ontop_arm_aapcs_elf_gas.S",
+]
+
+[target.'cfg(all(any(os = "linux", os = "android"), arch = "riscv64"))'.sources]
+boost_context = [
+  "src/asm/jump_riscv64_sysv_elf_gas.S",
+  "src/asm/make_riscv64_sysv_elf_gas.S",
+  "src/asm/ontop_riscv64_sysv_elf_gas.S",
+]
+
+[target.'cfg(all(os = "linux", arch = "s390x"))'.sources]
+boost_context = [
+  "src/asm/jump_s390x_sysv_elf_gas.S",
+  "src/asm/make_s390x_sysv_elf_gas.S",
+  "src/asm/ontop_s390x_sysv_elf_gas.S",
+]
+
+# ontop_fcontext calls the C++ tail, which upstream's Jamfile builds and its
+# CMake build omits.
+[target.'cfg(all(os = "linux", arch = "powerpc"))'.sources]
+boost_context = [
+  "src/asm/jump_ppc32_sysv_elf_gas.S",
+  "src/asm/make_ppc32_sysv_elf_gas.S",
+  "src/asm/ontop_ppc32_sysv_elf_gas.S",
+  "src/asm/tail_ontop_ppc32_sysv.cpp",
+]
+
+[target.'cfg(all(os = "linux", arch = "powerpc64"))'.sources]
+boost_context = [
+  "src/asm/jump_ppc64_sysv_elf_gas.S",
+  "src/asm/make_ppc64_sysv_elf_gas.S",
+  "src/asm/ontop_ppc64_sysv_elf_gas.S",
+]
+
+[target.'cfg(all(os = "linux", arch = "mips"))'.sources]
+boost_context = [
+  "src/asm/jump_mips32_o32_elf_gas.S",
+  "src/asm/make_mips32_o32_elf_gas.S",
+  "src/asm/ontop_mips32_o32_elf_gas.S",
+]
+
+[target.'cfg(all(os = "linux", arch = "mips64"))'.sources]
+boost_context = [
+  "src/asm/jump_mips64_n64_elf_gas.S",
+  "src/asm/make_mips64_n64_elf_gas.S",
+  "src/asm/ontop_mips64_n64_elf_gas.S",
+]
+
+[target.'cfg(all(os = "linux", arch = "loongarch64"))'.sources]
+boost_context = [
+  "src/asm/jump_loongarch64_sysv_elf_gas.S",
+  "src/asm/make_loongarch64_sysv_elf_gas.S",
+  "src/asm/ontop_loongarch64_sysv_elf_gas.S",
+]
+
 # Upstream's universal-binary stubs pick the architecture from the
 # compiler's target macros.
 [target.'cfg(os = "macos")'.sources]
