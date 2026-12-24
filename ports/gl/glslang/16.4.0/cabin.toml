@@ -3,17 +3,18 @@ url = "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.4.0.tar.gz"
 checksum = "sha256:c634d6237eb0cc04d5ddf5dc9955daa175d82b0f8797acab45b49965e9f6df13"
 format = "tar.gz"
 strip-prefix = "glslang-16.4.0"
-# CMake generates build_info.h from build_info.h.tmpl.  The first copy below
-# places the template at its installed path, and the patch fills in what
-# configure_file writes for 16.4.0.
-patches = ["patches/0001-fill-in-the-generated-build-info-h.patch"]
 
 # The headers upstream installs, at their installed paths under include/;
 # the source tree, with its private headers, stays off consumers' include
 # path.
+#
+# CMake generates build_info.h from build_info.h.tmpl with the version of
+# CHANGES.md's first release heading.  The first copy fills the template at
+# its installed path with what configure_file writes for 16.4.0.
 [[package.upstream.copy]]
 from = "build_info.h.tmpl"
 to = "include/glslang/build_info.h"
+fill = { major = "16", minor = "4", patch = "0", flavor = "" }
 
 [[package.upstream.copy]]
 from = "glslang/Public/ResourceLimits.h"
@@ -90,7 +91,6 @@ include = [
   "StandAlone/DirStackFileIncluder.h",
   "glslang",
   "include",
-  "patches",
 ]
 
 # Upstream's default configuration without SPIRV-Tools, as vcpkg builds it.
