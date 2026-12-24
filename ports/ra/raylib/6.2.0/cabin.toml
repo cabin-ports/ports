@@ -1,0 +1,124 @@
+[package.upstream]
+url = "https://github.com/raysan5/raylib/archive/refs/tags/6.2.tar.gz"
+checksum = "sha256:df7a13129b1bec9e73a6962efff170beba310ee6eab8f94cd000b7316b4db5ee"
+format = "tar.gz"
+strip-prefix = "raylib-6.2"
+patches = ["patches/0001-select-the-x11-platform-of-glfw.patch"]
+
+[package]
+name = "cabin-ports/raylib"
+version = "6.2.0"
+description = "Write games with windows, 2D and 3D drawing, and audio."
+homepage = "https://www.raylib.com/"
+repository = "https://github.com/raysan5/raylib"
+documentation = "https://www.raylib.com/cheatsheet/cheatsheet.html"
+keywords = ["game", "graphics", "audio", "opengl"]
+# The files of src/external state their own terms: MIT; a choice of the
+# Unlicense and MIT or MIT-0 (stb, dr_libs, miniaudio, sdefl, sinfl); WTFPL
+# (jar_mod.h, jar_xm.h); CC0-1.0 (minimp3 in dr_mp3.h, rprand.h); public domain
+# (parts of m3d.h and miniaudio.h); and the notices of dirent.h and of
+# khrplatform.h inside glad.h.
+license = "Zlib AND MIT AND (Unlicense OR MIT-0) AND WTFPL AND CC0-1.0 AND LicenseRef-PublicDomain AND LicenseRef-Henney-dirent AND LicenseRef-khrplatform"
+include = [
+  "LICENSE",
+  "README.md",
+  "patches",
+  "src/config.h",
+  "src/external/cgltf.h",
+  "src/external/cgltf_write.h",
+  "src/external/dirent.h",
+  "src/external/dr_flac.h",
+  "src/external/dr_mp3.h",
+  "src/external/dr_wav.h",
+  "src/external/glad.h",
+  "src/external/jar_mod.h",
+  "src/external/jar_xm.h",
+  "src/external/m3d.h",
+  "src/external/miniaudio.h",
+  "src/external/par_shapes.h",
+  "src/external/qoa.h",
+  "src/external/qoaplay.c",
+  "src/external/qoi.h",
+  "src/external/rltexgpu.h",
+  "src/external/rprand.h",
+  "src/external/sdefl.h",
+  "src/external/sinfl.h",
+  "src/external/stb_image.h",
+  "src/external/stb_image_resize2.h",
+  "src/external/stb_image_write.h",
+  "src/external/stb_perlin.h",
+  "src/external/stb_rect_pack.h",
+  "src/external/stb_truetype.h",
+  "src/external/stb_vorbis.c",
+  "src/external/tinyobj_loader_c.h",
+  "src/external/vox_loader.h",
+  "src/external/win32_clipboard.h",
+  "src/platforms/rcore_desktop_glfw.c",
+  "src/raudio.c",
+  "src/raylib.h",
+  "src/raymath.h",
+  "src/rcamera.h",
+  "src/rcore.c",
+  "src/rgestures.h",
+  "src/rlgl.h",
+  "src/rmodels.c",
+  "src/rshapes.c",
+  "src/rtext.c",
+  "src/rtextures.c",
+]
+
+[dependencies]
+"cabin-ports/glfw" = "^3.5"
+
+# The static library of upstream's default CMake build, for the desktop with
+# OpenGL 3.3 and the settings of src/config.h.  The glfw port takes the place
+# of the bundled GLFW, as upstream's USE_EXTERNAL_GLFW does.  Not ported: the
+# shared library, the other platforms and OpenGL versions, and the BSDs.  CI
+# opens no window and no audio device.
+#
+# As in upstream's static library, functions of the files in src/external are
+# visible and can clash with another copy of such a file in the same program,
+# for example the miniaudio port.
+#
+# Upstream adds -fno-strict-aliasing for GCC and Clang, because of jar_xm.h
+# (src/Makefile:382), which a package cannot do.  Measured with gcc 16 and
+# clang at -O2 and -O3: an XM song gives the same samples without it.
+[target.raylib]
+type = "library"
+sources = [
+  "src/raudio.c",
+  "src/rcore.c",
+  "src/rmodels.c",
+  "src/rshapes.c",
+  "src/rtext.c",
+  "src/rtextures.c",
+]
+include-dirs = ["src"]
+defines = ["GRAPHICS_API_OPENGL_33", "PLATFORM_DESKTOP"]
+interface-defines = ["GRAPHICS_API_OPENGL_33", "PLATFORM_DESKTOP"]
+deps = ["cabin-ports/glfw"]
+# Upstream builds C99 (cmake/CompilerFlags.cmake); C11 is the oldest standard
+# Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "raylib"
+
+# Upstream's Linux default is X11, so a Wayland desktop needs XWayland.  raylib
+# calls Xlib itself: a build needs the development files of Xlib and Xrandr,
+# besides what the glfw port needs.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE", "_GLFW_X11"]
+link-libs = ["X11", "dl", "m", "pthread"]
+
+# Upstream links it where 64-bit atomics need it.
+[target.'cfg(all(os = "linux", arch = "arm"))'.profile]
+link-libs = ["atomic"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["GL_SILENCE_DEPRECATION"]
+frameworks = ["OpenGL"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS"]
+link-libs = ["gdi32", "opengl32", "user32", "winmm"]
