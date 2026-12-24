@@ -88,7 +88,7 @@ required-features = ["glfw"]
 "cabin-ports/glfw" = { version = "=3.5.1", optional = true }
 
 [features]
-default = []
+default = ["glfw"]
 glfw = ["dep:cabin-ports/glfw"]
 
 # The OpenGL 3 backend loads the system's OpenGL when it starts.
