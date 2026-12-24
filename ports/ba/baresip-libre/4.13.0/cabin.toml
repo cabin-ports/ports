@@ -33,7 +33,10 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # into a shared object.
 # C99 and C11 are the standards README.md:102 names; upstream's strict-c.yml
 # builds both without extensions, and its CMake build asks MSVC for C11
-# (CMakeLists.txt:35-37).  Its C++ test builds as C++11
+# (CMakeLists.txt:35-37) and leaves other compilers in their GNU dialect:
+# strict C11's __STRICT_ANSI__ would turn off the argument-size checks of
+# the library's own formatted output (HAVE_RE_ARG,
+# include/re_types.h:311-316).  Its C++ test builds as C++11
 # (test/CMakeLists.txt:33).
 [target.re]
 type = "library"
@@ -275,6 +278,7 @@ sources = [
 ]
 include-dirs = ["include"]
 c-standard = "c11"
+gnu-extensions = "if-available"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 links = "re"
