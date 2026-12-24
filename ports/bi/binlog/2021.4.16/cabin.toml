@@ -10,6 +10,9 @@ strip-prefix = "binlog-2021-04-16"
 [package]
 name = "cabin-ports/binlog"
 version = "2021.4.16"
+description = "Record structured C++ log messages in binary form."
+repository = "https://github.com/morganstanley/binlog"
+keywords = ["logging", "binary", "c++"]
 license = "Apache-2.0 AND BSL-1.0"
 include = ["LICENSE", "NOTICE", "include"]
 

@@ -17,6 +17,9 @@ to = "include/json_dto/validators.hpp"
 [package]
 name = "cabin-ports/json-dto"
 version = "0.3.4"
+description = "Serialize C++ data transfer objects to JSON."
+repository = "https://github.com/Stiffstream/json_dto"
+keywords = ["json", "serialization"]
 # dev/json_dto/pub.hpp:82 credits cppreference for the void_t idiom (:83-84);
 # its copyright significance is uncertain.
 license = "BSD-3-Clause"

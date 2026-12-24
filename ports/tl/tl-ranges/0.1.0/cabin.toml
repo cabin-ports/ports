@@ -24,6 +24,9 @@ patches = [
 [package]
 name = "cabin-ports/tl-ranges"
 version = "0.1.0"
+description = "Use additional range operations beyond the C++20 standard library."
+repository = "https://github.com/TartanLlama/ranges"
+keywords = ["ranges"]
 license = "CC0-1.0"
 include = ["COPYING", "README.md", "include", "patches"]
 

@@ -7,6 +7,9 @@ strip-prefix = "dbg-macro-0.5.1"
 [package]
 name = "cabin-ports/dbg-macro"
 version = "0.5.1"
+description = "Inspect values at runtime with the dbg macro."
+repository = "https://github.com/sharkdp/dbg-macro"
+keywords = ["debugging"]
 license = "MIT"
 # Not ported: the tests, demo and CMake file.
 include = ["LICENSE", "README.md", "dbg.h"]

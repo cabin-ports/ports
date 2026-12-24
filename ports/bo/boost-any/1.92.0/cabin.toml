@@ -7,6 +7,9 @@ strip-prefix = "any-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-any"
 version = "1.92.0"
+description = "Store a value whose concrete type can vary at runtime."
+repository = "https://github.com/boostorg/any"
+keywords = ["type-erasure"]
 license = "BSL-1.0"
 
 [dependencies]

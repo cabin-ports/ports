@@ -33,6 +33,9 @@ patches = ["patches/0001-include-stddef-for-size_t.patch"]
 [package]
 name = "cabin-ports/inflatelib"
 version = "0.3.0"
+description = "Decompress Deflate and Deflate64 data in C."
+repository = "https://github.com/microsoft/inflatelib"
+keywords = ["compression", "deflate"]
 license = "MIT"
 include = ["LICENSE", "patches", "src/include", "src/lib"]
 

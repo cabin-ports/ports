@@ -7,6 +7,9 @@ strip-prefix = "tiny-optional-1.5.3"
 [package]
 name = "cabin-ports/tiny-optional"
 version = "1.5.3"
+description = "Represent optional values without extra storage for supported types."
+repository = "https://github.com/Sedeniono/tiny-optional"
+keywords = ["optional", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "include"]
 

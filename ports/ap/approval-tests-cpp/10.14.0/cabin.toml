@@ -7,6 +7,10 @@ strip-prefix = "ApprovalTests.cpp-v.10.14.0"
 [package]
 name = "cabin-ports/approval-tests-cpp"
 version = "10.14.0"
+description = "Check C++ program output against approved results."
+repository = "https://github.com/approvals/ApprovalTests.cpp"
+documentation = "https://approvaltestscpp.readthedocs.io/en/latest/"
+keywords = ["testing", "c++"]
 # utilities/CartesianProduct.h:49 credits cppreference for apply(); its
 # copyright significance is uncertain.
 license = "Apache-2.0"

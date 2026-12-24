@@ -13,6 +13,9 @@ to = "include/laszip/laszip_api.h"
 [package]
 name = "cabin-ports/laszip"
 version = "3.5.0"
+description = "Compress LiDAR data in LAS files using LASzip."
+repository = "https://github.com/LASzip/LASzip"
+keywords = ["lidar", "compression"]
 # The tag, src/laszip.hpp:77-79 and NEWS.txt say 3.5.0; CMakeLists.txt:22 and
 # include/laszip/laszip_api_version.h call the API version 3.5.1.
 # src/arithmeticdecoder.cpp and src/arithmeticencoder.cpp carry Said and

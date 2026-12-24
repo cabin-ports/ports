@@ -48,6 +48,9 @@ to = "cabin-include/libmidi2/utils.h"
 name = "cabin-ports/libmidi2"
 # Upstream tags the release v0.20.
 version = "0.20.0"
+description = "Build applications and devices that use MIDI 2.0 messages."
+repository = "https://github.com/midi2-dev/AM_MIDI2.0Lib"
+keywords = ["midi", "audio"]
 license = "MIT"
 include = ["LICENSE", "cabin-include", "include", "src"]
 # Upstream states C++11 (CMakeLists.txt:7); C++14 is the oldest standard Cabin

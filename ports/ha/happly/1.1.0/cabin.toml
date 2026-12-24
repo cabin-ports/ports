@@ -7,6 +7,9 @@ strip-prefix = "happly-1.1.0"
 [package]
 name = "cabin-ports/happly"
 version = "1.1.0"
+description = "Read and write text and binary PLY mesh files in C++."
+repository = "https://github.com/nmwsharp/happly"
+keywords = ["ply", "mesh"]
 license = "MIT"
 include = ["LICENSE", "happly.h"]
 

@@ -14,6 +14,9 @@ strip-prefix = "knncolle-3.1.2"
 [package]
 name = "cabin-ports/knncolle"
 version = "3.1.2"
+description = "Choose among nearest-neighbor search algorithms through a C++ interface."
+repository = "https://github.com/knncolle/knncolle"
+keywords = ["search", "nearest-neighbor"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

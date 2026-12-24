@@ -9,6 +9,9 @@ strip-prefix = "lzav-7.2"
 [package]
 name = "cabin-ports/lzav"
 version = "7.2.0"
+description = "Compress and decompress data in memory from C or C++."
+repository = "https://github.com/avaneev/lzav"
+keywords = ["compression"]
 license = "MIT"
 include = ["LICENSE", "lzav.h"]
 

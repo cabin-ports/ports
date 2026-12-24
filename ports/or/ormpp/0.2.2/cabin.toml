@@ -8,6 +8,9 @@ strip-prefix = "ormpp-0.2.2"
 name = "cabin-ports/ormpp"
 # The 0.2.2 release still reports 0.2.0 in ormpp/version.hpp.
 version = "0.2.2"
+description = "Map C++ objects to relational databases."
+repository = "https://github.com/qicosmos/ormpp"
+keywords = ["orm", "database"]
 # iguana bundles MIT itoa, CC0 tl::expected and dual-licensed Dragonbox.
 # iguana/json_util.hpp refers to an absent glaze.hpp for licensing.
 # The iguana port identifies the Glaze code as MIT WITH fmt-exception.

@@ -7,6 +7,9 @@ strip-prefix = "histogram-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-histogram"
 version = "1.92.0"
+description = "Accumulate and inspect multidimensional histograms."
+repository = "https://github.com/boostorg/histogram"
+keywords = ["histograms", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: its logo font
 # doc/logo/DENMARK.TTF (Altsys Fontographer, 1992) has no notice or stated

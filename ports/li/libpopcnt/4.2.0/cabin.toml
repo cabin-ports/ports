@@ -8,6 +8,9 @@ strip-prefix = "libpopcnt-4.2"
 name = "cabin-ports/libpopcnt"
 # Release v4.2 (ChangeLog:3); the header declares no version.
 version = "4.2.0"
+description = "Count set bits in data from C or C++ with a single header."
+repository = "https://github.com/kimwalisch/libpopcnt"
+keywords = ["bits", "popcount"]
 # popcnt_avx2 is copied from Wojciech Muła's sse-popcount (README.md:131-133),
 # BSD-2-Clause by Muła, whom LICENSE already names.
 license = "BSD-2-Clause"

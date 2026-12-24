@@ -7,6 +7,9 @@ strip-prefix = "libsamplerate-0.2.2"
 [package]
 name = "cabin-ports/libsamplerate"
 version = "0.2.2"
+description = "Convert audio signals between sample rates."
+repository = "https://github.com/libsndfile/libsamplerate"
+keywords = ["audio", "resampling"]
 # src/common.h:45-47 credits sourcefrog.net for the UNUSED macro; its copyright
 # significance is uncertain.
 license = "BSD-2-Clause"

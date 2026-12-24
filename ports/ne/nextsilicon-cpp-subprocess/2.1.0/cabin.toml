@@ -13,6 +13,9 @@ to = "include/cpp-subprocess/subprocess.hpp"
 [package]
 name = "cabin-ports/nextsilicon-cpp-subprocess"
 version = "2.1.0"
+description = "Launch and manage child processes in C++."
+repository = "https://github.com/nextsilicon/cpp-subprocess"
+keywords = ["processes", "c++"]
 license = "MIT"
 include = ["LICENSE.MIT", "README.md", "include"]
 

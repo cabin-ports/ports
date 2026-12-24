@@ -37,6 +37,9 @@ to = "libics_conf.h"
 [package]
 name = "cabin-ports/libics"
 version = "1.7.2"
+description = "Read and write images in Image Cytometry Standard format."
+repository = "https://github.com/svi-opensource/libics"
+keywords = ["images", "ics"]
 # Every file header grants LGPL-2.0-or-later (GNU_LICENSE is the 2.1 text).
 # Zlib: libics_gzip.c:48-54 says most of it is copied from zlib's gzio.c.
 # libics_compress.c is based on public-domain (N)compress code.

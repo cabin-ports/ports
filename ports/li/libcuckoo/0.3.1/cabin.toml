@@ -7,6 +7,9 @@ strip-prefix = "libcuckoo-0.3.1"
 [package]
 name = "cabin-ports/libcuckoo"
 version = "0.3.1"
+description = "Store values in a concurrent hash table with multiple readers and writers."
+repository = "https://github.com/efficient/libcuckoo"
+keywords = ["concurrency", "hash-table"]
 license = "Apache-2.0"
 include = ["LICENSE", "libcuckoo", "libcuckoo-c"]
 

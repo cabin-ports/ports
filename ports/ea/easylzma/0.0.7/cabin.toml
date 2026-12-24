@@ -21,6 +21,9 @@ to = "include/easylzma/decompress.h"
 [package]
 name = "cabin-ports/easylzma"
 version = "0.0.7"
+description = "Compress and decompress LZMA data from C."
+repository = "https://github.com/lloyd/easylzma"
+keywords = ["compression", "lzma"]
 # README: the wrapper is public domain; the LZMA SDK 4.63 files in
 # src/pavlov say "Public domain" in their headers.  src/lzma_header.c:29-79
 # copies lzmadec_header_properties, lzmadec_header_dictionary and

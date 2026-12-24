@@ -8,6 +8,9 @@ strip-prefix = "GaussianLib-5f8551a35ae851c2a75ee1e9a62ebe145d45ccea"
 name = "cabin-ports/gaussianlib"
 # Upstream has no tags or declared version: the date of commit 5f8551a3 (2026-09-16), master's head.
 version = "2026.9.16"
+description = "Perform basic linear algebra operations in C++."
+repository = "https://github.com/LukasBanana/GaussianLib"
+keywords = ["linear-algebra", "math"]
 license = "BSD-3-Clause"
 include = ["LICENSE.txt", "include"]
 

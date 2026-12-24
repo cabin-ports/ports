@@ -7,6 +7,9 @@ strip-prefix = "filesystem-1.5.16"
 [package]
 name = "cabin-ports/ghc-filesystem"
 version = "1.5.16"
+description = "Access files and directories through a portable C++ filesystem interface."
+repository = "https://github.com/gulrak/filesystem"
+keywords = ["filesystem", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -8,6 +8,9 @@ strip-prefix = "any-a05d5ad91cfbca0153adb7d7b3e6456fffc7b812"
 [package]
 name = "cabin-ports/thelink2012-any"
 version = "2024.5.1"
+description = "Store values of different types using a C++ implementation of experimental any."
+repository = "https://github.com/thelink2012/any"
+keywords = ["types", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE_1_0.txt", "README.md", "any.hpp"]
 

@@ -9,6 +9,9 @@ strip-prefix = "polymorphic_value-1.3.0"
 [package]
 name = "cabin-ports/polymorphic-value"
 version = "1.3.0"
+description = "Give polymorphic C++ objects value semantics."
+repository = "https://github.com/jbcoe/polymorphic_value"
+keywords = ["polymorphism"]
 license = "MIT"
 include = ["LICENSE.txt", "polymorphic_value.h", "polymorphic_value.natvis"]
 

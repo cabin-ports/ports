@@ -34,6 +34,9 @@ patches = ["patches/0001-include-functional.patch"]
 name = "cabin-ports/quaternions"
 # Upstream has no tags; this is the date of commit a5ef2e58.
 version = "2024.12.10"
+description = "Work with quaternions in C++11 using a single header."
+repository = "https://github.com/ferd36/quaternions"
+keywords = ["math", "geometry"]
 # include/quaternion.h's hash<T> reproduces fast-hash's fasthash64 (MIT, Zilong
 # Tan); its copyright significance is uncertain.
 license = "MIT"

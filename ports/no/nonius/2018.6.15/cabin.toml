@@ -16,6 +16,9 @@ to = "include/nonius.h++"
 name = "cabin-ports/nonius"
 # This unversioned snapshot uses the commit date.
 version = "2018.6.15"
+description = "Benchmark small pieces of C++ code."
+repository = "https://github.com/libnonius/nonius"
+keywords = ["benchmarking", "c++"]
 # The HTML reporter includes MIT-licensed cpptempl and embeds Plotly (doc/index.md).
 license = "CC0-1.0 AND MIT"
 include = ["COPYING.txt", "include", "patches", "tpl/lib/plotly/LICENSE"]

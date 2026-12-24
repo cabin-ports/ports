@@ -9,6 +9,8 @@ strip-prefix = "serd-v0.32.10"
 [package]
 name = "cabin-ports/serd"
 version = "0.32.10"
+description = "Read and write RDF data in Turtle, TriG, N-Triples and N-Quads from C."
+keywords = ["rdf", "turtle", "c"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;
 # LICENSES/ also holds the other texts REUSE cites.

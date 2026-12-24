@@ -29,6 +29,8 @@ to = "include/lua.hpp"
 [package]
 name = "cabin-ports/lua"
 version = "5.5.1"
+description = "Embed the Lua scripting language in applications."
+keywords = ["lua", "scripting"]
 license = "MIT"
 include = ["README", "doc/readme.html", "include", "src"]
 

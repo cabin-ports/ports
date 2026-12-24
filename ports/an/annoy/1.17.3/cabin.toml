@@ -22,6 +22,9 @@ to = "include/annoy/mman.h"
 [package]
 name = "cabin-ports/annoy"
 version = "1.17.3"
+description = "Find approximate nearest neighbors in collections of vectors."
+repository = "https://github.com/spotify/annoy"
+keywords = ["nearest-neighbor", "search", "c++"]
 # MIT: include/annoy/mman.h, from mman-win32.
 license = "Apache-2.0 AND MIT"
 include = ["LICENSE", "include"]

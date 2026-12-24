@@ -7,6 +7,9 @@ strip-prefix = "uuid-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-uuid"
 version = "1.92.0"
+description = "Work with universally unique identifiers in C++."
+repository = "https://github.com/boostorg/uuid"
+keywords = ["uuid", "boost"]
 license = "BSL-1.0 AND bcrypt-Solar-Designer AND LicenseRef-Boost-pre-BSL"
 
 [dependencies]

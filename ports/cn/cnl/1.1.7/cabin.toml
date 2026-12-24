@@ -7,6 +7,9 @@ strip-prefix = "cnl-1.1.7"
 [package]
 name = "cabin-ports/cnl"
 version = "1.1.7"
+description = "Compose fixed-precision numeric types in C++."
+repository = "https://github.com/johnmcfarlane/cnl"
+keywords = ["arithmetic", "c++"]
 # include/cnl/constant.h:144 credits a Code Review answer for the _c literal
 # wrapper; its copyright significance is uncertain.
 # GPL-2.0-only: include/cnl/_impl/duplex_integer/divide.h:59-111 states its

@@ -7,6 +7,9 @@ strip-prefix = "multiprecision-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-multiprecision"
 version = "1.92.0"
+description = "Compute with extended-precision integers and floating-point numbers."
+repository = "https://github.com/boostorg/multiprecision"
+keywords = ["arithmetic", "boost"]
 license = "BSL-1.0"
 # `include` leaves out performance/, which nothing here builds:
 # performance/linpack-benchmark.cpp is an f2c translation of netlib's LINPACK

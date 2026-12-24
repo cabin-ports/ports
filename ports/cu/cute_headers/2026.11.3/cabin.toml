@@ -7,6 +7,9 @@ strip-prefix = "cute_headers-476d688d8cdcaf1c3890a106a6421849a29ed988"
 [package]
 name = "cabin-ports/cute_headers"
 version = "2026.11.3"
+description = "Use individual C and C++ headers for tasks such as sprite batching and compression."
+repository = "https://github.com/RandyGaul/cute_headers"
+keywords = ["graphics", "c", "c++"]
 # ISC and MIT: libhydrogen and its STROBE-based x25519 code, embedded in
 # cute_net.h.  Zlib and MIT: cute_c2.h's GJK and time-of-impact code, from
 # Erin Catto's GDC 2010 demo and Box2D.  Mattias Gustavsson's code (MIT OR

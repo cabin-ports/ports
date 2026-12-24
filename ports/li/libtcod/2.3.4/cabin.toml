@@ -7,6 +7,9 @@ strip-prefix = "libtcod-2.3.4"
 [package]
 name = "cabin-ports/libtcod"
 version = "2.3.4"
+description = "Develop roguelike games using the libtcod console API."
+repository = "https://github.com/libtcod/libtcod"
+keywords = ["games", "roguelike"]
 # src/libtcod/noise_c.c:697 credits its wavelet noise (:697-814) as adapted
 # from Cook and DeRose's "Wavelet noise" paper and states no terms for it:
 # unresolved.

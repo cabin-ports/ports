@@ -8,6 +8,9 @@ strip-prefix = "tacopie-243089d84a5a8032b85e81cae237b823df99abee"
 [package]
 name = "cabin-ports/tacopie"
 version = "2018.1.23"
+description = "Build TCP clients and servers with C++11."
+repository = "https://github.com/cpp-redis/tacopie"
+keywords = ["networking", "tcp", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "sources"]
 

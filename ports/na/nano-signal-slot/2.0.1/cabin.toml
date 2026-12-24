@@ -7,6 +7,9 @@ strip-prefix = "nano-signal-slot-2.0.1"
 [package]
 name = "cabin-ports/nano-signal-slot"
 version = "2.0.1"
+description = "Connect signals to slots in C++17."
+repository = "https://github.com/NoAvailableAlias/nano-signal-slot"
+keywords = ["signals", "c++"]
 license = "MIT"
 include = ["LICENSE", "nano_function.hpp", "nano_mutex.hpp", "nano_observer.hpp", "nano_signal_slot.hpp"]
 

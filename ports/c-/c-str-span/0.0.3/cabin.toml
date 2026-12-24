@@ -22,6 +22,9 @@ fill = { c_str_span_VERSION_MAJOR = "0", c_str_span_VERSION_MINOR = "0", c_str_s
 [package]
 name = "cabin-ports/c-str-span"
 version = "0.0.3"
+description = "Work with UTF-8 strings in C without copying their contents."
+repository = "https://github.com/SamuelMarks/c-str-span"
+keywords = ["utf8", "strings", "c"]
 # LICENSE-MIT is the MIT text; the sources carry the same term (Microsoft
 # Corporation's and Samuel Marks's copyrights).
 license = "MIT"

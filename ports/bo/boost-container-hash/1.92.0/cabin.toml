@@ -7,6 +7,9 @@ strip-prefix = "container_hash-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-container-hash"
 version = "1.92.0"
+description = "Define STL-compatible hash functions for custom types."
+repository = "https://github.com/boostorg/container_hash"
+keywords = ["hashing", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

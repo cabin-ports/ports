@@ -14,6 +14,9 @@ strip-prefix = "nanosvg-93ce879dc4c04a3ef1758428ec80083c38610b1f"
 [package]
 name = "cabin-ports/nanosvg"
 version = "2023.12.29"
+description = "Parse SVG vector images using a single header."
+repository = "https://github.com/memononen/nanosvg"
+keywords = ["svg", "graphics"]
 license = "Zlib AND LicenseRef-Boost-pre-BSL AND MIT"
 # LICENSE.txt is Zlib.  nanosvg.h's parser (nsvg__parseColor, :1459-1469;
 # nsvg__parseTransformArgs through nsvg__parseTransform, :1539-1686;

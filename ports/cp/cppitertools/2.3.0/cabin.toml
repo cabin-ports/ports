@@ -8,6 +8,9 @@ strip-prefix = "cppitertools-2.3"
 [package]
 name = "cabin-ports/cppitertools"
 version = "2.3.0"
+description = "Combine iterator operations in C++ range-based loops."
+repository = "https://github.com/ryanhaining/cppitertools"
+keywords = ["iterators", "c++"]
 license = "BSD-2-Clause"
 include = ["LICENSE.md", "cppitertools"]
 

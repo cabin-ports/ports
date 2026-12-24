@@ -7,6 +7,9 @@ strip-prefix = "Celero-2.11.0"
 [package]
 name = "cabin-ports/celero"
 version = "2.11.0"
+description = "Benchmark C++ code with Celero."
+repository = "https://github.com/DigitalInBlue/Celero"
+keywords = ["benchmark", "c++"]
 # include/celero/Statistics.h:33 credits John D. Cook's skewness/kurtosis page
 # for the running-statistics code; its copyright significance is uncertain.
 # src/Print.cpp:50 credits a Stack Overflow answer for its column-formatting

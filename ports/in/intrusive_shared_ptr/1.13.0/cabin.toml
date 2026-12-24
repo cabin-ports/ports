@@ -8,6 +8,9 @@ strip-prefix = "intrusive_shared_ptr-1.13"
 [package]
 name = "cabin-ports/intrusive_shared_ptr"
 version = "1.13.0"
+description = "Manage shared ownership with an intrusive reference-counted smart pointer."
+repository = "https://github.com/gershnik/intrusive_shared_ptr"
+keywords = ["pointers", "memory"]
 license = "MIT"
 include = ["LICENSE.txt", "inc"]
 

@@ -7,6 +7,9 @@ strip-prefix = "stringtoolbox-0.0.4"
 [package]
 name = "cabin-ports/stringtoolbox"
 version = "0.0.4"
+description = "Manipulate strings with a single C++ header."
+repository = "https://github.com/chrberger/stringtoolbox"
+keywords = ["strings", "c++"]
 license = "MIT"
 include = ["stringtoolbox.hpp", "LICENSE", "README.md"]
 

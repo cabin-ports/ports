@@ -7,6 +7,9 @@ strip-prefix = "miniscript2-2.0.0"
 [package]
 name = "cabin-ports/miniscript"
 version = "2.0.0"
+description = "Embed the MiniScript 2.0 language in C++ applications."
+repository = "https://github.com/JoeStrout/miniscript2"
+keywords = ["scripting", "c++"]
 license = "MIT"
 include = ["LICENSE", "cpp/core", "cpp/miniscript.h", "generated"]
 

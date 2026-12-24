@@ -15,6 +15,9 @@ empty-files = ["cabin/config.h"]
 [package]
 name = "cabin-ports/libserialport"
 version = "0.1.2"
+description = "Communicate with serial ports across platforms in C."
+repository = "https://github.com/sigrokproject/libserialport"
+keywords = ["serial", "c"]
 # COPYING is the LGPL version 3 and every shipped source file's header
 # grants it "either version 3 of the License, or (at your option) any later
 # version".

@@ -10,6 +10,9 @@ strip-prefix = "wyhash-wyhash_final4"
 [package]
 name = "cabin-ports/wyhash"
 version = "4.0.0"
+description = "Compute 64-bit hashes and generate pseudorandom numbers with wyhash and wyrand."
+repository = "https://github.com/wangyi-fudan/wyhash"
+keywords = ["hashing", "random"]
 license = "Unlicense"
 # Not ported: wyhash32.h, a separate 32-bit hash that redefines wyrand when
 # included with wyhash.h (measured).

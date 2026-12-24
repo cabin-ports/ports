@@ -7,6 +7,9 @@ strip-prefix = "faac-faac-3.0.1"
 [package]
 name = "cabin-ports/faac"
 version = "3.0.1"
+description = "Encode audio in AAC format."
+repository = "https://github.com/FreewareAdvancedAudio/faac"
+keywords = ["audio", "aac", "encoding"]
 license = "LGPL-2.1-or-later"
 include = ["AUTHORS", "COPYING", "README.md", "common", "include/faac.h", "libfaac"]
 # Upstream builds C11 (meson.build:7) and compiles its consumer example as

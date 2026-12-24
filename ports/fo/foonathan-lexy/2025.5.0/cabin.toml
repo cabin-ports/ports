@@ -7,6 +7,9 @@ strip-prefix = "lexy-2025.05.0"
 [package]
 name = "cabin-ports/foonathan-lexy"
 version = "2025.5.0"
+description = "Combine parsers to define grammars in C++17 and later."
+repository = "https://github.com/foonathan/lexy"
+keywords = ["parsing", "grammar"]
 # include/lexy/_detail/integer_sequence.hpp:30 credits https://stackoverflow.com/a/32223343 for a make_index_sequence fallback; its copyright significance is uncertain.
 # Unicode-DFS-2016: include/lexy/_detail/unicode_database.hpp, generated from the Unicode Character Database 15.0.0 (2022).
 license = "BSL-1.0 AND Unicode-DFS-2016"

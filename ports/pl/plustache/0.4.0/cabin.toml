@@ -31,6 +31,9 @@ patches = ["patches/0001-version-header.patch"]
 [package]
 name = "cabin-ports/plustache"
 version = "0.4.0"
+description = "Render Mustache templates from C++."
+repository = "https://github.com/mrtazz/plustache"
+keywords = ["templates", "mustache"]
 license = "MIT"
 include = ["LICENSE", "include", "patches", "src/context.cpp", "src/template.cpp"]
 # Upstream specifies no standard. C++14 is Cabin's floor for MSVC.

@@ -7,6 +7,9 @@ strip-prefix = "sfl-library-2.2.0"
 [package]
 name = "cabin-ports/sfl"
 version = "2.2.0"
+description = "Use C++11 sequence containers such as double-ended vectors."
+repository = "https://github.com/slavenf/sfl-library"
+keywords = ["containers", "c++"]
 license = "Zlib"
 include = ["LICENSE.txt", "include"]
 

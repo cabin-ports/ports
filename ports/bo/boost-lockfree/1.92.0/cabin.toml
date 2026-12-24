@@ -7,6 +7,9 @@ strip-prefix = "lockfree-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-lockfree"
 version = "1.92.0"
+description = "Use lock-free data structures in concurrent C++ programs."
+repository = "https://github.com/boostorg/lockfree"
+keywords = ["concurrency", "containers"]
 license = "BSL-1.0"
 
 [dependencies]

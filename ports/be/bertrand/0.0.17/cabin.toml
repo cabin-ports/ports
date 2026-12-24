@@ -7,6 +7,9 @@ strip-prefix = "bertrand-0.0.17"
 [package]
 name = "cabin-ports/bertrand"
 version = "0.0.17"
+description = "Express design by contract checks in C++ headers."
+repository = "https://github.com/bernedom/bertrand"
+keywords = ["contracts", "c++"]
 license = "LGPL-3.0-or-later"
 include = [
   "CHANGELOG.md",

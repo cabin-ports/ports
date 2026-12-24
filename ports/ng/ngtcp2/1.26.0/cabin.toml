@@ -8,6 +8,9 @@ strip-prefix = "ngtcp2-1.26.0"
 [package]
 name = "cabin-ports/ngtcp2"
 version = "1.26.0"
+description = "Use the QUIC transport protocol in network applications."
+repository = "https://github.com/ngtcp2/ngtcp2"
+keywords = ["quic", "networking"]
 license = "MIT"
 include = ["AUTHORS", "COPYING", "lib"]
 

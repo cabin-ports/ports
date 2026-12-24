@@ -7,6 +7,9 @@ strip-prefix = "clove-unit-2.4.6"
 [package]
 name = "cabin-ports/clove-unit"
 version = "2.4.6"
+description = "Write C unit tests with a single header."
+repository = "https://github.com/fdefelici/clove-unit"
+keywords = ["testing", "c"]
 license = "MIT"
 include = ["LICENSE", "README.md", "clove-unit.h"]
 

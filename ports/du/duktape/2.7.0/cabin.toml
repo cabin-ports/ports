@@ -10,6 +10,9 @@ strip-prefix = "duktape-releases-2.7.0"
 [package]
 name = "cabin-ports/duktape"
 version = "2.7.0"
+description = "Embed an ECMAScript interpreter in applications."
+repository = "https://github.com/svaarala/duktape-releases"
+keywords = ["javascript", "ecmascript", "embedded"]
 # CC0-1.0: src/duktape.c:101223 credits the xoroshiro128+ and SplitMix64
 # generators of Vigna and Blackman (licenses/*.txt) for Math.random.
 license = "MIT AND CC0-1.0"

@@ -14,6 +14,9 @@ patches = ["patches/0001-add-the-generated-export-header.patch"]
 [package]
 name = "cabin-ports/cppfs"
 version = "1.3.0"
+description = "Work with files and file systems through a portable C++ interface."
+repository = "https://github.com/cginternals/cppfs"
+keywords = ["filesystem", "c++"]
 # LICENSE is the MIT text; source/cppfs/3rdparty/basen is MIT as well
 # (Copyright (C) 2012 Andrzej Zawadzki).
 license = "MIT"

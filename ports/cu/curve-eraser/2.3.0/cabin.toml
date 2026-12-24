@@ -7,6 +7,9 @@ strip-prefix = "eraser-2.3.0"
 [package]
 name = "cabin-ports/curve-eraser"
 version = "2.3.0"
+description = "Use type erasure to define interfaces in C++20."
+repository = "https://github.com/Curve/eraser"
+keywords = ["type-erasure", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

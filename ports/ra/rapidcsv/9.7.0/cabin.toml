@@ -8,6 +8,9 @@ strip-prefix = "rapidcsv-9.07"
 [package]
 name = "cabin-ports/rapidcsv"
 version = "9.7.0"
+description = "Parse CSV data in C++11 with a header-only library."
+repository = "https://github.com/d99kris/rapidcsv"
+keywords = ["csv", "c++"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "src"]
 

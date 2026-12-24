@@ -16,6 +16,9 @@ fill = { ANAX_32_BIT_ENTITY_IDS = false, ANAX_VIRTUAL_DTORS_IN_COMPONENT = "true
 [package]
 name = "cabin-ports/anax"
 version = "2.1.0"
+description = "Organize game objects and components with a C++ entity system."
+repository = "https://github.com/miguelmartin75/anax"
+keywords = ["games", "ecs", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

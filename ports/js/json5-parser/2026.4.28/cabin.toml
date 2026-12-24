@@ -9,6 +9,9 @@ name = "cabin-ports/json5-parser"
 # Upstream's tag is the date 20260428; its only X.Y.Z (wscript:27 vnum) is the
 # shared-library version 1.0.0 of the 2016 sources.
 version = "2026.4.28"
+description = "Read JSON5 values from strings and streams in C++."
+repository = "https://github.com/Caltech-IPAC/json5_parser"
+keywords = ["json5", "parsing"]
 license = "MIT AND BSD-3-Clause"
 include = ["LICENSE.txt", "json5_parser"]
 

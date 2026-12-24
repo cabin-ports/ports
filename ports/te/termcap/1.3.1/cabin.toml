@@ -50,6 +50,8 @@ patches = ["patches/0001-declare-write-and-the-prototypes-for-cxx.patch"]
 [package]
 name = "cabin-ports/termcap"
 version = "1.3.1"
+description = "Send terminal control sequences from C programs."
+keywords = ["terminal", "c"]
 # termcap.c, tparam.c and termcap.h offer the GPL 2 "or (at your option) any
 # later version"; COPYING is the GPL 2.
 license = "GPL-2.0-or-later"

@@ -13,6 +13,9 @@ to = "include/http_parser.h"
 [package]
 name = "cabin-ports/http-parser"
 version = "2.9.4"
+description = "Parse HTTP requests and responses in C."
+repository = "https://github.com/nodejs/http-parser"
+keywords = ["http", "parser"]
 license = "MIT"
 include = ["LICENSE-MIT", "http_parser.c", "http_parser.h", "include"]
 # http_parser.c is C99; C11 is the oldest standard Cabin can request from

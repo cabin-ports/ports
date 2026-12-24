@@ -42,6 +42,9 @@ patches = [
 [package]
 name = "cabin-ports/engitsdatalib"
 version = "1.0.1"
+description = "Work with geometric data and interpolation in C++."
+repository = "https://github.com/enGits/enGitsDataLib"
+keywords = ["geometry", "interpolation"]
 # edl/edl.h:186-187 credits cppreference's numeric_limits/epsilon example for
 # almostEqual; its copyright significance is uncertain.
 license = "MIT"

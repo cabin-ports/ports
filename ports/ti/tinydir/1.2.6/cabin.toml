@@ -7,6 +7,9 @@ strip-prefix = "tinydir-1.2.6"
 [package]
 name = "cabin-ports/tinydir"
 version = "1.2.6"
+description = "Read directories and file information across platforms from C."
+repository = "https://github.com/cxong/tinydir"
+keywords = ["filesystem", "c"]
 license = "BSD-2-Clause"
 include = ["COPYING", "README.md", "tinydir.h"]
 

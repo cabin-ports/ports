@@ -7,6 +7,9 @@ strip-prefix = "text-0.0.7"
 [package]
 name = "cabin-ports/flashlight-text"
 version = "0.0.7"
+description = "Tokenize text and decode sequences with beam search."
+repository = "https://github.com/flashlight/text"
+keywords = ["text", "tokenization"]
 license = "MIT"
 include = [
   "LICENSE",

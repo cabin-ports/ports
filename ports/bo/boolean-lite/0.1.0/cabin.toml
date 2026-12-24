@@ -7,6 +7,9 @@ strip-prefix = "boolean-lite-0.1.0"
 [package]
 name = "cabin-ports/boolean-lite"
 version = "0.1.0"
+description = "Represent boolean values with a distinct strong type in C++."
+repository = "https://github.com/nonstd-lite/boolean-lite"
+keywords = ["boolean", "types"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

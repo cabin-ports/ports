@@ -7,6 +7,9 @@ strip-prefix = "spy-3.0.0"
 [package]
 name = "cabin-ports/spy"
 version = "3.0.0"
+description = "Detect operating systems, compilers and architectures from C++."
+repository = "https://github.com/jfalcou/spy"
+keywords = ["compiler", "platform", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE.md", "README.md", "include"]
 

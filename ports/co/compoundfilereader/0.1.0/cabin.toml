@@ -7,6 +7,9 @@ strip-prefix = "compoundfilereader-0.1.0"
 [package]
 name = "cabin-ports/compoundfilereader"
 version = "0.1.0"
+description = "Read structured storage compound files from C++ using a single header."
+repository = "https://github.com/microsoft/compoundfilereader"
+keywords = ["files", "storage"]
 license = "MIT"
 include = ["LICENSE", "src/include"]
 

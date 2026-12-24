@@ -8,6 +8,8 @@ format = "zip"
 [package]
 name = "cabin-ports/half"
 version = "2.2.1"
+description = "Use a half-precision floating-point type from C++ headers."
+keywords = ["numbers", "floating-point"]
 license = "MIT"
 include = ["LICENSE.txt", "include"]
 

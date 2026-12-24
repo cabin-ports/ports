@@ -9,6 +9,9 @@ strip-prefix = "tscns-de26b452bae664d91bdcf04f9c5eeca2d05ec0ad"
 [package]
 name = "cabin-ports/tscns"
 version = "2025.2.12"
+description = "Read timestamps in nanoseconds using the processor’s time stamp counter."
+repository = "https://github.com/MengRao/tscns"
+keywords = ["timing"]
 license = "MIT"
 include = ["LICENSE", "tscns.h"]
 

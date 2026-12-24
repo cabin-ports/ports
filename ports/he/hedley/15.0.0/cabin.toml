@@ -8,6 +8,10 @@ strip-prefix = "hedley-15"
 [package]
 name = "cabin-ports/hedley"
 version = "15.0.0"
+description = "Handle compiler and platform differences through shared C and C++ macros."
+repository = "https://github.com/nemequ/hedley"
+documentation = "https://nemequ.github.io/hedley/"
+keywords = ["portability", "macros"]
 license = "CC0-1.0"
 include = ["COPYING", "hedley.h"]
 

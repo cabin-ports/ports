@@ -8,6 +8,9 @@ strip-prefix = "alac-c38887c5c5e64a4b31108733bd79ca9b2496d987"
 name = "cabin-ports/alac"
 # Upstream has no releases or tags; the version is YYYY.M.D of the pinned commit (2016-05-11).
 version = "2016.5.11"
+description = "Encode and decode audio in the Apple Lossless format."
+repository = "https://github.com/macosforge/alac"
+keywords = ["audio", "alac"]
 license = "Apache-2.0"
 include = ["LICENSE", "codec"]
 

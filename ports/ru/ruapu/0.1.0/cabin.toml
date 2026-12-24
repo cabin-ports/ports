@@ -33,6 +33,9 @@ patches =["patches/0001-use-__asm__-for-strict-c-standards.patch"]
 [package]
 name = "cabin-ports/ruapu"
 version = "0.1.0"
+description = "Detect instruction set features supported by the CPU."
+repository = "https://github.com/nihui/ruapu"
+keywords = ["cpu"]
 license = "MIT"
 include = ["LICENSE", "patches", "ruapu.h"]
 

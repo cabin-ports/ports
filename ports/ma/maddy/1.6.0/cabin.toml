@@ -7,6 +7,9 @@ strip-prefix = "maddy-1.6.0"
 [package]
 name = "cabin-ports/maddy"
 version = "1.6.0"
+description = "Convert Markdown to HTML in C++ with a header-only parser."
+repository = "https://github.com/progsource/maddy"
+keywords = ["markdown", "html"]
 license = "MIT"
 # LICENSE names AUTHORS for the contributors.
 include = ["AUTHORS", "LICENSE", "include"]

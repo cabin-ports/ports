@@ -9,6 +9,9 @@ strip-prefix = "asyncplusplus-1.2"
 [package]
 name = "cabin-ports/asyncplusplus"
 version = "1.2.0"
+description = "Coordinate concurrent tasks in C++11 with Async++."
+repository = "https://github.com/Amanieu/asyncplusplus"
+keywords = ["async", "concurrency"]
 license = "MIT"
 # Not ported: examples/ and the CMake package files.
 include = ["LICENSE", "include", "src"]

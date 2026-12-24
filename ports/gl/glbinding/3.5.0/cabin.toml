@@ -61,6 +61,9 @@ META_NAME_VERSION = "glbinding v3.5.0 (0)"
 [package]
 name = "cabin-ports/glbinding"
 version = "3.5.0"
+description = "Call the OpenGL API from C++."
+repository = "https://github.com/cginternals/glbinding"
+keywords = ["opengl", "graphics"]
 license = "MIT"
 include = ["AUTHORS", "LICENSE", "patches", "source/glbinding", "source/glbinding-aux"]
 # Upstream builds C++11 (cmake/CompileOptions.cmake:22; README.md:168);

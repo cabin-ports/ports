@@ -15,6 +15,9 @@ patches = ["patches/0001-detect-libcxx-floating-from-chars.patch"]
 [package]
 name = "cabin-ports/vincentlaucsb-csv-parser"
 version = "5.8.0"
+description = "Parse CSV data with C++ iterators."
+repository = "https://github.com/vincentlaucsb/csv-parser"
+keywords = ["csv", "c++"]
 license = "MIT AND BSL-1.0"
 include = ["LICENSE", "README.md", "include", "patches"]
 

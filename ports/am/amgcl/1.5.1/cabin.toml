@@ -7,6 +7,9 @@ strip-prefix = "amgcl-1.5.1"
 [package]
 name = "cabin-ports/amgcl"
 version = "1.5.1"
+description = "Solve sparse linear systems in C++ using algebraic multigrid methods."
+repository = "https://github.com/ddemidov/amgcl"
+keywords = ["multigrid", "linear-algebra", "c++"]
 # MIT, plus third-party code kept under its own notice in
 # amgcl/reorder/cuthill_mckee.hpp and amgcl/solver/skyline_lu.hpp (Kratos,
 # BSD-4-Clause), amgcl/solver/bicgstabl.hpp (PETSc, BSD-2-Clause) and

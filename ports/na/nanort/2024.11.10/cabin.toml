@@ -9,6 +9,9 @@ strip-prefix = "nanort-cdf474ae9176b87a9334c858bb06c9e028ed0e0d"
 [package]
 name = "cabin-ports/nanort"
 version = "2024.11.10"
+description = "Trace rays using a single C++ header."
+repository = "https://github.com/lighttransport/nanort"
+keywords = ["ray-tracing", "graphics"]
 # MIT: nanort's LICENSE.  BSD-3-Clause: the copy of Chromium's
 # stack_container.h in nanort.h.
 license = "MIT AND BSD-3-Clause"

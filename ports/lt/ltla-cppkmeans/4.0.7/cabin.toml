@@ -10,6 +10,9 @@ strip-prefix = "kmeans-4.0.7"
 [package]
 name = "cabin-ports/ltla-cppkmeans"
 version = "4.0.7"
+description = "Cluster data with k-means using C++ headers."
+repository = "https://github.com/libscran/kmeans"
+keywords = ["clustering", "k-means"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

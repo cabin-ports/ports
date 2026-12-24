@@ -11,6 +11,9 @@ patches = ["patches/0001-add-mygui-config.patch"]
 [package]
 name = "cabin-ports/mygui"
 version = "3.5.5"
+description = "Build graphical interfaces for games and 3D applications."
+repository = "https://github.com/MyGUI/mygui"
+keywords = ["gui", "games"]
 license = "MIT"
 include = [
   "AUTHORS",

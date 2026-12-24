@@ -17,6 +17,9 @@ to = "include/twolame.h"
 [package]
 name = "cabin-ports/libtwolame"
 version = "0.4.0"
+description = "Encode audio in MPEG Audio Layer II format."
+repository = "https://github.com/njh/twolame"
+keywords = ["audio", "mp2"]
 # libtwolame/fft.c:32-42 (Copyright 1988, 1993 Ron Mayer) says the FHT code may
 # be under patent claims and the restrictions of other parties; unresolved.
 license = "LGPL-2.1-or-later"

@@ -7,6 +7,9 @@ strip-prefix = "odpi-26.1.0"
 [package]
 name = "cabin-ports/odpi"
 version = "26.1.0"
+description = "Connect C applications to Oracle Database."
+repository = "https://github.com/oracle/odpi"
+keywords = ["oracle", "database"]
 # LICENSE.txt also offers any later version of the UPL.
 license = "UPL-1.0+ OR Apache-2.0"
 include = ["LICENSE.txt", "NOTICE.txt", "embed/dpi.c", "include", "src"]

@@ -7,6 +7,9 @@ strip-prefix = "dtc-1.8.1"
 [package]
 name = "cabin-ports/dtc"
 version = "1.8.1"
+description = "Work with flattened device trees using libfdt."
+repository = "https://github.com/dgibson/dtc"
+keywords = ["device-tree", "c"]
 license = "GPL-2.0-or-later OR BSD-2-Clause"
 # README.license: libfdt (libfdt/) is GPL/BSD dual-licensed, while dtc's own
 # sources are GPL only and are left out.

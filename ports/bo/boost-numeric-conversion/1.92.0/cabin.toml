@@ -7,6 +7,9 @@ strip-prefix = "numeric_conversion-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-numeric-conversion"
 version = "1.92.0"
+description = "Control numeric type conversions with configurable policies."
+repository = "https://github.com/boostorg/numeric_conversion"
+keywords = ["conversion", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

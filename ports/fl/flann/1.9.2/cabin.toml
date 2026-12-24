@@ -14,6 +14,9 @@ strip-prefix = "flann-1.9.2"
 [package]
 name = "cabin-ports/flann"
 version = "1.9.2"
+description = "Find approximate nearest neighbors in multidimensional data."
+repository = "https://github.com/flann-lib/flann"
+keywords = ["search", "nearest-neighbor"]
 # COPYING (BSD-3-Clause) covers algorithms/center_chooser.h and
 # util/serialization.h, which have no header; every other source file but
 # util/any.h has a BSD-2-Clause header.  any.h is BSL-1.0.

@@ -7,6 +7,9 @@ strip-prefix = "range-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-range"
 version = "1.92.0"
+description = "Apply generic algorithms to ranges of elements."
+repository = "https://github.com/boostorg/range"
+keywords = ["algorithms", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

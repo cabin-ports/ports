@@ -18,6 +18,9 @@ strip-prefix = "simdutf-9.3.3"
 [package]
 name = "cabin-ports/simdutf"
 version = "9.3.3"
+description = "Validate and convert Unicode text in UTF-8, UTF-16 and UTF-32."
+repository = "https://github.com/simdutf/simdutf"
+keywords = ["unicode", "utf-8", "simd"]
 license = "(Apache-2.0 OR MIT) AND BSD-3-Clause"
 include = [
   "LICENSE-APACHE",

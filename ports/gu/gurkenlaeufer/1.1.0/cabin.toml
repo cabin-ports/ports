@@ -7,6 +7,9 @@ strip-prefix = "gurkenlaeufer-1.1.0"
 [package]
 name = "cabin-ports/gurkenlaeufer"
 version = "1.1.0"
+description = "Run behavior tests in the style of Cucumber."
+repository = "https://github.com/paulelsner/gurkenlaeufer"
+keywords = ["testing", "bdd"]
 include = ["LICENSE", "include"]
 interface-cxx-standard = "c++11"
 # ParserCommon.h:11 credits Stack Overflow answer 236803 for split and

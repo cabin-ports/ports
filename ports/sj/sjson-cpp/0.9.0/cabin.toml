@@ -7,6 +7,9 @@ strip-prefix = "sjson-cpp-0.9.0"
 [package]
 name = "cabin-ports/sjson-cpp"
 version = "0.9.0"
+description = "Read and write Simplified JSON in C++."
+repository = "https://github.com/nfrechette/sjson-cpp"
+keywords = ["sjson", "c++"]
 license = "MIT"
 include = ["LICENSE", "includes"]
 

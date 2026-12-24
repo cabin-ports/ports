@@ -7,6 +7,9 @@ strip-prefix = "utf_range-2.2.7"
 [package]
 name = "cabin-ports/daw-utf-range"
 version = "2.2.7"
+description = "Traverse UTF-8 text with C++ iterators and ranges."
+repository = "https://github.com/beached/utf_range"
+keywords = ["utf-8", "ranges"]
 license = "BSL-1.0"
 include = ["LICENSE.md", "include"]
 

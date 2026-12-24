@@ -7,6 +7,9 @@ strip-prefix = "luafilesystem-1_9_0"
 [package]
 name = "cabin-ports/luafilesystem"
 version = "1.9.0"
+description = "Access files and directories from Lua."
+repository = "https://github.com/lunarmodules/luafilesystem"
+keywords = ["lua", "filesystem"]
 license = "MIT"
 include = ["LICENSE", "README.md", "docs/license.html", "src"]
 

@@ -17,6 +17,9 @@ to = "include/datetime/timespan.h"
 [package]
 name = "cabin-ports/cpp-datetime-library"
 version = "1.0.2"
+description = "Represent dates and times in C++."
+repository = "https://github.com/jeremydumais/CPP-DateTime-library"
+keywords = ["time", "dates", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src", "include"]
 

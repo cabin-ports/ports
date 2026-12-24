@@ -8,6 +8,9 @@ strip-prefix = "CppBenchmark-1.0.6.0"
 [package]
 name = "cabin-ports/cppbenchmark"
 version = "1.0.6"
+description = "Measure and compare the performance of C++ code."
+repository = "https://github.com/chronoxor/CppBenchmark"
+keywords = ["benchmark", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "source"]
 

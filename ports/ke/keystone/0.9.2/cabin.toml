@@ -73,6 +73,9 @@ fill = { HAVE_INTTYPES_H = false, HAVE_STDINT_H = false, HAVE_UINT64_T = false, 
 [package]
 name = "cabin-ports/keystone"
 version = "0.9.2"
+description = "Assemble instructions for multiple processor architectures."
+repository = "https://github.com/keystone-engine/keystone"
+keywords = ["assembly"]
 # LicenseRef-ARM-Software-Grant: llvm/lib/Target/ARM/LICENSE.TXT, ARM's grant
 # for its contributions to the ARM target.  LicenseRef-Hackers-Delight: the
 # Hacker's Delight website's terms for the book's magic-number routines, which

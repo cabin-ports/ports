@@ -7,6 +7,9 @@ strip-prefix = "nowide-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-nowide"
 version = "1.92.0"
+description = "Use UTF-8 with standard library functions on Windows."
+repository = "https://github.com/boostorg/nowide"
+keywords = ["unicode", "windows", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

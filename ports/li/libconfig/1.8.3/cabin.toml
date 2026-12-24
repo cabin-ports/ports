@@ -21,6 +21,9 @@ to = "include/libconfig.hh"
 [package]
 name = "cabin-ports/libconfig"
 version = "1.8.3"
+description = "Work with configuration files in C."
+repository = "https://github.com/hyperrealm/libconfig"
+keywords = ["configuration", "c"]
 # LGPL-2.1-or-later: LICENSE and the headers of every other source.  The
 # Bison-generated lib/grammar.c and lib/grammar.h carry the GPL-3.0-or-later
 # with the Bison exception.

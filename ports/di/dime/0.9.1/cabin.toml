@@ -7,6 +7,9 @@ strip-prefix = "dime"
 [package]
 name = "cabin-ports/dime"
 version = "0.9.1"
+description = "Work with drawing data stored in DXF files."
+repository = "https://github.com/coin3d/dime"
+keywords = ["dxf", "cad"]
 # src/entities/Entity.cpp:483-484 credits Autodesk's DXF Parser R10 for
 # dimeEntity::arbitraryAxis; its copyright significance is uncertain.
 license = "BSD-3-Clause"

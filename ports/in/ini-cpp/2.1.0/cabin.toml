@@ -7,6 +7,9 @@ strip-prefix = "ini-cpp-2.1.0"
 [package]
 name = "cabin-ports/ini-cpp"
 version = "2.1.0"
+description = "Parse INI configuration files with C++17 headers."
+repository = "https://github.com/SSARCandy/ini-cpp"
+keywords = ["ini", "configuration"]
 license = "BSD-3-Clause"
 include = ["LICENSE.txt", "ini"]
 

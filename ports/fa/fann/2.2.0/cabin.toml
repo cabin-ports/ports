@@ -14,6 +14,9 @@ to = "src/config.h"
 [package]
 name = "cabin-ports/fann"
 version = "2.2.0"
+description = "Create multilayer neural networks with dense or sparse connections in C."
+repository = "https://github.com/libfann/fann"
+keywords = ["neural-networks", "c"]
 license = "LGPL-2.1-or-later"
 include = [
   "COPYING.txt",

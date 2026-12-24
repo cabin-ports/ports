@@ -40,6 +40,9 @@ patches = ["patches/0001-include-exception.patch"]
 [package]
 name = "cabin-ports/ltla-subpar"
 version = "0.5.0"
+description = "Divide a range of tasks among parallel workers through a C++ interface."
+repository = "https://github.com/LTLA/subpar"
+keywords = ["parallel"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

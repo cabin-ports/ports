@@ -7,6 +7,9 @@ strip-prefix = "asio-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-asio"
 version = "1.92.0"
+description = "Handle sockets, timers and other asynchronous I/O in C++."
+repository = "https://github.com/boostorg/asio"
+keywords = ["networking", "async", "boost"]
 # The getaddrinfo emulation held on 2026-11-12 (socket_ops.ipp) compiles only
 # without BOOST_ASIO_HAS_GETADDRINFO, which config.hpp sets on every supported
 # target.  A consumer compiles it by defining BOOST_ASIO_DISABLE_GETADDRINFO, or

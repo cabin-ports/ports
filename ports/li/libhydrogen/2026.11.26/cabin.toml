@@ -9,6 +9,9 @@ name = "cabin-ports/libhydrogen"
 # Upstream has no tags or releases and states 1.0 in every commit since 2022 (hydrogen.h
 # HYDRO_VERSION_MAJOR/MINOR), so the version is the date of master commit 05d569efd9.
 version = "2026.11.26"
+description = "Use high-level cryptographic operations through the Hydrogen library."
+repository = "https://github.com/jedisct1/libhydrogen"
+keywords = ["cryptography"]
 # MIT: impl/x25519.h (Cryptography Research); everything else is ISC (LICENSE).
 license = "ISC AND MIT"
 include = ["LICENSE", "README.md", "hydrogen.c", "hydrogen.h", "impl"]

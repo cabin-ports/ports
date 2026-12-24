@@ -7,6 +7,9 @@ strip-prefix = "openmethod-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-openmethod"
 version = "1.92.0"
+description = "Define virtual functions outside class declarations."
+repository = "https://github.com/boostorg/openmethod"
+keywords = ["polymorphism", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: its Asciidoctor
 # stylesheets (zajo-*.css) are labelled MIT but ship no licence text.

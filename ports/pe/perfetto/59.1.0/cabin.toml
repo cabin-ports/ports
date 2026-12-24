@@ -7,6 +7,9 @@ format = "zip"
 name = "cabin-ports/perfetto"
 # The C++ SDK release v59.1 with a zero patch component.
 version = "59.1.0"
+description = "Collect application traces with the Perfetto SDK."
+repository = "https://github.com/google/perfetto"
+keywords = ["tracing", "performance"]
 # BSD-2-Clause covers the OpenBSD tree code in perfetto.cc (src/base/intrusive_tree.cc).
 # Additional terms for the thread annotations copied from Chromium in perfetto.h remain unresolved.
 license = "Apache-2.0 AND BSD-2-Clause"

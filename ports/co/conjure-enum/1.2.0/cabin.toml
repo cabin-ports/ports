@@ -7,6 +7,9 @@ strip-prefix = "conjure_enum-1.2.0"
 [package]
 name = "cabin-ports/conjure-enum"
 version = "1.2.0"
+description = "Inspect enum values and type names in C++20."
+repository = "https://github.com/fix8mt/conjure_enum"
+keywords = ["reflection", "enums"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

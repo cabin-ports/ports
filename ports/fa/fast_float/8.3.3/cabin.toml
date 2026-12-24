@@ -7,6 +7,9 @@ strip-prefix = "fast_float-8.3.3"
 [package]
 name = "cabin-ports/fast_float"
 version = "8.3.3"
+description = "Convert decimal strings to correctly rounded floating-point values in C++."
+repository = "https://github.com/fastfloat/fast_float"
+keywords = ["parsing", "floating-point"]
 license = "Apache-2.0 OR MIT OR BSL-1.0"
 include = ["AUTHORS", "CONTRIBUTORS", "LICENSE-APACHE", "LICENSE-BOOST", "LICENSE-MIT", "README.md", "include"]
 

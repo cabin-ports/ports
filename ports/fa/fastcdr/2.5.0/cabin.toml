@@ -34,6 +34,9 @@ to = "include/fastcdr/config.h"
 [package]
 name = "cabin-ports/fastcdr"
 version = "2.5.0"
+description = "Serialize C++ data using the Common Data Representation format."
+repository = "https://github.com/eProsima/Fast-CDR"
+keywords = ["serialization", "cdr"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "patches", "src/cpp"]
 

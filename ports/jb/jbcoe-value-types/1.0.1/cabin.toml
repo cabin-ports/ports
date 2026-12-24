@@ -9,6 +9,9 @@ strip-prefix = "value_types-1.0.1"
 name = "cabin-ports/jbcoe-value-types"
 # Release v1.0.1; CMakeLists.txt:9 keeps the placeholder 0.0.1.
 version = "1.0.1"
+description = "Give indirect and polymorphic members value semantics in C++."
+repository = "https://github.com/jbcoe/value_types"
+keywords = ["polymorphism", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "indirect.h", "polymorphic.h"]
 

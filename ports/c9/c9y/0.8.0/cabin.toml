@@ -34,6 +34,9 @@ patches = ["patches/0001-specialize-coroutine-traits-in-namespace-std.patch"]
 [package]
 name = "cabin-ports/c9y"
 version = "0.8.0"
+description = "Write concurrent C++ programs using reusable algorithms and execution strategies."
+repository = "https://github.com/rioki/c9y"
+keywords = ["concurrency"]
 license = "MIT"
 include = ["LICENSE.txt", "c9y", "patches"]
 

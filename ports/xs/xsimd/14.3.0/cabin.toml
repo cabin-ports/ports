@@ -7,6 +7,9 @@ strip-prefix = "xsimd-14.3.0"
 [package]
 name = "cabin-ports/xsimd"
 version = "14.3.0"
+description = "Access SIMD intrinsics through C++ wrappers."
+repository = "https://github.com/xtensor-stack/xsimd"
+keywords = ["simd", "c++"]
 license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND MIT AND SunPro"
 # include/xsimd is what upstream's CMake installs; LICENSE is xsimd's
 # BSD-3-Clause license.  The other terms cover code in include/xsimd from

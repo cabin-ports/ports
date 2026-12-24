@@ -7,6 +7,9 @@ strip-prefix = "continuable-4.2.2"
 [package]
 name = "cabin-ports/continuable"
 version = "4.2.2"
+description = "Chain asynchronous C++ operations with promises and continuations."
+repository = "https://github.com/Naios/continuable"
+keywords = ["async", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "Readme.md", "include"]
 

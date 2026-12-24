@@ -7,6 +7,9 @@ strip-prefix = "fkYAML-0.5.0"
 [package]
 name = "cabin-ports/fkyaml"
 version = "0.5.0"
+description = "Read, build and serialize YAML documents in C++."
+repository = "https://github.com/fktn-k/fkYAML"
+keywords = ["yaml", "serialization"]
 # include/fkYAML/node.hpp:2108 credits boost::hash_combine for its hash_combine
 # function; its copyright significance is uncertain.
 license = "MIT"

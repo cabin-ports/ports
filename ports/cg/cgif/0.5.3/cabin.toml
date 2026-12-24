@@ -7,6 +7,9 @@ strip-prefix = "cgif-0.5.3"
 [package]
 name = "cabin-ports/cgif"
 version = "0.5.3"
+description = "Encode still images and animations in GIF format from C."
+repository = "https://github.com/dloebl/cgif"
+keywords = ["gif", "images"]
 license = "MIT"
 include = ["LICENSE", "inc", "src"]
 # Upstream builds C99 (meson.build:7); C11 is the oldest standard Cabin can

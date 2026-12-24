@@ -9,6 +9,9 @@ strip-prefix = "semver-1.0.1"
 [package]
 name = "cabin-ports/neargye-semver"
 version = "1.0.1"
+description = "Parse and compare semantic versions with C++17 headers."
+repository = "https://github.com/Neargye/semver"
+keywords = ["semver", "versioning"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

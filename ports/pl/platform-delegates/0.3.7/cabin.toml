@@ -12,6 +12,9 @@ patches = ["patches/0001-include-algorithm.patch"]
 [package]
 name = "cabin-ports/platform-delegates"
 version = "0.3.7"
+description = "Use delegates and multicast callbacks in C++ with LinksPlatform."
+repository = "https://github.com/linksplatform/Delegates"
+keywords = ["callbacks", "c++"]
 # The nuspec and ConanCenter say MIT; LICENSE, the only licence text, decides.
 # cpp/Platform.Delegates/Platform.Delegates.Delegate.h:3 and
 # MulticastDelegate.h:3 credit Stack Overflow answers 23974539 and 35920804;

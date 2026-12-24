@@ -7,6 +7,9 @@ strip-prefix = "cpp-pinyin-2.0.0"
 [package]
 name = "cabin-ports/cpp-pinyin2"
 version = "2.0.0"
+description = "Convert Chinese characters to Mandarin Pinyin or Cantonese Jyutping."
+repository = "https://github.com/wolfgitpr/cpp-pinyin"
+keywords = ["chinese", "transliteration"]
 # Upstream's 2.x line is named cpp-pinyin2 (CMake project, pkg-config file, and
 # the <cpp-pinyin2/...> include prefix).
 # src/toneUtil/ManTone.cpp:262 credits pypinyin (MIT) for the tables it ports.

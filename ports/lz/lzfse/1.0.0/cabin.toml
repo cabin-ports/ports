@@ -14,6 +14,9 @@ to = "include/lzfse.h"
 [package]
 name = "cabin-ports/lzfse"
 version = "1.0.0"
+description = "Compress data with the reference C implementation of LZFSE."
+repository = "https://github.com/lzfse/lzfse"
+keywords = ["compression", "lzfse"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include", "src"]
 

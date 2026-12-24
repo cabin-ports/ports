@@ -40,6 +40,9 @@ patches = [
 name = "cabin-ports/pipes"
 # The tag is v1.0.0; CMakeLists.txt:3 still says 0.0.1.
 version = "1.0.0"
+description = "Combine C++ transformations and filters into data processing pipelines."
+repository = "https://github.com/joboccara/pipes"
+keywords = ["pipelines", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

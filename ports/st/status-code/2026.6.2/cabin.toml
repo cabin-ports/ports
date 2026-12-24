@@ -11,6 +11,9 @@ strip-prefix = "status-code-0487928a24321dd78af740a0fbf5ca509f216889"
 [package]
 name = "cabin-ports/status-code"
 version = "2026.6.2"
+description = "Represent operation results with the proposed C++ status_code interface."
+repository = "https://github.com/ned14/status-code"
+keywords = ["errors", "c++"]
 license = "Apache-2.0 OR BSL-1.0"
 # status_code.hpp:171 credits its void_t detection helpers to WG21 paper
 # N4436; they share only a standard idiom, and no term is declared.

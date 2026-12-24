@@ -24,6 +24,9 @@ patches = [
 [package]
 name = "cabin-ports/rxcpp"
 version = "4.1.1"
+description = "Process sequences of values over time with Reactive Extensions for C++."
+repository = "https://github.com/ReactiveX/RxCpp"
+keywords = ["reactive", "c++"]
 license = "Apache-2.0"
 # Credited code with no term declared: Rx/v2/src/rxcpp/rx-util.hpp:77-85
 # copies range-v3's as_const (Eric Niebler, BSL-1.0), two one-line templates,

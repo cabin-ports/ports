@@ -14,6 +14,9 @@ to = "include/cnpy.h"
 [package]
 name = "cabin-ports/cnpy"
 version = "2018.6.1"
+description = "Read and write NumPy arrays in NPY and NPZ files from C++."
+repository = "https://github.com/rogersce/cnpy"
+keywords = ["numpy", "arrays"]
 license = "MIT"
 include = ["LICENSE", "cnpy.cpp", "include"]
 

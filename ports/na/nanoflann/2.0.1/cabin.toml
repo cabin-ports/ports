@@ -7,6 +7,9 @@ strip-prefix = "nanoflann-2.0.1"
 [package]
 name = "cabin-ports/nanoflann"
 version = "2.0.1"
+description = "Build k-d trees to search for nearest neighbors in point clouds."
+repository = "https://github.com/jlblancoc/nanoflann"
+keywords = ["search", "geometry"]
 license = "BSD-2-Clause"
 include = ["COPYING", "include"]
 

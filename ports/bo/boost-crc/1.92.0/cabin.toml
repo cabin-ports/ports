@@ -7,6 +7,9 @@ strip-prefix = "crc-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-crc"
 version = "1.92.0"
+description = "Compute cyclic redundancy checks using Boost's C++ implementations."
+repository = "https://github.com/boostorg/crc"
+keywords = ["crc", "checksums"]
 license = "BSL-1.0"
 # `include` lists the tree without doc/, the documentation nothing here
 # builds: crc.qbk quotes Ross Williams's CRC guide, whose terms allow only

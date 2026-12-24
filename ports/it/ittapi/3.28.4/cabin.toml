@@ -7,6 +7,9 @@ strip-prefix = "ittapi-3.28.4"
 [package]
 name = "cabin-ports/ittapi"
 version = "3.28.4"
+description = "Instrument applications and trace code generated at runtime with Intel ITT and JIT APIs."
+repository = "https://github.com/intel/ittapi"
+keywords = ["tracing", "profiling"]
 license = "BSD-3-Clause OR GPL-2.0-only"
 include = ["LICENSES", "README.md", "include", "src/ittnotify", "cpp/include"]
 

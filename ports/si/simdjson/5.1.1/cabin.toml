@@ -32,6 +32,9 @@ strip-prefix = "simdjson-5.1.1"
 [package]
 name = "cabin-ports/simdjson"
 version = "5.1.1"
+description = "Parse JSON with SIMD instructions."
+repository = "https://github.com/simdjson/simdjson"
+keywords = ["json", "simd"]
 license = "(Apache-2.0 OR MIT) AND BSL-1.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR MIT OR BSL-1.0)"
 # simdjson is Apache-2.0 or MIT, at the user's option.  fast_float
 # (include/simdjson/internal/fast_float.h) and the PyTorch-derived CPU

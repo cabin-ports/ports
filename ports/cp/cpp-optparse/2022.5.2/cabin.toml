@@ -9,6 +9,9 @@ strip-prefix = "cpp-optparse-2265d647232249a53a03b411099863ceca35f0d3"
 [package]
 name = "cabin-ports/cpp-optparse"
 version = "2022.5.2"
+description = "Parse C++ command-line options through an API modeled on Python optparse."
+repository = "https://github.com/weisslj/cpp-optparse"
+keywords = ["cli", "options"]
 license = "MIT"
 include = ["LICENSE", "OptionParser.cpp", "OptionParser.h"]
 

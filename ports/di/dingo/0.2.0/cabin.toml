@@ -7,6 +7,9 @@ strip-prefix = "dingo-0.2.0"
 [package]
 name = "cabin-ports/dingo"
 version = "0.2.0"
+description = "Build C++ object graphs using a dependency injection container."
+repository = "https://github.com/romanpauk/dingo"
+keywords = ["dependency-injection", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

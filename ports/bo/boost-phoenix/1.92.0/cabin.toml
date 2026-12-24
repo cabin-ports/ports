@@ -7,6 +7,9 @@ strip-prefix = "phoenix-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-phoenix"
 version = "1.92.0"
+description = "Build anonymous function objects using Boost.Phoenix expressions."
+repository = "https://github.com/boostorg/phoenix"
+keywords = ["expressions", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

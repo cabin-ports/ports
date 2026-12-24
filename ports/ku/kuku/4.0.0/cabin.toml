@@ -18,6 +18,9 @@ to = "src/kuku/internal/blake2-impl.h"
 [package]
 name = "cabin-ports/kuku"
 version = "4.0.0"
+description = "Use cuckoo hashing in C++ applications."
+repository = "https://github.com/microsoft/Kuku"
+keywords = ["hashing"]
 # MIT: LICENSE and the src/ headers.  third_party/blake2 is BLAKE2's reference
 # code, offered under CC0, the OpenSSL license or Apache-2.0 at the user's
 # option (its file headers); NOTICE records Microsoft's election of CC0.

@@ -9,6 +9,9 @@ strip-prefix = "minimp3-ea99364f61c14656440e8d77e9c233ccf3124633"
 [package]
 name = "cabin-ports/minimp3"
 version = "2026.7.27"
+description = "Decode MP3 audio using a single header."
+repository = "https://github.com/lieff/minimp3"
+keywords = ["mp3", "audio"]
 license = "CC0-1.0"
 # The two headers vcpkg and conan-center-index install.  The test vectors,
 # player, fuzzing corpus and Huffman-table tools are left out.

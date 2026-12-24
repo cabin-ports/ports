@@ -8,6 +8,9 @@ strip-prefix = "openddl-parser-0.5.2"
 name = "cabin-ports/openddl-parser"
 # At tag v0.5.2, CMake and OpenDDLParser::getVersion() still report 0.4.0.
 version = "0.5.2"
+description = "Parse files written in the Open Data Description Language."
+repository = "https://github.com/kimkulling/openddl-parser"
+keywords = ["openddl", "parsing"]
 license = "MIT"
 # Upstream installs TPoolAllocator.h but leaves CPPCORE_NONE_COPYING
 # undefined, so that header fails to compile on its own.

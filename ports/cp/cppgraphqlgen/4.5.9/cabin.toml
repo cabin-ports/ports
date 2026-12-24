@@ -15,6 +15,9 @@ to = "src/Validation.h"
 [package]
 name = "cabin-ports/cppgraphqlgen"
 version = "4.5.9"
+description = "Use GraphQL services from C++ applications."
+repository = "https://github.com/microsoft/cppgraphqlgen"
+keywords = ["graphql", "c++"]
 license = "MIT"
 include = ["LICENSE", "include/graphqlservice", "src"]
 # Upstream requires C++20 (src/CMakeLists.txt:75, README.md:77).

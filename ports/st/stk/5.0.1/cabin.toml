@@ -10,6 +10,9 @@ patches = ["patches/0001-add-stk-include-forwarders.patch"]
 [package]
 name = "cabin-ports/stk"
 version = "5.0.1"
+description = "Synthesize audio with the Synthesis ToolKit in C++."
+repository = "https://github.com/thestk/stk"
+keywords = ["audio", "synthesis", "c++"]
 # LICENSE: the MIT text with one added, non-binding request that modifications
 # be sent to the original developer.
 license = "LicenseRef-STK"

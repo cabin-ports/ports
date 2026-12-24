@@ -7,6 +7,9 @@ strip-prefix = "statechart-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-statechart"
 version = "1.92.0"
+description = "Model complex finite state machines with Boost.Statechart."
+repository = "https://github.com/boostorg/statechart"
+keywords = ["state-machine", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

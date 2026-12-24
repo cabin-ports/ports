@@ -7,6 +7,9 @@ strip-prefix = "bitsery-5.2.5"
 [package]
 name = "cabin-ports/bitsery"
 version = "5.2.5"
+description = "Serialize C++ objects to a binary format using headers alone."
+repository = "https://github.com/fraillt/bitsery"
+keywords = ["binary", "serialization", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

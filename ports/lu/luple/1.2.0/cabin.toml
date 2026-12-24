@@ -8,6 +8,9 @@ strip-prefix = "luple-1.2"
 name = "cabin-ports/luple"
 # Upstream's tag is 1.2; Cabin versions need three components.
 version = "1.2.0"
+description = "Store values in a nonrecursive tuple type for C++14."
+repository = "https://github.com/alexpolt/luple"
+keywords = ["tuples", "c++"]
 # Upstream ships no license file.  README.md:83-85 and the header comment of each shipped header
 # (line 7) state "License: Public-domain software".
 license = "LicenseRef-PublicDomain"

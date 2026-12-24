@@ -11,6 +11,9 @@ strip-prefix = "libdxfrw-92d7466ed9146badcd4fb44c82d1dd8302b3c7db"
 [package]
 name = "cabin-ports/libdxfrw"
 version = "2025.9.25"
+description = "Read and write text and binary DXF files in C++."
+repository = "https://github.com/LibreCAD/libdxfrw"
+keywords = ["dxf", "cad"]
 # LicenseRef-Rockliff: src/intern/rscodec.cpp:13-25 and rscodec.h:13-25 name
 # Simon Rockliff's Reed-Solomon code as their origin, "freely modified and/or
 # given to whoever wants it" on condition that his name stays in the comments

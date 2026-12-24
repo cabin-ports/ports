@@ -12,6 +12,9 @@ patches = ["patches/0001-select-execution-policy.patch"]
 [package]
 name = "cabin-ports/ctrack"
 version = "1.1.0"
+description = "Benchmark and track the performance of C++ programs."
+repository = "https://github.com/Compaile/ctrack"
+keywords = ["benchmark", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include", "patches"]
 

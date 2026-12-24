@@ -13,6 +13,9 @@ to = "include/xdf.h"
 [package]
 name = "cabin-ports/libxdf"
 version = "1.0.4"
+description = "Load multimodal data from XDF files in C++."
+repository = "https://github.com/xdf-modules/libxdf"
+keywords = ["xdf", "data"]
 # LICENSE and the xdf.* headers: BSD-2-Clause.  smarc/ (THIRD-PARTY-NOTICES.md
 # and its file headers): LGPL-3.0-or-later.
 license = "BSD-2-Clause AND LGPL-3.0-or-later"

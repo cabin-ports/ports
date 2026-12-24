@@ -7,6 +7,9 @@ strip-prefix = "atomic-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-atomic"
 version = "1.92.0"
+description = "Use atomic types with C++11-style operations."
+repository = "https://github.com/boostorg/atomic"
+keywords = ["atomics", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

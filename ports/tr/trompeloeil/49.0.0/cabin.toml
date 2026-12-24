@@ -9,6 +9,9 @@ strip-prefix = "trompeloeil-49"
 [package]
 name = "cabin-ports/trompeloeil"
 version = "49.0.0"
+description = "Mock C++ interfaces in tests with a thread-safe header-only framework."
+repository = "https://github.com/rollbear/trompeloeil"
+keywords = ["testing", "mocking", "c++"]
 # include/trompeloeil/cpp11_shenanigans.hpp:36-165 credits WG21 papers N3656,
 # N3655, N3688 and N3658 for make_unique, the alias templates, exchange and
 # integer_sequence; their copyright significance is uncertain.

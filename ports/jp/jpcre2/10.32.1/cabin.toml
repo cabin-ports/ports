@@ -8,6 +8,9 @@ strip-prefix = "jpcre2-10.32.01"
 name = "cabin-ports/jpcre2"
 # Upstream 10.32.01 (the release tag); SemVer forbids the leading zero.
 version = "10.32.1"
+description = "Use PCRE2 regular expressions through a C++ interface."
+repository = "https://github.com/jpcre2/jpcre2"
+keywords = ["regex", "pcre2"]
 license = "BSD-3-Clause"
 include = ["AUTHORS", "COPYING", "README.md", "src/jpcre2.hpp"]
 

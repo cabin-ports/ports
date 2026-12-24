@@ -54,6 +54,9 @@ to = "include/caches/stores/store_cache.tpp"
 [package]
 name = "cabin-ports/caches"
 version = "0.5.0"
+description = "Define custom caches with extensible C++ templates."
+repository = "https://github.com/JoelLefkowitz/caches"
+keywords = ["cache", "c++"]
 license = "MIT"
 include = ["LICENSE.md", "README.md", "include"]
 

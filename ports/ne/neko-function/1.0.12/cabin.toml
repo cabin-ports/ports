@@ -8,6 +8,9 @@ strip-prefix = "NekoFunction-1.0.12"
 [package]
 name = "cabin-ports/neko-function"
 version = "1.0.12"
+description = "Detect file types and use other C++20 utilities."
+repository = "https://github.com/hoshimoe/NekoFunction"
+keywords = ["files", "utilities"]
 license = "(MIT OR Apache-2.0) AND CC-BY-SA-3.0"
 # LICENSE carries both texts of the MIT OR Apache-2.0 choice.  CC-BY-SA-3.0:
 # the Stack Overflow code in include/neko/function/utilities.hpp.

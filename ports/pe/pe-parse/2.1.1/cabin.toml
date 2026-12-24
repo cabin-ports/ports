@@ -11,6 +11,9 @@ patches = ["patches/0001-msvc.patch"]
 [package]
 name = "cabin-ports/pe-parse"
 version = "2.1.1"
+description = "Read Windows Portable Executable files."
+repository = "https://github.com/trailofbits/pe-parse"
+keywords = ["windows", "binary"]
 # dump-pe bundles the BSD-3-Clause header vendor/argh.h.
 license = "MIT AND BSD-3-Clause"
 include = [

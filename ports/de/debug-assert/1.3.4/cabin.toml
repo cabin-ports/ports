@@ -7,6 +7,9 @@ strip-prefix = "debug_assert-1.3.4"
 [package]
 name = "cabin-ports/debug-assert"
 version = "1.3.4"
+description = "Configure debug assertions in C++11 with the DEBUG_ASSERT macro."
+repository = "https://github.com/foonathan/debug_assert"
+keywords = ["debugging", "assertions"]
 license = "Zlib"
 include = ["LICENSE", "debug_assert.hpp"]
 

@@ -7,6 +7,9 @@ strip-prefix = "mtfmt-0.1.3"
 [package]
 name = "cabin-ports/mtfmt"
 version = "0.1.3"
+description = "Format text with templates on embedded systems."
+repository = "https://github.com/MtFmT-Lib/mtfmt"
+keywords = ["formatting", "embedded"]
 license = "LGPL-3.0-only"
 include = ["LICENSE", "inc", "src"]
 # Upstream's source files name their license "LGPL-3.0", the deprecated SPDX

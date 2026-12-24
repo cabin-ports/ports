@@ -16,6 +16,9 @@ patches = ["patches/0001-add-the-generated-export-header.patch"]
 [package]
 name = "cabin-ports/libebml"
 version = "1.4.7"
+description = "Parse Extensible Binary Meta Language files in C++."
+repository = "https://github.com/Matroska-Org/libebml"
+keywords = ["ebml", "parser"]
 # Every upstream source and header carries "SPDX-License-Identifier:
 # LGPL-2.1-or-later"; LICENSE.LGPL is the license text.
 license = "LGPL-2.1-or-later"

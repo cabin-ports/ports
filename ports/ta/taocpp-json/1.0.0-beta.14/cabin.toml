@@ -8,6 +8,9 @@ strip-prefix = "json-1.0.0-beta.14"
 name = "cabin-ports/taocpp-json"
 # Upstream's tag verbatim: it has published no final release.
 version = "1.0.0-beta.14"
+description = "Work with JSON values in a header-only C++ library."
+repository = "https://github.com/taocpp/json"
+keywords = ["json", "c++"]
 # MIT: LICENSE.  BSD-3-Clause: external/double.hpp (double-conversion,
 # LICENSE.double-conversion).  MIT: external/itoa.hpp (LICENSE.itoa).
 # Apache-2.0 OR BSL-1.0: external/ryu.hpp (LICENSE.ryu).

@@ -20,6 +20,9 @@ fill = { OPENTRACING_BUILD_DYNAMIC_LOADING = true }
 [package]
 name = "cabin-ports/opentracing"
 version = "1.6.0"
+description = "Instrument C++ programs with the OpenTracing API."
+repository = "https://github.com/opentracing/opentracing-cpp"
+keywords = ["tracing", "c++"]
 # src/dynamic_load_windows.cpp:12-31 (GetLastErrorAsString) and
 # mocktracer/src/json.cpp (WriteEscapedString) credit or follow
 # https://stackoverflow.com/a/17387176 and https://stackoverflow.com/a/33799784

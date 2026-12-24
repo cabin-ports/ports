@@ -9,6 +9,9 @@ name = "cabin-ports/arduinojson"
 # ConanCenter pins 7.4.2; 7.4.3 adds the make_float() overrun fix (issue
 # #2220).
 version = "7.4.3"
+description = "Read and write JSON in Arduino and other embedded C++ applications."
+repository = "https://github.com/bblanchon/ArduinoJson"
+keywords = ["json", "arduino", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "README.md", "CHANGELOG.md", "src"]
 

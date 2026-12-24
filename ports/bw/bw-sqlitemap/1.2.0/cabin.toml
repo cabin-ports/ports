@@ -7,6 +7,9 @@ strip-prefix = "sqlitemap-1.2.0"
 [package]
 name = "cabin-ports/bw-sqlitemap"
 version = "1.2.0"
+description = "Persist map entries in a SQLite database."
+repository = "https://github.com/bw-hro/sqlitemap"
+keywords = ["sqlite", "containers"]
 license = "MIT"
 include = ["LICENSE.txt", "readme.md", "include"]
 

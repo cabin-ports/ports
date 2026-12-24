@@ -24,6 +24,9 @@ fill = { QDLDL_VERSION_MAJOR = "0", QDLDL_VERSION_MINOR = "1", QDLDL_VERSION_PAT
 [package]
 name = "cabin-ports/qdldl"
 version = "0.1.9"
+description = "Compute an LDL factorization for quasi-definite linear systems."
+repository = "https://github.com/osqp/qdldl"
+keywords = ["matrices", "math"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 # Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.

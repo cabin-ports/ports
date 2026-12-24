@@ -10,6 +10,9 @@ strip-prefix = "umappp-3.3.2"
 [package]
 name = "cabin-ports/libscran-umappp"
 version = "3.3.2"
+description = "Reduce the dimensionality of data using UMAP in C++."
+repository = "https://github.com/libscran/umappp"
+keywords = ["umap", "dimensionality"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "include"]
 

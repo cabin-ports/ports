@@ -7,6 +7,9 @@ strip-prefix = "PPQSort-1.0.6"
 [package]
 name = "cabin-ports/ppqsort"
 version = "1.0.6"
+description = "Sort data in parallel using the Parallel Pattern Quicksort algorithm."
+repository = "https://github.com/GabTux/PPQSort"
+keywords = ["sorting", "parallel"]
 # include/ppqsort.h's header says only "TBD: license"; the root LICENSE (MIT) covers the package.
 # include/ppqsort/mainloop.h:26-47 reproduces pdqsort's (Zlib) pattern-breaking swaps and
 # include/ppqsort/partition.h:52-82 restates its partition_right; their copyright significance is uncertain.

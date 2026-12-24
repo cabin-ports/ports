@@ -13,6 +13,9 @@ patches = ["patches/0001-remove-malloc-h.patch"]
 [package]
 name = "cabin-ports/jpeg-compressor"
 version = "2026.11.8"
+description = "Encode images as JPEG files in C++."
+repository = "https://github.com/richgel999/jpeg-compressor"
+keywords = ["images", "jpeg"]
 # jpge.cpp, jpgd.cpp and their headers: Public Domain or Apache-2.0 at the
 # user's choice (jpge.cpp:5-20, jpgd.cpp:4-19, README.md:70).  jpgd_idct.h is
 # Intel's (jpgd_idct.h:1-13).

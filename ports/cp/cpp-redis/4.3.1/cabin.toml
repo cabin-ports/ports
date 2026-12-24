@@ -11,6 +11,9 @@ patches = ["patches/0001-include-thread.patch"]
 [package]
 name = "cabin-ports/cpp-redis"
 version = "4.3.1"
+description = "Access Redis synchronously or asynchronously from C++11."
+repository = "https://github.com/cpp-redis/cpp_redis"
+keywords = ["redis", "async", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "CHANGELOG.md", "includes", "patches", "sources"]
 

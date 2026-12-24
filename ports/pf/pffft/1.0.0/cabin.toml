@@ -20,6 +20,8 @@ to = "include/pffft.h"
 [package]
 name = "cabin-ports/pffft"
 version = "1.0.0"
+description = "Compute one-dimensional fast Fourier transforms of real and complex vectors."
+keywords = ["fft", "math"]
 license = "NCL"
 include = ["include", "pffft.c"]
 

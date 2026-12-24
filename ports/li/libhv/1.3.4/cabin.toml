@@ -43,6 +43,9 @@ patches = ["patches/0001-per-platform-hconfig-values.patch"]
 [package]
 name = "cabin-ports/libhv"
 version = "1.3.4"
+description = "Handle timers and nonblocking input and output in an event loop."
+repository = "https://github.com/ithewei/libhv"
+keywords = ["networking", "event-loop"]
 # BSD-3-Clause: LICENSE.
 # BSD-2-Clause: event/wepoll (event/wepoll/LICENSE).
 # MIT: http/http_parser.c and .h (Joyent), http/multipart_parser.c and .h

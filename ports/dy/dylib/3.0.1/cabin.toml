@@ -7,6 +7,9 @@ strip-prefix = "dylib-3.0.1"
 [package]
 name = "cabin-ports/dylib"
 version = "3.0.1"
+description = "Load shared libraries and look up functions or global variables at runtime."
+repository = "https://github.com/martin-olivier/dylib"
+keywords = ["plugins", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

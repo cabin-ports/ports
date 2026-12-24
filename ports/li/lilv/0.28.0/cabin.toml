@@ -9,6 +9,8 @@ strip-prefix = "lilv-v0.28.0"
 [package]
 name = "cabin-ports/lilv"
 version = "0.28.0"
+description = "Load and use LV2 plugins in C applications."
+keywords = ["plugins", "lv2"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;
 # LICENSES/ also holds the other texts REUSE cites.

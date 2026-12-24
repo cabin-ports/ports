@@ -9,6 +9,9 @@ strip-prefix = "MarchingCubeCpp-0e980cc9ed2309ace816622e7877a51330b54aec"
 [package]
 name = "cabin-ports/marchingcubecpp"
 version = "2026.2.24"
+description = "Generate surfaces with the marching cubes algorithm in C++."
+repository = "https://github.com/aparis69/MarchingCubeCpp"
+keywords = ["geometry", "graphics"]
 license = "Unlicense OR MIT"
 # MC.h's triangle table and slab-indexed mesher adapt nsf/mc, which
 # README.md credits and which is public domain, adding no term.

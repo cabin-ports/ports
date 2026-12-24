@@ -12,6 +12,9 @@ patches = ["patches/0001-include-stddef-h.patch"]
 [package]
 name = "cabin-ports/binn"
 version = "3.0.0"
+description = "Serialize data in the compact Binn binary format."
+repository = "https://github.com/liteserver/binn"
+keywords = ["serialization", "binary"]
 license = "Apache-2.0"
 include = ["LICENSE", "README.md", "patches", "src/binn.c", "src/binn.h"]
 c-standard = "c11"

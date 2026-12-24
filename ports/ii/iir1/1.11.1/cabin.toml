@@ -7,6 +7,9 @@ strip-prefix = "iir1-1.11.1"
 [package]
 name = "cabin-ports/iir1"
 version = "1.11.1"
+description = "Filter signals in real time with C++ IIR filters."
+repository = "https://github.com/berndporr/iir1"
+keywords = ["dsp", "filters"]
 license = "MIT"
 include = ["COPYING", "Iir.h", "iir"]
 # Upstream requires C++11 (CMakeLists.txt:109, cxx_std_11 PUBLIC); C++14 is

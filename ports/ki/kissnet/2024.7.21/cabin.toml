@@ -10,6 +10,9 @@ strip-prefix = "kissnet-d37730a8fbe71a3cb6537190fe3f53eea4070602"
 [package]
 name = "cabin-ports/kissnet"
 version = "2024.7.21"
+description = "Use sockets across platforms through a header-only C++17 interface."
+repository = "https://github.com/Ybalrid/kissnet"
+keywords = ["sockets", "networking"]
 # kissnet.hpp:145 credits rxi/dyad for the Windows inet_ntop; its copyright significance is uncertain.
 license = "MIT"
 include = ["CONTRIBUTORS.md", "LICENSE", "kissnet.hpp"]

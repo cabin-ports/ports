@@ -9,6 +9,10 @@ strip-prefix = "refl-cpp-0.12.4"
 [package]
 name = "cabin-ports/refl-cpp"
 version = "0.12.4"
+description = "Inspect C++ types, fields and functions at compile time."
+repository = "https://github.com/veselink1/refl-cpp"
+documentation = "https://veselink1.github.io/refl-cpp/md__r_e_a_d_m_e.html"
+keywords = ["reflection", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

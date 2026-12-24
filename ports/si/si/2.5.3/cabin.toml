@@ -8,6 +8,9 @@ strip-prefix = "SI-2.5.3"
 [package]
 name = "cabin-ports/si"
 version = "2.5.3"
+description = "Check physical units with C++ types."
+repository = "https://github.com/bernedom/SI"
+keywords = ["units", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

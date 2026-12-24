@@ -45,6 +45,9 @@ PRINTF_LL = "ll"
 [package]
 name = "cabin-ports/liblo"
 version = "0.36.0"
+description = "Exchange messages using the Open Sound Control protocol."
+repository = "https://github.com/radarsat1/liblo"
+keywords = ["osc", "audio"]
 license = "LGPL-2.1-or-later"
 include = ["AUTHORS", "COPYING", "README", "lo", "src"]
 # CMakeLists.txt:38 and :331 state C11 and C++11, the former for a target

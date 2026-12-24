@@ -12,6 +12,9 @@ patches = ["patches/0001-add-the-generated-mpiflag-h.patch"]
 [package]
 name = "cabin-ports/gasol"
 version = "2018.1.4"
+description = "Solve problems in C++ using genetic algorithms."
+repository = "https://github.com/PytLab/GASol"
+keywords = ["optimization"]
 # LICENSE is the GPL-3.0 text; no source file names a version choice.
 license = "GPL-3.0-only"
 include = ["LICENSE", "patches", "src"]

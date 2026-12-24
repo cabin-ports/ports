@@ -9,6 +9,9 @@ strip-prefix = "yyjson-0.13.0"
 [package]
 name = "cabin-ports/yyjson"
 version = "0.13.0"
+description = "Read and write JSON documents in ANSI C."
+repository = "https://github.com/ibireme/yyjson"
+keywords = ["json", "c"]
 license = "MIT AND BSD-3-Clause"
 include = ["LICENSE", "src"]
 

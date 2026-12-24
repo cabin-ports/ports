@@ -16,6 +16,9 @@ fill = { KGR_KANGARU_REVERSE_DESTRUCTION = true, KGR_KANGARU_NOEXCEPTION = false
 [package]
 name = "cabin-ports/kangaru"
 version = "4.3.2"
+description = "Manage object dependencies with an inversion of control container for C++."
+repository = "https://github.com/gracicot/kangaru"
+keywords = ["dependency-injection"]
 # detail/hash.hpp:14 and type_id.hpp:72 credit TheLartians/StaticTypeInfo
 # (MIT) for the FNV-1a hash and the type-name slicing; their copyright
 # significance is uncertain.

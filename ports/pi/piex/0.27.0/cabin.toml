@@ -10,6 +10,9 @@ patches = ["patches/0001-declare-strlen.patch"]
 name = "cabin-ports/piex"
 # Upstream tags this release v0.27.
 version = "0.27.0"
+description = "Extract the largest JPEG preview embedded in a RAW image."
+repository = "https://github.com/google/piex"
+keywords = ["images", "jpeg"]
 license = "Apache-2.0"
 include = ["LICENSE", "patches", "src"]
 # The headers and three support libraries compile as C++11. Cabin's

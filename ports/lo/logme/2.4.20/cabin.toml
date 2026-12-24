@@ -9,6 +9,9 @@ patches = ["patches/0001-detect-android-unlocked-writes.patch"]
 [package]
 name = "cabin-ports/logme"
 version = "2.4.20"
+description = "Log application messages from C and C++ across platforms."
+repository = "https://github.com/efmsoft/logme"
+keywords = ["logging", "c++"]
 license = "Apache-2.0"
 # Every public header but logme/include/Logme/Json/RSJparser.hpp
 # (GPL-3.0-or-later), which nothing includes.

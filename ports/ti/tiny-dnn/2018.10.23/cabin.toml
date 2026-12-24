@@ -9,6 +9,9 @@ strip-prefix = "tiny-dnn-c0f576f5cb7b35893f62127cb7aec18f77a3bcc5"
 [package]
 name = "cabin-ports/tiny-dnn"
 version = "2018.10.23"
+description = "Run deep learning models on embedded and resource-limited devices with C++14."
+repository = "https://github.com/tiny-dnn/tiny-dnn"
+keywords = ["deep-learning", "embedded", "c++"]
 # tiny_dnn/ is BSD-3-Clause with the BSD-3-Clause xtensor in tiny_dnn/xtensor/;
 # core/kernels/tiny_quantized_matmul_kernel.h is Apache-2.0 (TensorFlow);
 # tiny_dnn/io/caffe/caffe.proto is a copy of the BSD-2-Clause Caffe schema;

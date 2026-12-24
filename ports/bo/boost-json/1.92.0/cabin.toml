@@ -7,6 +7,9 @@ strip-prefix = "json-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-json"
 version = "1.92.0"
+description = "Parse, manipulate and serialize JSON in C++."
+repository = "https://github.com/boostorg/json"
+keywords = ["json", "boost"]
 license = "BSL-1.0 AND MIT AND (Apache-2.0 OR BSL-1.0)"
 # `include` leaves out bench/, which nothing here builds: bench/data holds
 # third-party JSON samples (Twitter and GitHub API output and others) with

@@ -25,6 +25,9 @@ libversion_VERSION = "3.0.5"
 [package]
 name = "cabin-ports/libversion"
 version = "3.0.5"
+description = "Compare software version strings."
+repository = "https://github.com/repology/libversion"
+keywords = ["versions"]
 license = "MIT"
 include = ["COPYING", "libversion", "patches"]
 # Upstream states no standard.  C11 is the oldest Cabin can lower for MSVC;

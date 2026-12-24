@@ -7,6 +7,9 @@ strip-prefix = "functional-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-functional"
 version = "1.92.0"
+description = "Inspect and adapt C++ function objects and predicates."
+repository = "https://github.com/boostorg/functional"
+keywords = ["functions"]
 license = "BSL-1.0"
 
 [dependencies]

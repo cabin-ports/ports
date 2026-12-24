@@ -42,6 +42,9 @@ patches = ["patches/0001-include-exception.patch"]
 [package]
 name = "cabin-ports/boost-safe-numerics"
 version = "1.92.0"
+description = "Check integer arithmetic for invalid results."
+repository = "https://github.com/boostorg/safe_numerics"
+keywords = ["arithmetic", "boost"]
 license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
 # test/test_rational.cpp:16-19 is under Paul Moore's 1999 Boost permission
 # notice.  `include` leaves out doc/ and example/, which nothing here builds:

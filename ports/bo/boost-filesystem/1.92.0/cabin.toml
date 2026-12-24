@@ -7,6 +7,9 @@ strip-prefix = "filesystem-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-filesystem"
 version = "1.92.0"
+description = "Inspect and manipulate files and paths from C++."
+repository = "https://github.com/boostorg/filesystem"
+keywords = ["filesystem", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without doc/POSIX_filename_encoding.txt, a working
 # note that quotes a 2001 linux-utf8 mailing-list post verbatim, with no grant.

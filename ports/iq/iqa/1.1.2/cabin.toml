@@ -17,6 +17,9 @@ to = "public/iqa_os.h"
 [package]
 name = "cabin-ports/iqa"
 version = "1.1.2"
+description = "Measure image quality using structural similarity."
+repository = "https://github.com/tjdistler/iqa"
+keywords = ["images", "ssim"]
 # BSD-3-Clause from the notice in every header; upstream ships no LICENSE file.
 license = "BSD-3-Clause"
 include = ["README.txt", "CHANGELOG.txt", "include", "public", "source"]

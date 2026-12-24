@@ -56,6 +56,9 @@ to = "include/details.c"
 [package]
 name = "cabin-ports/ampl-asl"
 version = "1.0.2"
+description = "Connect optimization solvers to AMPL models with the AMPL Solver Library."
+repository = "https://github.com/ampl/asl"
+keywords = ["ampl", "optimization"]
 # SMLNJ: LICENSE.2 and the Lucent file headers.  LicenseRef-AMPL-SMLNJ-variant:
 # the AMPL Optimization and David M. Gay file headers (e.g. asl.h,
 # avltree.c), SMLNJ's grant without its name clause.  dtoa: dtoa.c, which

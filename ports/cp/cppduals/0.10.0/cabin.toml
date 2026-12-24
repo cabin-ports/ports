@@ -7,6 +7,8 @@ strip-prefix = "cppduals-v0.10.0"
 [package]
 name = "cabin-ports/cppduals"
 version = "0.10.0"
+description = "Compute forward derivatives with dual numbers in C++."
+keywords = ["differentiation", "c++"]
 license = "MPL-2.0"
 include = ["LICENSE.txt", "duals"]
 

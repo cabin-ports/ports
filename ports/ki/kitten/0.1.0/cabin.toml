@@ -31,6 +31,9 @@ patches = ["patches/0001-include-iterator.patch"]
 [package]
 name = "cabin-ports/kitten"
 version = "0.1.0"
+description = "Compose C++ operations with functors and monads."
+repository = "https://github.com/rvarago/kitten"
+keywords = ["functional", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

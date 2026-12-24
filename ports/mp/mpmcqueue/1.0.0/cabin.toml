@@ -11,6 +11,9 @@ strip-prefix = "MPMCQueue-28d05c021d68fc5280b593329d1982ed02f9d7b3"
 [package]
 name = "cabin-ports/mpmcqueue"
 version = "1.0.0"
+description = "Pass data between multiple producers and consumers through a bounded C++11 queue."
+repository = "https://github.com/rigtorp/MPMCQueue"
+keywords = ["queue", "concurrency"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

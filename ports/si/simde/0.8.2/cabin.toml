@@ -8,6 +8,9 @@ strip-prefix = "simde-0.8.2"
 [package]
 name = "cabin-ports/simde"
 version = "0.8.2"
+description = "Use SIMD intrinsics on platforms without native support for those instructions."
+repository = "https://github.com/simd-everywhere/simde"
+keywords = ["simd", "portability"]
 license = "MIT AND CC0-1.0"
 # COPYING is MIT.  simde/hedley.h, debug-trap.h, check.h, simde-align.h,
 # simde-arch.h and simde-detect-clang.h are CC0-1.0 by their headers.

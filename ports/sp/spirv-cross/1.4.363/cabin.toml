@@ -14,6 +14,9 @@ strip-prefix = "SPIRV-Cross-vulkan-sdk-1.4.363.0"
 [package]
 name = "cabin-ports/spirv-cross"
 version = "1.4.363"
+description = "Convert SPIR-V shaders to languages such as GLSL and Metal."
+repository = "https://github.com/KhronosGroup/SPIRV-Cross"
+keywords = ["spir-v", "shaders", "glsl"]
 license = "(Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND MIT-Khronos-old"
 # Licence: (Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND
 # MIT-Khronos-old.  The 25 library sources are Apache-2.0 OR MIT

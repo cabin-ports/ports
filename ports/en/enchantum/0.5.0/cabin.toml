@@ -35,6 +35,9 @@ patches = ["patches/0001-qualify-scoped-cast-for-msvc.patch"]
 [package]
 name = "cabin-ports/enchantum"
 version = "0.5.0"
+description = "Inspect C++ enum values at compile time."
+repository = "https://github.com/ZXShady/enchantum"
+keywords = ["enum", "reflection"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

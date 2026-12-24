@@ -10,6 +10,9 @@ format = "zip"
 [package]
 name = "cabin-ports/fmi2"
 version = "2.0.5"
+description = "Build functional mock-up units for model exchange and co-simulation with FMI 2.0."
+repository = "https://github.com/modelica/fmi-standard"
+keywords = ["simulation", "fmi"]
 license = "BSD-2-Clause"
 include = ["LICENSE.txt", "headers"]
 

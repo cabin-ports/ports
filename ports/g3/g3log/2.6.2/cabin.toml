@@ -12,6 +12,9 @@ patches = ["patches/0001-add-the-generated-definitions-header.patch"]
 [package]
 name = "cabin-ports/g3log"
 version = "2.6.2"
+description = "Record asynchronous log messages in C++."
+repository = "https://github.com/KjellKod/g3log"
+keywords = ["logging", "asynchronous"]
 # CC-BY-SA-2.5: Stack Overflow answer 2526298 adapted in src/crashhandler_unix.cpp (stackdump).
 license = "Unlicense AND CC-BY-SA-2.5"
 include = ["LICENSE", "patches", "src"]

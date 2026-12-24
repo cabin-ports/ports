@@ -7,6 +7,9 @@ strip-prefix = "bloom-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-bloom"
 version = "1.92.0"
+description = "Test set membership with Bloom filters."
+repository = "https://github.com/boostorg/bloom"
+keywords = ["bloom-filter", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

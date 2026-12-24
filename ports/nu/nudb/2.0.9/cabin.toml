@@ -7,6 +7,9 @@ strip-prefix = "NuDB-2.0.9"
 [package]
 name = "cabin-ports/nudb"
 version = "2.0.9"
+description = "Store keys and values in a database designed for solid-state drives."
+repository = "https://github.com/cppalliance/NuDB"
+keywords = ["database", "storage"]
 # include/nudb/detail/xxhash.hpp:8-41 is a derivative of xxHash 0.6.2 under
 # BSD-2-Clause; everything else is BSL-1.0 (LICENSE_1_0.txt).
 license = "BSL-1.0 AND BSD-2-Clause"

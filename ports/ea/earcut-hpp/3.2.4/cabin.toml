@@ -7,6 +7,9 @@ strip-prefix = "earcut.hpp-3.2.4"
 [package]
 name = "cabin-ports/earcut-hpp"
 version = "3.2.4"
+description = "Triangulate polygons in C++ using the Earcut algorithm."
+repository = "https://github.com/mapbox/earcut.hpp"
+keywords = ["geometry", "triangulation"]
 license = "ISC"
 include = ["LICENSE", "include"]
 

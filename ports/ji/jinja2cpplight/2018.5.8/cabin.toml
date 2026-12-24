@@ -20,6 +20,9 @@ to = "include/Jinja2CppLight/stringhelper.h"
 [package]
 name = "cabin-ports/jinja2cpplight"
 version = "2018.5.8"
+description = "Render templates with Jinja2 syntax in C++."
+repository = "https://github.com/hughperkins/Jinja2CppLight"
+keywords = ["templates", "c++"]
 license = "MPL-2.0"
 include = ["LICENSE", "include", "src"]
 

@@ -7,6 +7,9 @@ strip-prefix = "xchange-1.3.0"
 [package]
 name = "cabin-ports/libxchange"
 version = "1.3.0"
+description = "Represent structured data and convert it to JSON in C or C++."
+repository = "https://github.com/Sigmyne/xchange"
+keywords = ["json", "serialization"]
 license = "Unlicense"
 # The Unlicense (LICENSE).
 include = ["LICENSE", "include", "src"]

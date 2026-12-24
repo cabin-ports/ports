@@ -8,6 +8,9 @@ strip-prefix = "tuplet-2.1.1"
 [package]
 name = "cabin-ports/tuplet"
 version = "2.1.1"
+description = "Work with tuples using a single C++ header."
+repository = "https://github.com/codeinred/tuplet"
+keywords = ["tuple", "c++"]
 # LICENSE:1, "Boost Software License - Version 1.0"; the headers carry none.
 license = "BSL-1.0"
 # Upstream installs both headers. Users of <tuplet/format.hpp> supply

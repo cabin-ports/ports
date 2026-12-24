@@ -35,6 +35,9 @@ patches = ["patches/0001-set-stream-literal-for-emulated-128-bit.patch"]
 [package]
 name = "cabin-ports/pcg-cpp"
 version = "2022.4.8"
+description = "Generate pseudorandom numbers with the PCG family of generators in C++."
+repository = "https://github.com/imneme/pcg-cpp"
+keywords = ["random", "pcg"]
 license = "Apache-2.0 OR MIT"
 include = ["LICENSE-APACHE.txt", "LICENSE-MIT.txt", "LICENSE.spdx", "README.md", "include", "patches"]
 

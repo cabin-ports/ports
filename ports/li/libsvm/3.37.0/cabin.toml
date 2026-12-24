@@ -8,6 +8,9 @@ strip-prefix = "libsvm-337"
 name = "cabin-ports/libsvm"
 # python/setup.py:19 declares 3.37.0 and svm.h:4 LIBSVM_VERSION 337.
 version = "3.37.0"
+description = "Train support vector machines for classification and regression."
+repository = "https://github.com/cjlin1/libsvm"
+keywords = ["svm", "classification"]
 license = "BSD-3-Clause"
 include = ["COPYRIGHT", "README", "svm.cpp", "svm.h"]
 

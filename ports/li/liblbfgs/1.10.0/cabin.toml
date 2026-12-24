@@ -8,6 +8,9 @@ strip-prefix = "liblbfgs-1.10"
 name = "cabin-ports/liblbfgs"
 # Tag v1.10 (configure.in:21); a third component is appended.
 version = "1.10.0"
+description = "Solve optimization problems in C with the limited-memory BFGS algorithm."
+repository = "https://github.com/chokkan/liblbfgs"
+keywords = ["optimization"]
 license = "MIT"
 include = [
   "AUTHORS",

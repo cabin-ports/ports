@@ -7,6 +7,9 @@ strip-prefix = "read-excel-1.2.8"
 [package]
 name = "cabin-ports/read-excel"
 version = "1.2.8"
+description = "Read Excel 97–2003 spreadsheets in the BIFF8 format from C++."
+repository = "https://github.com/igormironchik/read-excel"
+keywords = ["excel", "biff8", "c++"]
 license = "MIT"
 include = ["COPYING", "read-excel"]
 

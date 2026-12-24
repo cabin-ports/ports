@@ -11,6 +11,9 @@ strip-prefix = "asmjit-c87860217e43e2a06060fcaae5b468f6a55b9963"
 [package]
 name = "cabin-ports/asmjit"
 version = "1.21.0"
+description = "Generate machine code from C++ at runtime."
+repository = "https://github.com/asmjit/asmjit"
+keywords = ["jit", "assembly", "c++"]
 license = "Zlib"
 # asmjit/support/support.h:1653-1714 adapts PDCLib's qsort (Raymond Gardner,
 # Paul Edwards, Martin Baute) and asmjit/support/arenatree.h:171-351 and

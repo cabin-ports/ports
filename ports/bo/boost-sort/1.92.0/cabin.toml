@@ -54,6 +54,9 @@ patches = [
 [package]
 name = "cabin-ports/boost-sort"
 version = "1.92.0"
+description = "Sort data using C++ template algorithms."
+repository = "https://github.com/boostorg/sort"
+keywords = ["sorting", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: its Doxygen output
 # bundles jQuery (MIT or GPL-2.0) without a licence text, and doc/papers holds

@@ -34,6 +34,9 @@ patches = ["patches/0001-skip-char16-typedefs-under-libcxx-cxx03.patch"]
 [package]
 name = "cabin-ports/etl"
 version = "20.49.0"
+description = "Use C++ templates and containers designed for embedded systems."
+repository = "https://github.com/ETLCPP/etl"
+keywords = ["embedded", "containers"]
 # CC-BY-SA-3.0: cppreference's common_type implementation in type_traits.h.
 license = "MIT AND CC-BY-SA-3.0"
 # Not ported: the tests, examples, docs, scripts, and the Arduino, Zephyr,

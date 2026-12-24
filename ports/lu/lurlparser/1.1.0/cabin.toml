@@ -8,6 +8,9 @@ strip-prefix = "LUrlParser-release-1.1"
 [package]
 name = "cabin-ports/lurlparser"
 version = "1.1.0"
+description = "Parse URLs and URIs into their components."
+repository = "https://github.com/corporateshark/LUrlParser"
+keywords = ["url", "parsing"]
 license = "MIT"
 include = ["License.txt", "LUrlParser.h", "LUrlParser.cpp"]
 

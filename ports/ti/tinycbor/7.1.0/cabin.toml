@@ -35,6 +35,9 @@ fill = { PROJECT_VERSION_MAJOR = "7", PROJECT_VERSION_MINOR = "0" }
 [package]
 name = "cabin-ports/tinycbor"
 version = "7.1.0"
+description = "Work with data in the Concise Binary Object Representation format."
+repository = "https://github.com/intel/tinycbor"
+keywords = ["cbor", "serialization"]
 license = "MIT"
 include = ["LICENSE", "README", "include", "src"]
 

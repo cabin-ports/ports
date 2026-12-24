@@ -9,6 +9,9 @@ strip-prefix = "avir-3.1"
 [package]
 name = "cabin-ports/avir"
 version = "3.1.0"
+description = "Resize images in C++ with the AVIR resampling algorithm."
+repository = "https://github.com/avaneev/avir"
+keywords = ["images", "resizing", "c++"]
 license = "MIT"
 include = [
   "LICENSE",

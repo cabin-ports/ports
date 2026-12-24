@@ -33,6 +33,9 @@ patches = ["patches/0001-qualify-size_t.patch"]
 [package]
 name = "cabin-ports/xoshiro-cpp"
 version = "1.1.0"
+description = "Generate pseudorandom numbers with a header-only C++ library."
+repository = "https://github.com/Reputeless/Xoshiro-cpp"
+keywords = ["random", "c++"]
 # 0BSD: XoshiroCpp.hpp's SplitMix64 and xoshiro/xoroshiro generators transcribe
 # Blackman and Vigna's reference code (prng.di.unimi.it, named in each generator's
 # comment), which is public domain under that permission text.

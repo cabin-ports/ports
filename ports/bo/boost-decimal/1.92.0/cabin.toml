@@ -7,6 +7,9 @@ strip-prefix = "decimal-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-decimal"
 version = "1.92.0"
+description = "Calculate with IEEE 754 decimal floating-point numbers."
+repository = "https://github.com/boostorg/decimal"
+keywords = ["decimal", "numbers", "boost"]
 license = "BSL-1.0"
 
 [target.boost_decimal]

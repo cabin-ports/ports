@@ -9,6 +9,9 @@ strip-prefix = "gif_load-8b9854f23f44387a9537b8e6d5d9ee5d5e4e6692"
 [package]
 name = "cabin-ports/gif-load"
 version = "2026.10.22"
+description = "Load animated GIF images with a single C header."
+repository = "https://github.com/hidefromkgb/gif_load"
+keywords = ["gif", "images"]
 license = "Unlicense"
 include = ["gif_load.h"]
 

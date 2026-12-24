@@ -7,6 +7,9 @@ strip-prefix = "accumulators-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-accumulators"
 version = "1.92.0"
+description = "Compute statistics incrementally as samples arrive."
+repository = "https://github.com/boostorg/accumulators"
+keywords = ["statistics", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

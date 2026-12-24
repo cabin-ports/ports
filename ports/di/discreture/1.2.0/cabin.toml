@@ -34,6 +34,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/discreture"
 version = "1.2.0"
+description = "Iterate over combinations, permutations and partitions in C++14."
+repository = "https://github.com/mraggi/discreture"
+keywords = ["combinatorics", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

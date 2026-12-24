@@ -7,6 +7,9 @@ strip-prefix = "llhttp-release-v9.3.1"
 [package]
 name = "cabin-ports/llhttp"
 version = "9.3.1"
+description = "Parse HTTP messages with a parser built on llparse."
+repository = "https://github.com/nodejs/llhttp"
+keywords = ["http", "parser"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 # Upstream's CMake builds C99; C11 is the oldest standard Cabin can lower

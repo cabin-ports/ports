@@ -7,6 +7,9 @@ strip-prefix = "async_mqtt-10.3.1"
 [package]
 name = "cabin-ports/async-mqtt"
 version = "10.3.1"
+description = "Implement asynchronous MQTT communication in C++17."
+repository = "https://github.com/redboltz/async_mqtt"
+keywords = ["mqtt", "async", "c++"]
 # include/async_mqtt/util/utf8validate.hpp:15 credits Markus Kuhn's utf8_check.c
 # for utf8string_check; its copyright significance is uncertain.
 license = "BSL-1.0"

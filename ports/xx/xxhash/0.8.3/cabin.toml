@@ -6,6 +6,9 @@ strip-prefix = "xxHash-0.8.3"
 [package]
 name = "cabin-ports/xxhash"
 version = "0.8.3"
+description = "Compute hashes with the xxHash family of algorithms."
+repository = "https://github.com/Cyan4973/xxHash"
+keywords = ["hashing"]
 license = "BSD-2-Clause"
 # Only the BSD-2-Clause library ships: cli/ and most of tests/ are under
 # the GPL (version 2 or later, or 2 only), and .github/ holds a GitHub

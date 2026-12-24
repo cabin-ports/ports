@@ -7,6 +7,9 @@ strip-prefix = "outcome-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-outcome"
 version = "1.92.0"
+description = "Represent and handle failures with Boost.Outcome."
+repository = "https://github.com/boostorg/outcome"
+keywords = ["errors", "boost"]
 license = "BSL-1.0 AND MIT AND (Apache-2.0 OR BSL-1.0)"
 
 [dependencies]

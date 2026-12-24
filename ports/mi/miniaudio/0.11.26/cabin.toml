@@ -7,6 +7,9 @@ strip-prefix = "miniaudio-0.11.26"
 [package]
 name = "cabin-ports/miniaudio"
 version = "0.11.26"
+description = "Play and capture audio with miniaudio."
+repository = "https://github.com/mackron/miniaudio"
+keywords = ["audio", "playback"]
 # verblib.h and voclib.h identify public-domain Freeverb, stereo width
 # and biquad filter code.
 license = "(Unlicense OR MIT-0) AND LicenseRef-PublicDomain"

@@ -47,6 +47,9 @@ to = "src/tinyexr_zstd.h"
 [package]
 name = "cabin-ports/tinyexr"
 version = "3.4.0"
+description = "Read and write OpenEXR images."
+repository = "https://github.com/syoyo/tinyexr"
+keywords = ["openexr", "images"]
 # The tinyexr files are BSD-3-Clause; deps/zstd is zstd under its BSD option;
 # NOTICE credits Apache-2.0 code from fpnge and Unlicense code from fpng, and
 # src/exr_jph.c and exr_jph_table*.inc carry OpenJPH's BSD-2-Clause tables.

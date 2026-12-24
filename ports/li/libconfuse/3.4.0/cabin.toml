@@ -21,6 +21,9 @@ to = "include/confuse.h"
 [package]
 name = "cabin-ports/libconfuse"
 version = "3.4.0"
+description = "Parse configuration files with sections in C."
+repository = "https://github.com/libconfuse/libconfuse"
+keywords = ["configuration", "parsing"]
 # LICENSE (ISC) covers confuse.c, confuse.h, compat.h, lexer.l and
 # fmemopen.c, whose headers repeat it, and reallocarray.c, a copy of
 # OpenBSD's under the same ISC terms (:1).  confuse.c:101-142 is the

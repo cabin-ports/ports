@@ -46,6 +46,9 @@ to = "include/dns_sd.h"
 [package]
 name = "cabin-ports/mdnsresponder"
 version = "2881.120.11"
+description = "Discover services on a network with DNS Service Discovery."
+repository = "https://github.com/apple-oss-distributions/mDNSResponder"
+keywords = ["dns", "networking"]
 license = "BSD-3-Clause AND Apache-2.0"
 include = [
   "LICENSE",

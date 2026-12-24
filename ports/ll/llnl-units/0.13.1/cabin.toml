@@ -7,6 +7,9 @@ strip-prefix = "units-0.13.1"
 [package]
 name = "cabin-ports/llnl-units"
 version = "0.13.1"
+description = "Convert measurement units and parse their text representations at runtime."
+repository = "https://github.com/llnl/units"
+keywords = ["units", "conversion"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "NOTICE", "units"]
 

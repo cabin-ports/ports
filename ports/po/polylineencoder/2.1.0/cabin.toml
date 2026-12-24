@@ -7,6 +7,9 @@ strip-prefix = "polylineencoder-2.1.0"
 [package]
 name = "cabin-ports/polylineencoder"
 version = "2.1.0"
+description = "Encode and decode polylines in Google’s encoded polyline format using C++."
+repository = "https://github.com/vahancho/polylineencoder"
+keywords = ["geometry", "polylines"]
 license = "MIT"
 include = ["LICENSE", "src"]
 

@@ -6,6 +6,9 @@ strip-prefix = "googletest-1.17.0"
 [package]
 name = "cabin-ports/googletest"
 version = "1.17.0"
+description = "Write C++ unit tests and mocks with GoogleTest and GoogleMock."
+repository = "https://github.com/google/googletest"
+keywords = ["testing", "mocking"]
 license = "BSD-3-Clause"
 
 # GoogleTest's portable build is the single umbrella translation

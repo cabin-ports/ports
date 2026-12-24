@@ -34,6 +34,9 @@ to = "public/smb2/smb2.h"
 [package]
 name = "cabin-ports/libsmb2"
 version = "7.0.0"
+description = "Access or serve SMB2 and SMB3 file shares."
+repository = "https://github.com/sahlberg/libsmb2"
+keywords = ["smb", "networking"]
 # COPYING puts lib/ and the non-DCE/RPC headers of include/ under
 # LGPL-2.1-or-later.  The file headers state other terms for
 # include/smb2/smb2-ioctl.h (MIT), lib/md4c.c and lib/md4.h (RSA Data

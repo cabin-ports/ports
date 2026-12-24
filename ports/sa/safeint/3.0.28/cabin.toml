@@ -10,6 +10,9 @@ strip-prefix = "SafeInt-3.0.28a"
 [package]
 name = "cabin-ports/safeint"
 version = "3.0.28"
+description = "Manage integer overflow in C++ arithmetic."
+repository = "https://github.com/dcleblanc/SafeInt"
+keywords = ["integers", "overflow", "c++"]
 license = "MIT"
 include = ["LICENSE", "SafeInt.hpp", "safe_math.h", "safe_math_impl.h"]
 

@@ -9,6 +9,9 @@ strip-prefix = "plf_queue-008ac08e8240664863b35b4c198261fe5c989664"
 [package]
 name = "cabin-ports/plf-queue"
 version = "2.0.51"
+description = "Store values in a first-in, first-out container with an interface like std::queue."
+repository = "https://github.com/mattreecebentley/plf_queue"
+keywords = ["queue", "containers"]
 license = "Zlib"
 # The archive's own plf_tools.h and plf_tools_undef.h (v1.0.18) are left out:
 # the plf-tools package provides them, byte-identical.

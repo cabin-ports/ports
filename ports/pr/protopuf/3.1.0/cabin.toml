@@ -26,6 +26,9 @@ patches = ["patches/0001-include-string-in-array-h.patch"]
 [package]
 name = "cabin-ports/protopuf"
 version = "3.1.0"
+description = "Serialize data in a Protocol Buffers compatible format using C++ templates."
+repository = "https://github.com/PragmaTwice/protopuf"
+keywords = ["protobuf", "serialization"]
 license = "Apache-2.0"
 include = ["LICENSE", "README.md", "include", "patches"]
 

@@ -11,6 +11,9 @@ patches = ["patches/0001-add-aubio-include-forwarders.patch"]
 [package]
 name = "cabin-ports/aubio"
 version = "0.4.9"
+description = "Detect musical events in audio signals."
+repository = "https://github.com/aubio/aubio"
+keywords = ["music", "audio"]
 # LicenseRef-Ooura: src/spectral/ooura_fft8g.c, from Takuya Ooura's FFT package.
 license = "GPL-3.0-or-later AND LicenseRef-Ooura"
 include = ["AUTHORS", "COPYING", "README.md", "include", "patches", "src"]

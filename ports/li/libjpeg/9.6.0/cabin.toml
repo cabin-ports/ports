@@ -23,6 +23,8 @@ to = "jconfig.h"
 [package]
 name = "cabin-ports/libjpeg"
 version = "9.6.0"
+description = "Read and write JPEG images with the Independent JPEG Group library."
+keywords = ["jpeg", "images"]
 license = "IJG"
 include = [
   "README",

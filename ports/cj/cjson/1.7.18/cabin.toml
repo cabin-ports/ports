@@ -6,6 +6,9 @@ strip-prefix = "cJSON-1.7.18"
 [package]
 name = "cabin-ports/cjson"
 version = "1.7.18"
+description = "Parse JSON documents in C."
+repository = "https://github.com/DaveGamble/cJSON"
+keywords = ["json", "c"]
 license = "MIT"
 # Leaves out tests/: json-patch-tests is Apache-2.0, whose text upstream does
 # not ship.

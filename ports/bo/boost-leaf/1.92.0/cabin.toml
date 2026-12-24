@@ -7,6 +7,9 @@ strip-prefix = "leaf-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-leaf"
 version = "1.92.0"
+description = "Handle errors in C++11 programs with Boost.LEAF."
+repository = "https://github.com/boostorg/leaf"
+keywords = ["errors", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: its Asciidoctor
 # stylesheets (zajo-*.css) are labelled MIT but ship no licence text.

@@ -8,6 +8,9 @@ strip-prefix = "opentrackio-cpp-1.0.1"
 name = "cabin-ports/opentrackio-cpp"
 # Use the release tag. CMakeLists.txt and conanfile.py still say 0.9.1.
 version = "1.0.1"
+description = "Parse JSON messages from the SMPTE OpenTrackIO protocol in C++."
+repository = "https://github.com/mosys/opentrackio-cpp"
+keywords = ["json", "tracking"]
 license = "MIT"
 include = ["LICENCE", "include", "src"]
 

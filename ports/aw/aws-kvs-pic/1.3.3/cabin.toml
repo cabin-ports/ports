@@ -7,6 +7,9 @@ strip-prefix = "amazon-kinesis-video-streams-pic-1.3.3"
 [package]
 name = "cabin-ports/aws-kvs-pic"
 version = "1.3.3"
+description = "Use platform-independent components for Amazon Kinesis Video Streams."
+repository = "https://github.com/awslabs/amazon-kinesis-video-streams-pic"
+keywords = ["video", "streaming"]
 license = "Apache-2.0"
 include = ["LICENSE", "NOTICE", "src"]
 

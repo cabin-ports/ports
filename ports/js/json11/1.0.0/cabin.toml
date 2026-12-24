@@ -7,6 +7,9 @@ strip-prefix = "json11-1.0.0"
 [package]
 name = "cabin-ports/json11"
 version = "1.0.0"
+description = "Read and serialize JSON values with C++11."
+repository = "https://github.com/dropbox/json11"
+keywords = ["json", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "json11.hpp", "json11.cpp"]
 

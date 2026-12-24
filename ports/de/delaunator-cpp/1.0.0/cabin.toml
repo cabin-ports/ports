@@ -7,6 +7,9 @@ strip-prefix = "delaunator-cpp-1.0.0"
 [package]
 name = "cabin-ports/delaunator-cpp"
 version = "1.0.0"
+description = "Construct Delaunay triangulations in C++."
+repository = "https://github.com/abellgithub/delaunator-cpp"
+keywords = ["triangulation", "c++"]
 # ISC covers the code translated from mapbox/delaunator.
 license = "MIT AND ISC"
 include = [

@@ -7,6 +7,9 @@ strip-prefix = "mcap-releases-cpp-v2.2.0"
 [package]
 name = "cabin-ports/mcap"
 version = "2.2.0"
+description = "Record application logs in the MCAP file format."
+repository = "https://github.com/foxglove/mcap"
+keywords = ["logging", "robotics"]
 # intervaltree.hpp is adapted from ekg/intervaltree, which is MIT as well.
 license = "MIT"
 # The archive is the whole monorepo; only the C++ library and its license are kept.

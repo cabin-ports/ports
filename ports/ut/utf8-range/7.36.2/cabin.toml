@@ -10,6 +10,9 @@ strip-prefix = "protobuf-36.2"
 [package]
 name = "cabin-ports/utf8-range"
 version = "7.36.2"
+description = "Validate UTF-8 byte sequences and find their longest valid prefix."
+repository = "https://github.com/protocolbuffers/protobuf"
+keywords = ["unicode", "utf-8", "c"]
 license = "MIT"
 # Ships only the library and its LICENSE.  The rest of third_party/utf8_range
 # is benchmarks, sample texts, tests and a fuzzer; of those, lemire-*.c and

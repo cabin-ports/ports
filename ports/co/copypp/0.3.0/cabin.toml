@@ -32,6 +32,9 @@ patches = ["patches/0001-include-typeinfo.patch"]
 [package]
 name = "cabin-ports/copypp"
 version = "0.3.0"
+description = "Copy fields between different C++ data types."
+repository = "https://github.com/i-curve/copypp"
+keywords = ["types"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

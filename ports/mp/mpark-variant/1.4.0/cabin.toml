@@ -7,6 +7,9 @@ strip-prefix = "variant-1.4.0"
 [package]
 name = "cabin-ports/mpark-variant"
 version = "1.4.0"
+description = "Use a C++17-style variant type in C++11 and later."
+repository = "https://github.com/mpark/variant"
+keywords = ["variant", "types"]
 license = "BSL-1.0"
 include = ["LICENSE.md", "include"]
 

@@ -9,6 +9,9 @@ strip-prefix = "bustache-af10816ce3d2ff8577fd27caa2c1005c01d8069b"
 [package]
 name = "cabin-ports/bustache"
 version = "2024.11.18"
+description = "Render Mustache templates from C++20."
+repository = "https://github.com/jamboree/bustache"
+keywords = ["templates", "mustache"]
 license = "BSL-1.0"
 include = ["README.md", "include", "src"]
 

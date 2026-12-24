@@ -22,6 +22,9 @@ to = "include/brg_types.h"
 [package]
 name = "cabin-ports/libaesgm"
 version = "2025.11.24"
+description = "Use the AES block cipher from C or C++."
+repository = "https://github.com/BrianGladman/aes"
+keywords = ["aes", "encryption"]
 # aestab.c:386-389 bases the startup initializer on code Joe Lowe placed in the public
 # domain, so it adds no term.
 license = "Brian-Gladman-2-Clause"

@@ -7,6 +7,9 @@ strip-prefix = "typeof-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-typeof"
 version = "1.92.0"
+description = "Emulate a typeof operator for C++ expressions."
+repository = "https://github.com/boostorg/typeof"
+keywords = ["types"]
 license = "BSL-1.0"
 
 [dependencies]

@@ -15,6 +15,9 @@ strip-prefix = "flatbuffers-25.12.19-2026-02-06-03fffb2"
 [package]
 name = "cabin-ports/flatbuffers"
 version = "25.12.19"
+description = "Serialize data in the FlatBuffers binary format."
+repository = "https://github.com/google/flatbuffers"
+keywords = ["flatbuffers", "serialization"]
 license = "Apache-2.0"
 include = [
   "LICENSE",

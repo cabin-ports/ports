@@ -7,6 +7,9 @@ strip-prefix = "patternia-0.9.7"
 [package]
 name = "cabin-ports/patternia"
 version = "0.9.7"
+description = "Match literals, variants and structure members with C++17 patterns."
+repository = "https://github.com/patternia/patternia"
+keywords = ["pattern-matching", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

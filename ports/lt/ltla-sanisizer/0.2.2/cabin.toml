@@ -11,6 +11,9 @@ strip-prefix = "sanisizer-0.2.2"
 [package]
 name = "cabin-ports/ltla-sanisizer"
 version = "0.2.2"
+description = "Check array and container sizes for integer overflow in C++."
+repository = "https://github.com/LTLA/sanisizer"
+keywords = ["integers", "containers"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

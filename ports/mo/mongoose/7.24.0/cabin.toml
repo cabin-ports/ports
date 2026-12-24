@@ -8,6 +8,9 @@ strip-prefix = "mongoose-7.24"
 name = "cabin-ports/mongoose"
 # Upstream's tag is 7.24 (mongoose.h:23 MG_VERSION "7.24").
 version = "7.24.0"
+description = "Add networking to embedded applications."
+repository = "https://github.com/cesanta/mongoose"
+keywords = ["embedded", "networking"]
 # LICENSE and the headers of mongoose.c and mongoose.h: GPL-2.0 with no "or
 # later"; the commercial alternative is a licence sold separately.
 # Both files also hold code under its own stated terms: MIT (BearSSL- and

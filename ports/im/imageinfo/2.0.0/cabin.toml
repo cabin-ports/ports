@@ -7,6 +7,9 @@ strip-prefix = "imageinfo-2.0.0"
 [package]
 name = "cabin-ports/imageinfo"
 version = "2.0.0"
+description = "Read image dimensions and format without loading the entire image."
+repository = "https://github.com/xiaozhuai/imageinfo"
+keywords = ["images", "metadata"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

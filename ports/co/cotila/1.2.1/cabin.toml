@@ -7,6 +7,9 @@ strip-prefix = "cotila-1.2.1"
 [package]
 name = "cabin-ports/cotila"
 version = "1.2.1"
+description = "Perform linear algebra at compile time in C++."
+repository = "https://github.com/calebzulawski/cotila"
+keywords = ["linear-algebra", "c++"]
 license = "Apache-2.0"
 include = ["AUTHORS", "LICENSE", "include"]
 

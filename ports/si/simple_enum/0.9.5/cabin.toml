@@ -7,6 +7,9 @@ strip-prefix = "simple_enum-0.9.5"
 [package]
 name = "cabin-ports/simple_enum"
 version = "0.9.5"
+description = "Iterate over bounded C++ enumerations with range views."
+repository = "https://github.com/arturbac/simple_enum"
+keywords = ["enum", "ranges", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "include"]
 

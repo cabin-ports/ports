@@ -16,6 +16,9 @@ fill = { GIT_FULL_API_VERSION = "unknown", LIBGUL_API_VERSION = "2.13" }
 [package]
 name = "cabin-ports/gul14"
 version = "2.13.1"
+description = "Use C++14 utilities for containers, type traits and numerical calculations."
+repository = "https://github.com/gul-cpp/gul14"
+keywords = ["utilities", "c++"]
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:252-313.
 # hexdump.h:141 credits a Stack Overflow answer by epatel for the hexdump
 # layout; its copyright significance is uncertain.

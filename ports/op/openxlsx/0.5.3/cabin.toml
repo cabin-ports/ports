@@ -42,6 +42,8 @@ to = "OpenXLSX/headers/OpenXLSX-Exports.hpp"
 name = "cabin-ports/openxlsx"
 # The release tag and README.md say 0.5.3. CMakeLists.txt still says 0.5.2.
 version = "0.5.3"
+description = "Read, edit and create Excel workbooks in C++."
+keywords = ["xlsx", "spreadsheets"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE.md",

@@ -7,6 +7,9 @@ strip-prefix = "redis-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-redis"
 version = "1.92.0"
+description = "Communicate with Redis asynchronously using Boost.Asio."
+repository = "https://github.com/boostorg/redis"
+keywords = ["redis", "async", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

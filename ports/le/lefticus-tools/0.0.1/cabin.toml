@@ -8,6 +8,9 @@ strip-prefix = "tools-8f3702fb70bfee80ef28e48472dc62bdb4713b1f"
 [package]
 name = "cabin-ports/lefticus-tools"
 version = "0.0.1"
+description = "Use C++ utilities such as currying to supply function arguments in stages."
+repository = "https://github.com/lefticus/tools"
+keywords = ["functional", "c++"]
 # lambda_coroutines.hpp:39 and has_move_ctor.hpp:46 credit Stack Overflow posts
 # for short snippets; their copyright significance is uncertain.
 license = "MIT AND Unlicense"

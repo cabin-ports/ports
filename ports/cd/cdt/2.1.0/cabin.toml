@@ -7,6 +7,9 @@ strip-prefix = "CDT-2.1.0"
 [package]
 name = "cabin-ports/cdt"
 version = "2.1.0"
+description = "Generate and refine constrained Delaunay triangulations in C++."
+repository = "https://github.com/artem-ogre/CDT"
+keywords = ["triangulation", "geometry"]
 license = "MPL-2.0 AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception"
 # CDT/LICENSE (MPL-2.0) covers the library; CDT/include/predicates.h is
 # BSD-3-Clause (CDT/LICENSE-predicates.txt) and portable_nth_element.hpp is

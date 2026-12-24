@@ -9,6 +9,9 @@ strip-prefix = "fpzip-1.3.0"
 [package]
 name = "cabin-ports/fpzip"
 version = "1.3.0"
+description = "Compress two- and three-dimensional arrays of floating-point values."
+repository = "https://github.com/llnl/fpzip"
+keywords = ["compression", "arrays"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "NOTICE", "include", "src"]
 # README.md:14-15 states conformance to C++98 and C89; C++14 is the oldest

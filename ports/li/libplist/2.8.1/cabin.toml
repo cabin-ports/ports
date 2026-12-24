@@ -12,6 +12,9 @@ strip-prefix = "libplist-2.8.1"
 [package]
 name = "cabin-ports/libplist"
 version = "2.8.1"
+description = "Work with Apple property lists in binary, XML, JSON and OpenStep formats."
+repository = "https://github.com/libimobiledevice/libplist"
+keywords = ["plist", "serialization"]
 license = "LGPL-2.1-or-later AND MIT"
 # The libraries are LGPL-2.1-or-later (COPYING.LESSER, whose text
 # libcnary/COPYING repeats).  src/jsmn.c and jsmn.h (Serge A. Zaitsev's jsmn) and

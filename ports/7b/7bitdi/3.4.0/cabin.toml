@@ -8,6 +8,9 @@ strip-prefix = "7bitDI-3.4.0"
 [package]
 name = "cabin-ports/7bitdi"
 version = "3.4.0"
+description = "Supply dependencies to C++17 objects through dependency injection."
+repository = "https://github.com/7bitcoder/7bitDI"
+keywords = ["c++", "dependency-injection"]
 license = "MIT"
 include = ["LICENSE", "README.md", "Include", "Source"]
 

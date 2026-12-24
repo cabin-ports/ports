@@ -15,6 +15,9 @@ fill = { FULL_VERSION = "26.10.0" }
 [package]
 name = "cabin-ports/gul17"
 version = "26.10.0"
+description = "Use common utility functions and types in C++17 programs."
+repository = "https://github.com/gul-cpp/gul17"
+keywords = ["utilities", "c++"]
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:225-286;
 # span.h is BSL-1.0, expected.h otherwise CC0-1.0.  hexdump.h:144 credits a
 # Stack Overflow answer by epatel for the hexdump layout; its copyright

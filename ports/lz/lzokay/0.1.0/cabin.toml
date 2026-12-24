@@ -10,6 +10,9 @@ strip-prefix = "lzokay-db2df1fcbebc2ed06c10f727f72567d40f06a2be"
 [package]
 name = "cabin-ports/lzokay"
 version = "0.1.0"
+description = "Work with LZO compression in C++14."
+repository = "https://github.com/AxioDL/lzokay"
+keywords = ["compression", "lzo"]
 license = "MIT"
 include = ["LICENSE", "lzokay-c", "lzokay.cpp", "lzokay.hpp"]
 

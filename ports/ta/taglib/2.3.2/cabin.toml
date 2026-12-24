@@ -33,6 +33,9 @@ TAGLIB_WITH_VORBIS = true
 [package]
 name = "cabin-ports/taglib"
 version = "2.3.2"
+description = "Read and edit metadata in audio files."
+repository = "https://github.com/taglib/taglib"
+keywords = ["audio", "tags", "metadata"]
 # Most files are LGPL-2.1 or, alternatively, MPL-1.1; taglib/it/itfile.h,
 # taglib/mod/modfileprivate.h and bindings/c/tag_c.* offer only LGPL-2.1.
 license = "LGPL-2.1-only"

@@ -10,6 +10,10 @@ name = "cabin-ports/sfparse"
 # so the version is the commit date (2026-06-04) of the pinned commit
 # 4b313cfd2e1b389ae632b36dcd50402307289af2 as YYYY.M.D.
 version = "2026.6.4"
+description = "Parse structured field values for HTTP in C."
+repository = "https://github.com/ngtcp2/sfparse"
+documentation = "https://nghttp2.org/sfparse/"
+keywords = ["http", "parser"]
 license = "MIT"
 include = ["COPYING", "README.rst", "sfparse.c", "sfparse.h"]
 

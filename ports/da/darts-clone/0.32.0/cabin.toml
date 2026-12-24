@@ -9,6 +9,9 @@ name = "cabin-ports/darts-clone"
 # Upstream tag v0.32h; the header's DARTS_VERSION is "0.32" (darts.h:8), and
 # Cabin versions have three components.
 version = "0.32.0"
+description = "Store and search keys in a double-array trie."
+repository = "https://github.com/s-yata/darts-clone"
+keywords = ["trie", "search"]
 license = "BSD-2-Clause"
 include = ["COPYING.md", "include"]
 

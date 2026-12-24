@@ -29,6 +29,9 @@ patches = ["patches/0001-include-limits.patch"]
 [package]
 name = "cabin-ports/minisat-master-keying"
 version = "2.3.6"
+description = "Solve Boolean satisfiability problems with a C++ fork of MiniSAT."
+repository = "https://github.com/master-keying/minisat"
+keywords = ["sat", "logic"]
 license = "MIT"
 include = ["LICENSE", "README.md", "minisat", "patches"]
 

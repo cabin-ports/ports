@@ -7,6 +7,9 @@ strip-prefix = "container-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-container"
 version = "1.92.0"
+description = "Use standard-style C++ containers and Boost extensions."
+repository = "https://github.com/boostorg/container"
+keywords = ["containers", "boost"]
 license = "BSL-1.0 AND CC0-1.0 AND LicenseRef-Courpron-2007"
 # `include` lists the tree without doc/, the documentation nothing here
 # builds: container.qbk quotes several paragraphs of Matt Austern's Dr.

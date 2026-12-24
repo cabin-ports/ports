@@ -7,6 +7,9 @@ strip-prefix = "mpl-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-mpl"
 version = "1.92.0"
+description = "Build C++ template metaprograms with Boost.MPL."
+repository = "https://github.com/boostorg/mpl"
+keywords = ["metaprogramming", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: doc/tutorial is an
 # excerpt from the book "C++ Template Metaprogramming", copyright Pearson

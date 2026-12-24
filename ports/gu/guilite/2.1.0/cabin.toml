@@ -7,6 +7,9 @@ strip-prefix = "GuiLite-2.1"
 [package]
 name = "cabin-ports/guilite"
 version = "2.1.0"
+description = "Build graphical user interfaces with a single C++ header."
+repository = "https://github.com/idea4good/GuiLite"
+keywords = ["gui", "c++"]
 license = "Apache-2.0"
 include = ["GuiLite.h", "LICENSE"]
 

@@ -7,6 +7,9 @@ strip-prefix = "AutoDock-Vina-1.2.7"
 [package]
 name = "cabin-ports/autodock-vina"
 version = "1.2.7"
+description = "Model molecular docking with AutoDock Vina."
+repository = "https://github.com/forlilab/AutoDock-Vina"
+keywords = ["docking", "modeling"]
 # Upstream builds C++14 on macOS (build/mac/release/Makefile:6) and C++11
 # elsewhere; the Boost 1.92 ports it requires take C++14.
 cxx-standard = "c++14"

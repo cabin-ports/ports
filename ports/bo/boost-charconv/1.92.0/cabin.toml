@@ -7,6 +7,9 @@ strip-prefix = "charconv-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-charconv"
 version = "1.92.0"
+description = "Convert numbers to and from text with a charconv implementation for C++14."
+repository = "https://github.com/boostorg/charconv"
+keywords = ["conversion", "boost"]
 license = "BSL-1.0 AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0)"
 
 [dependencies]

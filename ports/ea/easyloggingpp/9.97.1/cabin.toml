@@ -7,6 +7,9 @@ strip-prefix = "easyloggingpp-9.97.1"
 [package]
 name = "cabin-ports/easyloggingpp"
 version = "9.97.1"
+description = "Configure application logging in C++ with a single header."
+repository = "https://github.com/abumq/easyloggingpp"
+keywords = ["logging", "c++"]
 license = "MIT"
 include = ["ACKNOWLEDGEMENTS.md", "LICENSE", "src/easylogging++.cc", "src/easylogging++.h"]
 # Upstream's build_static_lib target (CMakeLists.txt:55-62) requires C++14

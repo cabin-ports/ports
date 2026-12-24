@@ -7,6 +7,9 @@ strip-prefix = "atomic_queue-1.9.4"
 [package]
 name = "cabin-ports/atomic_queue"
 version = "1.9.4"
+description = "Pass data between concurrent producers and consumers with C++ ring buffers."
+repository = "https://github.com/max0x7ba/atomic_queue"
+keywords = ["queues", "concurrency", "c++"]
 license = "MIT"
 include = ["LICENSE", "include/atomic_queue"]
 

@@ -7,6 +7,9 @@ strip-prefix = "expected-1.4.0"
 [package]
 name = "cabin-ports/zeus_expected"
 version = "1.4.0"
+description = "Represent a result or an error with a C++17 backport of std::expected."
+repository = "https://github.com/zeus-cpp/expected"
+keywords = ["expected", "errors"]
 # README.md's acknowledgements name tl-expected (CC0-1.0) as the code base the header came from.
 license = "MIT AND CC0-1.0"
 include = ["LICENSE", "README.md", "include"]

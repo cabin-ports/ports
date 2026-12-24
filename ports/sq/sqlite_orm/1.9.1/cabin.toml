@@ -7,6 +7,9 @@ strip-prefix = "sqlite_orm-1.9.1"
 [package]
 name = "cabin-ports/sqlite_orm"
 version = "1.9.1"
+description = "Map C++ objects to SQLite tables with a header-only library."
+repository = "https://github.com/fnc12/sqlite_orm"
+keywords = ["sqlite", "orm", "c++"]
 # sqlite_orm.h:676-677 credits Stack Overflow answer 37617906 (CC BY-SA 3.0) for static_if; its copyright significance is uncertain.
 # sqlite_orm.h:4079-4080 cites Stack Overflow answer 34672753 (CC BY-SA 3.0) for is_base_of_template; its copyright significance is uncertain.
 # LICENSE is AGPL-3.0 with no "or later".  COMM-LICENSE is upstream's paid

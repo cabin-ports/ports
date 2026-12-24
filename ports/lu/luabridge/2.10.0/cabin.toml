@@ -7,6 +7,9 @@ strip-prefix = "LuaBridge-2.10"
 [package]
 name = "cabin-ports/luabridge"
 version = "2.10.0"
+description = "Map data, functions and classes between C++ and Lua with LuaBridge."
+repository = "https://github.com/vinniefalco/LuaBridge"
+keywords = ["lua", "bindings"]
 # MIT (the SPDX tag of every file under Source/, README.md "MIT Licensed") and
 # the Loki notice quoted in detail/TypeList.h.  The archive has no license file.
 license = "MIT AND HPND-sell-variant"

@@ -7,6 +7,9 @@ strip-prefix = "LAStools-2.0.5"
 [package]
 name = "cabin-ports/laslib"
 version = "2.0.5"
+description = "Process LiDAR point clouds in LAS and LAZ formats."
+repository = "https://github.com/LAStools/LAStools"
+keywords = ["lidar", "point-clouds"]
 # LASlib's file headers grant the GNU Lesser General Licence without a version
 # (LASlib/inc/lasreader.hpp:19-21), and COPYING.txt is the LGPL version 2.1,
 # whose section 13 lets the recipient choose any version ever published when

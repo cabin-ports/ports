@@ -7,6 +7,9 @@ strip-prefix = "bimap-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-bimap"
 version = "1.92.0"
+description = "Look up values in either direction with bidirectional maps."
+repository = "https://github.com/boostorg/bimap"
+keywords = ["maps", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without doc/, the documentation nothing here
 # builds: doc/html/images/extern/googlesoc.png is Google's Summer of Code

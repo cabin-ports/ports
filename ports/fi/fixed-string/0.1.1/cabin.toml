@@ -7,6 +7,9 @@ strip-prefix = "fixed_string-0.1.1"
 [package]
 name = "cabin-ports/fixed-string"
 version = "0.1.1"
+description = "Store strings with a fixed capacity in C++."
+repository = "https://github.com/unterumarmung/fixed_string"
+keywords = ["strings", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

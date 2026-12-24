@@ -7,6 +7,9 @@ strip-prefix = "odeint-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-odeint"
 version = "1.92.0"
+description = "Solve ordinary differential equations in C++."
+repository = "https://github.com/boostorg/odeint"
+keywords = ["numerics", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

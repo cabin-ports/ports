@@ -9,6 +9,9 @@ name = "cabin-ports/fastfeat"
 # Upstream tags this release VERSION_2_1 (its README still says 2.0); Cabin
 # versions have three components.
 version = "2.1.0"
+description = "Detect FAST features in images from C or C++."
+repository = "https://github.com/edrosten/fast-C-src"
+keywords = ["vision", "images"]
 # BSD-3-Clause, from upstream's LICENSE; no source file carries a header.
 license = "BSD-3-Clause"
 

@@ -48,6 +48,9 @@ NANOARROW_NAMESPACE_DEFINE = "// #define NANOARROW_NAMESPACE YourNamespaceHere"
 [package]
 name = "cabin-ports/nanoarrow"
 version = "0.9.0"
+description = "Work with Apache Arrow data and stream interfaces in C."
+repository = "https://github.com/apache/arrow-nanoarrow"
+keywords = ["arrow", "c"]
 license = "Apache-2.0"
 # The core library's sources and the headers upstream installs
 # (CMakeLists.txt:150-172), at the paths they include each other by, so

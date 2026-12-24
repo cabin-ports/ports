@@ -10,6 +10,9 @@ strip-prefix = "decimal_for_cpp-599372ee214ab37b5c0fc68148352321978f20ed"
 [package]
 name = "cabin-ports/decimal_for_cpp"
 version = "1.21.0"
+description = "Use fixed-point decimal arithmetic for monetary values in C++."
+repository = "https://github.com/vpiotr/decimal_for_cpp"
+keywords = ["decimal", "fixed-point"]
 license = "BSD-3-Clause"
 include = ["doc/license.txt", "include"]
 

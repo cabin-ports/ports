@@ -7,6 +7,9 @@ strip-prefix = "cargs-1.2.0"
 [package]
 name = "cabin-ports/cargs"
 version = "1.2.0"
+description = "Parse command-line arguments in C or C++."
+repository = "https://github.com/likle/cargs"
+keywords = ["cli", "arguments"]
 license = "MIT"
 include = ["LICENSE.md", "README.md", "include", "src"]
 

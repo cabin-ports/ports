@@ -7,6 +7,9 @@ strip-prefix = "pprint-0.9.1"
 [package]
 name = "cabin-ports/pprint"
 version = "0.9.1"
+description = "Format C++ values for display with a single header."
+repository = "https://github.com/p-ranav/pprint"
+keywords = ["formatting", "c++"]
 # include/pprint.hpp:49 credits http://loungecpp.wikidot.com/tips-and-tricks:indices
 # for its index-sequence idiom; its copyright significance is uncertain.
 license = "MIT"

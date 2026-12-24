@@ -9,6 +9,9 @@ strip-prefix = "jsoncpp-1.9.8"
 [package]
 name = "cabin-ports/jsoncpp"
 version = "1.9.8"
+description = "Read and write JSON documents in C++."
+repository = "https://github.com/open-source-parsers/jsoncpp"
+keywords = ["json", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "src/lib_json"]
 

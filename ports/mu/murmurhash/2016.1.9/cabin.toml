@@ -9,6 +9,9 @@ name = "cabin-ports/murmurhash"
 # Upstream has no tags or releases; 2016.1.9 is the date of this commit
 # (YYYY.M.D), "Update README.md".
 version = "2016.1.9"
+description = "Compute hashes with the MurmurHash family of functions."
+repository = "https://github.com/aappleby/smhasher"
+keywords = ["hashing"]
 # README.md: all MurmurHash versions are public domain, and the headers of the
 # packaged files say so.  The SMHasher test suite, which README.md puts under
 # the MIT license, is not packaged.

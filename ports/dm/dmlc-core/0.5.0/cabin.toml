@@ -22,6 +22,9 @@ patches = ["patches/0001-include-missing-standard-headers.patch"]
 name = "cabin-ports/dmlc-core"
 # The v0.5 tag decides the version; CMakeLists.txt:3 still says 0.3.
 version = "0.5.0"
+description = "Use common utilities for distributed machine learning libraries."
+repository = "https://github.com/dmlc/dmlc-core"
+keywords = ["machine-learning"]
 # LICENSE is Apache-2.0; the bundled moodycamel queue is BSD-2-Clause
 # (include/dmlc/concurrentqueue.h:8-28) and its semaphore Zlib
 # (blockingconcurrentqueue.h:45-65).

@@ -7,6 +7,9 @@ strip-prefix = "expected-1.3.1"
 [package]
 name = "cabin-ports/tl-expected"
 version = "1.3.1"
+description = "Return a value or an error using an expected type with functional operations."
+repository = "https://github.com/TartanLlama/expected"
+keywords = ["errors", "expected"]
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.hpp:330-391.
 license = "CC0-1.0 AND CC-BY-SA-3.0"
 include = ["COPYING", "include"]

@@ -7,6 +7,9 @@ strip-prefix = "utility-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-utility"
 version = "1.92.0"
+description = "Use Boost helpers for base classes, members and binary literals."
+repository = "https://github.com/boostorg/utility"
+keywords = ["utilities", "boost"]
 license = "BSL-1.0 AND HPND-sell-variant"
 
 [dependencies]

@@ -7,6 +7,9 @@ strip-prefix = "gzip-hpp-0.1.0"
 [package]
 name = "cabin-ports/gzip-hpp"
 version = "0.1.0"
+description = "Compress and decompress gzip data in C++."
+repository = "https://github.com/mapbox/gzip-hpp"
+keywords = ["gzip", "compression"]
 license = "BSD-2-Clause"
 include = ["LICENSE.md", "include"]
 

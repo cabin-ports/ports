@@ -7,6 +7,9 @@ strip-prefix = "GSL-5.0.1"
 [package]
 name = "cabin-ports/ms-gsl"
 version = "5.0.1"
+description = "Use types and functions that support the C++ Core Guidelines."
+repository = "https://github.com/microsoft/GSL"
+keywords = ["guidelines", "c++"]
 license = "MIT"
 # include/gsl is what upstream installs (CMakeLists.txt); include/
 # itself also holds a CMakeLists.txt.

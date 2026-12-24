@@ -8,6 +8,9 @@ strip-prefix = "Exceptions-cpp_0.3.2"
 [package]
 name = "cabin-ports/platform-exceptions"
 version = "0.3.2"
+description = "Check C++ preconditions such as non-null arguments and raise exceptions on failure."
+repository = "https://github.com/linksplatform/Exceptions"
+keywords = ["exceptions"]
 # The nuspec and ConanCenter say MIT; LICENSE, the only licence text, decides.
 license = "Unlicense"
 include = [

@@ -7,6 +7,9 @@ strip-prefix = "qpOASES-releases-3.2.2"
 [package]
 name = "cabin-ports/qpoases"
 version = "3.2.2"
+description = "Solve quadratic programs with an online active set strategy."
+repository = "https://github.com/coin-or/qpOASES"
+keywords = ["optimization", "math"]
 # LGPL-2.1-or-later: the file headers of include/ and src/.  A program that
 # links the static library carries the obligations of LGPL-2.1 section 6.
 # src/SparseSolver.cpp:1166-1412 adapts Ipopt's IpMumpsSolverInterface.cpp

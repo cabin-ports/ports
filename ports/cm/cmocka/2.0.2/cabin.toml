@@ -26,6 +26,8 @@ fill = { cmocka_VERSION_MAJOR = "2", cmocka_VERSION_MINOR = "0", cmocka_VERSION_
 [package]
 name = "cabin-ports/cmocka"
 version = "2.0.2"
+description = "Write C unit tests with mock objects."
+keywords = ["testing", "mock", "c"]
 license = "Apache-2.0"
 include = ["AUTHORS", "LICENSE", "include", "public", "src"]
 # Upstream builds C99 (src/CMakeLists.txt:52-55); C11 is the oldest

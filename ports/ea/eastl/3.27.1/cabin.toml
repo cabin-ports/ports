@@ -9,6 +9,9 @@ strip-prefix = "EASTL-3.27.01"
 [package]
 name = "cabin-ports/eastl"
 version = "3.27.1"
+description = "Use C++ containers, iterators and algorithms from the EA Standard Template Library."
+repository = "https://github.com/electronicarts/EASTL"
+keywords = ["containers", "algorithms", "c++"]
 # include/EASTL/type_traits.h:542 credits Walter Brown for the is_function
 # implementation; its copyright significance is uncertain.
 license = "BSD-3-Clause AND HPND-sell-variant AND MIT"

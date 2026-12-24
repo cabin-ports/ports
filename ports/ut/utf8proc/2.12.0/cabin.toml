@@ -7,6 +7,9 @@ strip-prefix = "utf8proc-2.12.0"
 [package]
 name = "cabin-ports/utf8proc"
 version = "2.12.0"
+description = "Normalize and process Unicode text in C."
+repository = "https://github.com/JuliaStrings/utf8proc"
+keywords = ["unicode", "utf-8", "c"]
 license = "MIT AND LicenseRef-Unicode-Data-2007"
 # LICENSE.md carries both the MIT terms and the Unicode data license
 # that covers utf8proc_data.c.

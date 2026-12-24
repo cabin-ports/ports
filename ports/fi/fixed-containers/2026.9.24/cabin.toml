@@ -9,6 +9,9 @@ strip-prefix = "fixed-containers-76110158e904c83eca4c4a5f1dc36629be4d706e"
 [package]
 name = "cabin-ports/fixed-containers"
 version = "2026.9.24"
+description = "Use fixed-capacity C++20 containers defined in headers."
+repository = "https://github.com/teslamotors/fixed-containers"
+keywords = ["containers", "c++"]
 # type_name.hpp:11-14 credits Stack Overflow answer 56766138 (CC BY-SA) for type_name(); its copyright significance is uncertain.
 license = "MIT AND Apache-2.0 WITH LLVM-exception AND Unlicense"
 include = ["LICENSE", "README.md", "include"]

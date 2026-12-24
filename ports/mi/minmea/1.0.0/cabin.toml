@@ -13,6 +13,9 @@ to = "minmea_compat.h"
 [package]
 name = "cabin-ports/minmea"
 version = "1.0.0"
+description = "Parse NMEA 0183 messages from GPS receivers in C."
+repository = "https://github.com/kosma/minmea"
+keywords = ["gps", "nmea"]
 license = "WTFPL OR MIT OR LGPL-3.0-or-later"
 include = ["COPYING", "LICENSE.LGPL-3.0", "LICENSE.MIT", "LICENSE.grants", "minmea.c", "minmea.h", "minmea_compat.h"]
 

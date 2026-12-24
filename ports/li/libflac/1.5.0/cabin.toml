@@ -67,6 +67,9 @@ to = "public/FLAC++/metadata.h"
 [package]
 name = "cabin-ports/libflac"
 version = "1.5.0"
+description = "Encode and decode lossless FLAC audio."
+repository = "https://github.com/xiph/flac"
+keywords = ["audio", "flac"]
 license = "BSD-3-Clause AND CC0-1.0"
 # The libraries are BSD-3-Clause (COPYING.Xiph); the GPL, LGPL and FDL
 # texts cover the programs, their share/ headers and the documentation,

@@ -7,6 +7,9 @@ strip-prefix = "asio-asio-1-38-2"
 [package]
 name = "cabin-ports/asio"
 version = "1.38.2"
+description = "Handle asynchronous networking and low-level I/O in C++."
+repository = "https://github.com/chriskohlhoff/asio"
+keywords = ["networking", "async", "c++"]
 # The getaddrinfo emulation held on 2026-11-12 (socket_ops.ipp) compiles only
 # without ASIO_HAS_GETADDRINFO, which config.hpp sets on every supported
 # target.  A consumer compiles it by defining ASIO_DISABLE_GETADDRINFO, or

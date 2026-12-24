@@ -37,6 +37,9 @@ patches = ["patches/0001-include-algorithm.patch"]
 [package]
 name = "cabin-ports/dimcli"
 version = "7.7.0"
+description = "Parse command line arguments in C++ with DimCli."
+repository = "https://github.com/gknowles/dimcli"
+keywords = ["cli", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "libs", "patches"]
 

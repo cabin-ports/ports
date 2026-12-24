@@ -72,6 +72,9 @@ to = "cabin/include/srtp2/crypto_types.h"
 [package]
 name = "cabin-ports/libsrtp"
 version = "2.8.2"
+description = "Use the Secure Real-time Transport Protocol for media streams."
+repository = "https://github.com/cisco/libsrtp"
+keywords = ["srtp", "media"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE",

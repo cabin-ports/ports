@@ -75,6 +75,9 @@ to = "hiredis/adapters/redismoduleapi.h"
 [package]
 name = "cabin-ports/hiredis"
 version = "1.5.1"
+description = "Send Redis commands from a C client."
+repository = "https://github.com/redis/hiredis"
+keywords = ["redis", "client"]
 # COPYING is BSD-3-Clause.  ffc.h, which read.c includes (read.c:51-67), is
 # MIT (ffc.h:1, full text in the file).
 # adapters/qt.h carries its own BSD-2-Clause terms.

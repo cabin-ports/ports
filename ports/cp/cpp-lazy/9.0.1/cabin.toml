@@ -7,6 +7,9 @@ strip-prefix = "cpp-lazy-9.0.1"
 [package]
 name = "cabin-ports/cpp-lazy"
 version = "9.0.1"
+description = "Evaluate C++ iterator operations only when their results are needed."
+repository = "https://github.com/ICreateYank/cpp-lazy"
+keywords = ["iterators", "lazy", "c++"]
 # include/Lz/detail/iterators/flatten.hpp:89 credits a Stack Overflow answer
 # (a/21076724) for flatten_wrapper; its copyright significance is uncertain.
 license = "MIT"

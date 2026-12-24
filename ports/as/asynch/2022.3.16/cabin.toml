@@ -9,6 +9,9 @@ strip-prefix = "async.h-427bd46a1389b594f6963df38323ebb38e55e93f"
 [package]
 name = "cabin-ports/asynch"
 version = "2022.3.16"
+description = "Write asynchronous routines without a separate stack for each routine."
+repository = "https://github.com/naasking/async.h"
+keywords = ["async"]
 # async/async-sem.h:3 credits protothreads for the semaphore; its copyright
 # significance is uncertain.
 license = "BSD-3-Clause"

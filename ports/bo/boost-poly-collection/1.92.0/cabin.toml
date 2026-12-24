@@ -10,6 +10,9 @@ strip-prefix = "poly_collection-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-poly-collection"
 version = "1.92.0"
+description = "Store polymorphic objects in C++ containers."
+repository = "https://github.com/boostorg/poly_collection"
+keywords = ["containers", "boost"]
 license = "BSL-1.0 AND (MIT OR NCSA)"
 
 [dependencies]

@@ -29,6 +29,9 @@ to = "include/wordbreak.h"
 [package]
 name = "cabin-ports/libunibreak"
 version = "8.0.1"
+description = "Determine word and line breaks in Unicode text."
+repository = "https://github.com/adah1972/libunibreak"
+keywords = ["unicode", "text"]
 # Unicode-3.0: README.md says the Unicode Terms of Use may apply to the code
 # derived from the Unicode data.
 license = "Zlib AND Unicode-3.0"

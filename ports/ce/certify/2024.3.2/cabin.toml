@@ -10,6 +10,9 @@ name = "cabin-ports/certify"
 # changed since 2020, so the version is the date of the archived master
 # commit b74d50d6 (2024-03-02).
 version = "2024.3.2"
+description = "Use platform TLS certificate stores with Boost.Asio and OpenSSL."
+repository = "https://github.com/djarek/certify"
+keywords = ["tls", "certificates"]
 license = "BSL-1.0"
 
 [dependencies]

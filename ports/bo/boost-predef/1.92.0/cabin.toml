@@ -7,6 +7,9 @@ strip-prefix = "predef-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-predef"
 version = "1.92.0"
+description = "Identify the compiler, architecture and operating system at preprocessing time."
+repository = "https://github.com/boostorg/predef"
+keywords = ["portability", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: doc/amber.css and
 # doc/index.html embed normalize.css (MIT) without its licence text.

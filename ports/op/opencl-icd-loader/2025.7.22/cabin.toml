@@ -14,6 +14,9 @@ empty-files = ["loader/icd_cmake_config.h"]
 [package]
 name = "cabin-ports/opencl-icd-loader"
 version = "2025.7.22"
+description = "Load OpenCL implementations through the Khronos ICD loader."
+repository = "https://github.com/KhronosGroup/OpenCL-ICD-Loader"
+keywords = ["opencl", "loader"]
 # Every source carries the Apache-2.0 header; upstream has no NOTICE file.
 license = "Apache-2.0"
 include = [

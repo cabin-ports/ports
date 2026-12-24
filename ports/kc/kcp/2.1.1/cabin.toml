@@ -7,6 +7,9 @@ strip-prefix = "kcp-2.1.1"
 [package]
 name = "cabin-ports/kcp"
 version = "2.1.1"
+description = "Deliver data reliably with an automatic repeat request protocol."
+repository = "https://github.com/skywind3000/kcp"
+keywords = ["networking", "arq"]
 license = "MIT"
 include = ["LICENSE", "ikcp.c", "ikcp.h"]
 

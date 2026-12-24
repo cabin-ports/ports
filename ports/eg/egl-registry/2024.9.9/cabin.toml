@@ -12,6 +12,9 @@ strip-prefix = "EGL-Registry-3ae2b7c48690d2ce13cc6db3db02dfc0572be65e"
 [package]
 name = "cabin-ports/egl-registry"
 version = "2024.9.9"
+description = "Include EGL and Khronos platform headers from the EGL registry."
+repository = "https://github.com/KhronosGroup/EGL-Registry"
+keywords = ["egl", "graphics", "headers"]
 license = "Apache-2.0 AND LicenseRef-khrplatform"
 # Licence: Apache-2.0 AND LicenseRef-khrplatform.  EGL/egl.h, eglext.h and
 # eglplatform.h are Apache-2.0 (their SPDX lines).

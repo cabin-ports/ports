@@ -7,6 +7,9 @@ strip-prefix = "test-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-test"
 version = "1.92.0"
+description = "Write and run C++ program checks and unit tests."
+repository = "https://github.com/boostorg/test"
+keywords = ["testing", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

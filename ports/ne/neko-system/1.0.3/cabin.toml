@@ -7,6 +7,9 @@ strip-prefix = "NekoSystem-1.0.3"
 [package]
 name = "cabin-ports/neko-system"
 version = "1.0.3"
+description = "Query memory and platform information across systems from C++20."
+repository = "https://github.com/hoshimoe/NekoSystem"
+keywords = ["system", "memory"]
 license = "MIT OR Apache-2.0"
 include = ["LICENSE", "include", "src"]
 

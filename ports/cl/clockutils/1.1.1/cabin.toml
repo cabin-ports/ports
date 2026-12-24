@@ -21,6 +21,9 @@ fill = { CLOCKUTILS_BUILD_SHARED = false, VERSION_MAJOR = "1", VERSION_MINOR = "
 [package]
 name = "cabin-ports/clockutils"
 version = "1.1.1"
+description = "Use C++ utilities for argument parsing, data compression and sockets."
+repository = "https://github.com/ClockworkOrigins/clockUtils"
+keywords = ["utilities", "c++"]
 license = "LGPL-2.1-or-later"
 include = ["LICENSE", "include", "libs", "patches"]
 # Upstream compiles with -std=c++11 (CMakeLists.txt:53); cl has no

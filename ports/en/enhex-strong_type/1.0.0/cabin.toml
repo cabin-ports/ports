@@ -9,6 +9,9 @@ strip-prefix = "strong_type-1.0.0"
 [package]
 name = "cabin-ports/enhex-strong_type"
 version = "1.0.0"
+description = "Define distinct types that keep the original type’s interface."
+repository = "https://github.com/Enhex/strong_type"
+keywords = ["types", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "README.md", "include"]
 

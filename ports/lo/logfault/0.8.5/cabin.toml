@@ -7,6 +7,9 @@ strip-prefix = "logfault-0.8.5"
 [package]
 name = "cabin-ports/logfault"
 version = "0.8.5"
+description = "Log application events across platforms with a header-only C++ library."
+repository = "https://github.com/jgaa/logfault"
+keywords = ["logging"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "easy_profiler-2.1.0"
 [package]
 name = "cabin-ports/easy_profiler"
 version = "2.1.0"
+description = "Record and stream timing data for instrumented blocks of C++ code."
+repository = "https://github.com/yse/easy_profiler"
+keywords = ["profiling", "performance"]
 # Upstream's files are MIT OR Apache-2.0, and
 # easy_profiler_core/current_time.h:94-162 is code from google/benchmark's
 # cycleclock.h, which is Apache-2.0.

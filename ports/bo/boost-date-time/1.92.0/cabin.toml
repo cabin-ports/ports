@@ -7,6 +7,9 @@ strip-prefix = "date_time-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-date-time"
 version = "1.92.0"
+description = "Represent and manipulate dates and times in C++."
+repository = "https://github.com/boostorg/date_time"
+keywords = ["dates", "time", "boost"]
 license = "BSL-1.0 AND HPND-sell-variant"
 # `include` lists the tree without xmldoc/date_time_fo_stylesheet.xsl, a
 # docs stylesheet nothing here builds whose screen template is copied from

@@ -27,6 +27,9 @@ to = "include/MultiSense/MultiSenseUtilities.hh"
 [package]
 name = "cabin-ports/libmultisense"
 version = "7.9.0"
+description = "Capture and process stereo data from MultiSense S sensors in C++."
+repository = "https://github.com/carnegierobotics/LibMultiSense"
+keywords = ["stereo", "sensors"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE.TXT",

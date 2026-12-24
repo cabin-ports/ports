@@ -42,6 +42,9 @@ patches = ["patches/0001-export-windows-api.patch"]
 [package]
 name = "cabin-ports/osqp-eigen"
 version = "0.11.2"
+description = "Call the OSQP quadratic programming solver from C++ using Eigen."
+repository = "https://github.com/gbionics/osqp-eigen"
+keywords = ["optimization", "eigen"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include", "patches", "src"]
 # CMakeLists.txt requires cxx_std_14 for the library and its consumers.

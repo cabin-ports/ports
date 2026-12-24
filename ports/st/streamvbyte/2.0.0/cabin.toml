@@ -14,6 +14,9 @@ patches = ["patches/0001-detect-linux-aarch64-neon.patch"]
 [package]
 name = "cabin-ports/streamvbyte"
 version = "2.0.0"
+description = "Compress integer sequences with SIMD instructions."
+repository = "https://github.com/fast-pack/streamvbyte"
+keywords = ["compression", "simd"]
 license = "Apache-2.0 AND BSD-3-Clause"
 # src/ ships whole: the encoders and decoders #include their x64 and ARM
 # kernels (src/*_x64_*.c, src/streamvbyte_arm_*.c) and the shuffle

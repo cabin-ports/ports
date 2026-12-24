@@ -7,6 +7,9 @@ strip-prefix = "optional-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-optional"
 version = "1.92.0"
+description = "Represent a value that may be absent with a type-safe wrapper."
+repository = "https://github.com/boostorg/optional"
+keywords = ["optional", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

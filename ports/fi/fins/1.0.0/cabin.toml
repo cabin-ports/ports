@@ -40,6 +40,9 @@ to = "include/fins/fins.h"
 name = "cabin-ports/fins"
 # Upstream has no tags; commit 173248e6, whose CMakeLists.txt:3 declares 1.0.
 version = "1.0.0"
+description = "Communicate with Omron programmable controllers using FINS."
+repository = "https://github.com/lammertb/libfins"
+keywords = ["industrial", "fins"]
 license = "MIT"
 include = ["LICENSE", "include", "src", "patches"]
 

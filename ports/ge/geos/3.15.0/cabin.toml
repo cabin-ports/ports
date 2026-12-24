@@ -32,6 +32,9 @@ to = "capi/geos_c.h"
 [package]
 name = "cabin-ports/geos"
 version = "3.15.0"
+description = "Perform operations on two-dimensional vector geometries in C++."
+repository = "https://github.com/libgeos/geos"
+keywords = ["geometry", "gis"]
 license = "LGPL-2.1-only AND (Apache-2.0 OR BSL-1.0) AND MIT AND Apache-2.0"
 # LGPL-2.1 (COPYING); distributing a binary that links geos statically
 # carries the obligations of LGPL-2.1 section 6.  Code from elsewhere:

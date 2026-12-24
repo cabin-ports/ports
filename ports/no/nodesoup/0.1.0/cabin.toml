@@ -9,6 +9,9 @@ strip-prefix = "nodesoup-3158ad082bb0cd1abee75418b12b35522dbca74f"
 [package]
 name = "cabin-ports/nodesoup"
 version = "0.1.0"
+description = "Arrange graph vertices with a force-directed layout algorithm."
+repository = "https://github.com/olvb/nodesoup"
+keywords = ["graphs", "layout"]
 # LICENSE is the Unlicense.
 license = "Unlicense"
 include = ["LICENSE", "README.md", "include", "src"]

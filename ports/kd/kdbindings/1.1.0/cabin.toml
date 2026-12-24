@@ -7,6 +7,9 @@ strip-prefix = "KDBindings-1.1.0"
 [package]
 name = "cabin-ports/kdbindings"
 version = "1.1.0"
+description = "Connect signals, slots and reactive properties in C++."
+repository = "https://github.com/KDAB/KDBindings"
+keywords = ["signals", "data-binding"]
 license = "MIT"
 include = ["LICENSES/MIT.txt", "src/kdbindings"]
 

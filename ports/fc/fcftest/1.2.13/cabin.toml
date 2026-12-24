@@ -13,6 +13,9 @@ to = "include/fcfTest/test.hpp"
 [package]
 name = "cabin-ports/fcftest"
 version = "1.2.13"
+description = "Write C++ unit tests with fcfTest."
+repository = "https://github.com/fcf-framework/fcfTest"
+keywords = ["testing", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "VERSION", "include"]
 

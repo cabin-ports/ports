@@ -7,6 +7,9 @@ strip-prefix = "align-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-align"
 version = "1.92.0"
+description = "Align memory and allocate storage with alignment-aware allocators."
+repository = "https://github.com/boostorg/align"
+keywords = ["memory", "allocators"]
 license = "BSL-1.0"
 
 [dependencies]

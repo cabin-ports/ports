@@ -41,6 +41,9 @@ fill = { PACKAGE_VERSION = "1.19.0", PACKAGE_VERSION_NUM = "0x011300" }
 [package]
 name = "cabin-ports/nghttp3"
 version = "1.19.0"
+description = "Implement HTTP/3 message exchange over QUIC."
+repository = "https://github.com/ngtcp2/nghttp3"
+keywords = ["http3", "quic"]
 license = "MIT"
 include = ["AUTHORS", "COPYING", "README.rst", "lib", "patches"]
 

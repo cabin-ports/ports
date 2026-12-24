@@ -7,6 +7,9 @@ strip-prefix = "quill-13.1.0"
 [package]
 name = "cabin-ports/quill"
 version = "13.1.0"
+description = "Log events from C++ applications with Quill."
+repository = "https://github.com/odygrd/quill"
+keywords = ["logging", "c++"]
 # MIT, and MIT with the {fmt} exception for the bundled fmt, whose notice is
 # include/quill/bundled/fmt/format.h:1-30.
 license = "MIT AND MIT WITH fmt-exception"

@@ -16,6 +16,9 @@ name = "cabin-ports/libnoise"
 # Upstream, a fork of Jason Bevins' libnoise, has no tags or releases; 1.0.0 is
 # the version CMakeLists.txt:5 declares ("1.0.0-cmake") at this commit.
 version = "1.0.0"
+description = "Combine noise generators to create procedural patterns."
+repository = "https://github.com/RobertHue/libnoise"
+keywords = ["noise", "graphics"]
 # src/module/ridgedmulti.cpp:53-54 credits F. Kenton Musgrave for the
 # multifractal code of RidgedMulti::GetValue; its copyright significance is
 # uncertain.

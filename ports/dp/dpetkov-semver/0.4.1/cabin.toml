@@ -7,6 +7,9 @@ strip-prefix = "semver-0.4.1"
 [package]
 name = "cabin-ports/dpetkov-semver"
 version = "0.4.1"
+description = "Work with semantic versions in C++20."
+repository = "https://github.com/DavidPetkovsek/semver"
+keywords = ["semver"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "include", "private-include", "src"]
 # C++20, as upstream states (CMakeLists.txt:14-16).

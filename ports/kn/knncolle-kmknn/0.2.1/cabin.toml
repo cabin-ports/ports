@@ -10,6 +10,9 @@ strip-prefix = "knncolle_kmknn-0.2.1"
 [package]
 name = "cabin-ports/knncolle-kmknn"
 version = "0.2.1"
+description = "Use k-means clustering to speed up exact nearest-neighbor searches in knncolle."
+repository = "https://github.com/knncolle/knncolle_kmknn"
+keywords = ["search", "neighbors"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

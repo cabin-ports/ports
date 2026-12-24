@@ -8,6 +8,9 @@ strip-prefix = "plf_tools-03a08b6861ab2db491291c2deac207f38e70a2b5"
 [package]
 name = "cabin-ports/plf-tools"
 version = "1.0.18"
+description = "Detect compiler features and share compatibility utilities across PLF libraries."
+repository = "https://github.com/mattreecebentley/plf_tools"
+keywords = ["portability", "c++"]
 license = "Zlib"
 include = [
   "LICENSE.md",

@@ -7,6 +7,9 @@ strip-prefix = "CircularBuffer-1.4.0"
 [package]
 name = "cabin-ports/circularbuffer"
 version = "1.4.0"
+description = "Store items in a circular buffer for uses such as a FIFO queue."
+repository = "https://github.com/rlogiacco/CircularBuffer"
+keywords = ["queue", "buffers"]
 # CircularBuffer.hpp:5-8 and CircularBuffer.tpp:5-8 grant version 3 "or (at
 # your option) any later version".
 license = "LGPL-3.0-or-later"

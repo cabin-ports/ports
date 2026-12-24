@@ -9,6 +9,9 @@ strip-prefix = "HFSM2-2.12.1"
 [package]
 name = "cabin-ports/hfsm2"
 version = "2.12.1"
+description = "Define hierarchical finite state machines in C++11 headers."
+repository = "https://github.com/andrew-gresyk/HFSM2"
+keywords = ["state-machine", "c++"]
 # 0BSD: machine.hpp's SplitMix64 and xoshiro generators copy Blackman and
 # Vigna's reference code, which is public domain under that permission text.
 license = "MIT AND 0BSD"

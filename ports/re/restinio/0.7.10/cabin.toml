@@ -7,6 +7,9 @@ strip-prefix = "restinio-0.7.10"
 [package]
 name = "cabin-ports/restinio"
 version = "0.7.10"
+description = "Embed an HTTP and WebSocket server in a C++17 application."
+repository = "https://github.com/Stiffstream/restinio"
+keywords = ["http", "websocket", "c++"]
 # path2regex/path2regex.hpp is adopted from pillarjs/path-to-regexp (MIT).
 license = "BSD-3-Clause AND MIT"
 include = ["LICENSE", "dev/restinio"]

@@ -47,6 +47,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/termcolor"
 version = "2.1.0"
+description = "Print colored terminal messages from C++."
+repository = "https://github.com/ikalnytskyi/termcolor"
+keywords = ["terminal", "color", "c++"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include", "patches"]
 

@@ -7,6 +7,9 @@ strip-prefix = "cwalk-1.2.9"
 [package]
 name = "cabin-ports/cwalk"
 version = "1.2.9"
+description = "Manipulate file system paths in C."
+repository = "https://github.com/likle/cwalk"
+keywords = ["paths", "c"]
 license = "MIT"
 include = ["LICENSE.md", "include", "src"]
 # Upstream builds C11 (CMakeLists.txt:19).

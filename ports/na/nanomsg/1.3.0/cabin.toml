@@ -66,6 +66,9 @@ to = "include/nanomsg/bus.h"
 [package]
 name = "cabin-ports/nanomsg"
 version = "1.3.0"
+description = "Exchange messages using request and reply or publish and subscribe patterns."
+repository = "https://github.com/nanomsg/nanomsg"
+keywords = ["messaging", "networking"]
 license = "MIT"
 include = ["AUTHORS", "COPYING", "README.md", "include", "patches", "src"]
 

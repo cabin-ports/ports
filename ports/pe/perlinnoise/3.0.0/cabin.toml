@@ -7,6 +7,9 @@ strip-prefix = "PerlinNoise-3.0.0"
 [package]
 name = "cabin-ports/perlinnoise"
 version = "3.0.0"
+description = "Generate Perlin noise with a C++ header library."
+repository = "https://github.com/Reputeless/PerlinNoise"
+keywords = ["noise", "graphics"]
 license = "MIT"
 include = ["LICENSE", "PerlinNoise.hpp", "README.md"]
 

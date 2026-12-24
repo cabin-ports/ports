@@ -9,6 +9,9 @@ strip-prefix = "mgs"
 [package]
 name = "cabin-ports/mgs"
 version = "0.2.1"
+description = "Encode and decode data in C++ with codecs such as Base32hex."
+repository = "https://github.com/theodelrieu/mgs"
+keywords = ["encoding", "base32"]
 # include/mgs/meta/concepts/swappable.hpp:16 and meta/detail/can_call_std.hpp:5 credit
 # stackoverflow.com/a/26745591 for an is_swappable idiom, meta/detected.hpp:7 credits
 # cppreference for is_detected, and concepts/input_iterator.hpp:13 and

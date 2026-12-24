@@ -9,6 +9,9 @@ strip-prefix = "fameta-counter-c287b2e22c0917cfaf752d149afaab527ba08923"
 [package]
 name = "cabin-ports/fameta-counter"
 version = "2023.10.29"
+description = "Count at compile time with C++ templates."
+repository = "https://github.com/falemagn/fameta-counter"
+keywords = ["metaprogramming"]
 license = "Unlicense"
 include = ["LICENSE", "include"]
 

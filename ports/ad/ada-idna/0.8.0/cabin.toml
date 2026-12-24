@@ -15,6 +15,9 @@ strip-prefix = "idna-0.8.0"
 [package]
 name = "cabin-ports/ada-idna"
 version = "0.8.0"
+description = "Convert internationalized domain names between Unicode and ASCII forms."
+repository = "https://github.com/ada-url/idna"
+keywords = ["idna", "unicode", "dns"]
 license = "(Apache-2.0 OR MIT) AND Unicode-3.0"
 include = ["LICENSE-APACHE", "LICENSE-MIT", "README.md", "include", "src"]
 

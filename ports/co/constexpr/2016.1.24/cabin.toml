@@ -40,6 +40,9 @@ name = "cabin-ports/constexpr"
 # own label), so the version is the date of the archived master commit
 # a98b1db3 (2016-01-24).
 version = "2016.1.24"
+description = "Evaluate mathematical functions in C++11 constant expressions."
+repository = "https://github.com/elbeno/constexpr"
+keywords = ["math", "constexpr"]
 # cx_counter.h:5 credits b.atch.se (constexpr counter) and cx_pcg32.h:7 credits PCG32 for what they
 # adapt; their copyright significance is uncertain.
 license = "MIT"

@@ -35,6 +35,9 @@ patches = ["patches/0001-keep-ucrt-snprintf.patch"]
 [package]
 name = "cabin-ports/librtmp"
 version = "2.6.0"
+description = "Exchange streaming media over RTMP."
+repository = "https://github.com/mirror/rtmpdump"
+keywords = ["rtmp", "streaming"]
 license = "LGPL-2.1-or-later"
 include = [
   "README",

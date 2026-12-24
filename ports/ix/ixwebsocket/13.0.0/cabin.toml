@@ -15,6 +15,9 @@ fill = { IXWEBSOCKET_CODEC_USE_ZLIB = true }
 [package]
 name = "cabin-ports/ixwebsocket"
 version = "13.0.0"
+description = "Build WebSocket clients and servers in C++."
+repository = "https://github.com/machinezone/IXWebSocket"
+keywords = ["websocket", "networking"]
 # IXNetSystem.cpp:557 credits the ASIO library for network_to_host_short;
 # its copyright significance is uncertain.
 # IXSocketMbedTLS.cpp:6-8 credits rottor12/WsClientLib and mbedtls's

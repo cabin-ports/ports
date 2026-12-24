@@ -31,6 +31,9 @@ patches = ["patches/0001-use-miniz-port-include.patch"]
 [package]
 name = "cabin-ports/matajoh-libnpy"
 version = "2.1.2"
+description = "Read and write NumPy NPY and NPZ files from C++."
+repository = "https://github.com/matajoh/libnpy"
+keywords = ["numpy", "arrays"]
 license = "MIT"
 include = [
   "LICENSE",

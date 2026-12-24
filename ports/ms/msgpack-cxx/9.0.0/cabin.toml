@@ -7,6 +7,9 @@ strip-prefix = "msgpack-cxx-9.0.0"
 [package]
 name = "cabin-ports/msgpack-cxx"
 version = "9.0.0"
+description = "Serialize data in MessagePack format from C++."
+repository = "https://github.com/msgpack/msgpack-c"
+keywords = ["msgpack", "serialization"]
 license = "BSL-1.0"
 include = [
   "AUTHORS",

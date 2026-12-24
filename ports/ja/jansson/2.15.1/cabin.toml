@@ -55,6 +55,9 @@ to = "include/jansson.h"
 [package]
 name = "cabin-ports/jansson"
 version = "2.15.1"
+description = "Read, modify and write JSON data in C."
+repository = "https://github.com/akheron/jansson"
+keywords = ["json", "c"]
 license = "MIT AND dtoa AND FSFULLRWD AND PSF-2.0"
 # LICENSE carries the MIT terms and, as its exception, the notice
 # src/dtoa.c is distributed under.

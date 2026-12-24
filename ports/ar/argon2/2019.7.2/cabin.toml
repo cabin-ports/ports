@@ -8,6 +8,9 @@ strip-prefix = "phc-winner-argon2-20190702"
 name = "cabin-ports/argon2"
 # Upstream's release 20190702 (2019-07-02) as YYYY.M.D; it has no X.Y.Z.
 version = "2019.7.2"
+description = "Compute Argon2 password hashes with the reference C implementation."
+repository = "https://github.com/P-H-C/phc-winner-argon2"
+keywords = ["argon2", "passwords", "c"]
 # README.md:282-295: the core is CC0-1.0 OR Apache-2.0; src/encoding.c and src/blake2/ are CC0-1.0,
 # so CC0-1.0 covers every compiled file.
 license = "CC0-1.0"

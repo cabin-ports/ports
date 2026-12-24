@@ -8,6 +8,9 @@ strip-prefix = "clay-0.14"
 name = "cabin-ports/clay"
 # Upstream's version is two-part (v0.14, clay.h:1); Cabin versions are SemVer.
 version = "0.14.0"
+description = "Compute two-dimensional layouts for user interfaces in C."
+repository = "https://github.com/nicbarker/clay"
+keywords = ["layout", "ui", "c"]
 license = "Zlib"
 include = ["LICENSE.md", "README.md", "clay.h"]
 

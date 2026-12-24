@@ -16,6 +16,9 @@ to = "lodepng.c"
 [package]
 name = "cabin-ports/lodepng"
 version = "2026.1.19"
+description = "Encode and decode PNG images in C and C++."
+repository = "https://github.com/lvandeve/lodepng"
+keywords = ["png", "images"]
 license = "Zlib"
 # lodepng.h and lodepng.cpp are the library (README.md, "Building").  Not
 # ported: lodepng_util.cpp and lodepng_util.h, an optional add-on that

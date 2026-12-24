@@ -9,6 +9,9 @@ strip-prefix = "dukglue-c3ec2a463a03a4fa34715aa75273537d39900edb"
 [package]
 name = "cabin-ports/dukglue"
 version = "2022.11.8"
+description = "Connect C++ code to the embedded Duktape JavaScript engine."
+repository = "https://github.com/Aloshi/dukglue"
+keywords = ["javascript", "bindings", "c++"]
 # include/dukglue/detail_traits.h:11-12 credits LuaState for the index_tuple
 # and apply helpers; its copyright significance is uncertain.
 license = "MIT"

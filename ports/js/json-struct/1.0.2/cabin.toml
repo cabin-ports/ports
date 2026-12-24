@@ -7,6 +7,9 @@ strip-prefix = "json_struct-1.0.2"
 [package]
 name = "cabin-ports/json-struct"
 version = "1.0.2"
+description = "Parse JSON into C++ structures and classes."
+repository = "https://github.com/jorgen/json_struct"
+keywords = ["json", "parsing"]
 # include/json_struct/json_struct.h:4754 takes its float code from jorgen/float_tools,
 # whose float_tools.h is under the Unlicense.
 license = "HPND-sell-variant AND Unlicense"

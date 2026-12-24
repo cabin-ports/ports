@@ -7,6 +7,9 @@ strip-prefix = "libproperties-libproperties-1.1.2"
 [package]
 name = "cabin-ports/libproperties"
 version = "1.1.2"
+description = "Parse Java properties files in C."
+repository = "https://github.com/tinyhubs/libproperties"
+keywords = ["configuration", "java"]
 license = "Apache-2.0"
 include = ["LICENSE", "buf.c", "buf.h", "properties.c", "properties.h"]
 # libproperties.pro states CONFIG += c11.

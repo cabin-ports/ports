@@ -54,6 +54,9 @@ patches = ["patches/0001-port-to-msvc-and-static-linking.patch"]
 [package]
 name = "cabin-ports/libimobiledevice-glue"
 version = "1.0.0"
+description = "Share common support routines among libimobiledevice libraries and tools."
+repository = "https://github.com/libimobiledevice/libimobiledevice-glue"
+keywords = ["libimobiledevice"]
 # COPYING is the LGPL 2.1; every file under src/ and include/ but
 # include/endianness.h offers it "or (at your option) any later version".
 # endianness.h has no header, so README.md:96's "LGPL v2.1" governs it.

@@ -7,6 +7,9 @@ strip-prefix = "mqtt5-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-mqtt5"
 version = "1.92.0"
+description = "Connect to MQTT 5 brokers with a client built on Boost.Asio."
+repository = "https://github.com/boostorg/mqtt5"
+keywords = ["mqtt", "networking", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

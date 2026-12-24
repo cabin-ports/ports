@@ -7,6 +7,9 @@ strip-prefix = "icl-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-icl"
 version = "1.92.0"
+description = "Store and combine intervals in sets and maps."
+repository = "https://github.com/boostorg/icl"
+keywords = ["intervals", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: the doc/boostcon09
 # slides embed a painting reproduction ("klee06") with no stated source or

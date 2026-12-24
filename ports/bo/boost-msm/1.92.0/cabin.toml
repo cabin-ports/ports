@@ -7,6 +7,9 @@ strip-prefix = "msm-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-msm"
 version = "1.92.0"
+description = "Describe UML state machines in C++ with Boost.MSM."
+repository = "https://github.com/boostorg/msm"
+keywords = ["state-machine", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

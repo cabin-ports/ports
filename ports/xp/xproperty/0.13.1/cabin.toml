@@ -7,6 +7,9 @@ strip-prefix = "xproperty-0.13.1"
 [package]
 name = "cabin-ports/xproperty"
 version = "0.13.1"
+description = "Define observable properties in C++ with a traitlets-style interface."
+repository = "https://github.com/jupyter-xeus/xproperty"
+keywords = ["properties", "events"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include"]
 

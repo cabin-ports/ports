@@ -7,6 +7,9 @@ strip-prefix = "QR-Code-generator-1.8.0"
 [package]
 name = "cabin-ports/qr-code-generator"
 version = "1.8.0"
+description = "Generate QR codes from C or C++."
+repository = "https://github.com/nayuki/QR-Code-generator"
+keywords = ["qr-code", "encoding"]
 license = "MIT"
 include = ["Readme.markdown", "c/qrcodegen.c", "c/qrcodegen.h", "cpp/qrcodegen.cpp", "cpp/qrcodegen.hpp"]
 

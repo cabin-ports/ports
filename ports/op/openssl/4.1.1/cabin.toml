@@ -18,6 +18,9 @@ strip-prefix = "openssl-4.1.1"
 [package]
 name = "cabin-ports/openssl"
 version = "4.1.1"
+description = "Use the OpenSSL toolkit for TLS connections and cryptographic operations."
+repository = "https://github.com/openssl/openssl"
+keywords = ["tls", "cryptography"]
 # crypto/seed/seed.c, crypto/seed/seed_local.h, and
 # include/openssl/seed.h carry KISA's notice (BSD-Source-Code) in their
 # headers.  crypto/poly1305/asm/poly1305-armv9-sve2.pl keeps in its header

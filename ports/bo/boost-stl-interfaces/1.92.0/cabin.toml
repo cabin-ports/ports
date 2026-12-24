@@ -7,6 +7,9 @@ strip-prefix = "stl_interfaces-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-stl-interfaces"
 version = "1.92.0"
+description = "Implement STL-style iterators and views using C++14 templates."
+repository = "https://github.com/boostorg/stl_interfaces"
+keywords = ["iterators", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

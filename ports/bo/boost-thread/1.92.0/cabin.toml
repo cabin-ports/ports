@@ -10,6 +10,9 @@ strip-prefix = "thread-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-thread"
 version = "1.92.0"
+description = "Coordinate multiple threads across operating systems."
+repository = "https://github.com/boostorg/thread"
+keywords = ["threads", "boost"]
 license = "BSL-1.0 AND (MIT OR NCSA)"
 # `include` leaves out doc/, which nothing here builds: doc/async_executors.qbk
 # and doc/parallel.qbk adapt the text of WG21 papers N3785 and N4088, whose

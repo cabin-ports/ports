@@ -7,6 +7,9 @@ strip-prefix = "NVTX-3.7.0"
 [package]
 name = "cabin-ports/nvtx"
 version = "3.7.0"
+description = "Annotate code for profiling with NVIDIA Tools Extension."
+repository = "https://github.com/NVIDIA/NVTX"
+keywords = ["profiling", "tracing"]
 license = "Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE.txt", "c/include"]
 

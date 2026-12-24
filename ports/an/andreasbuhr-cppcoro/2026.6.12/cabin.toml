@@ -8,6 +8,9 @@ strip-prefix = "cppcoro-8642e98596a92be30a2b061d3ed306d959d3214e"
 [package]
 name = "cabin-ports/andreasbuhr-cppcoro"
 version = "2026.6.12"
+description = "Use the cppcoro coroutine library with C++ compilers."
+repository = "https://github.com/andreasbuhr/cppcoro"
+keywords = ["coroutines", "c++"]
 # lib/spin_wait.cpp:48 credits .NET System.SpinWait for its spin strategy; its copyright significance is uncertain.
 license = "MIT"
 include = ["LICENSE.txt", "include", "lib"]

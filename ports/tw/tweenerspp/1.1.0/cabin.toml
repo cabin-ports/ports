@@ -7,6 +7,9 @@ strip-prefix = "tweenerspp-1.1"
 [package]
 name = "cabin-ports/tweenerspp"
 version = "1.1.0"
+description = "Interpolate values over time in C++ using tweening functions."
+repository = "https://github.com/j-jorge/tweenerspp"
+keywords = ["interpolation"]
 license = "Apache-2.0"
 include = ["LICENSE", "README.md", "include"]
 

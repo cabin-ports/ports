@@ -7,6 +7,9 @@ strip-prefix = "jsmn-1.1.0"
 [package]
 name = "cabin-ports/jsmn"
 version = "1.1.0"
+description = "Parse JSON in C on systems with limited resources."
+repository = "https://github.com/zserge/jsmn"
+keywords = ["json", "c"]
 license = "MIT"
 include = ["LICENSE", "jsmn.h"]
 

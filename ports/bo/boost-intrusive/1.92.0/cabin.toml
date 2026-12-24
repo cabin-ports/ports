@@ -11,6 +11,9 @@ strip-prefix = "intrusive-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-intrusive"
 version = "1.92.0"
+description = "Work with containers whose elements hold their own links."
+repository = "https://github.com/boostorg/intrusive"
+keywords = ["containers", "boost"]
 license = "BSL-1.0 AND HPND-sell-variant AND LicenseRef-Courpron-2007 AND LicenseRef-Boost-pre-BSL"
 # include/boost/intrusive/detail/function_detector.hpp:12-19 is under
 # Alexandre Courpron's 2007 notice.  splaytree_algorithms.hpp:21-26 is under

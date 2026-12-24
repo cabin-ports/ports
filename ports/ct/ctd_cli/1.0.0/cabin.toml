@@ -7,6 +7,8 @@ strip-prefix = "compile_time_defined_cli-v1.0.0"
 [package]
 name = "cabin-ports/ctd_cli"
 version = "1.0.0"
+description = "Define typed command-line interfaces at compile time in C++20."
+keywords = ["cli", "arguments"]
 license = "MIT"
 include = ["LICENSE", "src"]
 

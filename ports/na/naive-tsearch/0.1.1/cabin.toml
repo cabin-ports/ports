@@ -8,6 +8,9 @@ strip-prefix = "naive-tsearch-0.1.1"
 [package]
 name = "cabin-ports/naive-tsearch"
 version = "0.1.1"
+description = "Provide tsearch on systems that lack it."
+repository = "https://github.com/kulp/naive-tsearch"
+keywords = ["search"]
 license = "MIT"
 include = [
   "LICENSE",

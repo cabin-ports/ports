@@ -9,6 +9,9 @@ name = "cabin-ports/distorm"
 # Upstream tag 3.5.2b adds STAC and CLAC to 3.5.2; its sources still declare 3.5.2
 # (src/config.h:16).
 version = "3.5.2"
+description = "Decode x86 and AMD64 machine instructions with diStorm."
+repository = "https://github.com/gdabah/distorm"
+keywords = ["assembly", "x86"]
 # include/distorm.h:39-49 credits MSVC 2017 for the fixed-width typedefs; its copyright significance is
 # uncertain.
 license = "BSD-3-Clause"

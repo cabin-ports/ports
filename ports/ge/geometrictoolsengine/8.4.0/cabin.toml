@@ -8,6 +8,9 @@ strip-prefix = "GeometricTools-GTE-version-8.4"
 name = "cabin-ports/geometrictoolsengine"
 # GTE/CMakeLists.txt sets GTE_VERSION_MAJOR 8 and GTE_VERSION_MINOR 4.
 version = "8.4.0"
+description = "Use C++ mathematics and geometry algorithms from the Geometric Tools Engine."
+repository = "https://github.com/davideberly/GeometricTools"
+keywords = ["geometry", "math"]
 # GTE/Mathematics/HashCombine.h:13-18 credits Josuttis's book for hash_combine,
 # and BitHacks.h:10-15 credits Stack Overflow and dotnetperls for two bit-scan
 # tables; their copyright significance is uncertain.

@@ -38,6 +38,9 @@ patches = ["patches/0001-undef-windows-error-and-callback.patch"]
 [package]
 name = "cabin-ports/wirestead"
 version = "0.10.2"
+description = "Communicate asynchronously over serial ports and TCP, UDP or Unix sockets in C++20."
+repository = "https://github.com/wirestead/wirestead"
+keywords = ["networking", "serial", "c++"]
 license = "Apache-2.0"
 # Not ported: the optional TLS support (WIRESTEAD_ENABLE_TLS, needs OpenSSL)
 # and memory tracking (WIRESTEAD_ENABLE_MEMORY_TRACKING); both are off by

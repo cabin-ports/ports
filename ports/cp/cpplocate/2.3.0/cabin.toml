@@ -27,6 +27,9 @@ fill = { target = "cpplocate", target_id = "CPPLOCATE" }
 [package]
 name = "cabin-ports/cpplocate"
 version = "2.3.0"
+description = "Locate program binaries and data assets for applications and modules."
+repository = "https://github.com/cginternals/cpplocate"
+keywords = ["filesystem", "c++"]
 license = "MIT"
 include = ["LICENSE", "AUTHORS", "source/liblocate", "source/cpplocate", "patches"]
 # C11 and C++11 are stated by cmake/CompileOptions.cmake:22-23; cxx-standard is

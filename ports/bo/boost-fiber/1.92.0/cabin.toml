@@ -7,6 +7,9 @@ strip-prefix = "fiber-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-fiber"
 version = "1.92.0"
+description = "Schedule lightweight threads in user space."
+repository = "https://github.com/boostorg/fiber"
+keywords = ["fibers", "concurrency", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

@@ -52,6 +52,9 @@ patches = ["patches/0001-include-cstdint-in-termcolor.patch"]
 name = "cabin-ports/indicators"
 # Upstream tags this release v2.3; CMakeLists.txt calls it 2.3.0.
 version = "2.3.0"
+description = "Display progress bars and spinners from multiple threads."
+repository = "https://github.com/p-ranav/indicators"
+keywords = ["terminal", "progress"]
 license = "MIT AND BSD-3-Clause AND HPND-Markus-Kuhn"
 include = ["LICENSE", "LICENSE.termcolor", "include", "patches"]
 

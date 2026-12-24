@@ -21,6 +21,9 @@ PROJECT_VERSION_STABILITY = ""
 [package]
 name = "cabin-ports/mbits-args"
 version = "0.12.3"
+description = "Parse program arguments through an interface inspired by Python argparse."
+repository = "https://github.com/mbits-libs/args"
+keywords = ["cli", "arguments"]
 license = "MIT"
 # LICENSE; the sources state the same.  C++17 is upstream's stated minimum
 # (README.md, CMakeLists.txt cxx_std_17).

@@ -25,6 +25,9 @@ fill = { PROJECT_VERSION = "1.0.3", HAVE_WPRINTF = true, HAVE_REALLOCARRAY = fal
 [package]
 name = "cabin-ports/uriparser"
 version = "1.0.3"
+description = "Parse and manipulate URIs according to RFC 3986 in C."
+repository = "https://github.com/uriparser/uriparser"
+keywords = ["uri", "parsing", "c"]
 license = "BSD-3-Clause"
 # COPYING.BSD-3-Clause covers the library; the LGPL-2.1 and Apache-2.0
 # texts cover test/ and fuzz/, which are not shipped (README.md:14-20).

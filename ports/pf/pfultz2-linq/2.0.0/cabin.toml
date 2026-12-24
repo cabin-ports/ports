@@ -9,6 +9,9 @@ patches = ["patches/0001-include-map.patch"]
 [package]
 name = "cabin-ports/pfultz2-linq"
 version = "2.0.0"
+description = "Query C++ ranges with LINQ-style list comprehensions."
+repository = "https://github.com/pfultz2/Linq"
+keywords = ["linq", "ranges"]
 license = "BSL-1.0"
 include = ["linq.h", "linq", "patches"]
 

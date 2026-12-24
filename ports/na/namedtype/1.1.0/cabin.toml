@@ -32,6 +32,9 @@ patches = ["patches/0001-include-tuple.patch"]
 [package]
 name = "cabin-ports/namedtype"
 version = "1.1.0"
+description = "Give existing C++ types distinct meanings through strong type wrappers."
+repository = "https://github.com/joboccara/NamedType"
+keywords = ["types", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

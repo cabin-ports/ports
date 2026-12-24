@@ -7,6 +7,9 @@ strip-prefix = "args-parser-6.3.6"
 [package]
 name = "cabin-ports/args-parser"
 version = "6.3.6"
+description = "Read command line arguments with a header-only C++ parser."
+repository = "https://github.com/igormironchik/args-parser"
+keywords = ["cli", "c++"]
 license = "MIT"
 include = ["LICENSES", "args-parser"]
 

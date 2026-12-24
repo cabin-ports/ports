@@ -7,6 +7,9 @@ strip-prefix = "intx-0.15.0"
 [package]
 name = "cabin-ports/intx"
 version = "0.15.0"
+description = "Perform multiprecision integer arithmetic in C++20."
+repository = "https://github.com/chfast/intx"
+keywords = ["integers", "math"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

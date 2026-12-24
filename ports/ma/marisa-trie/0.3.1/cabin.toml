@@ -7,6 +7,9 @@ strip-prefix = "marisa-trie-0.3.1"
 [package]
 name = "cabin-ports/marisa-trie"
 version = "0.3.1"
+description = "Search a compact static dictionary by key or prefix."
+repository = "https://github.com/s-yata/marisa-trie"
+keywords = ["trie", "dictionary"]
 license = "BSD-2-Clause OR LGPL-2.1-or-later"
 include = ["COPYING.md", "AUTHORS", "include", "lib"]
 

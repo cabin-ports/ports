@@ -7,6 +7,9 @@ strip-prefix = "graph-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-graph"
 version = "1.92.0"
+description = "Represent graphs and apply generic graph algorithms in C++."
+repository = "https://github.com/boostorg/graph"
+keywords = ["graphs", "algorithms", "boost"]
 license = "BSL-1.0 AND HPND-sell-variant AND (BSL-1.0 OR MIT)"
 # `include` leaves out example/ and CODE_OF_CONDUCT.md, which nothing here
 # builds: example/girth.cpp:11 adapts the Stanford GraphBase's GIRTH, whose

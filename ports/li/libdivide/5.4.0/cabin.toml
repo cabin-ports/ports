@@ -14,6 +14,9 @@ to = "include/libdivide.h"
 [package]
 name = "cabin-ports/libdivide"
 version = "5.4.0"
+description = "Optimize integer division in C and C++ using a single header."
+repository = "https://github.com/ridiculousfish/libdivide"
+keywords = ["integers", "math"]
 license = "Zlib OR BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

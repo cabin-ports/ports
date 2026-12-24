@@ -10,6 +10,9 @@ strip-prefix = "ratio-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-ratio"
 version = "1.92.0"
+description = "Perform rational arithmetic at compile time in C++11."
+repository = "https://github.com/boostorg/ratio"
+keywords = ["math", "ratios"]
 license = "BSL-1.0 AND (MIT OR NCSA)"
 # `include` leaves out doc/, which nothing here builds: doc/ratio.qbk:217-232
 # reproduces the ratio prose of WG21 paper N2661, whose terms do not ship.

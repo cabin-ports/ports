@@ -19,6 +19,8 @@ to = "include/tag_enum.h"
 [package]
 name = "cabin-ports/gumbo"
 version = "0.14.1"
+description = "Parse HTML5 documents in C99."
+keywords = ["html", "parsing"]
 license = "Apache-2.0 AND MIT"
 include = ["doc/COPYING", "include", "src", "visualc"]
 # Upstream builds C99; C11 is the oldest standard Cabin can request from

@@ -7,6 +7,9 @@ strip-prefix = "rapidyaml-0.16.0"
 [package]
 name = "cabin-ports/ryml"
 version = "0.16.0"
+description = "Parse and emit YAML in C++, including on bare-metal systems."
+repository = "https://github.com/biojppm/rapidyaml"
+keywords = ["yaml", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "README.md", "src/c4", "src/ryml.hpp", "src/ryml.natvis", "src/ryml_std.hpp"]
 

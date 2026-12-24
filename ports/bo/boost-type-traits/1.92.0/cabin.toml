@@ -7,6 +7,9 @@ strip-prefix = "type_traits-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-type-traits"
 version = "1.92.0"
+description = "Query properties of C++ types at compile time."
+repository = "https://github.com/boostorg/type_traits"
+keywords = ["types", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

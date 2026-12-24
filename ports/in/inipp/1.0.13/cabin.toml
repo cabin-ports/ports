@@ -7,6 +7,9 @@ strip-prefix = "inipp-1.0.13"
 [package]
 name = "cabin-ports/inipp"
 version = "1.0.13"
+description = "Parse and generate INI configuration files in C++."
+repository = "https://github.com/mcmtroffaes/inipp"
+keywords = ["ini", "configuration"]
 license = "MIT"
 include = ["LICENSE.txt", "inipp/inipp.h"]
 

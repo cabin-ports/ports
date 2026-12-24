@@ -8,6 +8,9 @@ strip-prefix = "st_tree-version_1.4.0"
 [package]
 name = "cabin-ports/st_tree"
 version = "1.4.0"
+description = "Represent tree structures through C++ class templates."
+repository = "https://github.com/erikerlandson/st_tree"
+keywords = ["trees", "containers"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

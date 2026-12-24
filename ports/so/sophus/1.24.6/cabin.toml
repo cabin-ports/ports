@@ -7,6 +7,9 @@ strip-prefix = "Sophus-1.24.6"
 [package]
 name = "cabin-ports/sophus"
 version = "1.24.6"
+description = "Work with 2D and 3D Lie groups in computer vision and robotics applications."
+repository = "https://github.com/strasdat/Sophus"
+keywords = ["geometry", "robotics", "c++"]
 license = "MIT"
 # The headers upstream installs; sophus/test_macros.hpp, which it does not,
 # is left out with the tests, examples, sympy generators and Python bindings

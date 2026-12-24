@@ -7,6 +7,9 @@ strip-prefix = "knncolle_annoy-0.3.0"
 [package]
 name = "cabin-ports/knncolle-annoy"
 version = "0.3.0"
+description = "Use Annoy for approximate nearest-neighbor searches through knncolle."
+repository = "https://github.com/knncolle/knncolle_annoy"
+keywords = ["search", "neighbors"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "lest-1.37.0"
 [package]
 name = "cabin-ports/lest"
 version = "1.37.0"
+description = "Write unit tests in a small C++11 testing framework."
+repository = "https://github.com/martinmoene/lest"
+keywords = ["testing", "c++"]
 # lest.hpp and lest_cpp03.hpp adapt code from Catch, which CHANGES.txt
 # credits; Catch is under the same BSL-1.0 text as LICENSE.txt.
 license = "BSL-1.0"

@@ -7,6 +7,9 @@ strip-prefix = "ptr_container-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-ptr-container"
 version = "1.92.0"
+description = "Manage heap-allocated polymorphic objects in pointer containers."
+repository = "https://github.com/boostorg/ptr_container"
+keywords = ["containers", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: doc/ptr_container.xml
 # carries Thorsten Ottosen's older permission notice, which matches no SPDX

@@ -7,6 +7,9 @@ strip-prefix = "lttb-cpp-1.0.1"
 [package]
 name = "cabin-ports/lttb"
 version = "1.0.1"
+description = "Downsample data using the Largest Triangle Three Buckets algorithm."
+repository = "https://github.com/parkertomatoes/lttb-cpp"
+keywords = ["downsampling", "time-series"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

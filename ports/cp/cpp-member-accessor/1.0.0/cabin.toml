@@ -7,6 +7,9 @@ strip-prefix = "cpp-member-accessor-1.0.0"
 [package]
 name = "cabin-ports/cpp-member-accessor"
 version = "1.0.0"
+description = "Access private C++ data members through templates."
+repository = "https://github.com/hliberacki/cpp-member-accessor"
+keywords = ["templates", "c++"]
 license = "MIT"
 # Not ported: README.md (it quotes cppreference), the examples and the tests.
 include = ["LICENSE", "include"]

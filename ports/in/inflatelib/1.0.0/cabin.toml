@@ -7,6 +7,9 @@ strip-prefix = "inflatelib-1.0.0"
 [package]
 name = "cabin-ports/inflatelib"
 version = "1.0.0"
+description = "Decompress Deflate and Deflate64 data in C."
+repository = "https://github.com/microsoft/inflatelib"
+keywords = ["compression", "deflate"]
 license = "MIT"
 include = ["LICENSE", "src/include", "src/lib"]
 

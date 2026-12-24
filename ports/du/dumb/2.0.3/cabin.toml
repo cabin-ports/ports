@@ -8,6 +8,9 @@ strip-prefix = "dumb-2.0.3"
 name = "cabin-ports/dumb"
 # The 2.0.3 tag; include/dumb.h there still reports 2.0.2 (DUMB_VERSION_STR).
 version = "2.0.3"
+description = "Decode and render tracker music modules."
+repository = "https://github.com/kode54/dumb"
+keywords = ["audio", "tracker", "music"]
 # LicenseRef-DUMB: LICENSE.  BSD-3-Clause: the libvorbis LPC routines
 # (src/helpers/lpc.c, include/internal/lpc.h) and Speex's
 # include/internal/stack_alloc.h.  TU-Berlin-1.0: the Degener and Bormann

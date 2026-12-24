@@ -7,6 +7,9 @@ strip-prefix = "smart_ptr-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-smart-ptr"
 version = "1.92.0"
+description = "Manage object lifetimes with smart pointer templates."
+repository = "https://github.com/boostorg/smart_ptr"
+keywords = ["memory", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

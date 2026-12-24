@@ -7,6 +7,9 @@ strip-prefix = "rc_ptr-0.0.2"
 [package]
 name = "cabin-ports/rc-ptr"
 version = "0.0.2"
+description = "Manage shared ownership in single-threaded C++ code with a reference-counted pointer."
+repository = "https://github.com/Chylynsky/rc_ptr"
+keywords = ["pointers", "memory"]
 license = "BSL-1.0"
 include = ["LICENSE_1_0.txt", "include"]
 

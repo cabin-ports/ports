@@ -38,6 +38,9 @@ patches = [
 [package]
 name = "cabin-ports/ls-qpack"
 version = "2.7.1"
+description = "Compress HTTP/3 headers using QPACK."
+repository = "https://github.com/litespeedtech/ls-qpack"
+keywords = ["http3", "qpack"]
 # MIT: LICENSE and the lsqpack.c and lsqpack.h headers.  BSD-3-Clause:
 # wincompat/sys/queue.h, which Windows builds compile.
 license = "MIT AND BSD-3-Clause"

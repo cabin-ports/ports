@@ -7,6 +7,9 @@ strip-prefix = "gherkin-43.1.0"
 [package]
 name = "cabin-ports/gherkin-c"
 version = "43.1.0"
+description = "Parse and compile Gherkin feature specifications in C."
+repository = "https://github.com/cucumber/gherkin"
+keywords = ["gherkin", "testing"]
 license = "MIT"
 include = ["LICENSE", "c/LICENSE", "c/include", "c/src"]
 # Built from cucumber/gherkin's c/ directory, where the code of the archived

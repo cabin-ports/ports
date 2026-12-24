@@ -7,6 +7,9 @@ strip-prefix = "property_map-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-property-map"
 version = "1.92.0"
+description = "Associate keys with values through a common property map interface."
+repository = "https://github.com/boostorg/property_map"
+keywords = ["maps"]
 license = "BSL-1.0"
 
 [dependencies]

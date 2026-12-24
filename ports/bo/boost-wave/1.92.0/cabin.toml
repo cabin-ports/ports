@@ -7,6 +7,9 @@ strip-prefix = "wave-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-wave"
 version = "1.92.0"
+description = "Read C99 and C++ preprocessor output through iterators."
+repository = "https://github.com/boostorg/wave"
+keywords = ["preprocessor", "boost"]
 license = "BSL-1.0 AND BSD-2-Clause"
 # 126 files in test/testwave/testfiles carry Kiyoshi Matsui's mcpp notice.
 # `include` leaves out doc/, which nothing here builds: doc/theme/uc.gif is clip

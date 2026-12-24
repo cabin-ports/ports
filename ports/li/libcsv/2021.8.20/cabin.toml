@@ -11,6 +11,9 @@ strip-prefix = "libcsv-b1d5212831842ee5869d99bc208a21837e4037d5"
 [package]
 name = "cabin-ports/libcsv"
 version = "2021.8.20"
+description = "Parse CSV data through callbacks in C."
+repository = "https://github.com/rgamble/libcsv"
+keywords = ["csv", "parsing"]
 license = "LGPL-2.1-or-later"
 include = ["COPYING", "ChangeLog", "README", "csv.h", "libcsv.c"]
 

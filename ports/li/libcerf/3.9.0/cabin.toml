@@ -48,6 +48,8 @@ to = "include/cerf.h"
 [package]
 name = "cabin-ports/libcerf"
 version = "3.9.0"
+description = "Evaluate complex error functions and related special functions."
+keywords = ["math", "numerics"]
 # lib/defs.h:91 credits newos's sh4 frexp.c for frexp2; its copyright
 # significance is uncertain.
 license = "MIT"

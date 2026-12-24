@@ -7,6 +7,9 @@ strip-prefix = "sml-1.2.0"
 [package]
 name = "cabin-ports/bext-sml"
 version = "1.2.0"
+description = "Define and run state machines in C++14."
+repository = "https://github.com/boost-ext/sml"
+keywords = ["state-machine", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE.md", "include"]
 

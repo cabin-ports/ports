@@ -7,6 +7,9 @@ strip-prefix = "scope_exit-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-scope-exit"
 version = "1.92.0"
+description = "Arrange for C++ code to run when a scope ends."
+repository = "https://github.com/boostorg/scope_exit"
+keywords = ["scope", "raii"]
 license = "BSL-1.0"
 
 [dependencies]

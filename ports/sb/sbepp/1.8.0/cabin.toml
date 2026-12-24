@@ -7,6 +7,9 @@ strip-prefix = "sbepp-1.8.0"
 [package]
 name = "cabin-ports/sbepp"
 version = "1.8.0"
+description = "Use the Simple Binary Encoding protocol in C++."
+repository = "https://github.com/OleksandrKvl/sbepp"
+keywords = ["sbe", "serialization", "c++"]
 # sbepp.hpp:407 credits Boost.Endian (<boost/endian/detail/intrinsic.hpp>) for its byteswap intrinsic detection; its copyright significance is uncertain.
 # sbepp.hpp:348 credits cppreference for the endian fallback and :4985 credits Stack Overflow a/34672753 for is_base_of_tmp; their copyright significance is uncertain.
 license = "MIT"

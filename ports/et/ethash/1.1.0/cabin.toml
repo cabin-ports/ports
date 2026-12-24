@@ -7,6 +7,9 @@ strip-prefix = "ethash-1.1.0"
 [package]
 name = "cabin-ports/ethash"
 version = "1.1.0"
+description = "Compute Ethash proof of work in C or C++."
+repository = "https://github.com/chfast/ethash"
+keywords = ["ethash", "ethereum"]
 # CC0-1.0: lib/keccak/keccak.c's Keccak-f[1600] permutation adapts Ronny Van
 # Keer's Keccak-simple.c (keccak.c:55-57).
 license = "Apache-2.0 AND CC0-1.0"

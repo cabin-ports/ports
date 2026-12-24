@@ -8,6 +8,9 @@ strip-prefix = "LuaBridge3-3.0-rc16"
 name = "cabin-ports/luabridge3"
 # The version follows tag 3.0-rc16. LuaBridge.h defines LUABRIDGE_VERSION as 301.
 version = "3.0.0-rc.16"
+description = "Expose C++17 functions and classes to Lua with LuaBridge3."
+repository = "https://github.com/kunitoki/LuaBridge3"
+keywords = ["lua", "bindings"]
 license = "MIT"
 include = ["LICENSE.txt", "Source/LuaBridge"]
 

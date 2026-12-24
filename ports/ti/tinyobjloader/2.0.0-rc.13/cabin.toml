@@ -8,6 +8,9 @@ strip-prefix = "tinyobjloader-2.0.0rc13"
 name = "cabin-ports/tinyobjloader"
 # Upstream's tag is v2.0.0rc13; CMakeLists.txt:7 declares 2.0.0-rc.13.
 version = "2.0.0-rc.13"
+description = "Load Wavefront OBJ models in C++."
+repository = "https://github.com/tinyobjloader/tinyobjloader"
+keywords = ["wavefront", "obj", "c++"]
 # tiny_obj_loader.h:765-799 (safeGetline) is the Stack Overflow answer it links
 # (question 6089231), under CC-BY-SA-3.0.  LICENSE adds mapbox/earcut.hpp's ISC.
 # tiny_obj_loader.h:1438 credits Franklin's pnpoly and :2028 credits Rosetta Code for

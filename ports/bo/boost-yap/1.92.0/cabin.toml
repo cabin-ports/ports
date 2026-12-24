@@ -7,6 +7,9 @@ strip-prefix = "yap-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-yap"
 version = "1.92.0"
+description = "Build expression templates using C++14 or later."
+repository = "https://github.com/boostorg/yap"
+keywords = ["expressions", "boost"]
 license = "BSL-1.0 AND MIT"
 
 [dependencies]

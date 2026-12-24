@@ -7,6 +7,9 @@ strip-prefix = "emhash-1.3.0"
 [package]
 name = "cabin-ports/emhash"
 version = "1.3.0"
+description = "Store keys and values in flat C++ hash tables with open addressing."
+repository = "https://github.com/ktprime/emhash"
+keywords = ["containers", "hash-table"]
 # BSL-1.0: the Boost.Unordered code in emilib/emihmap4.hpp.  Unlicense: the
 # wyhash in emhash/config.hpp (config.hpp:128-129); it also covers
 # emhash/lru_size.hpp and lru_time.hpp, which are Unlicense OR MIT-0.

@@ -8,6 +8,9 @@ strip-prefix = "itchcpp-1.6.4"
 [package]
 name = "cabin-ports/bbalouki-itch"
 version = "1.6.4"
+description = "Parse Nasdaq TotalView ITCH 5.0 market data in C++20."
+repository = "https://github.com/bbalouki/itchcpp"
+keywords = ["itch", "parser", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "VERSION.txt", "include", "src"]
 

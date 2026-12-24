@@ -7,6 +7,9 @@ strip-prefix = "obfuscxx-1.3.7"
 [package]
 name = "cabin-ports/obfuscxx"
 version = "1.3.7"
+description = "Transform variable representations at compile time with C++ headers."
+repository = "https://github.com/nevergiveupcpp/obfuscxx"
+keywords = ["c++", "compile-time"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

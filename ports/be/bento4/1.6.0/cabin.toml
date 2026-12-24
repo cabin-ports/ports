@@ -42,6 +42,9 @@ patches = [
 [package]
 name = "cabin-ports/bento4"
 version = "1.6.0"
+description = "Read and write MP4 media files in C++."
+repository = "https://github.com/axiomatic-systems/Bento4"
+keywords = ["mp4", "media", "c++"]
 # Crypto/Ap4Hmac.cpp:30 and Crypto/Ap4KeyWrap.cpp:30 credit LibTomCrypt, which
 # they state is public domain.  Crypto/Ap4AesBlockCipher.cpp:12-30 carries
 # Brian Gladman's 2001 terms, which match no SPDX identifier.

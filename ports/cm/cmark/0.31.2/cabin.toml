@@ -28,6 +28,9 @@ fill = { PROJECT_VERSION_MAJOR = "0", PROJECT_VERSION_MINOR = "31", PROJECT_VERS
 [package]
 name = "cabin-ports/cmark"
 version = "0.31.2"
+description = "Parse CommonMark Markdown using the reference C library."
+repository = "https://github.com/commonmark/cmark"
+keywords = ["markdown", "c"]
 # COPYING: BSD-2-Clause for cmark, MIT for the houdini, buffer.[ch]/chunk.h
 # and utf8 parts.  Unicode-3.0: src/case_fold.inc, generated from
 # data/CaseFolding.txt, whose header names the Unicode terms of use.

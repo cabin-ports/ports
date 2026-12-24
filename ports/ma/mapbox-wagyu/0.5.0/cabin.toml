@@ -7,6 +7,9 @@ strip-prefix = "wagyu-0.5.0"
 [package]
 name = "cabin-ports/mapbox-wagyu"
 version = "0.5.0"
+description = "Compute unions, intersections and differences of geometric regions."
+repository = "https://github.com/mapbox/wagyu"
+keywords = ["geometry", "polygons"]
 # LICENSE (BSL-1.0 terms, with Clipper's and Mapbox's copyrights) covers the
 # package; almost_equal.hpp carries Google Test's BSD-3-Clause header.
 license = "BSL-1.0 AND BSD-3-Clause"

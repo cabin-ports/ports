@@ -44,6 +44,9 @@ to = "include/GeographicLib/Config.h"
 name = "cabin-ports/geographiclib"
 # Upstream's version 2.7 (tag v2.7) is 2.7.0 by its CMakeLists.txt:5-7.
 version = "2.7.0"
+description = "Compute geodesics and rhumb lines and convert geographic coordinates."
+repository = "https://github.com/geographiclib/geographiclib"
+keywords = ["geodesy", "coordinates"]
 # BSD-3-Clause: src/kissfft.hh, the KISS FFT header upstream vendors.
 # BSD-3-Clause: src/Trigfun.cpp:456-602, Trigfun::chop, a clone of Chebfun's standardChop.
 license = "MIT AND BSD-3-Clause"

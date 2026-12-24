@@ -12,6 +12,9 @@ name = "cabin-ports/utf8h"
 # main's out-of-bounds-read fixes.  vcpkg pins a 2021-11-17 commit and
 # ConanCenter a 2024-02-02 one.
 version = "2026.11.11"
+description = "Handle UTF-8 strings in C and C++ with a single header."
+repository = "https://github.com/sheredom/utf8.h"
+keywords = ["unicode", "utf-8"]
 # utf8.h's zero-width and wide ranges (from :1554) match Markus Kuhn's
 # wcwidth.c (2007-05-26), which upstream credits; its grant attaches no
 # conditions, so no licence term or notice is added.

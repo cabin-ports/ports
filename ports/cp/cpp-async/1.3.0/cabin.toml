@@ -7,6 +7,9 @@ strip-prefix = "cpp-async-1.3.0"
 [package]
 name = "cabin-ports/cpp-async"
 version = "1.3.0"
+description = "Write and await C++20 coroutines with task and completion-source types."
+repository = "https://github.com/microsoft/cpp-async"
+keywords = ["coroutines", "async"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -9,6 +9,9 @@ strip-prefix = "compile-time-regular-expressions-3.11.0"
 [package]
 name = "cabin-ports/ctre"
 version = "3.11.0"
+description = "Match regular expressions compiled at build time."
+repository = "https://github.com/hanickadot/compile-time-regular-expressions"
+keywords = ["regex", "c++"]
 license = "Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE", "include"]
 

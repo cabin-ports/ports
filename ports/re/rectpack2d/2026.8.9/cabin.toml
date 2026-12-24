@@ -11,6 +11,9 @@ strip-prefix = "rectpack2D-7dde22ed7a707b952b9f8fb263bf3c94f4cef898"
 # target are rectpack2D.
 name = "cabin-ports/rectpack2d"
 version = "2026.8.9"
+description = "Pack two-dimensional rectangles with a header-only C++ library."
+repository = "https://github.com/TeamHypersomnia/rectpack2D"
+keywords = ["packing", "geometry", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src/rectpack2D"]
 

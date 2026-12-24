@@ -7,6 +7,9 @@ strip-prefix = "property_map_parallel-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-property-map-parallel"
 version = "1.92.0"
+description = "Use parallel property maps in Boost graph algorithms."
+repository = "https://github.com/boostorg/property_map_parallel"
+keywords = ["graphs", "parallel"]
 license = "BSL-1.0"
 
 [dependencies]

@@ -9,6 +9,9 @@ strip-prefix = "minitrace-679ac44bfa1f6537a08dd4638c2ae4ae8c62f556"
 [package]
 name = "cabin-ports/minitrace"
 version = "2026.8.31"
+description = "Generate JSON execution traces for Chrome’s trace viewer from C or C++."
+repository = "https://github.com/hrydgard/minitrace"
+keywords = ["tracing", "profiling"]
 license = "MIT"
 include = ["LICENSE", "minitrace.c", "minitrace.h"]
 # Upstream states no C standard.  C11 is measured: under -pedantic-errors

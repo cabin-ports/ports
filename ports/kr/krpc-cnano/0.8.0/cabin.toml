@@ -12,6 +12,9 @@ patches = ["patches/0001-add-nanopb-header-forwarders.patch"]
 [package]
 name = "cabin-ports/krpc-cnano"
 version = "0.8.0"
+description = "Connect C programs to a kRPC server for Kerbal Space Program."
+repository = "https://github.com/krpc/krpc"
+keywords = ["rpc", "c"]
 license = "MIT"
 include = ["CHANGELOG.md", "LICENSE", "README.txt", "VERSION.txt", "include", "patches", "src"]
 

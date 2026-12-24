@@ -9,6 +9,9 @@ strip-prefix = "gsl-lite-1.1.1"
 [package]
 name = "cabin-ports/gsl-lite"
 version = "1.1.1"
+description = "Use a lightweight implementation of the C++ Core Guidelines Support Library."
+repository = "https://github.com/gsl-lite/gsl-lite"
+keywords = ["guidelines", "c++"]
 license = "MIT"
 # include/ is what upstream installs (src/CMakeLists.txt:58-62).
 include = ["LICENSE", "include"]

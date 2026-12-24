@@ -21,6 +21,9 @@ fill = { RATS_SEARCH_FEATURES = false, RATS_STORAGE = false, RATS_IMPORT_DLL = f
 [package]
 name = "cabin-ports/librats"
 version = "3.0.7"
+description = "Build peer-to-peer networking applications."
+repository = "https://github.com/librats/librats"
+keywords = ["networking", "p2p"]
 # BSD-3-Clause: curve25519-donna, src/librats/crypto/curve25519.{c,h}.
 license = "MIT AND BSD-3-Clause"
 include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "src/librats"]

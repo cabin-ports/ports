@@ -9,6 +9,9 @@ strip-prefix = "iphreeqc-3.9.0-17591"
 [package]
 name = "cabin-ports/iphreeqc"
 version = "3.9.0"
+description = "Run PHREEQC geochemical models from other programs."
+repository = "https://github.com/phreeqc-dev/iphreeqc"
+keywords = ["geochemistry", "modeling"]
 # LicenseRef-USGS-PHREEQC-User-Rights-Notice: doc/NOTICE.  BSD-3-Clause: the
 # LLNL SUNDIALS files of src/phreeqcpp (cvode, cvdense, dense, smalldense,
 # nvector, nvector_serial, sundialsmath and sundialstypes).  CC-BY-SA-3.0: the

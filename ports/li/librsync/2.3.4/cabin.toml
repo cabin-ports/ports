@@ -58,6 +58,9 @@ WORDS_BIGENDIAN = false
 [package]
 name = "cabin-ports/librsync"
 version = "2.3.4"
+description = "Compute and apply differences between files to reduce network transfers."
+repository = "https://github.com/librsync/librsync"
+keywords = ["synchronization", "delta"]
 license = "LGPL-2.1-or-later"
 include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "THANKS", "include",
   "src/base64.c",

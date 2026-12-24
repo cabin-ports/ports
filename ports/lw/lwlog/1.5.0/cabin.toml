@@ -7,6 +7,9 @@ strip-prefix = "lwlog-1.5.0"
 [package]
 name = "cabin-ports/lwlog"
 version = "1.5.0"
+description = "Add logging to C++17 applications."
+repository = "https://github.com/ChristianPanov/lwlog"
+keywords = ["logging"]
 license = "MIT"
 include = ["LICENSE", "lwlog"]
 

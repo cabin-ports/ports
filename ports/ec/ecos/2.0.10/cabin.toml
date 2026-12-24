@@ -7,6 +7,9 @@ strip-prefix = "ecos-2.0.10"
 [package]
 name = "cabin-ports/ecos"
 version = "2.0.10"
+description = "Solve convex second-order cone programs."
+repository = "https://github.com/embotech/ecos"
+keywords = ["optimization", "math"]
 # GPL-3.0-or-later: COPYING and the headers of src/, include/ and ecos_bb/.
 # LGPL-2.1-or-later: external/amd and external/ldl (their README.txt).
 license = "GPL-3.0-or-later AND LGPL-2.1-or-later"

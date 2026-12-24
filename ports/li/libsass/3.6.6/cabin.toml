@@ -7,6 +7,9 @@ strip-prefix = "libsass-3.6.6"
 [package]
 name = "cabin-ports/libsass"
 version = "3.6.6"
+description = "Compile Sass stylesheets using a C++ library."
+repository = "https://github.com/sass/libsass"
+keywords = ["sass", "css"]
 # LICENSE is MIT; src/utf8 and src/utf8.h are BSL-1.0.  cencode.c (libb64) and
 # MurmurHash2.hpp are in the public domain, which adds no term.
 # CC-BY-SA-3.0: the Stack Overflow safeGetline() in src/sass2scss.cpp:799-828

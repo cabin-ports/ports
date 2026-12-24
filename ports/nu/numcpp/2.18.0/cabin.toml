@@ -7,6 +7,9 @@ strip-prefix = "NumCpp-Version_2.18.0"
 [package]
 name = "cabin-ports/numcpp"
 version = "2.18.0"
+description = "Perform NumPy-style array operations with C++ templates."
+repository = "https://github.com/dpilger26/NumCpp"
+keywords = ["arrays", "numerics"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

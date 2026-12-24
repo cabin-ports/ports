@@ -7,6 +7,9 @@ strip-prefix = "tinyfsm-0.3.3"
 [package]
 name = "cabin-ports/tinyfsm"
 version = "0.3.3"
+description = "Define and run finite state machines in C++."
+repository = "https://github.com/digint/tinyfsm"
+keywords = ["state-machines", "c++"]
 license = "MIT"
 include = ["COPYING", "include"]
 

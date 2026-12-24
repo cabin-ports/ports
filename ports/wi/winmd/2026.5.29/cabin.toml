@@ -8,6 +8,9 @@ strip-prefix = "winmd-1.0.260529.3"
 name = "cabin-ports/winmd"
 # Upstream tags only 1.0.YYMMDD.N; 2026.5.29 is the date of tag 1.0.260529.3.
 version = "2026.5.29"
+description = "Parse Windows metadata files in C++."
+repository = "https://github.com/microsoft/winmd"
+keywords = ["windows", "metadata", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src"]
 

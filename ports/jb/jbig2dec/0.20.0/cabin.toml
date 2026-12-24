@@ -32,6 +32,9 @@ to = "include/jbig2.h"
 [package]
 name = "cabin-ports/jbig2dec"
 version = "0.20.0"
+description = "Decode two-level images compressed in JBIG2 format."
+repository = "https://github.com/ArtifexSoftware/jbig2dec"
+keywords = ["images", "jbig2"]
 license = "AGPL-3.0-or-later"
 include = [
   "patches",

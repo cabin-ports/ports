@@ -9,6 +9,9 @@ name = "cabin-ports/openfbx"
 # Use the date of the archived project's final commit. Upstream's README
 # marks OpenFBX abandoned and recommends ufbx.
 version = "2026.11.19"
+description = "Import FBX assets with the OpenFBX library."
+repository = "https://github.com/nem0/OpenFBX"
+keywords = ["fbx", "graphics"]
 license = "MIT"
 # Exclude the bundled libdeflate 1.18 header so ofbx.cpp's quoted include
 # picks up the same version as the static library.

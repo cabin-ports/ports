@@ -13,6 +13,9 @@ to = "include/shapefil.h"
 [package]
 name = "cabin-ports/shapelib"
 version = "1.6.3"
+description = "Process ESRI Shapefiles through a C API."
+repository = "https://github.com/OSGeo/shapelib"
+keywords = ["shapefile", "gis", "c"]
 license = "MIT OR LGPL-2.0-or-later"
 include = [
   "include",

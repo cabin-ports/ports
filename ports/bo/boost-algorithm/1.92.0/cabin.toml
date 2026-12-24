@@ -7,6 +7,9 @@ strip-prefix = "algorithm-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-algorithm"
 version = "1.92.0"
+description = "Apply generic Boost algorithms to C++ data."
+repository = "https://github.com/boostorg/algorithm"
+keywords = ["algorithms", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without test/, tests nothing here builds:
 # iterator_test.hpp closely follows libc++'s test_iterators.h, whose licence

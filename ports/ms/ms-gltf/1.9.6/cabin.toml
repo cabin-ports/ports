@@ -39,6 +39,9 @@ patches = ["patches/0001-include-limits-and-vector.patch"]
 name = "cabin-ports/ms-gltf"
 # The r1.9.6.0 tag, without its zero fourth component.
 version = "1.9.6"
+description = "Read and write glTF assets using the Microsoft C++ SDK."
+repository = "https://github.com/microsoft/glTF-SDK"
+keywords = ["gltf", "graphics"]
 # BSL-1.0: thirdPartyNotices.txt states it for "Files with code adopted from
 # Boost", and GLTFSDK/Inc/GLTFSDK/ExtensionHandlers.h credits boost::hash_combine.
 # thirdPartyNotices.txt also lists json-schema-spec (BSD-3-Clause), json-test-suite

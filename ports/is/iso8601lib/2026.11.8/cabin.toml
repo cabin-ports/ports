@@ -8,6 +8,9 @@ strip-prefix = "iso8601lib-8e74a7ff1b0e37be1f9b8e7cd0a9eed088232686"
 name = "cabin-ports/iso8601lib"
 # Upstream has no tag or declared version: the version is the date of the pinned commit (2026-11-08).
 version = "2026.11.8"
+description = "Parse a subset of ISO 8601 dates and times in C."
+repository = "https://github.com/TimSC/iso8601lib"
+keywords = ["dates", "parsing", "c"]
 license = "MIT"
 include = ["LICENSE", "README.md", "iso8601.c", "iso8601.h"]
 # Upstream states no language standard; iso8601.c needs C99 (// comments,

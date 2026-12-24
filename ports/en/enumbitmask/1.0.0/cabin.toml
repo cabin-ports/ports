@@ -7,6 +7,9 @@ strip-prefix = "EnumBitmask-1.0"
 [package]
 name = "cabin-ports/enumbitmask"
 version = "1.0.0"
+description = "Enable bitmask operators on C++ scoped enumerations."
+repository = "https://github.com/Reputeless/EnumBitmask"
+keywords = ["bits", "enums"]
 license = "CC0-1.0"
 include = ["EnumBitmask.hpp", "LICENSE", "README.md"]
 

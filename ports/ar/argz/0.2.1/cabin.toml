@@ -7,6 +7,9 @@ strip-prefix = "argz-0.2.1"
 [package]
 name = "cabin-ports/argz"
 version = "0.2.1"
+description = "Parse command-line arguments in memory with C++20."
+repository = "https://github.com/stephenberry/argz"
+keywords = ["cli", "arguments"]
 license = "Apache-2.0"
 include = ["LICENSE", "README.md", "include"]
 

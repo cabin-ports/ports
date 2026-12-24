@@ -7,6 +7,9 @@ strip-prefix = "clipp-1.2.3"
 [package]
 name = "cabin-ports/clipp"
 version = "1.2.3"
+description = "Describe and parse command line interfaces in modern C++."
+repository = "https://github.com/muellan/clipp"
+keywords = ["cli", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

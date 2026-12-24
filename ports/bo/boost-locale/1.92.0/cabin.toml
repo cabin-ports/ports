@@ -7,6 +7,9 @@ strip-prefix = "locale-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-locale"
 version = "1.92.0"
+description = "Handle Unicode text and adapt C++ applications to different locales."
+repository = "https://github.com/boostorg/locale"
+keywords = ["unicode", "localization", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

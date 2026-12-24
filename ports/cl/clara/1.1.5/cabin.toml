@@ -7,6 +7,9 @@ strip-prefix = "Clara-1.1.5"
 [package]
 name = "cabin-ports/clara"
 version = "1.1.5"
+description = "Combine command line parsers in C++11 programs."
+repository = "https://github.com/catchorg/Clara"
+keywords = ["cli", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "single_include"]
 

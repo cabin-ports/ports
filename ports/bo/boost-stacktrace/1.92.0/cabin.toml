@@ -7,6 +7,9 @@ strip-prefix = "stacktrace-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-stacktrace"
 version = "1.92.0"
+description = "Capture, store and print call stacks in C++."
+repository = "https://github.com/boostorg/stacktrace"
+keywords = ["debugging"]
 license = "BSL-1.0"
 
 [dependencies]

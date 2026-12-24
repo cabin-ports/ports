@@ -9,6 +9,9 @@ strip-prefix = "fast-cpp-csv-parser-574a9fe4d323ba63416877a4a5fe59088d37aa34"
 [package]
 name = "cabin-ports/fast-cpp-csv-parser"
 version = "2025.2.2"
+description = "Read comma-separated data from CSV files in C++."
+repository = "https://github.com/ben-strasser/fast-cpp-csv-parser"
+keywords = ["csv", "parsing"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "csv.h"]
 

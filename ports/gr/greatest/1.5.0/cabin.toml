@@ -7,6 +7,9 @@ strip-prefix = "greatest-1.5.0"
 [package]
 name = "cabin-ports/greatest"
 version = "1.5.0"
+description = "Write and run C tests with a single-header test framework."
+repository = "https://github.com/silentbicycle/greatest"
+keywords = ["testing", "c"]
 license = "ISC"
 include = ["LICENSE", "greatest.h"]
 

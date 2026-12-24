@@ -8,6 +8,9 @@ strip-prefix = "PlatformFolders-4.3.0"
 name = "cabin-ports/platform-folders"
 # The release tag and CHANGELOG.md agree on 4.3.0. CMakeLists.txt still says 4.2.0.
 version = "4.3.0"
+description = "Locate standard user directories for documents, configuration and application data."
+repository = "https://github.com/sago007/PlatformFolders"
+keywords = ["filesystem", "portability"]
 license = "MIT"
 include = ["LICENSE", "sago"]
 

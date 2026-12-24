@@ -7,6 +7,9 @@ strip-prefix = "mp11-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-mp11"
 version = "1.92.0"
+description = "Write template metaprograms with C++11 types and algorithms."
+repository = "https://github.com/boostorg/mp11"
+keywords = ["metaprogramming", "boost"]
 license = "BSL-1.0"
 
 [target.boost_mp11]

@@ -7,6 +7,9 @@ strip-prefix = "efsw-1.7.3"
 [package]
 name = "cabin-ports/efsw"
 version = "1.7.3"
+description = "Receive asynchronous notifications of file system changes in C++."
+repository = "https://github.com/SpartanJ/efsw"
+keywords = ["filesystem", "events"]
 # Zlib: the SFML 2 code that src/efsw/Utf.hpp:1-4, String.hpp:1-5 and
 # platform/posix/SystemImpl.cpp:37-38 credit (Utf.inl and String.cpp implement
 # Utf.hpp and String.hpp).

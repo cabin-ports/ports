@@ -7,6 +7,9 @@ strip-prefix = "absent-0.3.1"
 [package]
 name = "cabin-ports/absent"
 version = "0.3.1"
+description = "Compose functions that work with optional values in C++17."
+repository = "https://github.com/rvarago/absent"
+keywords = ["optional", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

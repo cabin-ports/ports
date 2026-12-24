@@ -18,6 +18,9 @@ to = "public/md4c-html.h"
 [package]
 name = "cabin-ports/md4c"
 version = "0.6.0"
+description = "Parse Markdown documents in C."
+repository = "https://github.com/mity/md4c"
+keywords = ["markdown", "parsing"]
 license = "MIT"
 include = [
   "LICENSE.md",

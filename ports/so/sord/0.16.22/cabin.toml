@@ -9,6 +9,8 @@ strip-prefix = "sord-v0.16.22"
 [package]
 name = "cabin-ports/sord"
 version = "0.16.22"
+description = "Store RDF statements in memory from C."
+keywords = ["rdf", "c"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;
 # LICENSES/ also holds the other texts REUSE cites.

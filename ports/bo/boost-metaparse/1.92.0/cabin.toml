@@ -7,6 +7,9 @@ strip-prefix = "metaparse-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-metaparse"
 version = "1.92.0"
+description = "Generate parsers that process embedded text at compile time."
+repository = "https://github.com/boostorg/metaparse"
+keywords = ["parsing", "metaprogramming", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

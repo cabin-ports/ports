@@ -7,6 +7,9 @@ strip-prefix = "libjuice-1.7.5"
 [package]
 name = "cabin-ports/libjuice"
 version = "1.7.5"
+description = "Establish UDP connections with the ICE protocol."
+repository = "https://github.com/paullouisageneau/libjuice"
+keywords = ["udp", "networking"]
 license = "MPL-2.0"
 include = ["LICENSE", "include", "src"]
 # Upstream states C11 (CMakeLists.txt:20).

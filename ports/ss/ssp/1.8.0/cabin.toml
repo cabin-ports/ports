@@ -35,6 +35,9 @@ patches = ["patches/0001-qualify-option-types-in-setup.patch"]
 [package]
 name = "cabin-ports/ssp"
 version = "1.8.0"
+description = "Parse CSV files with a header-only library."
+repository = "https://github.com/red0124/ssp"
+keywords = ["csv"]
 # README.md:25 credits qt-creator for the function traits
 # (include/ss/function_traits.hpp); its copyright significance is uncertain.
 license = "MIT"

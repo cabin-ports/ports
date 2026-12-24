@@ -7,6 +7,9 @@ strip-prefix = "astr-0.3.1"
 [package]
 name = "cabin-ports/astr"
 version = "0.3.1"
+description = "Process array-based strings at compile time in C++20."
+repository = "https://github.com/a4z/astr"
+keywords = ["strings", "constexpr"]
 license = "MPL-2.0"
 include = ["LICENSE", "include"]
 

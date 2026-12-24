@@ -9,6 +9,9 @@ strip-prefix = "nanovg-ce3bf745eb2d2dbc14a50bf2446783f691ac4353"
 [package]
 name = "cabin-ports/nanovg"
 version = "2026.2.19"
+description = "Render antialiased vector graphics with OpenGL."
+repository = "https://github.com/memononen/nanovg"
+keywords = ["opengl", "graphics"]
 # fontstash.h:492-529 is Bjoern Hoehrmann's UTF-8 decoder, under the MIT
 # license (see the page fontstash.h:493 cites).
 license = "Zlib AND MIT"

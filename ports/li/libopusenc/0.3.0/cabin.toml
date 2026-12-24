@@ -14,6 +14,9 @@ to = "public/opus/opusenc.h"
 [package]
 name = "cabin-ports/libopusenc"
 version = "0.3.0"
+description = "Encode audio into Opus files using a high-level interface."
+repository = "https://github.com/xiph/libopusenc"
+keywords = ["opus", "audio"]
 # BSD-3-Clause: COPYING and the Speex resampler files; BSD-2-Clause: the other src/ files and
 # include/opusenc.h.  TU-Berlin-1.0: src/opusenc.c's notice for the autocorrelator and LPC
 # estimator derived from Degener and Bormann.

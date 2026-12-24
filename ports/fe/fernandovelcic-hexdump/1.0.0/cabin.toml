@@ -7,6 +7,9 @@ strip-prefix = "hexdump-1.0.0"
 [package]
 name = "cabin-ports/fernandovelcic-hexdump"
 version = "1.0.0"
+description = "Display memory contents in hexadecimal through C++ streams."
+repository = "https://github.com/FernandoVelcic/hexdump"
+keywords = ["debugging", "streams"]
 license = "BSD-3-Clause"
 include = ["COPYING", "README.md", "hexdump.hpp"]
 

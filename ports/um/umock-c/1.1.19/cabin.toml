@@ -40,6 +40,9 @@ patches = ["patches/0001-select-register-macro-by-msvc-preprocessor-mode.patch"]
 [package]
 name = "cabin-ports/umock-c"
 version = "1.1.19"
+description = "Mock functions in C tests."
+repository = "https://github.com/Azure/umock-c"
+keywords = ["testing", "mocking", "c"]
 license = "MIT"
 # inc/ holds the headers upstream installs (CMakeLists.txt:96-116, :179) and
 # inc/umock_c/aux_inc, stand-ins for stdint.h, stdbool.h and inttypes.h (with

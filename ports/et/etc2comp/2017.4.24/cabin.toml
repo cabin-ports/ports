@@ -9,6 +9,9 @@ name = "cabin-ports/etc2comp"
 # Upstream has no tags or releases: this is the commit date (2017-04-24) of
 # its last code commit, 9cd0f9ca.
 version = "2017.4.24"
+description = "Compress textures into ETC2 format with EtcLib."
+repository = "https://github.com/google/etc2comp"
+keywords = ["textures", "compression", "etc2"]
 license = "Apache-2.0"
 include = ["AUTHORS", "LICENSE", "EtcLib/Etc", "EtcLib/EtcCodec"]
 

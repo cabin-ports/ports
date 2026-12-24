@@ -7,6 +7,9 @@ strip-prefix = "Leopard-2.1.0"
 [package]
 name = "cabin-ports/leopard"
 version = "2.1.0"
+description = "Run tasks in a C++ thread pool with configurable timeouts."
+repository = "https://github.com/hosseinmoein/Leopard"
+keywords = ["concurrency", "thread-pool"]
 license = "BSD-3-Clause"
 include = ["License", "include"]
 

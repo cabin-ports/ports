@@ -13,6 +13,9 @@ to = "include/ConvectionKernels.h"
 name = "cabin-ports/convectionkernels"
 # Upstream has no tags or declared version; the version is YYYY.M.D of the pinned commit (2022-06-23).
 version = "2022.6.23"
+description = "Compress textures using the standalone Convection kernels."
+repository = "https://github.com/elasota/ConvectionKernels"
+keywords = ["textures", "compression"]
 # MIT: LICENSE.txt, and the file headers which credit DirectXTex, also MIT.
 license = "MIT"
 include = [

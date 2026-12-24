@@ -10,6 +10,9 @@ strip-prefix = "tanuki-797f7a24baeaaaea3bfe1ee72f7d39de909c06ea"
 [package]
 name = "cabin-ports/bluescarni-tanuki"
 version = "1.0.0"
+description = "Build type-erased interfaces in C++20."
+repository = "https://github.com/bluescarni/tanuki"
+keywords = ["type-erasure", "c++"]
 # include/tanuki/tanuki.hpp:190-192 and :216-217 credit cppreference for
 # forward_like() and unreachable(); their copyright significance is uncertain.
 license = "MPL-2.0"

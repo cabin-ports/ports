@@ -39,6 +39,9 @@ to = "highs/HConfig.h"
 [package]
 name = "cabin-ports/highs"
 version = "1.16.0"
+description = "Solve linear optimization problems with HiGHS."
+repository = "https://github.com/ERGO-Code/HiGHS"
+keywords = ["optimization", "math"]
 # LGPL-2.1-or-later: CSparse, which highs/ipm/ipx/sparse_utils.h, ipm/basiclu/lu_dfs.c, ipm/hipo/factorhighs/Analyse.cpp, ipm/hipo/auxiliary/Auxiliary.cpp and pdlp/cupdlp/cupdlp_cs.c credit as the source of code they adapt or take.
 # highs/ipm/hipo/ipm/UpLookingSolver.h:11 credits Davis's book, CHOLMOD and QDLDL for the up-looking factorisation; its copyright significance is uncertain.
 # highs/ipm/hipo/auxiliary/KrylovMethods.cpp:50-54 credits Netlib's templates/cpp/gmres.h for GMRES; its copyright significance is uncertain.

@@ -7,6 +7,9 @@ strip-prefix = "hana-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-hana"
 version = "1.92.0"
+description = "Manipulate heterogeneous data with C++ metaprogramming algorithms."
+repository = "https://github.com/boostorg/hana"
+keywords = ["metaprogramming", "boost"]
 license = "BSL-1.0 AND CC-BY-SA-3.0"
 # CC-BY-SA-3.0: the cppreference.com code in
 # include/boost/hana/detail/algorithm.hpp.  `include` leaves out doc/, which

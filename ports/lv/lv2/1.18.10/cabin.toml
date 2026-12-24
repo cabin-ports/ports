@@ -17,6 +17,9 @@ to = "include/lv2.h"
 [package]
 name = "cabin-ports/lv2"
 version = "1.18.10"
+description = "Use the LV2 C interface for audio plugins."
+repository = "https://github.com/lv2/lv2"
+keywords = ["audio", "plugins"]
 license = "ISC"
 include = ["COPYING", "include", "patches"]
 

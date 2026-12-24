@@ -34,6 +34,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 name = "cabin-ports/elfio"
 # Upstream's release 3.12 (tag Release_3.12; elfio_version.hpp says "3.12").
 version = "3.12.0"
+description = "Read and generate ELF binary files using C++ headers."
+repository = "https://github.com/serge1/ELFIO"
+keywords = ["elf", "binary"]
 license = "MIT"
 include = ["LICENSE.txt", "elfio", "patches"]
 

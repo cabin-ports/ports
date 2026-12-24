@@ -10,6 +10,9 @@ format = "zip"
 [package]
 name = "cabin-ports/fmi-ls-bus"
 version = "1.0.0"
+description = "Define network simulation data types with the FMI layered standard for buses."
+repository = "https://github.com/modelica/fmi-ls-bus"
+keywords = ["simulation", "fmi"]
 license = "BSD-2-Clause"
 include = ["LICENSE.txt", "headers"]
 

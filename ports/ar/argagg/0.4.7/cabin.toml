@@ -7,6 +7,9 @@ strip-prefix = "argagg-0.4.7"
 [package]
 name = "cabin-ports/argagg"
 version = "0.4.7"
+description = "Parse command line arguments and options in C++."
+repository = "https://github.com/vietjtnguyen/argagg"
+keywords = ["cli", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "CHANGELOG", "include"]
 

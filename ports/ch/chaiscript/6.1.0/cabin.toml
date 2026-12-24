@@ -7,6 +7,9 @@ strip-prefix = "ChaiScript-6.1.0"
 [package]
 name = "cabin-ports/chaiscript"
 version = "6.1.0"
+description = "Embed a scripting language in a C++ application."
+repository = "https://github.com/ChaiScript/ChaiScript"
+keywords = ["scripting", "c++"]
 # LICENSE and license.txt are the same BSD-3-Clause text; both ship because
 # ChaiScript's own headers say "See license.txt".  dispatchkit/short_alloc.hpp
 # carries its own MIT text (Howard Hinnant).

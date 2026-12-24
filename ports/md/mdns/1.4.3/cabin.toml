@@ -7,6 +7,9 @@ strip-prefix = "mdns-1.4.3"
 [package]
 name = "cabin-ports/mdns"
 version = "1.4.3"
+description = "Discover services with multicast DNS and DNS-SD from C."
+repository = "https://github.com/mjansson/mdns"
+keywords = ["dns", "discovery"]
 license = "Unlicense"
 include = ["LICENSE", "mdns.h"]
 

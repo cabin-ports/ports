@@ -7,6 +7,9 @@ strip-prefix = "hsm-2.3.0"
 [package]
 name = "cabin-ports/erikzenker-hsm"
 version = "2.3.0"
+description = "Define finite state machines with the Hana State Machine library."
+repository = "https://github.com/erikzenker/hsm"
+keywords = ["state-machine", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

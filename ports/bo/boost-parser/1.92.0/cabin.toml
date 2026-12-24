@@ -7,6 +7,9 @@ strip-prefix = "parser-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-parser"
 version = "1.92.0"
+description = "Combine small parsers to describe more complex grammars."
+repository = "https://github.com/boostorg/parser"
+keywords = ["parsing", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

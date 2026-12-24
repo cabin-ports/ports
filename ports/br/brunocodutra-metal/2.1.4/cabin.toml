@@ -7,6 +7,9 @@ strip-prefix = "metal-2.1.4"
 [package]
 name = "cabin-ports/brunocodutra-metal"
 version = "2.1.4"
+description = "Write C++11 template metaprograms with a single header."
+repository = "https://github.com/brunocodutra/metal"
+keywords = ["metaprogramming", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

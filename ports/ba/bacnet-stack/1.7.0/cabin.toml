@@ -21,6 +21,9 @@ patches = [
 [package]
 name = "cabin-ports/bacnet-stack"
 version = "1.7.0"
+description = "Implement the BACnet protocol in C for building automation."
+repository = "https://github.com/bacnet-stack/bacnet-stack"
+keywords = ["bacnet", "c"]
 # src/bacnet/basic/object/device.c:2115 credits cryptosys.net/pki/Uuid.c.html for the
 # UUID version bits; src/bacnet/basic/sys/bigend.c:4 credits Jan Wolter's byte-order notes
 # for the endianness test; src/bacnet/basic/sys/color_rgb.c:564 credits T. Helland for the

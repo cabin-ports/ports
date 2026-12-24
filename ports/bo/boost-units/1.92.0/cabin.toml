@@ -7,6 +7,9 @@ strip-prefix = "units-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-units"
 version = "1.92.0"
+description = "Check dimensions and calculate with physical quantities in C++."
+repository = "https://github.com/boostorg/units"
+keywords = ["units", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

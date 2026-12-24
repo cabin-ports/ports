@@ -7,6 +7,9 @@ strip-prefix = "PicoSHA2-1.0.1"
 [package]
 name = "cabin-ports/picosha2"
 version = "1.0.1"
+description = "Compute SHA-256 digests in C++."
+repository = "https://github.com/okdshin/PicoSHA2"
+keywords = ["sha256", "c++"]
 license = "MIT"
 include = ["LICENSE", "picosha2.h"]
 

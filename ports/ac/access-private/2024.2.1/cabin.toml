@@ -11,6 +11,9 @@ name = "cabin-ports/access-private"
 # c65d54b (2021-06-21); later commits add access to overloaded functions and
 # constexpr accessors.
 version = "2024.2.1"
+description = "Access private class members from C++ tests using macros."
+repository = "https://github.com/martong/access_private"
+keywords = ["testing"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

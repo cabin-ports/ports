@@ -7,6 +7,9 @@ strip-prefix = "libenvpp-1.5.3"
 [package]
 name = "cabin-ports/libenvpp"
 version = "1.5.3"
+description = "Read and handle environment variables in C++ across platforms."
+repository = "https://github.com/ph3at/libenvpp"
+keywords = ["environment"]
 license = "Apache-2.0"
 include = ["LICENSE", "NOTICE", "README.md", "include", "source"]
 

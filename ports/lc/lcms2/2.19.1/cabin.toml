@@ -7,6 +7,9 @@ strip-prefix = "lcms2-2.19.1"
 [package]
 name = "cabin-ports/lcms2"
 version = "2.19.1"
+description = "Manage color using ICC profiles with Little CMS."
+repository = "https://github.com/mm2/Little-CMS"
+keywords = ["color", "icc"]
 license = "MIT AND softSurfer AND FSFULLRWD AND Graphics-Gems"
 include = ["LICENSE", "include", "src"]
 

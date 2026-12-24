@@ -7,6 +7,9 @@ strip-prefix = "contract-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-contract"
 version = "1.92.0"
+description = "Check preconditions, postconditions and other C++ contracts."
+repository = "https://github.com/boostorg/contract"
+keywords = ["contracts", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without example/, examples nothing here builds;
 # several reprogram examples from books (Meyer's OOSC, Mitchell and McKim's)

@@ -8,6 +8,9 @@ strip-prefix = "clap-1.2.10"
 [package]
 name = "cabin-ports/clap-cleveraudio"
 version = "1.2.10"
+description = "Build audio plug-ins and hosts with the CLAP interface."
+repository = "https://github.com/free-audio/clap"
+keywords = ["audio", "plugins", "clap"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "timer-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-timer"
 version = "1.92.0"
+description = "Measure elapsed time and display progress for a running task."
+repository = "https://github.com/boostorg/timer"
+keywords = ["timing", "progress"]
 license = "BSL-1.0"
 
 [dependencies]

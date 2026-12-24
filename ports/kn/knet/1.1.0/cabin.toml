@@ -15,6 +15,9 @@ fill = { PROJECT_VERSION_MAJOR = "1", PROJECT_VERSION_MINOR = "1", PROJECT_VERSI
 [package]
 name = "cabin-ports/knet"
 version = "1.1.0"
+description = "Build C++11 network applications with timers and lock-free operations."
+repository = "https://github.com/kibaamor/knet"
+keywords = ["networking", "timers"]
 # src/internal/kplatform.h:64-71 credits Android's libutils Compat.h
 # (Apache-2.0) for TEMP_FAILURE_RETRY and copies that macro (decltype for
 # typeof).

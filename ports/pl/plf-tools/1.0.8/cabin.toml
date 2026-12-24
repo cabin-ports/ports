@@ -10,6 +10,9 @@ strip-prefix = "plf_tools-6460c9d22ba67fe39bb9203ffddc429b04fbeac1"
 [package]
 name = "cabin-ports/plf-tools"
 version = "1.0.8"
+description = "Detect compiler features and share compatibility utilities across PLF libraries."
+repository = "https://github.com/mattreecebentley/plf_tools"
+keywords = ["portability", "c++"]
 license = "Zlib AND LicenseRef-CFG-1.02"
 # Licence: Zlib AND LicenseRef-CFG-1.02.  LICENSE.md (Zlib) covers all but
 # plf_tools.h:577-621, bits_to_chars, which is by Michiel van Slobbe,

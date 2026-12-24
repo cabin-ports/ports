@@ -28,6 +28,8 @@ patches = [
 [package]
 name = "cabin-ports/coin-lemon"
 version = "1.3.1"
+description = "Model and solve optimization problems on networks."
+keywords = ["graphs", "optimization"]
 # LICENSE gives the Boost Software License to code without its own notice.
 # random.h's Mersenne Twister carries Makoto Matsumoto and Takuji
 # Nishimura's BSD-3-Clause notice inline (:19-60).  bits/enable_if.h is a

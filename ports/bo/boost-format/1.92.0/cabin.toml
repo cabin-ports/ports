@@ -7,6 +7,9 @@ strip-prefix = "format-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-format"
 version = "1.92.0"
+description = "Format typed arguments using a C++ format string."
+repository = "https://github.com/boostorg/format"
+keywords = ["formatting", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

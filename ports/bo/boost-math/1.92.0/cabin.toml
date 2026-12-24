@@ -9,6 +9,9 @@ strip-prefix = "math-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-math"
 version = "1.92.0"
+description = "Use mathematical constants, floating-point utilities and statistical distributions."
+repository = "https://github.com/boostorg/math"
+keywords = ["math", "statistics", "boost"]
 license = "BSL-1.0"
 include = ["LICENSE", "include"]
 

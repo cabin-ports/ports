@@ -8,6 +8,9 @@ strip-prefix = "constexpr-contracts-3654b88453ddcc52b7ea2b0534250d00aa57b8cc"
 [package]
 name = "cabin-ports/constexpr-contracts"
 version = "2021.5.31"
+description = "Express and check contracts in C++ code."
+repository = "https://github.com/cjdb/constexpr-contracts"
+keywords = ["contracts"]
 license = "Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE.md", "README.md", "include"]
 

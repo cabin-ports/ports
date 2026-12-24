@@ -7,6 +7,9 @@ strip-prefix = "enet-1.3.18"
 [package]
 name = "cabin-ports/enet"
 version = "1.3.18"
+description = "Exchange UDP packets with optional reliable delivery."
+repository = "https://github.com/lsalzman/enet"
+keywords = ["udp", "networking"]
 # host.c:167-171 credits Tommy Ettinger's Mulberry32 (CC0-1.0) for
 # enet_host_random; its copyright significance is uncertain.
 license = "MIT"

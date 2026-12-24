@@ -7,6 +7,9 @@ strip-prefix = "ublas-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-ublas"
 version = "1.92.0"
+description = "Perform linear algebra with tensors, matrices and vectors."
+repository = "https://github.com/boostorg/ublas"
+keywords = ["linear-algebra", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: doc/js bundles jQuery
 # 1.3.2 (MIT or GPL) and jquery.toc-gw.js (Apache-2.0) without their licence

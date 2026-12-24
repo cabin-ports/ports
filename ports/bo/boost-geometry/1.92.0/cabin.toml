@@ -7,6 +7,9 @@ strip-prefix = "geometry-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-geometry"
 version = "1.92.0"
+description = "Implement geometry algorithms and spatial indexes in C++."
+repository = "https://github.com/boostorg/geometry"
+keywords = ["geometry", "boost"]
 license = "BSL-1.0 AND MIT"
 # `include` leaves out doc/, which nothing here builds: its logo font
 # doc/other/logo/DENMARK.TTF (Altsys Fontographer, 1992) has no notice or

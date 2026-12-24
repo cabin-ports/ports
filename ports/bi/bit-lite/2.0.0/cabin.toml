@@ -45,6 +45,9 @@ patches = ["patches/0001-include-cstdint-type-traits-and-stddef-h.patch"]
 [package]
 name = "cabin-ports/bit-lite"
 version = "2.0.0"
+description = "Use modern bit operations in projects targeting C++98 or later."
+repository = "https://github.com/nonstd-lite/bit-lite"
+keywords = ["bits", "portability"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include", "patches"]
 

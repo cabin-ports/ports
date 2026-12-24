@@ -28,6 +28,9 @@ patches = [
 [package]
 name = "cabin-ports/zix"
 version = "0.8.2"
+description = "Use portable wrappers and data structures in C."
+repository = "https://github.com/drobilla/zix"
+keywords = ["portability", "containers", "c"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;
 # LICENSES/ also holds the other texts REUSE cites.  src/digest.c's hashes

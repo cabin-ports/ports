@@ -17,6 +17,9 @@ fill = { ENABLE_CTGRIND = false, ENABLE_DEBUG_WEIRD_ENDIAN = false, ENABLE_DEBUG
 [package]
 name = "cabin-ports/libaes-siv"
 version = "1.0.1"
+description = "Use AES-SIV authenticated encryption through a C implementation of RFC 5297."
+repository = "https://github.com/dfoxfranke/libaes_siv"
+keywords = ["encryption", "c"]
 license = "Apache-2.0"
 include = ["COPYING", "README.md", "aes_siv.c", "aes_siv.h", "cabin/config.h"]
 

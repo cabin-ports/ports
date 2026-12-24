@@ -7,6 +7,9 @@ strip-prefix = "exception-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-exception"
 version = "1.92.0"
+description = "Attach application data to C++ exceptions."
+repository = "https://github.com/boostorg/exception"
+keywords = ["exceptions", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without doc/, the documentation nothing here
 # builds: its Asciidoctor stylesheets (zajo-*.css, labelled MIT, with no

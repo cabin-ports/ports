@@ -7,6 +7,9 @@ strip-prefix = "tree-sitter-0.27.1"
 [package]
 name = "cabin-ports/tree-sitter"
 version = "0.27.1"
+description = "Parse source code incrementally and update syntax trees after edits."
+repository = "https://github.com/tree-sitter/tree-sitter"
+keywords = ["parsing", "syntax"]
 license = "MIT AND LicenseRef-Unicode-ICU-58 AND ICU"
 # lib/src/unicode carries the Unicode license of the ICU headers the
 # library bundles.

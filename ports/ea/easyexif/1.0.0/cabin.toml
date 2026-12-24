@@ -7,6 +7,9 @@ strip-prefix = "easyexif-1.0"
 [package]
 name = "cabin-ports/easyexif"
 version = "1.0.0"
+description = "Extract EXIF metadata from images in C++."
+repository = "https://github.com/mayanklahiri/easyexif"
+keywords = ["exif", "images", "metadata"]
 license = "BSD-2-Clause"
 include = ["CONTRIBUTORS", "LICENSE", "exif.cpp", "exif.h"]
 

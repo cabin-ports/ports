@@ -7,6 +7,9 @@ strip-prefix = "c4core-0.6.0-src"
 [package]
 name = "cabin-ports/c4core"
 version = "0.6.0"
+description = "Use low-level utilities shared by C4 C++ projects."
+repository = "https://github.com/biojppm/c4core"
+keywords = ["utilities", "c++"]
 # Credited snippets, whose copyright significance is uncertain: src/c4/enum.hpp:18
 # (stackoverflow.com/questions/15586163), hash.hpp:21 (stackoverflow.com/a/34597785),
 # preprocessor.hpp:50 (stackoverflow.com/a/1872506), type_name.hpp:41 and

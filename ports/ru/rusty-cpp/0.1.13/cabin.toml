@@ -38,6 +38,9 @@ patches = ["patches/0001-use-ptrdiff-t-in-min-heap.patch"]
 [package]
 name = "cabin-ports/rusty-cpp"
 version = "0.1.13"
+description = "Use C++ utilities with interfaces inspired by the Rust standard library."
+repository = "https://github.com/seekstar/rusty-cpp"
+keywords = ["rust", "c++"]
 license = "MIT OR Apache-2.0"
 include = ["LICENSE-APACHE", "LICENSE-MIT", "README.md", "include", "patches"]
 

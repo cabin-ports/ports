@@ -9,6 +9,9 @@ name = "cabin-ports/cn-cbor"
 # The 1.0.0 release tag (upstream's only release) wins over the 1.1.0 that its
 # CMakeLists.txt declares.
 version = "1.0.0"
+description = "Process CBOR data in C on resource-constrained devices."
+repository = "https://github.com/jimsch/cn-cbor"
+keywords = ["cbor", "serialization"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

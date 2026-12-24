@@ -8,6 +8,9 @@ strip-prefix = "mathc-2019.02.16.0"
 name = "cabin-ports/mathc"
 # Upstream's tag v2019.02.16.0 (MATHC_VERSION_* in mathc.h).
 version = "2019.2.16"
+description = "Work with vectors and other mathematical objects for 2D and 3D programs."
+repository = "https://github.com/felselva/mathc"
+keywords = ["math", "vectors"]
 license = "Zlib"
 include = ["LICENSE", "README.md", "mathc.c", "mathc.h"]
 

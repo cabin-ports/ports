@@ -14,6 +14,9 @@ strip-prefix = "ada-4.1.1"
 [package]
 name = "cabin-ports/ada-url"
 version = "4.1.1"
+description = "Parse URLs in C++ using the WHATWG URL standard."
+repository = "https://github.com/ada-url/ada"
+keywords = ["url", "parser", "c++"]
 license = "MIT AND CC0-1.0 AND CC-BY-SA-3.0 AND Unicode-3.0"
 include = ["LICENSE-APACHE", "LICENSE-MIT", "include", "src"]
 

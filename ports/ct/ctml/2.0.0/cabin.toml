@@ -7,6 +7,9 @@ strip-prefix = "CTML-2.0.0"
 [package]
 name = "cabin-ports/ctml"
 version = "2.0.0"
+description = "Build HTML documents from C++."
+repository = "https://github.com/tinfoilboy/CTML"
+keywords = ["html", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

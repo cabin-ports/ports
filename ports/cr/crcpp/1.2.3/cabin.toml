@@ -8,6 +8,9 @@ strip-prefix = "CRCpp-release-1.2.3.0"
 name = "cabin-ports/crcpp"
 # Upstream's four-part version is 1.2.3.0 (CMakeLists.txt:3, CRC.h:152-155).
 version = "1.2.3"
+description = "Compute cyclic redundancy checks in C++ with CRC++."
+repository = "https://github.com/d-bahr/CRCpp"
+keywords = ["crc", "checksums"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "inc"]
 

@@ -29,6 +29,9 @@ patches = [
 [package]
 name = "cabin-ports/xpack"
 version = "1.0.6"
+description = "Convert C++ structures to JSON and XML using header-only utilities."
+repository = "https://github.com/xyz347/xpack"
+keywords = ["json", "xml", "serialization"]
 # json_data.h:30 identifies code copied from RapidJSON, whose MIT terms
 # upstream states in rapidjson/rapidjson.h.
 license = "Apache-2.0 AND MIT"
