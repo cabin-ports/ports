@@ -1,10 +1,14 @@
 // Exercises Boost.Sort's single-threaded algorithms: spreadsort (integers and strings), pdqsort,
-// spinsort, and flat_stable_sort, checking sorted order and stability.
+// spinsort, and flat_stable_sort, checking sorted order and stability, and the scheduler header's
+// deque printer.  scheduler.hpp comes first so that it compiles without another header's includes.
+#include <boost/sort/common/scheduler.hpp>
 #include <boost/sort/flat_stable_sort/flat_stable_sort.hpp>
 #include <boost/sort/pdqsort/pdqsort.hpp>
 #include <boost/sort/spinsort/spinsort.hpp>
 #include <boost/sort/spreadsort/spreadsort.hpp>
 #include <algorithm>
+#include <deque>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -16,6 +20,10 @@ struct by_key {
 };
 
 int main() {
+    std::ostringstream out;
+    boost::sort::common::operator<<(out, std::deque<int>(2, 7));
+    if (out.str() != "7 7 \n") return 1;
+
     std::vector<int> base;
     unsigned seed = 12345u;
     for (int i = 0; i < 2000; ++i) {
