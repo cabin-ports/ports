@@ -1,0 +1,19 @@
+--- /dev/null
++++ b/include/pqxx/internal/config.h
+@@ -0,0 +1,16 @@
++// The settings upstream's build finds and libpqxx's code reads.
++#include <version>
++#define PQXX_HAVE_SLEEP_FOR 1
++#define PQXX_HAVE_YEAR_MONTH_DAY 1
++#if defined(_WIN32)
++#define PQXX_HAVE_STRERROR_S 1
++#else
++#define PQXX_HAVE_CXA_DEMANGLE 1
++#define PQXX_HAVE_GCC_VISIBILITY 1
++#define PQXX_HAVE_POLL 1
++#define PQXX_HAVE_STRERROR_R 1
++#endif
++// Set by a standard library whose <charconv> has every floating-point type.
++#if defined(__cpp_lib_to_chars)
++#define PQXX_HAVE_CHARCONV_FLOAT 1
++#endif
