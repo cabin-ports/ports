@@ -1,0 +1,13 @@
+--- a/src/platforms/rcore_desktop_glfw.c
++++ b/src/platforms/rcore_desktop_glfw.c
+@@ -1471,6 +1471,10 @@
+ 
+ #if defined(__APPLE__)
+     glfwInitHint(GLFW_COCOA_CHDIR_RESOURCES, GLFW_FALSE);
++#endif
++#if defined(__linux__) && defined(_GLFW_X11) && !defined(_GLFW_WAYLAND)
++    // Changed for cabin-ports on 2026-12-24: keep a GLFW that also has Wayland on X11.
++    glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+ #endif
+     // Initialize GLFW internal global state
+     int result = glfwInit();
