@@ -3,9 +3,10 @@ url = "https://github.com/google/cityhash/archive/f5dc54147fcce12cefd16548c8e760
 checksum = "sha256:22c24af73a3fec9402e3a183f2dee87d71f13a81859b0406472e671fb7d13a69"
 format = "tar.gz"
 strip-prefix = "cityhash-f5dc54147fcce12cefd16548c8e760d68ac04226"
-# city.cc includes "config.h", which configure generates; patch 0001 adds one
-# under cabin/, outside the public include directory.
-patches = ["patches/0001-add-a-config-h-for-the-cabin-profiles.patch"]
+# city.cc includes "config.h", which configure generates; only city.cc reads
+# it, so the port creates it empty under cabin/, outside the public include
+# directory, and passes its two results as defines.
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/cityhash"
@@ -13,7 +14,7 @@ name = "cabin-ports/cityhash"
 # this commit, the head of master.
 version = "1.1.1"
 license = "MIT"
-include = ["COPYING", "NEWS", "README", "cabin/config.h", "patches", "src"]
+include = ["COPYING", "NEWS", "README", "cabin/config.h", "src"]
 
 # city.cc as src/Makefile.am builds it by default.  Not built: the
 # CityHashCrc functions of citycrc.h, which city.cc compiles only when the
@@ -30,3 +31,14 @@ interface-cxx-standard = "c++98"
 
 [profile]
 include-dirs = ["cabin"]
+
+# configure.ac's __builtin_expect check.
+[target.'cfg(any(cxx = "gcc", cxx = "clang", cxx = "apple-clang", cxx = "clang-cl"))'.profile]
+defines = ["HAVE_BUILTIN_EXPECT=1"]
+
+# configure.ac's AC_C_BIGENDIAN.
+# Cabin's endian key follows the build machine or --target, not the compiler
+# or its flags, and is "unknown" for some targets (armv7b, for one), which
+# then build as little-endian.
+[target.'cfg(endian = "big")'.profile]
+defines = ["WORDS_BIGENDIAN=1"]
