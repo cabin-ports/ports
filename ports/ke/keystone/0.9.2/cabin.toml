@@ -4,14 +4,16 @@ checksum = "sha256:c9b3a343ed3e05ee168d29daf89820aff9effb2c74c6803c2d9e21d55b5b7
 format = "tar.gz"
 strip-prefix = "keystone-0.9.2"
 # CMake configures five headers (llvm/CMakeLists.txt:408-449).  The copy
-# steps place three of its templates, and patch 0001 fills them in for the
-# eight targets built by default (LLVM_ALL_TARGETS, :171-181) and adds
-# config.h and llvm-config.h without CMake's values: the profiles below
-# define the ones the compiled sources read.
-# NCSA notice of llvm/LICENSE.TXT, and the additional copyright that
-# llvm/include/llvm/Support/LICENSE.TXT states, for the templates whose lines
-# 0001 carries (the License's condition that redistributions of source code
-# retain it):
+# steps place three of its templates and fill DataTypes.h, turning its four
+# probe lines into comments; patch 0001 fills in AsmParsers.def and
+# Targets.def, whose lists of the eight targets built by default
+# (LLVM_ALL_TARGETS, :171-181) exceed the 128 bytes a fill value may hold,
+# and adds llvm-config.h, whose ABI-breaking checks follow NDEBUG; config.h
+# is an empty file.  The profiles below define the values the compiled
+# sources read.
+# NCSA notice of llvm/LICENSE.TXT for the lines of AsmParsers.def.in and
+# Targets.def.in that 0001 carries (the License's condition that
+# redistributions of source code retain it):
 # University of Illinois/NCSA
 # Open Source License
 #
@@ -52,14 +54,8 @@ strip-prefix = "keystone-0.9.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS WITH THE
 # SOFTWARE.
-#
-# LLVM System Interface Library
-# -------------------------------------------------------------------------------
-# The LLVM System Interface Library is licensed under the Illinois Open Source
-# License and has the following additional copyright:
-#
-# Copyright (C) 2004 eXtensible Systems, Inc.
 patches = ["patches/0001-configure-the-cmake-generated-headers.patch"]
+empty-files = ["llvm/include/llvm/Config/config.h"]
 
 [[package.upstream.copy]]
 from = "llvm/include/llvm/Config/AsmParsers.def.in"
@@ -72,6 +68,7 @@ to = "llvm/include/llvm/Config/Targets.def"
 [[package.upstream.copy]]
 from = "llvm/include/llvm/Support/DataTypes.h.cmake"
 to = "llvm/include/llvm/Support/DataTypes.h"
+fill = { HAVE_INTTYPES_H = false, HAVE_STDINT_H = false, HAVE_UINT64_T = false, HAVE_U_INT64_T = false }
 
 [package]
 name = "cabin-ports/keystone"
