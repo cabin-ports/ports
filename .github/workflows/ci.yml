@@ -42,6 +42,18 @@ jobs:
       # actionlint does not know publish.yml's `concurrency.queue`.
       - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -ignore 'unexpected key "queue" for "concurrency" section'
       - run: .github/scripts/check-inline-runs.sh
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          toolchain: "1.100.1"
+          components: clippy, rustfmt
+          cache: false
+          rustflags: ""
+      - name: Check prepare-source
+        working-directory: tools/prepare-source
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
       # .github/workflows/actions.lock is generated; see AGENTS.md.
       - name: Verify the actions lockfile
         env:
@@ -142,11 +154,15 @@ jobs:
 
       # Before the MSVC environment: with it, Git Bash's `link.exe`
       # would shadow MSVC's.
-      - name: Install the pinned cabin
+      - name: Install the pinned cabin and prepare-source
         shell: bash
         env:
           CABIN_REV: ${{ needs.select.outputs.cabin-rev }}
-        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+          # Shared, so the second reuses what the first compiled.
+          CARGO_TARGET_DIR: ${{ runner.temp }}/target
+        run: |
+          cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+          cargo install --locked --debug --path tools/prepare-source --root "$RUNNER_TEMP/cabin"
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
@@ -212,6 +228,24 @@ jobs:
       - name: Check that each was verified as a recipe
         shell: bash
         run: jq -e 'all(.packages[]; .upstream)' "$RUNNER_TEMP/record.json"
+
+      - name: Prepare the source packages among them
+        shell: bash
+        run: .github/scripts/prepare-sources.sh "$RUNNER_TEMP/cabin/bin/prepare-source" "$RUNNER_TEMP/selected" "$RUNNER_TEMP/cabin-cache" "$RUNNER_TEMP/sources" >"$RUNNER_TEMP/source-manifests"
+
+      # With a registry and a cache that hold nothing: a source package
+      # builds from its own files and those of others verified with it.
+      - name: Verify the source packages
+        shell: bash
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/source-cache
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/source-manifests" --registry-dir "$RUNNER_TEMP/source-registry" --consumer-tests ../tests --keep-going
+
+      - name: Check that they are the reviewed archives
+        shell: bash
+        run: .github/scripts/check-sources.sh "$RUNNER_TEMP/record.json" "$RUNNER_TEMP/selected"
 
   # Only the scheduled run has it while GitHub's hosted macOS runners are
   # short of capacity: https://github.com/orgs/community/discussions/211885

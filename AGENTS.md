@@ -24,6 +24,8 @@ summaries, lists of settings or ports, or script source into prose.
   archive bytes.  Do not fold a
   port correction into unrelated work;
   a correction to a published version ships as a packaging revision of the same upstream version.
+- `package.sha256` in a port's directory records the maintainers' review of its source package
+  (CONTRIBUTING.md, "Port layout").  Never add one, or update its checksum, without that review.
 - Patches apply byte-exactly.  `.gitattributes` disables line-ending conversion for them; never
   normalize, re-wrap, or re-generate a committed patch.
 - Keep C first-class alongside C++: consumer tests cover both languages.
@@ -103,7 +105,8 @@ summaries, lists of settings or ports, or script source into prose.
   commit, or a local path, and never fall back to a `cabin` on `PATH`.
 - Port-agnostic logic (manifests, materialization, packaging, verification, the registry client)
   belongs in Cabin and is used through the pinned `cabin`; this repository keeps only port policy
-  and publish orchestration, as workflow scripts.  Do not copy Cabin code here.
+  and publish orchestration, as workflow scripts, and `tools/prepare-source`, which makes a port's
+  source package with Cabin's own crates.  Do not copy Cabin code here.
 
 ## Workflows
 

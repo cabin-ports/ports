@@ -35,6 +35,7 @@ ports/<prefix>/<name>/<version>/
   patches/     unified diffs declared by [package.upstream].patches, if any
   build.c      the build script (or build.cpp), if any
   tests/       the consumer test (main.cc, main.c) and consumer packages; never published
+  package.sha256  the checksum of its source package, once cleared; never published
 ```
 
 `<prefix>` is the first two characters of the name, or the whole name when it has only one: zlib
@@ -48,6 +49,11 @@ The manifest, the patches, and the build script publish verbatim, as the port's
 included - changes the published archive.  `tests/` is never published.  Cabin's
 [anatomy of a foundation port](https://cabinpkg.com/docs/foundation-ports/#anatomy-of-a-foundation-port)
 lists what the manifest may declare.
+
+`package.sha256` marks a version whose complete sources the maintainers have reviewed for
+distribution, and names the archive they reviewed.  CI then also verifies the version as a
+[source package](docs/maintaining.md#source-packages).  A change to the bytes of that archive
+needs the review again, and the checksum CI reports for it.
 
 A `library` target that embodies a well-known native library claims its identity with
 [`links`](https://cabinpkg.com/docs/manifest/#links) (`zlib` claims `"z"`), judged against
@@ -388,8 +394,8 @@ tests run upstream's code with your access, unconfined.  On Linux the consumer p
 to a database server or run an OpenCL kernel fail without the servers
 [CI](docs/maintaining.md#ci) starts on `127.0.0.1` and the OpenCL implementation it installs.
 
-A change to `.github/scripts/` or `.github/workflows/` must also pass the `lint` job's
-`shellcheck`, `shfmt`, `actionlint`, and `check-inline-runs.sh` steps;
+A change to `.github/scripts/`, `.github/workflows/`, or `tools/` must also pass the `lint` job's
+steps for it;
 [CI](docs/maintaining.md#ci) shows how to run them locally.
 
 On a branch, the scripts CI runs select and verify what the branch changes, compared with where it
