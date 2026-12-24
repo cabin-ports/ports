@@ -5,21 +5,23 @@ url = "https://github.com/libharu/libharu/archive/refs/tags/v2.4.6.tar.gz"
 checksum = "sha256:ec8f327520d1d354ce58b5d2af75b64f380cddc522437c169463b39760921348"
 format = "tar.gz"
 strip-prefix = "libharu-2.4.6"
+
 # CMake generates include/hpdf_config.h from include/hpdf_config.h.cmake
 # (CMakeLists.txt:72-82) and installs it with the other headers (:134);
-# hpdf.h includes it.  The patch adds it as configure_file writes it when
-# CMake finds libpng and zlib, which this port always depends on, with
-# the LIBHPDF_DEBUG and LIBHPDF_DEBUG_TRACE options off, their default
-# (:27-28).  The win32/include/hpdf_config.h upstream ships is an older
-# autoheader output that CMake does not use; it also defines M_PI for
-# every consumer.
-patches = ["patches/0001-add-the-generated-hpdf-config-h.patch"]
+# hpdf.h includes it.  The copy step fills it in as configure_file writes
+# it when CMake finds libpng and zlib (:50-53), which this port always
+# depends on, with the LIBHPDF_DEBUG and LIBHPDF_DEBUG_TRACE options off,
+# their default (:27-28).
+[[package.upstream.copy]]
+from = "include/hpdf_config.h.cmake"
+to = "include/hpdf_config.h"
+fill = { LIBHPDF_HAVE_LIBPNG = true, LIBHPDF_HAVE_ZLIB = true, LIBHPDF_DEBUG = false, LIBHPDF_DEBUG_TRACE = false }
 
 [package]
 name = "cabin-ports/libharu"
 version = "2.4.6"
 license = "Zlib AND LicenseRef-libharu-HPND-sell AND libtiff"
-include = ["LICENSE", "include", "patches", "src"]
+include = ["LICENSE", "include", "src"]
 # Upstream sets no C standard; C11 is the oldest Cabin can lower for
 # MSVC.  The public headers use long long (hpdf_types.h:50-51) and //
 # comments (e.g. hpdf_consts.h:112), so C99 and C++11 are their floor.
