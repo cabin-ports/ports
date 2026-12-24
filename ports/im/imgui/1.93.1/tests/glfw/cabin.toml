@@ -1,0 +1,13 @@
+[package]
+name = "glfw-backend"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/imgui" = "=1.93.1"
+"cabin-ports/glfw" = "=3.5.1"
+
+[target.glfw-backend]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/imgui:imgui_impl_glfw", "cabin-ports/glfw"]
