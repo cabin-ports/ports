@@ -11,6 +11,10 @@ to = "pnglibconf.h"
 [package]
 name = "cabin-ports/libpng"
 version = "1.6.59"
+description = "Read and write PNG images."
+homepage = "https://www.libpng.org/pub/png/libpng.html"
+repository = "https://github.com/pnggroup/libpng"
+keywords = ["png", "images"]
 license = "libpng-2.0 AND LicenseRef-libpng-1.6.35"
 # LICENSE holds the PNG Reference Library License version 2 and, for the
 # libpng 0.5 through 1.6.35 code the library still contains, the version 1
@@ -63,7 +67,7 @@ include = [
 ]
 
 # libpng's encoder/decoder call into zlib for the DEFLATE stream, so
-# libpng depends on the bundled zlib port. Only the internal
+# libpng depends on the zlib port. Only the internal
 # pngstruct.h includes zlib.h (png.h and pngconf.h do not), so the edge
 # is private: libpng's own sources find zlib.h, and consumers still
 # link zlib transitively — no -lz needed below.
@@ -148,8 +152,9 @@ defines = [
 ]
 
 # The initializer checks Linux HWCAP at runtime. Cabin cannot apply -mlsx
-# per source, so the patch uses GCC 15's target pragma just for the filters
-# on generic double-float builds. Other compilers need LSX already enabled.
+# per source, so the filters file enables LSX for itself with GCC 15's
+# target pragma on generic double-float builds. Other compilers need LSX
+# already enabled.
 [target.'cfg(all(arch = "loongarch64", os = "linux"))'.sources]
 png = ["loongarch/loongarch_lsx_init.c", "loongarch/filter_lsx_intrinsics.c"]
 
