@@ -34,8 +34,7 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # The static libcurl of upstream's default CMake build, with OpenSSL on every
 # platform.  Not ported: the curl tool, the shared library, and what needs a
 # library that the catalog lacks: SCP and SFTP, international domain names,
-# and LDAP outside Windows.  A Unix system without a table below does not
-# build.
+# and LDAP outside Windows; nor a Unix system without a table below.
 #
 # Upstream looks for a CA bundle on the build machine.  Here, unless the
 # application names one, OpenSSL's default certificate store is used, on
@@ -290,7 +289,6 @@ defines = [
   "HAVE_ATOMIC",
   "HAVE_BASENAME",
   "HAVE_BOOL_T",
-  "HAVE_DECL_FSEEKO",
   "HAVE_DIRENT_H",
   "HAVE_FCHMOD",
   "HAVE_FCNTL",
@@ -298,7 +296,6 @@ defines = [
   "HAVE_FCNTL_O_NONBLOCK",
   "HAVE_FNMATCH",
   "HAVE_FREEADDRINFO",
-  "HAVE_FSEEKO",
   "HAVE_GETADDRINFO",
   "HAVE_GETADDRINFO_THREADSAFE",
   "HAVE_GETEUID",
@@ -357,9 +354,10 @@ defines = [
   "_FILE_OFFSET_BITS=64",
 ]
 
-# Android has pthreads in libc, and getifaddrs only from API level 24.
+# Android has pthreads in libc.  It has getifaddrs, and fseeko with a 64-bit
+# offset on a 32-bit system, only from API level 24.
 [target.'cfg(all(family = "unix", not(os = "android")))'.profile]
-defines = ["HAVE_GETIFADDRS"]
+defines = ["HAVE_DECL_FSEEKO", "HAVE_FSEEKO", "HAVE_GETIFADDRS"]
 link-libs = ["pthread"]
 
 # Not on Linux: the strerror_r of glibc and of musl differ, and Cabin reports a

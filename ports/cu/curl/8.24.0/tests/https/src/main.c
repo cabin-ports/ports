@@ -47,7 +47,7 @@ int main(void) {
 
   /* github.com's address under another name: the certificate must not fit. */
   wrong = curl_slist_append(NULL, "wrong.example:443:github.com:443");
-  if (get("https://wrong.example/", NULL, &status, &version, &length) !=
+  if (get("https://wrong.example/", wrong, &status, &version, &length) !=
       CURLE_PEER_FAILED_VERIFICATION)
     ++failures;
   curl_slist_free_all(wrong);
