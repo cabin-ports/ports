@@ -54,10 +54,8 @@ include = [
 # Instruments load their samples from rawwaves/ at run time (default
 # ../../rawwaves/ of the working directory, Stk.h:614): an application deploys
 # them and calls Stk::setRawwavePath().
-# C++11 is stated in CMakeLists.txt:4; cl takes C++14.  CMakeLists.txt:117-122
-# defines __LITTLE_ENDIAN__ (after testing the byte order) and _USE_MATH_DEFINES;
-# BiQuad.h uses M_SQRT1_2.  Cabin has no byte-order cfg, so __LITTLE_ENDIAN__ is
-# defined for every target: big-endian targets are not supported.
+# C++11 is stated in CMakeLists.txt:4; cl takes C++14.  CMakeLists.txt:122
+# defines _USE_MATH_DEFINES; BiQuad.h uses M_SQRT1_2.
 [target.stk]
 type = "library"
 sources = [
@@ -82,9 +80,15 @@ sources = [
 include-dirs = ["include"]
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
-defines = ["__LITTLE_ENDIAN__", "_USE_MATH_DEFINES"]
+defines = ["_USE_MATH_DEFINES"]
 interface-defines = ["_USE_MATH_DEFINES"]
 links = "stk"
+
+# CMakeLists.txt:117-121 defines this unless its test finds a big-endian
+# target.  Cabin's endian key is "unknown" for some targets (armv7b, for
+# one), which then build as little-endian.
+[target.'cfg(not(endian = "big"))'.profile]
+defines = ["__LITTLE_ENDIAN__"]
 
 [target.'cfg(any(os = "macos", os = "windows"))'.sources]
 stk = [
