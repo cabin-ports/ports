@@ -3,10 +3,6 @@ url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.g
 checksum = "sha256:41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
 format = "tar.gz"
 strip-prefix = "libxlsxwriter-1.2.5"
-# Restore CMake's private LXW_BIG_ENDIAN setting (CMakeLists.txt:343-348)
-# where worksheet.c reads image dimensions. Cabin groups both PowerPC64
-# byte orders together, so use the compiler's target byte order.
-patches = ["patches/0001-detect-big-endian.patch"]
 
 [package]
 name = "cabin-ports/libxlsxwriter"
@@ -22,7 +18,6 @@ license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT"
 include = [
   "License.txt",
   "include",
-  "patches",
   "src",
   "third_party/md5/md5.c",
   "third_party/md5/md5.h",
@@ -93,6 +88,15 @@ include-dirs = ["include"]
 defines = ["NOCRYPT", "NOUNCRYPT"]
 links = "xlsxwriter"
 deps = ["cabin-ports/zlib"]
+
+# CMake's private LXW_BIG_ENDIAN (CMakeLists.txt:343-348), which worksheet.c
+# reads image dimensions by.  include/xlsxwriter/common.h tests it too;
+# consumers get no definition, as with upstream's build.
+# Cabin's endian key follows the build machine or --target, not the compiler
+# or its flags, and is "unknown" for some targets (armv7b, for one), which
+# then build as little-endian.
+[target.'cfg(endian = "big")'.profile]
+defines = ["LXW_BIG_ENDIAN"]
 
 [target.'cfg(env = "msvc")'.sources]
 xlsxwriter = ["third_party/minizip/iowin32.c"]
