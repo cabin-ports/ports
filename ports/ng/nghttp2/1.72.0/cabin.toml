@@ -1,0 +1,149 @@
+[package.upstream]
+url = "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.gz"
+checksum = "sha256:443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
+format = "tar.gz"
+strip-prefix = "nghttp2-1.72.0"
+# Upstream keeps assertions in release builds (CMakeLists.txt:113-119).  Patch
+# 0001 adds the private config.h that does so for nghttp2's own files; the
+# separate sfparse port follows Cabin's profile.  The settings upstream's
+# config.h would hold are defines below.
+patches = ["patches/0001-keep-assertions.patch"]
+
+[package]
+name = "cabin-ports/nghttp2"
+version = "1.72.0"
+description = "Frame and compress HTTP/2 messages for clients and servers."
+homepage = "https://nghttp2.org/"
+repository = "https://github.com/nghttp2/nghttp2"
+documentation = "https://nghttp2.org/documentation/"
+keywords = ["http2", "hpack", "network"]
+license = "MIT"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "README.rst",
+  "lib/config.h",
+  "lib/includes/nghttp2/nghttp2.h",
+  "lib/includes/nghttp2/nghttp2ver.h",
+  "lib/nghttp2_alpn.c",
+  "lib/nghttp2_alpn.h",
+  "lib/nghttp2_buf.c",
+  "lib/nghttp2_buf.h",
+  "lib/nghttp2_callbacks.c",
+  "lib/nghttp2_callbacks.h",
+  "lib/nghttp2_debug.c",
+  "lib/nghttp2_debug.h",
+  "lib/nghttp2_extpri.c",
+  "lib/nghttp2_extpri.h",
+  "lib/nghttp2_frame.c",
+  "lib/nghttp2_frame.h",
+  "lib/nghttp2_hd.c",
+  "lib/nghttp2_hd.h",
+  "lib/nghttp2_hd_huffman.c",
+  "lib/nghttp2_hd_huffman.h",
+  "lib/nghttp2_hd_huffman_data.c",
+  "lib/nghttp2_helper.c",
+  "lib/nghttp2_helper.h",
+  "lib/nghttp2_http.c",
+  "lib/nghttp2_http.h",
+  "lib/nghttp2_int.h",
+  "lib/nghttp2_map.c",
+  "lib/nghttp2_map.h",
+  "lib/nghttp2_mem.c",
+  "lib/nghttp2_mem.h",
+  "lib/nghttp2_net.h",
+  "lib/nghttp2_option.c",
+  "lib/nghttp2_option.h",
+  "lib/nghttp2_outbound_item.c",
+  "lib/nghttp2_outbound_item.h",
+  "lib/nghttp2_pq.c",
+  "lib/nghttp2_pq.h",
+  "lib/nghttp2_priority_spec.c",
+  "lib/nghttp2_priority_spec.h",
+  "lib/nghttp2_queue.c",
+  "lib/nghttp2_queue.h",
+  "lib/nghttp2_ratelim.c",
+  "lib/nghttp2_ratelim.h",
+  "lib/nghttp2_rcbuf.c",
+  "lib/nghttp2_rcbuf.h",
+  "lib/nghttp2_session.c",
+  "lib/nghttp2_session.h",
+  "lib/nghttp2_stream.c",
+  "lib/nghttp2_stream.h",
+  "lib/nghttp2_submit.c",
+  "lib/nghttp2_submit.h",
+  "lib/nghttp2_time.c",
+  "lib/nghttp2_time.h",
+  "lib/nghttp2_version.c",
+  "patches",
+]
+
+[dependencies]
+# The same files as upstream's lib/sfparse.c and lib/sfparse.h.
+"cabin-ports/sfparse" = "=2026.6.4"
+
+# The library of lib/CMakeLists.txt, built static.  Not ported: the programs
+# and the HPACK tools.  With MSVC, which has no ssize_t, the library takes int
+# for it as upstream does.  A consumer there defines NGHTTP2_NO_SSIZE_T, or
+# ssize_t as int, before it includes <nghttp2/nghttp2.h>: a wider ssize_t
+# compiles, but misreads the results of the functions that return one.
+[target.nghttp2]
+type = "library"
+sources = [
+  "lib/nghttp2_alpn.c",
+  "lib/nghttp2_buf.c",
+  "lib/nghttp2_callbacks.c",
+  "lib/nghttp2_debug.c",
+  "lib/nghttp2_extpri.c",
+  "lib/nghttp2_frame.c",
+  "lib/nghttp2_hd.c",
+  "lib/nghttp2_hd_huffman.c",
+  "lib/nghttp2_hd_huffman_data.c",
+  "lib/nghttp2_helper.c",
+  "lib/nghttp2_http.c",
+  "lib/nghttp2_map.c",
+  "lib/nghttp2_mem.c",
+  "lib/nghttp2_option.c",
+  "lib/nghttp2_outbound_item.c",
+  "lib/nghttp2_pq.c",
+  "lib/nghttp2_priority_spec.c",
+  "lib/nghttp2_queue.c",
+  "lib/nghttp2_ratelim.c",
+  "lib/nghttp2_rcbuf.c",
+  "lib/nghttp2_session.c",
+  "lib/nghttp2_stream.c",
+  "lib/nghttp2_submit.c",
+  "lib/nghttp2_time.c",
+  "lib/nghttp2_version.c",
+]
+include-dirs = ["lib/includes"]
+defines = ["BUILDING_NGHTTP2", "HAVE_CONFIG_H", "NGHTTP2_STATICLIB"]
+interface-defines = ["NGHTTP2_STATICLIB"]
+deps = ["cabin-ports/sfparse"]
+# Upstream needs C99 (README.rst:138); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "nghttp2"
+
+[profile]
+include-dirs = ["lib"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_ARPA_INET_H",
+  "HAVE_CLOCK_GETTIME",
+  "HAVE_DECL_CLOCK_MONOTONIC=1",
+  "HAVE_NETINET_IN_H",
+]
+
+# glibc and musl declare clock_gettime under strict C11 only with it.
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE_GETTICKCOUNT64", "HAVE_WINDOWS_H"]
+
+[target.'cfg(env = "msvc")'.profile]
+defines = ["ssize_t=int"]

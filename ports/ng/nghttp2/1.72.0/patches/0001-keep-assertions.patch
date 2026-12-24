@@ -1,0 +1,4 @@
+--- /dev/null
++++ b/lib/config.h
+@@ -0,0 +1 @@
++#undef NDEBUG
