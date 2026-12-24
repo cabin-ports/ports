@@ -3,48 +3,27 @@ url = "https://github.com/librats/librats/archive/refs/tags/3.0.7.tar.gz"
 checksum = "sha256:95282b30ce6158d2ad9593cfebd7d41b70b78551be6e240440addb899eef7c10"
 format = "tar.gz"
 strip-prefix = "librats-3.0.7"
-# The copy steps place the two templates CMake configures
-# (CMakeLists.txt:114-136), and patch 0001 fills them in as CMake does for a
-# source archive with RATS_VERSION_OVERRIDE=3.0.7 (:3-10, 63-69) and the
-# default static build, which leaves RATS_SEARCH_FEATURES, RATS_STORAGE and
-# RATS_IMPORT_DLL undefined.
-# MIT License notice of src/librats/util/version.h.in and features.h.in, whose
-# lines 0001 carries (the License's condition that copies include it):
-# Copyright (c) 2026 librats contributors
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
-patches = ["patches/0001-configure-the-version-and-features-headers.patch"]
-
+# The copy steps fill in the two templates as CMake configures them
+# (CMakeLists.txt:114-136) for a source archive with
+# RATS_VERSION_OVERRIDE=3.0.7 (:3-10, 63-69) and the default static build,
+# which leaves RATS_SEARCH_FEATURES, RATS_STORAGE and RATS_IMPORT_DLL
+# undefined.
 [[package.upstream.copy]]
 from = "src/librats/util/version.h.in"
 to = "src/librats/util/version.h"
+fill = { VERSION_MAJOR = "3", VERSION_MINOR = "0", VERSION_PATCH = "7", VERSION_BUILD = "0", VERSION_STRING = "3.0.7.0", GIT_DESCRIBE = "3.0.7" }
 
 [[package.upstream.copy]]
 from = "src/librats/util/features.h.in"
 to = "src/librats/util/features.h"
+fill = { RATS_SEARCH_FEATURES = false, RATS_STORAGE = false, RATS_IMPORT_DLL = false }
 
 [package]
 name = "cabin-ports/librats"
 version = "3.0.7"
 # BSD-3-Clause: curve25519-donna, src/librats/crypto/curve25519.{c,h}.
 license = "MIT AND BSD-3-Clause"
-include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "patches", "src/librats"]
+include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "src/librats"]
 # C++17 is upstream's stated standard (CMakeLists.txt:74-75).  Upstream sets
 # no C standard: C11 is the oldest Cabin can lower for MSVC, and the C
 # headers' floor is measured: a consumer including them as -isystem builds
