@@ -1,0 +1,100 @@
+[package.upstream]
+url = "https://github.com/libcpr/cpr/archive/refs/tags/1.15.1.tar.gz"
+checksum = "sha256:c2fc62a030c4ca5d7c3517e8068531297f938bf4ab52bf951d4fc9bbc9222716"
+format = "tar.gz"
+strip-prefix = "cpr-1.15.1"
+# include/cpr/threadpool.h includes cpr/cprexport.h, which CMake's
+# generate_export_header writes (cpr/CMakeLists.txt:39).  The patch adds a
+# header that stands in for it in the static build and defines CPR_EXPORT, the
+# only macro the sources use, empty.
+patches = ["patches/0001-add-the-static-build-export-header.patch"]
+
+[[package.upstream.copy]]
+from = "cmake/cprver.h.in"
+to = "include/cpr/cprver.h"
+fill = { cpr_VERSION = "1.15.1", cpr_VERSION_MAJOR = "1", cpr_VERSION_MINOR = "15", cpr_VERSION_PATCH = "1", cpr_VERSION_NUM = "0x10f01" }
+
+[package]
+name = "cabin-ports/cpr"
+version = "1.15.1"
+description = "Send HTTP requests from C++ with a simple interface over libcurl."
+homepage = "https://docs.libcpr.dev/"
+repository = "https://github.com/libcpr/cpr"
+documentation = "https://docs.libcpr.dev/"
+keywords = ["http", "curl", "requests", "c++"]
+# include/cpr/api.h:55 and :61 name Stack Overflow answer 19060157 (CC BY-SA
+# 3.0) as the idea of two functions.  A comparison found similar code; whether
+# its terms apply to them is unresolved.
+license = "MIT"
+include = ["LICENSE", "README.md", "cpr", "include/cpr", "patches"]
+
+# Requests the openssl port's own build of OpenSSL in place of the system's.
+[features]
+vendored-openssl = [
+  "cabin-ports/curl/vendored-openssl",
+  "cabin-ports/openssl/vendored",
+]
+
+[dependencies]
+"cabin-ports/curl" = "^8.24"
+"cabin-ports/openssl" = "^4.1"
+
+# The library of cpr/CMakeLists.txt, built static, with OpenSSL on every
+# platform as the curl port has it.  Not ported: the shared library; the
+# Boost.Asio thread pool and Boost.Filesystem, which upstream leaves off by
+# default; and the stdc++fs or c++fs that upstream links where an older
+# toolchain needs one for <filesystem>.
+#
+# A URL may name any protocol of the curl port, file:// and ftp:// included, as
+# with upstream's CPR_USE_SYSTEM_CURL.  Upstream's default instead builds a curl
+# of its own that has only HTTP and HTTPS (CPR_ENABLE_CURL_HTTP_ONLY), so check
+# the scheme of a URL that comes from outside.  A redirect, which cpr follows by
+# default, can still lead to ftp:// or ftps://.
+[target.cpr]
+type = "library"
+sources = [
+  "cpr/accept_encoding.cpp",
+  "cpr/async.cpp",
+  "cpr/auth.cpp",
+  "cpr/callback.cpp",
+  "cpr/cert_info.cpp",
+  "cpr/connection_pool.cpp",
+  "cpr/cookies.cpp",
+  "cpr/cprtypes.cpp",
+  "cpr/curl_container.cpp",
+  "cpr/curlholder.cpp",
+  "cpr/curlmultiholder.cpp",
+  "cpr/error.cpp",
+  "cpr/file.cpp",
+  "cpr/interceptor.cpp",
+  "cpr/multipart.cpp",
+  "cpr/multiperform.cpp",
+  "cpr/parameters.cpp",
+  "cpr/payload.cpp",
+  "cpr/proxies.cpp",
+  "cpr/proxyauth.cpp",
+  "cpr/redirect.cpp",
+  "cpr/response.cpp",
+  "cpr/session.cpp",
+  "cpr/sse.cpp",
+  "cpr/ssl_ctx.cpp",
+  "cpr/threadpool_builtin.cpp",
+  "cpr/threadpool.cpp",
+  "cpr/timeout.cpp",
+  "cpr/unix_socket.cpp",
+  "cpr/util.cpp",
+]
+include-dirs = ["include"]
+defines = ["OPENSSL_BACKEND_USED"]
+deps = [
+  { name = "cabin-ports/curl", public = true },
+  "cabin-ports/openssl:crypto",
+  "cabin-ports/openssl:ssl",
+]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "cpr"
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]

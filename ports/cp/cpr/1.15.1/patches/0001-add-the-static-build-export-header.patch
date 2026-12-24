@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/include/cpr/cprexport.h
+@@ -0,0 +1,4 @@
++#ifndef CPR_EXPORT_H
++#define CPR_EXPORT_H
++#define CPR_EXPORT
++#endif
