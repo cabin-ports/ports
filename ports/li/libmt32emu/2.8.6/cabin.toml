@@ -4,27 +4,10 @@ checksum = "sha256:9d351ccc4671027bdaf62ddc08aafdec8971ecb61835d9324bce949916cb0
 format = "tar.gz"
 strip-prefix = "munt-libmt32emu_2_8_6"
 # CMake configures config.h from config.h.in (mt32emu/CMakeLists.txt:321).  The
-# copy step places the template and the patch fills it in as a default static
-# configure writes it, and adds the mt32emu.h forwarding header that
-# upstream installs (CMakeLists.txt:315-319).
-# LGPL-2.1 section 1 notices of mt32emu/src/config.h.in, whose lines 0001 carries (the License's
-# condition that copies keep them):
-# Copyright (C) 2003, 2004, 2005, 2006, 2008, 2009 Dean Beeler, Jerome Fisher
-# Copyright (C) 2011-2022 Dean Beeler, Jerome Fisher, Sergey V. Mikayev
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU Lesser General Public License as published by
-# the Free Software Foundation, either version 2.1 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU Lesser General Public License for more details.
-#
-# You should have received a copy of the GNU Lesser General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
-patches = ["patches/0001-fill-in-config-h.patch"]
+# last copy step fills the template in as a default static configure writes
+# it, and the patch adds the mt32emu.h forwarding header that upstream
+# installs (CMakeLists.txt:315-319).
+patches = ["patches/0001-add-mt32emu-h.patch"]
 
 # Upstream installs these headers (CMakeLists.txt:206-233, 243-252, 315-319); the rest
 # of mt32emu/src is private.
@@ -83,6 +66,15 @@ to = "include/mt32emu/c_interface/cpp_interface.h"
 [[package.upstream.copy]]
 from = "mt32emu/src/config.h.in"
 to = "include/mt32emu/config.h"
+
+[package.upstream.copy.fill]
+libmt32emu_VERSION = "2.8.6"
+libmt32emu_VERSION_MAJOR = "2"
+libmt32emu_VERSION_MINOR = "8"
+libmt32emu_VERSION_PATCH = "6"
+libmt32emu_EXPORTS_TYPE = "3"
+libmt32emu_SHARED_DEFINITION = "#undef MT32EMU_SHARED"
+libmt32emu_RUNTIME_VERSION_CHECK = "0"
 
 [package]
 name = "cabin-ports/libmt32emu"

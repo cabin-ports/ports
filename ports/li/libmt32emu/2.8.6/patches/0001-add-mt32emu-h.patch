@@ -1,0 +1,4 @@
+--- /dev/null
++++ b/include/mt32emu.h
+@@ -0,0 +1 @@
++#include <mt32emu/mt32emu.h>
