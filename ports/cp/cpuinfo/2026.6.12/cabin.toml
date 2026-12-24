@@ -41,14 +41,13 @@ interface-cxx-standard = "c++11"
 # private one (:280-281).
 #
 # On an unsupported architecture or OS, CMake compiles only the core
-# sources and exports CPUINFO_SUPPORTED_PLATFORM=0 (:305-318); Cabin has no
-# conditional interface defines, so consumers see 1 everywhere.  There, as
-# upstream, cpuinfo_initialize() fails, or on WebAssembly outside
-# Emscripten the link does (src/init.c:55-63).  The CI legs build x86_64
-# Linux, AArch64 macOS and x86_64 Windows; the other lists below are
-# unexercised.  Emscripten (src/emscripten/init.c, :230-233) is not mapped:
-# Cabin has no Emscripten target.  Android armeabi's -marm (:206-208) is
-# not reproduced: current NDKs no longer target armeabi.
+# sources and exports CPUINFO_SUPPORTED_PLATFORM=0 (:305-318), as the table
+# below does.  There, as upstream, cpuinfo_initialize() fails, or on
+# WebAssembly outside Emscripten the link does (src/init.c:55-63).  The CI
+# legs build x86_64 Linux, AArch64 macOS and x86_64 Windows; the other lists
+# below are unexercised.  Emscripten (src/emscripten/init.c, :230-233) is not
+# mapped: Cabin has no Emscripten target.  Android armeabi's -marm (:206-208)
+# is not reproduced: current NDKs no longer target armeabi.
 #
 # Not ported: cpuinfo_internals, the mock header include/cpuinfo-mock.h,
 # the tools, unit and mock tests, benchmarks and pkg-config file.
@@ -59,6 +58,9 @@ include-dirs = ["include"]
 defines = ["CPUINFO_LOG_LEVEL=2"]
 interface-defines = ["CPUINFO_SUPPORTED_PLATFORM=1"]
 links = "cpuinfo"
+
+[target.'cfg(not(all(any(arch = "x86", arch = "x86_64", arch = "arm", arch = "aarch64", arch = "riscv32", arch = "riscv64"), any(os = "linux", os = "android", os = "macos", os = "ios", os = "windows", os = "freebsd"))))'.interface-defines]
+cpuinfo = ["CPUINFO_SUPPORTED_PLATFORM=0"]
 
 [profile]
 include-dirs = ["src"]
