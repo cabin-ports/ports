@@ -3,16 +3,17 @@ url = "https://github.com/BLAKE2/libb2/archive/refs/tags/v0.98.1.tar.gz"
 checksum = "sha256:10053dbc2fa342516b780a6bbf6e7b2a2360b8d49c5ac426936bf3df82526732"
 format = "tar.gz"
 strip-prefix = "libb2-0.98.1"
-# blake2-impl.h includes "config.h", which configure generates; patch 0001
-# adds one under cabin/, outside the public include directory.
-patches = ["patches/0001-add-a-config-h-for-the-reference-build.patch"]
+# blake2-impl.h, which only this package's sources include, includes
+# "config.h", which configure generates: the port creates it empty under
+# cabin/, outside the public include directory.
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/libb2"
 version = "0.98.1"
 # COPYING is CC0 1.0, and every file under src/ carries the CC0 dedication.
 license = "CC0-1.0"
-include = ["COPYING", "cabin/config.h", "patches", "src"]
+include = ["COPYING", "cabin/config.h", "src"]
 
 # libb2.la as src/Makefile.am builds it without USE_FAT and USE_SSE: the
 # reference BLAKE2b and BLAKE2s with the parallel BLAKE2bp and BLAKE2sp, and
@@ -39,3 +40,13 @@ links = "b2"
 
 [profile]
 include-dirs = ["cabin"]
+
+# configure.ac's AC_C_BIGENDIAN; Windows is little-endian on every
+# architecture.  Without the define blake2-impl.h assembles words from bytes,
+# which is right in either order, so a target Cabin's endian key leaves
+# "unknown" takes that path.  The key follows the build machine or --target,
+# not the compiler or its flags.  The HAVE_* results of the explicit_bzero,
+# explicit_memset and memset_s checks stay undefined: secure_zero_memory
+# clears with memset behind a compiler barrier (SecureZeroMemory on Windows).
+[target.'cfg(any(endian = "little", os = "windows"))'.profile]
+defines = ["NATIVE_LITTLE_ENDIAN=1"]
