@@ -1,0 +1,112 @@
+[package.upstream]
+url = "https://github.com/google/re2/releases/download/2026-12-08/re2-2026-12-08.tar.gz"
+checksum = "sha256:d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e"
+format = "tar.gz"
+strip-prefix = "re2-2026-12-08"
+
+# Upstream's version is a date (2026-12-08); Cabin versions are SemVer.
+[package]
+name = "cabin-ports/re2"
+version = "2026.12.8"
+description = "Match regular expressions in linear time."
+repository = "https://github.com/google/re2"
+documentation = "https://github.com/google/re2/wiki"
+keywords = ["regex", "regular-expressions", "text"]
+# LICENSE, and Lucent's notice at the top of util/rune.cc and util/utf.h.
+license = "BSD-3-Clause AND LicenseRef-libutf-Lucent"
+include = [
+  "CONTRIBUTING.md",
+  "LICENSE",
+  "README.md",
+  "SECURITY.md",
+  "re2/bitmap256.cc",
+  "re2/bitmap256.h",
+  "re2/bitstate.cc",
+  "re2/compile.cc",
+  "re2/dfa.cc",
+  "re2/filtered_re2.cc",
+  "re2/filtered_re2.h",
+  "re2/mimics_pcre.cc",
+  "re2/nfa.cc",
+  "re2/onepass.cc",
+  "re2/parse.cc",
+  "re2/perl_groups.cc",
+  "re2/pod_array.h",
+  "re2/prefilter.cc",
+  "re2/prefilter.h",
+  "re2/prefilter_tree.cc",
+  "re2/prefilter_tree.h",
+  "re2/prog.cc",
+  "re2/prog.h",
+  "re2/re2.cc",
+  "re2/re2.h",
+  "re2/regexp.cc",
+  "re2/regexp.h",
+  "re2/set.cc",
+  "re2/set.h",
+  "re2/simplify.cc",
+  "re2/sparse_array.h",
+  "re2/sparse_set.h",
+  "re2/stringpiece.h",
+  "re2/tostring.cc",
+  "re2/unicode_casefold.cc",
+  "re2/unicode_casefold.h",
+  "re2/unicode_groups.cc",
+  "re2/unicode_groups.h",
+  "re2/walker-inl.h",
+  "util/rune.cc",
+  "util/strutil.cc",
+  "util/strutil.h",
+  "util/utf.h",
+]
+
+[dependencies]
+"cabin-ports/abseil" = "^20260817.0"
+
+# The static library of upstream's default build, with its own tables for
+# Unicode properties.  Not ported: the ICU option, for more of them.
+[target.re2]
+type = "library"
+links = "re2"
+sources = [
+  "re2/bitmap256.cc",
+  "re2/bitstate.cc",
+  "re2/compile.cc",
+  "re2/dfa.cc",
+  "re2/filtered_re2.cc",
+  "re2/mimics_pcre.cc",
+  "re2/nfa.cc",
+  "re2/onepass.cc",
+  "re2/parse.cc",
+  "re2/perl_groups.cc",
+  "re2/prefilter.cc",
+  "re2/prefilter_tree.cc",
+  "re2/prog.cc",
+  "re2/re2.cc",
+  "re2/regexp.cc",
+  "re2/set.cc",
+  "re2/simplify.cc",
+  "re2/tostring.cc",
+  "re2/unicode_casefold.cc",
+  "re2/unicode_groups.cc",
+  "util/rune.cc",
+  "util/strutil.cc",
+]
+include-dirs = ["."]
+deps = [{ name = "cabin-ports/abseil", public = true }]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["pthread"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "NOMINMAX",
+  "STRICT",
+  "UNICODE",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_SCL_SECURE_NO_WARNINGS",
+  "_UNICODE",
+]
