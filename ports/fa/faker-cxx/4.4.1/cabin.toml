@@ -3,9 +3,9 @@ url = "https://github.com/cieslarmichal/faker-cxx/archive/refs/tags/v4.4.1.tar.g
 checksum = "sha256:1e0eaf80731c780c6b0bb8060c9a53e940ceeeb67bc5d83e5b4694b98614480d"
 format = "tar.gz"
 strip-prefix = "faker-cxx-4.4.1"
-# Patch 0001 adds include/faker-cxx/export.h and version.h, which upstream's
-# builds generate; their text is that of the static-library genrules in
-# BUILD.bazel:3-24.
+# Patch 0001 adds include/faker-cxx/export.h, which upstream's builds
+# generate with no template in the archive; its text is that of the
+# static-library genrule in BUILD.bazel:3-11.
 # MIT License notice of BUILD.bazel, whose lines 0001 carries (the License's
 # condition that copies include it):
 # Copyright (c) 2023 Michal Cieslar
@@ -27,7 +27,15 @@ strip-prefix = "faker-cxx-4.4.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-add-generated-headers.patch"]
+patches = ["patches/0001-add-the-export-header.patch"]
+
+# include/faker-cxx/version.h, filled from its template as CMake's
+# configure_file writes it (src/CMakeLists.txt:109-113) with the version of
+# project() (CMakeLists.txt:2-6).
+[[package.upstream.copy]]
+from = "cmake/Version.h.in"
+to = "include/faker-cxx/version.h"
+fill = { PROJECT_VERSION_MAJOR = "4", PROJECT_VERSION_MINOR = "4", PROJECT_VERSION_PATCH = "1", PROJECT_VERSION = "4.4.1" }
 
 [package]
 name = "cabin-ports/faker-cxx"
