@@ -185,12 +185,15 @@ jobs:
       # What `check-linux` gives the consumer tests (`ci.yml`).
       - name: Drop the image's Microsoft APT source
         run: sudo rm /etc/apt/sources.list.d/microsoft-prod.list
-      - name: Start MySQL and install Redis, OpenCL, libudev, and window system headers
+      - name: Start MySQL and install Redis, OpenCL, and the window, sound, and input libraries
         run: |
           sudo systemctl start mysql.service
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev \
-            libwayland-dev libxkbcommon-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev \
+            libdecor-0-dev libwayland-dev libxcursor-dev libxi-dev libxinerama-dev libxkbcommon-dev libxrandr-dev libxss-dev libxtst-dev \
+            libdrm-dev libegl-dev libgbm-dev libgl-dev libgles-dev \
+            libasound2-dev libjack-dev libpipewire-0.3-dev libpulse-dev libsndio-dev \
+            libdbus-1-dev libfribidi-dev libibus-1.0-dev libthai-dev libudev-dev libusb-1.0-0-dev liburing-dev
       - name: Install MPI
         uses: mpi4py/setup-mpi@v1.4.5
         with:
