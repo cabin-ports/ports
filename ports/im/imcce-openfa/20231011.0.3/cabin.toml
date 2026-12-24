@@ -3,50 +3,13 @@ url = "https://gitlab.obspm.fr/imcce_openfa/openfa/-/archive/20231011.0.3/openfa
 checksum = "sha256:e49de042025537e5cfd9ee55b28e58658efbda05e49fdc1fa90e2d347ee5d696"
 format = "tar.gz"
 strip-prefix = "openfa-20231011.0.3"
-# The patch writes into the copied extra/openfaextra.h the values CMake's
-# configure_file fills in from CMakeLists.txt:13 (extra/CMakeLists.txt:11,
-# openfaextra.h.in:21-30): OPENFA_VERSION_MAJOR 231011, MINOR 0, PATCH 3 and
-# the string "231011.0.3".
-# BSD-3-Clause notice of extra/openfaextra.h.in, whose lines
-# 0001-write-the-configured-version-values.patch carries (clause 1: copies
-# of source code retain it):
-# Copyright (C) 2018-2020,  IMCCE, CNRS, Observatoire de Paris, PSL.
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-#
-# 1 Redistributions of source code must retain the above copyright
-#   notice, this list of conditions and the following disclaimer.
-#
-# 2 Redistributions in binary form must reproduce the above copyright
-#   notice, this list of conditions and the following disclaimer in
-#   the documentation and/or other materials provided with the
-#   distribution.
-#
-# 3 Neither the name of the Standards Of Fundamental Astronomy Board,
-#   the International Astronomical Union nor the names of its
-#   contributors may be used to endorse or promote products derived
-#   from this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
-# FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
-# COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
-# INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
-# BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-# LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
-# LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
-# ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-# POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-write-the-configured-version-values.patch"]
 
+# The copy step fills in extra/openfaextra.h with the project version, as
+# CMake's configure_file does (CMakeLists.txt:13, extra/CMakeLists.txt:11).
 [[package.upstream.copy]]
 from = "extra/openfaextra.h.in"
 to = "extra/openfaextra.h"
+fill = { PROJECT_VERSION_MAJOR = "231011", PROJECT_VERSION_MINOR = "0", PROJECT_VERSION_PATCH = "3" }
 
 [package]
 name = "cabin-ports/imcce-openfa"
@@ -54,7 +17,7 @@ name = "cabin-ports/imcce-openfa"
 # macros and openfa_getversion() report, is 231011.0.3 (CMakeLists.txt:13).
 version = "20231011.0.3"
 license = "BSD-3-Clause"
-include = ["LICENSE", "copyright", "extra", "patches", "src"]
+include = ["LICENSE", "copyright", "extra", "src"]
 # Upstream states no C standard; C11 is the oldest Cabin can lower for MSVC.
 # The public headers are measured valid as C89 and C++98.
 c-standard = "c11"
