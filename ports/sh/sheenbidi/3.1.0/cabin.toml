@@ -1,0 +1,33 @@
+[package.upstream]
+url = "https://github.com/Tehreer/SheenBidi/archive/refs/tags/v3.1.0.tar.gz"
+checksum = "sha256:623545ee563622f60e87a8bdb9c4ae708d979416dcaad10d497ac06c5cd5dac1"
+format = "tar.gz"
+strip-prefix = "SheenBidi-3.1.0"
+
+[package]
+name = "cabin-ports/sheenbidi"
+version = "3.1.0"
+description = "Order mixed left-to-right and right-to-left text for display."
+repository = "https://github.com/Tehreer/SheenBidi"
+keywords = ["unicode", "bidi", "text", "rtl"]
+license = "Apache-2.0"
+include = ["Headers", "LICENSE", "NOTICE", "README.md", "Source"]
+
+# Upstream's default CMake build: one source file that includes the others.
+# Not ported: the experimental text API (SB_CONFIG_EXPERIMENTAL_TEXT_API),
+# which that build leaves off, and the shared library.
+[target.SheenBidi]
+type = "library"
+sources = ["Source/SheenBidi.c"]
+include-dirs = ["Headers"]
+defines = ["SB_CONFIG_UNITY"]
+# Upstream builds C89 (Makefile:23); C11 is the oldest standard Cabin can
+# request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "SheenBidi"
+
+# Upstream's private include directory (CMakeLists.txt).
+[profile]
+include-dirs = ["Source"]
