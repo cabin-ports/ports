@@ -35,15 +35,23 @@ include = [
   "src/SingWave.cpp", "src/Sitar.cpp", "src/Skini.cpp", "src/Sphere.cpp", "src/StifKarp.cpp",
   "src/Stk.cpp", "src/TapDelay.cpp", "src/TubeBell.cpp", "src/Twang.cpp", "src/TwoPole.cpp",
   "src/TwoZero.cpp", "src/Voicer.cpp", "src/VoicForm.cpp", "src/Whistle.cpp", "src/Wurley.cpp",
+  "src/InetWvIn.cpp", "src/InetWvOut.cpp", "src/Mutex.cpp", "src/RtAudio.cpp",
+  "src/RtMidi.cpp", "src/RtWvIn.cpp", "src/RtWvOut.cpp", "src/Socket.cpp",
+  "src/TcpClient.cpp", "src/TcpServer.cpp", "src/Thread.cpp", "src/UdpSocket.cpp",
 ]
 
-# The non-realtime build (configure --disable-realtime, src/Makefile.in; CMake
-# globs every src/*.cpp even with -DREALTIME=OFF).  src/include (unused OS
-# headers) is not packaged.  Not ported: realtime audio and MIDI (RtAudio, RtMidi,
-# RtWvIn, RtWvOut), network streaming (InetWvIn, InetWvOut, Socket, TcpClient,
+# On macOS and Windows, CMake's default build, which is realtime
+# (CMakeLists.txt:47-111).  Elsewhere the non-realtime build (configure
+# --disable-realtime, src/Makefile.in; CMake globs every src/*.cpp even with
+# -DREALTIME=OFF), without realtime audio and MIDI (RtAudio, RtMidi, RtWvIn,
+# RtWvOut), network streaming (InetWvIn, InetWvOut, Socket, TcpClient,
 # TcpServer, UdpSocket), Thread, Mutex, Messager's live input and Stk::sleep:
 # upstream's realtime build needs the system ALSA on Linux, which no port
-# supplies.  Instruments load their samples from rawwaves/ at run time (default
+# supplies.  Not ported: JACK, which CMake uses where it finds the library,
+# and configure's OSS build on FreeBSD and NetBSD.  Not reproduced: /clr on
+# MSVC (CMakeLists.txt:15), since Cabin drops a dependency's raw compiler
+# flags.  src/include, which CMake uses only with ASIO, is not packaged.
+# Instruments load their samples from rawwaves/ at run time (default
 # ../../rawwaves/ of the working directory, Stk.h:614): an application deploys
 # them and calls Stk::setRawwavePath().
 # C++11 is stated in CMakeLists.txt:4; cl takes C++14.  CMakeLists.txt:117-122
@@ -77,3 +85,30 @@ interface-cxx-standard = "c++11"
 defines = ["__LITTLE_ENDIAN__", "_USE_MATH_DEFINES"]
 interface-defines = ["_USE_MATH_DEFINES"]
 links = "stk"
+
+[target.'cfg(any(os = "macos", os = "windows"))'.sources]
+stk = [
+  "src/InetWvIn.cpp", "src/InetWvOut.cpp", "src/Mutex.cpp", "src/RtAudio.cpp",
+  "src/RtMidi.cpp", "src/RtWvIn.cpp", "src/RtWvOut.cpp", "src/Socket.cpp",
+  "src/TcpClient.cpp", "src/TcpServer.cpp", "src/Thread.cpp", "src/UdpSocket.cpp",
+]
+
+# The APIs CMake selects by default (CMakeLists.txt:76-110).  Consumers get
+# the macros too, as doc/doxygen/compile.txt asks them to define: Stk.h
+# derives __STK_REALTIME__ and __OS_*__ from them (:622-633), which decide
+# Messager's layout and the types of Mutex.h, Thread.h and Socket.h.
+[target.'cfg(os = "macos")'.interface-defines]
+stk = ["__MACOSX_CORE__"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["__MACOSX_CORE__"]
+frameworks = ["CoreAudio", "CoreFoundation", "CoreMIDI"]
+
+[target.'cfg(os = "windows")'.interface-defines]
+stk = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
+
+# RtAudio.cpp's DirectSound code calls GetDesktopWindow, in user32, which
+# CMake's MSVC default libraries include and Cabin's do not.
+[target.'cfg(os = "windows")'.profile]
+defines = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
+link-libs = ["winmm", "ole32", "wsock32", "dsound", "user32"]
