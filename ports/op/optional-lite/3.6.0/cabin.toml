@@ -46,6 +46,9 @@ patches = ["patches/0001-include-new-and-algorithm.patch"]
 [package]
 name = "cabin-ports/optional-lite"
 version = "3.6.0"
+description = "Represent an optional value in C++98 or later with a C++17-style interface."
+repository = "https://github.com/nonstd-lite/optional-lite"
+keywords = ["optional"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include", "patches"]
 

@@ -7,6 +7,9 @@ strip-prefix = "uconfig-2.1.0"
 [package]
 name = "cabin-ports/tcsbank-uconfig"
 version = "2.1.0"
+description = "Read and write application configuration in multiple formats using C++ headers."
+repository = "https://github.com/Tinkoff/uconfig"
+keywords = ["configuration"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "graph_parallel-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-graph-parallel"
 version = "1.92.0"
+description = "Work with the parallel Boost Graph Library interface."
+repository = "https://github.com/boostorg/graph_parallel"
+keywords = ["graphs", "parallel", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

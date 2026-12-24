@@ -33,6 +33,9 @@ patches = [
 [package]
 name = "cabin-ports/mgclient"
 version = "1.8.0"
+description = "Connect C programs to a Memgraph database."
+repository = "https://github.com/memgraph/mgclient"
+keywords = ["database", "client"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "mgclient_cpp/include", "patches", "src"]
 # C11: README.md:124, CMakeLists.txt:87.

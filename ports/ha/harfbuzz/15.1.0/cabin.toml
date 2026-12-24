@@ -40,6 +40,9 @@ to = "src/hb-features.h"
 [package]
 name = "cabin-ports/harfbuzz"
 version = "15.1.0"
+description = "Shape text for display using OpenType and other font formats."
+repository = "https://github.com/harfbuzz/harfbuzz"
+keywords = ["fonts", "typography"]
 license = "MIT-Modern-Variant AND MIT AND ISC AND Unicode-3.0"
 # Unicode-3.0: src/hb-unicode-emoji-table.hh, from Unicode's emoji-data.txt.
 # COPYING is the Old MIT license; src/ms-use/COPYING, hb-algs.hh's

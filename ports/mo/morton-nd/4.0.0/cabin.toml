@@ -34,6 +34,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/morton-nd"
 version = "4.0.0"
+description = "Encode and decode Morton codes for multidimensional coordinates in C++14."
+repository = "https://github.com/morton-nd/morton-nd"
+keywords = ["morton", "geometry"]
 license = "MIT"
 # Not ported: the tests, docs and packaging.
 include = ["LICENSE", "NOTICE", "README.md", "include", "patches"]

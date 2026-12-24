@@ -7,6 +7,9 @@ strip-prefix = "box2d-3.2.0"
 [package]
 name = "cabin-ports/box2d"
 version = "3.2.0"
+description = "Simulate two-dimensional game physics."
+repository = "https://github.com/erincatto/box2d"
+keywords = ["physics", "games"]
 # src/math_functions.c:95 credits Stack Overflow q/46210708 (answer a/46251566, CC BY-SA 3.0) for b2Atan2; its copyright significance is uncertain.
 license = "MIT"
 include = ["LICENSE", "include", "src"]

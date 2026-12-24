@@ -7,6 +7,9 @@ strip-prefix = "libxmp-4.7.4"
 [package]
 name = "cabin-ports/libxmp"
 version = "4.7.4"
+description = "Render tracker music modules to PCM audio."
+repository = "https://github.com/libxmp/libxmp"
+keywords = ["audio", "tracker"]
 # MIT: docs/COPYING and the file headers, including miniz (docs/CREDITS).
 # 0BSD: src/depackers/bunzip2.c.  ISC: src/depackers/lhasa/.
 # BSD-3-Clause: src/mkstemp.c and src/depackers/xfnmatch.c.

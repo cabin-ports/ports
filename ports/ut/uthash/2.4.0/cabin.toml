@@ -12,6 +12,9 @@ strip-prefix = "uthash-2.4.0"
 [package]
 name = "cabin-ports/uthash"
 version = "2.4.0"
+description = "Use C macros to build hash tables."
+repository = "https://github.com/troydhanson/uthash"
+keywords = ["hashing", "containers", "c"]
 # LICENSE is BSD-1-Clause; MIT and LicenseRef-Paul-Hsieh-OLD-BSD are the
 # listsort and SuperFastHash terms above; tests/test65.c dedicates itself to
 # the public domain through the Unlicense (:8).

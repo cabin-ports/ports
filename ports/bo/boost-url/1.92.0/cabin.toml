@@ -7,6 +7,9 @@ strip-prefix = "url-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-url"
 version = "1.92.0"
+description = "Parse URLs in C++ applications."
+repository = "https://github.com/boostorg/url"
+keywords = ["urls", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, example/ and test/, which nothing here builds:
 # doc/lib/cpp-reference.js adapts node-lazystream (MIT), example/suffix_list

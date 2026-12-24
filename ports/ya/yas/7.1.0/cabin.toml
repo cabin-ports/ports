@@ -43,6 +43,9 @@ patches = ["patches/0002-include-cstdlib.patch"]
 [package]
 name = "cabin-ports/yas"
 version = "7.1.0"
+description = "Serialize data in C++ with the YAS library."
+repository = "https://github.com/niXman/yas"
+keywords = ["serialization", "c++"]
 # The headers carry the BSL-1.0 text, which also serves the Boost.Preprocessor
 # code in include/yas/detail/preprocessor/.  MIT is for the RapidJSON and
 # nlohmann/json code, BSD-3-Clause for the modp_b64 code.

@@ -9,6 +9,9 @@ strip-prefix = "cppdap-dap-1.58.0-a"
 [package]
 name = "cabin-ports/cppdap"
 version = "1.59.0"
+description = "Implement the Debug Adapter Protocol in C++11."
+repository = "https://github.com/google/cppdap"
+keywords = ["debugging", "dap", "c++"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 

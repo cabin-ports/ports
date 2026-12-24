@@ -9,6 +9,9 @@ name = "cabin-ports/hippomocks"
 # Upstream's v5.0 tag (2016) predates hippomocks.h's MSVC, MinGW and C++20
 # fixes; this is commit f301ad72 on master, versioned by its commit date.
 version = "2024.12.9"
+description = "Create mock objects for C++ tests using a single header."
+repository = "https://github.com/dascandy/hippomocks"
+keywords = ["testing", "mocks"]
 license = "LGPL-2.1-or-later"
 include = ["LICENSE", "HippoMocks/hippomocks.h"]
 

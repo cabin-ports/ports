@@ -9,6 +9,9 @@ strip-prefix = "edlib-1.2.7"
 [package]
 name = "cabin-ports/edlib"
 version = "1.2.7"
+description = "Align sequences and compute their edit distance."
+repository = "https://github.com/Martinsos/edlib"
+keywords = ["alignment", "edit-distance"]
 license = "MIT"
 include = ["LICENSE", "edlib/include", "edlib/src"]
 

@@ -12,6 +12,9 @@ strip-prefix = "mpi-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-mpi"
 version = "1.92.0"
+description = "Exchange messages in distributed-memory applications using MPI."
+repository = "https://github.com/boostorg/mpi"
+keywords = ["mpi", "parallel", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

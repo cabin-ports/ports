@@ -7,6 +7,9 @@ strip-prefix = "bezier-0.2.1"
 [package]
 name = "cabin-ports/bezier"
 version = "0.2.1"
+description = "Evaluate and manipulate two-dimensional Bézier curves in C++."
+repository = "https://github.com/oysteinmyrmo/bezier"
+keywords = ["geometry", "curves"]
 license = "MIT"
 include = ["LICENSE.txt", "README.md", "CHANGELOG", "include"]
 

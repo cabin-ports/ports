@@ -8,6 +8,9 @@ strip-prefix = "libtess2-1.0.2"
 [package]
 name = "cabin-ports/libtess2"
 version = "1.0.2"
+description = "Tessellate polygons into triangles and other output shapes."
+repository = "https://github.com/memononen/libtess2"
+keywords = ["geometry", "graphics"]
 license = "SGI-B-2.0"
 include = ["LICENSE.txt", "README.md", "Include", "Source"]
 # c11 is the oldest standard Cabin can request from MSVC.  Upstream states no

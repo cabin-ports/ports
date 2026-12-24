@@ -7,6 +7,9 @@ strip-prefix = "cpp-jwt-1.5.1"
 [package]
 name = "cabin-ports/cpp-jwt"
 version = "1.5.1"
+description = "Work with JSON Web Tokens in C++14 applications."
+repository = "https://github.com/arun11299/cpp-jwt"
+keywords = ["jwt", "c++"]
 # include/jwt/algorithm.hpp:27-30 credits libjwt (LGPL-3.0-or-later at the
 # time, COPYING.LIB) for most of the signing and verification code.
 # include/jwt/impl/string_view.ipp:270-272 credits libstdc++'s hash_bytes.cc

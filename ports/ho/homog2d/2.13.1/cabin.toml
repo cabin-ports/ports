@@ -26,6 +26,9 @@ patches = ["patches/0002-include-ctime.patch"]
 name = "cabin-ports/homog2d"
 # Tag v2.13's homog2d.hpp:231 declares 2.13.1.
 version = "2.13.1"
+description = "Transform points and lines in two dimensions using homographies."
+repository = "https://github.com/skramm/homog2d"
+keywords = ["geometry", "transformations"]
 # homog2d.hpp:5500 credits a Stack Overflow answer (6853926) for its
 # point-to-segment distance; its copyright significance is uncertain.
 license = "MPL-2.0"

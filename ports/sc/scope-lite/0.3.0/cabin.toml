@@ -7,6 +7,9 @@ strip-prefix = "scope-lite-0.3.0"
 [package]
 name = "cabin-ports/scope-lite"
 version = "0.3.0"
+description = "Manage resources and run cleanup actions at scope exit using RAII."
+repository = "https://github.com/nonstd-lite/scope-lite"
+keywords = ["raii", "scope"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

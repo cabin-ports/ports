@@ -7,6 +7,9 @@ strip-prefix = "mp-2.0.11"
 [package]
 name = "cabin-ports/bext-mp"
 version = "2.0.11"
+description = "Manipulate C++ type information and sequences at compile time."
+repository = "https://github.com/qlibs/mp"
+keywords = ["metaprogramming", "c++"]
 license = "MIT"
 include = [".github/LICENSE", "mp"]
 

@@ -7,6 +7,9 @@ strip-prefix = "serialize-1.17.0"
 [package]
 name = "cabin-ports/mas-bandwidth-serialize"
 version = "1.17.0"
+description = "Serialize C++ data by packing values into bits."
+repository = "https://github.com/mas-bandwidth/serialize"
+keywords = ["serialization", "bit-packing"]
 license = "BSD-3-Clause"
 # Upstream installs serialize.h alone (CMakeLists.txt:39).
 include = ["LICENSE", "serialize.h"]

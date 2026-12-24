@@ -21,6 +21,9 @@ to = "extern/jsoncpp/amalgamated/json/json-forwards.h"
 [package]
 name = "cabin-ports/ozz-animation"
 version = "0.17.0"
+description = "Animate 3D skeletons with a C++ runtime library."
+repository = "https://github.com/guillaumeblanc/ozz-animation"
+keywords = ["animation", "graphics"]
 # tiny_gltf.h includes Zlib-licensed base64 and BSL-1.0 URI decoding.
 # Its json.hpp includes Abseil code under Apache-2.0. JsonCpp offers MIT.
 license = "MIT AND Zlib AND BSL-1.0 AND Apache-2.0"

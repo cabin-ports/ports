@@ -7,6 +7,9 @@ strip-prefix = "libebur128-1.2.6"
 [package]
 name = "cabin-ports/libebur128"
 version = "1.2.6"
+description = "Measure audio loudness for EBU R 128 normalization."
+repository = "https://github.com/jiixyj/libebur128"
+keywords = ["audio", "loudness"]
 # ebur128/ebur128.c:22 credits OpenBSD reallocarray for the size_t multiplication overflow check; its copyright significance is uncertain.
 # BSD-3-Clause: the bundled ebur128/queue/sys/queue.h, which every build compiles.
 license = "MIT AND BSD-3-Clause"

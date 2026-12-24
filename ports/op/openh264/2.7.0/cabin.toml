@@ -8,6 +8,9 @@ strip-prefix = "openh264-2.7.0"
 [package]
 name = "cabin-ports/openh264"
 version = "2.7.0"
+description = "Encode and decode H.264 video."
+repository = "https://github.com/cisco/openh264"
+keywords = ["video", "h264"]
 license = "BSD-2-Clause"
 # The MIPS and LoongArch kernels, which no build here compiles, stay out,
 # and with them msa_macros.h (MIT) and loongson_intrinsics.h (no license

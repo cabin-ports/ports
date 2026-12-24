@@ -19,6 +19,9 @@ to = "include/graphthewy/GraphthewyCycle.hpp"
 [package]
 name = "cabin-ports/graphthewy"
 version = "1.1.0"
+description = "Model directed or undirected graphs and detect cycles in C++."
+repository = "https://github.com/alex-87/graphthewy"
+keywords = ["graphs", "c++"]
 license = "EUPL-1.2"
 include = ["LICENSE", "README.md", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "hof-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-hof"
 version = "1.92.0"
+description = "Compose and transform C++ functions with higher-order functions."
+repository = "https://github.com/boostorg/hof"
+keywords = ["functions", "boost"]
 license = "BSL-1.0"
 
 [target.boost_hof]

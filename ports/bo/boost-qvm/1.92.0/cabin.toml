@@ -7,6 +7,9 @@ strip-prefix = "qvm-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-qvm"
 version = "1.92.0"
+description = "Compute with quaternions, vectors and matrices in C++."
+repository = "https://github.com/boostorg/qvm"
+keywords = ["linear-algebra", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: its Asciidoctor and
 # Rouge stylesheets are MIT-licensed but ship no licence text.

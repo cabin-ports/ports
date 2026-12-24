@@ -7,6 +7,9 @@ strip-prefix = "preprocessor-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-preprocessor"
 version = "1.92.0"
+description = "Generate repeated code with C++ preprocessor metaprogramming tools."
+repository = "https://github.com/boostorg/preprocessor"
+keywords = ["macros", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds:
 # doc/AppendixA-AnIntroductiontoPreprocessorMetaprogramming.html is an appendix

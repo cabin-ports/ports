@@ -39,6 +39,9 @@ patches = ["patches/0001-fix-starts-with-array.patch"]
 name = "cabin-ports/tiny-utf8"
 # The v4.4.3 release; CMakeLists.txt still says 4.0.2.
 version = "4.4.3"
+description = "Work with UTF-8 text through a C++11 string interface."
+repository = "https://github.com/DuffsDevice/tiny-utf8"
+keywords = ["utf-8", "unicode", "c++"]
 license = "BSD-3-Clause"
 include = ["LICENCE", "README.md", "include", "patches"]
 

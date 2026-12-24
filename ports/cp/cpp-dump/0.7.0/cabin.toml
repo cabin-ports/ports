@@ -7,6 +7,9 @@ strip-prefix = "cpp-dump-0.7.0"
 [package]
 name = "cabin-ports/cpp-dump"
 version = "0.7.0"
+description = "Print C++ variables for debugging."
+repository = "https://github.com/sassan-dev/cpp-dump"
+keywords = ["debugging", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "cpp-dump.hpp", "cpp-dump"]
 

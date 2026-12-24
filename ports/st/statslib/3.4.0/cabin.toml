@@ -8,6 +8,9 @@ strip-prefix = "stats-3.4.0"
 [package]
 name = "cabin-ports/statslib"
 version = "3.4.0"
+description = "Evaluate statistical distribution functions in C++, including at compile time."
+repository = "https://github.com/kthohr/stats"
+keywords = ["statistics", "c++"]
 license = "Apache-2.0"
 include = ["LICENSE", "NOTICE.txt", "README.md", "include"]
 

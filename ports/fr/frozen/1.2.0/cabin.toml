@@ -10,6 +10,9 @@ strip-prefix = "frozen-1.2.0"
 [package]
 name = "cabin-ports/frozen"
 version = "1.2.0"
+description = "Define immutable and fixed-size containers in C++ headers."
+repository = "https://github.com/serge-sans-paille/frozen"
+keywords = ["containers", "constexpr"]
 license = "Apache-2.0 AND CC-BY-SA-3.0"
 # CC-BY-SA-3.0: the Wikipedia code in include/frozen/algorithm.h.
 include = ["LICENSE", "include"]

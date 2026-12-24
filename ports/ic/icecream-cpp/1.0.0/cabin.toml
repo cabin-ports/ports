@@ -7,6 +7,9 @@ strip-prefix = "icecream-cpp-1.0.0"
 [package]
 name = "cabin-ports/icecream-cpp"
 version = "1.0.0"
+description = "Print C++ expressions and their values for debugging."
+repository = "https://github.com/renatoGarcia/icecream-cpp"
+keywords = ["debugging"]
 license = "MIT"
 # LICENSE.txt names the copyright holders through AUTHORS.
 include = ["AUTHORS", "LICENSE.txt", "icecream.hpp"]

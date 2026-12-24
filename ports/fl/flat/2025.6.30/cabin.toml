@@ -9,6 +9,9 @@ name = "cabin-ports/flat"
 # Upstream has no tags or version; 2025.6.30 is the committer date of its
 # master head, 9d497bd4.
 version = "2025.6.30"
+description = "Store keys and values in sorted arrays using C++ associative containers."
+repository = "https://github.com/pubby/flat"
+keywords = ["containers", "c++"]
 license = "BSL-1.0"
 include = [
   "LICENSE_1_0.txt",

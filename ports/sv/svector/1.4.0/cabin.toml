@@ -7,6 +7,9 @@ strip-prefix = "svector-1.4.0"
 [package]
 name = "cabin-ports/svector"
 version = "1.4.0"
+description = "Store small sequences in a compact C++ vector."
+repository = "https://github.com/martinus/svector"
+keywords = ["containers", "vector", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

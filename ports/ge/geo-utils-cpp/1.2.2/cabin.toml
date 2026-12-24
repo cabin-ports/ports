@@ -7,6 +7,9 @@ strip-prefix = "geo-utils-cpp-1.2.2"
 [package]
 name = "cabin-ports/geo-utils-cpp"
 version = "1.2.2"
+description = "Use geometric calculations from Google Maps in a C++ header."
+repository = "https://github.com/gistrec/geo-utils-cpp"
+keywords = ["geometry", "maps"]
 license = "Apache-2.0"
 include = ["LICENSE", "NOTICE", "include"]
 

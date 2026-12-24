@@ -7,6 +7,9 @@ strip-prefix = "tuple-1.0.0"
 [package]
 name = "cabin-ports/taocpp-tuple"
 version = "1.0.0"
+description = "Explore a header-only implementation of the C++11 tuple interface."
+repository = "https://github.com/taocpp/tuple"
+keywords = ["tuple", "c++"]
 # include/tao/seq/at_index.hpp:15 credits talesofcpp.fusionfenix.com/post-22 for its
 # indexed-type fallback; its copyright significance is uncertain.
 license = "MIT"

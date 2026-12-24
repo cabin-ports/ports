@@ -10,6 +10,9 @@ strip-prefix = "vtu11-1.3"
 [package]
 name = "cabin-ports/vtu11"
 version = "1.3.0"
+description = "Write unstructured grids in VTU format from C++."
+repository = "https://github.com/phmkopp/vtu11"
+keywords = ["vtu", "mesh", "c++"]
 # vtu11/impl/utilities_impl.hpp:139 credits cplusplus.com for encodedNumberOfBytes;
 # its copyright significance is uncertain.
 license = "BSD-3-Clause AND MIT"

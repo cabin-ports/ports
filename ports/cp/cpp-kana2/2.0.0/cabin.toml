@@ -10,6 +10,9 @@ strip-prefix = "cpp-kana-2.0.0"
 [package]
 name = "cabin-ports/cpp-kana2"
 version = "2.0.0"
+description = "Convert Japanese kana to Hepburn romaji and back."
+repository = "https://github.com/wolfgitpr/cpp-kana"
+keywords = ["japanese", "transliteration"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 

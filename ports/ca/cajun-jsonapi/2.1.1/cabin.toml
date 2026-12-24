@@ -43,6 +43,9 @@ patches = [
 [package]
 name = "cabin-ports/cajun-jsonapi"
 version = "2.1.1"
+description = "Work with JSON data through a C++ API."
+repository = "https://github.com/cajun-jsonapi/cajun-jsonapi"
+keywords = ["json"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "Readme.md", "include", "patches"]
 

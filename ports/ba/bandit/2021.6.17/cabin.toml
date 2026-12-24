@@ -34,6 +34,9 @@ patches = ["patches/0001-include-snowhouse-from-dependency.patch"]
 [package]
 name = "cabin-ports/bandit"
 version = "2021.6.17"
+description = "Write and run unit tests in C++11."
+repository = "https://github.com/banditcpp/bandit"
+keywords = ["testing", "c++"]
 license = "MIT"
 # LICENSE.txt in the archive is a symlink to docs/LICENSE.txt, which Cabin's
 # extractor skips, so the license is included at its real path.

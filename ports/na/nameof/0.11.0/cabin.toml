@@ -7,6 +7,9 @@ strip-prefix = "nameof-0.11.0"
 [package]
 name = "cabin-ports/nameof"
 version = "0.11.0"
+description = "Obtain the names of variables, types and functions in C++17."
+repository = "https://github.com/Neargye/nameof"
+keywords = ["reflection", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

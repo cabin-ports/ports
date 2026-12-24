@@ -79,6 +79,9 @@ libmt32emu_RUNTIME_VERSION_CHECK = "0"
 [package]
 name = "cabin-ports/libmt32emu"
 version = "2.8.6"
+description = "Emulate Roland MT-32 family synthesizers."
+repository = "https://github.com/munt/munt"
+keywords = ["audio", "synthesis"]
 # mt32emu/src/sha1/sha1.cpp and sha1.h are BSD-3-Clause; everything else is LGPL-2.1-or-later.
 license = "LGPL-2.1-or-later AND BSD-3-Clause"
 include = [

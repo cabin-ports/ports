@@ -36,6 +36,9 @@ patches = ["patches/0001-add-missing-standard-includes.patch"]
 [package]
 name = "cabin-ports/concurrencpp"
 version = "0.1.7"
+description = "Schedule and run concurrent C++ tasks."
+repository = "https://github.com/David-Haim/concurrencpp"
+keywords = ["concurrency", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "include", "patches", "source"]
 # CMakeLists.txt:92 (cxx_std_20 PUBLIC).

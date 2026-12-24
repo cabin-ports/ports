@@ -8,6 +8,9 @@ strip-prefix = "libMeshb-8.02"
 name = "cabin-ports/libmeshb"
 # Upstream writes the version 8.02 (README.md:3); the minor is two digits, so X.Y.Z is 8.2.0.
 version = "8.2.0"
+description = "Read and write meshes in the Gamma Mesh Format."
+repository = "https://github.com/LoicMarechal/libMeshb"
+keywords = ["mesh", "geometry"]
 license = "MIT"
 # README.md:17 states C99; C11 is the oldest Cabin can lower for MSVC.
 # Upstream states no C++ standard for consumers; c++98 is measured (both installed headers,

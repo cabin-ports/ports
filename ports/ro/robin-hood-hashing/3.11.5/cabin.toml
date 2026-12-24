@@ -33,6 +33,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/robin-hood-hashing"
 version = "3.11.5"
+description = "Store keys and values in C++ unordered maps and sets using Robin Hood hashing."
+repository = "https://github.com/martinus/robin-hood-hashing"
+keywords = ["hashing", "containers", "c++"]
 license = "MIT AND CC-BY-SA-3.0"
 # LICENSE carries robin_hood.h's MIT terms.  CC-BY-SA-3.0: the Stack
 # Overflow code in ROBIN_HOOD_IS_TRIVIALLY_COPYABLE.  The header's other

@@ -10,6 +10,9 @@ strip-prefix = "dr_libs-wav-0.14.6"
 [package]
 name = "cabin-ports/dr_libs"
 version = "2026.10.30"
+description = "Decode audio files with single-file C and C++ libraries."
+repository = "https://github.com/mackron/dr_libs"
+keywords = ["audio", "c", "c++"]
 # CC0-1.0 is minimp3's dedication, which dr_mp3.h carries for the decoder it
 # derives from it (dr_mp3.h:5135-5140).
 license = "(Unlicense OR MIT-0) AND CC0-1.0"

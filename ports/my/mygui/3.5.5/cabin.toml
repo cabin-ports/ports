@@ -15,6 +15,9 @@ fill = { MYGUI_STATIC = true, MYGUI_DONT_USE_OBSOLETE = false, MYGUI_USE_FREETYP
 [package]
 name = "cabin-ports/mygui"
 version = "3.5.5"
+description = "Build graphical interfaces for games and 3D applications."
+repository = "https://github.com/MyGUI/mygui"
+keywords = ["gui", "games"]
 license = "MIT"
 include = [
   "AUTHORS",

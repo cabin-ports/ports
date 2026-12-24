@@ -9,6 +9,9 @@ name = "cabin-ports/kainjow-mustache"
 # Upstream tags this release v4.1 (mustache.hpp:4); Cabin versions have
 # three components.
 version = "4.1.0"
+description = "Render Mustache templates using C++11 headers."
+repository = "https://github.com/kainjow/Mustache"
+keywords = ["templates", "mustache"]
 license = "BSL-1.0"
 include = ["LICENSE", "mustache.hpp"]
 

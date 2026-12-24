@@ -12,6 +12,8 @@ strip-prefix = "tinyxml"
 [package]
 name = "cabin-ports/tinyxml"
 version = "2.6.2"
+description = "Parse XML documents in C++ with TinyXML."
+keywords = ["xml", "c++"]
 # Every source carries the zlib notice; readme.txt repeats it.
 license = "Zlib"
 # The rest of the archive is the xmltest harness with its Makefile and

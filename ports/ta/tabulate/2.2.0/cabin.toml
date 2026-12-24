@@ -11,6 +11,9 @@ strip-prefix = "tabulate-2.2"
 [package]
 name = "cabin-ports/tabulate"
 version = "2.2.0"
+description = "Format data as text tables in C++."
+repository = "https://github.com/p-ranav/tabulate"
+keywords = ["tables", "formatting", "c++"]
 license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-Markus-Kuhn"
 include = ["LICENSE", "LICENSE.optional-lite", "LICENSE.termcolor", "LICENSE.variant-lite", "include"]
 

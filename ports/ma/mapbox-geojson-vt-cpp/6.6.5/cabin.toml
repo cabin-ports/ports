@@ -7,6 +7,9 @@ strip-prefix = "geojson-vt-cpp-6.6.5"
 [package]
 name = "cabin-ports/mapbox-geojson-vt-cpp"
 version = "6.6.5"
+description = "Slice GeoJSON data into vector tiles in C++."
+repository = "https://github.com/mapbox/geojson-vt-cpp"
+keywords = ["geojson", "maps"]
 license = "ISC"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "hat-trie-0.7.1"
 [package]
 name = "cabin-ports/tsl-hat-trie"
 version = "0.7.1"
+description = "Organize keys in a C++ HAT-trie."
+repository = "https://github.com/Tessil/hat-trie"
+keywords = ["trie", "containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

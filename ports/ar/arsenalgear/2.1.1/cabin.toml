@@ -7,6 +7,9 @@ strip-prefix = "arsenalgear-cpp-2.1.1"
 [package]
 name = "cabin-ports/arsenalgear"
 version = "2.1.1"
+description = "Use C++ container utilities such as collecting the keys of a map into a vector."
+repository = "https://github.com/JustWhit3/arsenalgear-cpp"
+keywords = ["containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

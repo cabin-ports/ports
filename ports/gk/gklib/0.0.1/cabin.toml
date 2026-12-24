@@ -20,6 +20,9 @@ patches = ["patches/0001-consumer-defines-and-tls-c-linkage.patch"]
 [package]
 name = "cabin-ports/gklib"
 version = "0.0.1"
+description = "Use the GKlib collection of C helper routines."
+repository = "https://github.com/KarypisLab/GKlib"
+keywords = ["utilities", "c"]
 license = "Apache-2.0 AND LGPL-2.1-or-later AND BSD-3-Clause"
 include = ["LICENSE.txt", "LICENSES", "LICENSES.md", "include", "patches", "src"]
 

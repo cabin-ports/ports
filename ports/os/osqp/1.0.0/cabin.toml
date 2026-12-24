@@ -42,6 +42,9 @@ OSQP_PACK_SETTINGS = false
 [package]
 name = "cabin-ports/osqp"
 version = "1.0.0"
+description = "Solve quadratic programs by operator splitting."
+repository = "https://github.com/osqp/osqp"
+keywords = ["optimization", "math"]
 license = "Apache-2.0 AND BSD-3-Clause"
 include = ["LICENSE", "NOTICE", "algebra/_common", "algebra/builtin", "include", "src"]
 # Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.

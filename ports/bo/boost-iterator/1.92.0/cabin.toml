@@ -7,6 +7,9 @@ strip-prefix = "iterator-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-iterator"
 version = "1.92.0"
+description = "Build custom C++ iterators using Boost iterator concepts and components."
+repository = "https://github.com/boostorg/iterator"
+keywords = ["iterators", "boost"]
 license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
 # include/boost/iterator/shared_container_iterator.hpp:1-4 is under Ronald
 # Garcia's 2002 Boost permission notice.  `include` leaves out doc/, which

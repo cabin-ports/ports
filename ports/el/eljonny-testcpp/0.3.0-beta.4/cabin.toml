@@ -40,6 +40,9 @@ name = "cabin-ports/eljonny-testcpp"
 # Upstream's tag verbatim: it has published only pre-releases (CMakeLists.txt
 # says 1.0.0, which no tag carries).
 version = "0.3.0-beta.4"
+description = "Write and run unit tests in a small C++ test framework."
+repository = "https://github.com/eljonny/TestCPP"
+keywords = ["testing", "c++"]
 license = "Unlicense"
 include = ["LICENSE", "WAIVER", "include", "src"]
 # C++11 is the interface's stated standard (CMakeLists.txt, README.md); the

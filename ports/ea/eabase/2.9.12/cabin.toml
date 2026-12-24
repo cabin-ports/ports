@@ -11,6 +11,9 @@ strip-prefix = "EABase-0699a15efdfd20b6cecf02153bfa5663decb653c"
 [package]
 name = "cabin-ports/eabase"
 version = "2.9.12"
+description = "Provide portable data types and platform macros in a set of headers."
+repository = "https://github.com/electronicarts/EABase"
+keywords = ["portability", "types"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include"]
 

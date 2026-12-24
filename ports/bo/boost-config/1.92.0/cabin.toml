@@ -7,6 +7,9 @@ strip-prefix = "config-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-config"
 version = "1.92.0"
+description = "Adapt Boost code to differences between compilers and platforms."
+repository = "https://github.com/boostorg/config"
+keywords = ["compiler", "boost"]
 license = "BSL-1.0 AND FSFUL"
 
 [target.boost_config]

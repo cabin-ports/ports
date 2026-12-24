@@ -16,6 +16,9 @@ fill = { ENTITYX_MAX_COMPONENTS = "64", ENTITYX_DT_TYPE = "double" }
 [package]
 name = "cabin-ports/entityx"
 version = "1.3.0"
+description = "Model entities, components and systems in C++."
+repository = "https://github.com/alecthomas/entityx"
+keywords = ["ecs", "c++"]
 # entityx/3rdparty/simplesignal.h is CC0 (its line 1); the rest is MIT (COPYING).
 license = "MIT AND CC0-1.0"
 include = [

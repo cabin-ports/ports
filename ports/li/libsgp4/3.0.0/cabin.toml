@@ -8,6 +8,9 @@ strip-prefix = "sgp4-3.0"
 [package]
 name = "cabin-ports/libsgp4"
 version = "3.0.0"
+description = "Propagate satellite orbits with the SGP4 algorithm in C++17."
+repository = "https://github.com/dnwrnr/sgp4"
+keywords = ["orbits", "sgp4"]
 license = "Apache-2.0"
 include = ["LICENSE", "libsgp4"]
 

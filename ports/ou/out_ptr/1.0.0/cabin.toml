@@ -8,6 +8,9 @@ strip-prefix = "out_ptr-02a577edfcf25e2519e380a95c16743b7e5878a1"
 [package]
 name = "cabin-ports/out_ptr"
 version = "1.0.0"
+description = "Adapt smart pointers to functions that return pointers through output parameters."
+repository = "https://github.com/soasis/out_ptr"
+keywords = ["smart-pointers", "c++"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

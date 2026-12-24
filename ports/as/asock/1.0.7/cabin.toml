@@ -7,6 +7,9 @@ strip-prefix = "ASockLib-1.0.7"
 [package]
 name = "cabin-ports/asock"
 version = "1.0.7"
+description = "Open and use sockets through a portable, header-only C++11 library."
+repository = "https://github.com/jeremyko/ASockLib"
+keywords = ["sockets", "networking"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

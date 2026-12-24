@@ -7,6 +7,9 @@ strip-prefix = "uni-algo-1.2.0"
 [package]
 name = "cabin-ports/uni-algo"
 version = "1.2.0"
+description = "Convert, normalize and change the case of Unicode text."
+repository = "https://github.com/uni-algo/uni-algo"
+keywords = ["unicode", "text"]
 # Unicode-DFS-2016 covers the generated Unicode 15.1.0 tables; their notice,
 # include/uni_algo/impl/data/LICENSE.txt, ships with include/.
 license = "(Unlicense OR MIT) AND Unicode-DFS-2016"

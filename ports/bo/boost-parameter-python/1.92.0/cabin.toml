@@ -42,6 +42,9 @@ patches = ["patches/0001-set-the-type-with-py-set-type.patch"]
 [package]
 name = "cabin-ports/boost-parameter-python"
 version = "1.92.0"
+description = "Use Boost.Parameter with Python bindings."
+repository = "https://github.com/boostorg/parameter_python"
+keywords = ["boost", "python"]
 license = "BSL-1.0"
 
 [dependencies]

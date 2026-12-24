@@ -16,6 +16,8 @@ patches = ["patches/0001-include-iostream.patch"]
 [package]
 name = "cabin-ports/glshaderpp"
 version = "1.0.0"
+description = "Compile and manage GLSL shaders in C++."
+keywords = ["glsl", "shaders"]
 # LICENSE is the LGPL-3.0 text and each header's banner says "GNU Lesser Public
 # License v3"; neither grants "or any later version".
 license = "LGPL-3.0-only"

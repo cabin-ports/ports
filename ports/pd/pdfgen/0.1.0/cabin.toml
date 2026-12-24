@@ -7,6 +7,9 @@ strip-prefix = "PDFGen-0.1.0"
 [package]
 name = "cabin-ports/pdfgen"
 version = "0.1.0"
+description = "Create PDF documents in C."
+repository = "https://github.com/AndreRenaud/PDFGen"
+keywords = ["pdf", "documents"]
 license = "Unlicense"
 include = ["LICENSE", "pdfgen.c", "pdfgen.h"]
 # The Makefile uses --std=c1x. Trailing commas in pdfgen.h's enums

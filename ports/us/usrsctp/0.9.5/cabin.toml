@@ -15,6 +15,9 @@ to = "include/usrsctp.h"
 name = "cabin-ports/usrsctp"
 # The 0.9.5.0 tag, without its trailing .0.
 version = "0.9.5"
+description = "Run the SCTP transport protocol in user space."
+repository = "https://github.com/sctplab/usrsctp"
+keywords = ["sctp", "networking"]
 # BSD-2-Clause, in usrsctplib/: usrsctp.h, user_atomic.h, user_environment.[ch],
 # user_recv_thread.[ch], user_socket.c, user_uma.h and
 # netinet/sctp_{ss_functions,userspace}.c.  DOC: the condition variables of

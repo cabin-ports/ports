@@ -31,6 +31,9 @@ name = "cabin-ports/kissfft"
 # Upstream's release 131.2.0.  Its Makefile, which CMake reads the version
 # from, still says 131.1.0 (Makefile:20-22).
 version = "131.2.0"
+description = "Compute fast Fourier transforms using a mixed-radix algorithm."
+repository = "https://github.com/mborgerding/kissfft"
+keywords = ["fft", "math"]
 license = "BSD-3-Clause"
 # COPYING names the licence and its holder, LICENSES/BSD-3-Clause holds the
 # text.  test/doit.c, the only Unlicense file, is not shipped.

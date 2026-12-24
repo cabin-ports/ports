@@ -36,6 +36,9 @@ patches = [
 [package]
 name = "cabin-ports/cppcmd"
 version = "0.1.0"
+description = "Add a command interpreter to a C++ application."
+repository = "https://github.com/remysalim/cppcmd"
+keywords = ["cli", "commands"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include", "patches"]
 

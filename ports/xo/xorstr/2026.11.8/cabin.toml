@@ -10,6 +10,9 @@ strip-prefix = "xorstr-7cd289998f4da2c8bc2362befb3090b851f2490a"
 [package]
 name = "cabin-ports/xorstr"
 version = "2026.11.8"
+description = "Transform string literals at compile time with vectorized XOR operations in C++17."
+repository = "https://github.com/JustasMasiulis/xorstr"
+keywords = ["strings", "c++"]
 license = "Apache-2.0"
 include = ["LICENSE", "README.md", "include"]
 

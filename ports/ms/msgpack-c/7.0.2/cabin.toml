@@ -21,6 +21,9 @@ fill = { MSGPACK_ENDIAN_BIG_BYTE = "(__BYTE_ORDER__ != 0 && __BYTE_ORDER__ == __
 [package]
 name = "cabin-ports/msgpack-c"
 version = "7.0.2"
+description = "Serialize data in MessagePack format from C."
+repository = "https://github.com/msgpack/msgpack-c"
+keywords = ["msgpack", "serialization"]
 license = "BSL-1.0"
 include = [
   "AUTHORS",

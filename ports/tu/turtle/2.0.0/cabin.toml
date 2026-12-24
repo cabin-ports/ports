@@ -7,6 +7,9 @@ strip-prefix = "turtle-2.0.0"
 [package]
 name = "cabin-ports/turtle"
 version = "2.0.0"
+description = "Mock C++ objects in tests using Boost."
+repository = "https://github.com/mat007/turtle"
+keywords = ["testing", "mocking", "boost", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE_1_0.txt", "include"]
 

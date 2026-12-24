@@ -28,6 +28,9 @@ patches = ["patches/0001-spell-operators-for-msvc.patch"]
 [package]
 name = "cabin-ports/barkeep"
 version = "0.1.6"
+description = "Show counters, progress bars and animations in the terminal."
+repository = "https://github.com/oir/barkeep"
+keywords = ["terminal", "progress"]
 license = "Apache-2.0"
 # Not ported: python/ (upstream's pybind11 bindings), the tests and demos,
 # docs/, test_package/ and the Meson and Conan files.

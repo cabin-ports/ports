@@ -7,6 +7,9 @@ strip-prefix = "libcpuid-0.8.2"
 [package]
 name = "cabin-ports/libcpuid"
 version = "0.8.2"
+description = "Identify processors using the libcpuid library."
+repository = "https://github.com/anrieff/libcpuid"
+keywords = ["cpu", "hardware"]
 # libcpuid/libcpuid_util.c:285 credits an Electrical Engineering Stack Exchange
 # answer for the affinity mask bit helpers; its copyright significance is
 # uncertain.

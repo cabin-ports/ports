@@ -10,6 +10,9 @@ strip-prefix = "qoi-ffb2d2cb74a1de60819b21b939f7209aa53e91c1"
 [package]
 name = "cabin-ports/qoi"
 version = "2026.9.27"
+description = "Compress images losslessly in the Quite OK Image format from C or C++."
+repository = "https://github.com/phoboslab/qoi"
+keywords = ["qoi", "images"]
 license = "MIT"
 include = ["LICENSE", "qoi.h"]
 

@@ -10,6 +10,9 @@ strip-prefix = "oatpp-consul-1.3.0-latest"
 name = "cabin-ports/oatpp-consul"
 # The 1.3.0-latest tag declares 1.3.0 in CMakeLists.txt.
 version = "1.3.0"
+description = "Integrate Consul services into oatpp applications."
+repository = "https://github.com/oatpp/oatpp-consul"
+keywords = ["oatpp", "consul"]
 license = "Apache-2.0"
 include = ["LICENSE", "src/oatpp-consul"]
 

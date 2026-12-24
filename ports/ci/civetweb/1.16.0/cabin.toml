@@ -8,6 +8,9 @@ strip-prefix = "civetweb-1.16"
 name = "cabin-ports/civetweb"
 # Upstream's tag is v1.16 (include/civetweb.h:26-29: 1.16, patch 0).
 version = "1.16.0"
+description = "Embed a web server in a C or C++ application."
+repository = "https://github.com/civetweb/civetweb"
+keywords = ["http", "c", "c++"]
 # MIT (LICENSE.md and the file headers), except src/md5.inl (L. Peter Deutsch's
 # MD5 under the zlib-style license at md5.inl:80-101) and src/sha1.inl
 # (Steve Reid's SHA-1, public domain, sha1.inl:1-9).

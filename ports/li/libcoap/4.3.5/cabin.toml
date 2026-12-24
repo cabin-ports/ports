@@ -15,6 +15,9 @@ patches = ["patches/0001-add-coap-config-h-and-coap-defines-h.patch"]
 name = "cabin-ports/libcoap"
 # Tag v4.3.5b re-released 4.3.5 (CMakeLists.txt:15) with overflow fixes; coap.h:34's "4.3.5b" is not SemVer.
 version = "4.3.5"
+description = "Use the Constrained Application Protocol in C applications."
+repository = "https://github.com/obgm/libcoap"
+keywords = ["coap", "networking"]
 # COPYING and LICENSE are BSD-2-Clause; BSD-3-Clause is SICS, RISE AB's OSCORE
 # code (src/oscore, include/oscore); BSD-1-Clause is uthash and utlist
 # (include/coap3/coap_uthash_internal.h, coap_utlist_internal.h);

@@ -9,6 +9,9 @@ strip-prefix = "Aurora-906e90bc272a0b13b3c9435b28f374d52d2f455c"
 [package]
 name = "cabin-ports/aurora"
 version = "1.0.0"
+description = "Use C++ utilities for dynamic dispatch, named tuples and optional types."
+repository = "https://github.com/Bromeon/Aurora"
+keywords = ["types", "c++"]
 # include/Aurora/Tools/Hash.hpp:66 credits Boost.Functional/Hash for the
 # hashCombine formula; its copyright significance is uncertain.
 license = "Zlib"

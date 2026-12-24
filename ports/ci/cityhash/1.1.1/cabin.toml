@@ -13,6 +13,9 @@ name = "cabin-ports/cityhash"
 # Upstream is untagged; 1.1.1 is the version configure.ac and NEWS declare at
 # this commit, the head of master.
 version = "1.1.1"
+description = "Compute CityHash values for strings."
+repository = "https://github.com/google/cityhash"
+keywords = ["hashing", "strings"]
 license = "MIT"
 include = ["COPYING", "NEWS", "README", "cabin/config.h", "src"]
 

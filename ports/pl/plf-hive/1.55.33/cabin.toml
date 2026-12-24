@@ -8,6 +8,9 @@ strip-prefix = "plf_hive-4ff5621d1fb8704f5e919d45892e7a5dbfe93211"
 [package]
 name = "cabin-ports/plf-hive"
 version = "1.55.33"
+description = "Store elements in a C++ container based on the hive proposal."
+repository = "https://github.com/mattreecebentley/plf_hive"
+keywords = ["containers"]
 license = "Zlib"
 include = ["LICENSE.md", "plf_hive.h"]
 

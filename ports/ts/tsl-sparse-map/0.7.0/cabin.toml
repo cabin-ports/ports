@@ -7,6 +7,9 @@ strip-prefix = "sparse-map-0.7.0"
 [package]
 name = "cabin-ports/tsl-sparse-map"
 version = "0.7.0"
+description = "Store entries in memory-efficient C++ hash maps and sets."
+repository = "https://github.com/Tessil/sparse-map"
+keywords = ["hashing", "containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

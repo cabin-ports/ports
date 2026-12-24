@@ -11,6 +11,9 @@ strip-prefix = "python-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-python"
 version = "1.92.0"
+description = "Connect C++ libraries with Python code."
+repository = "https://github.com/boostorg/python"
+keywords = ["python", "bindings", "boost"]
 # include/boost/python/detail/python22_fixed.h is Python 2.2's Python.h,
 # modified, under Python 2.2's terms.
 license = "BSL-1.0 AND Python-2.0.1"

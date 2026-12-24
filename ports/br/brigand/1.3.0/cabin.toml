@@ -7,6 +7,9 @@ strip-prefix = "brigand-cpp11-1.3.0"
 [package]
 name = "cabin-ports/brigand"
 version = "1.3.0"
+description = "Write C++11 template metaprograms with Brigand."
+repository = "https://github.com/edouarda/brigand"
+keywords = ["metaprogramming", "c++"]
 # Version 1.3.0 is the tag cpp11-1.3.0, whose include/brigand/version.hpp
 # declares it; the older tag 1.3.0 predates version.hpp.
 license = "BSL-1.0"

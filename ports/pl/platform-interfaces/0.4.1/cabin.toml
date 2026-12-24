@@ -8,6 +8,9 @@ strip-prefix = "Interfaces-cpp_0.4.1"
 [package]
 name = "cabin-ports/platform-interfaces"
 version = "0.4.1"
+description = "Use shared interfaces from the LinksPlatform C++ libraries."
+repository = "https://github.com/linksplatform/Interfaces"
+keywords = ["interfaces", "c++"]
 license = "Unlicense"
 include = [
   "LICENSE",

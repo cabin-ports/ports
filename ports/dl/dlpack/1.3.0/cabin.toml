@@ -9,6 +9,10 @@ strip-prefix = "dlpack-1.3"
 [package]
 name = "cabin-ports/dlpack"
 version = "1.3.0"
+description = "Share in-memory tensors between libraries using DLPack."
+repository = "https://github.com/dmlc/dlpack"
+documentation = "https://dmlc.github.io/dlpack/latest"
+keywords = ["tensors"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

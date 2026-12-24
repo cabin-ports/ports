@@ -7,6 +7,9 @@ strip-prefix = "lexical_cast-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-lexical-cast"
 version = "1.92.0"
+description = "Convert values to and from their text representations."
+repository = "https://github.com/boostorg/lexical_cast"
+keywords = ["conversion", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

@@ -30,6 +30,9 @@ patches = ["patches/0001-msvc-long-long.patch"]
 [package]
 name = "cabin-ports/jtckdint"
 version = "1.0.0"
+description = "Detect errors in integer addition, subtraction and multiplication using the C23 checked arithmetic API."
+repository = "https://github.com/jart/jtckdint"
+keywords = ["arithmetic", "c"]
 license = "ISC"
 include = ["LICENSE.txt", "jtckdint.h", "patches"]
 

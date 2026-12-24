@@ -8,6 +8,9 @@ strip-prefix = "im3d-3fd7afaf3192ed50bca29c191969aa41252b53d5"
 [package]
 name = "cabin-ports/im3d"
 version = "1.18.0"
+description = "Draw points, lines and triangles in immediate mode."
+repository = "https://github.com/john-chapman/im3d"
+keywords = ["graphics", "rendering"]
 license = "MIT"
 include = ["LICENSE", "im3d.cpp", "im3d.h", "im3d_config.h", "im3d_math.h"]
 

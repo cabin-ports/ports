@@ -40,6 +40,9 @@ fill = { PROJECT_VERSION_MAJOR = "4", PROJECT_VERSION_MINOR = "4", PROJECT_VERSI
 [package]
 name = "cabin-ports/faker-cxx"
 version = "4.4.1"
+description = "Generate sample data such as names, addresses and dates in C++."
+repository = "https://github.com/cieslarmichal/faker-cxx"
+keywords = ["testing", "sample-data"]
 # src/modules/ulid_struct.h:311-312 and ulid_uint128.h:124-125 credit oklog/ulid
 # for MarshalTo; its copyright significance is uncertain.
 # src/modules/word_data.h:14 credits Tristan Brindle's constexpr quicksort article

@@ -7,6 +7,9 @@ strip-prefix = "NekoLog-1.0.8"
 [package]
 name = "cabin-ports/neko-log"
 version = "1.0.8"
+description = "Log messages in C++20 applications."
+repository = "https://github.com/hoshimoe/NekoLog"
+keywords = ["logging", "c++"]
 license = "MIT OR Apache-2.0"
 # The optional neko.log module (off by default) imports neko.schema,
 # which the header-only neko-schema port does not provide.

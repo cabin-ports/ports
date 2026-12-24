@@ -7,6 +7,9 @@ strip-prefix = "ZenLib-0.4.41"
 [package]
 name = "cabin-ports/libzen"
 version = "0.4.41"
+description = "Use the ZenLib collection of utility classes in C++."
+repository = "https://github.com/MediaArea/ZenLib"
+keywords = ["utilities", "c++"]
 # Source/ZenLib/OS_Utils.cpp:251 credits TBffolder by Torsten Johann for the
 # directory-selection code; its copyright significance is uncertain.
 # Source/ZenLib/int128u.cpp:32, int128s.cpp:32 and the int128u.h and int128s.h

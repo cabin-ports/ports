@@ -8,6 +8,9 @@ strip-prefix = "immer-0.9.1"
 [package]
 name = "cabin-ports/immer"
 version = "0.9.1"
+description = "Use persistent immutable data structures in C++."
+repository = "https://github.com/arximboldi/immer"
+keywords = ["containers", "immutable"]
 license = "BSL-1.0"
 # Not ported: the tests, examples, benchmarks, docs, tools, the bindings and
 # fuzzers under extra/, and the packaging.

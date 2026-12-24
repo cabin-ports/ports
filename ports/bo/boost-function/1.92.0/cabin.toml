@@ -7,6 +7,9 @@ strip-prefix = "function-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-function"
 version = "1.92.0"
+description = "Wrap callable objects for callbacks and deferred calls."
+repository = "https://github.com/boostorg/function"
+keywords = ["functions", "callbacks"]
 license = "BSL-1.0"
 
 [dependencies]

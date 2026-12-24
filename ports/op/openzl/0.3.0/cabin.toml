@@ -51,6 +51,9 @@ patches = [
 [package]
 name = "cabin-ports/openzl"
 version = "0.3.0"
+description = "Compress data with a compressor tailored to its format."
+repository = "https://github.com/meta/openzl"
+keywords = ["compression"]
 # The private xxhash.h is BSD-2-Clause, shared/detail/pdqsort-inl.h is
 # Zlib and common/assertion.h credits its fallback static assertion to
 # code under the GNU All-Permissive License.

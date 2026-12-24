@@ -9,6 +9,9 @@ patches = ["patches/0001-add-export-headers.patch"]
 [package]
 name = "cabin-ports/open-dis-cpp"
 version = "1.2.0"
+description = "Use the Distributed Interactive Simulation protocol from C++."
+repository = "https://github.com/open-dis/open-dis-cpp"
+keywords = ["simulation", "dis"]
 # LICENSE covers the project. The generated DIS sources and headers also
 # carry the NPS/MOVES three-clause BSD notice.
 license = "BSD-2-Clause AND BSD-3-Clause"

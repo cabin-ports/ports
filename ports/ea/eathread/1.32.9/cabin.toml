@@ -8,6 +8,9 @@ strip-prefix = "EAThread-a77e2276a3fe1489a7c6206c3f77ea10f7a5daf7"
 name = "cabin-ports/eathread"
 # Upstream has no tags; include/eathread/internal/config.h at master a77e2276 declares "1.32.09".
 version = "1.32.9"
+description = "Manage threads through a common interface across operating systems."
+repository = "https://github.com/electronicarts/EAThread"
+keywords = ["threading", "concurrency"]
 license = "BSD-3-Clause AND Zlib"
 include = ["3RDPARTYLICENSES.TXT", "LICENSE", "include", "source"]
 

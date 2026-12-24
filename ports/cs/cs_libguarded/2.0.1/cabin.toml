@@ -7,6 +7,9 @@ strip-prefix = "cs_libguarded-libguarded-2.0.1"
 [package]
 name = "cabin-ports/cs_libguarded"
 version = "2.0.1"
+description = "Control access to shared data across C++ threads."
+repository = "https://github.com/copperspice/cs_libguarded"
+keywords = ["threads", "c++"]
 license = "BSD-2-Clause"
 include = [
   "LICENSE",

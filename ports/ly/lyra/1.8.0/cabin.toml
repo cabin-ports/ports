@@ -7,6 +7,9 @@ strip-prefix = "Lyra-1.8.0"
 [package]
 name = "cabin-ports/lyra"
 version = "1.8.0"
+description = "Combine parsers for command-line arguments in C++."
+repository = "https://github.com/bfgroup/Lyra"
+keywords = ["cli", "parsing"]
 license = "BSL-1.0"
 # detail/trait_utils.hpp:39 credits is_specialization_of to WG21 paper
 # P2098R1; it shares only a standard idiom, and no term is declared.

@@ -14,6 +14,9 @@ patches = ["patches/0001-add-ace-config-h.patch"]
 [package]
 name = "cabin-ports/ace"
 version = "8.0.8"
+description = "Build network applications with the ACE communication toolkit."
+repository = "https://github.com/DOCGroup/ACE_TAO"
+keywords = ["networking", "c++"]
 # ace/ACE.cpp:2289 credits J.P. Knight's mdump for ACE::format_hexdump; its
 # copyright significance is uncertain.
 # ace/ACE.cpp:2684-2685 and :2754-2756 credit W. Richard Stevens' APUE and

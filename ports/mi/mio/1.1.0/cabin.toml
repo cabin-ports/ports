@@ -10,6 +10,9 @@ strip-prefix = "mio-8b6b7d878c89e81614d05edca7936de41ccdd2da"
 [package]
 name = "cabin-ports/mio"
 version = "1.1.0"
+description = "Map files into memory across platforms using C++11 headers."
+repository = "https://github.com/vimpunk/mio"
+keywords = ["files", "memory"]
 license = "MIT"
 # The headers upstream installs (its *.*pp pattern); single_include/ is a
 # generated amalgamation of the same code.

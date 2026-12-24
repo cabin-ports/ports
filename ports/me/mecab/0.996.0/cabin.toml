@@ -71,6 +71,9 @@ to = "include/mecab.h"
 [package]
 name = "cabin-ports/mecab"
 version = "0.996.0"
+description = "Analyze word forms and parts of speech with MeCab."
+repository = "https://github.com/taku910/mecab"
+keywords = ["text", "morphology"]
 # mecab/COPYING offers the GPL, the LGPL or the BSD license, at the user's
 # choice.
 license = "GPL-2.0-only OR LGPL-2.1-only OR BSD-3-Clause"

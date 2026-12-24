@@ -7,6 +7,9 @@ strip-prefix = "nowide_standalone_v11.3.1"
 [package]
 name = "cabin-ports/nowide"
 version = "11.3.1"
+description = "Pass UTF-8 text to Windows system functions through a portable interface."
+repository = "https://github.com/boostorg/nowide"
+keywords = ["unicode", "windows"]
 license = "BSL-1.0"
 include = ["LICENSE", "include", "src"]
 

@@ -8,6 +8,9 @@ strip-prefix = "itoa-69308f65e87a9954f11f952ed04d551eabeee0ae"
 name = "cabin-ports/jeaiii-itoa"
 # Upstream has no tags or version; 2022.11.24 is the committer date of the pinned commit 69308f65.
 version = "2022.11.24"
+description = "Convert integers to ASCII strings."
+repository = "https://github.com/jeaiii/itoa"
+keywords = ["integers", "formatting"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

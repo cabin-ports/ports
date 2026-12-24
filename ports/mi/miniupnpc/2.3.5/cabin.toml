@@ -57,6 +57,9 @@ to = "public/miniupnpc/upnpreplyparse.h"
 [package]
 name = "cabin-ports/miniupnpc"
 version = "2.3.5"
+description = "Interact with UPnP devices through the MiniUPnP client."
+repository = "https://github.com/miniupnp/miniupnp"
+keywords = ["upnp", "networking"]
 license = "BSD-3-Clause"
 include = ["Changelog.txt", "LICENSE", "README", "include", "public", "src"]
 # Upstream sets no standard; C11 is the oldest standard Cabin can request

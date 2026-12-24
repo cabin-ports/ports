@@ -8,6 +8,9 @@ strip-prefix = "linmath.h-3eef82841046507e16a0f6194a61cee2eadd34b3"
 [package]
 name = "cabin-ports/linmath"
 version = "2022.6.19"
+description = "Perform linear algebra for computer graphics."
+repository = "https://github.com/datenwolf/linmath.h"
+keywords = ["graphics", "math"]
 # linmath.h:402 credits Android's OpenGL Matrix.java for mat4x4_look_at; its
 # copyright significance is uncertain.
 license = "WTFPL"

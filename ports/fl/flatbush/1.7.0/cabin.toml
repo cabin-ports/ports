@@ -7,6 +7,9 @@ strip-prefix = "flatbush-1.7.0"
 [package]
 name = "cabin-ports/flatbush"
 version = "1.7.0"
+description = "Index spatial data with a packed Hilbert R-tree in C++."
+repository = "https://github.com/chusitoo/flatbush"
+keywords = ["spatial", "index"]
 # MIT, and BSL-1.0 for the Boost-derived bit_cast: LICENSE.  ISC: flatbush.h
 # translates mourner/flatbush's index.js.
 license = "MIT AND BSL-1.0 AND ISC"

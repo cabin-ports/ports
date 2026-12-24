@@ -8,6 +8,9 @@ strip-prefix = "pugixml-1.16"
 [package]
 name = "cabin-ports/pugixml"
 version = "1.16.0"
+description = "Read, modify and write XML documents in C++."
+repository = "https://github.com/zeux/pugixml"
+keywords = ["xml", "parsing"]
 license = "MIT"
 # docs/samples holds copies of W3C XML Conformance Test Suite files
 # without the W3C notice, so only the library and its license ship.

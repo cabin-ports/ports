@@ -7,6 +7,9 @@ strip-prefix = "commandline-2.4.2"
 [package]
 name = "cabin-ports/lionkor-commandline"
 version = "2.4.2"
+description = "Add an interactive command line to servers or terminal applications in C++11."
+repository = "https://github.com/lionkor/commandline"
+keywords = ["terminal", "cli"]
 license = "MIT"
 include = ["LICENSE", "src"]
 # README.md:6 and CMakeLists.txt:5 state C++11; cl has no /std:c++11.

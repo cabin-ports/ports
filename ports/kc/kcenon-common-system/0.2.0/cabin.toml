@@ -44,6 +44,9 @@ patches = [
 [package]
 name = "cabin-ports/kcenon-common-system"
 version = "0.2.0"
+description = "Define interfaces for modular C++20 applications using common system headers."
+repository = "https://github.com/kcenon/common_system"
+keywords = ["interfaces", "c++"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "LICENSE-THIRD-PARTY", "NOTICES", "include", "patches"]
 

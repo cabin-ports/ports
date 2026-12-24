@@ -12,6 +12,9 @@ strip-prefix = "poly2tri-a922022da4c0d3a55b1d6b6d634219caea653053"
 # the separate package jhasse-poly2tri.
 name = "cabin-ports/poly2tri"
 version = "2024.1.30"
+description = "Triangulate simple polygons with holes and interior points."
+repository = "https://github.com/greenm01/poly2tri"
+keywords = ["geometry", "triangulation"]
 license = "BSD-3-Clause"
 include = ["AUTHORS", "LICENSE", "poly2tri"]
 

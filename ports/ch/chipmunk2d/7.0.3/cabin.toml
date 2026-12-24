@@ -38,6 +38,9 @@ patches = [
 [package]
 name = "cabin-ports/chipmunk2d"
 version = "7.0.3"
+description = "Simulate two-dimensional rigid body physics."
+repository = "https://github.com/slembcke/Chipmunk2D"
+keywords = ["physics", "2d"]
 # src/cpHastySpace.c:40 credits cs.wustl.edu/~schmidt/win32-cv-1.html for the
 # Windows condition variable; its copyright significance is uncertain.
 license = "MIT"

@@ -34,6 +34,9 @@ strip-prefix = "LightPcapNg-9f53b171d7ae70c6dc771b1e364a17b457183c90"
 name = "cabin-ports/lightpcapng"
 # Upstream has no tags or version; this is the date of commit 9f53b171.
 version = "2026.11.18"
+description = "Work with trace files in PCAPNG format."
+repository = "https://github.com/Technica-Engineering/LightPcapNg"
+keywords = ["pcapng", "tracing"]
 license = "MIT"
 include = ["LICENSE", "include", "patches", "src"]
 c-standard = "c11"

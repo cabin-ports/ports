@@ -7,6 +7,9 @@ strip-prefix = "picobench-2.10.0"
 [package]
 name = "cabin-ports/picobench"
 version = "2.10.0"
+description = "Measure small code sections with a single-header benchmarking library."
+repository = "https://github.com/iboB/picobench"
+keywords = ["benchmarking"]
 license = "MIT"
 include = ["LICENSE.txt", "include"]
 

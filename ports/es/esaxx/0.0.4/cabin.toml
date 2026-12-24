@@ -9,6 +9,9 @@ strip-prefix = "esaxx-ca7cb332011ec37a8436487f210f396b84bd8273"
 [package]
 name = "cabin-ports/esaxx"
 version = "0.0.4"
+description = "Build enhanced suffix arrays for text."
+repository = "https://github.com/hillbig/esaxx"
+keywords = ["text", "suffix-array"]
 license = "MIT"
 include = ["COPYING", "esa.hxx", "sais.hxx"]
 

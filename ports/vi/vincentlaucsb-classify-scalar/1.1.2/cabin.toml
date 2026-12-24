@@ -14,6 +14,9 @@ patches = ["patches/0001-detect-libcxx-floating-from-chars.patch"]
 [package]
 name = "cabin-ports/vincentlaucsb-classify-scalar"
 version = "1.1.2"
+description = "Classify scalar values such as numbers and booleans in text with C++11."
+repository = "https://github.com/vincentlaucsb/classify_scalar"
+keywords = ["parsing", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include", "patches"]
 

@@ -7,6 +7,9 @@ strip-prefix = "zycore-c-1.5.2"
 [package]
 name = "cabin-ports/zycore"
 version = "1.5.2"
+description = "Use platform-independent types and macros from the Zyan C library."
+repository = "https://github.com/zyantific/zycore-c"
+keywords = ["portability", "c"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 # Upstream builds C11 (cmake/zyan-functions.cmake:9, meson.build:9).

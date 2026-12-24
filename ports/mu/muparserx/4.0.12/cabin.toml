@@ -7,6 +7,9 @@ strip-prefix = "muparserx-4.0.12"
 [package]
 name = "cabin-ports/muparserx"
 version = "4.0.12"
+description = "Parse expressions containing numbers, strings and operators."
+repository = "https://github.com/beltoforion/muparserx"
+keywords = ["parsing", "expressions"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "Readme.md", "CHANGELOG", "parser"]
 

@@ -48,6 +48,9 @@ patches = [
 name = "cabin-ports/cppcodec"
 # Upstream's release v0.2.  CMakeLists.txt:3 still says 0.1.
 version = "0.2.0"
+description = "Encode and decode base64, base32 and hexadecimal data in C++11."
+repository = "https://github.com/tplgy/cppcodec"
+keywords = ["encoding", "base64"]
 # LICENSE and every header carry the MIT terms.  detail/base64.hpp and
 # detail/base32.hpp adapt code from arduino-base64 and libbase32, both MIT,
 # and keep those authors' copyright lines.  data/access.hpp:89-121's

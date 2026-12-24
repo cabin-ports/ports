@@ -40,6 +40,10 @@ patches = ["patches/0001-replace-invoke-result-with-decltype-for-msvc-14.52.patc
 [package]
 name = "cabin-ports/reflectcpp"
 version = "0.27.1"
+description = "Serialize, deserialize and validate C++ data with reflection."
+repository = "https://github.com/munich-data-engineering/reflect-cpp"
+documentation = "https://munich-data-engineering.github.io/reflect-cpp"
+keywords = ["serialization", "reflection", "c++"]
 license = "MIT"
 include = [
   "LICENSE",

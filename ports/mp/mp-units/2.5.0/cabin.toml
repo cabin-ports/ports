@@ -7,6 +7,9 @@ strip-prefix = "mp-units-2.5.0"
 [package]
 name = "cabin-ports/mp-units"
 version = "2.5.0"
+description = "Represent physical quantities and check their dimensions in C++."
+repository = "https://github.com/mpusz/mp-units"
+keywords = ["units", "math"]
 # MIT WITH fmt-exception: src/core/include/mp-units/bits/fmt.h is based on/copied from fmtlib
 # (Victor Zverovich).
 # src/core/include/mp-units/ext/type_name.h:1 credits Stack Overflow answer 56766138 for

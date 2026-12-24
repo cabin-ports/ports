@@ -11,6 +11,9 @@ patches = ["patches/0001-glibc-functions.patch"]
 [package]
 name = "cabin-ports/nng"
 version = "2.1.0"
+description = "Exchange messages using the nanomsg scalability protocols."
+repository = "https://github.com/nanomsg/nng"
+keywords = ["messaging", "networking"]
 # src/supplemental/websocket/sha1.c is Paul E. Jones' SHA-1 code, as
 # modified by upstream, under his Freeware Public License.
 license = "MIT AND LicenseRef-Paul-E-Jones-FPL"

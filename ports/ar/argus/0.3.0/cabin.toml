@@ -7,6 +7,9 @@ strip-prefix = "Argus-0.3.0"
 [package]
 name = "cabin-ports/argus"
 version = "0.3.0"
+description = "Declare and parse command line arguments in C."
+repository = "https://github.com/lucocozz/Argus"
+keywords = ["cli", "c"]
 license = "MIT"
 include = ["LICENSE", "README.md", "includes", "source"]
 # Not ported: the regex feature (-Dregex, which needs PCRE2), tests, examples

@@ -7,6 +7,9 @@ strip-prefix = "eventpp-0.1.3"
 [package]
 name = "cabin-ports/eventpp"
 version = "0.1.3"
+description = "Dispatch events and manage lists of C++ callbacks."
+repository = "https://github.com/wqking/eventpp"
+keywords = ["events", "callbacks"]
 license = "Apache-2.0"
 include = ["include", "license"]
 

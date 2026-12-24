@@ -15,6 +15,9 @@ fill = { PT_VERSION_MAJOR = "2", PT_VERSION_MINOR = "2", PT_VERSION_PATCH = "1" 
 [package]
 name = "cabin-ports/libipt"
 version = "2.2.1"
+description = "Decode Intel Processor Trace data."
+repository = "https://github.com/intel/libipt"
+keywords = ["tracing", "intel"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include", "libipt/include", "libipt/internal", "libipt/src"]
 # Upstream builds the library as C11 (libipt/CMakeLists.txt:106-107).  The

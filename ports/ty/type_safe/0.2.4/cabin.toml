@@ -7,6 +7,9 @@ strip-prefix = "type_safe-0.2.4"
 [package]
 name = "cabin-ports/type_safe"
 version = "0.2.4"
+description = "Use the C++ type system to prevent unintended operations."
+repository = "https://github.com/foonathan/type_safe"
+keywords = ["types", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -17,6 +17,9 @@ fill = { verdict_VERSION_FLAT = "145", BUILD_SHARED_LIBS = false, VERDICT_MANGLE
 [package]
 name = "cabin-ports/verdict"
 version = "1.4.5"
+description = "Measure the quality of two-dimensional and three-dimensional regions."
+repository = "https://github.com/sandialabs/verdict"
+keywords = ["geometry", "mesh"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE",

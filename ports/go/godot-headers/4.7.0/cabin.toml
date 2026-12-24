@@ -8,6 +8,9 @@ strip-prefix = "godot-headers-godot-4.7-stable"
 [package]
 name = "cabin-ports/godot-headers"
 version = "4.7.0"
+description = "Build extensions for Godot using the GDExtension C headers."
+repository = "https://github.com/godotengine/godot-headers"
+keywords = ["godot", "games"]
 license = "MIT"
 include = ["LICENSE.txt", "gdextension_interface.h"]
 

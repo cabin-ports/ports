@@ -7,6 +7,9 @@ strip-prefix = "io-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-io"
 version = "1.92.0"
+description = "Work with the C++ standard I/O library using Boost utilities."
+repository = "https://github.com/boostorg/io"
+keywords = ["io"]
 license = "BSL-1.0"
 
 [dependencies]

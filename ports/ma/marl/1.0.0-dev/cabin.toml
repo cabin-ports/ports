@@ -10,6 +10,9 @@ strip-prefix = "marl-b8406ab0a82524170ead6dd6c371b579bbc28b3e"
 [package]
 name = "cabin-ports/marl"
 version = "1.0.0-dev"
+description = "Schedule tasks using a combination of threads and fibers in C++11."
+repository = "https://github.com/google/marl"
+keywords = ["concurrency", "scheduling"]
 license = "Apache-2.0"
 
 # Upstream's static marl target (CMakeLists.txt).  Upstream states C++11

@@ -9,6 +9,9 @@ strip-prefix = "apache-arrow-adbc-25"
 [package]
 name = "cabin-ports/arrow-adbc"
 version = "1.13.0"
+description = "Connect databases to Apache Arrow through ADBC drivers."
+repository = "https://github.com/apache/arrow-adbc"
+keywords = ["arrow", "database", "adbc"]
 # c/driver_manager/adbc_driver_manager.cc:170 credits Stack Overflow question
 # 58177815 for the musl check, :462-466 credit Go's filepath.SplitList for the
 # Windows path-list split, and adbc_driver_manager_driver_loading.cc:810

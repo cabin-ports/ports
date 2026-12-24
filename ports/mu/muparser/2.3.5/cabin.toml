@@ -7,6 +7,9 @@ strip-prefix = "muparser-2.3.5"
 [package]
 name = "cabin-ports/muparser"
 version = "2.3.5"
+description = "Parse and evaluate mathematical expressions."
+repository = "https://github.com/beltoforion/muparser"
+keywords = ["math", "expressions"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "README.md", "CHANGELOG", "include", "src"]
 

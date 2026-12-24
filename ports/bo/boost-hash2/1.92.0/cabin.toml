@@ -7,6 +7,9 @@ strip-prefix = "hash2-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-hash2"
 version = "1.92.0"
+description = "Extend hashing algorithms to application data types."
+repository = "https://github.com/boostorg/hash2"
+keywords = ["hashing", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

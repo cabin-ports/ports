@@ -30,6 +30,9 @@ patches = ["patches/0001-skip-endian-h-on-macos.patch"]
 [package]
 name = "cabin-ports/hashlibrary"
 version = "8.0.0"
+description = "Compute hash values using a portable C++ library."
+repository = "https://github.com/stbrumme/hash-library"
+keywords = ["hashing"]
 license = "Zlib"
 include = [
   "LICENSE",

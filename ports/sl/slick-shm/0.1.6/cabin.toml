@@ -9,6 +9,9 @@ strip-prefix = "slick-shm-0.1.6"
 [package]
 name = "cabin-ports/slick-shm"
 version = "0.1.6"
+description = "Share memory across processes through a portable C++17 interface."
+repository = "https://github.com/usmch1134-droid/slick-shm"
+keywords = ["memory", "ipc"]
 license = "MIT"
 # Licence: MIT (LICENSE).
 include = ["LICENSE", "include"]

@@ -9,6 +9,8 @@ strip-prefix = "sratom-v0.6.22"
 [package]
 name = "cabin-ports/sratom"
 version = "0.6.22"
+description = "Convert LV2 atoms between binary data and RDF representations."
+keywords = ["lv2", "rdf"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;
 # LICENSES/ also holds the other texts REUSE cites.

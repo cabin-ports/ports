@@ -10,6 +10,9 @@ strip-prefix = "parson-ba29f4eda9ea7703a9f6a9cf2b0532a2605723c3"
 [package]
 name = "cabin-ports/parson"
 version = "1.5.3"
+description = "Read and write JSON data using a small C library."
+repository = "https://github.com/kgabis/parson"
+keywords = ["json", "c"]
 license = "MIT"
 # Licence: MIT (LICENSE).
 include = ["LICENSE", "parson.c", "parson.h"]

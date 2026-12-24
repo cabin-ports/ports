@@ -7,6 +7,9 @@ strip-prefix = "move-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-move"
 version = "1.92.0"
+description = "Use move semantics across C++03 and C++11 compilers."
+repository = "https://github.com/boostorg/move"
+keywords = ["portability", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds: doc/move.qbk adapts
 # several pages of Hinnant, Stroustrup and Kozicki's article "A Brief

@@ -7,6 +7,9 @@ strip-prefix = "CrashCatch-1.6.0"
 [package]
 name = "cabin-ports/crashcatch"
 version = "1.6.0"
+description = "Collect crash reports in C++ applications with a single header."
+repository = "https://github.com/keithpotz/CrashCatch"
+keywords = ["debugging", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

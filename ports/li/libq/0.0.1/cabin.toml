@@ -34,6 +34,9 @@ patches = ["patches/0001-add-missing-standard-includes.patch"]
 name = "cabin-ports/libq"
 # Upstream has no tag; the version is q_VERSION of CMakeLists.txt:9-12 at the archived commit.
 version = "0.0.1"
+description = "Chain asynchronous operations using promises in C++."
+repository = "https://github.com/grantila/q"
+keywords = ["asynchronous", "promises"]
 license = "Apache-2.0"
 include = ["LICENSE.txt", "libs/q", "patches"]
 

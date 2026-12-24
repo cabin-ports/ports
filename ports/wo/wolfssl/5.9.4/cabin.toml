@@ -15,6 +15,9 @@ patches = [
 [package]
 name = "cabin-ports/wolfssl"
 version = "5.9.4"
+description = "Use SSL and TLS in embedded applications."
+repository = "https://github.com/wolfSSL/wolfssl"
+keywords = ["ssl", "tls", "embedded"]
 # LICENSING:1-6 grants the GPL version 3, which COPYING carries, and the
 # source headers say "or any later version".  Its exception, declared as
 # AdditionRef-wolfSSL-GPL-2.0-election, lets a licensee combining wolfSSL

@@ -7,6 +7,9 @@ strip-prefix = "fpm-1.1.0"
 [package]
 name = "cabin-ports/mikelankamp-fpm"
 version = "1.1.0"
+description = "Perform fixed-point arithmetic with a C++ header library."
+repository = "https://github.com/MikeLankamp/fpm"
+keywords = ["fixed-point", "math"]
 # include/fpm/math.hpp:424 credits Hacker's Delight for cbrt and :472 Wikipedia for
 # sqrt; their copyright significance is uncertain.
 license = "MIT"

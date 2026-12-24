@@ -7,6 +7,9 @@ strip-prefix = "osmanip-4.6.1"
 [package]
 name = "cabin-ports/osmanip"
 version = "4.6.1"
+description = "Format terminal output using ANSI escape sequences."
+repository = "https://github.com/JustWhit3/osmanip"
+keywords = ["terminal", "formatting"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

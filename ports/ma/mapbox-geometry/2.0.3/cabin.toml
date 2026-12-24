@@ -9,6 +9,9 @@ strip-prefix = "geometry.hpp-2.0.3"
 [package]
 name = "cabin-ports/mapbox-geometry"
 version = "2.0.3"
+description = "Represent geometry types, collections and features through generic C++ interfaces."
+repository = "https://github.com/mapbox/geometry.hpp"
+keywords = ["geometry"]
 license = "ISC"
 include = ["LICENSE", "include"]
 

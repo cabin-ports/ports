@@ -7,6 +7,9 @@ strip-prefix = "erkir-2.1.4"
 [package]
 name = "cabin-ports/erkir"
 version = "2.1.4"
+description = "Perform geodesic and trigonometric calculations in C++."
+repository = "https://github.com/vahancho/erkir"
+keywords = ["geodesy", "math"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

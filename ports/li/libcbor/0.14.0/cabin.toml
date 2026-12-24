@@ -18,6 +18,9 @@ to = "src/cbor/cbor_export.h"
 [package]
 name = "cabin-ports/libcbor"
 version = "0.14.0"
+description = "Parse and generate CBOR data in C."
+repository = "https://github.com/PJK/libcbor"
+keywords = ["cbor", "serialization"]
 license = "MIT AND BSD-3-Clause"
 # MIT (LICENSE.md).  Code from elsewhere:
 # - src/cbor/internal/unicode.c:11-95: Bjoern Hoehrmann's UTF-8 decoder, its

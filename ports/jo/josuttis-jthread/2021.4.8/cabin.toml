@@ -8,6 +8,9 @@ strip-prefix = "jthread-3293372bbcba963a0ad60fbb3b33390e44d24543"
 name = "cabin-ports/josuttis-jthread"
 # Upstream has no releases or tags; the version is YYYY.M.D of the pinned commit (2021-04-08).
 version = "2021.4.8"
+description = "Manage threads that join automatically and respond to stop requests."
+repository = "https://github.com/josuttis/jthread"
+keywords = ["threading", "concurrency"]
 # README.md is the only license statement (lines 12-13).
 license = "CC-BY-4.0"
 include = [

@@ -7,6 +7,9 @@ strip-prefix = "libspatialindex-2.1.0"
 [package]
 name = "cabin-ports/libspatialindex"
 version = "2.1.0"
+description = "Index spatial data with R-trees and related structures."
+repository = "https://github.com/libspatialindex/libspatialindex"
+keywords = ["spatial", "indexing"]
 # COPYING is MIT; src/tools/rand48.cc carries Martin Birgmeier's terms
 # (SPDX Martin-Birgmeier); include/spatialindex/tools/rand48.h:39 says its
 # __THROW/__NTH block is copy-pasted from glibc's sys/cdefs.h (LGPL-2.1-or-later).

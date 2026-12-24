@@ -7,6 +7,9 @@ strip-prefix = "AudioFile-1.1.4"
 [package]
 name = "cabin-ports/audiofile"
 version = "1.1.4"
+description = "Read and write audio files using a single C++ header."
+repository = "https://github.com/adamstark/AudioFile"
+keywords = ["audio", "c++"]
 license = "MIT"
 # Not ported: tests/ (doctest and the test audio), examples/ and the CMake
 # file.

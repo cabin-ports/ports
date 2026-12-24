@@ -7,6 +7,9 @@ strip-prefix = "operators-1.2.2"
 [package]
 name = "cabin-ports/taocpp-operators"
 version = "1.2.2"
+description = "Define arithmetic operators that support C++11 move semantics."
+repository = "https://github.com/taocpp/operators"
+keywords = ["operators"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

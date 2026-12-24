@@ -7,6 +7,9 @@ strip-prefix = "re-4.13.0"
 [package]
 name = "cabin-ports/baresip-libre"
 version = "4.13.0"
+description = "Handle asynchronous I/O for real-time communication applications."
+repository = "https://github.com/baresip/re"
+keywords = ["async", "communications"]
 # LGPL-2.1-or-later covers FFmpeg's start-code scan copied in src/h264/nal.c:153-204.
 license = "BSD-3-Clause AND LGPL-2.1-or-later"
 include = ["LICENSE", "include", "rem", "src"]

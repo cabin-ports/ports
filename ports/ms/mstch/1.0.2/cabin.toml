@@ -7,6 +7,9 @@ strip-prefix = "mstch-1.0.2"
 [package]
 name = "cabin-ports/mstch"
 version = "1.0.2"
+description = "Render Mustache templates from C++14 programs."
+repository = "https://github.com/no1msd/mstch"
+keywords = ["templates", "mustache"]
 # MIT: LICENSE.
 license = "MIT"
 include = ["LICENSE", "README.md", "include", "src"]

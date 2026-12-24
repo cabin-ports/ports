@@ -13,6 +13,9 @@ strip-prefix = "aarand-1.1.0"
 [package]
 name = "cabin-ports/ltla-aarand"
 version = "1.1.0"
+description = "Sample probability distributions using C++11 random number generators."
+repository = "https://github.com/LTLA/aarand"
+keywords = ["random", "statistics"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

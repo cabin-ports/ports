@@ -16,6 +16,8 @@ name = "cabin-ports/imcce-openfa"
 # The tag is 20231011.0.3; the CMake project version, which the version
 # macros and openfa_getversion() report, is 231011.0.3 (CMakeLists.txt:13).
 version = "20231011.0.3"
+description = "Perform fundamental astronomy calculations in C with OpenFA."
+keywords = ["astronomy", "c"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "copyright", "extra", "src"]
 # Upstream states no C standard; C11 is the oldest Cabin can lower for MSVC.

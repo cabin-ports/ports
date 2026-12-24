@@ -9,6 +9,9 @@ strip-prefix = "random-1.5.0"
 [package]
 name = "cabin-ports/effolkronium-random"
 version = "1.5.0"
+description = "Generate random values through a C++ interface."
+repository = "https://github.com/ilqvya/random"
+keywords = ["random", "c++"]
 license = "MIT"
 include = ["LICENSE.MIT", "include"]
 

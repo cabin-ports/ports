@@ -37,6 +37,9 @@ to = "include/fdk-xhe-aac/xHEAACEnc.h"
 [package]
 name = "cabin-ports/fdk-aac"
 version = "3.0.0"
+description = "Process AAC audio with the Fraunhofer FDK codec."
+repository = "https://github.com/mstorsjo/fdk-aac"
+keywords = ["audio", "aac"]
 # cpp/ is under NOTICE (FDK-AAC); xhe-aac/ is under xhe-aac/NOTICE, whose
 # text no SPDX licence matches.
 # Neither NOTICE grants a patent licence; AAC patent licensing is the user's responsibility (section 3).

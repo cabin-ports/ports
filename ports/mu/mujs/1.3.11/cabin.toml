@@ -12,6 +12,8 @@ to = "include/mujs.h"
 [package]
 name = "cabin-ports/mujs"
 version = "1.3.11"
+description = "Embed a JavaScript interpreter written in C."
+keywords = ["javascript", "scripting"]
 # COPYING (ISC); jsdtoa.c carries the MIT notice of grisu2_59_56.c and the
 # HPND-UC notice of strtod.c; utf.c and utf.h carry the Lucent libutf notice;
 # utfdata.h is generated from the Unicode data whose terms SpecialCasing.txt names.

@@ -16,6 +16,9 @@ to = "include/sonic.h"
 [package]
 name = "cabin-ports/libsonic"
 version = "2026.3.14"
+description = "Change the playback speed of recorded speech."
+repository = "https://github.com/waywardgeek/sonic"
+keywords = ["audio", "speech"]
 license = "Apache-2.0"
 include = ["LICENSE", "README", "include", "sonic.c", "wave.c", "wave.h"]
 # Upstream builds with -ansi (Makefile:38), but sonic.c declares a variable

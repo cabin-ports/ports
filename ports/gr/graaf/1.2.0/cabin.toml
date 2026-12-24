@@ -8,6 +8,9 @@ strip-prefix = "graaf-1.2.0"
 [package]
 name = "cabin-ports/graaf"
 version = "1.2.0"
+description = "Model and process graphs in C++ using a header-only library."
+repository = "https://github.com/bobluppes/graaf"
+keywords = ["graphs", "c++"]
 # BSL-1.0 is for types.h's hash_combine, based on Boost's, with its licence.
 license = "MIT AND BSL-1.0"
 # Not ported: the tests, examples, benchmarks, docs, tools and packaging.

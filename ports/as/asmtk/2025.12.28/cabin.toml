@@ -10,6 +10,9 @@ strip-prefix = "asmtk-1261a46fabb0b353be1f52ff77b0245aa9c170f4"
 [package]
 name = "cabin-ports/asmtk"
 version = "2025.12.28"
+description = "Assemble code with a toolkit built on AsmJit."
+repository = "https://github.com/asmjit/asmtk"
+keywords = ["assembler"]
 license = "Zlib"
 # test/ is left out: its cases credit XEDParse's tests (LGPL-3.0), a term this
 # package does not carry.

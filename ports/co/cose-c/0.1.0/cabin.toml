@@ -18,6 +18,9 @@ name = "cabin-ports/cose-c"
 # Upstream tags no release: CMakeLists.txt:3-15 declares 0.1.0, and this is
 # commit 4432ae11, the one conan-center pins.
 version = "0.1.0"
+description = "Handle messages in the CBOR Object Signing and Encryption format in C."
+repository = "https://github.com/cose-wg/COSE-C"
+keywords = ["cbor", "cose", "c"]
 # src/mbedtls.c:995 credits the Mbed TLS knowledge base for a commented-out
 # random-generator example; its copyright significance is uncertain.
 license = "BSD-3-Clause"

@@ -7,6 +7,9 @@ strip-prefix = "tuple-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-tuple"
 version = "1.92.0"
+description = "Group values of different types into tuples for storage or return from functions."
+repository = "https://github.com/boostorg/tuple"
+keywords = ["tuples"]
 license = "BSL-1.0"
 
 [dependencies]

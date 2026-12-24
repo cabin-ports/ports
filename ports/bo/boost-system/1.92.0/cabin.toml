@@ -7,6 +7,9 @@ strip-prefix = "system-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-system"
 version = "1.92.0"
+description = "Report errors with extensible C++ error types."
+repository = "https://github.com/boostorg/system"
+keywords = ["errors", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

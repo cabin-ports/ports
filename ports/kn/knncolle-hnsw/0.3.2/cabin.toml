@@ -9,6 +9,9 @@ strip-prefix = "knncolle_hnsw-0.3.2"
 [package]
 name = "cabin-ports/knncolle-hnsw"
 version = "0.3.2"
+description = "Run approximate nearest-neighbor searches with HNSW through knncolle."
+repository = "https://github.com/knncolle/knncolle_hnsw"
+keywords = ["search", "neighbors"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

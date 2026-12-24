@@ -36,6 +36,9 @@ patches = ["patches/0001-backport-aarch64-guards.patch"]
 [package]
 name = "cabin-ports/lightningscanner"
 version = "1.0.2"
+description = "Search memory buffers for byte patterns."
+repository = "https://github.com/localcc/LightningScanner"
+keywords = ["patterns", "search"]
 license = "MIT"
 include = ["LICENSE", "include", "patches", "src"]
 

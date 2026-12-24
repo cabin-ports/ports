@@ -13,6 +13,9 @@ to = "include/zip/zip.h"
 [package]
 name = "cabin-ports/kubazip"
 version = "0.3.15"
+description = "Read and write ZIP archives with a portable C library."
+repository = "https://github.com/kuba--/zip"
+keywords = ["zip", "archives"]
 license = "MIT AND LicenseRef-Info-ZIP-2007-Mar-4 AND Unlicense"
 include = [
   "LICENSE.txt",

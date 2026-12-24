@@ -7,6 +7,9 @@ strip-prefix = "mysql-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-mysql"
 version = "1.92.0"
+description = "Connect to MySQL using a client built on Boost.Asio."
+repository = "https://github.com/boostorg/mysql"
+keywords = ["mysql", "database", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

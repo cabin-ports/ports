@@ -21,6 +21,9 @@ strip-prefix = "iguana-1.2.0"
 [package]
 name = "cabin-ports/iguana"
 version = "1.2.0"
+description = "Serialize data in C++ using compile-time reflection."
+repository = "https://github.com/qicosmos/iguana"
+keywords = ["serialization", "reflection"]
 license = "Apache-2.0 AND MIT AND MIT WITH fmt-exception AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND BSD-3-Clause AND CC0-1.0 AND CC-BY-SA-3.0"
 include = ["LICENSE", "iguana"]
 

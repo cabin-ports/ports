@@ -7,6 +7,9 @@ strip-prefix = "dagir-0.1.0"
 [package]
 name = "cabin-ports/dagir"
 version = "0.1.0"
+description = "Traverse existing directed acyclic graphs without copying them."
+repository = "https://github.com/Alan-Jowett/dagir"
+keywords = ["graphs", "dag"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

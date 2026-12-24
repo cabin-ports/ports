@@ -19,6 +19,9 @@ fill = { BOTTOM = "" }
 [package]
 name = "cabin-ports/dnet"
 version = "1.18.2"
+description = "Use a portable C interface to low-level networking routines."
+repository = "https://github.com/ofalk/libdnet"
+keywords = ["networking", "c"]
 # BSD-3-Clause: LICENSE, for the files that name no other terms, and
 # src/strlcat.c and src/strlcpy.c.  BSD-4-Clause-UC: src/err.c and
 # src/strsep.c.  LicenseRef-PublicDomain: src/crc32ct.h and the CRC-32C code

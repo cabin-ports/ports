@@ -8,6 +8,9 @@ strip-prefix = "liblinear-250"
 name = "cabin-ports/liblinear"
 # Upstream tags v250; python/setup.py:19 states VERSION = "2.50.0".
 version = "2.50.0"
+description = "Train linear classifiers and regression models for large data sets."
+repository = "https://github.com/cjlin1/liblinear"
+keywords = ["classification", "regression"]
 # COPYRIGHT is the LIBLINEAR Project's BSD-3-Clause.  blas/ holds reference
 # BLAS routines translated from netlib's Fortran (blas.h:1-2, daxpy.c:11-13), with
 # no license text of their own: LicenseRef-netlib-BLAS names blas/.

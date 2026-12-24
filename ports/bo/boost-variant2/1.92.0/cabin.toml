@@ -7,6 +7,9 @@ strip-prefix = "variant2-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-variant2"
 version = "1.92.0"
+description = "Store one of several types in a variant designed to retain a value across exceptions."
+repository = "https://github.com/boostorg/variant2"
+keywords = ["variant", "types"]
 license = "BSL-1.0"
 
 [dependencies]

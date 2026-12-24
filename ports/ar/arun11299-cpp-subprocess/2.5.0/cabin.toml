@@ -7,6 +7,9 @@ strip-prefix = "cpp-subprocess-2.5"
 [package]
 name = "cabin-ports/arun11299-cpp-subprocess"
 version = "2.5.0"
+description = "Start and manage subprocesses from C++."
+repository = "https://github.com/arun11299/cpp-subprocess"
+keywords = ["process", "c++"]
 # cpp-subprocess/subprocess.hpp:1614 and :2030 credit subprocess.py for a
 # waitpid ECHILD fallback and a single-pipe shortcut; their copyright
 # significance is uncertain.

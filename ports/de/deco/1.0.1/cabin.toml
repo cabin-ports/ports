@@ -13,6 +13,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/deco"
 version = "1.0.1"
+description = "Represent text in a human-readable format that avoids delimiter collisions."
+repository = "https://github.com/Enhex/Deco"
+keywords = ["text", "serialization"]
 license = "Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE.txt", "README.md", "include", "patches"]
 

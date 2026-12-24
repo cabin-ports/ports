@@ -7,6 +7,9 @@ strip-prefix = "coroutine-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-coroutine"
 version = "1.92.0"
+description = "Suspend and resume execution with Boost.Coroutine."
+repository = "https://github.com/boostorg/coroutine"
+keywords = ["coroutines", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

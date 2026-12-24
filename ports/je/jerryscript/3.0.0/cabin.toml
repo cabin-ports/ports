@@ -7,6 +7,9 @@ strip-prefix = "jerryscript-3.0.0"
 [package]
 name = "cabin-ports/jerryscript"
 version = "3.0.0"
+description = "Embed a JavaScript engine in resource-constrained devices."
+repository = "https://github.com/jerryscript-project/jerryscript"
+keywords = ["javascript", "embedded"]
 # MIT: jerry-core/ecma/base/ecma-helpers-errol.c.  Unicode-DFS-2016: the
 # jerry-core/lit/lit-unicode-*.inc.h tables, generated from Unicode 13.0 data files.
 license = "Apache-2.0 AND MIT AND Unicode-DFS-2016"

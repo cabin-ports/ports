@@ -36,6 +36,9 @@ to = "include/maxminddb_config.h"
 [package]
 name = "cabin-ports/libmaxminddb"
 version = "1.14.1"
+description = "Read MaxMind DB databases, including GeoIP data."
+repository = "https://github.com/maxmind/libmaxminddb"
+keywords = ["database", "geolocation"]
 # src/maxminddb-compat-util.h carries BSD-3-Clause (memmem, strdup, strndup) and BSD-2-Clause (strnlen) code copied from FreeBSD.
 license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause"
 include = ["AUTHORS", "Changes.md", "LICENSE", "NOTICE", "README.md", "include", "patches", "src"]

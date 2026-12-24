@@ -7,6 +7,9 @@ strip-prefix = "tinyformat-2.3.0"
 [package]
 name = "cabin-ports/tinyformat"
 version = "2.3.0"
+description = "Format output through a type-safe C++ alternative to printf."
+repository = "https://github.com/c42f/tinyformat"
+keywords = ["formatting"]
 license = "BSL-1.0"
 include = ["README.md", "tinyformat.h"]
 

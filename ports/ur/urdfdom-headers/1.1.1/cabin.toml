@@ -7,6 +7,9 @@ strip-prefix = "urdfdom_headers-1.1.1"
 [package]
 name = "cabin-ports/urdfdom-headers"
 version = "1.1.1"
+description = "Represent robot descriptions with the core URDF data structures."
+repository = "https://github.com/ros/urdfdom_headers"
+keywords = ["robotics", "urdf"]
 license = "BSD-3-Clause AND Apache-2.0"
 # LICENSE is BSD-3-Clause, and every header carries the same terms.  Code
 # derived from gazebo-classic, Copyright 2011 Nate Koenig & Andrew Howard,

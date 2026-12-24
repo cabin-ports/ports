@@ -12,6 +12,9 @@ strip-prefix = "picojson-111c9be5188f7350c2eac9ddaedd8cca3d7bf394"
 [package]
 name = "cabin-ports/picojson"
 version = "2021.1.17"
+description = "Parse and serialize JSON from C++."
+repository = "https://github.com/kazuho/picojson"
+keywords = ["json", "c++"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "picojson.h"]
 

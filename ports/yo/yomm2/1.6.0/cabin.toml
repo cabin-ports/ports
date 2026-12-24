@@ -7,6 +7,9 @@ strip-prefix = "yomm2-1.6.0"
 [package]
 name = "cabin-ports/yomm2"
 version = "1.6.0"
+description = "Dispatch C++17 functions on the types of multiple arguments using open multimethods."
+repository = "https://github.com/jll63/yomm2"
+keywords = ["dispatch", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "README.md", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "embedresource-0.0.12"
 [package]
 name = "cabin-ports/ankurvdev-embedresource"
 version = "0.0.12"
+description = "Embed resource files in compiled binaries across platforms."
+repository = "https://github.com/ankurvdev/embedresource"
+keywords = ["resources"]
 license = "BSD-3-Clause"
 include = ["EmbeddedResource.h", "LICENSE", "embedresource.cpp"]
 

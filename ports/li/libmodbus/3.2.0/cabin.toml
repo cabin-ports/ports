@@ -43,6 +43,9 @@ to = "include/modbus-version.h"
 [package]
 name = "cabin-ports/libmodbus"
 version = "3.2.0"
+description = "Exchange data with devices using the Modbus protocol."
+repository = "https://github.com/stephane/libmodbus"
+keywords = ["modbus", "industrial"]
 # src/modbus.c:2333-2335 credits Todd C. Miller for the strlcpy it compiles
 # where the C library has none; its copyright significance is uncertain.
 license = "LGPL-2.1-or-later"

@@ -7,6 +7,9 @@ strip-prefix = "conversion-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-conversion"
 version = "1.92.0"
+description = "Cast between types in polymorphic C++ class hierarchies."
+repository = "https://github.com/boostorg/conversion"
+keywords = ["casts"]
 license = "BSL-1.0"
 
 [dependencies]

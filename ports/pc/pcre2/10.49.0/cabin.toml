@@ -28,6 +28,9 @@ to = "src/pcre2_chartables.c"
 name = "cabin-ports/pcre2"
 # Upstream 10.49; Cabin versions have three components.
 version = "10.49.0"
+description = "Match text with Perl-compatible regular expressions using PCRE2."
+repository = "https://github.com/PCRE2Project/pcre2"
+keywords = ["regex", "pcre2"]
 # BSD-2-Clause: the JIT compiler in deps/sljit (its LICENSE; LICENCE.md).
 license = "BSD-3-Clause WITH PCRE2-exception AND BSD-2-Clause"
 include = [

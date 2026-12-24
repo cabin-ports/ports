@@ -9,6 +9,9 @@ strip-prefix = "strong_type-16"
 [package]
 name = "cabin-ports/strong_type"
 version = "16.0.0"
+description = "Define distinct C++ types that wrap existing values."
+repository = "https://github.com/rollbear/strong_type"
+keywords = ["types", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "include"]
 

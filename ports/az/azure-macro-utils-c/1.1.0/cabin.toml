@@ -41,6 +41,9 @@ patches = ["patches/0001-select-macro-branches-by-msvc-preprocessor-mode.patch"]
 [package]
 name = "cabin-ports/azure-macro-utils-c"
 version = "1.1.0"
+description = "Use C preprocessor utilities from the Azure IoT SDKs."
+repository = "https://github.com/Azure/macro-utils-c"
+keywords = ["macros", "c"]
 license = "MIT"
 # Licence: MIT (LICENSE).
 include = ["LICENSE", "inc", "patches"]

@@ -7,6 +7,9 @@ strip-prefix = "libxlsxwriter-1.2.5"
 [package]
 name = "cabin-ports/libxlsxwriter"
 version = "1.2.5"
+description = "Create Excel workbooks in XLSX format from C."
+repository = "https://github.com/jmcnamara/libxlsxwriter"
+keywords = ["xlsx", "spreadsheets"]
 # License.txt and the file headers: BSD-2-Clause for libxlsxwriter (the
 # SPDX tag of its sources; License.txt adds the FreeBSD "views and
 # conclusions" sentence) and for include/xlsxwriter/third_party/tree.h,

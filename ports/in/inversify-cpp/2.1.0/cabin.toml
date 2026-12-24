@@ -7,6 +7,9 @@ strip-prefix = "inversify-cpp-2.1.0"
 [package]
 name = "cabin-ports/inversify-cpp"
 version = "2.1.0"
+description = "Manage dependency injection with a C++17 inversion of control container."
+repository = "https://github.com/mosure/inversify-cpp"
+keywords = ["dependency-injection"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

@@ -7,6 +7,9 @@ strip-prefix = "snowhouse-5.0.0"
 [package]
 name = "cabin-ports/snowhouse"
 version = "5.0.0"
+description = "Write assertions with a standalone C++ testing library."
+repository = "https://github.com/banditcpp/snowhouse"
+keywords = ["testing", "assertions"]
 license = "BSL-1.0"
 include = ["LICENSE_1_0.txt", "include"]
 

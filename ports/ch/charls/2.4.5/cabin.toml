@@ -7,6 +7,9 @@ strip-prefix = "charls-2.4.5"
 [package]
 name = "cabin-ports/charls"
 version = "2.4.5"
+description = "Compress images with lossless or near-lossless JPEG-LS in C++."
+repository = "https://github.com/team-charls/charls"
+keywords = ["jpeg-ls", "images", "c++"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE.md",

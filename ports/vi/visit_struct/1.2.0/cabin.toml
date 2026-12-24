@@ -7,6 +7,9 @@ strip-prefix = "visit_struct-1.2.0"
 [package]
 name = "cabin-ports/visit_struct"
 version = "1.2.0"
+description = "Visit the fields of a C++ structure through a header-only interface."
+repository = "https://github.com/cbeck88/visit_struct"
+keywords = ["reflection"]
 license = "BSL-1.0"
 include = ["LICENSE", "README.md", "include"]
 

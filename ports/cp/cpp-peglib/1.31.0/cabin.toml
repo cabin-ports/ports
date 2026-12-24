@@ -7,6 +7,9 @@ strip-prefix = "cpp-peglib-1.31.0"
 [package]
 name = "cabin-ports/cpp-peglib"
 version = "1.31.0"
+description = "Write parsing expression grammars in C++17."
+repository = "https://github.com/yhirose/cpp-peglib"
+keywords = ["parsing", "peg", "c++"]
 license = "MIT"
 # peglib.h:72-73 credits WG21 paper N4189 for scope_exit; its copyright
 # significance is uncertain.

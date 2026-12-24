@@ -30,6 +30,9 @@ to = "include/readerwriterqueue/readerwritercircularbuffer.h"
 [package]
 name = "cabin-ports/readerwriterqueue"
 version = "1.0.7"
+description = "Pass items from one producer to one consumer through a lock-free C++ queue."
+repository = "https://github.com/cameron314/readerwriterqueue"
+keywords = ["queue", "concurrency"]
 license = "BSD-2-Clause AND Zlib"
 # LICENSE.md is the Simplified BSD licence; atomicops.h carries the zlib
 # notice of Jeff Preshing's semaphore itself (LICENSE.md:1-4).

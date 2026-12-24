@@ -13,6 +13,9 @@ patches = ["patches/0001-define-darwin-c-source-on-apple.patch"]
 [package]
 name = "cabin-ports/portable-file-dialogs"
 version = "0.1.0"
+description = "Show file dialogs on Windows, macOS and Linux from C++11."
+repository = "https://github.com/samhocevar/portable-file-dialogs"
+keywords = ["dialogs", "files"]
 # portable-file-dialogs.h:723 credits https://stackoverflow.com/a/10444161
 # for its activation-context setup; its copyright significance is uncertain.
 license = "WTFPL"

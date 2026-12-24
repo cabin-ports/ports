@@ -73,6 +73,9 @@ to = "public/nfsc/libnfs-raw-rquota.h"
 [package]
 name = "cabin-ports/libnfs"
 version = "2026.11.27"
+description = "Access NFS shares from a client library."
+repository = "https://github.com/sahlberg/libnfs"
+keywords = ["nfs", "filesystem"]
 # COPYING puts lib and include under LGPL-2.1-or-later and the generated
 # */libnfs-raw-<protocol>.[ch] under the simplified BSD licence, whose text
 # in LICENCE-BSD.txt and the files is BSD-2-Clause-Views; the win32 files are

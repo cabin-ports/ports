@@ -28,6 +28,9 @@ patches = ["patches/0001-define-posix-c-source-early.patch"]
 name = "cabin-ports/physac"
 # Upstream's version is two-part (1.1); Cabin versions are SemVer.
 version = "1.1.0"
+description = "Simulate two-dimensional physics with a fixed time step in C."
+repository = "https://github.com/victorfisac/Physac"
+keywords = ["physics", "simulation"]
 # The 1.1 tag has no LICENSE file; the zlib/libpng terms are the header
 # comment of src/physac.h (lines 61-77).
 license = "Zlib"

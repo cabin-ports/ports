@@ -8,6 +8,9 @@ strip-prefix = "wide-integer-1.01"
 [package]
 name = "cabin-ports/wide-integer"
 version = "1.1.0"
+description = "Work with extended-width integer types using C++ templates."
+repository = "https://github.com/ckormanyos/wide-integer"
+keywords = ["integers", "math", "c++"]
 license = "BSL-1.0"
 # boost/ is left out: its Boost.Multiprecision backend would need a dependency every consumer then pulls in.
 include = ["LICENSE_1_0.txt", "README.md", "math"]

@@ -18,6 +18,9 @@ fill = { EXPORT_MACROS = "#define FMEM_API" }
 [package]
 name = "cabin-ports/fmem"
 version = "2025.4.2"
+description = "Open C standard I/O streams backed by memory."
+repository = "https://github.com/cpp-testing/fmem"
+keywords = ["streams", "c"]
 license = "MIT"
 include = [
   "LICENSE",

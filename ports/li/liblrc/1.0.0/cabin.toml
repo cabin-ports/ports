@@ -33,6 +33,9 @@ patches = ["patches/0001-include-limits.patch"]
 [package]
 name = "cabin-ports/liblrc"
 version = "1.0.0"
+description = "Parse timed lyrics in LRC format for playback."
+repository = "https://github.com/ywh233/LRC-Tools"
+keywords = ["lrc", "parsing"]
 license = "MIT"
 include = ["LICENSE", "README.md", "liblrc", "patches"]
 

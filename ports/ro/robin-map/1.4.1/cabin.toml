@@ -7,6 +7,9 @@ strip-prefix = "robin-map-1.4.1"
 [package]
 name = "cabin-ports/robin-map"
 version = "1.4.1"
+description = "Use Robin Hood hashing for C++ maps and sets."
+repository = "https://github.com/Tessil/robin-map"
+keywords = ["hashing", "containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

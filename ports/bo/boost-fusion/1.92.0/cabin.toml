@@ -7,6 +7,9 @@ strip-prefix = "fusion-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-fusion"
 version = "1.92.0"
+description = "Work with tuples and heterogeneous sequences in C++."
+repository = "https://github.com/boostorg/fusion"
+keywords = ["tuples", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

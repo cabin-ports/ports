@@ -7,6 +7,9 @@ strip-prefix = "recycle-8.0.0"
 [package]
 name = "cabin-ports/recycle"
 version = "8.0.0"
+description = "Pool and reuse resources in C++."
+repository = "https://github.com/steinwurf/recycle"
+keywords = ["pool", "c++"]
 license = "BSD-3-Clause"
 # Licence: BSD-3-Clause (LICENSE.rst).
 include = ["LICENSE.rst", "src"]

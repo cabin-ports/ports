@@ -50,6 +50,9 @@ fill = { CIO_VERSION_MAJOR = "1", CIO_VERSION_MINOR = "5", CIO_VERSION_PATCH = "
 [package]
 name = "cabin-ports/chunkio"
 version = "1.5.4"
+description = "Manage chunks of data on disk and load them into memory."
+repository = "https://github.com/fluent/chunkio"
+keywords = ["storage", "io"]
 # LICENSE and the file headers are Apache-2.0.  CC-BY-SA-3.0: the Stack
 # Overflow code in src/cio_utils.c's cio_utils_recursive_delete (:38-94),
 # which every build but MSVC's compiles.

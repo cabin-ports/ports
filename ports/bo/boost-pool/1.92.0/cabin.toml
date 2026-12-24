@@ -7,6 +7,9 @@ strip-prefix = "pool-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-pool"
 version = "1.92.0"
+description = "Manage memory allocations with reusable pools."
+repository = "https://github.com/boostorg/pool"
+keywords = ["memory", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

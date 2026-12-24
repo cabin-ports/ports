@@ -8,6 +8,9 @@ strip-prefix = "fuzzylite-6.0"
 [package]
 name = "cabin-ports/fuzzylite"
 version = "6.0.0"
+description = "Implement fuzzy logic controllers in C++."
+repository = "https://github.com/fuzzylite/fuzzylite"
+keywords = ["fuzzy-logic", "control"]
 license = "GPL-3.0-only"
 include = ["COPYING", "LICENSE", "LICENSE.FuzzyLite", "fuzzylite/fl", "fuzzylite/src"]
 # Upstream builds C++11 (README.md:386, fuzzylite/CMakeLists.txt:63-66); C++14

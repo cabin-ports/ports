@@ -7,6 +7,9 @@ strip-prefix = "clue-1.0.0"
 [package]
 name = "cabin-ports/clue"
 version = "1.0.0"
+description = "Add logging to C++ programs with a header-only framework."
+repository = "https://github.com/martinmoene/clue"
+keywords = ["logging"]
 license = "BSL-1.0"
 include = ["LICENSE_1_0.txt", "include"]
 

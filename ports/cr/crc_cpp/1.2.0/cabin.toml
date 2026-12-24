@@ -7,6 +7,9 @@ strip-prefix = "crc_cpp-1.2.0"
 [package]
 name = "cabin-ports/crc_cpp"
 version = "1.2.0"
+description = "Compute cyclic redundancy checks with constexpr lookup tables in C++."
+repository = "https://github.com/AshleyRoll/crc_cpp"
+keywords = ["crc", "checksums"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

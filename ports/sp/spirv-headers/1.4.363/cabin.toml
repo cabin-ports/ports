@@ -17,6 +17,9 @@ strip-prefix = "SPIRV-Headers-vulkan-sdk-1.4.363.0"
 [package]
 name = "cabin-ports/spirv-headers"
 version = "1.4.363"
+description = "Use headers that define the SPIR-V core and extended instruction sets."
+repository = "https://github.com/KhronosGroup/SPIRV-Headers"
+keywords = ["spir-v", "shaders"]
 license = "MIT AND MIT-Khronos-old"
 include = ["LICENSE", "LICENSES/MIT.txt", "include"]
 

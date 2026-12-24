@@ -7,6 +7,9 @@ strip-prefix = "winapi-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-winapi"
 version = "1.92.0"
+description = "Access Windows APIs through Boost's abstraction layer."
+repository = "https://github.com/boostorg/winapi"
+keywords = ["windows", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

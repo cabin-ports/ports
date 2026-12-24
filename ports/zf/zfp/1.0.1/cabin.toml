@@ -9,6 +9,9 @@ strip-prefix = "zfp-1.0.1"
 [package]
 name = "cabin-ports/zfp"
 version = "1.0.1"
+description = "Compress multidimensional arrays of floating-point or integer values."
+repository = "https://github.com/llnl/zfp"
+keywords = ["compression", "arrays"]
 license = "BSD-3-Clause"
 # The headers CMake installs without BUILD_CFP: include/ less every
 # path named cfp (CMakeLists.txt:332-337).  zfp/array.h, cfp's header,

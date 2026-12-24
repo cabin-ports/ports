@@ -7,6 +7,9 @@ strip-prefix = "ctrl-c-1.0.0"
 [package]
 name = "cabin-ports/ctrl-c"
 version = "1.0.0"
+description = "Handle Ctrl+C events with a custom C++ callback."
+repository = "https://github.com/evgenykislov/ctrl-c"
+keywords = ["signals", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "README_rus.md", "src"]
 

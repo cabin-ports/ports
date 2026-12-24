@@ -7,6 +7,9 @@ strip-prefix = "cpputest-4.0"
 [package]
 name = "cabin-ports/cpputest"
 version = "4.0.0"
+description = "Write unit tests and mock dependencies in C and C++."
+repository = "https://github.com/cpputest/cpputest"
+keywords = ["testing", "c", "c++"]
 license = "BSD-3-Clause"
 include = [
   "AUTHORS",

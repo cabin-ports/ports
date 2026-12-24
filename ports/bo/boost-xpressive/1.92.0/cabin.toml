@@ -7,6 +7,9 @@ strip-prefix = "xpressive-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-xpressive"
 version = "1.92.0"
+description = "Express regular expressions as strings or C++ expressions."
+repository = "https://github.com/boostorg/xpressive"
+keywords = ["regex", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

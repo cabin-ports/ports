@@ -7,6 +7,9 @@ strip-prefix = "TempDir-1.0.1"
 [package]
 name = "cabin-ports/bw-tempdir"
 version = "1.0.1"
+description = "Manage temporary directories from C++17 applications."
+repository = "https://github.com/bw-hro/TempDir"
+keywords = ["filesystem", "testing"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

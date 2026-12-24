@@ -8,6 +8,9 @@ strip-prefix = "cpp-bredis-0.12"
 name = "cabin-ports/bredis"
 # Upstream's tag is v0.12.
 version = "0.12.0"
+description = "Connect to Redis through a low-level Boost.Asio client."
+repository = "https://github.com/basiliscos/cpp-bredis"
+keywords = ["redis", "networking"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

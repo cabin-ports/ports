@@ -29,6 +29,9 @@ patches = ["patches/0001-use-abseil-source-location-and-ordering-types.patch"]
 [package]
 name = "cabin-ports/abseil"
 version = "20260817.0.0"
+description = "Use common C++ utilities from the Abseil libraries."
+repository = "https://github.com/abseil/abseil-cpp"
+keywords = ["c++", "utilities"]
 license = "Apache-2.0 AND MIT"
 # LICENSE is Apache-2.0.  MIT: absl/random/internal/seed_material.cc:197-227
 # follows Melissa O'Neill's randutils.hpp.  In the public domain: Murmur3's

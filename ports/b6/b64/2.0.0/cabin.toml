@@ -17,6 +17,9 @@ patches = ["patches/0001-drop-elseif-branch-from-ccommon-h.patch"]
 [package]
 name = "cabin-ports/b64"
 version = "2.0.0"
+description = "Encode and decode Base64 data in C."
+repository = "https://github.com/libb64/libb64"
+keywords = ["base64", "c"]
 license = "CC-PDDC"
 include = ["AUTHORS.md", "LICENSE.md", "include", "patches", "src"]
 # Upstream states ANSI C (README.md:6); C11 is the oldest standard Cabin can

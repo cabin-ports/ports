@@ -7,6 +7,9 @@ strip-prefix = "drekar-launch-process-cpp-0.1.0"
 [package]
 name = "cabin-ports/drekar-launch-process-cpp"
 version = "0.1.0"
+description = "Handle shutdown requests from drekar-launch or the terminal in C++."
+repository = "https://github.com/johnwason/drekar-launch-process-cpp"
+keywords = ["processes", "signals"]
 license = "Apache-2.0"
 include = ["LICENSE.txt", "include", "src"]
 

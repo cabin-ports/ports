@@ -7,6 +7,9 @@ strip-prefix = "parameter-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-parameter"
 version = "1.92.0"
+description = "Define C++ functions that accept named arguments."
+repository = "https://github.com/boostorg/parameter"
+keywords = ["functions", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

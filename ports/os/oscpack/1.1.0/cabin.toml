@@ -36,6 +36,9 @@ patches = ["patches/0001-detect-lp64-and-win32.patch"]
 [package]
 name = "cabin-ports/oscpack"
 version = "1.1.0"
+description = "Encode and decode Open Sound Control packets in C++."
+repository = "https://github.com/RossBencina/oscpack"
+keywords = ["osc", "audio"]
 license = "MIT"
 include = ["LICENSE", "README", "ip", "osc", "patches"]
 

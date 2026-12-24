@@ -19,6 +19,9 @@ to = "include/fluidlite/version.h"
 name = "cabin-ports/fluidlite"
 # Upstream has no tags; CMakeLists.txt:3-5 declares 1.2.2 at commit 4a01cf1c.
 version = "1.2.2"
+description = "Synthesize audio with a compact FluidSynth implementation that supports SF3 files."
+repository = "https://github.com/divideconcept/FluidLite"
+keywords = ["audio", "synthesis"]
 # LICENSE grants LGPL-2.1-or-later; most file headers grant LGPL-2.0-or-later.
 # LicenseRef-PublicDomain: src/fluid_rev.c, Freeverb by Jezar at Dreampoint.
 # src/fluid_synth.c:3296 credits Stack Overflow question 2915672 for the

@@ -7,6 +7,9 @@ strip-prefix = "boolinq-3.0.4"
 [package]
 name = "cabin-ports/boolinq"
 version = "3.0.4"
+description = "Query STL containers with LINQ-style operations in C++11."
+repository = "https://github.com/k06a/boolinq"
+keywords = ["containers", "queries"]
 license = "MIT"
 include = ["LICENSE", "include/boolinq/boolinq.h"]
 

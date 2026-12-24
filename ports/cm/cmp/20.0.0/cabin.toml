@@ -13,6 +13,9 @@ to = "include/cmp.h"
 [package]
 name = "cabin-ports/cmp"
 version = "20.0.0"
+description = "Serialize and deserialize MessagePack data in C."
+repository = "https://github.com/camgunz/cmp"
+keywords = ["msgpack", "serialization"]
 license = "MIT"
 include = ["LICENSE", "include", "cmp.c", "cmp.h"]
 

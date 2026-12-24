@@ -7,6 +7,9 @@ strip-prefix = "heap-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-heap"
 version = "1.92.0"
+description = "Choose among priority queue data structures in C++."
+repository = "https://github.com/boostorg/heap"
+keywords = ["containers", "heap"]
 license = "BSL-1.0"
 
 [dependencies]

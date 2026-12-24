@@ -8,6 +8,9 @@ strip-prefix = "Nuklear-4.13.4"
 name = "cabin-ports/nuklear"
 # Release v4.13.4 (clib.json:3); nuklear.h:6 was left at v4.13.3.
 version = "4.13.4"
+description = "Build immediate-mode graphical interfaces in ANSI C."
+repository = "https://github.com/Immediate-Mode-UI/Nuklear"
+keywords = ["gui", "c"]
 # Nuklear and its embedded stb_rect_pack and stb_truetype are MIT or the
 # Unlicense (LICENSE, nuklear.h:11776-11812, :16854-16890); the embedded
 # ProggyClean font and the code from Dear ImGui are MIT.  stb_textedit and the

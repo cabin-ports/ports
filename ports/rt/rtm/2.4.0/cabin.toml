@@ -7,6 +7,9 @@ strip-prefix = "rtm-2.4.0"
 [package]
 name = "cabin-ports/rtm"
 version = "2.4.0"
+description = "Perform 3D and 4D arithmetic for real-time applications."
+repository = "https://github.com/nfrechette/rtm"
+keywords = ["math", "graphics"]
 license = "MIT"
 include = ["LICENSE", "includes"]
 # impl/exp_log_common.h credits its exp and log approximations to the

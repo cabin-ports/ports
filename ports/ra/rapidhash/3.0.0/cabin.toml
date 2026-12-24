@@ -8,6 +8,9 @@ strip-prefix = "rapidhash-bc4b4baa48a15ff52ff4725e1ccdcda62815221c"
 [package]
 name = "cabin-ports/rapidhash"
 version = "3.0.0"
+description = "Compute platform-independent hashes with the rapidhash family of functions."
+repository = "https://github.com/Nicoshev/rapidhash"
+keywords = ["hashing"]
 # Unlicense: rapidhash.h is based on wyhash (rapidhash.h:4), which its
 # author released under the Unlicense.
 license = "MIT AND Unlicense"

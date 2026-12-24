@@ -7,6 +7,9 @@ strip-prefix = "pbtools-0.47.0"
 [package]
 name = "cabin-ports/pbtools"
 version = "0.47.0"
+description = "Support C code generated for Protocol Buffers by pbtools."
+repository = "https://github.com/eerimoq/pbtools"
+keywords = ["protobuf", "c"]
 license = "MIT"
 include = ["LICENSE", "lib/include", "lib/src"]
 

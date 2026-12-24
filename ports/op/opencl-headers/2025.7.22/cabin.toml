@@ -9,6 +9,9 @@ strip-prefix = "OpenCL-Headers-2025.07.22"
 [package]
 name = "cabin-ports/opencl-headers"
 version = "2025.7.22"
+description = "Compile C applications against the OpenCL API headers."
+repository = "https://github.com/KhronosGroup/OpenCL-Headers"
+keywords = ["opencl", "c"]
 license = "Apache-2.0"
 # LICENSE is Apache-2.0, which every CL/ header also carries; upstream has no
 # NOTICE file.

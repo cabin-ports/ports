@@ -7,6 +7,9 @@ strip-prefix = "nanoprintf-v0.9.0"
 [package]
 name = "cabin-ports/nanoprintf"
 version = "0.9.0"
+description = "Format text with snprintf and vsnprintf on embedded systems."
+repository = "https://github.com/charlesnicholson/nanoprintf"
+keywords = ["formatting", "embedded"]
 license = "Unlicense OR 0BSD"
 include = ["LICENSE", "README.md", "CONFORMANCE.md", "CONTRIBUTORS.md", "nanoprintf.h"]
 # interface-c-standard is upstream's stated dialect (README.md); upstream states no

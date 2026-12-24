@@ -19,6 +19,9 @@ to = "include/libdeflate.h"
 name = "cabin-ports/libdeflate"
 # Upstream 1.26; Cabin versions have three components.
 version = "1.26.0"
+description = "Compress and decompress complete buffers with DEFLATE."
+repository = "https://github.com/ebiggers/libdeflate"
+keywords = ["compression", "deflate"]
 license = "MIT"
 include = ["COPYING", "common_defs.h", "include", "lib", "libdeflate.h"]
 

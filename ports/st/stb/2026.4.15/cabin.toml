@@ -10,6 +10,9 @@ strip-prefix = "stb-31c1ad37456438565541f4919958214b6e762fb4"
 [package]
 name = "cabin-ports/stb"
 version = "2026.4.15"
+description = "Use single-file libraries for tasks such as loading, resizing and writing images."
+repository = "https://github.com/nothings/stb"
+keywords = ["images", "graphics"]
 # The libraries are MIT or public domain (the Unlicense), at the user's
 # choice (LICENSE).  stb_herringbone_wang_tile.h carries its own grant
 # instead (:4-8), named LicenseRef-stbhw; LicenseRef-Paul-Hsieh-OLD-BSD is

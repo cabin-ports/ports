@@ -25,6 +25,9 @@ to = "include/moodycamel/lightweightsemaphore.h"
 [package]
 name = "cabin-ports/concurrentqueue"
 version = "1.0.5"
+description = "Exchange data through a lock-free C++ queue."
+repository = "https://github.com/cameron314/concurrentqueue"
+keywords = ["queues", "concurrency", "c++"]
 license = "(BSD-2-Clause OR BSL-1.0) AND Zlib"
 # LICENSE.md holds the BSD-2-Clause and Boost licenses the queue is
 # offered under; lightweightsemaphore.h carries its zlib notice itself.

@@ -7,6 +7,9 @@ strip-prefix = "beast-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-beast"
 version = "1.92.0"
+description = "Build HTTP and WebSocket applications on Boost.Asio."
+repository = "https://github.com/boostorg/beast"
+keywords = ["http", "websocket", "boost"]
 # Zlib: boost/beast/zlib/, a derivative of zlib.  LicenseRef-Nyffenegger-base64:
 # Rene Nyffenegger's base64 code in core/detail/base64.ipp.
 license = "BSL-1.0 AND Zlib AND LicenseRef-Nyffenegger-base64"

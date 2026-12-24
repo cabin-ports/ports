@@ -7,6 +7,9 @@ strip-prefix = "fifo_map-1.0.1"
 [package]
 name = "cabin-ports/nlohmann-fifo-map"
 version = "1.0.1"
+description = "Store key and value pairs in insertion order in C++."
+repository = "https://github.com/nlohmann/fifo_map"
+keywords = ["containers", "map"]
 license = "MIT"
 include = ["LICENSE.MIT", "src"]
 

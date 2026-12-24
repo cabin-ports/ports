@@ -12,6 +12,9 @@ patches = ["patches/0001-detect-unlocked-writes.patch"]
 [package]
 name = "cabin-ports/spdlog"
 version = "1.17.0"
+description = "Log messages from C++ applications."
+repository = "https://github.com/gabime/spdlog"
+keywords = ["logging", "c++"]
 # MIT, and MIT with the {fmt} exception for the bundled fmt
 # (include/spdlog/fmt/bundled/fmt.license.rst).
 license = "MIT AND MIT WITH fmt-exception"

@@ -7,6 +7,9 @@ strip-prefix = "fastgltf-1.0.2"
 [package]
 name = "cabin-ports/fastgltf"
 version = "1.0.2"
+description = "Work with glTF 2.0 assets in C++20."
+repository = "https://github.com/spnda/fastgltf"
+keywords = ["gltf", "graphics"]
 # include/fastgltf/math.hpp:995-996 credits euclideanspace.com for the
 # quaternion-from-matrix formula; its copyright significance is uncertain.
 license = "MIT AND Apache-2.0 WITH LLVM-exception"

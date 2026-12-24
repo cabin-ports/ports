@@ -7,6 +7,9 @@ strip-prefix = "array-hash-0.7.2"
 [package]
 name = "cabin-ports/tsl-array-hash"
 version = "0.7.2"
+description = "Store strings in cache-conscious C++ hash maps and sets."
+repository = "https://github.com/Tessil/array-hash"
+keywords = ["strings", "hashing", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

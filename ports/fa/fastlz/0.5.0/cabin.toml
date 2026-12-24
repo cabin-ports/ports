@@ -7,6 +7,9 @@ strip-prefix = "FastLZ-0.5.0"
 [package]
 name = "cabin-ports/fastlz"
 version = "0.5.0"
+description = "Compress and decompress data in C using the LZ77 algorithm."
+repository = "https://github.com/ariya/FastLZ"
+keywords = ["compression", "lz77"]
 license = "MIT"
 include = ["LICENSE.MIT", "fastlz.c", "fastlz.h"]
 

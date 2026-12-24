@@ -7,6 +7,9 @@ strip-prefix = "ut-2.3.1"
 [package]
 name = "cabin-ports/bext-ut"
 version = "2.3.1"
+description = "Write C++ unit tests without preprocessor macros."
+repository = "https://github.com/boost-ext/ut"
+keywords = ["testing", "c++"]
 license = "BSL-1.0"
 # ut.hpp:500 and :2616 credit Stack Overflow answers for a one-line concept
 # and the ordinal suffix rule, short idioms; no term is declared for them.

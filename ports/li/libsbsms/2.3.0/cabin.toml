@@ -14,6 +14,9 @@ to = "src/config.h"
 [package]
 name = "cabin-ports/libsbsms"
 version = "2.3.0"
+description = "Change the duration and pitch of audio."
+repository = "https://github.com/claytonotey/libsbsms"
+keywords = ["audio", "pitch"]
 # GPL-2.0-or-later (LICENSE.txt, src/real.h:1-18, Erik de Castro Lopo's lrint
 # header, under the same terms).  A program linking it is a GPL-2.0-or-later
 # combined work.

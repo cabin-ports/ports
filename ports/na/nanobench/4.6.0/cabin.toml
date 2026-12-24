@@ -7,6 +7,9 @@ strip-prefix = "nanobench-4.6.0"
 [package]
 name = "cabin-ports/nanobench"
 version = "4.6.0"
+description = "Measure the runtime of small C++ operations across platforms."
+repository = "https://github.com/martinus/nanobench"
+keywords = ["benchmarking", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src/include/nanobench.h", "src/test/app/nanobench.cpp"]
 

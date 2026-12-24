@@ -46,6 +46,9 @@ patches = ["patches/0001-set-the-image-descriptors-buffer.patch"]
 [package]
 name = "cabin-ports/boost-compute"
 version = "1.92.0"
+description = "Run parallel computations on GPUs from C++."
+repository = "https://github.com/boostorg/compute"
+keywords = ["gpu", "parallel", "boost"]
 # include/boost/compute/random/threefry_engine.hpp:147-175 carries
 # Random123's Threefry code under D. E. Shaw Research's BSD-3-Clause terms.
 license = "BSL-1.0 AND BSD-3-Clause"

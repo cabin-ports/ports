@@ -27,6 +27,9 @@ patches = ["patches/0001-include-cstdint.patch"]
 [package]
 name = "cabin-ports/eternal"
 version = "1.0.1"
+description = "Define maps and hash maps at compile time in C++."
+repository = "https://github.com/mapbox/eternal"
+keywords = ["constexpr", "containers"]
 license = "ISC"
 include = ["LICENSE.md", "README.md", "include", "patches"]
 

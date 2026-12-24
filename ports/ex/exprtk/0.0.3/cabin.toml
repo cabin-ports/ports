@@ -7,6 +7,9 @@ strip-prefix = "exprtk-0.0.3"
 [package]
 name = "cabin-ports/exprtk"
 version = "0.0.3"
+description = "Parse and evaluate mathematical expressions in C++."
+repository = "https://github.com/ArashPartow/exprtk"
+keywords = ["math", "expressions"]
 license = "MIT"
 include = ["license.txt", "exprtk.hpp"]
 

@@ -8,6 +8,9 @@ strip-prefix = "linalg-2.2"
 [package]
 name = "cabin-ports/linalg"
 version = "2.2.0"
+description = "Perform vector calculations with a single C++ header."
+repository = "https://github.com/sgorsten/linalg"
+keywords = ["vectors", "math"]
 license = "Unlicense"
 include = ["UNLICENSE", "linalg.h"]
 

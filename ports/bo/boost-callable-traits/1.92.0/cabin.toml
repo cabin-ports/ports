@@ -7,6 +7,9 @@ strip-prefix = "callable_traits-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-callable-traits"
 version = "1.92.0"
+description = "Inspect and transform callable types at compile time in C++."
+repository = "https://github.com/boostorg/callable_traits"
+keywords = ["types", "templates"]
 license = "BSL-1.0"
 
 [target.boost_callable_traits]

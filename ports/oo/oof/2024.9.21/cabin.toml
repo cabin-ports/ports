@@ -8,6 +8,9 @@ strip-prefix = "oof-9af9c9d3ded1c4c3e83d65e96101b3c7bdec38f1"
 name = "cabin-ports/oof"
 # Upstream declares no version, so use the pinned commit's UTC date.
 version = "2024.9.21"
+description = "Style C++ console output using terminal controls for color and formatting."
+repository = "https://github.com/s9w/oof"
+keywords = ["terminal", "color"]
 license = "MIT"
 include = ["LICENSE", "oof.h"]
 

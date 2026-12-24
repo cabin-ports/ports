@@ -7,6 +7,9 @@ strip-prefix = "static_string-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-static-string"
 version = "1.92.0"
+description = "Store strings of variable length within a fixed capacity."
+repository = "https://github.com/boostorg/static_string"
+keywords = ["strings", "boost"]
 license = "BSL-1.0"
 # `include` leaves out test/, which nothing here builds: test/static_string.cpp
 # reproduces libc++'s std::string test tables, and which of libc++'s licences

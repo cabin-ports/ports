@@ -31,6 +31,9 @@ patches = ["patches/0001-include-utility.patch"]
 [package]
 name = "cabin-ports/enhex-generic_serialization"
 version = "1.0.0"
+description = "Serialize values in binary form using a generic C++ interface."
+repository = "https://github.com/Enhex/generic_serialization"
+keywords = ["serialization", "binary"]
 license = "MIT"
 include = ["LICENSE.txt", "README.md", "include", "patches"]
 

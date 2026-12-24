@@ -7,6 +7,9 @@ strip-prefix = "heatshrink-0.4.1"
 [package]
 name = "cabin-ports/heatshrink"
 version = "0.4.1"
+description = "Compress and decompress data on embedded and real-time systems."
+repository = "https://github.com/atomicobject/heatshrink"
+keywords = ["compression", "embedded"]
 # LICENSE; the sources carry no notices of their own.
 license = "ISC"
 include = [

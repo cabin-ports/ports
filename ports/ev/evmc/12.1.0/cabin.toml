@@ -7,6 +7,9 @@ strip-prefix = "evmc-12.1.0"
 [package]
 name = "cabin-ports/evmc"
 version = "12.1.0"
+description = "Connect Ethereum clients to virtual machines through a common binary interface."
+repository = "https://github.com/ipsilon/evmc"
+keywords = ["ethereum", "vm", "abi"]
 # include/evmc/filter_iterator.hpp:13 credits LLVM's libc for isspace; its copyright significance is uncertain.
 license = "Apache-2.0"
 include = ["AUTHORS.md", "LICENSE", "include", "lib"]

@@ -10,6 +10,9 @@ strip-prefix = "entt-4.0.0"
 [package]
 name = "cabin-ports/entt"
 version = "4.0.0"
+description = "Build C++ games with an entity component system."
+repository = "https://github.com/skypjack/entt"
+keywords = ["ecs", "games"]
 license = "MIT"
 include = ["LICENSE", "src"]
 

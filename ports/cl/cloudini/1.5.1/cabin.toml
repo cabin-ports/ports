@@ -7,6 +7,9 @@ strip-prefix = "cloudini-1.5.1"
 [package]
 name = "cabin-ports/cloudini"
 version = "1.5.1"
+description = "Compress point clouds for storage and transmission."
+repository = "https://github.com/facontidavide/cloudini"
+keywords = ["compression", "point-cloud"]
 # MIT for the vendored contrib/ankerl (unordered_dense); BSD-3-Clause for the
 # CompressedPointCloud2 definition in ros_message_definitions.hpp, as its
 # SPDX tag states.

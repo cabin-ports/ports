@@ -7,6 +7,9 @@ strip-prefix = "property_tree-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-property-tree"
 version = "1.92.0"
+description = "Store hierarchical configuration data in a property tree."
+repository = "https://github.com/boostorg/property_tree"
+keywords = ["configuration", "boost"]
 license = "BSL-1.0"
 # `include` leaves out test/, which nothing here builds:
 # test/xml_parser_test_data.hpp embeds the W3C XLink working draft and

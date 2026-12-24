@@ -30,6 +30,9 @@ patches = ["patches/0001-use-thread-local-on-clang.patch"]
 [package]
 name = "cabin-ports/sole"
 version = "1.0.4"
+description = "Generate UUIDs from C++11 applications."
+repository = "https://github.com/r-lyeh-archived/sole"
+keywords = ["uuid", "c++"]
 # sole.hpp:6 credits Poco, Philip O'Toole and Dmitri Bouianov.  The Windows
 # adapter lookup (sole.hpp:492-537) matches Poco's Environment_WIN32.cpp
 # (BSL-1.0), and get_time() and uuid1() (sole.hpp:469-487, 682-715) match

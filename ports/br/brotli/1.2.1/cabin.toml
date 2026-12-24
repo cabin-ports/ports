@@ -7,6 +7,9 @@ strip-prefix = "brotli-1.2.1"
 [package]
 name = "cabin-ports/brotli"
 version = "1.2.1"
+description = "Compress and decompress data without loss using Brotli."
+repository = "https://github.com/google/brotli"
+keywords = ["compression", "brotli"]
 license = "MIT"
 include = ["LICENSE", "c/common", "c/dec", "c/enc", "c/include"]
 

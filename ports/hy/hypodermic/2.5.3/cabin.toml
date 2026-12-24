@@ -7,6 +7,9 @@ strip-prefix = "Hypodermic-2.5.3"
 [package]
 name = "cabin-ports/hypodermic"
 version = "2.5.3"
+description = "Inject dependencies into C++ objects using a header-only container."
+repository = "https://github.com/ybainier/Hypodermic"
+keywords = ["dependency-injection"]
 # Hypodermic/IsComplete.h:16 credits a Visual C++ team blog post for the IsComplete trait; its copyright significance is uncertain.
 license = "MIT"
 include = [

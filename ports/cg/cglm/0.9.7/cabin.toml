@@ -7,6 +7,9 @@ strip-prefix = "cglm-0.9.7"
 [package]
 name = "cabin-ports/cglm"
 version = "0.9.7"
+description = "Use OpenGL mathematics routines in C."
+repository = "https://github.com/recp/cglm"
+keywords = ["opengl", "math", "c"]
 license = "MIT"
 include = ["CREDITS", "LICENSE", "include/cglm", "src"]
 

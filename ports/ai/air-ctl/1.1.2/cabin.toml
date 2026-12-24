@@ -7,6 +7,9 @@ strip-prefix = "air-ctl-1.1.2"
 [package]
 name = "cabin-ports/air-ctl"
 version = "1.1.2"
+description = "Use generic templates in C with the CTL library."
+repository = "https://github.com/inie0722/air-ctl"
+keywords = ["c", "templates"]
 # LicenseRef-PLEASE-LICENSE: the "PLEASE LICENSE" grant (Michael Clark, 2022) in
 # include/CTL/compat/atomic.h, kept in the shipped header.
 license = "BSL-1.0 AND MIT AND LicenseRef-PLEASE-LICENSE"

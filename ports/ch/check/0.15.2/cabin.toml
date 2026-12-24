@@ -30,6 +30,9 @@ fill = { PROJECT_NAME = "Check", PROJECT_VERSION = "0.15.2", CMAKE_VERSION = "@C
 [package]
 name = "cabin-ports/check"
 version = "0.15.2"
+description = "Write and run unit tests for C code."
+repository = "https://github.com/libcheck/check"
+keywords = ["testing", "c"]
 # include/check.h:44-50 and lib/libcompat.h:28-34 credit Stack Overflow
 # answer 1936745 for GCC_VERSION_AT_LEAST; its copyright significance is
 # uncertain.

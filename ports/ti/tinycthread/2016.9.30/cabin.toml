@@ -11,6 +11,9 @@ name = "cabin-ports/tinycthread"
 # master (2016-09-30), which declares itself 1.2 (tinycthread.h) while
 # README.txt still lists v1.2 as unreleased.
 version = "2016.9.30"
+description = "Use threads through a portable C interface."
+repository = "https://github.com/tinycthread/tinycthread"
+keywords = ["threads", "c"]
 # source/tinycthread.c:635 credits a Stack Overflow answer for a one-line
 # CloseHandle call; its copyright significance is uncertain.
 license = "Zlib"

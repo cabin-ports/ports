@@ -10,6 +10,9 @@ strip-prefix = "plf_nanotimer-84f93c76df71500689835897e8ad119c1aeb5e68"
 [package]
 name = "cabin-ports/plf-nanotimer"
 version = "1.0.10"
+description = "Measure elapsed time for C++ benchmarks."
+repository = "https://github.com/mattreecebentley/plf_nanotimer"
+keywords = ["benchmarking", "timing"]
 license = "Zlib"
 include = ["LICENSE.md", "plf_nanotimer.h"]
 

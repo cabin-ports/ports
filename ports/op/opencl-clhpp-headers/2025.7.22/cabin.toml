@@ -9,6 +9,9 @@ strip-prefix = "OpenCL-CLHPP-2025.07.22"
 [package]
 name = "cabin-ports/opencl-clhpp-headers"
 version = "2025.7.22"
+description = "Access the OpenCL API using C++ bindings."
+repository = "https://github.com/KhronosGroup/OpenCL-CLHPP"
+keywords = ["opencl", "c++"]
 license = "Apache-2.0"
 include = ["LICENSE.txt", "include"]
 

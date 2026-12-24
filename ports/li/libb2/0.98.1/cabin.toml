@@ -11,6 +11,9 @@ empty-files = ["cabin/config.h"]
 [package]
 name = "cabin-ports/libb2"
 version = "0.98.1"
+description = "Compute BLAKE2 digests in C."
+repository = "https://github.com/BLAKE2/libb2"
+keywords = ["blake2", "hashing"]
 # COPYING is CC0 1.0, and every file under src/ carries the CC0 dedication.
 license = "CC0-1.0"
 include = ["COPYING", "cabin/config.h", "src"]

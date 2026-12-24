@@ -7,6 +7,9 @@ strip-prefix = "AMQP-CPP-4.3.27"
 [package]
 name = "cabin-ports/amqp-cpp"
 version = "4.3.27"
+description = "Exchange messages with RabbitMQ brokers over AMQP from C++."
+repository = "https://github.com/CopernicaMarketingSoftware/AMQP-CPP"
+keywords = ["amqp", "rabbitmq", "c++"]
 # Apache-2.0: LICENSE.  include/amqpcpp/endian.h:9-18 credits code copied from
 # Mathias Panzenböck's portable_endian.h, which he places in the public
 # domain; the same terms as cabin-ports/panzi-portable-endian.

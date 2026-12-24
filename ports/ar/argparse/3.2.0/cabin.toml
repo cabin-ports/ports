@@ -8,6 +8,9 @@ strip-prefix = "argparse-3.2"
 [package]
 name = "cabin-ports/argparse"
 version = "3.2.0"
+description = "Parse positional arguments and options with a C++17 header."
+repository = "https://github.com/p-ranav/argparse"
+keywords = ["cli", "c++"]
 license = "MIT"
 # Not ported: module/argparse.cppm, upstream's C++20 named-module wrapper of
 # the same header, as Cabin builds no modules; the tests, samples and build

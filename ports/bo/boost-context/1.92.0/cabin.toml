@@ -7,6 +7,9 @@ strip-prefix = "context-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-context"
 version = "1.92.0"
+description = "Switch execution contexts in C++."
+repository = "https://github.com/boostorg/context"
+keywords = ["context", "boost"]
 license = "BSL-1.0"
 # `include` lists the tree without cmake/, the ASM_ARMASM language modules
 # for upstream's CMake build, which Cabin does not use:

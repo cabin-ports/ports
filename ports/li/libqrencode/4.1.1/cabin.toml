@@ -13,6 +13,9 @@ to = "include/qrencode.h"
 [package]
 name = "cabin-ports/libqrencode"
 version = "4.1.1"
+description = "Encode data as QR codes."
+repository = "https://github.com/fukuchi/libqrencode"
+keywords = ["qr-code", "encoding"]
 license = "LGPL-2.1-or-later"
 include = [
   "COPYING",

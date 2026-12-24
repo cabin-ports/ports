@@ -8,6 +8,9 @@ strip-prefix = "unordered_dense-5.3.3"
 [package]
 name = "cabin-ports/unordered_dense"
 version = "5.3.3"
+description = "Store keys and values in dense hash maps and sets for C++17."
+repository = "https://github.com/martinus/unordered_dense"
+keywords = ["hashing", "containers", "c++"]
 # include/ankerl/unordered_dense.h:82 credits Boost for the
 # ANKERL_UNORDERED_DENSE_PREFETCH macro; its copyright significance is
 # uncertain.

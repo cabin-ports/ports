@@ -16,6 +16,9 @@ fill = { EZC3D_SHARED = false, USE_MATRIX_FAST_ACCESSOR = true, EZC3D_VERSION_MA
 name = "cabin-ports/ezc3d"
 # Release_1.7.2 is the tag's spelling of 1.7.2.
 version = "1.7.2"
+description = "Read, edit and write C3D files in C++."
+repository = "https://github.com/pyomeca/ezc3d"
+keywords = ["c3d", "motion-capture"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 # Upstream states C++11 (CMakeLists.txt:66); C++14 is the oldest standard

@@ -36,6 +36,9 @@ name = "cabin-ports/tweeny"
 # vcpkg and ConanCenter still pin the 3.x API; 4.x changes it, and 3.x code must
 # migrate (src/doc/v3_to_v4.dox).
 version = "4.2.0"
+description = "Interpolate between values to animate objects in C++."
+repository = "https://github.com/mobius3/tweeny"
+keywords = ["animation", "interpolation", "c++"]
 license = "MIT"
 include = ["LICENSE", "README.md", "CHANGELOG.md", "include", "patches"]
 

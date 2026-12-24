@@ -9,6 +9,9 @@ strip-prefix = "Converters-cpp_0.2.0"
 [package]
 name = "cabin-ports/platform-converters"
 version = "0.2.0"
+description = "Convert values between source and target types through C++ templates."
+repository = "https://github.com/linksplatform/Converters"
+keywords = ["conversion"]
 # The nuspec says MIT; LICENSE, the only licence text, decides.
 license = "Unlicense"
 include = [

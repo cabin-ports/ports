@@ -8,6 +8,9 @@ strip-prefix = "BackportCpp-1.2.0"
 [package]
 name = "cabin-ports/backport-cpp"
 version = "1.2.0"
+description = "Use backports of newer C++ utilities in C++11 projects."
+repository = "https://github.com/bitwizeshift/BackportCpp"
+keywords = ["c++", "backport"]
 # BSL-1.0 covers uncaught_exceptions in bpstd/exception.hpp, from Boost.Core.
 license = "MIT AND BSL-1.0"
 include = ["LICENSE", "README.md", "include"]

@@ -12,6 +12,9 @@ patches = ["patches/0001-add-the-export-header.patch"]
 [package]
 name = "cabin-ports/font-chef"
 version = "1.1.0"
+description = "Create atlases of rasterized characters in C99 and C++."
+repository = "https://github.com/mobius3/font-chef"
+keywords = ["fonts", "graphics"]
 # LICENSE.md is the MIT text.  Unicode-DFS-2016: src/font-chef/unicode-block.c,
 # taken from Blocks.txt (include/font-chef/unicode-block.h:18-19; Unicode 12.0,
 # 2019: its newest blocks are Elymaic and Symbols and Pictographs Extended-A,

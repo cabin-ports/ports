@@ -34,6 +34,9 @@ patches = ["patches/0001-include-utility-for-std-exchange.patch"]
 name = "cabin-ports/luau"
 # Upstream's tag 0.750, with .0 appended.
 version = "0.750.0"
+description = "Embed a gradually typed scripting language derived from Lua."
+repository = "https://github.com/luau-lang/luau"
+keywords = ["luau", "scripting"]
 license = "MIT"
 include = [
   "LICENSE.txt",

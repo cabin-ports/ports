@@ -7,6 +7,9 @@ strip-prefix = "cc.ublox.generated-3.0.8"
 [package]
 name = "cabin-ports/comms-ublox"
 version = "3.0.8"
+description = "Work with generated u-blox protocol definitions for COMMS."
+repository = "https://github.com/commschamp/cc.ublox.generated"
+keywords = ["ublox", "protocols"]
 license = "MPL-2.0"
 include = ["LICENSE", "include"]
 

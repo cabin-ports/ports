@@ -7,6 +7,9 @@ strip-prefix = "supertinycron-2.1.0"
 [package]
 name = "cabin-ports/ccronexpr"
 version = "2.1.0"
+description = "Parse cron expressions and compute the next scheduled time in C."
+repository = "https://github.com/exander77/supertinycron"
+keywords = ["cron", "scheduling"]
 # ccronexpr.c:93 credits adobe/chromium for the Android timegm fallback; its
 # copyright significance is uncertain.
 license = "Apache-2.0"

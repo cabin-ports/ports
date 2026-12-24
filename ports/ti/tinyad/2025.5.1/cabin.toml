@@ -9,6 +9,9 @@ name = "cabin-ports/tinyad"
 # Upstream has no tags or releases; the version is YYYY.M.D of the commit date
 # (2025-05-01) of the archived commit.
 version = "2025.5.1"
+description = "Compute second-order derivatives with automatic differentiation in C++."
+repository = "https://github.com/patr-schm/TinyAD"
+keywords = ["differentiation", "math", "c++"]
 # Detail/EigenVectorTypedefs.hh:7 credits Eigen's Matrix.h (MPL-2.0) for its
 # typedefs, and Operations/SVD.hh:33,73 credit a lucidar.me page for its 2x2 SVD;
 # their copyright significance is uncertain.

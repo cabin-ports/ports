@@ -7,6 +7,9 @@ strip-prefix = "cpp-httplib-0.67.0"
 [package]
 name = "cabin-ports/cpp-httplib"
 version = "0.67.0"
+description = "Build HTTP clients and servers in C++11 with a single header."
+repository = "https://github.com/yhirose/cpp-httplib"
+keywords = ["http", "c++"]
 # httplib.h:623-640 and :5745 credit Stack Overflow for make_unique and base64_encode; their
 # copyright significance is uncertain.
 license = "MIT"

@@ -20,6 +20,9 @@ fill = { LIBHPDF_HAVE_LIBPNG = true, LIBHPDF_HAVE_ZLIB = true, LIBHPDF_DEBUG = f
 [package]
 name = "cabin-ports/libharu"
 version = "2.4.6"
+description = "Generate PDF documents with a portable library."
+repository = "https://github.com/libharu/libharu"
+keywords = ["pdf", "documents"]
 license = "Zlib AND LicenseRef-libharu-HPND-sell AND libtiff"
 include = ["LICENSE", "include", "src"]
 # Upstream sets no C standard; C11 is the oldest Cabin can lower for

@@ -11,6 +11,9 @@ strip-prefix = "Vulkan-Headers-vulkan-sdk-1.4.363.0"
 [package]
 name = "cabin-ports/vulkan-headers"
 version = "1.4.363"
+description = "Include Vulkan API declarations in graphics applications."
+repository = "https://github.com/KhronosGroup/Vulkan-Headers"
+keywords = ["vulkan", "graphics"]
 license = "Apache-2.0 OR MIT"
 # Every file is Apache-2.0, or Apache-2.0 OR MIT (LICENSE.md, LICENSES/).
 include = ["LICENSE.md", "LICENSES", "include/vk_video", "include/vulkan"]

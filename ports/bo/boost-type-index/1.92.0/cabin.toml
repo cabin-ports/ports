@@ -7,6 +7,9 @@ strip-prefix = "type_index-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-type-index"
 version = "1.92.0"
+description = "Work with copyable type information at compile time or runtime."
+repository = "https://github.com/boostorg/type_index"
+keywords = ["types"]
 license = "BSL-1.0"
 
 [dependencies]

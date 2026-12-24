@@ -8,6 +8,9 @@ strip-prefix = "cqrlib-CQRlib-1.1.4"
 name = "cabin-ports/cqrlib"
 # Tag CQRlib-1.1.4 (README_CQRlib.txt:8).
 version = "1.1.4"
+description = "Perform quaternion arithmetic and compute spatial rotations."
+repository = "https://github.com/yayahjb/cqrlib"
+keywords = ["math", "geometry"]
 license = "LGPL-2.1-or-later"
 include = [
   "cqrlib.c",

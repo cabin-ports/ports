@@ -9,6 +9,9 @@ strip-prefix = "lerc-4.1.1"
 [package]
 name = "cabin-ports/lerc"
 version = "4.1.1"
+description = "Compress raster data with a configurable bound on error."
+repository = "https://github.com/Esri/lerc"
+keywords = ["compression", "raster"]
 license = "Apache-2.0 AND CC-BY-SA-3.0"
 include = [
   "LICENSE",

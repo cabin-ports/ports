@@ -7,6 +7,9 @@ strip-prefix = "rational-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-rational"
 version = "1.92.0"
+description = "Represent and compute with rational numbers in C++."
+repository = "https://github.com/boostorg/rational"
+keywords = ["math", "rational"]
 license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
 
 [dependencies]

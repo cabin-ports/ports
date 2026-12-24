@@ -8,6 +8,9 @@ strip-prefix = "miniply-1a235c70390fadf789695c9ccbf285ae712416b3"
 name = "cabin-ports/miniply"
 # Upstream has no releases or tags; the version is YYYY.M.D of the pinned commit (2022-09-15).
 version = "2022.9.15"
+description = "Parse 3D model data stored in PLY files."
+repository = "https://github.com/vilya/miniply"
+keywords = ["ply", "geometry"]
 license = "MIT"
 include = ["LICENSE.md", "miniply.cpp", "miniply.h"]
 # C++11 is upstream's stated standard (README.md, CMakeLists.txt); cl accepts c++14 and later.

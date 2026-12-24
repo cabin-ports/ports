@@ -48,6 +48,9 @@ patches = ["patches/0001-fix-is-alt-return.patch"]
 [package]
 name = "cabin-ports/wildcards"
 version = "1.4.0"
+description = "Match text against wildcard patterns with C++ templates."
+repository = "https://github.com/zemasoft/wildcards"
+keywords = ["strings", "wildcards", "c++"]
 # The generated headers in single_include inline QuickCppLib's cpp_feature.h
 # (README.md:106-109), whose notice is in include/cpp_feature.hpp:1-23, shipped
 # for that notice.  It offers Apache-2.0 or BSL-1.0; this port takes BSL-1.0,

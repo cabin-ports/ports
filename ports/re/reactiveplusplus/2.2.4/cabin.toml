@@ -7,6 +7,9 @@ strip-prefix = "ReactivePlusPlus-2.2.4"
 [package]
 name = "cabin-ports/reactiveplusplus"
 version = "2.2.4"
+description = "Build reactive programs in C++20."
+repository = "https://github.com/AlexInLog/ReactivePlusPlus"
+keywords = ["reactive", "c++"]
 # Readme.md credits reactivex.io (CC BY 3.0) for some doc comments in
 # src/rpp/rpp, e.g. operators/delay.hpp's; its copyright significance is
 # uncertain.

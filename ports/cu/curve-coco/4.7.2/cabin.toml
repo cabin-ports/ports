@@ -8,6 +8,9 @@ strip-prefix = "coco-4.7.2"
 [package]
 name = "cabin-ports/curve-coco"
 version = "4.7.2"
+description = "Write asynchronous C++20 code using Coco coroutines."
+repository = "https://github.com/Curve/coco"
+keywords = ["coroutines", "async"]
 license = "MIT"
 include = ["LICENSE.md", "README.md", "include", "src"]
 

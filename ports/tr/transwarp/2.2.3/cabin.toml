@@ -7,6 +7,9 @@ strip-prefix = "transwarp-2.2.3"
 [package]
 name = "cabin-ports/transwarp"
 version = "2.2.3"
+description = "Run concurrent tasks in C++ using a header-only library."
+repository = "https://github.com/bloomen/transwarp"
+keywords = ["concurrency", "tasks", "c++"]
 license = "MIT"
 include = ["LICENSE.md", "include"]
 

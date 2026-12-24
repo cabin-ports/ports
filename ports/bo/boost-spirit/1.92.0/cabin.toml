@@ -7,6 +7,9 @@ strip-prefix = "spirit-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-spirit"
 version = "1.92.0"
+description = "Express parsers as grammars directly in C++."
+repository = "https://github.com/boostorg/spirit"
+keywords = ["parsing", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, which nothing here builds:
 # doc/refcard/spirit-reference.tex reuses Stephen Gildea's multicolumn macros

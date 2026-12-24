@@ -19,6 +19,9 @@ to = "include/pystring/pystring_impl.h"
 [package]
 name = "cabin-ports/pystring"
 version = "1.2.0"
+description = "Use Python-style string operations on C++ strings."
+repository = "https://github.com/imageworks/pystring"
+keywords = ["strings", "python"]
 # BSD-3-Clause: LICENSE.  Python-2.0.1: pystring_impl.h's os.path and
 # string helpers, translated from Python 2.6 code older than the PSF, so
 # under Python's whole licence stack.

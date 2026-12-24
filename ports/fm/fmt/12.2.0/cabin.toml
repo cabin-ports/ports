@@ -6,6 +6,10 @@ strip-prefix = "fmt-12.2.0"
 [package]
 name = "cabin-ports/fmt"
 version = "12.2.0"
+description = "Format values and produce text output in C++."
+repository = "https://github.com/fmtlib/fmt"
+documentation = "https://fmt.dev/"
+keywords = ["formatting", "text", "c++"]
 # The sources follow format.h's MIT notice with its optional exception;
 # LICENSE carries the MIT text without it.
 license = "MIT WITH fmt-exception AND MIT"

@@ -9,6 +9,9 @@ strip-prefix = "tomlplusplus-3.4.0"
 [package]
 name = "cabin-ports/tomlplusplus"
 version = "3.4.0"
+description = "Read TOML documents from C++17 applications."
+repository = "https://github.com/marzer/tomlplusplus"
+keywords = ["toml", "c++"]
 license = "MIT"
 # The headers under include/toml++, which both of upstream's builds
 # install, and the MIT license.

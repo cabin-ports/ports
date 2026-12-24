@@ -7,6 +7,9 @@ strip-prefix = "pngwriter-0.7.0"
 [package]
 name = "cabin-ports/pngwriter"
 version = "0.7.0"
+description = "Create PNG images from C++."
+repository = "https://github.com/pngwriter/pngwriter"
+keywords = ["png", "graphics"]
 license = "GPL-2.0-or-later"
 include = ["doc/LICENSE", "src"]
 # README.md warns against reading untrusted PNGs.

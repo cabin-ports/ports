@@ -47,6 +47,9 @@ fill = { HAVE_STDBOOL_H = true, HAVE___BUILTIN_EXPECT = false, HAVE___ATTRIBUTE_
 name = "cabin-ports/cmark-gfm"
 # Upstream's 0.29.0.gfm.14, with the gfm revision as the patch component.
 version = "0.29.14"
+description = "Parse GitHub Flavored Markdown with extensions to cmark."
+repository = "https://github.com/github/cmark-gfm"
+keywords = ["markdown", "gfm", "c"]
 # COPYING: BSD-2-Clause for cmark-gfm, MIT for the houdini, buffer.[ch]/chunk.h
 # and utf8 parts.  Unicode-DFS-2016: src/case_fold_switch.inc, generated from
 # data/CaseFolding.txt (Unicode 9.0.0, 2016), whose header names the Unicode

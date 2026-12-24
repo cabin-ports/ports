@@ -7,6 +7,9 @@ strip-prefix = "au-0.6.1"
 [package]
 name = "cabin-ports/au"
 version = "0.6.1"
+description = "Express and convert physical quantities with C++ units."
+repository = "https://github.com/aurora-opensource/au"
+keywords = ["units", "c++"]
 license = "Apache-2.0"
 # au/stdx/ credits its backports of C++17/20 and Library Fundamentals TS
 # facilities as "adapted from" cppreference; their copyright significance is

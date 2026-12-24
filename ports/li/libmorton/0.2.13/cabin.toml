@@ -8,6 +8,9 @@ strip-prefix = "libmorton-0.2.13"
 [package]
 name = "cabin-ports/libmorton"
 version = "0.2.13"
+description = "Convert between Morton codes and two- or three-dimensional coordinates."
+repository = "https://github.com/Forceflow/libmorton"
+keywords = ["morton", "geometry"]
 license = "MIT"
 include = ["LICENSE", "include"]
 # morton2D.h:117 and :244 credit JarkkoPFC's gist for m2D_e_magicbits_combined

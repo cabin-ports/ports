@@ -6,6 +6,9 @@ strip-prefix = "Catch2-3.15.1"
 [package]
 name = "cabin-ports/catch2"
 version = "3.15.1"
+description = "Define and run C++ unit tests with Catch2."
+repository = "https://github.com/catchorg/Catch2"
+keywords = ["testing", "c++"]
 license = "BSL-1.0"
 # Ships only the amalgamation the target builds: tools/ (GPL-3.0), CMake/
 # (CMake-codecov) and extras/Catch.cmake and CatchAddTests.cmake (Kitware's

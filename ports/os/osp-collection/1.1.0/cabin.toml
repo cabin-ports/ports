@@ -7,6 +7,9 @@ strip-prefix = "collection-1.1.0"
 [package]
 name = "cabin-ports/osp-collection"
 version = "1.1.0"
+description = "Store data in generic C collections."
+repository = "https://github.com/open-source-patterns/collection"
+keywords = ["containers", "c"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "include", "src"]
 # CMakeLists.txt requires C11. The public headers use <stdbool.h> and <stdalign.h>.

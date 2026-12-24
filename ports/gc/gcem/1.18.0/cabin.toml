@@ -10,6 +10,9 @@ strip-prefix = "gcem-1.18.0"
 [package]
 name = "cabin-ports/gcem"
 version = "1.18.0"
+description = "Evaluate mathematical functions in constant expressions with C++ templates."
+repository = "https://github.com/kthohr/gcem"
+keywords = ["math", "constexpr"]
 license = "Apache-2.0"
 include = ["LICENSE", "NOTICE.txt", "contributors.txt", "include"]
 

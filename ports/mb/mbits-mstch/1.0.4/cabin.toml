@@ -7,6 +7,9 @@ strip-prefix = "libmstch-1.0.4"
 [package]
 name = "cabin-ports/mbits-mstch"
 version = "1.0.4"
+description = "Render Mustache templates with mstch in C++17."
+repository = "https://github.com/mbits-libs/libmstch"
+keywords = ["templates", "mustache"]
 # MIT: LICENSE.
 license = "MIT"
 include = ["LICENSE", "include", "src"]

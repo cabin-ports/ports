@@ -8,6 +8,9 @@ strip-prefix = "lexbor-3.0.1"
 name = "cabin-ports/lexbor"
 # Tag v3.0.1 has no release; source/lexbor/core/base.h:29-31 and version say 3.0.1.
 version = "3.0.1"
+description = "Parse HTML and process CSS and URLs with Lexbor."
+repository = "https://github.com/lexbor/lexbor"
+keywords = ["html", "css"]
 # LICENSE is Apache-2.0, with NOTICE.  BSD-2-Clause: the NGINX njs code in
 # source/lexbor/core/{diyfp,dtoa,strtod}.{c,h}, whose headers carry its
 # notice.  BSD-3-Clause: source/lexbor/encoding/{multi,single,range}_res.c,

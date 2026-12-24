@@ -7,6 +7,9 @@ strip-prefix = "jwt-cpp-0.7.3"
 [package]
 name = "cabin-ports/jwt-cpp"
 version = "0.7.3"
+description = "Create and validate JSON Web Tokens in C++."
+repository = "https://github.com/Thalhammer/jwt-cpp"
+keywords = ["jwt", "json"]
 # include/jwt-cpp/jwt.h:2322 and :2345 credit cppreference, and :2431 a Stack
 # Overflow answer, for short standard idioms; their copyright significance is
 # uncertain.

@@ -14,6 +14,9 @@ strip-prefix = "whereami-dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e"
 [package]
 name = "cabin-ports/whereami"
 version = "2024.8.26"
+description = "Locate the running executable or module on disk."
+repository = "https://github.com/gpakosz/whereami"
+keywords = ["filesystem", "paths"]
 license = "MIT OR WTFPL"
 include = ["LICENSE.MIT", "LICENSE.WTFPLv2", "src"]
 # Upstream builds C99 (_gnu-make/Makefile:52), and whereami.h's `//`

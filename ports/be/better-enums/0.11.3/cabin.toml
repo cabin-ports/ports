@@ -7,6 +7,9 @@ strip-prefix = "better-enums-0.11.3"
 [package]
 name = "cabin-ports/better-enums"
 version = "0.11.3"
+description = "Reflect on enum values at compile time in C++."
+repository = "https://github.com/aantron/better-enums"
+keywords = ["enums", "reflection", "c++"]
 license = "BSD-2-Clause"
 include = ["LICENSE.md", "enum.h"]
 

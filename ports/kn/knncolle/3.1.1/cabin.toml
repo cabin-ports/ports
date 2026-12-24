@@ -44,6 +44,9 @@ patches = ["patches/0001-include-algorithm.patch"]
 [package]
 name = "cabin-ports/knncolle"
 version = "3.1.1"
+description = "Choose among nearest-neighbor search algorithms through a C++ interface."
+repository = "https://github.com/knncolle/knncolle"
+keywords = ["search", "nearest-neighbor"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

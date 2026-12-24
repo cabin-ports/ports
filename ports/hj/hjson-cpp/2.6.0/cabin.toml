@@ -8,6 +8,9 @@ strip-prefix = "hjson-cpp-2.6"
 [package]
 name = "cabin-ports/hjson-cpp"
 version = "2.6.0"
+description = "Read Hjson configuration data in C++."
+repository = "https://github.com/hjson/hjson-cpp"
+keywords = ["configuration", "hjson"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

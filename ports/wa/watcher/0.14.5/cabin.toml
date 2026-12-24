@@ -7,6 +7,9 @@ strip-prefix = "watcher-0.14.5"
 [package]
 name = "cabin-ports/watcher"
 version = "0.14.5"
+description = "Watch for filesystem events from C++."
+repository = "https://github.com/e-dant/watcher"
+keywords = ["filesystem", "events", "c++"]
 license = "MIT"
 include = [
   "include",

@@ -7,6 +7,9 @@ strip-prefix = "libmicrodns-0.2.0"
 [package]
 name = "cabin-ports/libmicrodns"
 version = "0.2.0"
+description = "Resolve names with multicast DNS across platforms."
+repository = "https://github.com/videolabs/libmicrodns"
+keywords = ["dns"]
 # compat/compat.c, compat.h, inet.c and poll.c carry the ISC terms.
 license = "LGPL-2.1-or-later AND ISC"
 include = ["AUTHORS", "COPYING", "README.md", "compat", "include", "src"]

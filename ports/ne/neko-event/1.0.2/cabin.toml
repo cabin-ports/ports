@@ -8,6 +8,9 @@ strip-prefix = "NekoEvent-1.0.2"
 [package]
 name = "cabin-ports/neko-event"
 version = "1.0.2"
+description = "Handle synchronous and asynchronous events in C++."
+repository = "https://github.com/hoshimoe/NekoEvent"
+keywords = ["events", "async"]
 license = "MIT OR Apache-2.0"
 # LICENSE carries both texts of the MIT OR Apache-2.0 choice.
 include = [

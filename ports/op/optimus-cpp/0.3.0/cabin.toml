@@ -7,6 +7,9 @@ strip-prefix = "optimus-cpp-0.3.0"
 [package]
 name = "cabin-ports/optimus-cpp"
 version = "0.3.0"
+description = "Map numeric IDs to obfuscated numbers in C++."
+repository = "https://github.com/kafeg/optimus-cpp"
+keywords = ["identifiers"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src"]
 

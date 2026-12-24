@@ -6,6 +6,9 @@ strip-prefix = "zlib-1.3.1"
 [package]
 name = "cabin-ports/zlib"
 version = "1.3.1"
+description = "Compress and decompress data using DEFLATE."
+repository = "https://github.com/madler/zlib"
+keywords = ["compression", "deflate"]
 license = "Zlib"
 # Only the library ships: contrib/ is third-party code (README), some
 # of it with no grant, such as contrib/delphi's Borland units.

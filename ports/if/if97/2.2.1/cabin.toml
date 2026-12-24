@@ -7,6 +7,9 @@ strip-prefix = "IF97-2.2.1"
 [package]
 name = "cabin-ports/if97"
 version = "2.2.1"
+description = "Calculate properties of water with the IF97 formulation."
+repository = "https://github.com/CoolProp/IF97"
+keywords = ["thermodynamics", "water"]
 license = "MIT"
 include = ["LICENSE", "IF97.h"]
 

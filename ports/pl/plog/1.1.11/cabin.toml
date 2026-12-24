@@ -7,6 +7,9 @@ strip-prefix = "plog-1.1.11"
 [package]
 name = "cabin-ports/plog"
 version = "1.1.11"
+description = "Record application logs in C++ with configurable output."
+repository = "https://github.com/SergiusTheBest/plog"
+keywords = ["logging", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

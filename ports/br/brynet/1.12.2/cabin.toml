@@ -7,6 +7,9 @@ strip-prefix = "brynet-1.12.2"
 [package]
 name = "cabin-ports/brynet"
 version = "1.12.2"
+description = "Build TCP network applications with a header-only library."
+repository = "https://github.com/IronsDu/brynet"
+keywords = ["tcp", "networking"]
 # MIT: LICENSE and net/http/http_parser.h (Joyent's http-parser 2.9.2).
 # LicenseRef-PublicDomain: base/crypto/SHA1.hpp, "100% free public domain" by
 # Dominik Reichl.

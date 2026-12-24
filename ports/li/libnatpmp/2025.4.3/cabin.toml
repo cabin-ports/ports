@@ -9,6 +9,9 @@ strip-prefix = "libnatpmp-134fc89e2781e154e40042641f4d8bcbe42579f1"
 [package]
 name = "cabin-ports/libnatpmp"
 version = "2025.4.3"
+description = "Request port mappings on a gateway using NAT-PMP."
+repository = "https://github.com/miniupnp/libnatpmp"
+keywords = ["networking", "nat-pmp"]
 license = "BSD-3-Clause"
 include = [
   "LICENSE",

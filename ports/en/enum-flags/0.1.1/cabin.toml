@@ -8,6 +8,9 @@ strip-prefix = "enum-flags-48d25b470ee6971d0db15f020937abf6017ebf51"
 [package]
 name = "cabin-ports/enum-flags"
 version = "0.1.1"
+description = "Use C++ scoped enumerations as bit flags."
+repository = "https://github.com/grisumbras/enum-flags"
+keywords = ["enums", "flags"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

@@ -9,6 +9,9 @@ strip-prefix = "gemmlowp-16e8662c34917be0065110bfcd9cc27d30f52fdf"
 [package]
 name = "cabin-ports/gemmlowp"
 version = "2023.11.3"
+description = "Multiply matrices using low-precision arithmetic."
+repository = "https://github.com/google/gemmlowp"
+keywords = ["matrix", "linear-algebra"]
 license = "Apache-2.0"
 include = [
   "AUTHORS",

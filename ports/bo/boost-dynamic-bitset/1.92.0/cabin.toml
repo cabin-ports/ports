@@ -7,6 +7,9 @@ strip-prefix = "dynamic_bitset-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-dynamic-bitset"
 version = "1.92.0"
+description = "Store and manipulate a set of bits whose size can change at runtime."
+repository = "https://github.com/boostorg/dynamic_bitset"
+keywords = ["bitset", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

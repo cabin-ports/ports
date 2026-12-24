@@ -32,6 +32,9 @@ patches = ["patches/0001-include-cstdint-and-limits.patch"]
 [package]
 name = "cabin-ports/trianglemeshdistance"
 version = "1.1.0"
+description = "Compute signed distances to a triangle mesh in C++11."
+repository = "https://github.com/InteractiveComputerGraphics/TriangleMeshDistance"
+keywords = ["geometry", "mesh", "c++"]
 license = "MIT"
 include = ["LICENSE", "TriangleMeshDistance", "patches"]
 

@@ -9,6 +9,9 @@ strip-prefix = "proxy-4.1.0"
 [package]
 name = "cabin-ports/proxy"
 version = "4.1.0"
+description = "Define polymorphic interfaces with the C++ Proxy library."
+repository = "https://github.com/ngcpp/proxy"
+keywords = ["polymorphism", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

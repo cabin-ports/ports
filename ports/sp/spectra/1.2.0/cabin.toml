@@ -7,6 +7,9 @@ strip-prefix = "spectra-1.2.0"
 [package]
 name = "cabin-ports/spectra"
 version = "1.2.0"
+description = "Solve large eigenvalue problems with C++ and Eigen."
+repository = "https://github.com/yixuan/spectra"
+keywords = ["eigen", "linear-algebra", "c++"]
 # include/Spectra/contrib/LOBPCGSolver.h is MIT (its own header); every
 # other header is MPL-2.0.  AUTHORS.md carries the attributions.
 license = "MPL-2.0 AND MIT"

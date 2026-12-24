@@ -35,6 +35,9 @@ patches = ["patches/0001-include-limits.patch"]
 [package]
 name = "cabin-ports/vladimirshaleev-ipaddress"
 version = "1.2.1"
+description = "Manipulate IPv4 and IPv6 addresses and networks in C++."
+repository = "https://github.com/VladimirShaleev/ipaddress"
+keywords = ["networking", "ipv4", "ipv6", "c++"]
 # BSD-2-Clause: uint128.hpp's double conversions derive from floatconv.
 license = "MIT AND BSD-2-Clause"
 # Not ported: the optional C++20 module unit, src/ipaddress.ixx.

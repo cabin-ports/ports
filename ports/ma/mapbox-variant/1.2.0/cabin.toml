@@ -9,6 +9,9 @@ strip-prefix = "variant-1.2.0"
 [package]
 name = "cabin-ports/mapbox-variant"
 version = "1.2.0"
+description = "Store a value of one of several alternative types in C++11 or C++14."
+repository = "https://github.com/mapbox/variant"
+keywords = ["variant", "c++"]
 license = "BSD-3-Clause AND BSL-1.0"
 # LICENSE (BSD-3-Clause) covers the library; recursive_wrapper.hpp,
 # derived from Boost's, also carries the Boost Software License in

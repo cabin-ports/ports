@@ -7,6 +7,9 @@ strip-prefix = "genann-1.1.1"
 [package]
 name = "cabin-ports/genann"
 version = "1.1.1"
+description = "Train and evaluate feedforward neural networks."
+repository = "https://github.com/codeplea/genann"
+keywords = ["neural-networks"]
 license = "Zlib"
 # genann.h is the only header, so the package root is the include directory.
 include = ["LICENSE", "genann.c", "genann.h"]

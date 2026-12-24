@@ -41,6 +41,9 @@ to = "src/static-cxx.cpp"
 [package]
 name = "cabin-ports/mimalloc"
 version = "3.5.3"
+description = "Allocate and free memory with the mimalloc general-purpose allocator."
+repository = "https://github.com/microsoft/mimalloc"
+keywords = ["memory", "allocator"]
 license = "MIT"
 # bin/ holds prebuilt Windows redirection DLLs and minject, which only the
 # shared library uses.

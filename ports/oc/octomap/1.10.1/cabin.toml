@@ -11,6 +11,9 @@ strip-prefix = "octomap-1.10.1"
 [package]
 name = "cabin-ports/octomap"
 version = "1.10.1"
+description = "Represent three-dimensional space with probabilistic octree maps."
+repository = "https://github.com/OctoMap/octomap"
+keywords = ["mapping", "octree"]
 license = "BSD-3-Clause"
 include = [
   "octomap/LICENSE.txt",

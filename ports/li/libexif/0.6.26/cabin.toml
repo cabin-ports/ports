@@ -13,6 +13,9 @@ empty-files = ["cabin/config.h"]
 [package]
 name = "cabin-ports/libexif"
 version = "0.6.26"
+description = "Read, edit and save EXIF image metadata."
+repository = "https://github.com/libexif/libexif"
+keywords = ["exif", "images"]
 # COPYING is the LGPL 2.1.  Most source headers grant the LGPL version 2 or
 # later; exif-ifd.c, exif-ifd.h and exif-mnote-data.c grant 2.1 or later.
 # libexif/Makefile.in, which automake generated, carries the FSF's

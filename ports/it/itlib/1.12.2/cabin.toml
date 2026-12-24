@@ -7,6 +7,9 @@ strip-prefix = "itlib-1.12.2"
 [package]
 name = "cabin-ports/itlib"
 version = "1.12.2"
+description = "Extend the C++ standard library with single-header utilities."
+repository = "https://github.com/iboB/itlib"
+keywords = ["utilities", "c++"]
 license = "MIT"
 include = ["LICENSE.txt", "include/itlib"]
 

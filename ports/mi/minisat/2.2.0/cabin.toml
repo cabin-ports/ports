@@ -37,6 +37,9 @@ patches = [
 [package]
 name = "cabin-ports/minisat"
 version = "2.2.0"
+description = "Solve Boolean satisfiability problems in conjunctive normal form."
+repository = "https://github.com/niklasso/minisat"
+keywords = ["sat", "logic"]
 license = "MIT"
 include = [
   "LICENSE",

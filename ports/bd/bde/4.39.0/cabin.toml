@@ -35,6 +35,9 @@ name = "cabin-ports/bde"
 # Upstream tags 4.39.0.0; the version drops the tag's fourth component,
 # which is 0.
 version = "4.39.0"
+description = "Build C++ applications with Bloomberg's BDE libraries."
+repository = "https://github.com/bloomberg/bde"
+keywords = ["c++", "utilities"]
 # Apache-2.0: LICENSE, for BDE, its Abseil-derived bdlc_flathashtable, and
 #   Ryu, which offers Apache-2.0 OR BSL-1.0.
 # Apache-2.0 WITH LLVM-exception: the Microsoft STL code in bslalg, bslfmt

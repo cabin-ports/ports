@@ -7,6 +7,9 @@ strip-prefix = "BoostUnitDefinitions-0.2.2"
 [package]
 name = "cabin-ports/cd3-boost-unit-definitions"
 version = "0.2.2"
+description = "Add unit definitions to calculations using Boost.Units."
+repository = "https://github.com/CD3/BoostUnitDefinitions"
+keywords = ["boost", "units"]
 license = "MIT"
 include = ["LICENSE.md", "src"]
 

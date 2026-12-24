@@ -12,6 +12,9 @@ strip-prefix = "libfort-0.5.2"
 name = "cabin-ports/libfort"
 # The v0.5.2 tag's fort.h still says LIBFORT_VERSION_STR "0.5.1".
 version = "0.5.2"
+description = "Format data as text tables for terminal output."
+repository = "https://github.com/seleznevae/libfort"
+keywords = ["tables", "formatting"]
 license = "MIT AND Unlicense AND HPND-Markus-Kuhn"
 include = ["LICENSE", "lib/fort.c", "lib/fort.h", "lib/fort.hpp"]
 

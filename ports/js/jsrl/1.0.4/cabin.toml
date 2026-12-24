@@ -36,6 +36,9 @@ to = "include/jsrl/jsrlpp.hpp"
 [package]
 name = "cabin-ports/jsrl"
 version = "1.0.4"
+description = "Read and serialize JSON using a UTF-8-oriented C++ library."
+repository = "https://github.com/adobe/jsrl"
+keywords = ["json", "serialization"]
 license = "Apache-2.0"
 include = ["COPYRIGHT", "LICENSE", "include", "patches", "src"]
 

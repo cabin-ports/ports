@@ -7,6 +7,9 @@ strip-prefix = "frugally-deep-0.21.1"
 [package]
 name = "cabin-ports/frugally-deep"
 version = "0.21.1"
+description = "Run Keras models in C++."
+repository = "https://github.com/Dobiasd/frugally-deep"
+keywords = ["keras", "inference"]
 # LICENSE is the MIT License.  include/fdeep/base64.hpp:65-108 (the decode
 # table, the alphabet and Base64_decode, which every build compiles) is
 # copied from the answer to "Base64 decode snippet in C++",

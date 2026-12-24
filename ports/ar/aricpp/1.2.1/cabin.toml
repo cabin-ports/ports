@@ -7,6 +7,9 @@ strip-prefix = "aricpp-1.2.1"
 [package]
 name = "cabin-ports/aricpp"
 version = "1.2.1"
+description = "Access the Asterisk REST Interface from C++."
+repository = "https://github.com/daniele77/aricpp"
+keywords = ["asterisk"]
 license = "BSL-1.0"
 include = ["LICENSE", "README.md", "include"]
 

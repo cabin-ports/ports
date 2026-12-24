@@ -7,6 +7,9 @@ strip-prefix = "tlsf-deff9ab509341f264addbd3c8ada533678591905"
 [package]
 name = "cabin-ports/tlsf"
 version = "2020.3.29"
+description = "Allocate memory with the two-level segregated fit algorithm."
+repository = "https://github.com/mattconte/tlsf"
+keywords = ["memory", "allocator"]
 license = "BSD-3-Clause"
 include = ["README.md", "tlsf.c", "tlsf.h"]
 # Upstream has no tags or releases.  tlsf.h still says "version 3.1" (dated

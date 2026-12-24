@@ -8,6 +8,9 @@ strip-prefix = "ulid-3a46362db2c0f5fece10e59a52bdefbf7eec0877"
 [package]
 name = "cabin-ports/suyash-ulid"
 version = "2020.12.13"
+description = "Work with ULID identifiers in C++."
+repository = "https://github.com/suyash/ulid"
+keywords = ["ulid", "c++"]
 # src/ulid_uint128.hh:235 and src/ulid_struct.hh:381 credit oklog/ulid (Apache-2.0)
 # for the marshal bit layout; its copyright significance is uncertain.
 license = "MIT"

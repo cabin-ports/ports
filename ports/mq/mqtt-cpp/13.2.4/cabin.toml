@@ -7,6 +7,9 @@ strip-prefix = "mqtt_cpp-13.2.4"
 [package]
 name = "cabin-ports/mqtt-cpp"
 version = "13.2.4"
+description = "Build MQTT clients and servers with C++14 and Boost.Asio."
+repository = "https://github.com/redboltz/mqtt_cpp"
+keywords = ["mqtt", "networking"]
 # include/mqtt/utf8encoded_strings.hpp:48 credits Markus Kuhn's utf8_check.c for
 # the UTF-8 validator; its copyright significance is uncertain.
 license = "BSL-1.0"

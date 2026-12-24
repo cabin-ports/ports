@@ -32,6 +32,9 @@ patches = ["patches/0001-no-vla-array-params-for-msvc.patch"]
 [package]
 name = "cabin-ports/munit"
 version = "0.4.1"
+description = "Write unit tests for C programs with the µnit framework."
+repository = "https://github.com/nemequ/munit"
+keywords = ["testing", "c"]
 license = "MIT AND CC0-1.0"
 include = ["COPYING", "munit.c", "munit.h", "patches"]
 

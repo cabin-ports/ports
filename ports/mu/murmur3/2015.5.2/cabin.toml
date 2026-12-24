@@ -9,6 +9,9 @@ name = "cabin-ports/murmur3"
 # Upstream has no tags or releases; 2015.5.2 is the date of this commit
 # (YYYY.M.D), "Merge pull request #4 from macklin/master".
 version = "2015.5.2"
+description = "Compute MurmurHash3 values in C."
+repository = "https://github.com/PeterScott/murmur3"
+keywords = ["hashing", "c"]
 # README.md: "All this code is in the public domain"; murmur3.c and murmur3.h
 # say so in their headers.
 license = "LicenseRef-PublicDomain"

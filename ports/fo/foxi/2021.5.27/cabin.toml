@@ -10,6 +10,9 @@ name = "cabin-ports/foxi"
 # (2021-05-27).  VERSION_NUMBER's 1.4.1 is ONNX's version, which
 # CMakeLists.txt:28-29 reads into ONNX_VERSION.
 version = "2021.5.27"
+description = "Load ONNXIFI libraries through the C interface provided by Foxi."
+repository = "https://github.com/houseroad/foxi"
+keywords = ["onnxifi"]
 license = "MIT"
 include = [
   "LICENSE",

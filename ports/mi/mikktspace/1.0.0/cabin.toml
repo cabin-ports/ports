@@ -9,6 +9,9 @@ strip-prefix = "MikkTSpace-3e895b49d05ea07e4c2133156cfa94369e19e409"
 [package]
 name = "cabin-ports/mikktspace"
 version = "1.0.0"
+description = "Compute tangent space for baking normal maps."
+repository = "https://github.com/mmikk/MikkTSpace"
+keywords = ["graphics", "geometry"]
 license = "Zlib"
 include = ["README.md", "mikktspace.c", "mikktspace.h"]
 

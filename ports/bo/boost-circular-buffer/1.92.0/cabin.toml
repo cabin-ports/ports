@@ -7,6 +7,9 @@ strip-prefix = "circular_buffer-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-circular-buffer"
 version = "1.92.0"
+description = "Store a sequence in a circular buffer with an STL container interface."
+repository = "https://github.com/boostorg/circular_buffer"
+keywords = ["ring-buffer", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

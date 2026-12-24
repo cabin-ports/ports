@@ -9,6 +9,9 @@ strip-prefix = "FXdiv-63058eff77e11aa15bf531df5dd34395ec3017c8"
 [package]
 name = "cabin-ports/fxdiv"
 version = "2020.12.9"
+description = "Use fixed-point multiplication for repeated integer division by the same divisor."
+repository = "https://github.com/Maratyszcza/FXdiv"
+keywords = ["arithmetic"]
 license = "MIT AND LicenseRef-Hackers-Delight"
 # LicenseRef-Hackers-Delight: the Hacker's Delight website's terms for its
 # code, which include/fxdiv.h:281-316 (divlu2) and :139-165 and :230-263 (nlz2)

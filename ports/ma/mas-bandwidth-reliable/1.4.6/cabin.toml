@@ -7,6 +7,9 @@ strip-prefix = "reliable-1.4.6"
 [package]
 name = "cabin-ports/mas-bandwidth-reliable"
 version = "1.4.6"
+description = "Track packet acknowledgments in UDP-based protocols."
+repository = "https://github.com/mas-bandwidth/reliable"
+keywords = ["udp", "networking"]
 license = "BSD-3-Clause"
 include = ["LICENCE", "reliable.c", "reliable.h"]
 # Upstream builds reliable.c as C99 (CMakeLists.txt); C11 is the lowest

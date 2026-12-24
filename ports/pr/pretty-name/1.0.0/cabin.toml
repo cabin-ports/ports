@@ -8,6 +8,9 @@ strip-prefix = "pretty-name-1.0.0"
 [package]
 name = "cabin-ports/pretty-name"
 version = "1.0.0"
+description = "Obtain the name of a C++ type at compile time."
+repository = "https://github.com/Rechip/pretty-name"
+keywords = ["types", "constexpr"]
 # CC-BY-SA-3.0 covers static_string, its operator<< and type_name in
 # pretty_name.hpp, adapted from a Stack Overflow answer.
 license = "MIT AND CC-BY-SA-3.0"

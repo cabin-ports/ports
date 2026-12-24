@@ -26,6 +26,9 @@ name = "cabin-ports/libmodplug"
 # Upstream's only tag, v0.8.9.2, has four components and the default branch
 # carries later loader fixes, so the version is the date of commit 53044711.
 version = "2026.11.28"
+description = "Play tracker music with the ModPlug sound engine."
+repository = "https://github.com/Konstanty/libmodplug"
+keywords = ["audio", "tracker"]
 # Public domain: COPYING and the "This source code is public domain." file
 # headers.  LicenseRef-Divine-Entertainment: the MikMod header of load_abc.cpp,
 # load_mid.cpp and load_pat.cpp ("Use this source code in any fashion you see

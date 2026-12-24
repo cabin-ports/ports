@@ -7,6 +7,9 @@ strip-prefix = "indirect_value-0.0.1"
 [package]
 name = "cabin-ports/indirect_value"
 version = "0.0.1"
+description = "Give an indirectly stored object value semantics in C++."
+repository = "https://github.com/jbcoe/indirect_value"
+keywords = ["pimpl", "types"]
 license = "MIT"
 include = ["LICENSE.txt", "indirect_value.h", "indirect_value.natvis"]
 

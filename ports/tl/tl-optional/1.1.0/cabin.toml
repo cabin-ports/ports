@@ -7,6 +7,9 @@ strip-prefix = "optional-1.1.0"
 [package]
 name = "cabin-ports/tl-optional"
 version = "1.1.0"
+description = "Represent optional values and references with functional operations in C++."
+repository = "https://github.com/TartanLlama/optional"
+keywords = ["optional"]
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in optional.hpp:215-278.
 license = "CC0-1.0 AND CC-BY-SA-3.0"
 include = ["COPYING", "include"]

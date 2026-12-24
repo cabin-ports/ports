@@ -15,6 +15,9 @@ fill = { PROJECT_VERSION_MAJOR = "2", PROJECT_VERSION_MINOR = "10" }
 name = "cabin-ports/cwt-cucumber"
 # Upstream's 2.10 (CMakeLists.txt:2).
 version = "2.10.0"
+description = "Interpret Cucumber tests in C++20."
+repository = "https://github.com/ThoSe1990/cwt-cucumber"
+keywords = ["testing", "cucumber", "c++"]
 license = "MIT"
 include = ["LICENSE", "src"]
 # Upstream requires C++20 (CMakeLists.txt:14, README.md:5).

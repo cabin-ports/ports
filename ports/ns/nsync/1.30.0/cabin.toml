@@ -7,6 +7,9 @@ strip-prefix = "nsync-1.30.0"
 [package]
 name = "cabin-ports/nsync"
 version = "1.30.0"
+description = "Synchronize C threads using locks, condition variables and one-time initialization."
+repository = "https://github.com/google/nsync"
+keywords = ["threading", "c"]
 license = "Apache-2.0"
 include = [
   "LICENSE",

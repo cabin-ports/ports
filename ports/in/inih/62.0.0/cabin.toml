@@ -6,6 +6,9 @@ strip-prefix = "inih-r62"
 [package]
 name = "cabin-ports/inih"
 version = "62.0.0"
+description = "Read configuration from INI files in C."
+repository = "https://github.com/benhoyt/inih"
+keywords = ["ini", "configuration"]
 license = "BSD-3-Clause"
 
 # inih's C core is a single translation unit: ini.c plus the ini.h

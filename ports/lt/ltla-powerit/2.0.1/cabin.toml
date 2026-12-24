@@ -11,6 +11,9 @@ strip-prefix = "powerit-2.0.1"
 [package]
 name = "cabin-ports/ltla-powerit"
 version = "2.0.1"
+description = "Estimate a matrix's leading eigenvector with power iteration in C++."
+repository = "https://github.com/LTLA/powerit"
+keywords = ["matrices", "math"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

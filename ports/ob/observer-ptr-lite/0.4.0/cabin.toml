@@ -7,6 +7,9 @@ strip-prefix = "observer-ptr-lite-0.4.0"
 [package]
 name = "cabin-ports/observer-ptr-lite"
 version = "0.4.0"
+description = "Refer to objects through a non-owning observer pointer in C++98 or later."
+repository = "https://github.com/nonstd-lite/observer-ptr-lite"
+keywords = ["pointers"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

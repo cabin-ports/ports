@@ -18,6 +18,9 @@ to = "include/mxml.h"
 [package]
 name = "cabin-ports/mxml"
 version = "4.0.7"
+description = "Parse XML documents using Mini-XML."
+repository = "https://github.com/michaelrsweet/mxml"
+keywords = ["xml", "parsing"]
 # NOTICE's optional exception, declared as AdditionRef-Mini-XML-GPL-LGPL-exception,
 # lets a licensee who combines the Software with GPLv2 or LGPLv2 software waive
 # the License sections a court finds in conflict.

@@ -22,6 +22,9 @@ patches = ["patches/0001-add-the-generated-headers.patch"]
 [package]
 name = "cabin-ports/rabbitmq-c"
 version = "0.18.1"
+description = "Connect to a RabbitMQ server with an AMQP client in C."
+repository = "https://github.com/alanxz/rabbitmq-c"
+keywords = ["amqp", "messaging"]
 # LICENSE is the MIT License; the files under include/ and librabbitmq/
 # carry "SPDX-License-Identifier: mit".
 license = "MIT"

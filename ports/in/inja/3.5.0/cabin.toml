@@ -12,6 +12,9 @@ strip-prefix = "inja-3.5.0"
 [package]
 name = "cabin-ports/inja"
 version = "3.5.0"
+description = "Render text from Jinja-inspired templates in C++."
+repository = "https://github.com/pantor/inja"
+keywords = ["templates", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

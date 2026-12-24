@@ -33,6 +33,9 @@ patches = ["patches/0001-use-logical-or-operator.patch"]
 [package]
 name = "cabin-ports/mtlt"
 version = "2025.3.13"
+description = "Work with matrices of different element types through header-only C++ templates."
+repository = "https://github.com/tonitaga/MTLT"
+keywords = ["matrices", "math"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

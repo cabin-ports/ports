@@ -9,6 +9,9 @@ strip-prefix = "plf_colony-bf12bb575b4902fc45b7c4b2537c1eec6bdc7975"
 [package]
 name = "cabin-ports/plf-colony"
 version = "7.7.70"
+description = "Insert and remove elements while preserving references to the other elements in a C++ container."
+repository = "https://github.com/mattreecebentley/plf_colony"
+keywords = ["containers", "c++"]
 license = "Zlib"
 # Upstream's bundled plf_tools.h and plf_tools_undef.h are left out: the
 # plf-tools dependency supplies them, and a sibling copy would shadow it.

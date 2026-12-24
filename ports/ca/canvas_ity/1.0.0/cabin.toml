@@ -10,6 +10,9 @@ strip-prefix = "canvas_ity-8be29cb154d06392385687c721f822d8cce0dc05"
 [package]
 name = "cabin-ports/canvas_ity"
 version = "1.0.0"
+description = "Rasterize 2D vector graphics through a C++ canvas interface."
+repository = "https://github.com/a-e-k/canvas_ity"
+keywords = ["graphics", "canvas", "c++"]
 license = "ISC"
 include = ["LICENSE.txt", "src"]
 

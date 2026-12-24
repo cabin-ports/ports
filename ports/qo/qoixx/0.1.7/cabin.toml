@@ -7,6 +7,9 @@ strip-prefix = "qoixx-0.1.7"
 [package]
 name = "cabin-ports/qoixx"
 version = "0.1.7"
+description = "Work with QOI images using a single C++ header."
+repository = "https://github.com/wx257osn2/qoixx"
+keywords = ["qoi", "images"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

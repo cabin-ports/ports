@@ -9,6 +9,9 @@ strip-prefix = "xtl-0.8.2"
 [package]
 name = "cabin-ports/xtl"
 version = "0.8.2"
+description = "Use the containers and algorithms shared by QuantStack packages."
+repository = "https://github.com/xtensor-stack/xtl"
+keywords = ["containers", "algorithms"]
 license = "BSD-3-Clause AND BSL-1.0 AND MIT AND CC-BY-SA-3.0"
 # LICENSE is xtl's BSD-3-Clause license.  BSL-1.0, MIT and CC-BY-SA-3.0: the
 # tcb/span, Loki and Stack Overflow code in include/xtl; MIT also covers

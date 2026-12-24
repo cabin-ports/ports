@@ -7,6 +7,9 @@ strip-prefix = "hopscotch-map-2.4.0"
 [package]
 name = "cabin-ports/tsl-hopscotch-map"
 version = "2.4.0"
+description = "Use hopscotch hashing for C++ maps and sets."
+repository = "https://github.com/Tessil/hopscotch-map"
+keywords = ["hashing", "containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

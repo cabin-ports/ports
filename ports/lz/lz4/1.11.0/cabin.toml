@@ -31,6 +31,9 @@ to = "include/lz4file.h"
 [package]
 name = "cabin-ports/lz4"
 version = "1.11.0"
+description = "Compress and decompress data using the lossless LZ4 format."
+repository = "https://github.com/lz4/lz4"
+keywords = ["compression", "lz4"]
 license = "BSD-2-Clause"
 # lib/ is the BSD-2-Clause library and carries its LICENSE; the rest of
 # the repository (the CLI, tests, examples) is GPL-2.0-or-later unless a

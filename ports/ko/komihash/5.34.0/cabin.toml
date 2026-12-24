@@ -8,6 +8,9 @@ strip-prefix = "komihash-5.34"
 [package]
 name = "cabin-ports/komihash"
 version = "5.34.0"
+description = "Compute 64-bit hash values in C and C++."
+repository = "https://github.com/avaneev/komihash"
+keywords = ["hashing"]
 # komihash.h:657 credits Hacker's Delight for the 64x64 multiply fallback; its copyright significance is uncertain.
 license = "MIT"
 include = ["LICENSE", "komihash.h"]

@@ -7,6 +7,9 @@ strip-prefix = "hnswlib-0.9.0"
 [package]
 name = "cabin-ports/hnswlib"
 version = "0.9.0"
+description = "Search for approximate nearest neighbors with HNSW graphs."
+repository = "https://github.com/nmslib/hnswlib"
+keywords = ["search", "nearest-neighbor"]
 # CC0-1.0: hnswlib.h's AVX and AVX-512 checks adapt Mysticial's FeatureDetector.
 license = "Apache-2.0 AND CC0-1.0"
 include = ["LICENSE", "hnswlib"]

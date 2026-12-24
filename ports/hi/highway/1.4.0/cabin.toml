@@ -23,6 +23,9 @@ patches = [
 [package]
 name = "cabin-ports/highway"
 version = "1.4.0"
+description = "Write portable SIMD code in C++ with vector intrinsics."
+repository = "https://github.com/google/highway"
+keywords = ["simd", "vectorization"]
 license = "Apache-2.0 AND BSD-3-Clause AND CC0-1.0"
 include = [
   "LICENSE",

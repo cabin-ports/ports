@@ -8,6 +8,9 @@ strip-prefix = "cctz-2.5"
 [package]
 name = "cabin-ports/cctz"
 version = "2.5.0"
+description = "Calculate civil dates and times across time zones."
+repository = "https://github.com/google/cctz"
+keywords = ["time", "timezone"]
 # src/tzfile.h is in the public domain (tzcode).
 license = "Apache-2.0"
 include = [

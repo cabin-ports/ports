@@ -17,6 +17,9 @@ to = "include/nlohmann/json-schema.hpp"
 [package]
 name = "cabin-ports/json-schema-validator"
 version = "2.4.1"
+description = "Check JSON documents against JSON Schema in C++."
+repository = "https://github.com/pboettch/json-schema-validator"
+keywords = ["json", "validation"]
 license = "MIT AND Apache-2.0 AND CC-BY-SA-2.5 AND (BSD-3-Clause OR AFL-3.0)"
 # LICENSE is MIT, and src/smtp-address-validator.cpp carries its own MIT
 # notice.  Apache-2.0, BSD-3-Clause OR AFL-3.0, and CC-BY-SA-2.5: the JSON

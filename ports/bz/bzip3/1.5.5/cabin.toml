@@ -7,6 +7,9 @@ strip-prefix = "bzip3-1.5.5"
 [package]
 name = "cabin-ports/bzip3"
 version = "1.5.5"
+description = "Compress data with BZip3 and the Burrows-Wheeler transform."
+repository = "https://github.com/iczelia/bzip3"
+keywords = ["compression", "bzip3"]
 # The files' LGPL-3.0-or-later headers (README.md says "LGPLv3 only")
 # and the Apache-2.0 libsais.h and 3rdparty/libsais-LICENSE.
 license = "LGPL-3.0-or-later AND Apache-2.0"

@@ -8,6 +8,9 @@ strip-prefix = "glob-0.0.1"
 [package]
 name = "cabin-ports/p-ranav-glob"
 version = "0.0.1"
+description = "Expand Unix-style file patterns in C++."
+repository = "https://github.com/p-ranav/glob"
+keywords = ["glob", "filesystem"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include", "source"]
 

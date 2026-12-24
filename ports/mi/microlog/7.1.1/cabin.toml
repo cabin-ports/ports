@@ -7,6 +7,9 @@ strip-prefix = "microlog-7.1.1"
 [package]
 name = "cabin-ports/microlog"
 version = "7.1.1"
+description = "Configure application logging on embedded and desktop systems."
+repository = "https://github.com/an-dr/microlog"
+keywords = ["logging", "embedded"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 

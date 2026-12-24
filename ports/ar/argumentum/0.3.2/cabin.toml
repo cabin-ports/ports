@@ -7,6 +7,9 @@ strip-prefix = "argumentum-0.3.2"
 [package]
 name = "cabin-ports/argumentum"
 version = "0.3.2"
+description = "Define command line interfaces for C++ programs."
+repository = "https://github.com/mmahnic/argumentum"
+keywords = ["cli", "c++"]
 license = "MPL-2.0"
 # include/CMakeLists.txt and prepare-headers.cmake only relocate src/*.h for
 # installation and stay out; src/ ships because include/argumentum/argparse.h

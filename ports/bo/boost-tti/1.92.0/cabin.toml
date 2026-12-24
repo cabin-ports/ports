@@ -7,6 +7,9 @@ strip-prefix = "tti-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-tti"
 version = "1.92.0"
+description = "Inspect type properties with template traits."
+repository = "https://github.com/boostorg/tti"
+keywords = ["types", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

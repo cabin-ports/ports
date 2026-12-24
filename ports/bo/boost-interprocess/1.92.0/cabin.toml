@@ -7,6 +7,9 @@ strip-prefix = "interprocess-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-interprocess"
 version = "1.92.0"
+description = "Share memory, mapped files and synchronization objects across processes."
+repository = "https://github.com/boostorg/interprocess"
+keywords = ["ipc", "boost"]
 # include/boost/interprocess/sync/detail/condition_algorithm_8a.hpp:36-152 is
 # comments only: Terekhov's Algorithm 8a pseudo-code from pthreads-win32.
 # HPND-sell-variant: William E. Kempf's notice on four sync/ headers and five

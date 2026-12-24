@@ -7,6 +7,9 @@ strip-prefix = "cobalt-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-cobalt"
 version = "1.92.0"
+description = "Compose C++ coroutines using Boost.Cobalt types and algorithms."
+repository = "https://github.com/boostorg/cobalt"
+keywords = ["coroutines", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

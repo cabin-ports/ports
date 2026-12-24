@@ -7,6 +7,9 @@ strip-prefix = "flyweight-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-flyweight"
 version = "1.92.0"
+description = "Share repeated values across many objects using the Flyweight pattern."
+repository = "https://github.com/boostorg/flyweight"
+keywords = ["memory", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

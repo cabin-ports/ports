@@ -22,6 +22,9 @@ patches = ["patches/0001-msvc-constant-division-by-zero.patch"]
 [package]
 name = "cabin-ports/consteig"
 version = "1.2.0"
+description = "Calculate eigenvalues at compile time in C++17."
+repository = "https://github.com/MitchellThompkins/consteig"
+keywords = ["linear-algebra", "c++"]
 # The vendored gcem's gcem_limits.hpp and gcem_type_traits.hpp credit libstdc++
 # (GPL-3.0-or-later with the GCC Runtime Library Exception) for short
 # numeric-limits and trait definitions; their copyright significance is uncertain.

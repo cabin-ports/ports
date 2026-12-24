@@ -43,6 +43,9 @@ patches = ["patches/0001-include-algorithm-and-typeinfo.patch"]
 [package]
 name = "cabin-ports/any-lite"
 version = "0.4.0"
+description = "Store one value of varying type in a C++17-style any container."
+repository = "https://github.com/nonstd-lite/any-lite"
+keywords = ["types", "type-erasure"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include", "patches"]
 

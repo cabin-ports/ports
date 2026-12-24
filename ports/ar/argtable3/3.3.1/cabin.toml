@@ -13,6 +13,9 @@ to = "include/argtable3.h"
 [package]
 name = "cabin-ports/argtable3"
 version = "3.3.1"
+description = "Describe and parse GNU-style command line options in C."
+repository = "https://github.com/argtable/argtable3"
+keywords = ["cli", "c"]
 # src/arg_hashtable.c:92 credits Java 1.4's hash table source for the
 # supplemental hash in enhanced_hash; its copyright significance is uncertain.
 license = "BSD-3-Clause AND BSD-2-Clause AND ISC AND TCL AND Zlib"

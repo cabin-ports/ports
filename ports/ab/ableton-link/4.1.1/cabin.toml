@@ -7,6 +7,9 @@ strip-prefix = "link-Link-4.1.1"
 [package]
 name = "cabin-ports/ableton-link"
 version = "4.1.1"
+description = "Synchronize tempo, beat and phase across music applications."
+repository = "https://github.com/Ableton/link"
+keywords = ["music", "tempo", "audio"]
 license = "GPL-2.0-or-later"
 include = [
   "GNU-GPL-v2.0.md",

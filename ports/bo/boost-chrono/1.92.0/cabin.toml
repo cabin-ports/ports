@@ -10,6 +10,9 @@ strip-prefix = "chrono-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-chrono"
 version = "1.92.0"
+description = "Work with clocks and durations in C++."
+repository = "https://github.com/boostorg/chrono"
+keywords = ["time", "boost"]
 license = "BSL-1.0 AND (MIT OR NCSA)"
 # `include` lists the tree without doc/, the documentation nothing here
 # builds: chrono.qbk reproduces many paragraphs of WG21 N2661's rationale

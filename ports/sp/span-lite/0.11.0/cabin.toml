@@ -51,6 +51,9 @@ patches = [
 [package]
 name = "cabin-ports/span-lite"
 version = "0.11.0"
+description = "View contiguous data through a C++20-style span in earlier C++ versions."
+repository = "https://github.com/nonstd-lite/span-lite"
+keywords = ["span", "containers"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include", "patches"]
 

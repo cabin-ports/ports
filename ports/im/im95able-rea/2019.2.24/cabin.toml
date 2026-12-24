@@ -31,6 +31,9 @@ patches = ["patches/0001-include-limits.patch"]
 [package]
 name = "cabin-ports/im95able-rea"
 version = "2019.2.24"
+description = "Work with C++17 data structures designed for constant-time insertion."
+repository = "https://github.com/im95able/Rea"
+keywords = ["containers"]
 # Upstream has no tags or version: the version is the date of the pinned commit
 # (064d9989, committer date 2019-02-24 UTC).
 license = "MIT"

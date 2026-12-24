@@ -16,6 +16,9 @@ fill = { GGML_VERSION = "0.26.0", GGML_BUILD_COMMIT = "unknown" }
 [package]
 name = "cabin-ports/ggml"
 version = "0.26.0"
+description = "Compute with tensors for machine learning."
+repository = "https://github.com/ggml-org/ggml"
+keywords = ["tensors", "ml"]
 # LICENSE is MIT; the MIT code the sources credit to others, the YaRN rope
 # in src/ggml-cpu/ops.cpp and include/ggml-sycl.h, keeps its copyright line.
 # Apache-2.0 is OpenVINO's exp_ps_sve in src/ggml-cpu/vec.h.

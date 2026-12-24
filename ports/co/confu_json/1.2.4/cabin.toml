@@ -9,6 +9,9 @@ strip-prefix = "confu_json-1.2.4"
 [package]
 name = "cabin-ports/confu_json"
 version = "1.2.4"
+description = "Convert between JSON and user-defined C++ types."
+repository = "https://github.com/werto87/confu_json"
+keywords = ["json", "serialization"]
 include = ["LICENSE.md", "README.md", "confu_json"]
 # confu_json/concept.hxx:20 credits Stack Overflow (questions/65752626) for
 # is_shared_ptr; its copyright significance is uncertain.

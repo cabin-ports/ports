@@ -54,6 +54,8 @@ name = "cabin-ports/pcre"
 # Upstream 8.45, the final PCRE1 release; Cabin versions have three
 # components.
 version = "8.45.0"
+description = "Match text with the original PCRE library for Perl-compatible regular expressions."
+keywords = ["regex", "pcre"]
 license = "BSD-3-Clause"
 include = [
   "COPYING",

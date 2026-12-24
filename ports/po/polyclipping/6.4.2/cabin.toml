@@ -15,6 +15,8 @@ to = "include/polyclipping/clipper.hpp"
 [package]
 name = "cabin-ports/polyclipping"
 version = "6.4.2"
+description = "Clip polygons and compute their offsets with Clipper."
+keywords = ["geometry", "polygons"]
 license = "BSL-1.0"
 # License.txt is the Boost Software License 1.0 both sources name.  Their
 # attributions cite papers and a book for the algorithms (clipper.hpp:13-30)

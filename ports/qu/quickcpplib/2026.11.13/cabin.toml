@@ -7,6 +7,9 @@ strip-prefix = "quickcpplib-11190d4ee2d8c1f13fe4a60cfbfb9350e121b4ec"
 [package]
 name = "cabin-ports/quickcpplib"
 version = "2026.11.13"
+description = "Use shared development utilities for modern C++ libraries."
+repository = "https://github.com/ned14/quickcpplib"
+keywords = ["utilities", "c++"]
 # Upstream has no releases or tags; 2026.11.13 is the date of commit
 # 11190d4ee2d8c1f13fe4a60cfbfb9350e121b4ec on master.
 # CC-BY-SA-3.0: Stack Overflow answer 12942652's allocator in

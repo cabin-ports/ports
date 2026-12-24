@@ -11,6 +11,9 @@ strip-prefix = "dispenso-1.6.2"
 [package]
 name = "cabin-ports/dispenso"
 version = "1.6.2"
+description = "Run parallel algorithms and tasks on a C++ thread pool."
+repository = "https://github.com/dispenso-cpp/dispenso"
+keywords = ["parallel", "threads", "c++"]
 license = "MIT"
 include = [
   "LICENSE",

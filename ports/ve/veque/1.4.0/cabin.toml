@@ -7,6 +7,9 @@ strip-prefix = "veque-1.4.0"
 [package]
 name = "cabin-ports/veque"
 version = "1.4.0"
+description = "Store elements in a double-ended vector in C++17."
+repository = "https://github.com/Shmoopty/veque"
+keywords = ["containers", "vector", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "include"]
 

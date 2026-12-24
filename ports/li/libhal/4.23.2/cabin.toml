@@ -29,6 +29,9 @@ patches = ["patches/0001-default-operator-eq-for-msvc.patch"]
 [package]
 name = "cabin-ports/libhal"
 version = "4.23.2"
+description = "Use shared hardware interfaces from the libhal ecosystem."
+repository = "https://github.com/libhal/libhal"
+keywords = ["hardware", "embedded"]
 license = "Apache-2.0 AND BSL-1.0"
 include = ["LICENSE", "MODIFICATIONS", "patches", "v4/include"]
 

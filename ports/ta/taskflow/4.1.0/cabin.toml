@@ -7,6 +7,9 @@ strip-prefix = "taskflow-4.1.0"
 [package]
 name = "cabin-ports/taskflow"
 version = "4.1.0"
+description = "Express parallel programs as a set of tasks."
+repository = "https://github.com/taskflow/taskflow"
+keywords = ["parallelism", "tasks"]
 license = "MIT AND Zlib AND MPL-2.0 AND NCSA AND BSL-1.0"
 # LICENSE is MIT.  Zlib: taskflow/algorithm/sort.hpp:31-525, pdqsort.  MPL-2.0:
 # core/nonblocking_notifier.hpp:84-637 and utility/mpmc.hpp:294-504, from Eigen

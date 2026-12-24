@@ -7,6 +7,9 @@ strip-prefix = "CXXGraph-4.1.0"
 [package]
 name = "cabin-ports/cxxgraph"
 version = "4.1.0"
+description = "Run graph algorithms using a header-only C++ library."
+repository = "https://github.com/ZigRazor/CXXGraph"
+keywords = ["graphs", "c++"]
 license = "MPL-2.0"
 # LICENSE is MPL-2.0 since upstream's relicensing (PR 450), which v4.1.0
 # contains; the "License: AGPL v3.0" lines in its headers are stale, and

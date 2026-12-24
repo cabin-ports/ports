@@ -7,6 +7,9 @@ strip-prefix = "popl-1.3.0"
 [package]
 name = "cabin-ports/popl"
 version = "1.3.0"
+description = "Parse command-line options in C++."
+repository = "https://github.com/badaix/popl"
+keywords = ["cli", "parsing"]
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 

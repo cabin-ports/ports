@@ -9,6 +9,9 @@ strip-prefix = "plf_list-c7966ffcb1febfc96fab587c057e91ea2eb6c038"
 [package]
 name = "cabin-ports/plf-list"
 version = "7.6.52"
+description = "Store items in a list container with an interface like std::list."
+repository = "https://github.com/mattreecebentley/plf_list"
+keywords = ["containers", "list"]
 license = "Zlib"
 # The archive's bundled plf_tools.h and plf_tools_undef.h are left out: plf-tools provides them.
 include = ["LICENSE.md", "plf_list.h"]

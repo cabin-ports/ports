@@ -7,6 +7,9 @@ strip-prefix = "capnproto-1.5.0"
 [package]
 name = "cabin-ports/capnproto"
 version = "1.5.0"
+description = "Exchange structured data with the Cap'n Proto serialization format."
+repository = "https://github.com/capnproto/capnproto"
+keywords = ["serialization", "rpc"]
 # C++17 is the standard c++/src/kj/CMakeLists.txt:79 builds with; C++14 is the
 # one doc/install.md:21 states.
 cxx-standard = "c++17"

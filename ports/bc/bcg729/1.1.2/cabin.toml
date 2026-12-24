@@ -7,6 +7,9 @@ strip-prefix = "bcg729-1.1.2"
 [package]
 name = "cabin-ports/bcg729"
 version = "1.1.2"
+description = "Encode and decode speech with the G.729 Annex A and B codec."
+repository = "https://github.com/BelledonneCommunications/bcg729"
+keywords = ["audio", "speech", "codec"]
 license = "GPL-3.0-or-later"
 include = ["AUTHORS.md", "CHANGELOG.md", "LICENSE.txt", "README.md", "include/bcg729", "src"]
 

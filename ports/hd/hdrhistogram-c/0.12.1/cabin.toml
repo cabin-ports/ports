@@ -7,6 +7,9 @@ strip-prefix = "HdrHistogram_c-0.12.1"
 [package]
 name = "cabin-ports/hdrhistogram-c"
 version = "0.12.1"
+description = "Record histograms over a wide dynamic range in C."
+repository = "https://github.com/HdrHistogram/HdrHistogram_c"
+keywords = ["histogram", "statistics"]
 # LICENSE.txt releases the code to the public domain under CC0 and says that
 # users who prefer the "BSD" license can consume it under the BSD 2-Clause
 # License, which is "*also* provided"; COPYING.txt is the CC0 1.0 legal code.

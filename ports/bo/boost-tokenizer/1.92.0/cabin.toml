@@ -7,6 +7,9 @@ strip-prefix = "tokenizer-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-tokenizer"
 version = "1.92.0"
+description = "Split strings or other character sequences into tokens."
+repository = "https://github.com/boostorg/tokenizer"
+keywords = ["strings", "tokenizer"]
 license = "BSL-1.0"
 
 [dependencies]

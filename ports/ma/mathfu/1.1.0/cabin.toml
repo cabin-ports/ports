@@ -7,6 +7,9 @@ strip-prefix = "mathfu-1.1.0"
 [package]
 name = "cabin-ports/mathfu"
 version = "1.1.0"
+description = "Use C++ mathematics routines for game development."
+repository = "https://github.com/google/mathfu"
+keywords = ["games", "math"]
 license = "Apache-2.0"
 include = ["LICENSE", "include"]
 

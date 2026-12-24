@@ -10,6 +10,9 @@ format = "zip"
 [package]
 name = "cabin-ports/fmi3"
 version = "3.0.2"
+description = "Use FMI 3.0 headers to build functional mock-up units."
+repository = "https://github.com/modelica/fmi-standard"
+keywords = ["simulation", "fmi"]
 license = "BSD-2-Clause"
 include = ["LICENSE.txt", "headers"]
 

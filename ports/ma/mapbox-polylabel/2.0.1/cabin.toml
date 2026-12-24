@@ -7,6 +7,9 @@ strip-prefix = "polylabel-2.0.1"
 [package]
 name = "cabin-ports/mapbox-polylabel"
 version = "2.0.1"
+description = "Find a point inside a polygon as far from the boundary as possible."
+repository = "https://github.com/mapbox/polylabel"
+keywords = ["geometry", "labels"]
 license = "ISC"
 include = ["LICENSE", "include"]
 

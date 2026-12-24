@@ -34,6 +34,9 @@ patches = ["patches/0001-match-only-the-suffix-of-the-error-config.patch"]
 [package]
 name = "cabin-ports/openssl"
 version = "4.1.0"
+description = "Use the OpenSSL toolkit for TLS connections and cryptographic operations."
+repository = "https://github.com/openssl/openssl"
+keywords = ["tls", "cryptography"]
 # crypto/seed/seed.c, crypto/seed/seed_local.h, and
 # include/openssl/seed.h carry KISA's notice (BSD-Source-Code) in their
 # headers.  crypto/poly1305/asm/poly1305-armv9-sve2.pl keeps in its header

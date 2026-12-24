@@ -11,6 +11,9 @@ strip-prefix = "irlba-3.1.0"
 [package]
 name = "cabin-ports/ltla-cppirlba"
 version = "3.1.0"
+description = "Compute a truncated singular value decomposition with IRLBA."
+repository = "https://github.com/libscran/irlba"
+keywords = ["linear-algebra", "svd"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

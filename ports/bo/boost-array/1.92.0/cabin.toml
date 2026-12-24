@@ -7,6 +7,9 @@ strip-prefix = "array-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-array"
 version = "1.92.0"
+description = "Wrap fixed-size arrays in a container with an STL interface."
+repository = "https://github.com/boostorg/array"
+keywords = ["arrays", "containers"]
 license = "BSL-1.0"
 
 [dependencies]

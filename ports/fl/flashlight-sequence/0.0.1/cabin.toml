@@ -11,6 +11,9 @@ strip-prefix = "sequence-0.0.1"
 [package]
 name = "cabin-ports/flashlight-sequence"
 version = "0.0.1"
+description = "Process sequence data with algorithms such as Viterbi decoding."
+repository = "https://github.com/flashlight/sequence"
+keywords = ["sequences", "decoding"]
 license = "MIT AND Apache-2.0"
 include = [
   "LICENSE",

@@ -13,6 +13,9 @@ name = "cabin-ports/ed25519"
 # Upstream has no tags or releases: 2022.10.2 is the date of the pinned
 # commit (master's head, 2022-10-02); src/ is unchanged since 2017-02-10.
 version = "2022.10.2"
+description = "Create and verify Ed25519 signatures."
+repository = "https://github.com/orlp/ed25519"
+keywords = ["signatures", "ed25519"]
 # license.txt is Zlib.  src/sha512.c is a copy of LibTomCrypt's SHA-512
 # whose header grants LibTomCrypt's terms (WTFPL, as cabin-ports/libtomcrypt).
 license = "Zlib AND WTFPL"

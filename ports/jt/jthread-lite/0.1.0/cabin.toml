@@ -7,6 +7,9 @@ strip-prefix = "jthread-lite-0.1.0"
 [package]
 name = "cabin-ports/jthread-lite"
 version = "0.1.0"
+description = "Use a C++20-style joining thread in projects targeting C++11 or later."
+repository = "https://github.com/nonstd-lite/jthread-lite"
+keywords = ["threads"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

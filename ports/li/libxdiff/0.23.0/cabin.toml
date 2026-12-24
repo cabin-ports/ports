@@ -58,6 +58,9 @@ to = "xdiff/xutils.h"
 [package]
 name = "cabin-ports/libxdiff"
 version = "0.23.0"
+description = "Compute differences and apply patches to in-memory files."
+repository = "https://github.com/Drako/libxdiff"
+keywords = ["diff", "patch"]
 # README.md and COPYING state LGPL 2.1, and the source headers add "or any
 # later version".  src/xrabdiff.c, which the library compiles, instead carries
 # a GPL notice, "version 2 ... or (at your option) any later version", while

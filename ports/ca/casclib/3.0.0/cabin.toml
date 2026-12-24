@@ -43,6 +43,9 @@ to = "include/CascPort.h"
 name = "cabin-ports/casclib"
 # Upstream's tag is 3.0 (src/CascLib.h: CASCLIB_VERSION 0x0300).
 version = "3.0.0"
+description = "Read files stored in Blizzard CASC archives."
+repository = "https://github.com/ladislav-zezula/CascLib"
+keywords = ["archives", "casc"]
 # MIT: LICENSE, and the TACTLib (MIT) key providers that src/overwatch/cmf.cpp
 # and cmf-key.cpp credit.  OpenSSL: src/overwatch/aes.cpp, aes.h and
 # aes_local.h.  GPL-2.0-only OR BSD-3-Clause: src/hashes/sha1.cpp and sha1.h

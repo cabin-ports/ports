@@ -7,6 +7,9 @@ strip-prefix = "clickhouse-cpp-2.6.2"
 [package]
 name = "cabin-ports/clickhouse-cpp"
 version = "2.6.2"
+description = "Access ClickHouse databases from C++ applications."
+repository = "https://github.com/ClickHouse/clickhouse-cpp"
+keywords = ["clickhouse", "database", "c++"]
 # MIT: the bundled CityHash 1.0.2 (contrib/cityhash).
 # clickhouse/columns/decimal.cpp:50 and :66 credit the SEI CERT C wiki (INT32-C)
 # for their overflow checks; their copyright significance is uncertain.

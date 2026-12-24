@@ -7,6 +7,9 @@ strip-prefix = "gil-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-gil"
 version = "1.92.0"
+description = "Use generic C++14 image types and algorithms."
+repository = "https://github.com/boostorg/gil"
+keywords = ["images", "boost"]
 license = "BSL-1.0"
 # `include` leaves out doc/, example/ and test/, which nothing here builds.
 # They hold third-party images with no stated terms: a photograph in

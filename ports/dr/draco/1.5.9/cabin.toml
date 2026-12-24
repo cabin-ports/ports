@@ -15,6 +15,9 @@ patches = ["patches/0001-add-the-generated-draco-features-h.patch"]
 [package]
 name = "cabin-ports/draco"
 version = "1.5.9"
+description = "Compress three-dimensional geometry and meshes with Draco."
+repository = "https://github.com/google/draco"
+keywords = ["geometry", "compression"]
 # BSD-3-Clause: core/divide.h, core/divide.cc and compression/entropy/ans.h,
 # which say they are based off libvpx's.
 license = "Apache-2.0 AND BSD-3-Clause"

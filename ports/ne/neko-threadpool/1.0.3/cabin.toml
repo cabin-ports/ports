@@ -7,6 +7,9 @@ strip-prefix = "NekoThreadPool-1.0.3"
 [package]
 name = "cabin-ports/neko-threadpool"
 version = "1.0.3"
+description = "Run prioritized tasks on a pool of C++20 worker threads."
+repository = "https://github.com/hoshimoe/NekoThreadPool"
+keywords = ["threads", "concurrency"]
 license = "MIT OR Apache-2.0"
 include = ["LICENSE", "include"]
 

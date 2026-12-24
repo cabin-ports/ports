@@ -9,6 +9,9 @@ strip-prefix = "mpl-2382fcd894be2faae86425768f0f0fb7f8e1dd25"
 [package]
 name = "cabin-ports/kvasir-mpl"
 version = "2025.11.5"
+description = "Compose algorithms and functions for C++ template metaprogramming."
+repository = "https://github.com/kvasir-io/mpl"
+keywords = ["templates"]
 license = "BSL-1.0"
 include = ["LICENSE.md", "README.md", "src"]
 

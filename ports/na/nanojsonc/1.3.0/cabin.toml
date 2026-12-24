@@ -7,6 +7,9 @@ strip-prefix = "nanojsonc-1.3.0"
 [package]
 name = "cabin-ports/nanojsonc"
 version = "1.3.0"
+description = "Parse JSON in C by handling events as the parser reads the input."
+repository = "https://github.com/open-source-patterns/nanojsonc"
+keywords = ["json", "parser"]
 # LICENSE and the source headers are BSD-3-Clause; the license section of
 # README.md (:155-178), titled "BSD 3-Clause License", carries MIT permission
 # text and a second copyright holder.  Unresolved which governs, so both

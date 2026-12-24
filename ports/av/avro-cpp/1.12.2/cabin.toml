@@ -35,6 +35,8 @@ patches = ["patches/0001-include-fmt-format-for-exception.patch"]
 [package]
 name = "cabin-ports/avro-cpp"
 version = "1.12.2"
+description = "Serialize and read Apache Avro data in C++."
+keywords = ["avro", "serialization", "c++"]
 license = "Apache-2.0"
 include = [
   "LICENSE.txt",

@@ -7,6 +7,9 @@ strip-prefix = "assign-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-assign"
 version = "1.92.0"
+description = "Fill C++ containers with fixed or generated values."
+repository = "https://github.com/boostorg/assign"
+keywords = ["containers"]
 license = "BSL-1.0"
 
 [dependencies]

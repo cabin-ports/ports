@@ -7,6 +7,9 @@ strip-prefix = "scope-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-scope"
 version = "1.92.0"
+description = "Manage resources with C++ scope guards and unique ownership."
+repository = "https://github.com/boostorg/scope"
+keywords = ["resources", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

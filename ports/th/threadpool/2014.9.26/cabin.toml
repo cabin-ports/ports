@@ -9,6 +9,9 @@ strip-prefix = "ThreadPool-9a42ec1329f259a5f4881a291db1dcb8f2ad9040"
 [package]
 name = "cabin-ports/threadpool"
 version = "2014.9.26"
+description = "Run tasks on a pool of C++11 worker threads."
+repository = "https://github.com/progschj/ThreadPool"
+keywords = ["threads", "concurrency"]
 # Licence: Zlib (COPYING).
 license = "Zlib"
 include = ["COPYING", "README.md", "ThreadPool.h"]

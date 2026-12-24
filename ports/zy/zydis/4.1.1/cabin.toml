@@ -7,6 +7,9 @@ strip-prefix = "zydis-4.1.1"
 [package]
 name = "cabin-ports/zydis"
 version = "4.1.1"
+description = "Disassemble and generate x86 and x86-64 machine code."
+repository = "https://github.com/zyantific/zydis"
+keywords = ["x86", "assembly"]
 license = "MIT"
 include = ["LICENSE", "include", "src"]
 # Upstream builds C11 (meson.build:9).

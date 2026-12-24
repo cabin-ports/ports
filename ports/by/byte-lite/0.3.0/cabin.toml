@@ -7,6 +7,9 @@ strip-prefix = "byte-lite-0.3.0"
 [package]
 name = "cabin-ports/byte-lite"
 version = "0.3.0"
+description = "Use a C++17-style byte type in projects targeting earlier C++ standards."
+repository = "https://github.com/nonstd-lite/byte-lite"
+keywords = ["bytes", "portability"]
 license = "BSL-1.0"
 include = ["LICENSE.txt", "include"]
 

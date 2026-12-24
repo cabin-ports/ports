@@ -6,6 +6,9 @@ strip-prefix = "tinyxml2-11.0.0"
 [package]
 name = "cabin-ports/tinyxml2"
 version = "11.0.0"
+description = "Parse XML documents in C++ with TinyXML-2."
+repository = "https://github.com/leethomason/tinyxml2"
+keywords = ["xml", "c++"]
 license = "Zlib"
 # Only the library and its license ship: the generated docs and test
 # resources carry third-party terms (GPL-labelled Doxygen scripts, a

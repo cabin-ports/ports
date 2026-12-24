@@ -43,6 +43,9 @@ patches = ["patches/0001-fix-msvc-cxx14-build.patch"]
 [package]
 name = "cabin-ports/zug"
 version = "0.1.2"
+description = "Compose data transformations with C++ transducers."
+repository = "https://github.com/arximboldi/zug"
+keywords = ["transducers", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "patches", "zug"]
 

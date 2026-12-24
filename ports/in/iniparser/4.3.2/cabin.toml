@@ -14,6 +14,9 @@ fill = { PROJECT_VERSION_MAJOR = "4", PROJECT_VERSION_MINOR = "3", PROJECT_VERSI
 [package]
 name = "cabin-ports/iniparser"
 version = "4.3.2"
+description = "Read INI configuration files from C."
+repository = "https://github.com/ndevilla/iniparser"
+keywords = ["ini", "configuration"]
 license = "MIT"
 include = ["AUTHORS", "LICENSE", "src"]
 

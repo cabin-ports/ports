@@ -8,6 +8,9 @@ strip-prefix = "CPP-SMTPClient-library-1.1.14"
 # vcpkg's and ConanCenter's name for upstream's smtpclient library.
 name = "cabin-ports/cpp-smtpclient-library"
 version = "1.1.14"
+description = "Send email from C++ programs using SMTP."
+repository = "https://github.com/jeremydumais/CPP-SMTPClient-library"
+keywords = ["smtp", "email", "c++"]
 # LICENSE is MIT; src/base64.cpp is under the zlib license (lines 1-27).
 license = "MIT AND Zlib"
 include = ["CHANGELOG.md", "LICENSE", "README.md", "src"]

@@ -44,6 +44,9 @@ to = "include/srt/win/unistd.h"
 [package]
 name = "cabin-ports/srt"
 version = "1.5.7"
+description = "Stream live video and audio over the Secure Reliable Transport protocol."
+repository = "https://github.com/Haivision/srt"
+keywords = ["streaming", "video", "audio"]
 # MPL-2.0: LICENSE and the file headers.  BSD-3-Clause: the UDT notice of
 # the University of Illinois that srtcore/udt.h, core.cpp, cache.h and others
 # keep.  Zlib: srtcore/md5.cpp and md5.h.  Unlicense: srtcore/atomic.h and

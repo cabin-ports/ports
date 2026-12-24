@@ -7,6 +7,9 @@ strip-prefix = "v-hacd-4.1.0"
 [package]
 name = "cabin-ports/v-hacd"
 version = "4.1.0"
+description = "Decompose a 3D surface into approximately convex parts."
+repository = "https://github.com/kmammou/v-hacd"
+keywords = ["geometry", "3d"]
 # include/VHACD.h:1191 credits John Burkardt for ComputeArea
 # (TRIANGLE_AREA_3D); its copyright significance is uncertain.
 license = "BSD-3-Clause"

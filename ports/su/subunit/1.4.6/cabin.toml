@@ -20,6 +20,9 @@ to = "c/include/subunit/SubunitTestProgressListener.h"
 [package]
 name = "cabin-ports/subunit"
 version = "1.4.6"
+description = "Stream test results using the subunit protocol."
+repository = "https://github.com/testing-cabal/subunit"
+keywords = ["testing", "streaming"]
 # COPYING offers the Apache License 2.0 or the 3-clause BSD license at the
 # user's choice for every source file; both texts ship.
 license = "Apache-2.0 OR BSD-3-Clause"

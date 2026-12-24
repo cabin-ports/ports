@@ -7,6 +7,9 @@ strip-prefix = "msdfgen-1.13.1"
 [package]
 name = "cabin-ports/msdfgen"
 version = "1.13.1"
+description = "Generate multichannel signed distance fields for rendering shapes."
+repository = "https://github.com/Chlumsky/msdfgen"
+keywords = ["graphics", "distance-fields"]
 license = "MIT"
 include = ["LICENSE.txt", "core", "ext", "msdfgen-ext.h", "msdfgen.h"]
 # Upstream requires C++11 (cxx_std_11, CMakeLists.txt:118-120); C++14 is the

@@ -7,6 +7,9 @@ strip-prefix = "logic-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-logic"
 version = "1.92.0"
+description = "Represent true, false and indeterminate values with a three-state boolean."
+repository = "https://github.com/boostorg/logic"
+keywords = ["boolean", "logic"]
 license = "BSL-1.0"
 
 [dependencies]

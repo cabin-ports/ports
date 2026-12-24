@@ -7,6 +7,10 @@ strip-prefix = "mp-4.2.1"
 [package]
 name = "cabin-ports/ampl-mp"
 version = "4.2.1"
+description = "Develop solver interfaces for AMPL optimization models."
+repository = "https://github.com/ampl/mp"
+documentation = "https://mp.ampl.com/"
+keywords = ["ampl", "optimization"]
 # include/mp/utils-templates.h:6-8 credits Stack Overflow answer 43526890
 # (CC BY-SA 3.0) for FirstArgument, utils-math.h:8 and utils-string.h:47
 # Stack Overflow questions 13094224 and 874134 for round_to_digits and

@@ -16,6 +16,9 @@ fill = { H3_VERSION_MAJOR = "4", H3_VERSION_MINOR = "6", H3_VERSION_PATCH = "0" 
 [package]
 name = "cabin-ports/h3"
 version = "4.6.0"
+description = "Index geographic locations on a hierarchy of hexagonal grids."
+repository = "https://github.com/uber/h3"
+keywords = ["geospatial", "indexing"]
 # src/h3lib/lib/polygon.c:236 credits jeffreythompson.org for lineCrossesLine
 # and mathExtensions.c:23 credits StackOverflow for _ipow; their copyright
 # significance is uncertain.

@@ -38,6 +38,9 @@ to = "meojson/json.hpp"
 [package]
 name = "cabin-ports/meojson"
 version = "5.1.2"
+description = "Parse and serialize JSON with a header-only C++ library."
+repository = "https://github.com/MistEO/meojson"
+keywords = ["json", "serialization"]
 license = "MIT"
 include = ["LICENSE", "include", "meojson", "patches"]
 

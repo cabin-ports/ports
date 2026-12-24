@@ -7,6 +7,9 @@ strip-prefix = "semimap-de556c74721a5017f5a03faf2fbd1c6e5a768a32"
 [package]
 name = "cabin-ports/semimap"
 version = "2018.10.23"
+description = "Look up values in associative maps using keys known at compile time."
+repository = "https://github.com/hogliux/semimap"
+keywords = ["containers", "maps"]
 license = "MIT"
 include = ["LICENSE.md", "semimap.h"]
 

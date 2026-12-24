@@ -7,6 +7,9 @@ strip-prefix = "type_erasure-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-type-erasure"
 version = "1.92.0"
+description = "Express runtime polymorphism through concepts."
+repository = "https://github.com/boostorg/type_erasure"
+keywords = ["polymorphism", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

@@ -7,6 +7,9 @@ strip-prefix = "parg-1.0.3"
 [package]
 name = "cabin-ports/parg"
 version = "1.0.3"
+description = "Parse command-line options in C with a getopt-style interface."
+repository = "https://github.com/jibsen/parg"
+keywords = ["cli", "arguments"]
 license = "MIT-0"
 include = ["LICENSE", "parg.c", "parg.h"]
 # README.md specifies ANSI C. C11 is the oldest C standard Cabin can

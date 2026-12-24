@@ -20,6 +20,9 @@ to = "include/tre/regex.h"
 [package]
 name = "cabin-ports/tre"
 version = "0.9.0"
+description = "Match text with regular expressions."
+repository = "https://github.com/laurikari/tre"
+keywords = ["regex", "text"]
 license = "BSD-2-Clause"
 include = [
   "AUTHORS",

@@ -13,6 +13,9 @@ to = "include/dmtx.h"
 [package]
 name = "cabin-ports/libdmtx"
 version = "0.7.8"
+description = "Read and write Data Matrix ECC 200 barcodes."
+repository = "https://github.com/dmtx/libdmtx"
+keywords = ["barcodes", "data-matrix"]
 # LicenseRef-Rockliff: dmtxreedsol.c derives from Simon Rockliff's 1991 Reed-Solomon code, whose notice permits free modification and distribution provided his name stays in the heading comments, which dmtxreedsol.c:10-11 keeps.
 license = "BSD-2-Clause AND LicenseRef-Rockliff"
 include = [

@@ -7,6 +7,9 @@ strip-prefix = "hps-1.0.0"
 [package]
 name = "cabin-ports/hps"
 version = "1.0.0"
+description = "Serialize data with a header-only C++11 library."
+repository = "https://github.com/jl2922/hps"
+keywords = ["serialization"]
 license = "Apache-2.0"
 # The headers are listed one by one to leave out src/*_test.cc and src/benchmark.
 include = [

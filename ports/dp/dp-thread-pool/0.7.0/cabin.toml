@@ -22,6 +22,9 @@ PROJECT_VERSION_TWEAK = ""
 [package]
 name = "cabin-ports/dp-thread-pool"
 version = "0.7.0"
+description = "Run tasks in a C++ thread pool."
+repository = "https://github.com/ptsouchlos/thread-pool"
+keywords = ["threads", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

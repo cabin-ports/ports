@@ -9,6 +9,9 @@ name = "cabin-ports/libcorrect"
 # Upstream has no tags or releases; the version is the date (2026-02-04) of
 # its master commit ee82e667.
 version = "2026.2.4"
+description = "Add forward error correction to data sent over lossy channels."
+repository = "https://github.com/quiet/libcorrect"
+keywords = ["error-correction"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "README.md", "include", "src"]
 # Upstream builds -std=c99 (CMakeLists.txt); C11 is the oldest standard

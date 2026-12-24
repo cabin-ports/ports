@@ -39,6 +39,9 @@ IMATH_ENABLE_API_VISIBILITY = true
 [package]
 name = "cabin-ports/imath"
 version = "3.2.3"
+description = "Calculate with two- and three-dimensional vectors and matrices for computer graphics."
+repository = "https://github.com/AcademySoftwareFoundation/Imath"
+keywords = ["math", "graphics"]
 license = "BSD-3-Clause AND Graphics-Gems"
 include = ["LICENSE.md", "src/Imath"]
 

@@ -10,6 +10,9 @@ strip-prefix = "log.c-f9ea34994bd58ed342d2245cd4110bb5c6790153"
 # The "." of upstream's name is outside Cabin's name grammar.
 name = "cabin-ports/log-c"
 version = "0.1.0"
+description = "Log messages from C99 applications."
+repository = "https://github.com/rxi/log.c"
+keywords = ["logging", "c"]
 license = "MIT"
 include = ["LICENSE", "README.md", "src"]
 

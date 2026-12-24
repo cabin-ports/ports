@@ -9,6 +9,9 @@ name = "cabin-ports/memononen-sdf"
 # Upstream has no tags or releases; 2014.10.13 is the date of the pinned
 # commit.
 version = "2014.10.13"
+description = "Compute Euclidean distance fields from antialiased images."
+repository = "https://github.com/memononen/SDF"
+keywords = ["images", "distance-fields"]
 license = "MIT"
 include = ["LICENSE.txt", "src/sdf.h"]
 

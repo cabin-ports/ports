@@ -7,6 +7,9 @@ strip-prefix = "interval-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-interval"
 version = "1.92.0"
+description = "Perform arithmetic on intervals of numbers."
+repository = "https://github.com/boostorg/interval"
+keywords = ["arithmetic", "boost"]
 license = "BSL-1.0"
 
 [dependencies]

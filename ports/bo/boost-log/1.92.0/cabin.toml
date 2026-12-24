@@ -7,6 +7,9 @@ strip-prefix = "log-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-log"
 version = "1.92.0"
+description = "Record application events with Boost.Log."
+repository = "https://github.com/boostorg/log"
+keywords = ["logging", "boost"]
 # src/process_name.cpp:15-17 credits a Stack Overflow question for finding the
 # executable path; its copyright significance is uncertain.
 license = "BSL-1.0"

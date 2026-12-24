@@ -7,6 +7,9 @@ strip-prefix = "svgpp-1.3.1"
 [package]
 name = "cabin-ports/svgpp"
 version = "1.3.1"
+description = "Parse SVG syntax and adapt the results for application use."
+repository = "https://github.com/svgpp/svgpp"
+keywords = ["svg", "graphics"]
 license = "BSL-1.0"
 # `include` leaves out src/ and third_party/ (agg, googletest, rapidxml_ns, stb
 # under their own terms), which nothing here builds.

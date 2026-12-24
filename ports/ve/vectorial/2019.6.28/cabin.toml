@@ -40,6 +40,9 @@ patches = ["patches/0001-define-include-guards.patch"]
 name = "cabin-ports/vectorial"
 # Upstream has no tags; this is the date of commit 3a00e8c0.
 version = "2019.6.28"
+description = "Compute vector and matrix operations with scalar, SSE and NEON support."
+repository = "https://github.com/scoopr/vectorial"
+keywords = ["simd", "math"]
 license = "BSD-2-Clause"
 include = ["LICENSE", "README", "include", "patches"]
 

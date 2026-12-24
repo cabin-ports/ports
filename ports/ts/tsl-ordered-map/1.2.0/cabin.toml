@@ -7,6 +7,9 @@ strip-prefix = "ordered-map-1.2.0"
 [package]
 name = "cabin-ports/tsl-ordered-map"
 version = "1.2.0"
+description = "Preserve insertion order in C++ hash maps and sets."
+repository = "https://github.com/Tessil/ordered-map"
+keywords = ["hashing", "containers", "c++"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

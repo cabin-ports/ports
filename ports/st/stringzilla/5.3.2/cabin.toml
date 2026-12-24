@@ -8,6 +8,9 @@ strip-prefix = "StringZilla-5.3.2"
 name = "cabin-ports/stringzilla"
 # The newest release; vcpkg's recipe pins 5.1.2 and conan-center's 4.6.0.
 version = "5.3.2"
+description = "Match, hash and sort strings and compute edit distances."
+repository = "https://github.com/ashvardanian/StringZilla"
+keywords = ["strings", "search", "sorting"]
 # Unicode-3.0: the Unicode data tables in include/stringzilla's utf8_* headers.
 license = "Apache-2.0 AND Unicode-3.0"
 include = ["LICENSE", "include/stringzilla"]

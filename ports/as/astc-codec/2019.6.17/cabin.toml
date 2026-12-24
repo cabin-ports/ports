@@ -9,6 +9,9 @@ strip-prefix = "astc-codec-9757befb64db6662aad45de09ca87cd6f599ac02"
 [package]
 name = "cabin-ports/astc-codec"
 version = "2019.6.17"
+description = "Decode low dynamic range ASTC textures in software."
+repository = "https://github.com/google/astc-codec"
+keywords = ["astc", "textures"]
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 

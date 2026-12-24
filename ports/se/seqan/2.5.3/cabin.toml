@@ -7,6 +7,9 @@ strip-prefix = "seqan-library-2.5.3"
 [package]
 name = "cabin-ports/seqan"
 version = "2.5.3"
+description = "Work with sequences using C++ algorithms and data structures."
+repository = "https://github.com/seqan/seqan"
+keywords = ["sequences", "c++"]
 # MIT: bam_io/bam_index_bai.h's samtools notice.  Zlib: the stream headers from
 # Jonathan de Halleux and the zlib copy.  LicenseRef-qsufsort: Larsson's terms
 # in index/index_sa_lss.h:43-54.  BSL-1.0: the Boost 1.47 code in

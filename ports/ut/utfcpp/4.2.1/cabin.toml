@@ -7,6 +7,9 @@ strip-prefix = "utfcpp-4.2.1"
 [package]
 name = "cabin-ports/utfcpp"
 version = "4.2.1"
+description = "Work with UTF-8 strings in portable C++ code."
+repository = "https://github.com/nemtrif/utfcpp"
+keywords = ["utf-8", "unicode", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "source"]
 

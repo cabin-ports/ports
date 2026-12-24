@@ -7,6 +7,9 @@ strip-prefix = "parsi-0.1.0"
 [package]
 name = "cabin-ports/parsi"
 version = "0.1.0"
+description = "Combine simple parser components to build more complex parsers."
+repository = "https://github.com/hexorer/parsi"
+keywords = ["parser"]
 license = "MIT"
 include = ["LICENSE", "include"]
 

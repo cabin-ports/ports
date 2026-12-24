@@ -7,6 +7,9 @@ strip-prefix = "node-api-headers-1.9.0"
 [package]
 name = "cabin-ports/node-api-headers"
 version = "1.9.0"
+description = "Compile native code against the C headers for Node-API."
+repository = "https://github.com/nodejs/node-api-headers"
+keywords = ["nodejs", "headers"]
 license = "MIT"
 include = ["LICENSE", "include", "def"]
 

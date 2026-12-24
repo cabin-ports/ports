@@ -7,6 +7,9 @@ strip-prefix = "function_ref-1.0.0"
 [package]
 name = "cabin-ports/tl-function-ref"
 version = "1.0.0"
+description = "Refer to a callable without taking ownership of it."
+repository = "https://github.com/TartanLlama/function_ref"
+keywords = ["functions", "c++"]
 license = "CC0-1.0"
 include = ["COPYING", "include"]
 

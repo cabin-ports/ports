@@ -7,6 +7,9 @@ strip-prefix = "box3d-0.1.0"
 [package]
 name = "cabin-ports/box3d"
 version = "0.1.0"
+description = "Simulate three-dimensional game physics."
+repository = "https://github.com/erincatto/box3d"
+keywords = ["physics", "games"]
 # Unlicense: src/verstable.h's string hash is wyhash (verstable.h:558-559),
 # which its author released under the Unlicense.
 # src/math_functions.c:169 credits Stack Overflow q/46210708 (answer a/46251566, CC BY-SA 3.0) for b3Atan2; its copyright significance is uncertain.

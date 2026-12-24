@@ -29,6 +29,9 @@ USIZE64 = "uint64_t"
 [package]
 name = "cabin-ports/libogg"
 version = "1.3.6"
+description = "Organize compressed media streams in the Ogg container format."
+repository = "https://github.com/xiph/ogg"
+keywords = ["ogg", "multimedia"]
 license = "BSD-3-Clause AND FSFULLRWD"
 include = ["COPYING", "include", "src"]
 c-standard = "c11"

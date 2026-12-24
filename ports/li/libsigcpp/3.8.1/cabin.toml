@@ -18,6 +18,9 @@ fill = { SIGCXX_DISABLE_DEPRECATED = false, SIGCXX_MAJOR_VERSION = "3", SIGCXX_M
 [package]
 name = "cabin-ports/libsigcpp"
 version = "3.8.1"
+description = "Connect signals to type-safe C++ callbacks."
+repository = "https://github.com/libsigcplusplus/libsigcplusplus"
+keywords = ["signals", "callbacks"]
 license = "LGPL-3.0-or-later"
 include = ["COPYING", "sigc++", "sigc++config.h"]
 cxx-standard = "c++17"

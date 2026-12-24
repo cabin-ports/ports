@@ -5,6 +5,9 @@ format = "zip"
 [package]
 name = "cabin-ports/miniz"
 version = "3.1.2"
+description = "Compress data and read or write ZIP archives in C."
+repository = "https://github.com/richgel999/miniz"
+keywords = ["compression", "zip", "c"]
 # LICENSE is MIT; miniz.c carries miniz's earlier Unlicense statement too.
 # Only the library ships: upstream's examples/ are not built, and
 # examples/example6.c takes its Mandelbrot code from Rosetta Code (GFDL 1.2).

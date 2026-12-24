@@ -40,6 +40,9 @@ patches = ["patches/0001-define-cli-destructor-after-menu-is-complete.patch"]
 [package]
 name = "cabin-ports/cli"
 version = "2.3.0"
+description = "Create interactive command line menus and submenus in C++14."
+repository = "https://github.com/daniele77/cli"
+keywords = ["cli", "menus", "c++"]
 license = "BSL-1.0"
 include = ["LICENSE", "include", "patches"]
 

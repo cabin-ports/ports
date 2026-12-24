@@ -8,6 +8,9 @@ strip-prefix = "parallel-hashmap-2.0.0"
 [package]
 name = "cabin-ports/parallel-hashmap"
 version = "2.0.0"
+description = "Use parallel hash maps and other associative containers in C++."
+repository = "https://github.com/greg7mdp/parallel-hashmap"
+keywords = ["containers", "hash-map"]
 # BSL-1.0: Daniel James's hash combiners in parallel_hashmap/phmap_utils.h.
 # CC-BY-SA-3.0: the Stack Overflow code in parallel_hashmap/meminfo.h.
 license = "Apache-2.0 AND BSL-1.0 AND CC-BY-SA-3.0"

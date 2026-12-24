@@ -7,6 +7,9 @@ strip-prefix = "gtl-1.3.1"
 [package]
 name = "cabin-ports/gtl"
 version = "1.3.1"
+description = "Store data in C++ hash maps and B-tree containers."
+repository = "https://github.com/greg7mdp/gtl"
+keywords = ["containers", "hash-map"]
 # BSD-3-Clause: NOTICE:56-62 lists lamerman's LRU cache for lru_cache.hpp.
 license = "Apache-2.0 AND BSL-1.0 AND MIT AND BSD-3-Clause"
 include = ["LICENSE", "NOTICE", "include", "licenses"]

@@ -34,6 +34,9 @@ patches = ["patches/0001-include-thread.patch"]
 [package]
 name = "cabin-ports/cialloo-rcon"
 version = "1.0.1"
+description = "Use the Source RCON protocol from C++ with Asio."
+repository = "https://github.com/moemoequte/rcon"
+keywords = ["networking", "rcon"]
 license = "MIT"
 include = ["LICENSE", "include", "patches"]
 

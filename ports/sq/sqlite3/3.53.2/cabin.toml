@@ -11,6 +11,8 @@ strip-prefix = "sqlite-autoconf-3530200"
 [package]
 name = "cabin-ports/sqlite3"
 version = "3.53.2"
+description = "Embed the SQLite database engine using its C amalgamation."
+keywords = ["sqlite", "database", "sql", "c"]
 # The SQLite blessing, and BSD-3-Clause for the fpfmt-derived code above.
 license = "blessing AND BSD-3-Clause"
 # Only the amalgamation: the include root is the upstream tree root, whose

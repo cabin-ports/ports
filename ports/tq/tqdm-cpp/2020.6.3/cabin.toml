@@ -8,6 +8,9 @@ strip-prefix = "tqdm-cpp-7e57e58550ac14e580ac9eeb948956e541402083"
 [package]
 name = "cabin-ports/tqdm-cpp"
 version = "2020.6.3"
+description = "Display progress bars in C++17 command-line programs."
+repository = "https://github.com/mraggi/tqdm-cpp"
+keywords = ["progress", "cli"]
 license = "MIT"
 include = ["LICENSE", "README.md", "tqdm.hpp"]
 

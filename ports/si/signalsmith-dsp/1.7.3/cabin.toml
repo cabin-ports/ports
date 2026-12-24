@@ -30,6 +30,9 @@ patches = ["patches/0001-include-cmath-in-mix-h.patch"]
 [package]
 name = "cabin-ports/signalsmith-dsp"
 version = "1.7.3"
+description = "Process audio signals with C++11 classes and templates."
+repository = "https://github.com/Signalsmith-Audio/dsp"
+keywords = ["audio", "dsp"]
 license = "MIT"
 # The forwarders in include/signalsmith-dsp/ include the root headers by
 # relative path.

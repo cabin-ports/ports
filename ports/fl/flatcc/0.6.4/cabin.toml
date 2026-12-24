@@ -7,6 +7,9 @@ strip-prefix = "flatcc-0.6.4"
 [package]
 name = "cabin-ports/flatcc"
 version = "0.6.4"
+description = "Use the C runtime for FlatBuffers data."
+repository = "https://github.com/dvidelabs/flatcc"
+keywords = ["flatbuffers", "c"]
 # include/flatcc/flatcc_identifier.h:130 credits http://stackoverflow.com/a/12996028 for the hash finaliser; its copyright significance is uncertain.
 license = "Apache-2.0 AND MIT AND BSD-3-Clause AND Zlib"
 include = [
