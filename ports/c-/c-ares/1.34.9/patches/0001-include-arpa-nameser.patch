@@ -1,0 +1,5 @@
+--- a/include/ares_build.h
++++ b/include/ares_build.h
+@@ -184,0 +185,2 @@
++#  define CARES_HAVE_ARPA_NAMESER_H    1
++#  define CARES_HAVE_ARPA_NAMESER_COMPAT_H 1
