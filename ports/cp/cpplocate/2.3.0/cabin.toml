@@ -4,11 +4,25 @@ checksum = "sha256:07c9ccaa564c1c50ab436b6b5c9b1acb67abc37ba06ca7e611815df75416c
 format = "tar.gz"
 strip-prefix = "cpplocate-2.3.0"
 # liblocate.h and cpplocate.h include liblocate_api.h and cpplocate_api.h, which
-# CMake generates (source/liblocate/CMakeLists.txt:69-77, and the same in
-# source/cpplocate/CMakeLists.txt).  The patch adds headers that stand in for
-# them for the static build, defining LIBLOCATE_API and CPPLOCATE_API, the only
-# macros the sources use, empty.
-patches = ["patches/0001-add-the-static-build-api-headers.patch"]
+# CMake fills from source/codegeneration/template_api.h.in, or for cl from
+# template_msvc_api.h.in (cmake/GenerateTemplateExportHeader.cmake:6-11).  The
+# two differ only where <LIB>_STATIC_DEFINE is not defined, so the copy steps
+# fill the first everywhere.  Each includes an <lib>_export.h that CMake's
+# generate_export_header writes (source/liblocate/CMakeLists.txt:69-77, and the
+# same in source/cpplocate/CMakeLists.txt); the patch adds headers that stand in
+# for those in the static build, defining only LIBLOCATE_API and CPPLOCATE_API,
+# the macros in use, empty.
+patches = ["patches/0001-add-the-static-build-export-headers.patch"]
+
+[[package.upstream.copy]]
+from = "source/codegeneration/template_api.h.in"
+to = "source/liblocate/include/liblocate/liblocate_api.h"
+fill = { target = "liblocate", target_id = "LIBLOCATE" }
+
+[[package.upstream.copy]]
+from = "source/codegeneration/template_api.h.in"
+to = "source/cpplocate/include/cpplocate/cpplocate_api.h"
+fill = { target = "cpplocate", target_id = "CPPLOCATE" }
 
 [package]
 name = "cabin-ports/cpplocate"
@@ -23,17 +37,26 @@ cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
 
 # Not ported: the shared build, the configure-generated cpplocate-version.h,
-# which nothing includes, and upstream's -pthread, which nothing uses.
+# which nothing includes, and upstream's -pthread, which nothing uses.  Consumers
+# do not get the other macros of upstream's <lib>_export.h (<LIB>_NO_EXPORT and
+# the DEPRECATED ones) or its other PUBLIC definitions (SYSTEM_<OS>, and
+# cpplocate's LIBLOCATE_EXPORTS and liblocate_EXPORTS), which no header here reads.
 [target.liblocate]
 type = "library"
 sources = ["source/liblocate/source/liblocate.c", "source/liblocate/source/utils.c"]
 include-dirs = ["source/liblocate/include"]
+# The static build's PUBLIC definition (source/liblocate/CMakeLists.txt:135-136).
+defines = ["LIBLOCATE_STATIC_DEFINE"]
+interface-defines = ["LIBLOCATE_STATIC_DEFINE"]
 links = "locate"
 
 [target.cpplocate]
 type = "library"
 sources = ["source/cpplocate/source/cpplocate.cpp"]
 include-dirs = ["source/cpplocate/include"]
+# As above (source/cpplocate/CMakeLists.txt:136-137).
+defines = ["CPPLOCATE_STATIC_DEFINE"]
+interface-defines = ["CPPLOCATE_STATIC_DEFINE"]
 links = "cpplocate"
 deps = [{ name = "liblocate", public = true }]
 

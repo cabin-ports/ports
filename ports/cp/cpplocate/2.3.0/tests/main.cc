@@ -1,5 +1,9 @@
 #include <cpplocate/cpplocate.h>
 
+#ifndef CPPLOCATE_STATIC_DEFINE
+#error "CPPLOCATE_STATIC_DEFINE does not reach consumers"
+#endif
+
 #include <cstdio>
 #include <string>
 #include <vector>

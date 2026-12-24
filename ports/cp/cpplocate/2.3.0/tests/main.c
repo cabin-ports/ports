@@ -1,5 +1,9 @@
 #include <liblocate/liblocate.h>
 
+#ifndef LIBLOCATE_STATIC_DEFINE
+#error "LIBLOCATE_STATIC_DEFINE does not reach consumers"
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
