@@ -4,7 +4,7 @@ checksum = "sha256:c60e26e9be41fa7b06060609b47e98f4a8f60807dee31fa0aca01f54709a5
 format = "tar.gz"
 strip-prefix = "tl-1.0.0"
 
-# Patch 0001: typelist.hpp uses size_t without including <cstddef> (measured:
+# Patch 0001: typelist.hpp uses size_t without including <stddef.h> (measured:
 # Apple clang, unknown type name 'size_t' when it is the first header), and
 # cat_typelist declares `auto... Us` yet instantiates List<Us...> with a
 # class... template, which clang rejects at C++14 to C++20 (measured:
