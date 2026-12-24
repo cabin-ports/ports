@@ -39,8 +39,9 @@ interface-cxx-standard = "c++11"
 # Not ported: the shared build, the configure-generated cpplocate-version.h,
 # which nothing includes, and upstream's -pthread, which nothing uses.  Consumers
 # do not get the other macros of upstream's <lib>_export.h (<LIB>_NO_EXPORT and
-# the DEPRECATED ones) or its other PUBLIC definitions (SYSTEM_<OS>, and
-# cpplocate's LIBLOCATE_EXPORTS and liblocate_EXPORTS), which no header here reads.
+# the DEPRECATED ones) or its other PUBLIC definitions (SYSTEM_<OS>,
+# cpplocate's LIBLOCATE_EXPORTS and liblocate_EXPORTS, and for cl the CRT's
+# _CRT_SECURE_NO_WARNINGS and _SCL_SECURE_NO_WARNINGS), which no header here reads.
 [target.liblocate]
 type = "library"
 sources = ["source/liblocate/source/liblocate.c", "source/liblocate/source/utils.c"]
