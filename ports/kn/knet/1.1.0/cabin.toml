@@ -3,35 +3,14 @@ url = "https://github.com/kibaamor/knet/archive/refs/tags/v1.1.0.tar.gz"
 checksum = "sha256:2f7e9d7b9b3603030cae5e64201afb74bdba16a665720b863bfda72f4ef7bb27"
 format = "tar.gz"
 strip-prefix = "knet-1.1.0"
-# The patch fills in knetcfg.h, which the copy step places at its installed
-# path as CMake's configure_file would (src/CMakeLists.txt:1-4): the three
-# version macros, from project(knet VERSION 1.1.0) (CMakeLists.txt:3).
-# MIT License notice (LICENSE) of include/knet/knetcfg.h.in, whose lines the
-# patch carries (the License's condition that copies include it):
-# Copyright (c) 2020 Kiba Amor
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
-patches = ["patches/0001-add-the-generated-knetcfg-header.patch"]
 
+# The copy step fills in knetcfg.h at its installed path as CMake's
+# configure_file would (src/CMakeLists.txt:1-4): the three version macros,
+# from project(knet VERSION 1.1.0) (CMakeLists.txt:3).
 [[package.upstream.copy]]
 from = "include/knet/knetcfg.h.in"
 to = "include/knet/knetcfg.h"
+fill = { PROJECT_VERSION_MAJOR = "1", PROJECT_VERSION_MINOR = "1", PROJECT_VERSION_PATCH = "0" }
 
 [package]
 name = "cabin-ports/knet"
@@ -40,7 +19,7 @@ version = "1.1.0"
 # (Apache-2.0) for TEMP_FAILURE_RETRY and copies that macro (decltype for
 # typeof).
 license = "MIT AND Apache-2.0"
-include = ["LICENSE", "include", "patches", "src"]
+include = ["LICENSE", "include", "src"]
 # Upstream requires C++11 (README.md:5, CMakeLists.txt:38); C++14 is the
 # oldest standard Cabin can request from MSVC.
 cxx-standard = "c++14"
