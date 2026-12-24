@@ -1,0 +1,110 @@
+[package.upstream]
+url = "https://github.com/ocornut/imgui/archive/refs/tags/v1.93.1.tar.gz"
+checksum = "sha256:ab054563b427b32d3096a1bd975813d355aaabecfeb537f13cfda9d1dedfe2af"
+format = "tar.gz"
+strip-prefix = "imgui-1.93.1"
+
+[package]
+name = "cabin-ports/imgui"
+version = "1.93.1"
+description = "Draw immediate-mode user interfaces for tools and debugging."
+homepage = "https://www.dearimgui.com/"
+repository = "https://github.com/ocornut/imgui"
+documentation = "https://github.com/ocornut/imgui/wiki"
+keywords = ["gui", "imgui", "tools", "graphics", "games"]
+# CC-BY-4.0: the Japanese character table (imgui_draw.cpp:6560).  Unlicense:
+# backends/imgui_impl_opengl3_loader.h.  Public domain, as upstream states:
+# the decompression code from stb.h (imgui_draw.cpp:7785).
+# The Simplified Chinese character table (imgui_draw.cpp:6485) names a page of
+# the Chinese Wiktionary as its source and states no terms; a comparison found
+# the same characters on that page, which is under CC-BY-SA-4.0: unresolved.
+license = "MIT AND CC-BY-4.0 AND Unlicense AND LicenseRef-PublicDomain"
+include = [
+  "LICENSE.txt",
+  "backends/imgui_impl_glfw.cpp",
+  "backends/imgui_impl_glfw.h",
+  "backends/imgui_impl_null.cpp",
+  "backends/imgui_impl_null.h",
+  "backends/imgui_impl_opengl3.cpp",
+  "backends/imgui_impl_opengl3.h",
+  "backends/imgui_impl_opengl3_loader.h",
+  "docs/README.md",
+  "imconfig.h",
+  "imgui.cpp",
+  "imgui.h",
+  "imgui_demo.cpp",
+  "imgui_draw.cpp",
+  "imgui_internal.h",
+  "imgui_tables.cpp",
+  "imgui_widgets.cpp",
+  "imstb_rectpack.h",
+  "imstb_textedit.h",
+  "imstb_truetype.h",
+  "misc/cpp/imgui_stdlib.cpp",
+  "misc/cpp/imgui_stdlib.h",
+]
+
+# Upstream has no build system: a project compiles the sources with the
+# backends it uses.  This library has the null and OpenGL 3 backends, which
+# need no other package, and the std::string helpers of misc/cpp.  A consumer
+# lists it as cabin-ports/imgui:imgui, because the package has a second
+# library.  Not ported: the other backends and misc/freetype.  It is built with
+# upstream's imconfig.h, so a consumer must not change a setting of it that
+# alters the library's types.
+[target.imgui]
+type = "library"
+sources = [
+  "backends/imgui_impl_null.cpp",
+  "backends/imgui_impl_opengl3.cpp",
+  "imgui.cpp",
+  "imgui_demo.cpp",
+  "imgui_draw.cpp",
+  "imgui_tables.cpp",
+  "imgui_widgets.cpp",
+  "misc/cpp/imgui_stdlib.cpp",
+]
+include-dirs = [".", "backends", "misc/cpp"]
+# Upstream needs C++11 (docs/CHANGELOG.txt:4985); C++14 is the oldest standard
+# Cabin can request from MSVC.
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui"
+
+# The GLFW backend, for a consumer that enables the `glfw` feature.  It calls
+# no OpenGL, and GLFW_INCLUDE_NONE keeps glfw3.h from including the system's
+# OpenGL header.  Not built or run by the default dry-run, which enables no
+# feature.
+[target.imgui_impl_glfw]
+type = "library"
+sources = ["backends/imgui_impl_glfw.cpp"]
+include-dirs = ["backends"]
+defines = ["GLFW_INCLUDE_NONE"]
+deps = [{ name = "imgui", public = true }, "cabin-ports/glfw"]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_glfw"
+required-features = ["glfw"]
+
+[dependencies]
+"cabin-ports/glfw" = { version = "=3.5.1", optional = true }
+
+[features]
+default = []
+glfw = ["dep:cabin-ports/glfw"]
+
+# The OpenGL 3 backend loads the system's OpenGL when it starts, except on
+# Android and iOS, where it calls OpenGL ES 3 directly.
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["dl"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["GLESv3"]
+
+[target.'cfg(os = "ios")'.profile]
+frameworks = ["OpenGLES"]
+
+# imgui.cpp names these in MSVC pragmas (:16333, :16474, :16521).
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["imm32", "shell32", "user32"]
