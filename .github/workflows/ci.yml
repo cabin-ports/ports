@@ -181,12 +181,15 @@ jobs:
       # device, and the distribution's ICD loader, which the probe links
       # as libOpenCL.  The image holds no libudev development files,
       # which a port that links the system's libudev compiles against.
-      - name: Start MySQL and install Redis, OpenCL, and libudev
+      # The X11 and Wayland files, wayland-scanner included, are what GLFW
+      # needs to build both of its Linux backends.
+      - name: Start MySQL and install Redis, OpenCL, libudev, and window system headers
         if: runner.os == 'Linux'
         run: |
           sudo systemctl start mysql.service
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev \
+            libwayland-dev libxkbcommon-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev
 
       # A probe finds OpenSSL's DLLs through PATH: these, before any
       # other program's copy.

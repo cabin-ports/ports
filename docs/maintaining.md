@@ -112,8 +112,12 @@ implementation.  So a consumer package that runs a kernel requires its port unde
 `check-linux` installs the distribution's libudev development files (`libudev-dev`), which a
 port that links the system's libudev on Linux compiles against.
 
+It also installs what GLFW needs to build its X11 and Wayland backends: the development files of
+Xlib, Xcursor, Xi, Xinerama, Xrandr, Wayland, and xkbcommon, and, with Wayland's, the program
+`wayland-scanner`.  It starts no display server.
+
 The publish workflow's `prepare` job verifies ports as `check-linux` does, consumer tests
-included, so it sets up the same servers, OpenCL, libudev, and MPI.
+included, so it sets up the same servers, OpenCL, development files, and MPI.
 
 Those packages and Open MPI come from Ubuntu's archive.  `check-linux` first removes the image's
 only other APT source, `packages.microsoft.com`: nothing the checks install comes from it, and
