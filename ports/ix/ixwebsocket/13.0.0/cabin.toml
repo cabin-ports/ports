@@ -3,10 +3,14 @@ url = "https://github.com/machinezone/IXWebSocket/archive/refs/tags/v13.0.0.tar.
 checksum = "sha256:39620f5b7f85f806e8189cffde9c3ffbb37f8374fccf57d3e5aaced929690ea3"
 format = "tar.gz"
 strip-prefix = "IXWebSocket-13.0.0"
-# Patch 0001 adds ixwebsocket/IXWebSocketCodecConfig.h, which CMake
-# configures from IXWebSocketCodecConfig.h.in (CMakeLists.txt:316-321),
+
+# The copy step fills in ixwebsocket/IXWebSocketCodecConfig.h, which CMake
+# configures from IXWebSocketCodecConfig.h.in (CMakeLists.txt:314-321),
 # with the value the default USE_ZLIB gives it.
-patches = ["patches/0001-add-the-generated-codec-config-header.patch"]
+[[package.upstream.copy]]
+from = "ixwebsocket/IXWebSocketCodecConfig.h.in"
+to = "ixwebsocket/IXWebSocketCodecConfig.h"
+fill = { IXWEBSOCKET_CODEC_USE_ZLIB = true }
 
 [package]
 name = "cabin-ports/ixwebsocket"
@@ -17,7 +21,7 @@ version = "13.0.0"
 # mini_client.c for some of its code; its copyright significance is
 # uncertain.
 license = "BSD-3-Clause AND MIT AND Zlib"
-include = ["LICENSE.txt", "ixwebsocket", "patches"]
+include = ["LICENSE.txt", "ixwebsocket"]
 
 [dependencies]
 "cabin-ports/zlib" = "^1.3"
