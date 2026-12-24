@@ -47,7 +47,10 @@ static bool binomial_square_exact(double a, double b) {
 
 int main() {
   check(std::strcmp(GEOS_VERSION, "3.15.0") == 0, "GEOS_VERSION");
-  check(GEOS_VERSION_MAJOR == 3 && GEOS_VERSION_MINOR == 15, "version macros");
+  check(GEOS_VERSION_MAJOR == 3 && GEOS_VERSION_MINOR == 15 &&
+            GEOS_VERSION_PATCH == 0,
+        "version macros");
+  check(std::strcmp(GEOS_JTS_PORT, "1.20.0") == 0, "GEOS_JTS_PORT");
 
   // DDTest testDeterminantRobust and testBinom.
   check(DD::determinant(1.0e9, 1.0e9 - 1, 1.0e9 - 1, 1.0e9 - 2) == DD(-1.0),
@@ -55,7 +58,7 @@ int main() {
   check(binomial_square_exact(1e14, 291.0), "DD binomial 1e14, 291");
   check(binomial_square_exact(5e14, 345291.0), "DD binomial 5e14, 345291");
   // DDTest testReciprocal.  On arm64, 314159269 fails if fused
-  // multiply-adds slip in, as they do without patch 0002.
+  // multiply-adds slip in, as they do without fp-contract = "off".
   for (double x : {3.0, 999.0, 314159269.0}) {
     DD r(x);
     check((r - r.reciprocal().reciprocal()).doubleValue() <= 0.0,
