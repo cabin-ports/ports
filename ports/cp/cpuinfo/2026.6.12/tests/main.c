@@ -1,5 +1,9 @@
 #include <cpuinfo.h>
 
+#if CPUINFO_SUPPORTED_PLATFORM != 1
+#error "upstream supports this platform"
+#endif
+
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
