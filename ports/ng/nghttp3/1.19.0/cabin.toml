@@ -3,16 +3,15 @@ url = "https://github.com/ngtcp2/nghttp3/archive/refs/tags/v1.19.0.tar.gz"
 checksum = "sha256:f061cc110b932534d5fc6f2c9cf918956cd55de1c3cd0923b6cc0d64ee9d2e30"
 format = "tar.gz"
 strip-prefix = "nghttp3-1.19.0"
-# Patch 0001 fills in version.h and uses the header at sfparse's include
-# root. Its private config.h takes byte order from the compiler and keeps
-# assertions enabled for nghttp3 as CMakeLists.txt does. Upstream also
-# keeps them for bundled sfparse. The separate sfparse port follows Cabin's
+# Patch 0001 uses the header at sfparse's include root. Its private config.h
+# takes byte order from the compiler and keeps assertions enabled for
+# nghttp3 as CMakeLists.txt does. Upstream also keeps them for bundled
+# sfparse. The separate sfparse port follows Cabin's
 # profile, which disables assertions in release builds by default.
-# MIT notice for lib/nghttp3_http.c and lib/includes/nghttp3/version.h.in,
-# whose lines patch 0001 carries (the condition on copies).
+# MIT notice for lib/nghttp3_http.c, whose lines patch 0001 carries (the
+# condition on copies).
 # Copyright (c) 2019 nghttp3 contributors
 # Copyright (c) 2015 nghttp2 contributors
-# Copyright (c) 2016 ngtcp2 contributors
 #
 # Permission is hereby granted, free of charge, to any person obtaining
 # a copy of this software and associated documentation files (the
@@ -37,6 +36,7 @@ patches = ["patches/0001-configure-nghttp3.patch"]
 [[package.upstream.copy]]
 from = "lib/includes/nghttp3/version.h.in"
 to = "lib/includes/nghttp3/version.h"
+fill = { PACKAGE_VERSION = "1.19.0", PACKAGE_VERSION_NUM = "0x011300" }
 
 [package]
 name = "cabin-ports/nghttp3"
