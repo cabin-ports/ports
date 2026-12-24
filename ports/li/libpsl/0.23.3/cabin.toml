@@ -1,0 +1,65 @@
+[package.upstream]
+url = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz"
+checksum = "sha256:93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be"
+format = "tar.gz"
+strip-prefix = "libpsl-0.23.3"
+
+[package]
+name = "cabin-ports/libpsl"
+version = "0.23.3"
+description = "Look up public suffixes and registrable domains."
+homepage = "https://rockdaboot.github.io/libpsl/"
+repository = "https://github.com/rockdaboot/libpsl"
+documentation = "https://rockdaboot.github.io/libpsl/docs/"
+keywords = ["domain", "cookies", "public-suffix", "dns"]
+# BSD-3-Clause: src/LICENSE.chromium.  MPL-2.0: the Public Suffix List and
+# src/suffixes_dafsa.h, which upstream generates from it.  LicenseRef: the
+# Punycode code in src/psl.c, whose comment states its terms.
+license = "MIT AND BSD-3-Clause AND MPL-2.0 AND LicenseRef-Costello-Punycode"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "LICENSE",
+  "NEWS",
+  "README.md",
+  "include/libpsl.h",
+  "list/public_suffix_list.dat",
+  "src/LICENSE.chromium",
+  "src/lookup_string_in_fixed_set.c",
+  "src/psl-make-dafsa",
+  "src/psl.c",
+  "src/suffixes_dafsa.h",
+]
+
+# The library with the list built in, from the header upstream's release has
+# generated.  Upstream takes the first IDNA library it finds; this port uses
+# the system's on macOS, on iOS, and with MSVC, and none elsewhere, as upstream
+# does where it finds none.  There, psl_str_to_utf8lower() refuses text that
+# is not ASCII, and the other functions do not normalize it.  Not ported: the
+# psl command.
+[target.psl]
+type = "library"
+sources = ["src/lookup_string_in_fixed_set.c", "src/psl.c"]
+include-dirs = ["include"]
+defines = ["BUILDING_PSL", "ENABLE_BUILTIN", "PACKAGE_VERSION=PSL_VERSION", "PSL_STATIC"]
+interface-defines = ["PSL_STATIC"]
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++98"
+links = "psl"
+
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = ["HAVE_NL_LANGINFO", "WITH_LIBICUCORE"]
+link-libs = ["icucore", "iconv"]
+
+# icu.lib of the Windows SDK: programs need Windows 10 version 1903 or newer.
+[target.'cfg(env = "msvc")'.profile]
+defines = ["WITH_LIBICU_WIN"]
+link-libs = ["icu"]
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32"]
+
+# As upstream's builds do for a 32-bit Unix.
+[target.'cfg(family = "unix")'.profile]
+defines = ["_FILE_OFFSET_BITS=64"]
