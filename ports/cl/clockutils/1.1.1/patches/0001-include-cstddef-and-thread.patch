@@ -1,21 +1,3 @@
---- a/include/clockUtils/Config.h
-+++ b/include/clockUtils/Config.h
-@@ -20,10 +20,11 @@
- #ifndef __CLOCKUTILS_CONFIG_H__
- #define __CLOCKUTILS_CONFIG_H__
- 
--#cmakedefine CLOCKUTILS_BUILD_SHARED
-+// Changed for cabin-ports on 2026-11-26: filled in as CMake's configure_file does for the static build.
-+/* #undef CLOCKUTILS_BUILD_SHARED */
- 
--#define CLOCKUTILS_VERSION_MAJOR @VERSION_MAJOR@
--#define CLOCKUTILS_VERSION_MINOR @VERSION_MINOR@
--#define CLOCKUTILS_VERSION_PATCH @VERSION_PATCH@
-+#define CLOCKUTILS_VERSION_MAJOR 1
-+#define CLOCKUTILS_VERSION_MINOR 1
-+#define CLOCKUTILS_VERSION_PATCH 1
- 
- #endif /* __CLOCKUTILS_CONFIG_H__ */
 --- a/include/clockUtils/container/LockFreeQueue.h
 +++ b/include/clockUtils/container/LockFreeQueue.h
 @@ -28,6 +28,8 @@
