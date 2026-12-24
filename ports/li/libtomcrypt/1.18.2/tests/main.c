@@ -1,6 +1,8 @@
 /* libtomcrypt's C API from C11 against published test vectors: SHA-256,
    SHA3-256, HMAC-SHA256 (RFC 4231), AES-128 (FIPS-197) through both the
-   full and the encrypt-only descriptor, AES-GCM, base64; then, over the
+   full and the encrypt-only descriptor, AES-GCM, AES-CBC (NIST SP
+   800-38A), the self-tests of the other modes with an LTC_FAST path (CTR
+   is in main.cc), base64, and whether LTC_FAST was built; then, over the
    LibTomMath descriptor, a modular exponentiation and RSA and ECC keys
    drawn from sprng (rng_get_bytes). */
 #include <stdio.h>
@@ -36,12 +38,22 @@ int main(void) {
                                             0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
   static const unsigned char aes_pt[16] = {0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
                                            0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff};
+  static const unsigned char cbc_key[16] = {0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6,
+                                            0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c};
+  static const unsigned char cbc_iv[16] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+                                           0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
+  static const unsigned char cbc_pt[64] = {
+      0x6b, 0xc1, 0xbe, 0xe2, 0x2e, 0x40, 0x9f, 0x96, 0xe9, 0x3d, 0x7e, 0x11, 0x73, 0x93, 0x17, 0x2a,
+      0xae, 0x2d, 0x8a, 0x57, 0x1e, 0x03, 0xac, 0x9c, 0x9e, 0xb7, 0x6f, 0xac, 0x45, 0xaf, 0x8e, 0x51,
+      0x30, 0xc8, 0x1c, 0x46, 0xa3, 0x5c, 0xe4, 0x11, 0xe5, 0xfb, 0xc1, 0x19, 0x1a, 0x0a, 0x52, 0xef,
+      0xf6, 0x9f, 0x24, 0x45, 0xdf, 0x4f, 0x9b, 0x17, 0xad, 0x2b, 0x41, 0x7b, 0xe6, 0x6c, 0x37, 0x10};
   const char *jefe = "what do ya want for nothing?";
   unsigned char zeros[16] = {0}, tag[16];
   unsigned char buf[512], buf2[512], hash[32];
   unsigned long len, len2;
   int sha256, prng, aes, stat;
   symmetric_key skey;
+  symmetric_CBC cbc;
   void *a, *b, *c, *d;
   rsa_key rsa, rsa_pub;
   ecc_key alice, bob;
@@ -89,6 +101,35 @@ int main(void) {
   CHECK(gcm_memory(aes, zeros, 16, zeros, 12, NULL, 0, buf2, 16, buf, tag, &len, GCM_DECRYPT) ==
         CRYPT_OK);
   CHECK(memcmp(buf2, zeros, 16) == 0 && hex_equals(tag, len, "ab6e47d42cec13bdf53a67b21257bddf"));
+
+  /* The modes with an LTC_FAST path, which upstream's build (no -std, so
+     the GNU dialect) compiles with GCC-compatible compilers on x86
+     (tomcrypt_cfg.h:79-90, 238-241): CBC-AES128 from NIST SP 800-38A
+     F.2.1 and F.2.2, then the library's self-tests of the others against
+     their known answers; main.cc covers CTR. */
+  CHECK(cbc_start(aes, cbc_iv, cbc_key, 16, 0, &cbc) == CRYPT_OK);
+  CHECK(cbc_encrypt(cbc_pt, buf, 64, &cbc) == CRYPT_OK);
+  CHECK(hex_equals(buf, 64,
+                   "7649abac8119b246cee98e9b12e9197d5086cb9b507219ee95db113a917678b2"
+                   "73bed6b8e3c1743b7116e69e222295163ff1caa1681fac09120eca307586e1a7"));
+  CHECK(cbc_setiv(cbc_iv, 16, &cbc) == CRYPT_OK);
+  CHECK(cbc_decrypt(buf, buf2, 64, &cbc) == CRYPT_OK && memcmp(buf2, cbc_pt, 64) == 0);
+  CHECK(cbc_done(&cbc) == CRYPT_OK);
+  CHECK(register_cipher(&kasumi_desc) >= 0);
+  CHECK(gcm_test() == CRYPT_OK);
+  CHECK(ccm_test() == CRYPT_OK);
+  CHECK(omac_test() == CRYPT_OK);
+  CHECK(pmac_test() == CRYPT_OK);
+  CHECK(xcbc_test() == CRYPT_OK);
+  CHECK(f9_test() == CRYPT_OK);
+  CHECK(pelican_test() == CRYPT_OK);
+  CHECK(f8_test_mode() == CRYPT_OK);
+  CHECK(lrw_test() == CRYPT_OK);
+  CHECK(xts_test() == CRYPT_OK);
+  CHECK(crypt_get_constant("LTC_FAST", &stat) == 0);
+#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
+  CHECK(stat == 1);
+#endif
 
   /* base64. */
   len = sizeof buf;

@@ -452,10 +452,13 @@ include-dirs = ["src/headers"]
 defines = ["LTC_SOURCE", "LTM_DESC"]
 interface-defines = ["LTM_DESC"]
 # The sources compile as C11, the oldest standard Cabin can lower for
-# MSVC; upstream sets none.  Strict C11 defines __STRICT_ANSI__, which
-# turns off LTC_FAST (tomcrypt_cfg.h:238-241) and the x86 inline-asm
-# rotates (tomcrypt_macros.h:254, 356): slower, same results.
+# MSVC, in the compiler's GNU dialect where it has one: upstream's
+# makefiles set no standard (makefile.unix:36-40, makefile.msvc:19-23,
+# makefile_include.mk:79-141), and strict C11's __STRICT_ANSI__ would
+# turn off LTC_FAST (tomcrypt_cfg.h:238-241) and the x86 inline-asm
+# rotates (tomcrypt_macros.h:254, 356).
 c-standard = "c11"
+gnu-extensions = "if-available"
 # prng_state holds an anonymous union (tomcrypt_prng.h:58-79), a C11
 # feature; ulong64 is unsigned long long outside MSVC
 # (tomcrypt_cfg.h:196-202), a C++11 type.
