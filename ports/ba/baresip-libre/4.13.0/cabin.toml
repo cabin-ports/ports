@@ -22,16 +22,15 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # The static library re as upstream's CMake build compiles it with its
 # default options and with OpenSSL and zlib found: every module, librem
 # (rem/), and OpenSSL's TLS, DTLS, AES and HMAC.  Consumers include <re.h>
-# from include/, as libre.pc's -I gives it.  Like upstream's installed
-# libre::re target and libre.pc, the library passes consumers none of its
-# definitions: re_http.h declares its TLS functions only to a consumer that
-# defines USE_TLS, and re_btrace.h's and re_mbuf.h's debug code follows the
-# consumer's HAVE_EXECINFO and RELEASE.  Windows consumers get WIN32 as
-# upstream's do (below).  Not ported: the shared library and the mbedTLS
-# build (USE_MBEDTLS, off by default).  Not reproduced:
-# position-independent code (CMakeLists.txt:627; Cabin drops a dependency's
-# raw compiler flags), so the archive is not built for linking into a
-# shared object.
+# from include/, as libre.pc's -I gives it.  Upstream's installed libre::re
+# target and libre.pc pass consumers none of the library's definitions, and
+# the port passes only WIN32 (below): re_http.h declares its TLS functions
+# only to a consumer that defines USE_TLS, and re_btrace.h's and re_mbuf.h's
+# debug code follows the consumer's HAVE_EXECINFO and RELEASE.  Not ported:
+# the shared library and the mbedTLS build (USE_MBEDTLS, off by default).
+# Not reproduced: position-independent code (CMakeLists.txt:627; Cabin drops
+# a dependency's raw compiler flags), so the archive is not built for linking
+# into a shared object.
 # C99 and C11 are the standards README.md:102 names; upstream's strict-c.yml
 # builds both without extensions, and its CMake build asks MSVC for C11
 # (CMakeLists.txt:35-37).  Its C++ test builds as C++11
