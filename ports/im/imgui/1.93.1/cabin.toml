@@ -71,12 +71,15 @@ interface-c-standard = "none"
 interface-cxx-standard = "c++11"
 links = "imgui"
 
-# The GLFW backend, for a consumer that enables the `glfw` feature.  Not built
-# or run by the default dry-run, which enables no feature.
+# The GLFW backend, for a consumer that enables the `glfw` feature.  It calls
+# no OpenGL, and GLFW_INCLUDE_NONE keeps glfw3.h from including the system's
+# OpenGL header.  Not built or run by the default dry-run, which enables no
+# feature.
 [target.imgui_impl_glfw]
 type = "library"
 sources = ["backends/imgui_impl_glfw.cpp"]
 include-dirs = ["backends"]
+defines = ["GLFW_INCLUDE_NONE"]
 deps = [{ name = "imgui", public = true }, "cabin-ports/glfw"]
 cxx-standard = "c++14"
 interface-c-standard = "none"
