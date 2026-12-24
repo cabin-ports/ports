@@ -6,6 +6,11 @@
 #include <fdk-aac/aacenc_lib.h>
 #include <fdk-xhe-aac/xHEAACEnc.h>
 
+/* xHEAACEnc.h packs its structures under WIN32, as the library is built. */
+#if defined(_WIN32) && !defined(WIN32)
+#error "consumers on Windows get upstream's WIN32"
+#endif
+
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

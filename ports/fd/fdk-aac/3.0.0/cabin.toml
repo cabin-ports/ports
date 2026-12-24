@@ -76,11 +76,7 @@ interface-cxx-standard = "c++11"
 # 780-848).  Not ported: the shared libraries and their .def and .sym export
 # lists, the pkg-config and CMake package files, and the programs.  Not
 # reproduced: -fno-exceptions and -fno-rtti on the fdk-aac sources
-# (:869-874), since Cabin drops a dependency's raw compiler flags; and the
-# WIN32 define CMake sets on MSVC, to which xHEAACEnc.h ties __stdcall and
-# 1-byte structure packing (:113-118): Cabin cannot define it for Windows
-# consumers alone, so the library and its consumers build without it, and a
-# consumer must not define it.
+# (:869-874), since Cabin drops a dependency's raw compiler flags.
 [profile]
 include-dirs = [
   "cpp/libArithCoding/include",
@@ -544,6 +540,15 @@ sources = [
 ]
 include-dirs = ["include", "xhe-aac/xHEAACEnc/include"]
 links = "fdk-xhe-aac"
+
+# CMake's default MSVC flags define WIN32, to which xHEAACEnc.h ties
+# __stdcall and 1-byte structure packing (:113-118), so the library and its
+# consumers must agree on it.
+[target.'cfg(os = "windows")'.interface-defines]
+fdk-xhe-aac = ["WIN32"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
 
 # libm, which upstream links where sin() needs it (CMakeLists.txt:71-77,
 # 851-852).
