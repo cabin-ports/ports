@@ -3,42 +3,25 @@ url = "https://github.com/maxmind/libmaxminddb/releases/download/1.14.1/libmaxmi
 checksum = "sha256:ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d"
 format = "tar.gz"
 strip-prefix = "libmaxminddb-1.14.1"
-# The patch fills in maxminddb_config.h, which CMake configures from the
-# copied template (CMakeLists.txt:43-44), with the preprocessor deciding what
-# check_type_size decides there: __SIZEOF_INT128__ stands for "unsigned
-# __int128" (GCC and Clang on 64-bit targets), its absence for 32-bit targets.
-# Under _MSC_VER (cl and clang-cl) the header uses the byte array, so a cl
-# library and clang-cl consumers agree.  The mode(TI) fallback, chosen only
-# where __int128 is missing but mode(TI) exists, is not reproduced.
-# include/maxminddb_config.h.cmake.in, whose lines 0001 carries, is under LICENSE's Apache-2.0 and
-# has no notice of its own.
-#
-# NOTICE:
-# Copyright 2013-2026 MaxMind, Inc.
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-patches = ["patches/0001-fill-in-maxminddb-config-h.patch"]
-
+# CMake configures maxminddb_config.h from this template (CMakeLists.txt:43-44)
+# after asking check_type_size for a uint128 type (:23-34).  Here the
+# preprocessor decides, so MMDB_UINT128_IS_BYTE_ARRAY is an expression that a
+# consumer must use only in #if: 0 where __SIZEOF_INT128__ says "unsigned
+# __int128" exists (GCC and Clang on 64-bit targets), else 1.  Under _MSC_VER
+# (cl and clang-cl) it is 1, so a cl library and clang-cl consumers agree.
+# The mode(TI) fallback, chosen only where __int128 is missing but mode(TI)
+# exists, is not reproduced, so MMDB_UINT128_USING_MODE stays undefined.
 [[package.upstream.copy]]
 from = "include/maxminddb_config.h.cmake.in"
 to = "include/maxminddb_config.h"
+fill = { MMDB_UINT128_USING_MODE = false, MMDB_UINT128_IS_BYTE_ARRAY = "(!__SIZEOF_INT128__ || _MSC_VER)" }
 
 [package]
 name = "cabin-ports/libmaxminddb"
 version = "1.14.1"
 # src/maxminddb-compat-util.h carries BSD-3-Clause (memmem, strdup, strndup) and BSD-2-Clause (strnlen) code copied from FreeBSD.
 license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause"
-include = ["AUTHORS", "Changes.md", "LICENSE", "NOTICE", "README.md", "include", "patches", "src"]
+include = ["AUTHORS", "Changes.md", "LICENSE", "NOTICE", "README.md", "include", "src"]
 # CMakeLists.txt:8 sets C99 (CMAKE_C_STANDARD) with extensions off.  C11 is
 # the oldest standard Cabin can lower for MSVC.
 c-standard = "c11"
