@@ -3,16 +3,16 @@ url = "https://dist.schmorp.de/libev/Attic/libev-4.33.tar.gz"
 checksum = "sha256:507eb7b8d1015fbec5b935f34ebed15bf346bed04a11ab82b8eee848c4205aea"
 format = "tar.gz"
 strip-prefix = "libev-4.33"
-# ev.c includes "config.h" (:41-46), which configure generates from the
-# libev.m4 checks.  Patch 0001 adds a config.h without definitions under
-# cabin/, outside the public include directory, and the profiles below
-# define the HAVE_* macros those checks find.  Patch 0002 adds cabin/event.c,
-# which compiles event.c, first declaring struct timeval for it on MSVC
-# (target below).
+# Patch 0002 adds cabin/event.c, which compiles event.c, first declaring
+# struct timeval for it on MSVC (target below).
 patches = [
-  "patches/0001-add-a-config-h-for-the-cabin-profiles.patch",
   "patches/0002-compile-event-c-with-winsock-on-msvc.patch",
 ]
+# ev.c includes "config.h" (:41-46), which configure generates from the
+# libev.m4 checks.  The empty config.h under cabin/, outside the public
+# include directory, stands in for it, and the profiles below define the
+# HAVE_* macros those checks find.
+empty-files = ["cabin/config.h"]
 
 [package]
 name = "cabin-ports/libev"
@@ -64,11 +64,10 @@ include = [
 type = "library"
 sources = ["ev.c", "cabin/event.c"]
 include-dirs = ["."]
-# configure compiles with the compiler's default C dialect, a GNU one on
-# GCC and Clang.  Cabin's gnu-extensions cannot be limited to those
-# compilers, so the build is strict C11, and the Unix profile below defines
-# _DEFAULT_SOURCE, which glibc and musl imply outside strict modes.
 c-standard = "c11"
+# configure compiles with the compiler's default C dialect, a GNU one on
+# GCC and Clang.
+gnu-extensions = "if-available"
 # ev.h's EV_INLINE is "static inline" whenever __GNUC__ >= 3 (:198-202),
 # which strict C89 rejects.
 interface-c-standard = "c99"
@@ -81,12 +80,10 @@ links = "ev"
 [profile]
 include-dirs = ["cabin"]
 
-# What configure finds on every current Unix system (with glibc 2.19 or
-# later, which has _DEFAULT_SOURCE and clock_gettime in libc).  floor is in
-# libm.
+# What configure finds on every current Unix system (with glibc 2.17 or
+# later, which has clock_gettime in libc).  floor is in libm.
 [target.'cfg(family = "unix")'.profile]
 defines = [
-  "_DEFAULT_SOURCE",
   "HAVE_CLOCK_GETTIME",
   "HAVE_FLOOR",
   "HAVE_NANOSLEEP",
