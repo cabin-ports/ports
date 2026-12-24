@@ -1,0 +1,476 @@
+[package.upstream]
+url = "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.gz"
+checksum = "sha256:879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4"
+format = "tar.gz"
+strip-prefix = "curl-8.24.0"
+# Upstream's build generates it; the defines below hold its settings.
+empty-files = ["lib/curl_config.h"]
+
+[package]
+name = "cabin-ports/curl"
+version = "8.24.0"
+description = "Transfer data over HTTP, FTP, SMTP, and other protocols."
+homepage = "https://curl.se/libcurl/"
+repository = "https://github.com/curl/curl"
+documentation = "https://curl.se/libcurl/c/"
+keywords = ["http", "ftp", "tls", "network"]
+# COPYING, and the ISC license of lib/curlx/inet_ntop.c, lib/curlx/inet_pton.c,
+# and part of lib/vssh/vssh.c.
+license = "curl AND ISC"
+include = ["COPYING", "README", "include/curl", "lib"]
+
+# Requests the openssl port's own build of OpenSSL in place of the system's.
+[features]
+vendored-openssl = ["cabin-ports/openssl/vendored"]
+
+[dependencies]
+"cabin-ports/brotli" = "^1.2"
+"cabin-ports/libpsl" = "^0.23.3"
+"cabin-ports/nghttp2" = "^1.72"
+"cabin-ports/openssl" = "^4.1"
+"cabin-ports/zlib" = "^1.3"
+"cabin-ports/zstd" = "^1.5.2"
+
+# The static libcurl of upstream's default CMake build, with OpenSSL on every
+# platform.  Not ported: the curl tool, the shared library, and what needs a
+# library that the catalog lacks: SCP and SFTP, international domain names,
+# and LDAP outside Windows; nor a Unix system without a table below.
+#
+# Upstream looks for a CA bundle on the build machine.  Here, unless the
+# application names one, OpenSSL's default certificate store is used, on
+# Windows the system's.  With `vendored-openssl` the default store is a
+# directory under /usr/local/ssl.
+[target.curl]
+type = "library"
+sources = [
+  "lib/altsvc.c",
+  "lib/amigaos.c",
+  "lib/api.c",
+  "lib/bufq.c",
+  "lib/bufref.c",
+  "lib/cf-h1-proxy.c",
+  "lib/cf-h2-proxy.c",
+  "lib/cf-haproxy.c",
+  "lib/cf-https-connect.c",
+  "lib/cf-ip-happy.c",
+  "lib/cf-recvbuf.c",
+  "lib/cf-setup.c",
+  "lib/cf-socket.c",
+  "lib/cfilters.c",
+  "lib/conncache.c",
+  "lib/connect.c",
+  "lib/content_encoding.c",
+  "lib/cookie.c",
+  "lib/creds.c",
+  "lib/cshutdn.c",
+  "lib/curl_addrinfo.c",
+  "lib/curl_ed25519.c",
+  "lib/curl_fnmatch.c",
+  "lib/curl_fopen.c",
+  "lib/curl_get_line.c",
+  "lib/curl_gethostname.c",
+  "lib/curl_gssapi.c",
+  "lib/curl_memrchr.c",
+  "lib/curl_range.c",
+  "lib/curl_refcount.c",
+  "lib/curl_sasl.c",
+  "lib/curl_sha512_256.c",
+  "lib/curl_share.c",
+  "lib/curl_sspi.c",
+  "lib/curl_threads.c",
+  "lib/curl_trc.c",
+  "lib/curlx/base64.c",
+  "lib/curlx/basename.c",
+  "lib/curlx/dynbuf.c",
+  "lib/curlx/inet_ntop.c",
+  "lib/curlx/inet_pton.c",
+  "lib/curlx/multibyte.c",
+  "lib/curlx/nonblock.c",
+  "lib/curlx/snprintf.c",
+  "lib/curlx/strcopy.c",
+  "lib/curlx/strdup.c",
+  "lib/curlx/strerr.c",
+  "lib/curlx/strparse.c",
+  "lib/curlx/timediff.c",
+  "lib/curlx/timeval.c",
+  "lib/curlx/version_win32.c",
+  "lib/curlx/wait.c",
+  "lib/curlx/warnless.c",
+  "lib/curlx/win32-fopen.c",
+  "lib/curlx/winapi.c",
+  "lib/cw-out.c",
+  "lib/cw-pause.c",
+  "lib/dict.c",
+  "lib/dynhds.c",
+  "lib/easy.c",
+  "lib/easygetopt.c",
+  "lib/easyoptions.c",
+  "lib/escape.c",
+  "lib/fake_addrinfo.c",
+  "lib/file.c",
+  "lib/fileinfo.c",
+  "lib/formdata.c",
+  "lib/frzn_strs.c",
+  "lib/ftp.c",
+  "lib/ftplistparser.c",
+  "lib/getenv.c",
+  "lib/getinfo.c",
+  "lib/gopher.c",
+  "lib/hash.c",
+  "lib/headers.c",
+  "lib/hmac.c",
+  "lib/hsts.c",
+  "lib/http.c",
+  "lib/http1.c",
+  "lib/http2.c",
+  "lib/http_aws_sigv4.c",
+  "lib/http_chunks.c",
+  "lib/http_digest.c",
+  "lib/http_httpsig.c",
+  "lib/http_negotiate.c",
+  "lib/http_proxy.c",
+  "lib/idn.c",
+  "lib/if2ip.c",
+  "lib/imap.c",
+  "lib/ldap.c",
+  "lib/llist.c",
+  "lib/macos.c",
+  "lib/md5.c",
+  "lib/memdebug.c",
+  "lib/mime.c",
+  "lib/mprintf.c",
+  "lib/mqtt.c",
+  "lib/multi.c",
+  "lib/multi_ev.c",
+  "lib/multi_ntfy.c",
+  "lib/netrc.c",
+  "lib/ngh2_shim.c",
+  "lib/openldap.c",
+  "lib/parsedate.c",
+  "lib/peer.c",
+  "lib/pingpong.c",
+  "lib/pop3.c",
+  "lib/progress.c",
+  "lib/protocol.c",
+  "lib/proxy.c",
+  "lib/psl.c",
+  "lib/ptrarray.c",
+  "lib/rand.c",
+  "lib/ratelimit.c",
+  "lib/request.c",
+  "lib/rtsp.c",
+  "lib/select.c",
+  "lib/sendf.c",
+  "lib/setopt.c",
+  "lib/sha256.c",
+  "lib/slist.c",
+  "lib/smtp.c",
+  "lib/socketpair.c",
+  "lib/socks.c",
+  "lib/socks_gssapi.c",
+  "lib/socks_sspi.c",
+  "lib/splay.c",
+  "lib/strcase.c",
+  "lib/strequal.c",
+  "lib/strerror.c",
+  "lib/telnet.c",
+  "lib/tftp.c",
+  "lib/thrdpool.c",
+  "lib/thrdqueue.c",
+  "lib/transfer.c",
+  "lib/u32_ptrset.c",
+  "lib/u8_strset.c",
+  "lib/uint-bset.c",
+  "lib/uint-spbset.c",
+  "lib/uint-table.c",
+  "lib/url.c",
+  "lib/urlapi.c",
+  "lib/vauth/cleartext.c",
+  "lib/vauth/cram.c",
+  "lib/vauth/digest.c",
+  "lib/vauth/digest_sspi.c",
+  "lib/vauth/gsasl.c",
+  "lib/vauth/krb5_gssapi.c",
+  "lib/vauth/krb5_sspi.c",
+  "lib/vauth/oauth2.c",
+  "lib/vauth/spnego_gssapi.c",
+  "lib/vauth/spnego_sspi.c",
+  "lib/vauth/vauth.c",
+  "lib/vdns/asyn-ares.c",
+  "lib/vdns/asyn-base.c",
+  "lib/vdns/asyn-thrdd.c",
+  "lib/vdns/cf-dns.c",
+  "lib/vdns/dnscache.c",
+  "lib/vdns/doh.c",
+  "lib/vdns/hostip.c",
+  "lib/vdns/hostip4.c",
+  "lib/vdns/hostip6.c",
+  "lib/vdns/httpsrr.c",
+  "lib/version.c",
+  "lib/vquic/capsule.c",
+  "lib/vquic/cf-capsule.c",
+  "lib/vquic/cf-ngtcp2-cmn.c",
+  "lib/vquic/cf-ngtcp2-proxy.c",
+  "lib/vquic/cf-ngtcp2.c",
+  "lib/vquic/cf-quiche.c",
+  "lib/vquic/ngtcp2_shim.c",
+  "lib/vquic/vquic-tls.c",
+  "lib/vquic/vquic.c",
+  "lib/vssh/libssh.c",
+  "lib/vssh/libssh2.c",
+  "lib/vssh/vssh.c",
+  "lib/vtls/apple.c",
+  "lib/vtls/cipher_suite.c",
+  "lib/vtls/gtls.c",
+  "lib/vtls/hostcheck.c",
+  "lib/vtls/keylog.c",
+  "lib/vtls/mbedtls.c",
+  "lib/vtls/openssl.c",
+  "lib/vtls/rustls.c",
+  "lib/vtls/schannel.c",
+  "lib/vtls/schannel_verify.c",
+  "lib/vtls/vtls.c",
+  "lib/vtls/vtls_config.c",
+  "lib/vtls/vtls_scache.c",
+  "lib/vtls/vtls_spack.c",
+  "lib/vtls/wolfssl.c",
+  "lib/vtls/x509asn1.c",
+  "lib/ws.c",
+]
+include-dirs = ["include"]
+defines = [
+  "BUILDING_LIBCURL",
+  "CURL_DISABLE_HTTPSIG",
+  "CURL_HAVE_ZLIB",
+  "CURL_STATICLIB",
+  "HAVE_BROTLI",
+  "HAVE_CONFIG_H",
+  "HAVE_SSL_SET0_WBIO",
+  "HAVE_ZSTD",
+  "SIZEOF_CURL_OFF_T=8",
+  "USE_IPV6",
+  "USE_LIBPSL",
+  "USE_NGHTTP2",
+  "USE_OPENSSL",
+  "USE_RESOLV_THREADED",
+  "USE_UNIX_SOCKETS",
+]
+interface-defines = ["CURL_STATICLIB"]
+deps = [
+  "cabin-ports/brotli:brotlidec",
+  "cabin-ports/libpsl",
+  "cabin-ports/nghttp2",
+  "cabin-ports/openssl:crypto",
+  "cabin-ports/openssl:ssl",
+  "cabin-ports/zlib",
+  "cabin-ports/zstd",
+]
+# Upstream writes C89 (docs/internals/CODE_STYLE.md:64); C11 is the oldest
+# standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c89"
+interface-cxx-standard = "c++98"
+links = "curl"
+
+[profile]
+include-dirs = ["lib"]
+
+# The results of upstream's checks, from CMake/unix-cache.cmake and
+# CMake/win32-cache.cmake.  The BSDs, Android, and iOS are not built in CI.
+# time_t may be wider than SIZEOF_TIME_T on a 32-bit system, which only limits
+# the dates curl accepts there.
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "CURL_CA_FALLBACK",
+  "CURL_DISABLE_LDAP",
+  "CURL_DISABLE_LDAPS",
+  "HAVE_ALARM",
+  "HAVE_ARPA_INET_H",
+  "HAVE_ATOMIC",
+  "HAVE_BASENAME",
+  "HAVE_BOOL_T",
+  "HAVE_DIRENT_H",
+  "HAVE_FCHMOD",
+  "HAVE_FCNTL",
+  "HAVE_FCNTL_H",
+  "HAVE_FCNTL_O_NONBLOCK",
+  "HAVE_FNMATCH",
+  "HAVE_FREEADDRINFO",
+  "HAVE_GETADDRINFO",
+  "HAVE_GETADDRINFO_THREADSAFE",
+  "HAVE_GETEUID",
+  "HAVE_GETHOSTNAME",
+  "HAVE_GETPEERNAME",
+  "HAVE_GETPWUID",
+  "HAVE_GETPWUID_R",
+  "HAVE_GETSOCKNAME",
+  "HAVE_GETTIMEOFDAY",
+  "HAVE_GMTIME_R",
+  "HAVE_IFADDRS_H",
+  "HAVE_IF_NAMETOINDEX",
+  "HAVE_IOCTL_FIONBIO",
+  "HAVE_IOCTL_SIOCGIFADDR",
+  "HAVE_LIBGEN_H",
+  "HAVE_NETDB_H",
+  "HAVE_NETINET_IN_H",
+  "HAVE_NETINET_IP_H",
+  "HAVE_NETINET_TCP_H",
+  "HAVE_NETINET_UDP_H",
+  "HAVE_NET_IF_H",
+  "HAVE_OPENDIR",
+  "HAVE_PIPE",
+  "HAVE_POLL",
+  "HAVE_POLL_H",
+  "HAVE_PWD_H",
+  "HAVE_REALPATH",
+  "HAVE_RECV",
+  "HAVE_SA_FAMILY_T",
+  "HAVE_SCHED_YIELD",
+  "HAVE_SEND",
+  "HAVE_SENDMSG",
+  "HAVE_SIGACTION",
+  "HAVE_SIGNAL",
+  "HAVE_SIGSETJMP",
+  "HAVE_SOCKADDR_IN6_SIN6_SCOPE_ID",
+  "HAVE_SOCKET",
+  "HAVE_SOCKETPAIR",
+  "HAVE_STDATOMIC_H",
+  "HAVE_STDBOOL_H",
+  "HAVE_STRINGS_H",
+  "HAVE_STRUCT_SOCKADDR_STORAGE",
+  "HAVE_STRUCT_TIMEVAL",
+  "HAVE_SUSECONDS_T",
+  "HAVE_SYS_IOCTL_H",
+  "HAVE_SYS_PARAM_H",
+  "HAVE_SYS_POLL_H",
+  "HAVE_SYS_SELECT_H",
+  "HAVE_SYS_UN_H",
+  "HAVE_THREADS_POSIX",
+  "HAVE_UNISTD_H",
+  "SIZEOF_LONG=__SIZEOF_LONG__",
+  "SIZEOF_OFF_T=8",
+  "SIZEOF_SIZE_T=__SIZEOF_SIZE_T__",
+  "SIZEOF_TIME_T=__SIZEOF_LONG__",
+  "_FILE_OFFSET_BITS=64",
+]
+
+# Android has pthreads in libc.  It has getifaddrs, and fseeko with a 64-bit
+# offset on a 32-bit system, only from API level 24.
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+defines = ["HAVE_DECL_FSEEKO", "HAVE_FSEEKO", "HAVE_GETIFADDRS"]
+link-libs = ["pthread"]
+
+# Not on Linux: the strerror_r of glibc and of musl differ, and Cabin reports a
+# musl machine as "gnu".  curl calls strerror there, which is thread-safe in
+# musl and in glibc from 2.32.
+[target.'cfg(all(family = "unix", not(os = "linux")))'.profile]
+defines = ["HAVE_POSIX_STRERROR_R", "HAVE_STRERROR_R"]
+
+[target.'cfg(all(family = "unix", not(any(os = "linux", os = "android"))))'.profile]
+defines = ["HAVE_SYS_SOCKIO_H"]
+
+[target.'cfg(all(family = "unix", not(any(os = "macos", os = "ios"))))'.profile]
+defines = [
+  "HAVE_ACCEPT4",
+  "HAVE_CLOCK_GETTIME_MONOTONIC",
+  "HAVE_MEMRCHR",
+  "HAVE_PIPE2",
+  "HAVE_SENDMMSG",
+]
+
+[target.'cfg(any(os = "linux", os = "android", os = "freebsd", os = "netbsd"))'.profile]
+defines = ["HAVE_EVENTFD", "HAVE_SYS_EVENTFD_H"]
+
+[target.'cfg(any(os = "linux", os = "openbsd"))'.profile]
+defines = ["HAVE_EXPLICIT_BZERO"]
+
+# _GNU_SOURCE is upstream's own, for accept4, pipe2, and sendmmsg.
+[target.'cfg(os = "linux")'.profile]
+defines = [
+  "CURL_OS=\"Linux\"",
+  "HAVE_CLOCK_GETTIME_MONOTONIC_RAW",
+  "_GNU_SOURCE",
+]
+
+[target.'cfg(os = "android")'.profile]
+defines = ["CURL_OS=\"Android\"", "HAVE_NETINET_IN6_H"]
+
+[target.'cfg(os = "freebsd")'.profile]
+defines = ["CURL_OS=\"FreeBSD\"", "HAVE_MEMSET_S"]
+
+[target.'cfg(os = "netbsd")'.profile]
+defines = ["CURL_OS=\"NetBSD\""]
+
+[target.'cfg(os = "openbsd")'.profile]
+defines = ["CURL_OS=\"OpenBSD\""]
+
+# Apple declares memset_s by default only in the GNU dialects upstream builds.
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+defines = [
+  "HAVE_CLOCK_GETTIME_MONOTONIC",
+  "HAVE_MACH_ABSOLUTE_TIME",
+  "HAVE_MEMSET_S",
+  "__STDC_WANT_LIB_EXT1__=1",
+]
+
+[target.'cfg(all(any(os = "macos", os = "ios"), any(cc = "apple-clang", cc = "clang")))'.profile]
+defines = ["HAVE_BUILTIN_AVAILABLE=1"]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["CURL_OS=\"Darwin\""]
+frameworks = ["CoreFoundation", "CoreServices", "SystemConfiguration"]
+
+[target.'cfg(os = "ios")'.profile]
+defines = ["CURL_OS=\"iOS\""]
+
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "CURL_CA_NATIVE",
+  "CURL_OS=\"Windows\"",
+  "HAVE_BOOL_T",
+  "HAVE_CLOSESOCKET",
+  "HAVE_FCNTL_H",
+  "HAVE_FREEADDRINFO",
+  "HAVE_GETADDRINFO",
+  "HAVE_GETADDRINFO_THREADSAFE",
+  "HAVE_GETHOSTNAME",
+  "HAVE_GETPEERNAME",
+  "HAVE_GETSOCKNAME",
+  "HAVE_IOCTLSOCKET_FIONBIO",
+  "HAVE_IO_H",
+  "HAVE_LDAP_SSL",
+  "HAVE_RECV",
+  "HAVE_SEND",
+  "HAVE_SIGNAL",
+  "HAVE_SOCKADDR_IN6_SIN6_SCOPE_ID",
+  "HAVE_SOCKET",
+  "HAVE_STDBOOL_H",
+  "HAVE_STRUCT_SOCKADDR_STORAGE",
+  "HAVE_STRUCT_TIMEVAL",
+  "SIZEOF_LONG=4",
+  "USE_WIN32_LDAP",
+]
+link-libs = ["ws2_32", "iphlpapi", "bcrypt", "crypt32", "wldap32"]
+
+[target.'cfg(all(os = "windows", any(arch = "x86_64", arch = "aarch64")))'.profile]
+defines = ["SIZEOF_SIZE_T=8"]
+
+[target.'cfg(all(os = "windows", not(any(arch = "x86_64", arch = "aarch64"))))'.profile]
+defines = ["SIZEOF_SIZE_T=4"]
+
+[target.'cfg(all(os = "windows", not(any(cc = "gcc", env = "gnu"))))'.profile]
+defines = ["SIZEOF_OFF_T=4", "SIZEOF_TIME_T=8", "ssize_t=intptr_t"]
+
+[target.'cfg(all(os = "windows", any(cc = "gcc", env = "gnu")))'.profile]
+defines = [
+  "HAVE_ATOMIC",
+  "HAVE_BASENAME",
+  "HAVE_LIBGEN_H",
+  "HAVE_STDATOMIC_H",
+  "HAVE_STRINGS_H",
+  "HAVE_SYS_PARAM_H",
+  "HAVE_UNISTD_H",
+  "SIZEOF_OFF_T=8",
+  "SIZEOF_TIME_T=__SIZEOF_POINTER__",
+  "_FILE_OFFSET_BITS=64",
+]
