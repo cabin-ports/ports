@@ -13,13 +13,24 @@
 # that is no port's and not documentation, or removes a version.
 # `publish` selects what a publish run uploads instead: the versions
 # that differ and what they depend on, never a dependent; a removed
-# version and every other file count for nothing.
+# version and every other file count for nothing.  It leaves out each
+# version without a `package.sha256`, which no source review cleared.
 set -euo pipefail
 
 table=$1
 mode=${2:-verify}
 out="$(mktemp)"
 finish() {
+  if [[ $mode == publish ]]; then
+    selected="$(mktemp)"
+    while IFS= read -r manifest; do
+      if [[ -f ${manifest%/cabin.toml}/package.sha256 ]]; then
+        echo "$manifest" >>"$selected"
+      fi
+    done <"$out"
+    echo "of those, $(wc -l <"$selected") have a package.sha256" >&2
+    out=$selected
+  fi
   cat "$out"
   if [[ -s $out ]]; then
     echo "work=true" >>"${GITHUB_OUTPUT:-/dev/null}"

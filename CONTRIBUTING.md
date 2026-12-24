@@ -31,7 +31,7 @@ canonical scoped identity (`cabin-ports/<name>`) and a complete `[package.upstre
 
 ```
 ports/<prefix>/<name>/<version>/
-  cabin.toml   the published manifest
+  cabin.toml   the manifest
   patches/     unified diffs declared by [package.upstream].patches, if any
   build.c      the build script (or build.cpp), if any
   tests/       the consumer test (main.cc, main.c) and consumer packages; never published
@@ -44,16 +44,16 @@ groups directories; it is not part of the package identity.  CI fails any other 
 above a version directory, and a manifest that declares another name or version than its directory
 names.
 
-The manifest, the patches, and the build script publish verbatim, as the port's
-[recipe](https://cabinpkg.com/docs/artifacts/#recipes): editing a byte of them - a comment
-included - changes the published archive.  `tests/` is never published.  Cabin's
+The manifest, the patches, and the build script are the port's
+[recipe](https://cabinpkg.com/docs/artifacts/#recipes), from which its
+[source package](docs/maintaining.md#source-packages) is made: editing them - even a comment in
+`cabin.toml` - can change the published archive.  `tests/` is never published.  Cabin's
 [anatomy of a foundation port](https://cabinpkg.com/docs/foundation-ports/#anatomy-of-a-foundation-port)
 lists what the manifest may declare.
 
 `package.sha256` marks a version whose complete sources the maintainers have reviewed for
-distribution, and names the archive they reviewed.  CI then also verifies the version as a
-[source package](docs/maintaining.md#source-packages).  A change to the bytes of that archive
-needs the review again, and the checksum CI reports for it.
+distribution ([Source review](#source-review)), and names the archive they reviewed.  CI then also
+verifies the version as a source package, and only such a version is published.
 
 A `library` target that embodies a well-known native library claims its identity with
 [`links`](https://cabinpkg.com/docs/manifest/#links) (`zlib` claims `"z"`), judged against
@@ -63,7 +63,7 @@ own symbol namespace claims its own identity (`miniz` claims `"miniz"`, not `"z"
 ## Upstream sources
 
 Ports reach consumers as published `cabin-ports/*` registry packages
-([Recipe distribution](docs/publishing.md#recipe-distribution) describes what they hold); nothing
+([Source distribution](docs/publishing.md#source-distribution) describes what they hold); nothing
 here is consumed from a user's manifest directly.
 
 To rebuild a port's sources, Cabin downloads the archive, verifies its pinned checksum, safely
@@ -249,20 +249,17 @@ requires it build only
 
 ## Licenses and notices
 
-What a port distributes is its recipe
-([Recipe distribution](docs/publishing.md#recipe-distribution)).  Upstream's files reach the user
-from upstream's archive, with upstream's own license files and notices, and the user's Cabin copies
-and patches them in the user's tree.  A port keeps those notices intact and declares the package's
-terms as upstream states them.  It does not repair gaps in upstream's notices, and it does not make
-sources or builds ready for redistribution: a user who redistributes sources, a vendor directory,
-or what they build meets the licenses of what they redistribute.
+A port in the catalog is a recipe, and the registry distributes the package made from it once its
+sources have been reviewed ([Source review](#source-review)).  A port keeps upstream's license
+files and notices intact and declares the package's terms as upstream states them.  It does not
+repair gaps in upstream's notices.  A user who redistributes sources, a vendor directory, or what
+they build meets the licenses of what they redistribute.
 
 A port's license information is a best effort that relies on upstream's own statements.  It is
 not legal advice, and no review certifies it: a port does not promise that its `license` is
-complete, that the package's terms suit a consumer's product, or that the package is cleared for
-redistribution.  Consumers assess their own use.  Whoever contributes a port, a patch, or a
-build script answers for what they submit and for having the right to submit it, and the
-maintainers answer for what the catalog publishes, which is the recipe.
+complete or that the package's terms suit a consumer's product.  Consumers assess their own use.
+Whoever contributes a port, a patch, or a build script answers for what they submit and for having
+the right to submit it, and the maintainers answer for what they publish.
 
 - **Rely on what upstream declares.**  A port's terms come from upstream's license and notice
   files, the headers of the files the package includes, and the third-party terms upstream
@@ -285,8 +282,8 @@ maintainers answer for what the catalog publishes, which is the recipe.
   removed lines), or a build script carries code whose license asks for a notice with a copy of
   it, `cabin.toml` keeps that notice in comments, under a line that names the file, the code,
   and the license clause.
-- **`license` is metadata.**  The `[package] license` SPDX expression describes the package the
-  user's Cabin rebuilds - upstream's files as `include` selects them, with the port's patches
+- **`license` is metadata.**  The `[package] license` SPDX expression describes the package Cabin
+  makes from the recipe - upstream's files as `include` selects them, with the port's patches
   applied - never the recipe's own files: `AND` between components under different terms, `OR`
   where upstream offers a choice, `WITH` for an exception.  It has no term for a file the package
   does not include; where tests, docs, or tools carry other terms, prefer narrowing
@@ -315,9 +312,20 @@ maintainers answer for what the catalog publishes, which is the recipe.
   ships what they build then passes it on ([Published versions](#published-versions)).  Adding or
   removing a notice resolves neither, and a gap in upstream's notices alone excludes nothing.
   Material that such builds do not compile - comments, or a fallback for platforms Cabin does not
-  support - stays in upstream's sources, which Cabin does not pass on, and excludes nothing
-  unless the recipe itself carries it; the version's `cabin.toml` names any setting with which a
-  consumer could still compile it.
+  support - excludes nothing from the catalog unless the recipe itself carries it; the
+  [source review](#source-review) decides whether a package may hold it.  The version's
+  `cabin.toml` names any setting with which a consumer could still compile it.
+
+### Source review
+
+A maintainer adds `package.sha256` after reading the files of the source package itself, not only
+the port.  The package must carry every license text and notice that the terms of its files require
+with a copy, and nothing in it may lack a stated permission to redistribute it.  While a material
+question about either is open, the version stays unpublished.  Where the package lacks a text that
+upstream ships, name that file in `[package] include`; where it holds a file that must not be
+distributed and that no build needs, leave the file out of it.  A change to the archive's bytes
+needs the review again, and then the checksum CI reports.  Read the comments the tool did not keep
+([Source packages](docs/maintaining.md#source-packages)) for such a notice too.
 
 ## Consumer tests
 
@@ -426,9 +434,8 @@ selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
 - A pull request merges only once CI passes on every platform it checks
   ([CI](docs/maintaining.md#ci)) and review approves it.  Never weaken a check to make a port
   mergeable.
-- A port version in the catalog that passes validation is eligible for publication, and while
-  automatic publishing is on, a merged port publishes by default
-  ([Enabling and disabling](docs/publishing.md#enabling-and-disabling)).  Upstream bugs and
+- What the registry gets of the catalog is under
+  [Eligibility](docs/publishing.md#eligibility).  Upstream bugs and
   vulnerabilities short of a concrete critical security risk, quality concerns, gaps in
   upstream's notices, and open questions keep no version out: investigate, decide, and fix
   packaging problems as above.  Only a
