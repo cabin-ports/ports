@@ -316,7 +316,7 @@ maintainers answer for what the catalog publishes, which is the recipe.
 ## Consumer tests
 
 `cabin publish` verifies a port by its
-[consumer tests](https://cabinpkg.com/docs/package-format/#port-consumer-tests): it rebuilds the
+[consumer tests](https://cabinpkg.com/docs/package-format/#consumer-tests): it rebuilds the
 package from the recipe as a registry consumer would, builds a generated consumer package against
 it, and runs that package's test programs.  The port's consumer test is such a program, so a new
 port must include a meaningful one that exercises a real public API and checks its behavior.  An
