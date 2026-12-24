@@ -3,41 +3,6 @@ url = "https://github.com/OctoMap/octomap/archive/refs/tags/v1.10.1.tar.gz"
 checksum = "sha256:b6b6c10c99ab15701dd105840e7d4cf18e226eb68714dd4bdfe049dede5cd489"
 format = "tar.gz"
 strip-prefix = "octomap-1.10.1"
-# The patch makes MapCollection.hxx's path separator choice (:286, :304)
-# test _WIN32, which every Windows compiler predefines, instead of WIN32,
-# which CMake passes to MSVC builds and MinGW GCC predefines only in its
-# GNU modes.  The header is compiled in the consumer, and Cabin passes
-# neither, so Windows consumers would otherwise split and join map
-# paths on '/'.
-# New BSD License notice of octomap/include/octomap/MapCollection.hxx, whose lines 0001 carries (the
-# License's condition that redistributions of source code retain it):
-# Copyright (c) 2009-2013, K.M. Wurm and A. Hornung, University of Freiburg
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are met:
-#
-#     * Redistributions of source code must retain the above copyright
-#       notice, this list of conditions and the following disclaimer.
-#     * Redistributions in binary form must reproduce the above copyright
-#       notice, this list of conditions and the following disclaimer in the
-#       documentation and/or other materials provided with the distribution.
-#     * Neither the name of the University of Freiburg nor the names of its
-#       contributors may be used to endorse or promote products derived from
-#       this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-# POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-test-the-predefined-win32-macro.patch"]
 
 # The tag archive holds three projects; this port is the octomap one in
 # octomap/.  octovis (a Qt viewer) and dynamicEDT3D (a distance-map library
@@ -60,7 +25,6 @@ include = [
   "octomap/src/Pointcloud.cpp",
   "octomap/src/ScanGraph.cpp",
   "octomap/src/math",
-  "patches",
 ]
 
 # The two libraries octomap/CMakeLists.txt builds, octomath
@@ -106,3 +70,11 @@ cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
 links = "octomap"
 deps = [{ name = "octomath", public = true }]
+
+# MapCollection.hxx picks its path separator by testing WIN32 (:286,
+# :304), which CMake passes to MSVC builds and MinGW GCC predefines only
+# in its GNU modes.  Cabin passes neither, and the header is compiled in
+# the consumer, so Windows consumers get WIN32 here; without it they
+# would split and join map paths on '/'.
+[target.'cfg(os = "windows")'.interface-defines]
+octomap = ["WIN32"]
