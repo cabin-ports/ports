@@ -104,6 +104,8 @@ frameworks = ["CoreAudio", "CoreFoundation", "CoreMIDI"]
 [target.'cfg(os = "windows")'.interface-defines]
 stk = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
 
+# RtAudio.cpp's DirectSound code calls GetDesktopWindow, in user32, which
+# CMake's MSVC default libraries include and Cabin's do not.
 [target.'cfg(os = "windows")'.profile]
 defines = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
-link-libs = ["winmm", "ole32", "wsock32", "dsound"]
+link-libs = ["winmm", "ole32", "wsock32", "dsound", "user32"]
