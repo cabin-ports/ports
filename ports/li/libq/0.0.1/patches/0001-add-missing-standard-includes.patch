@@ -35,11 +35,12 @@
  #	pragma warning( push )
 --- a/libs/q/include/q/pp.hpp
 +++ b/libs/q/include/q/pp.hpp
-@@ -16,6 +16,8 @@
+@@ -16,6 +16,9 @@
  
  #ifndef LIBQ_PP_HPP
  #define LIBQ_PP_HPP
 +// Changed for cabin-ports on 2026-12-03: add missing standard includes.
++#include <cstdint>
 +#include <type_traits>
  
  #ifdef _WIN32
