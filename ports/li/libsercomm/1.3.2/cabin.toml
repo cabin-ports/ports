@@ -3,14 +3,10 @@ url = "https://github.com/ingeniamc/sercomm/archive/refs/tags/1.3.2.tar.gz"
 checksum = "sha256:0ec80358098b1063e4d940e3864affed86909ae0332e1577ea2fad0f37b5f0e4"
 format = "tar.gz"
 strip-prefix = "sercomm-1.3.2"
-# Patch 0001 fills config.h, which CMake configures from config.h.in
-# (CMakeLists.txt:66, installed as sercomm/config.h, :300-304): SER_VERSION is
-# the project version, and SER_STATIC is set because Cabin builds a static
-# library (CMakeLists.txt:62-64; without it common.h:50-62 makes SER_EXPORT
-# dllimport for cl consumers).  Patch 0002 is upstream's 51c238a8 (master): dev.h
+# Patch 0002 is upstream's 51c238a8 (master): dev.h
 # ends with SER_BEGIN_DECL where it needs SER_END_DECL, so a C++ file including
 # it fails (measured, clang++ -std=c++98: "expected '}'").
-# MIT License notice of config.h.in and dev.h, whose lines 0001 and 0002 carry
+# MIT License notice of dev.h, whose lines 0002 carries
 # (the License's condition that copies include it):
 # Copyright (c) 2017 Ingenia-CAT S.L.
 #
@@ -32,14 +28,19 @@ strip-prefix = "sercomm-1.3.2"
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 patches = [
-  "patches/0001-configure-config-h.patch",
   "patches/0002-close-extern-c-in-dev-h.patch",
 ]
 
-# config.h beside the public headers, where common.h includes it from.
+# config.h beside the public headers, where common.h includes it from, filled
+# as CMake configures it (CMakeLists.txt:66, installed as sercomm/config.h,
+# :300-304): SER_VERSION is the project version with no Git suffix
+# (WITH_GITINFO is off, :39, :46-55), and SER_STATIC is set because Cabin builds
+# a static library (:62-64; without it common.h:50-62 makes SER_EXPORT
+# dllimport for cl consumers).
 [[package.upstream.copy]]
 from = "config.h.in"
 to = "include/public/sercomm/config.h"
+fill = { PROJECT_VERSION = "1.3.2", PROJECT_VERSION_EXTRA = "", SER_STATIC = true }
 
 # The sources include their private header as "sercomm/err.h", which CMake
 # resolves through include/ ahead of include/public/ (CMakeLists.txt:138-146);
