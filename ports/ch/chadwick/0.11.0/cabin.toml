@@ -8,12 +8,9 @@ strip-prefix = "chadwick-0.11.0"
 # first failed with "unknown type name 'FILE'" (measured).  league.h gets the
 # header from roster.h, which it includes, and book.h from game.h, which it needs
 # first (measured).
-# Patch 0002 defines ssize_t for cl in src/cwlib/file.c, which uses it without
-# a definition; check-windows failed with "file.c(36): error C2061: syntax
-# error: identifier 'cw_getline'" (measured).
-# GPL-2.0 section 1 notices of src/cwlib/file.h, game.h, roster.h and file.c,
-# whose lines 0001 (the headers, copied to include/chadwick/) and 0002 (file.c) carry (the License's
-# condition that copies keep them).  The four are identical:
+# GPL-2.0 section 1 notices of src/cwlib/file.h, game.h and roster.h (copied to
+# include/chadwick/), whose lines 0001 carries (the License's condition that
+# copies keep them).  The three are identical:
 # Copyright (c) 2002-2026, Dr T L Turocy (ted.turocy@gmail.com)
 #                          Chadwick Baseball Bureau (http://www.chadwick-bureau.com)
 #
@@ -30,10 +27,7 @@ strip-prefix = "chadwick-0.11.0"
 # You should have received a copy of the GNU General Public License
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-patches = [
-  "patches/0001-include-stdio-h-for-file.patch",
-  "patches/0002-define-ssize-t-for-msvc.patch",
-]
+patches = ["patches/0001-include-stdio-h-for-file.patch"]
 
 # The headers have no extern "C" guards: a C++ consumer must wrap the include
 # in extern "C"; without it the link fails with undefined symbol
@@ -116,3 +110,10 @@ links = "chadwick"
 # in the compiler's default GNU dialect.
 [target.'cfg(os = "linux")'.profile]
 defines = ["_DEFAULT_SOURCE"]
+
+# src/cwlib/file.c uses ssize_t without defining it, and the headers of the MSVC
+# toolchain have none; without this check-windows failed with "file.c(36): error
+# C2061: syntax error: identifier 'cw_getline'" (measured).  <stdio.h> declares
+# ptrdiff_t there, ahead of the first use.  MinGW's headers have ssize_t.
+[target.'cfg(any(cc = "msvc", cc = "clang-cl", all(os = "windows", cc = "clang")))'.profile]
+defines = ["ssize_t=ptrdiff_t"]
