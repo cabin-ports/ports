@@ -3,20 +3,14 @@ url = "https://github.com/tplgy/cppcodec/archive/refs/tags/v0.2.tar.gz"
 checksum = "sha256:0edaea2a9d9709d456aa99a1c3e17812ed130f9ef2b5c2d152c230a5cbc5c482"
 format = "tar.gz"
 strip-prefix = "cppcodec-0.2"
-# Two upstream commits from master after v0.2, verbatim and in upstream's
-# order; each changes only cppcodec/detail/stream_codec.hpp and neither
-# changes behaviour:
-# - 0001, 9f67d7026d ("Fix #62"), parenthesizes std::numeric_limits<T>::max()
-#   and min() (:190-191), so the headers compile after <windows.h> without
-#   NOMINMAX.  vcpkg applies the same commit.
-# - 0002, d3cab2d329 ("Fix #59"), makes padder's member template operator()
-#   a static pad() (:54-70) and calls it from encode() after the tail
-#   symbols (:141-149).  v0.2 calls the operator without `template` when
-#   _MSC_VER is defined (:96-101), which clang rejects (upstream issue #79,
-#   still open, from clang on Windows).  Checked only by proxy: clang with
-#   _MSC_VER defined, syntax only, rejects the headers at :98 without this
-#   patch and accepts them with it; clang-cl itself is not verified.
-# MIT License notice of cppcodec/detail/stream_codec.hpp, whose lines 0001 and 0002 carry (the
+# Patch 0001: v0.2 calls padder's member template operator() without `template`
+# when _MSC_VER is defined (detail/stream_codec.hpp:96-101), which clang rejects
+# (upstream issue #79, from clang on Windows), so the patch takes that branch
+# only without __clang__.  Checked only by proxy, syntax only: clang with
+# _MSC_VER defined rejects the headers at :98 without the patch and accepts them
+# with it, and so does clang-cl 23 for x86_64-pc-windows-msvc with a header-free
+# copy of that code; clang-cl is not verified against the headers themselves.
+# MIT License notice of cppcodec/detail/stream_codec.hpp, whose lines 0001 carries (the
 # License's condition that copies include it):
 # Copyright (C) 2015 Topology LP
 # Copyright (C) 2018 Jakob Petsovits
@@ -39,10 +33,7 @@ strip-prefix = "cppcodec-0.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 # IN THE SOFTWARE.
-patches = [
-  "patches/0001-parenthesize-numeric-limits-max-and-min.patch",
-  "patches/0002-call-padder-from-encode.patch",
-]
+patches = ["patches/0001-use-the-template-keyword-with-clang.patch"]
 
 [package]
 name = "cabin-ports/cppcodec"
@@ -66,7 +57,10 @@ include = ["LICENSE", "cppcodec", "patches"]
 # include root (CMakeLists.txt:33-62, 73-76), so consumers write
 # `#include <cppcodec/base64_rfc4648.hpp>`.  C++11 is upstream's minimum
 # (:11-15).  Not shipped: the example and tool programs, the tests and the
-# pkg-config file.  Upstream limitation, not patched: decode() forms
+# pkg-config file.  Upstream limitations, not patched: the headers do not compile
+# after <windows.h> without NOMINMAX, whose max and min macros replace
+# std::numeric_limits<T>::max() and min() (detail/stream_codec.hpp:190-191;
+# check-windows: error C2589, measured), so define NOMINMAX; and decode() forms
 # pointers past the end of arrays without dereferencing them, which the
 # standard leaves undefined: its padding counter, past its index array,
 # when the input carries more padding than a block holds

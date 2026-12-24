@@ -1,6 +1,7 @@
-// cppcodec is C++-only.  On Windows, <windows.h> comes first and without
-// NOMINMAX, so its min and max macros are live when the headers compile.
+// cppcodec is C++-only.  On Windows, <windows.h> comes first, with the NOMINMAX
+// that the headers need after it.
 #ifdef _WIN32
+#define NOMINMAX
 #include <windows.h>
 #endif
 
