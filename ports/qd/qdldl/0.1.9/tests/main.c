@@ -4,6 +4,7 @@
    input that the elimination tree rejects. */
 #include <qdldl.h>
 
+#include <limits.h>
 #include <math.h>
 #include <stdio.h>
 
@@ -34,6 +35,10 @@ int main(void) {
 
     check(QDLDL_VERSION_MAJOR == 0 && QDLDL_VERSION_MINOR == 1 && QDLDL_VERSION_PATCH == 9, "version");
     check(sizeof(QDLDL_float) == sizeof(double) && sizeof(QDLDL_bool) == 1, "types");
+    check(sizeof(QDLDL_int) == sizeof(long long) && QDLDL_INT_MAX == LLONG_MAX, "index type");
+#if !defined(QDLDL_LONG) || defined(QDLDL_FLOAT)
+    check(0, "QDLDL_LONG and QDLDL_FLOAT");
+#endif
 
     check(QDLDL_etree(n, Ap, Ai, work, Lnz, etree) == 2, "etree total");
     check(Lnz[0] == 1 && Lnz[1] == 1 && Lnz[2] == 0, "Lnz");
