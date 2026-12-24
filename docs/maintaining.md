@@ -109,12 +109,11 @@ the macOS image's OpenCL framework lists none, and the Windows image registers n
 implementation.  So a consumer package that runs a kernel requires its port under
 `cfg(os = "linux")`.
 
-`check-linux` installs the distribution's libudev development files (`libudev-dev`), which a
-port that links the system's libudev on Linux compiles against.
-
-It also installs what GLFW needs to build its X11 and Wayland backends: the development files of
-Xlib, Xcursor, Xi, Xinerama, Xrandr, Wayland, and xkbcommon, and, with Wayland's, the program
-`wayland-scanner`.  It starts no display server.
+`check-linux` installs the development files of the system libraries that ports use on Linux
+for windows, graphics, sound, and input: X11, Wayland with the program `wayland-scanner`,
+OpenGL, ALSA, PulseAudio, PipeWire, libudev, libusb, D-Bus, and others the workflow lists.  A
+port may build without some of these and leave a feature out, so add what a new port looks for.
+No display or sound server runs.
 
 The publish workflow's `prepare` job verifies ports as `check-linux` does, consumer tests
 included, so it sets up the same servers, OpenCL, development files, and MPI.

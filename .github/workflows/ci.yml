@@ -179,17 +179,19 @@ jobs:
       # whose root password is root, and the distribution's Redis, which
       # starts once installed.  For a probe's OpenCL kernel, PoCL's CPU
       # device, and the distribution's ICD loader, which the probe links
-      # as libOpenCL.  The image holds no libudev development files,
-      # which a port that links the system's libudev compiles against.
-      # The X11 and Wayland files, wayland-scanner included, are what GLFW
-      # needs to build both of its Linux backends.
-      - name: Start MySQL and install Redis, OpenCL, libudev, and window system headers
+      # as libOpenCL.  Then, in rows, the development files of the
+      # libraries that ports use on Linux: X11 and Wayland, wayland-scanner
+      # included; OpenGL and direct output; sound; and input, text, and I/O.
+      - name: Start MySQL and install Redis, OpenCL, and the window, sound, and input libraries
         if: runner.os == 'Linux'
         run: |
           sudo systemctl start mysql.service
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev libudev-dev \
-            libwayland-dev libxkbcommon-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev
+          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev \
+            libdecor-0-dev libwayland-dev libxcursor-dev libxi-dev libxinerama-dev libxkbcommon-dev libxrandr-dev libxss-dev libxtst-dev \
+            libdrm-dev libegl-dev libgbm-dev libgl-dev libgles-dev \
+            libasound2-dev libjack-dev libpipewire-0.3-dev libpulse-dev libsndio-dev \
+            libdbus-1-dev libfribidi-dev libibus-1.0-dev libthai-dev libudev-dev libusb-1.0-0-dev liburing-dev
 
       # A probe finds OpenSSL's DLLs through PATH: these, before any
       # other program's copy.
