@@ -18,16 +18,11 @@ strip-prefix = "lemon-1.3.1"
 # and 0003 are conan-center-index's portability fixes: random.h's register
 # keyword, which C++17 removes, and array_map.h and path.h's
 # std::allocator construct and destroy calls, which C++20 removes, kept for
-# older standards.  Patch 0004 tests _WIN32 where upstream tests WIN32,
-# which compilers predefine only in GNU dialects and upstream's MSVC build
-# gets from CMake's default flags (bits/windows.cc:24, 43, 58, 97, 123, 135,
-# 145, 153 and 160; graph_to_eps.h:28 and 677; random.h:74, 608, 628 and
-# 650; time_measure.h:26 and 105).
+# older standards.
 patches = [
   "patches/0001-add-a-config-h-for-a-build-without-lp-solvers.patch",
   "patches/0002-remove-the-register-keyword-for-cxx17.patch",
   "patches/0003-use-allocator-traits-for-cxx20.patch",
-  "patches/0004-test-the-predefined-win32-macro.patch",
 ]
 
 [package]
@@ -71,3 +66,12 @@ links = "emon"
 # NDK has no libpthread.
 [target.'cfg(all(family = "unix", not(os = "android")))'.profile]
 link-libs = ["pthread"]
+
+# bits/windows.cc and the public graph_to_eps.h, random.h and time_measure.h
+# select their Windows code by WIN32, which CMake's default MSVC flags define
+# for every compile; cl, and GCC and Clang under a strict -std=, do not.
+[target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
+
+[target.'cfg(os = "windows")'.interface-defines]
+lemon = ["WIN32"]
