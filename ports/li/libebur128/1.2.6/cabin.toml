@@ -44,6 +44,9 @@ include-dirs = ["ebur128/queue"]
 # dialect exposes M_PI, which strict -std=c11 hides on glibc.
 [target.'cfg(os = "linux")'.profile]
 defines = ["_DEFAULT_SOURCE"]
+
+# CMake links libm wherever it finds one.
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
 link-libs = ["m"]
 
 [target.'cfg(os = "windows")'.profile]

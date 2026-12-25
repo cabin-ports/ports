@@ -114,9 +114,10 @@ int main(void) {
   CHECK(isinf(dbl) && dbl < 0 && *end == '\0');
   /* Just above halfway between 1 and the next float.  strtof, which
      xchange.c takes on Linux with the define in cabin.toml, rounds it up;
-     elsewhere it goes through a double, whose tie rounds to even, to 1. */
+     elsewhere, Android included, it goes through a double, whose tie rounds
+     to even, to 1. */
   flt = xParseFloat("1.0000000596046447753906250001", NULL);
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
   CHECK(flt == 1.00000011920928955078125f);
 #else
   CHECK(flt == 1.0f);
