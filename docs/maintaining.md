@@ -49,8 +49,10 @@ maintainability"), `gh actions-lock --verify`, and `cargo fmt`, `clippy`, and `t
 While GitHub's hosted macOS runners are
 [short of capacity](https://github.com/orgs/community/discussions/211885), only the scheduled run
 has `check-macos`, and `required` does not need it: a pull request, one that moves the macOS image
-included, merges without a check on macOS.  A port still has to build there, and one that does not
-surfaces at the next scheduled run, which may be after it was published.
+included, merges without a check on macOS.  A port still has to build there: one that does not
+surfaces at the next scheduled run, and the publish workflow, which verifies on macOS what it
+uploads, does not publish it.  A `check-macos` that ends as cancelled after about 15 minutes got no
+runner and says nothing about the ports: rerun the failed jobs.
 
 The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
 it shows what no commit records, an archive gone upstream or an image change that breaks a port,
@@ -116,7 +118,8 @@ port may build without some of these and leave a feature out, so add what a new 
 No display or sound server runs.
 
 The publish workflow's `prepare` job verifies ports as `check-linux` does, consumer tests
-included, so it sets up the same servers, OpenCL, development files, and MPI.
+included, so it sets up the same servers, OpenCL, development files, and MPI; its `prepare-macos`
+job, as `check-macos` does.
 
 Those packages and Open MPI come from Ubuntu's archive.  `check-linux` first removes the image's
 only other APT source, `packages.microsoft.com`: nothing the checks install comes from it, and

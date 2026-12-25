@@ -112,13 +112,13 @@ summaries, lists of settings or ports, or script source into prose.
 - `publish.yml` keeps credentials away from port code (docs/publishing.md, "Execution
   boundaries").  Only the `publish` job and the curl-only, checkout-free `exchange-check` probe
   request `id-token: write`, the privileged jobs, and no job requests `contents: write`; grant
-  neither to another job, and never widen what a privileged job executes.  Only `prepare` builds
-  ports and runs their consumer tests, with no OIDC token and no write permission.  No job after
-  it restores a cache or executes anything `prepare` could have written, and `publish` takes the
-  artifacts of `build` and `sources` only by the ids they output.  `sources` alone reads upstream's
-  archives, with the tool it builds, and `publish` uploads no archive but the one the commit's
-  `package.sha256` names.  `publish` installs no toolchain or dependency and runs only
-  `.github/scripts/` at `github.workflow_sha`, checked out with
+  neither to another job, and never widen what a privileged job executes.  Only `prepare` and
+  `prepare-macos` build ports and run their consumer tests, with no OIDC token and no write
+  permission.  No job after them restores a cache or executes anything they could have written, and
+  `publish` takes the artifacts of `build` and `sources` only by the ids they output.  `sources`
+  alone reads upstream's archives, with the tool it builds, and `publish` uploads no archive but
+  the one the commit's `package.sha256` names.  `publish` installs no toolchain or dependency and
+  runs only `.github/scripts/` at `github.workflow_sha`, checked out with
   `persist-credentials: false`, and the `cabin` the credential-free `build` job installed:
   `cabin publish --verified` uploads only what `prepare` verified in the same run from the same
   commit.
