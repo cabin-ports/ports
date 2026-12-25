@@ -226,13 +226,10 @@ defines = ["HAVE_ALLOCA_H"]
 link-libs = ["m"]
 
 # x86-64, as upstream's CMake build configures it: SSE and SSE2 are
-# presumed, and the SSE4.1 kernels are chosen at run time by CPUID
-# (CPU_INFO_BY_ASM; under MSVC, x86cpu.c uses __cpuid instead).  The AVX2
-# kernels are not ported: they call FMA intrinsics, which Cabin cannot
-# enable (vcpkg's default build leaves them out too), so AVX2 machines run
-# the SSE4.1 kernels, except silk_NSQ_del_dec's, whose AVX2 entry is the C
-# one.  32-bit x86 builds the portable C code, since Cabin cannot enable
-# plain SSE for pitch_sse.c there.
+# presumed, and the SSE4.1 and AVX2 kernels are chosen at run time by CPUID
+# (CPU_INFO_BY_ASM; under MSVC, x86cpu.c uses __cpuid instead).  32-bit x86
+# builds the portable C code, since Cabin cannot enable plain SSE for
+# pitch_sse.c there.
 [target.'cfg(arch = "x86_64")'.sources]
 opus = [
   "celt/x86/x86cpu.c",
@@ -243,10 +240,13 @@ opus = [
   "celt/x86/vq_sse2.c",
   "celt/x86/celt_lpc_sse4_1.c",
   "celt/x86/pitch_sse4_1.c",
+  "celt/x86/pitch_avx.c",
   "silk/x86/NSQ_sse4_1.c",
   "silk/x86/NSQ_del_dec_sse4_1.c",
   "silk/x86/VAD_sse4_1.c",
   "silk/x86/VQ_WMat_EC_sse4_1.c",
+  "silk/x86/NSQ_del_dec_avx2.c",
+  "silk/float/x86/inner_product_FLP_avx2.c",
 ]
 
 [target.opus.instruction-sets]
@@ -258,6 +258,9 @@ opus = [
 "silk/x86/NSQ_del_dec_sse4_1.c" = ["sse4.1"]
 "silk/x86/VAD_sse4_1.c" = ["sse4.1"]
 "silk/x86/VQ_WMat_EC_sse4_1.c" = ["sse4.1"]
+"celt/x86/pitch_avx.c" = ["avx2", "fma"]
+"silk/x86/NSQ_del_dec_avx2.c" = ["avx2", "fma"]
+"silk/float/x86/inner_product_FLP_avx2.c" = ["avx2", "fma"]
 
 [target.'cfg(arch = "x86_64")'.profile]
 defines = [
@@ -268,7 +271,22 @@ defines = [
   "OPUS_X86_MAY_HAVE_SSE2",
   "OPUS_X86_PRESUME_SSE2",
   "OPUS_X86_MAY_HAVE_SSE4_1",
+  "OPUS_X86_MAY_HAVE_AVX2",
 ]
+
+# Intrinsics of the AVX2 kernels that GCC gained in versions 9, 8, and 7,
+# spelled with older ones.  Clang has had them all since 3.9; an older one
+# cannot build these kernels.
+[target.'cfg(all(arch = "x86_64", cc = "gcc", cc_version = "<9"))'.profile]
+defines = ["_mm_loadu_si64(p)=_mm_loadl_epi64((const __m128i *)(p))"]
+
+[target.'cfg(all(arch = "x86_64", cc = "gcc", cc_version = "<8"))'.profile]
+defines = [
+  "_mm256_set_m128i(h, l)=_mm256_insertf128_si256(_mm256_castsi128_si256(l), (h), 1)",
+]
+
+[target.'cfg(all(arch = "x86_64", cc = "gcc", cc_version = "<7"))'.profile]
+defines = ["_mm256_cvtsd_f64(x)=_mm_cvtsd_f64(_mm256_castpd256_pd128(x))"]
 
 # AArch64, where NEON is architectural: the NEON intrinsics kernels,
 # presumed rather than detected, as upstream's CMake build does for aarch64
