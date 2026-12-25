@@ -1,0 +1,996 @@
+--- /dev/null
++++ b/modules/core/include/opencv2/opencv_modules.hpp
+@@ -0,0 +1,13 @@
++// The libraries of cabin-ports/opencv.
++#define HAVE_OPENCV_CALIB
++#define HAVE_OPENCV_CORE
++#define HAVE_OPENCV_FEATURES
++#define HAVE_OPENCV_FLANN
++#define HAVE_OPENCV_GEOMETRY
++#define HAVE_OPENCV_IMGCODECS
++#define HAVE_OPENCV_IMGPROC
++#define HAVE_OPENCV_OBJDETECT
++#define HAVE_OPENCV_PHOTO
++#define HAVE_OPENCV_STEREO
++#define HAVE_OPENCV_STITCHING
++#define HAVE_OPENCV_VIDEO
+--- /dev/null
++++ b/modules/core/src/arithm.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "arithm.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/arithm.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/arithm.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/arithm.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "arithm.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/cabin_avx.hpp
+@@ -0,0 +1,2 @@
++#include "cabin_sse4_2.hpp"
++#define CV_CPU_COMPILE_AVX 1
+--- /dev/null
++++ b/modules/core/src/cabin_avx2.hpp
+@@ -0,0 +1,2 @@
++#include "cabin_avx.hpp"
++#define CV_CPU_COMPILE_AVX2 1
+--- /dev/null
++++ b/modules/core/src/cabin_sse4_1.hpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_COMPILE_SSE3 1
++#define CV_CPU_COMPILE_SSSE3 1
++#define CV_CPU_COMPILE_SSE4_1 1
+--- /dev/null
++++ b/modules/core/src/cabin_sse4_2.hpp
+@@ -0,0 +1,3 @@
++#include "cabin_sse4_1.hpp"
++#define CV_CPU_COMPILE_POPCNT 1
++#define CV_CPU_COMPILE_SSE4_2 1
+--- /dev/null
++++ b/modules/core/src/convert.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "convert.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/convert.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/convert.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/convert_scale.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "convert_scale.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/convert_scale.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/convert_scale.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/count_non_zero.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "count_non_zero.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/count_non_zero.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/count_non_zero.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/custom_hal.hpp
+@@ -0,0 +1,3 @@
++#ifdef CAROTENE_NS
++#include "tegra_hal.hpp"
++#endif
+--- /dev/null
++++ b/modules/core/src/cv_cpu_config.h
+@@ -0,0 +1,36 @@
++#if defined(__x86_64__) || defined(_M_X64)
++#define CV_CPU_COMPILE_SSE 1
++#define CV_CPU_BASELINE_COMPILE_SSE 1
++#define CV_CPU_COMPILE_SSE2 1
++#define CV_CPU_BASELINE_COMPILE_SSE2 1
++#define CV_CPU_BASELINE_FEATURES 0, CV_CPU_SSE, CV_CPU_SSE2
++#define CV_CPU_DISPATCH_COMPILE_SSE4_1 1
++#define CV_CPU_DISPATCH_COMPILE_SSE4_2 1
++#define CV_CPU_DISPATCH_COMPILE_AVX 1
++#define CV_CPU_DISPATCH_COMPILE_AVX2 1
++#define CV_CPU_DISPATCH_FEATURES 0, CV_CPU_SSE4_1, CV_CPU_SSE4_2, CV_CPU_AVX, CV_CPU_AVX2
++#elif defined(__aarch64__) || defined(_M_ARM64)
++#define CV_CPU_COMPILE_NEON 1
++#define CV_CPU_BASELINE_COMPILE_NEON 1
++#define CV_CPU_COMPILE_FP16 1
++#define CV_CPU_BASELINE_COMPILE_FP16 1
++#ifdef __ARM_FEATURE_DOTPROD
++#define CV_CPU_COMPILE_NEON_DOTPROD 1
++#define CV_CPU_BASELINE_COMPILE_NEON_DOTPROD 1
++#define CABIN_NEON_DOTPROD , CV_CPU_NEON_DOTPROD
++#else
++#define CABIN_NEON_DOTPROD
++#endif
++#ifdef __ARM_FEATURE_FP16_VECTOR_ARITHMETIC
++#define CV_CPU_COMPILE_NEON_FP16 1
++#define CV_CPU_BASELINE_COMPILE_NEON_FP16 1
++#define CABIN_NEON_FP16 , CV_CPU_NEON_FP16
++#else
++#define CABIN_NEON_FP16
++#endif
++#define CV_CPU_BASELINE_FEATURES 0, CV_CPU_NEON, CV_CPU_FP16 CABIN_NEON_DOTPROD CABIN_NEON_FP16
++#define CV_CPU_DISPATCH_FEATURES 0
++#else
++#define CV_CPU_BASELINE_FEATURES 0
++#define CV_CPU_DISPATCH_FEATURES 0
++#endif
+--- /dev/null
++++ b/modules/core/src/dxt.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "dxt.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/dxt.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/dxt.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/has_non_zero.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "has_non_zero.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/has_non_zero.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/has_non_zero.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/lut.simd_declarations.hpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/lut.simd.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/math.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "math.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/math.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/math.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/math.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "math.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/mathfuncs_core.avx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX
++#include "cabin_avx.hpp"
++#include "precomp.hpp"
++#include "mathfuncs_core.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/mathfuncs_core.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "mathfuncs_core.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/mathfuncs_core.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/mathfuncs_core.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, AVX, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/matmul.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "matmul.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/matmul.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/matmul.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/matmul.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "matmul.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/mean.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "mean.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/mean.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/mean.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/merge.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "merge.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/merge.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/merge.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/minmax.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "minmax.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/minmax.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/minmax.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/minmax.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "minmax.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/nan_mask.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "nan_mask.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/nan_mask.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/nan_mask.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/norm.avx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX
++#include "cabin_avx.hpp"
++#include "precomp.hpp"
++#include "norm.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/norm.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "norm.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/norm.simd_declarations.hpp
+@@ -0,0 +1,13 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/norm.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, AVX, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/norm.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "norm.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/opencv_data_config.hpp
+@@ -0,0 +1,2 @@
++#define OPENCV_BUILD_DIR ""
++#define OPENCV_DATA_BUILD_DIR_SEARCH_PATHS ""
+--- /dev/null
++++ b/modules/core/src/opencv_lapack.h
+@@ -0,0 +1,9 @@
++#ifdef __APPLE__
++#include <Accelerate/Accelerate.h>
++#else
++extern "C" {
++#include "cblas.h"
++#include "lapack.h"
++}
++#endif
++#define OCV_LAPACK_FUNC(f) f##_
+--- /dev/null
++++ b/modules/core/src/reduce.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "reduce.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/reduce.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/reduce.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/split.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "split.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/split.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/split.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/stat.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "stat.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/stat.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/stat.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/stat.sse4_2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_2
++#include "cabin_sse4_2.hpp"
++#include "precomp.hpp"
++#include "stat.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/sum.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "sum.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/sum.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/sum.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/transpose.avx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX
++#include "cabin_avx.hpp"
++#include "precomp.hpp"
++#include "transpose.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/transpose.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "transpose.simd.hpp"
+--- /dev/null
++++ b/modules/core/src/transpose.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../core/src/transpose.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, AVX, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/core/src/version_string.inc
+@@ -0,0 +1,1 @@
++"\nOpenCV 5.1.0, built by Cabin from cabin-ports/opencv.\n"
+--- /dev/null
++++ b/modules/features/src/cabin_fast.avx2.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "fast.avx2.cpp"
+--- /dev/null
++++ b/modules/features/src/sift.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "sift.simd.hpp"
+--- /dev/null
++++ b/modules/features/src/sift.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../features/src/sift.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/features/src/sift.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "sift.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/accum.avx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX
++#include "../../core/src/cabin_avx.hpp"
++#include "precomp.hpp"
++#include "accum.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/accum.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "accum.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/accum.simd_declarations.hpp
+@@ -0,0 +1,13 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/accum.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, AVX, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/accum.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "accum.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/bilateral_filter.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "bilateral_filter.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/bilateral_filter.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/bilateral_filter.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/box_filter.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "box_filter.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/box_filter.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/box_filter.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/box_filter.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "box_filter.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/cabin_corner.avx.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE AVX
++#include "../../core/src/cabin_avx.hpp"
++#include "corner.avx.cpp"
+--- /dev/null
++++ b/modules/imgproc/src/cabin_imgwarp.avx2.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "imgwarp.avx2.cpp"
+--- /dev/null
++++ b/modules/imgproc/src/cabin_imgwarp.sse4_1.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "imgwarp.sse4_1.cpp"
+--- /dev/null
++++ b/modules/imgproc/src/cabin_resize.avx2.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "resize.avx2.cpp"
+--- /dev/null
++++ b/modules/imgproc/src/cabin_resize.sse4_1.cpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "resize.sse4_1.cpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_hsv.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "color_hsv.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_hsv.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_hsv.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/color_hsv.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "color_hsv.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_rgb.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "color_rgb.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_rgb.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_rgb.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/color_rgb.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "color_rgb.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_yuv.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "color_yuv.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/color_yuv.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_yuv.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/color_yuv.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "color_yuv.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/equalize_hist.simd_declarations.hpp
+@@ -0,0 +1,3 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/equalize_hist.simd.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/filter.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "filter.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/filter.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/filter.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/filter.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "filter.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/median_blur.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "median_blur.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/median_blur.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/median_blur.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/median_blur.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "median_blur.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/morph.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "morph.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/morph.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/morph.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/morph.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "morph.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/smooth.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "smooth.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/smooth.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/smooth.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/smooth.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "smooth.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/sumpixels.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "sumpixels.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/sumpixels.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/sumpixels.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/undistort.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "undistort.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/undistort.simd_declarations.hpp
+@@ -0,0 +1,9 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/undistort.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/warp_kernels.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "warp_kernels.simd.hpp"
+--- /dev/null
++++ b/modules/imgproc/src/warp_kernels.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/warp_kernels.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/imgproc/src/warp_kernels.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "warp_kernels.simd.hpp"
+--- /dev/null
++++ b/modules/video/src/lkpyramid.avx2.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "../../core/src/cabin_avx2.hpp"
++#include "precomp.hpp"
++#include "lkpyramid.simd.hpp"
+--- /dev/null
++++ b/modules/video/src/lkpyramid.simd_declarations.hpp
+@@ -0,0 +1,11 @@
++#define CV_CPU_SIMD_FILENAME "../../../../../video/src/lkpyramid.simd.hpp"
++#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODE AVX2
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#else
++#define CV_CPU_DISPATCH_MODES_ALL BASELINE
++#endif
++#undef CV_CPU_SIMD_FILENAME
+--- /dev/null
++++ b/modules/video/src/lkpyramid.sse4_1.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE SSE4_1
++#include "../../core/src/cabin_sse4_1.hpp"
++#include "precomp.hpp"
++#include "lkpyramid.simd.hpp"

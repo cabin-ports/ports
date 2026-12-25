@@ -1,0 +1,947 @@
+[package.upstream]
+url = "https://github.com/opencv/opencv/archive/refs/tags/5.1.0.tar.gz"
+checksum = "sha256:638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2"
+format = "tar.gz"
+strip-prefix = "opencv-5.1.0"
+# Patch 0001 adds the headers and the sources per instruction set that CMake
+# generates.
+patches = ["patches/0001-add-the-files-cmake-generates.patch"]
+# CMake writes the build's settings into cvconfig.h.  They are defines below.
+empty-files = ["modules/core/src/cvconfig.h"]
+
+[package]
+name = "cabin-ports/opencv"
+version = "5.1.0"
+description = "Process images and video, detect features and objects, calibrate cameras, and stitch panoramas."
+homepage = "https://opencv.org/"
+documentation = "https://docs.opencv.org/5.1.0/"
+repository = "https://github.com/opencv/opencv"
+keywords = ["computer-vision", "image-processing"]
+# OpenCV is Apache-2.0, with files from before 4.5.0 under BSD-3-Clause.
+# Beside it: FLANN (BSD-2-Clause) and its any.h (BSL-1.0), LAPACK
+# (BSD-3-Clause-Open-MPI), Khronos's OpenCL headers (MIT-Khronos-old),
+# FDLIBM's functions in softfloat.cpp (SunPro), stackblur.cpp, the color
+# checker detection, and the Intel GPU kernels (MIT), parts of the PNG codec and
+# intrin_math.hpp (Zlib), the Rubik font (OFL-1.1), Joseph O'Rourke's polygon
+# code in geometry.cpp, and Rob Hess's SIFT, whose license adds patent notices
+# to the BSD terms.
+license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND BSD-3-Clause-Open-MPI AND MIT-Khronos-old AND SunPro AND MIT AND Zlib AND OFL-1.1 AND LicenseRef-ORourke AND LicenseRef-Hess-SIFT"
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+include = [
+  "COPYRIGHT",
+  "LICENSE",
+  "3rdparty/clapack",
+  "3rdparty/include/opencl",
+  "hal/carotene/hal",
+  "hal/carotene/include",
+  "hal/carotene/src",
+  "include",
+  "modules/core/src",
+  "patches",
+  "modules/core/include",
+  "modules/flann/include",
+  "modules/flann/src",
+  "modules/geometry/include",
+  "modules/geometry/src",
+  "modules/imgproc/include",
+  "modules/imgproc/src",
+  "modules/imgcodecs/include",
+  "modules/imgcodecs/src",
+  "modules/features/include",
+  "modules/features/src",
+  "modules/stereo/include",
+  "modules/stereo/src",
+  "modules/video/include",
+  "modules/video/src",
+  "modules/photo/include",
+  "modules/photo/src",
+  "modules/objdetect/include",
+  "modules/objdetect/src",
+  "modules/calib/include",
+  "modules/calib/src",
+  "modules/stitching/include",
+  "modules/stitching/src",
+  "modules/features/3rdparty",
+  "modules/imgproc/fonts/Rubik.ttf.gz",
+  "modules/imgproc/fonts/Rubik_OFL.txt",
+]
+
+# These take the place of the copies that OpenCV bundles.  For JPEG that copy is
+# libjpeg-turbo, and libjpeg is the Independent JPEG Group's library.
+[dependencies]
+"cabin-ports/harfbuzz" = "=15.1.0"
+"cabin-ports/ittapi" = "=3.28.4"
+"cabin-ports/libjpeg" = "^9.6"
+"cabin-ports/libpng" = "^1.6"
+"cabin-ports/libtiff" = "=4.7.2"
+"cabin-ports/libwebp" = "=1.6.0"
+"cabin-ports/openjpeg" = "=2.5.4"
+"cabin-ports/zlib" = "^1.3"
+
+# Each module of OpenCV is a library here, as in upstream's own build.
+#
+# Not ported: the modules dnn (it needs Protobuf's compiler), highgui and
+# videoio (windows, cameras, and video files), ptcloud (it needs highgui), and
+# the ones for Java, JavaScript, and Python; CUDA; the AVIF, OpenEXR, JPEG XL,
+# and GDAL image formats; IPP and KleidiCV, which upstream's build downloads;
+# and Eigen, which it uses for a few of the solvers when it finds it.  Upstream
+# also installs cvconfig.h, the build's settings, which this package keeps to
+# itself.
+#
+# build.c writes the OpenCL kernels and the font as C++, as cl2cpp.cmake and
+# ocv_blob2hdr do.
+[target.core]
+type = "library"
+sources = [
+  "modules/core/src/algorithm.cpp",
+  "modules/core/src/alloc.cpp",
+  "modules/core/src/arithm.cpp",
+  "modules/core/src/arithm.dispatch.cpp",
+  "modules/core/src/arithm_expr.cpp",
+  "modules/core/src/async.cpp",
+  "modules/core/src/batch_distance.cpp",
+  "modules/core/src/bindings_utils.cpp",
+  "modules/core/src/broadcast.cpp",
+  "modules/core/src/buffer_area.cpp",
+  "modules/core/src/channels.cpp",
+  "modules/core/src/check.cpp",
+  "modules/core/src/command_line_parser.cpp",
+  "modules/core/src/conjugate_gradient.cpp",
+  "modules/core/src/convert.dispatch.cpp",
+  "modules/core/src/convert_scale.dispatch.cpp",
+  "modules/core/src/copy.cpp",
+  "modules/core/src/count_non_zero.dispatch.cpp",
+  "modules/core/src/cuda_gpu_mat.cpp",
+  "modules/core/src/cuda_gpu_mat_nd.cpp",
+  "modules/core/src/cuda_host_mem.cpp",
+  "modules/core/src/cuda_info.cpp",
+  "modules/core/src/cuda_stream.cpp",
+  "modules/core/src/cuda_umat.cpp",
+  "modules/core/src/directx.cpp",
+  "modules/core/src/downhill_simplex.cpp",
+  "modules/core/src/dxt.cpp",
+  "modules/core/src/gl_core_3_1.cpp",
+  "modules/core/src/glob.cpp",
+  "modules/core/src/hal_internal.cpp",
+  "modules/core/src/has_non_zero.dispatch.cpp",
+  "modules/core/src/kmeans.cpp",
+  "modules/core/src/lapack.cpp",
+  "modules/core/src/lda.cpp",
+  "modules/core/src/linear_assignment.cpp",
+  "modules/core/src/logger.cpp",
+  "modules/core/src/lpsolver.cpp",
+  "modules/core/src/lut.cpp",
+  "modules/core/src/lut.dispatch.cpp",
+  "modules/core/src/math.dispatch.cpp",
+  "modules/core/src/mathfuncs.cpp",
+  "modules/core/src/mathfuncs_core.dispatch.cpp",
+  "modules/core/src/matmul.dispatch.cpp",
+  "modules/core/src/matrix.cpp",
+  "modules/core/src/matrix_decomp.cpp",
+  "modules/core/src/matrix_expressions.cpp",
+  "modules/core/src/matrix_iterator.cpp",
+  "modules/core/src/matrix_operations.cpp",
+  "modules/core/src/matrix_sparse.cpp",
+  "modules/core/src/matrix_transform.cpp",
+  "modules/core/src/matrix_wrap.cpp",
+  "modules/core/src/mean.dispatch.cpp",
+  "modules/core/src/merge.dispatch.cpp",
+  "modules/core/src/minmax.dispatch.cpp",
+  "modules/core/src/nan_mask.dispatch.cpp",
+  "modules/core/src/nd_copy.cpp",
+  "modules/core/src/norm.dispatch.cpp",
+  "modules/core/src/ocl.cpp",
+  "modules/core/src/opencl/runtime/opencl_clblas.cpp",
+  "modules/core/src/opencl/runtime/opencl_clfft.cpp",
+  "modules/core/src/opencl/runtime/opencl_core.cpp",
+  "modules/core/src/opengl.cpp",
+  "modules/core/src/out.cpp",
+  "modules/core/src/parallel.cpp",
+  "modules/core/src/parallel/parallel.cpp",
+  "modules/core/src/parallel/parallel_openmp.cpp",
+  "modules/core/src/parallel/parallel_tbb.cpp",
+  "modules/core/src/parallel_impl.cpp",
+  "modules/core/src/pca.cpp",
+  "modules/core/src/persistence.cpp",
+  "modules/core/src/persistence_base64_encoding.cpp",
+  "modules/core/src/persistence_json.cpp",
+  "modules/core/src/persistence_types.cpp",
+  "modules/core/src/persistence_xml.cpp",
+  "modules/core/src/persistence_yml.cpp",
+  "modules/core/src/rand.cpp",
+  "modules/core/src/reduce.dispatch.cpp",
+  "modules/core/src/reduce_nd.cpp",
+  "modules/core/src/shape_ops.cpp",
+  "modules/core/src/softfloat.cpp",
+  "modules/core/src/split.dispatch.cpp",
+  "modules/core/src/stat.dispatch.cpp",
+  "modules/core/src/stl.cpp",
+  "modules/core/src/sum.dispatch.cpp",
+  "modules/core/src/system.cpp",
+  "modules/core/src/tables.cpp",
+  "modules/core/src/trace.cpp",
+  "modules/core/src/types.cpp",
+  "modules/core/src/umatrix.cpp",
+  "modules/core/src/utils/datafile.cpp",
+  "modules/core/src/utils/filesystem.cpp",
+  "modules/core/src/utils/logtagconfigparser.cpp",
+  "modules/core/src/utils/logtagmanager.cpp",
+  "modules/core/src/utils/samples.cpp",
+  "modules/core/src/va_intel.cpp",
+]
+include-dirs = ["modules/core/include"]
+c-standard = "c11"
+defines = [
+  "PARALLEL_ENABLE_PLUGINS=1",
+]
+deps = [
+  "cabin-ports/ittapi:ittnotify",
+  "cabin-ports/zlib",
+]
+links = "opencv_core"
+
+[target.core.instruction-sets]
+"modules/core/src/mathfuncs_core.avx.cpp" = ["avx"]
+"modules/core/src/mathfuncs_core.avx2.cpp" = ["avx2"]
+"modules/core/src/stat.sse4_2.cpp" = ["sse4.2"]
+"modules/core/src/stat.avx2.cpp" = ["avx2"]
+"modules/core/src/arithm.sse4_1.cpp" = ["sse4.1"]
+"modules/core/src/arithm.avx2.cpp" = ["avx2"]
+"modules/core/src/math.sse4_1.cpp" = ["sse4.1"]
+"modules/core/src/math.avx2.cpp" = ["avx2"]
+"modules/core/src/convert.avx2.cpp" = ["avx2"]
+"modules/core/src/convert_scale.avx2.cpp" = ["avx2"]
+"modules/core/src/count_non_zero.avx2.cpp" = ["avx2"]
+"modules/core/src/has_non_zero.avx2.cpp" = ["avx2"]
+"modules/core/src/matmul.sse4_1.cpp" = ["sse4.1"]
+"modules/core/src/matmul.avx2.cpp" = ["avx2"]
+"modules/core/src/mean.avx2.cpp" = ["avx2"]
+"modules/core/src/merge.avx2.cpp" = ["avx2"]
+"modules/core/src/minmax.sse4_1.cpp" = ["sse4.1"]
+"modules/core/src/minmax.avx2.cpp" = ["avx2"]
+"modules/core/src/nan_mask.avx2.cpp" = ["avx2"]
+"modules/core/src/split.avx2.cpp" = ["avx2"]
+"modules/core/src/sum.avx2.cpp" = ["avx2"]
+"modules/core/src/reduce.avx2.cpp" = ["avx2"]
+"modules/core/src/norm.sse4_1.cpp" = ["sse4.1"]
+"modules/core/src/norm.avx.cpp" = ["avx"]
+"modules/core/src/norm.avx2.cpp" = ["avx2"]
+"modules/core/src/transpose.avx.cpp" = ["avx"]
+"modules/core/src/transpose.avx2.cpp" = ["avx2"]
+"modules/core/src/dxt.avx2.cpp" = ["avx2"]
+
+[target.flann]
+type = "library"
+sources = [
+  "modules/flann/src/flann.cpp",
+  "modules/flann/src/miniflann.cpp",
+]
+include-dirs = ["modules/flann/include"]
+deps = [
+  { name = "core", public = true },
+]
+links = "opencv_flann"
+
+[target.geometry]
+type = "library"
+sources = [
+  "modules/geometry/src/ap3p.cpp",
+  "modules/geometry/src/approx.cpp",
+  "modules/geometry/src/calibration_base.cpp",
+  "modules/geometry/src/convhull.cpp",
+  "modules/geometry/src/epnp.cpp",
+  "modules/geometry/src/fisheye.cpp",
+  "modules/geometry/src/five-point.cpp",
+  "modules/geometry/src/fundam.cpp",
+  "modules/geometry/src/geometry.cpp",
+  "modules/geometry/src/homography_decomp.cpp",
+  "modules/geometry/src/intersection.cpp",
+  "modules/geometry/src/ippe.cpp",
+  "modules/geometry/src/levmarq.cpp",
+  "modules/geometry/src/linefit.cpp",
+  "modules/geometry/src/main.cpp",
+  "modules/geometry/src/matchcontours.cpp",
+  "modules/geometry/src/min_enclosing_convex_polygon.cpp",
+  "modules/geometry/src/min_enclosing_triangle.cpp",
+  "modules/geometry/src/moments.cpp",
+  "modules/geometry/src/mst.cpp",
+  "modules/geometry/src/p3p.cpp",
+  "modules/geometry/src/pinhole.cpp",
+  "modules/geometry/src/polynom_solver.cpp",
+  "modules/geometry/src/ptcloud/normal_estimation.cpp",
+  "modules/geometry/src/ptcloud/ptcloud_utils.cpp",
+  "modules/geometry/src/ptcloud/region_growing_3d.cpp",
+  "modules/geometry/src/ptcloud/sac_segmentation.cpp",
+  "modules/geometry/src/ptcloud/sampling.cpp",
+  "modules/geometry/src/ptsetreg.cpp",
+  "modules/geometry/src/rho.cpp",
+  "modules/geometry/src/rotcalipers.cpp",
+  "modules/geometry/src/shapedescr.cpp",
+  "modules/geometry/src/solvepnp.cpp",
+  "modules/geometry/src/sqpnp.cpp",
+  "modules/geometry/src/subdivision2d.cpp",
+  "modules/geometry/src/triangulate.cpp",
+  "modules/geometry/src/usac/bundle.cpp",
+  "modules/geometry/src/usac/degeneracy.cpp",
+  "modules/geometry/src/usac/dls_solver.cpp",
+  "modules/geometry/src/usac/essential_solver.cpp",
+  "modules/geometry/src/usac/estimator.cpp",
+  "modules/geometry/src/usac/fundamental_solver.cpp",
+  "modules/geometry/src/usac/gamma_values.cpp",
+  "modules/geometry/src/usac/homography_solver.cpp",
+  "modules/geometry/src/usac/local_optimization.cpp",
+  "modules/geometry/src/usac/plane_solver.cpp",
+  "modules/geometry/src/usac/pnp_solver.cpp",
+  "modules/geometry/src/usac/quality.cpp",
+  "modules/geometry/src/usac/ransac_solvers.cpp",
+  "modules/geometry/src/usac/sampler.cpp",
+  "modules/geometry/src/usac/sphere_solver.cpp",
+  "modules/geometry/src/usac/termination.cpp",
+  "modules/geometry/src/usac/utils.cpp",
+]
+include-dirs = ["modules/geometry/include"]
+deps = [
+  { name = "flann", public = true },
+]
+links = "opencv_geometry"
+
+[target.imgproc]
+type = "library"
+sources = [
+  "modules/imgproc/src/accum.cpp",
+  "modules/imgproc/src/accum.dispatch.cpp",
+  "modules/imgproc/src/alpha_composite.cpp",
+  "modules/imgproc/src/bilateral_filter.dispatch.cpp",
+  "modules/imgproc/src/blend.cpp",
+  "modules/imgproc/src/box_filter.dispatch.cpp",
+  "modules/imgproc/src/canny.cpp",
+  "modules/imgproc/src/clahe.cpp",
+  "modules/imgproc/src/color.cpp",
+  "modules/imgproc/src/color_hsv.dispatch.cpp",
+  "modules/imgproc/src/color_lab.cpp",
+  "modules/imgproc/src/color_oklab.cpp",
+  "modules/imgproc/src/color_rgb.dispatch.cpp",
+  "modules/imgproc/src/color_yuv.dispatch.cpp",
+  "modules/imgproc/src/colormap.cpp",
+  "modules/imgproc/src/connectedcomponents.cpp",
+  "modules/imgproc/src/contours_approx.cpp",
+  "modules/imgproc/src/contours_common.cpp",
+  "modules/imgproc/src/contours_link.cpp",
+  "modules/imgproc/src/contours_new.cpp",
+  "modules/imgproc/src/contours_truco.cpp",
+  "modules/imgproc/src/corner.cpp",
+  "modules/imgproc/src/cornersubpix.cpp",
+  "modules/imgproc/src/demosaicing.cpp",
+  "modules/imgproc/src/deriv.cpp",
+  "modules/imgproc/src/distransform.cpp",
+  "modules/imgproc/src/drawing.cpp",
+  "modules/imgproc/src/drawing_text.cpp",
+  "modules/imgproc/src/emd_new.cpp",
+  "modules/imgproc/src/equalize_hist.dispatch.cpp",
+  "modules/imgproc/src/filter.dispatch.cpp",
+  "modules/imgproc/src/fisheye.cpp",
+  "modules/imgproc/src/floodfill.cpp",
+  "modules/imgproc/src/gabor.cpp",
+  "modules/imgproc/src/generalized_hough.cpp",
+  "modules/imgproc/src/grabcut.cpp",
+  "modules/imgproc/src/histogram.cpp",
+  "modules/imgproc/src/hough.cpp",
+  "modules/imgproc/src/imgwarp.cpp",
+  "modules/imgproc/src/lsd.cpp",
+  "modules/imgproc/src/main.cpp",
+  "modules/imgproc/src/median_blur.dispatch.cpp",
+  "modules/imgproc/src/morph.dispatch.cpp",
+  "modules/imgproc/src/phasecorr.cpp",
+  "modules/imgproc/src/phasecorr_iterative.cpp",
+  "modules/imgproc/src/pyramids.cpp",
+  "modules/imgproc/src/resize.cpp",
+  "modules/imgproc/src/samplers.cpp",
+  "modules/imgproc/src/segmentation.cpp",
+  "modules/imgproc/src/smooth.dispatch.cpp",
+  "modules/imgproc/src/spatialgradient.cpp",
+  "modules/imgproc/src/stackblur.cpp",
+  "modules/imgproc/src/sumpixels.dispatch.cpp",
+  "modules/imgproc/src/tables.cpp",
+  "modules/imgproc/src/templmatch.cpp",
+  "modules/imgproc/src/thresh.cpp",
+  "modules/imgproc/src/undistort.dispatch.cpp",
+  "modules/imgproc/src/utils.cpp",
+]
+include-dirs = ["modules/imgproc/include"]
+deps = [
+  { name = "geometry", public = true },
+  "cabin-ports/harfbuzz:harfbuzz-raster",
+  "cabin-ports/zlib",
+]
+links = "opencv_imgproc"
+
+[target.imgproc.instruction-sets]
+"modules/imgproc/src/accum.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/accum.avx.cpp" = ["avx"]
+"modules/imgproc/src/accum.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/bilateral_filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/box_filter.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/box_filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/filter.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_hsv.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/color_hsv.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_rgb.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/color_rgb.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_yuv.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/color_yuv.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/median_blur.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/median_blur.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/morph.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/morph.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/smooth.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/smooth.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/sumpixels.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/warp_kernels.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/warp_kernels.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/undistort.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/cabin_corner.avx.cpp" = ["avx"]
+"modules/imgproc/src/cabin_imgwarp.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/cabin_imgwarp.sse4_1.cpp" = ["sse4.1"]
+"modules/imgproc/src/cabin_resize.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/cabin_resize.sse4_1.cpp" = ["sse4.1"]
+
+[target.imgcodecs]
+type = "library"
+sources = [
+  "modules/imgcodecs/src/bitstrm.cpp",
+  "modules/imgcodecs/src/exif.cpp",
+  "modules/imgcodecs/src/grfmt_avif.cpp",
+  "modules/imgcodecs/src/grfmt_base.cpp",
+  "modules/imgcodecs/src/grfmt_bmp.cpp",
+  "modules/imgcodecs/src/grfmt_exr.cpp",
+  "modules/imgcodecs/src/grfmt_gdal.cpp",
+  "modules/imgcodecs/src/grfmt_gdcm.cpp",
+  "modules/imgcodecs/src/grfmt_gif.cpp",
+  "modules/imgcodecs/src/grfmt_hdr.cpp",
+  "modules/imgcodecs/src/grfmt_jpeg.cpp",
+  "modules/imgcodecs/src/grfmt_jpeg2000.cpp",
+  "modules/imgcodecs/src/grfmt_jpeg2000_openjpeg.cpp",
+  "modules/imgcodecs/src/grfmt_jpegxl.cpp",
+  "modules/imgcodecs/src/grfmt_pam.cpp",
+  "modules/imgcodecs/src/grfmt_pfm.cpp",
+  "modules/imgcodecs/src/grfmt_png.cpp",
+  "modules/imgcodecs/src/grfmt_pxm.cpp",
+  "modules/imgcodecs/src/grfmt_spng.cpp",
+  "modules/imgcodecs/src/grfmt_sunras.cpp",
+  "modules/imgcodecs/src/grfmt_tiff.cpp",
+  "modules/imgcodecs/src/grfmt_webp.cpp",
+  "modules/imgcodecs/src/loadsave.cpp",
+  "modules/imgcodecs/src/rgbe.cpp",
+  "modules/imgcodecs/src/utils.cpp",
+]
+include-dirs = ["modules/imgcodecs/include"]
+defines = [
+  "HAVE_IMGCODEC_GIF",
+  "HAVE_IMGCODEC_HDR",
+  "HAVE_IMGCODEC_PFM",
+  "HAVE_IMGCODEC_PXM",
+  "HAVE_IMGCODEC_SUNRASTER",
+  "HAVE_WEBP",
+]
+deps = [
+  { name = "imgproc", public = true },
+  "cabin-ports/libjpeg",
+  "cabin-ports/libpng",
+  "cabin-ports/libtiff:tiff",
+  "cabin-ports/libwebp:webp",
+  "cabin-ports/libwebp:webpdemux",
+  "cabin-ports/libwebp:webpmux",
+  "cabin-ports/openjpeg:openjp2",
+  "cabin-ports/zlib",
+]
+links = "opencv_imgcodecs"
+
+[target.features]
+type = "library"
+sources = [
+  "modules/features/src/affine_feature.cpp",
+  "modules/features/src/annoy.cpp",
+  "modules/features/src/blobdetector.cpp",
+  "modules/features/src/disk.cpp",
+  "modules/features/src/draw.cpp",
+  "modules/features/src/dynamic.cpp",
+  "modules/features/src/evaluation.cpp",
+  "modules/features/src/fast.cpp",
+  "modules/features/src/fast_score.cpp",
+  "modules/features/src/feature2d.cpp",
+  "modules/features/src/feature2d_aliked.cpp",
+  "modules/features/src/feature2d_xfeat.cpp",
+  "modules/features/src/featureselect.cpp",
+  "modules/features/src/gftt.cpp",
+  "modules/features/src/keypoint.cpp",
+  "modules/features/src/main.cpp",
+  "modules/features/src/matchers.cpp",
+  "modules/features/src/matchers_lightglue.cpp",
+  "modules/features/src/mser.cpp",
+  "modules/features/src/orb.cpp",
+  "modules/features/src/sift.dispatch.cpp",
+]
+include-dirs = ["modules/features/include"]
+deps = [
+  { name = "imgproc", public = true },
+  { name = "flann", public = true },
+]
+links = "opencv_features"
+
+[target.features.instruction-sets]
+"modules/features/src/sift.sse4_1.cpp" = ["sse4.1"]
+"modules/features/src/sift.avx2.cpp" = ["avx2"]
+"modules/features/src/cabin_fast.avx2.cpp" = ["avx2"]
+
+[target.stereo]
+type = "library"
+sources = [
+  "modules/stereo/src/main.cpp",
+  "modules/stereo/src/stereo_geom.cpp",
+  "modules/stereo/src/stereobm.cpp",
+  "modules/stereo/src/stereosgbm.cpp",
+]
+include-dirs = ["modules/stereo/include"]
+deps = [
+  { name = "imgproc", public = true },
+]
+links = "opencv_stereo"
+
+[target.video]
+type = "library"
+sources = [
+  "modules/video/src/bgfg_KNN.cpp",
+  "modules/video/src/bgfg_gaussmix2.cpp",
+  "modules/video/src/camshift.cpp",
+  "modules/video/src/dis_flow.cpp",
+  "modules/video/src/ecc.cpp",
+  "modules/video/src/eccms.cpp",
+  "modules/video/src/kalman.cpp",
+  "modules/video/src/lkpyramid.cpp",
+  "modules/video/src/lkpyramid.dispatch.cpp",
+  "modules/video/src/optflowgf.cpp",
+  "modules/video/src/optical_flow_io.cpp",
+  "modules/video/src/tracking/detail/tracker_feature.cpp",
+  "modules/video/src/tracking/detail/tracker_feature_set.cpp",
+  "modules/video/src/tracking/detail/tracker_mil_model.cpp",
+  "modules/video/src/tracking/detail/tracker_mil_state.cpp",
+  "modules/video/src/tracking/detail/tracker_model.cpp",
+  "modules/video/src/tracking/detail/tracker_sampler.cpp",
+  "modules/video/src/tracking/detail/tracker_sampler_algorithm.cpp",
+  "modules/video/src/tracking/detail/tracker_state_estimator.cpp",
+  "modules/video/src/tracking/detail/tracking_feature.cpp",
+  "modules/video/src/tracking/detail/tracking_online_mil.cpp",
+  "modules/video/src/tracking/tracker.cpp",
+  "modules/video/src/tracking/tracker_dasiamrpn.cpp",
+  "modules/video/src/tracking/tracker_mil.cpp",
+  "modules/video/src/tracking/tracker_nano.cpp",
+  "modules/video/src/tracking/tracker_vit.cpp",
+  "modules/video/src/variational_refinement.cpp",
+]
+include-dirs = ["modules/video/include"]
+deps = [
+  { name = "features", public = true },
+]
+links = "opencv_video"
+
+[target.video.instruction-sets]
+"modules/video/src/lkpyramid.sse4_1.cpp" = ["sse4.1"]
+"modules/video/src/lkpyramid.avx2.cpp" = ["avx2"]
+
+[target.photo]
+type = "library"
+sources = [
+  "modules/photo/src/align.cpp",
+  "modules/photo/src/calibrate.cpp",
+  "modules/photo/src/ccm/ccm.cpp",
+  "modules/photo/src/ccm/color.cpp",
+  "modules/photo/src/ccm/colorspace.cpp",
+  "modules/photo/src/ccm/distance.cpp",
+  "modules/photo/src/ccm/illumobserver.cpp",
+  "modules/photo/src/ccm/linearize.cpp",
+  "modules/photo/src/ccm/operations.cpp",
+  "modules/photo/src/ccm/utils.cpp",
+  "modules/photo/src/chromatic_aberration_correction.cpp",
+  "modules/photo/src/contrast_preserve.cpp",
+  "modules/photo/src/denoise_tvl1.cpp",
+  "modules/photo/src/denoising.cpp",
+  "modules/photo/src/denoising.cuda.cpp",
+  "modules/photo/src/hdr_common.cpp",
+  "modules/photo/src/inpaint.cpp",
+  "modules/photo/src/intelligent_scissors.cpp",
+  "modules/photo/src/merge.cpp",
+  "modules/photo/src/npr.cpp",
+  "modules/photo/src/seamless_cloning.cpp",
+  "modules/photo/src/seamless_cloning_impl.cpp",
+  "modules/photo/src/tonemap.cpp",
+]
+include-dirs = ["modules/photo/include"]
+deps = [
+  { name = "imgproc", public = true },
+]
+links = "opencv_photo"
+
+[target.objdetect]
+type = "library"
+sources = [
+  "modules/objdetect/src/aruco/apriltag/apriltag_quad_thresh.cpp",
+  "modules/objdetect/src/aruco/apriltag/zmaxheap.cpp",
+  "modules/objdetect/src/aruco/aruco_board.cpp",
+  "modules/objdetect/src/aruco/aruco_detector.cpp",
+  "modules/objdetect/src/aruco/aruco_dictionary.cpp",
+  "modules/objdetect/src/aruco/aruco_utils.cpp",
+  "modules/objdetect/src/aruco/charuco_detector.cpp",
+  "modules/objdetect/src/barcode.cpp",
+  "modules/objdetect/src/barcode_decoder/abs_decoder.cpp",
+  "modules/objdetect/src/barcode_decoder/common/hybrid_binarizer.cpp",
+  "modules/objdetect/src/barcode_decoder/common/super_scale.cpp",
+  "modules/objdetect/src/barcode_decoder/common/utils.cpp",
+  "modules/objdetect/src/barcode_decoder/ean13_decoder.cpp",
+  "modules/objdetect/src/barcode_decoder/ean8_decoder.cpp",
+  "modules/objdetect/src/barcode_decoder/upcean_decoder.cpp",
+  "modules/objdetect/src/barcode_detector/bardetect.cpp",
+  "modules/objdetect/src/calibinit.cpp",
+  "modules/objdetect/src/checkchessboard.cpp",
+  "modules/objdetect/src/chessboard.cpp",
+  "modules/objdetect/src/circlesgrid.cpp",
+  "modules/objdetect/src/face_detect.cpp",
+  "modules/objdetect/src/face_recognize.cpp",
+  "modules/objdetect/src/graphical_code_detector.cpp",
+  "modules/objdetect/src/main.cpp",
+  "modules/objdetect/src/mcc/bound_min.cpp",
+  "modules/objdetect/src/mcc/charts.cpp",
+  "modules/objdetect/src/mcc/checker_detector.cpp",
+  "modules/objdetect/src/mcc/checker_model.cpp",
+  "modules/objdetect/src/mcc/common.cpp",
+  "modules/objdetect/src/mcc/debug.cpp",
+  "modules/objdetect/src/mcc/graph_cluster.cpp",
+  "modules/objdetect/src/mcc/wiener_filter.cpp",
+  "modules/objdetect/src/qrcode.cpp",
+  "modules/objdetect/src/qrcode_encoder.cpp",
+  "modules/objdetect/src/quadsubpix.cpp",
+]
+include-dirs = ["modules/objdetect/include"]
+deps = [
+  { name = "features", public = true },
+]
+links = "opencv_objdetect"
+
+[target.calib]
+type = "library"
+sources = [
+  "modules/calib/src/calibration.cpp",
+  "modules/calib/src/calibration_handeye.cpp",
+  "modules/calib/src/fisheye.cpp",
+  "modules/calib/src/main.cpp",
+  "modules/calib/src/multiview_calibration.cpp",
+]
+include-dirs = ["modules/calib/include"]
+deps = [
+  { name = "objdetect", public = true },
+  { name = "stereo", public = true },
+]
+links = "opencv_calib"
+
+[target.stitching]
+type = "library"
+sources = [
+  "modules/stitching/src/autocalib.cpp",
+  "modules/stitching/src/blenders.cpp",
+  "modules/stitching/src/camera.cpp",
+  "modules/stitching/src/exposure_compensate.cpp",
+  "modules/stitching/src/matchers.cpp",
+  "modules/stitching/src/motion_estimators.cpp",
+  "modules/stitching/src/seam_finders.cpp",
+  "modules/stitching/src/stitcher.cpp",
+  "modules/stitching/src/timelapsers.cpp",
+  "modules/stitching/src/util.cpp",
+  "modules/stitching/src/warpers.cpp",
+  "modules/stitching/src/warpers_cuda.cpp",
+]
+include-dirs = ["modules/stitching/include"]
+deps = [
+  { name = "features", public = true },
+]
+links = "opencv_stitching"
+
+# opencv2/opencv.hpp, which includes the header of every library here.
+[target.opencv]
+type = "header-only"
+include-dirs = ["include"]
+deps = [
+  { name = "core", public = true },
+  { name = "flann", public = true },
+  { name = "geometry", public = true },
+  { name = "imgproc", public = true },
+  { name = "imgcodecs", public = true },
+  { name = "features", public = true },
+  { name = "stereo", public = true },
+  { name = "video", public = true },
+  { name = "photo", public = true },
+  { name = "objdetect", public = true },
+  { name = "calib", public = true },
+  { name = "stitching", public = true },
+]
+
+# Functions compiled once more per instruction set, among which OpenCV picks as
+# the program runs.  Of the sets upstream's x86-64 build uses, Cabin can request
+# SSE4.1, SSE4.2, AVX, and AVX2, but not AVX-512, nor the FMA and F16C that
+# upstream's AVX2 code also uses.  The baseline is SSE2, which every x86-64
+# processor has, where upstream's is at least SSE3.  On AArch64 it can request
+# none: the forms for the dot-product and half-precision instructions are used
+# only when the compiler already targets them, as Apple's does for macOS.
+[target.'cfg(arch = "x86_64")'.sources]
+core = [
+  "modules/core/src/mathfuncs_core.avx.cpp",
+  "modules/core/src/mathfuncs_core.avx2.cpp",
+  "modules/core/src/stat.sse4_2.cpp",
+  "modules/core/src/stat.avx2.cpp",
+  "modules/core/src/arithm.sse4_1.cpp",
+  "modules/core/src/arithm.avx2.cpp",
+  "modules/core/src/math.sse4_1.cpp",
+  "modules/core/src/math.avx2.cpp",
+  "modules/core/src/convert.avx2.cpp",
+  "modules/core/src/convert_scale.avx2.cpp",
+  "modules/core/src/count_non_zero.avx2.cpp",
+  "modules/core/src/has_non_zero.avx2.cpp",
+  "modules/core/src/matmul.sse4_1.cpp",
+  "modules/core/src/matmul.avx2.cpp",
+  "modules/core/src/mean.avx2.cpp",
+  "modules/core/src/merge.avx2.cpp",
+  "modules/core/src/minmax.sse4_1.cpp",
+  "modules/core/src/minmax.avx2.cpp",
+  "modules/core/src/nan_mask.avx2.cpp",
+  "modules/core/src/split.avx2.cpp",
+  "modules/core/src/sum.avx2.cpp",
+  "modules/core/src/reduce.avx2.cpp",
+  "modules/core/src/norm.sse4_1.cpp",
+  "modules/core/src/norm.avx.cpp",
+  "modules/core/src/norm.avx2.cpp",
+  "modules/core/src/transpose.avx.cpp",
+  "modules/core/src/transpose.avx2.cpp",
+  "modules/core/src/dxt.avx2.cpp",
+]
+imgproc = [
+  "modules/imgproc/src/accum.sse4_1.cpp",
+  "modules/imgproc/src/accum.avx.cpp",
+  "modules/imgproc/src/accum.avx2.cpp",
+  "modules/imgproc/src/bilateral_filter.avx2.cpp",
+  "modules/imgproc/src/box_filter.sse4_1.cpp",
+  "modules/imgproc/src/box_filter.avx2.cpp",
+  "modules/imgproc/src/filter.sse4_1.cpp",
+  "modules/imgproc/src/filter.avx2.cpp",
+  "modules/imgproc/src/color_hsv.sse4_1.cpp",
+  "modules/imgproc/src/color_hsv.avx2.cpp",
+  "modules/imgproc/src/color_rgb.sse4_1.cpp",
+  "modules/imgproc/src/color_rgb.avx2.cpp",
+  "modules/imgproc/src/color_yuv.sse4_1.cpp",
+  "modules/imgproc/src/color_yuv.avx2.cpp",
+  "modules/imgproc/src/median_blur.sse4_1.cpp",
+  "modules/imgproc/src/median_blur.avx2.cpp",
+  "modules/imgproc/src/morph.sse4_1.cpp",
+  "modules/imgproc/src/morph.avx2.cpp",
+  "modules/imgproc/src/smooth.sse4_1.cpp",
+  "modules/imgproc/src/smooth.avx2.cpp",
+  "modules/imgproc/src/sumpixels.avx2.cpp",
+  "modules/imgproc/src/warp_kernels.sse4_1.cpp",
+  "modules/imgproc/src/warp_kernels.avx2.cpp",
+  "modules/imgproc/src/undistort.avx2.cpp",
+  "modules/imgproc/src/cabin_corner.avx.cpp",
+  "modules/imgproc/src/cabin_imgwarp.avx2.cpp",
+  "modules/imgproc/src/cabin_imgwarp.sse4_1.cpp",
+  "modules/imgproc/src/cabin_resize.avx2.cpp",
+  "modules/imgproc/src/cabin_resize.sse4_1.cpp",
+]
+features = [
+  "modules/features/src/sift.sse4_1.cpp",
+  "modules/features/src/sift.avx2.cpp",
+  "modules/features/src/cabin_fast.avx2.cpp",
+]
+video = [
+  "modules/video/src/lkpyramid.sse4_1.cpp",
+  "modules/video/src/lkpyramid.avx2.cpp",
+]
+
+[target.'cfg(arch = "x86_64")'.profile]
+defines = ["OPENCV_SUPRESS_WARNING_AVX2_WITHOUT_FP16C"]
+
+# Carotene, the AArch64 functions that core and the modules above it call.
+# Upstream passes GCC and Clang -fwrapv for these files, and -fsigned-char for
+# every file; Cabin has neither for C++.
+[target.'cfg(all(arch = "aarch64", not(os = "ios")))'.sources]
+core = [
+  "hal/carotene/src/absdiff.cpp",
+  "hal/carotene/src/accumulate.cpp",
+  "hal/carotene/src/add.cpp",
+  "hal/carotene/src/add_weighted.cpp",
+  "hal/carotene/src/bitwise.cpp",
+  "hal/carotene/src/blur.cpp",
+  "hal/carotene/src/canny.cpp",
+  "hal/carotene/src/channel_extract.cpp",
+  "hal/carotene/src/channels_combine.cpp",
+  "hal/carotene/src/cmp.cpp",
+  "hal/carotene/src/colorconvert.cpp",
+  "hal/carotene/src/common.cpp",
+  "hal/carotene/src/convert.cpp",
+  "hal/carotene/src/convert_depth.cpp",
+  "hal/carotene/src/convert_scale.cpp",
+  "hal/carotene/src/convolution.cpp",
+  "hal/carotene/src/count_nonzero.cpp",
+  "hal/carotene/src/div.cpp",
+  "hal/carotene/src/dot_product.cpp",
+  "hal/carotene/src/fast.cpp",
+  "hal/carotene/src/fill_minmaxloc.cpp",
+  "hal/carotene/src/flip.cpp",
+  "hal/carotene/src/gaussian_blur.cpp",
+  "hal/carotene/src/in_range.cpp",
+  "hal/carotene/src/integral.cpp",
+  "hal/carotene/src/laplacian.cpp",
+  "hal/carotene/src/magnitude.cpp",
+  "hal/carotene/src/meanstddev.cpp",
+  "hal/carotene/src/median_filter.cpp",
+  "hal/carotene/src/min_max.cpp",
+  "hal/carotene/src/minmaxloc.cpp",
+  "hal/carotene/src/morph.cpp",
+  "hal/carotene/src/mul.cpp",
+  "hal/carotene/src/norm.cpp",
+  "hal/carotene/src/opticalflow.cpp",
+  "hal/carotene/src/phase.cpp",
+  "hal/carotene/src/pyramid.cpp",
+  "hal/carotene/src/reduce.cpp",
+  "hal/carotene/src/remap.cpp",
+  "hal/carotene/src/resize.cpp",
+  "hal/carotene/src/scharr.cpp",
+  "hal/carotene/src/separable_filter.cpp",
+  "hal/carotene/src/sobel.cpp",
+  "hal/carotene/src/sub.cpp",
+  "hal/carotene/src/sum.cpp",
+  "hal/carotene/src/template_matching.cpp",
+  "hal/carotene/src/threshold.cpp",
+  "hal/carotene/src/warp_affine.cpp",
+  "hal/carotene/src/warp_perspective.cpp",
+]
+
+[target.'cfg(all(arch = "aarch64", not(os = "ios")))'.profile]
+defines = ["CAROTENE_NS=carotene_o4t", "WITH_NEON"]
+
+# Accelerate provides LAPACK on Apple's systems.  Elsewhere it is the copy of
+# LAPACK that OpenCV bundles, translated to C.
+[target.'cfg(any(os = "macos", os = "ios"))'.profile]
+frameworks = ["Accelerate"]
+
+[target.'cfg(not(any(os = "macos", os = "ios")))'.sources]
+core = [
+  "3rdparty/clapack/runtime/cblas_wrap.c",
+  "3rdparty/clapack/runtime/dlamch_custom.c",
+  "3rdparty/clapack/runtime/lapack_stubs.c",
+  "3rdparty/clapack/runtime/lsame_custom.c",
+  "3rdparty/clapack/runtime/pow_di.c",
+  "3rdparty/clapack/runtime/pow_ii.c",
+  "3rdparty/clapack/runtime/s_cat.c",
+  "3rdparty/clapack/runtime/s_cmp.c",
+  "3rdparty/clapack/runtime/slamch_custom.c",
+  "3rdparty/clapack/runtime/xerbla_custom.c",
+  "3rdparty/clapack/src/cgemm.c",
+  "3rdparty/clapack/src/dcopy.c",
+  "3rdparty/clapack/src/ddot.c",
+  "3rdparty/clapack/src/dgeev.c",
+  "3rdparty/clapack/src/dgemm.c",
+  "3rdparty/clapack/src/dgemv.c",
+  "3rdparty/clapack/src/dgesdd.c",
+  "3rdparty/clapack/src/disnan.c",
+  "3rdparty/clapack/src/dlacpy.c",
+  "3rdparty/clapack/src/dlange.c",
+  "3rdparty/clapack/src/dlapy2.c",
+  "3rdparty/clapack/src/dlarf.c",
+  "3rdparty/clapack/src/dlarfb.c",
+  "3rdparty/clapack/src/dlarfg.c",
+  "3rdparty/clapack/src/dlarft.c",
+  "3rdparty/clapack/src/dlartg.c",
+  "3rdparty/clapack/src/dlascl.c",
+  "3rdparty/clapack/src/dlaset.c",
+  "3rdparty/clapack/src/dlassq.c",
+  "3rdparty/clapack/src/dnrm2.c",
+  "3rdparty/clapack/src/dorgqr.c",
+  "3rdparty/clapack/src/dormqr.c",
+  "3rdparty/clapack/src/drot.c",
+  "3rdparty/clapack/src/dscal.c",
+  "3rdparty/clapack/src/dswap.c",
+  "3rdparty/clapack/src/dtrmm.c",
+  "3rdparty/clapack/src/dtrmv.c",
+  "3rdparty/clapack/src/ilaenv.c",
+  "3rdparty/clapack/src/sgemm.c",
+  "3rdparty/clapack/src/zgemm.c",
+]
+
+[target.'cfg(os = "macos")'.sources]
+imgcodecs = [
+  "modules/imgcodecs/src/apple_conversions.mm",
+  "modules/imgcodecs/src/macosx_conversions.mm",
+]
+
+[target.'cfg(os = "macos")'.profile]
+defines = ["HAVE_OPENCL_STATIC"]
+frameworks = ["AppKit", "OpenCL"]
+
+# Upstream's build counts in long long only on x86.  On x86-64 that is the
+# header's own default.
+[target.'cfg(not(any(arch = "x86", arch = "x86_64")))'.profile]
+defines = ["OPENCV_ALLOCATOR_STATS_COUNTER_TYPE=int"]
+
+# Upstream builds the ITT tracing calls everywhere but on Windows.
+[target.'cfg(not(os = "windows"))'.profile]
+defines = ["OPENCV_WITH_ITT=1"]
+
+[target.'cfg(family = "unix")'.profile]
+defines = ["HAVE_PTHREAD", "HAVE_PTHREADS_PF", "HAVE_POSIX_MEMALIGN=1"]
+
+[target.'cfg(all(family = "unix", not(os = "android")))'.profile]
+link-libs = ["m", "pthread"]
+
+[target.'cfg(os = "android")'.profile]
+link-libs = ["dl", "log", "m"]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["HAVE_GETAUXVAL=1", "HAVE_MALLOC_H=1", "HAVE_MEMALIGN=1"]
+link-libs = ["dl"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = [
+  "HAVE_D3D10",
+  "HAVE_D3D11",
+  "HAVE_D3D9",
+  "HAVE_DIRECTX",
+  "HAVE_DIRECTX_NV12",
+  "HAVE_MALLOC_H=1",
+  "HAVE_OPENCL_D3D11_NV",
+]
+link-libs = ["ole32"]
+
+[profile]
+include-dirs = [
+  "modules/core/src",
+  "3rdparty/clapack/include",
+  "3rdparty/include/opencl/1.2",
+  "hal/carotene/hal",
+  "hal/carotene/include",
+]
+defines = [
+  "__OPENCV_BUILD=1",
+  "__STDC_CONSTANT_MACROS",
+  "__STDC_FORMAT_MACROS",
+  "__STDC_LIMIT_MACROS",
+  "_USE_MATH_DEFINES",
+  "CV_ENABLE_INTRINSICS",
+  "HAVE_HARFBUZZ",
+  "HAVE_INTTYPES_H=1",
+  "HAVE_JPEG",
+  "HAVE_LAPACK",
+  "HAVE_OPENCL",
+  "HAVE_OPENJPEG",
+  "HAVE_PNG",
+  "HAVE_TIFF",
+  "OPENCV_TRACE",
+]
