@@ -177,6 +177,7 @@ interface-cxx-standard = "c++17"
 # external one.  Not ported: the shared library (BUILD_SHARED_LIBS,
 # CMakeLists.txt:20) and the LAStools programs (:26-29).  Not reproduced:
 # position-independent code (LASlib/src/CMakeLists.txt:74).
+# On big-endian s390x, points read back from a LAZ file are wrong (measured).
 [target.LASlib]
 type = "library"
 sources = [

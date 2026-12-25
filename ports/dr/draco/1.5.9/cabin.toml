@@ -58,6 +58,8 @@ include = [
 # (:87-89), which no library source reads.  Like upstream, the library
 # leaves out core/status.cc, so Status::code_string() and
 # code_and_error_string() (core/status.h:48-49) stay undefined.
+# On big-endian s390x (measured), PlyDecoder rejects PlyEncoder's output, and
+# a k-d tree encoded point cloud decodes to wrong attribute values.
 [target.draco]
 type = "library"
 sources = [
