@@ -22,7 +22,7 @@
 +#endif /* RABBITMQ_C_EXPORT_H */
 --- /dev/null
 +++ b/librabbitmq/config.h
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,41 @@
 +#ifndef CONFIG_H
 +#define CONFIG_H
 +
@@ -43,13 +43,20 @@
 +#if defined(_WIN32)
 +#define AMQ_PLATFORM "Windows"
 +#elif defined(__APPLE__)
++#include <TargetConditionals.h>
++#if TARGET_OS_IOS
++#define AMQ_PLATFORM "iOS"
++#else
 +#define AMQ_PLATFORM "Darwin"
++#endif
 +#elif defined(__ANDROID__)
 +#define AMQ_PLATFORM "Android"
 +#elif defined(__linux__)
 +#define AMQ_PLATFORM "Linux"
 +#elif defined(__FreeBSD__)
 +#define AMQ_PLATFORM "FreeBSD"
++#elif defined(__DragonFly__)
++#define AMQ_PLATFORM "DragonFly"
 +#elif defined(__NetBSD__)
 +#define AMQ_PLATFORM "NetBSD"
 +#elif defined(__OpenBSD__)
