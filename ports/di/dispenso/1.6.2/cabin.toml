@@ -98,10 +98,17 @@ sources = [
   "dispenso/tsan_annotations.cpp",
 ]
 include-dirs = ["."]
-# C++14 is upstream's stated floor (README.md:20) and the standard its build
-# compiles with and requires of consumers (CMakeLists.txt:67,
-# dispenso/CMakeLists.txt:89).
-cxx-standard = "c++14"
+# C++14 is upstream's stated floor (README.md:20) and its build's default for
+# the library (CMakeLists.txt:67) and its consumers, whom it asks for at least
+# the library's standard (dispenso/CMakeLists.txt:89).  The library is C++17
+# here: std::allocator honors the cache-line alignment of ThreadPool's
+# std::deque elements (dispenso/thread_pool.h:450) only since then, and built as
+# C++14 with GCC 15 for x86-64-v3 it crashes in ThreadPool's constructor
+# (measured).  Upstream fixed that in 1.7.0.  C++14 consumers work with the
+# C++17 library (measured), but in them the state when_all and when_any allocate
+# and the thread closure of NewThreadInvoker can still be misaligned, and crash
+# with Clang for x86-64-v3 (measured).
+cxx-standard = "c++17"
 interface-cxx-standard = "c++14"
 # Upstream defines NOMINMAX for the library and its consumers on Windows
 # (dispenso/CMakeLists.txt:46-48); it is inert elsewhere.
