@@ -1,0 +1,45 @@
+--- a/src/include/fann_cpp.h
++++ b/src/include/fann_cpp.h
+@@ -956,8 +956,12 @@
+         {
+             va_list layers;
+             va_start(layers, num_layers);
+-            bool status = create_standard_array(num_layers,
+-                reinterpret_cast<const unsigned int *>(layers));
++            /* Changed for cabin-ports on 2026-12-25: this and the next two variadic functions read their arguments with va_arg. */
++            unsigned int *sizes = new unsigned int[num_layers];
++            for (unsigned int i = 0; i < num_layers; i++)
++                sizes[i] = va_arg(layers, unsigned int);
++            bool status = create_standard_array(num_layers, sizes);
++            delete [] sizes;
+             va_end(layers);
+             return status;
+         }
+@@ -1006,8 +1010,11 @@
+         {
+             va_list layers;
+             va_start(layers, num_layers);
+-            bool status = create_sparse_array(connection_rate, num_layers,
+-                reinterpret_cast<const unsigned int *>(layers));
++            unsigned int *sizes = new unsigned int[num_layers];
++            for (unsigned int i = 0; i < num_layers; i++)
++                sizes[i] = va_arg(layers, unsigned int);
++            bool status = create_sparse_array(connection_rate, num_layers, sizes);
++            delete [] sizes;
+             va_end(layers);
+             return status;
+         }
+@@ -1053,8 +1060,11 @@
+         {
+             va_list layers;
+             va_start(layers, num_layers);
+-            bool status = create_shortcut_array(num_layers,
+-                reinterpret_cast<const unsigned int *>(layers));
++            unsigned int *sizes = new unsigned int[num_layers];
++            for (unsigned int i = 0; i < num_layers; i++)
++                sizes[i] = va_arg(layers, unsigned int);
++            bool status = create_shortcut_array(num_layers, sizes);
++            delete [] sizes;
+             va_end(layers);
+             return status;
+         }
