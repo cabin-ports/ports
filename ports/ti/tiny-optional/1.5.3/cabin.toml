@@ -23,9 +23,8 @@ include = ["LICENSE", "include"]
 # Limitation: on architectures other than x86 and x64 (measured on arm64),
 # the header #errors unless the consumer defines
 # TINY_OPTIONAL_USE_SEPARATE_BOOL_INSTEAD_OF_UB_TRICKS, as upstream documents
-# (README.md:850-856).  The manifest cannot attach interface-defines per
-# architecture (a cfg table carries no interface-defines), and defining the
-# macro everywhere would give up the compressed optionals on x86 and x64.
+# (README.md:850-856).  The package leaves that to the consumer, as
+# upstream's CMake target does.
 [target.tiny-optional]
 type = "header-only"
 include-dirs = ["include"]

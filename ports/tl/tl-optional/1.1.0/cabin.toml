@@ -26,11 +26,9 @@ include = ["COPYING", "include"]
 # both headers can be included together (optional.hpp:107-118, 123-280);
 # only on GCC 5 to 7 does a third shared guard differ, so that the header
 # included first decides a std::vector trait (optional.hpp:66-79).
-# TL_OPTIONAL_CXX14 and the C++17 deduction guide key on __cplusplus
-# (optional.hpp:94-96, 1501-1503), so without /Zc:__cplusplus MSVC uses the
-# pre-C++14 overloads and has no class template argument deduction.  Constant
-# expressions need C++14: at C++11 tl::optional<int> is not a literal type,
-# and upstream's tests/constexpr.cpp:5 checks them only from C++14.
+# Constant expressions need C++14: at C++11 tl::optional<int> is not a
+# literal type, and upstream's tests/constexpr.cpp:5 checks them only from
+# C++14.
 # Not ported: upstream's tests and its CMake packaging files.
 [target.tl-optional]
 type = "header-only"

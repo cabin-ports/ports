@@ -13,9 +13,7 @@ static void check(bool ok, const char* what) {
   }
 }
 
-// MSVC reports __cplusplus as 199711L, so upstream's guards hide the overloads there.
 int main() {
-#if __cplusplus >= 201703L
   std::string pem_row, mime_row;
   for (int i = 0; i < 16; ++i) pem_row += "QUFB";
   for (int i = 0; i < 19; ++i) mime_row += "QUFB";
@@ -29,6 +27,5 @@ int main() {
         "string_view PEM");
   check(base64_encode_mime(std::string_view(std::string(58, 'A'))) == mime_row + "\nQQ==",
         "string_view MIME");
-#endif
   return failures == 0 ? 0 : 1;
 }

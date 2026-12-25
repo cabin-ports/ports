@@ -82,9 +82,7 @@ interface-cxx-standard = "c++11"
 #
 # Big-endian targets need compiler byte-order macros or an explicit
 # WORDS_BIGENDIAN definition.  Not ported: the shared library and
-# JANSSON_STATIC_CRT.  Not reproduced: position-independent code (Cabin
-# drops a dependency's raw compiler flags), so the archive is not built
-# for linking into a shared object.
+# JANSSON_STATIC_CRT.  Not reproduced: position-independent code.
 [target.jansson]
 type = "library"
 sources = [

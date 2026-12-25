@@ -363,8 +363,7 @@ absl = ["absl/time/internal/cctz/src/time_zone_name_win.cc"]
 defines = ["NOMINMAX"]
 
 # Upstream's other MSVC and clang-cl defines.  Not reproduced, since Cabin
-# drops a dependency's raw compiler flags: its MSVC /bigobj and warning
-# flags.
+# drops a dependency's raw compiler flags: its MSVC warning flags.
 [target.'cfg(any(cxx = "msvc", cxx = "clang-cl"))'.profile]
 defines = [
   "WIN32_LEAN_AND_MEAN",

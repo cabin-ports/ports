@@ -128,8 +128,6 @@ include = [
 # (ensure_forceinline is defined nowhere); edl/bmap.h, edl/tmdimlist.h and
 # edl/tmdimvar.h compile only after edl/list.h, and edl/lsqinterpolation.h
 # and edl/pointcloudsurface.h only after edl/geometrytools.h.
-# With cl, Profile::size() returns -1 (measured: check-windows), as
-# edl/profile.h:22 times only where __cplusplus >= 201103L.
 # On big-endian targets upstream's ShortDeltaVector loses low bytes
 # when storing deltas shorter than eight bytes.
 [target.engitsdatalib]

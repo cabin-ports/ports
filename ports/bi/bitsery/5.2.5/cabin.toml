@@ -18,13 +18,10 @@ include = ["LICENSE", "include"]
 # C++11.  The C++17 extensions ship as upstream installs them (:40-41) and
 # work for consumers that build as C++17: ext/std_optional.h,
 # ext/std_variant.h, ext/std_tuple.h and ext/utils/composite_type_overloads.h,
-# and the brief_syntax wrappers of the first three.  The overloads header
-# checks __cplusplus (composite_type_overloads.h:29), so on MSVC everything
-# that includes it (the variant and tuple headers and their wrappers) also
-# needs /Zc:__cplusplus, as upstream's own tests note
-# (tests/CMakeLists.txt:79).  The consumer test builds at the C++11 floor,
-# so it does not reach the C++17 extensions.  Not ported: the tests,
-# examples, docs, scripts and the CMake package files.
+# and the brief_syntax wrappers of the first three.  The consumer test
+# builds at the C++11 floor, so it does not reach the C++17 extensions.
+# Not ported: the tests, examples, docs, scripts and the CMake package
+# files.
 [target.bitsery]
 type = "header-only"
 include-dirs = ["include"]

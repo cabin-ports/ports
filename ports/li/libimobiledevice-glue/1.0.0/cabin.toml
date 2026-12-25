@@ -63,9 +63,8 @@ keywords = ["libimobiledevice"]
 license = "LGPL-2.1-or-later AND LGPL-2.1-only"
 include = ["COPYING", "README.md", "include", "patches", "src"]
 # Upstream sets no standard, so it builds in the compilers' default GNU
-# dialects.  Cabin rejects gnu-extensions on MSVC, so this port builds in
-# strict C11, and the Linux profile below defines _DEFAULT_SOURCE for the
-# declarations glibc's GNU mode exposes.
+# dialects.  This port builds in strict C11, and the Linux profile below
+# defines _DEFAULT_SOURCE for the declarations glibc's GNU mode exposes.
 c-standard = "c11"
 
 [dependencies]

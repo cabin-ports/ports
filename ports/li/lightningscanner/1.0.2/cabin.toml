@@ -56,9 +56,8 @@ cxx-standard = "c++17"
 interface-cxx-standard = "c++17"
 links = "LightningScanner"
 
-# The SSE4.2 and AVX2 backends build on x86 only, with upstream's -msse4.2
-# and -mavx2 (CMakeLists.txt:23-28); cl gets no /arch:AVX2, as Cabin passes
-# cl no instruction-set flag.
+# The SSE4.2 and AVX2 backends build on x86 only, with upstream's flags
+# (CMakeLists.txt:23-28).
 [target.'cfg(any(arch = "x86", arch = "x86_64"))'.sources]
 LightningScanner = ["src/backends/Avx2.cpp", "src/backends/Sse42.cpp"]
 

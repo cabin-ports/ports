@@ -33,15 +33,12 @@ include = ["license.txt", "exprtk.hpp"]
 #   translation unit that includes it.  A translation unit that includes
 #   <windows.h> before exprtk.hpp without NOMINMAX fails to compile, since
 #   the header calls std::min and std::max (e.g. exprtk.hpp:217, :936).
-# - MSVC reports __cplusplus as 199711L unless the consumer passes
-#   /Zc:__cplusplus, which Cabin does not, so MSVC builds take the header's
-#   pre-C++11 branches, including its own acosh, asinh and atanh formulas
-#   instead of std:: (exprtk.hpp:1341-1377).
 # - Build options are macros a consumer defines before the include,
 #   identically in every translation unit: exprtk_enable_debugging, the
 #   exprtk_disable_* switches and exprtk_enable_range_runtime_checks
 #   (readme.txt:5812-5903).  The language standard must match too, since
-#   __cplusplus selects inline definitions such as those above.
+#   __cplusplus selects inline definitions such as acosh's
+#   (exprtk.hpp:1341-1377).
 # - The header throws exceptions, including to implement break, continue
 #   and return (exprtk.hpp:7340, :7374, :15355), and uses dynamic_cast, so
 #   consumers need exceptions and RTTI enabled.

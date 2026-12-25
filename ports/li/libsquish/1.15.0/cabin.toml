@@ -61,17 +61,16 @@ include = [
 # that architecture's baseline; AltiVec; the shared library; the Xcode
 # i386/ppc build; libsquish.pc; and the extra/ programs.  Not
 # reproduced: the position-independent code the Makefile compiles every
-# object with (Makefile:15; Cabin drops a dependency's raw compiler
-# flags), so the archive is not built for linking into a shared object,
-# and the warning flag -Wall (config:16).  Upstream defects kept as
-# released: FixFlags drops kSourceBGRA (squish.cpp:38-57), so the image
-# functions read and write RGBA regardless; Decompress, DecompressImage
-# and ComputeMSE decode kBc4 and kBc5 blocks as DXT colour blocks
-# (:126-145), and ComputeMSE steps through BC4 data 16 bytes per block
-# (:353), though a BC4 block, and each half of a BC5 block, is a DXT5
-# alpha block; and the range and cluster fits find a block's colour axis
-# by power iteration from grey (maths.cpp:235-255), which can fail when
-# the colours vary only orthogonally to grey, as red against blue does.
+# object with (Makefile:15), and the warning flag -Wall (config:16).
+# Upstream defects kept as released: FixFlags drops kSourceBGRA
+# (squish.cpp:38-57), so the image functions read and write RGBA regardless;
+# Decompress, DecompressImage and ComputeMSE decode kBc4 and kBc5 blocks as
+# DXT colour blocks (:126-145), and ComputeMSE steps through BC4 data 16
+# bytes per block (:353), though a BC4 block, and each half of a BC5 block,
+# is a DXT5 alpha block; and the range and cluster fits find a block's
+# colour axis by power iteration from grey (maths.cpp:235-255), which can
+# fail when the colours vary only orthogonally to grey, as red against blue
+# does.
 [target.squish]
 type = "library"
 sources = [

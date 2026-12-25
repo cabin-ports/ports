@@ -21,10 +21,8 @@ include = ["LICENSE", "README.md", "include"]
 # At most 33 FLAG or RAW_FLAG lines per set, although std::uint64_t is
 # selected: shift() is 1U << offset (bitflags.hpp:220), so using a 34th fails
 # (measured; GCC 16: "right operand of shift expression '(1 << 32)' ...").
-# Before C++17, and on cl at any /std (cl reports __cplusplus 199711L without
-# /Zc:__cplusplus, which Cabin does not pass), a flag computed with |, &, ^ or
-# ~ has an uninitialized .name (bitflags.hpp:149); reading it is undefined
-# (measured).
+# Before C++17, a flag computed with |, &, ^ or ~ has an uninitialized .name
+# (bitflags.hpp:149); reading it is undefined (measured).
 # The header defines unprefixed global macros (FLAG, RAW_FLAG, BEGIN_BITFLAGS,
 # END_BITFLAGS, BEGIN_RAW_BITFLAGS, END_RAW_BITFLAGS, DEFINE_FLAG, NODISCARD,
 # NON_CONST_CONSTEXPR); a consumer macro of the same name collides (measured:

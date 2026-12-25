@@ -52,9 +52,8 @@ keywords = ["networking", "event-loop"]
 # (:1-3, node-formidable), cpputil/json.hpp (nlohmann/json) and event/kcp
 # (event/kcp/LICENSE).
 # Apache-2.0: the Abseil code in cpputil/json.hpp (:3224-3328), template code
-# compiled below C++14 and, as Cabin passes cl no /Zc:__cplusplus
-# (json.hpp:2414), by cl at C++14, hv's own build included; hv's objects
-# instantiate none of it (measured: nm at C++11).
+# compiled below C++14; hv's objects instantiate none of it (measured: nm at
+# C++11).
 # GPL-2.0-or-later: base/rbtree.c and base/rbtree.h (rbtree.c:1-20, Linux's lib/rbtree.c).
 # GPL-2.0-only: base/list.h matches Linux's include/linux/list.h (v2.6.32), which the kernel's COPYING puts under GPL-2.0-only.
 # curl: ssl/appletls.c, "excerpted from curl" (:5), its macOS TLS backend.

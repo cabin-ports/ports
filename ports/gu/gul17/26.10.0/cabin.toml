@@ -29,9 +29,8 @@ cxx-standard = "c++17"
 # Sources as src/meson.build:3-13 lists them, plus the generated version.cc
 # (:57-58).  C++17 is upstream's stated standard (meson.build:7).  Not
 # reproduced: position-independent code (Meson's default for static
-# libraries, src/meson.build:57; Cabin drops a dependency's raw compiler
-# flags), so the archive is not built for linking into a shared object.  Not
-# ported: the shared library, the tests, examples, tools and documentation.
+# libraries, src/meson.build:57).  Not ported: the shared library, the
+# tests, examples, tools and documentation.
 [target.gul17]
 type = "library"
 sources = [

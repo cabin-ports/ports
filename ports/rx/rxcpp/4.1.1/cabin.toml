@@ -41,9 +41,8 @@ include = [
 
 # Upstream compiles its own tests with /bigobj and /await
 # (projects/CMake/shared.cmake:39-52); like upstream's exported target, the
-# package adds neither, so an MSVC consumer hitting the object file's section
-# limit (C1128) adds /bigobj, and one using rx-coroutine.hpp, which rx.hpp
-# does not include, adds /await.
+# package adds neither, so an MSVC consumer using rx-coroutine.hpp, which
+# rx.hpp does not include, adds /await.
 [target.rxcpp]
 type = "header-only"
 include-dirs = ["Rx/v2/src"]

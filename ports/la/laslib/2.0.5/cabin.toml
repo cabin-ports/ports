@@ -176,9 +176,7 @@ interface-cxx-standard = "c++17"
 # (:7-65), so it compiles its own copy of LASzip; upstream has no option for an
 # external one.  Not ported: the shared library (BUILD_SHARED_LIBS,
 # CMakeLists.txt:20) and the LAStools programs (:26-29).  Not reproduced:
-# position-independent code (LASlib/src/CMakeLists.txt:74; Cabin drops a
-# dependency's raw compiler flags), so the archive is not built for linking
-# into a shared object.
+# position-independent code (LASlib/src/CMakeLists.txt:74).
 [target.LASlib]
 type = "library"
 sources = [

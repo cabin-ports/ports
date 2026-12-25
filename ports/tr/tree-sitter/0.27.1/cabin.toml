@@ -49,9 +49,8 @@ defines = [
   "_DARWIN_C_SOURCE",
 ]
 # Upstream's C_STANDARD 11, which CMake compiles as gnu11 on GCC and
-# Clang.  Cabin's gnu-extensions cannot be limited to those compilers
-# (MSVC rejects it), so the build is strict C11, and the macros above
-# expose the POSIX and BSD declarations the sources use.
+# Clang.  The build is strict C11, and the macros above expose the POSIX
+# and BSD declarations the sources use.
 c-standard = "c11"
 # tree_sitter/api.h includes <stdint.h> and <stdbool.h>.
 interface-c-standard = "c99"

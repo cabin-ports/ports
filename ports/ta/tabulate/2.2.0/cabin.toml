@@ -18,8 +18,7 @@ license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-Markus-Kuhn"
 include = ["LICENSE", "LICENSE.optional-lite", "LICENSE.termcolor", "LICENSE.variant-lite", "include"]
 
 # The include/tabulate headers, as upstream's CMake installs them.  Below
-# C++17, and on MSVC at every standard because Cabin does not pass
-# /Zc:__cplusplus, they use their bundled optional-lite, variant-lite and
+# C++17 they use their bundled optional-lite, variant-lite and
 # string-view-lite, which keep the include guards and namespace nonstd of
 # cabin-ports/optional-lite, variant-lite and string-view-lite, so such a
 # program must not mix them.

@@ -17,10 +17,6 @@ include = ["LICENSE.txt", "README.md", "CHANGELOG.md", "src"]
 
 # Header-only, as upstream's CMake interface target (src/CMakeLists.txt).  The
 # ARDUINOJSON_* configuration macros stay consumer opt-ins.
-# src/ArduinoJson/Configuration.hpp:49 enables std::string_view support only
-# when __cplusplus >= 201703L; cl reports 199711L unless /Zc:__cplusplus is
-# given, which Cabin does not pass, so consumers on cl who want it define
-# ARDUINOJSON_ENABLE_STRING_VIEW=1 at C++17 or later.
 # Not ported: the examples, tests and Arduino, PlatformIO and ESP-IDF metadata.
 [target.arduinojson]
 type = "header-only"

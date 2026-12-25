@@ -40,12 +40,10 @@ license = "MIT"
 include = ["LICENSE", "patches", "src/include", "src/lib"]
 
 # Not reproduced: position-independent code and hidden symbol visibility
-# (src/lib/CMakeLists.txt:32,34; Cabin drops a dependency's raw compiler
-# flags), so the archive is not built for linking into a shared object.
-# C11 is upstream's stated standard (src/lib/CMakeLists.txt:20-23).  The C
-# header is C89 (measured: gcc 16 and clang, -std=c89 -pedantic-errors, the
-# include directory passed as -isystem); inflatelib.hpp needs C++20 for <span>
-# (inflatelib.hpp:17).
+# (src/lib/CMakeLists.txt:32,34).  C11 is upstream's stated standard
+# (src/lib/CMakeLists.txt:20-23).  The C header is C89 (measured: gcc 16 and
+# clang, -std=c89 -pedantic-errors, the include directory passed as -isystem);
+# inflatelib.hpp needs C++20 for <span> (inflatelib.hpp:17).
 [target.inflatelib]
 type = "library"
 sources = [

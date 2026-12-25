@@ -16,11 +16,7 @@ include = ["LICENSE.txt", "include/itlib"]
 # Ships every header in include/itlib, as vcpkg does, including
 # opt_ref_buffer.hpp, rand_dist.hpp, and ref_ptr.hpp, which upstream's CMake
 # target omits.  C++11 is the floor of most headers; a consumer that includes
-# one of the C++17 or C++20 headers raises its own standard.  The headers
-# pick their C++17 and C++20 branches by __cplusplus, which MSVC reports as
-# 199711L without /Zc:__cplusplus (Cabin does not pass it), so with MSVC they
-# always take the older branches; throw_ex.hpp then calls
-# std::uncaught_exception, which MSVC's library removes from C++20 on.
+# one of the C++17 or C++20 headers raises its own standard.
 #
 # Licence: MIT, LICENSE.txt (Chobolabs Inc. 2016-2019, Borislav Stanimirov
 # 2020-2026); each header repeats the notice.

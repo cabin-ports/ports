@@ -74,10 +74,9 @@ include = [
 
 # Upstream's chunkio-static with the cio-crc32 library it links
 # (src/CMakeLists.txt, deps/crc32/CMakeLists.txt).  Upstream sets no C
-# standard, so it builds in the compilers' default GNU dialects.  Cabin
-# rejects gnu-extensions on MSVC, so this port builds in C11, the oldest ISO
-# mode MSVC accepts; GCC and Clang still take mk_list.h's statement
-# expression.
+# standard, so it builds in the compilers' default GNU dialects.  This port
+# builds in strict C11, the oldest mode MSVC accepts; GCC and Clang still take
+# mk_list.h's statement expression.
 [target.chunkio]
 type = "library"
 sources = [

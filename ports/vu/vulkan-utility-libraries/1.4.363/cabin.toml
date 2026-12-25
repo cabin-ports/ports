@@ -40,18 +40,16 @@ interface-cxx-standard = "c++17"
 # library is built for, as upstream.  Its warning options are diagnostics
 # only.  Not reproduced: MSVC's /permissive- (src/CMakeLists.txt:34-35),
 # position-independent code and the hidden visibility presets
-# (CMakeLists.txt:16-19; Cabin drops a dependency's raw compiler flags), so
-# the archives are not built for linking into a shared object.  The header-only
-# utility headers come with both archives, so a C program using only them
-# still links the C++ libraries.  As released, vk_small_containers.hpp uses
-# std::numeric_limits (:39) without including <limits>, so a consumer includes
-# <limits> first, as upstream's tests/small_containers.cpp:10-12 does, and
-# vk_format_utils.h defines its format table in the header (:372), with
-# external linkage in C, so a C program includes it from one translation unit
-# only.  Not ported: the BUILD_SHARED_LIBS mode
-# (src/layer/CMakeLists.txt:9-14, src/vulkan/CMakeLists.txt:9-14), the
-# Vulkan::CompilerConfiguration export (CMakeLists.txt:79-81), the code
-# generator (scripts/) and the tests.
+# (CMakeLists.txt:16-19).  The header-only utility headers come with both
+# archives, so a C program using only them still links the C++ libraries.  As
+# released, vk_small_containers.hpp uses std::numeric_limits (:39) without
+# including <limits>, so a consumer includes <limits> first, as upstream's
+# tests/small_containers.cpp:10-12 does, and vk_format_utils.h defines its
+# format table in the header (:372), with external linkage in C, so a C program
+# includes it from one translation unit only.  Not ported: the
+# BUILD_SHARED_LIBS mode (src/layer/CMakeLists.txt:9-14,
+# src/vulkan/CMakeLists.txt:9-14), the Vulkan::CompilerConfiguration export
+# (CMakeLists.txt:79-81), the code generator (scripts/) and the tests.
 [target.VulkanLayerSettings]
 type = "library"
 sources = [

@@ -50,9 +50,7 @@ include = ["LICENSE", "src"]
 # (#pragma detect_mismatch, config.h:125-130).
 # Upstream compiles its own tests with /bigobj, /EHsc, NOMINMAX and
 # _ENABLE_EXTENDED_ALIGNED_STORAGE (test/CMakeLists.txt:46-93); none of
-# them is part of the EnTT target, and the package adds none, so an MSVC
-# consumer whose translation unit exceeds the object file's section limit
-# (C1128) adds /bigobj itself.
+# them is part of the EnTT target, and the package adds none.
 #
 # entt::radix_sort (src/entt/core/algorithm.hpp:72-139) cites the
 # Physically Based Rendering book's radix sort as its inspiration; it

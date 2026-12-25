@@ -31,9 +31,7 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # only to a consumer that defines USE_TLS, and re_btrace.h's and re_mbuf.h's
 # debug code follows the consumer's HAVE_EXECINFO and RELEASE.  Not ported:
 # the shared library and the mbedTLS build (USE_MBEDTLS, off by default).
-# Not reproduced: position-independent code (CMakeLists.txt:627; Cabin drops
-# a dependency's raw compiler flags), so the archive is not built for linking
-# into a shared object.
+# Not reproduced: position-independent code (CMakeLists.txt:627).
 # C99 and C11 are the standards README.md:102 names; upstream's strict-c.yml
 # builds both without extensions, and its CMake build asks MSVC for C11
 # (CMakeLists.txt:35-37) and leaves other compilers in their GNU dialect:
