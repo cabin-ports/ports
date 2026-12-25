@@ -7,9 +7,10 @@ format = "tar.gz"
 strip-prefix = "harfbuzz-15.1.0"
 # meson configures and installs hb-features.h, which tells consumers the
 # library's optional parts.  The copy step below copies its template to
-# that name in src/, and patch 0001 fills it in as meson writes it for this
-# port: HB_HAS_FREETYPE is defined and every other HB_HAS_* is #undef, since
-# this port does not build those parts.
+# that name in src/, and patch 0001 fills it in: the macros of the parts this
+# port builds are defined and every other HB_HAS_* is #undef.  The defined
+# ones include HB_HAS_GPU, which upstream's CMake defines and meson 15.1.0
+# never does, though both build the library.
 # "Old MIT" license notice of src/hb-features.h.in, whose lines 0001 carries (the License's
 # condition that the above copyright notice and the following two paragraphs appear in all copies):
 # Copyright © 2022 Red Hat, Inc.
@@ -538,6 +539,8 @@ interface-cxx-standard = "c++11"
 
 [dependencies]
 "cabin-ports/freetype" = "^2.15"
+"cabin-ports/libpng" = "^1.6"
+"cabin-ports/zlib" = "^1.3"
 
 # meson's config.h entries that the library sources read (it passes
 # -DHAVE_CONFIG_H; there is no config.h here).  FreeType 2.15.0 has the
@@ -551,17 +554,16 @@ defines = [
   "HAVE_FT_GET_VAR_BLEND_COORDINATES=1",
 ]
 
-# libharfbuzz as meson builds it when FreeType is the only optional
-# dependency found: hb_base_sources and hb_ft_sources, with their committed
+# libharfbuzz as meson builds it with FreeType and no other optional part of
+# this library: hb_base_sources and hb_ft_sources, with their committed
 # ragel-generated state machines.  src/ is the include root, as in CMake's
 # build tree; it also holds the private .hh headers, which are not
-# installed.  Not ported: the subset, raster, vector, and gpu libraries
-# meson builds by default, harfbuzz-cairo, -icu, and -gobject, and the
-# other font and shaping backends.  Not reproduced, since Cabin drops a
+# installed.  Not ported: harfbuzz-cairo, -icu, and -gobject, and the other
+# font and shaping backends.  Not reproduced, since Cabin drops a
 # dependency's raw compiler flags: -fno-exceptions, -fno-rtti and the other
 # size flags, which only shrink the library and keep it off the C++ runtime
-# that Cabin links anyway, and MSVC's /wd4244 and /bigobj, a warning switch
-# and a fix for hb-subset.cc; Cabin passes MSVC /utf-8 itself.
+# that Cabin links anyway, and MSVC's /wd4244, a warning switch; Cabin
+# passes MSVC /bigobj and /utf-8 itself.
 [target.harfbuzz]
 type = "library"
 sources = [
@@ -627,6 +629,78 @@ include-dirs = ["src"]
 links = "harfbuzz"
 # hb-ft.h includes FreeType's headers.
 deps = [{ name = "cabin-ports/freetype", public = true }]
+
+# The libraries below leave out the sources that meson also compiles into
+# libharfbuzz, hb-static.cc among them, and link libharfbuzz's instead.
+#
+# Font subsets and instances of variable fonts.
+[target.harfbuzz-subset]
+type = "library"
+sources = [
+  "src/hb-subset-cff-common.cc",
+  "src/hb-subset-cff1.cc",
+  "src/hb-subset-cff2.cc",
+  "src/hb-subset-input.cc",
+  "src/hb-subset-instancer-iup.cc",
+  "src/hb-subset-instancer-solver.cc",
+  "src/hb-subset-plan.cc",
+  "src/hb-subset-plan-layout.cc",
+  "src/hb-subset-plan-var.cc",
+  "src/hb-subset-serialize.cc",
+  "src/hb-subset-table-layout.cc",
+  "src/hb-subset-table-var.cc",
+  "src/hb-subset-table-cff.cc",
+  "src/hb-subset-table-color.cc",
+  "src/hb-subset-table-other.cc",
+  "src/graph/gsubgpos-context.cc",
+  "src/hb-subset.cc",
+  "src/hb-depend.cc",
+]
+include-dirs = ["src"]
+links = "harfbuzz-subset"
+deps = [{ name = "harfbuzz", public = true }]
+
+# Glyphs as pixels, and PNG images.
+[target.harfbuzz-raster]
+type = "library"
+sources = [
+  "src/hb-raster-image.cc",
+  "src/hb-raster-draw.cc",
+  "src/hb-raster-paint.cc",
+]
+include-dirs = ["src"]
+defines = ["HAVE_PNG=1"]
+links = "harfbuzz-raster"
+deps = [{ name = "harfbuzz", public = true }, "cabin-ports/libpng"]
+
+# Glyphs as SVG and PDF.
+[target.harfbuzz-vector]
+type = "library"
+sources = [
+  "src/hb-zlib.cc",
+  "src/hb-vector.cc",
+  "src/hb-vector-draw.cc",
+  "src/hb-vector-path.cc",
+  "src/hb-vector-paint.cc",
+  "src/hb-vector-paint-svg.cc",
+  "src/hb-vector-paint-pdf.cc",
+]
+include-dirs = ["src"]
+defines = ["HAVE_ZLIB=1"]
+links = "harfbuzz-vector"
+deps = [{ name = "harfbuzz", public = true }, "cabin-ports/zlib"]
+
+# Glyphs encoded for the shaders that draw them, and those shaders.
+[target.harfbuzz-gpu]
+type = "library"
+sources = [
+  "src/hb-gpu.cc",
+  "src/hb-gpu-draw.cc",
+  "src/hb-gpu-paint.cc",
+]
+include-dirs = ["src"]
+links = "harfbuzz-gpu"
+deps = [{ name = "harfbuzz", public = true }]
 
 # meson's header and function probes as they come out on Unix; the library
 # links libm there, and the threads library too except on Android.

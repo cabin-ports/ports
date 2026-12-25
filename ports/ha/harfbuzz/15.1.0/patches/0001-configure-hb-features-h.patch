@@ -69,7 +69,7 @@
   * Defined if Harfbuzz has been built with the GPU library.
   */
 -#mesondefine HB_HAS_GPU
-+#undef HB_HAS_GPU
++#define HB_HAS_GPU 1
  
  /**
   * HB_HAS_ICU:
@@ -85,7 +85,7 @@
   * Defined if Harfbuzz has been built with the raster library.
   */
 -#mesondefine HB_HAS_RASTER
-+#undef HB_HAS_RASTER
++#define HB_HAS_RASTER 1
  
  /**
   * HB_HAS_SUBSET:
@@ -93,7 +93,7 @@
   * Defined if Harfbuzz has been built with the subset library.
   */
 -#mesondefine HB_HAS_SUBSET
-+#undef HB_HAS_SUBSET
++#define HB_HAS_SUBSET 1
  
  /**
   * HB_HAS_UNISCRIBE:
@@ -109,7 +109,7 @@
   * Defined if Harfbuzz has been built with the vector library.
   */
 -#mesondefine HB_HAS_VECTOR
-+#undef HB_HAS_VECTOR
++#define HB_HAS_VECTOR 1
  
  /**
   * HB_HAS_WASM:
