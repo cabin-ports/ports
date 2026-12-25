@@ -22,11 +22,11 @@ include = ["LICENSE.txt", "include"]
 # Header-only: include/BS_thread_pool.hpp is the whole library
 # (BS_thread_pool.hpp:14), included as <BS_thread_pool.hpp> with include/
 # on the include path (README.md:238-246).  Upstream has no build system;
-# scripts/compile_cpp.py builds only its own tests.  Not ported: the C++20
-# module modules/BS.thread_pool.cppm (`import BS.thread_pool`), as Cabin
-# targets have no module-interface sources, and the tests.  Upstream's
-# opt-in macros keep their defaults: BS_THREAD_POOL_NATIVE_EXTENSIONS
-# (:42-62), BS_THREAD_POOL_IMPORT_STD (module-only, :66-75) and
+# scripts/compile_cpp.py compiles its tests.  Not ported: the C++20
+# module modules/BS.thread_pool.cppm (`import BS.thread_pool`) and the
+# tests.  Upstream's opt-in macros keep their defaults:
+# BS_THREAD_POOL_NATIVE_EXTENSIONS (:42-63),
+# BS_THREAD_POOL_IMPORT_STD (module-only, :66-75) and
 # BS_THREAD_POOL_DISABLE_WORKAROUNDS stay undefined unless a consumer
 # defines them.  README.md:231 recommends /permissive- on MSVC, which a
 # port cannot pass to its consumers; the consumer test builds without it.

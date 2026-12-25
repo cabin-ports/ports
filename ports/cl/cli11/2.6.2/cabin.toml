@@ -14,9 +14,7 @@ license = "BSD-3-Clause AND MIT"
 # CLI11 is consumed in its upstream-default header-only form:
 # consumers include <CLI/CLI.hpp>, which pulls the impl/ headers
 # inline. The opt-in precompiled variant (src/Precompile.cpp with
-# CLI11_COMPILE) is intentionally not offered: it requires every
-# consumer TU to see the same CLI11_COMPILE define, and Cabin
-# propagates include dirs across dependency edges but not defines.
+# CLI11_COMPILE) is not offered.
 [target.cli11]
 type = "header-only"
 include-dirs = ["include"]

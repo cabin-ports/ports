@@ -67,11 +67,11 @@ type = "library"
 sources = []
 interface-c-standard = "c11"
 
-# Cabin builds no shared library, so the library serves a program that
-# embeds Python, with its modules linked in (PyImport_AppendInittab), and
-# no extension module that Python loads from a file.  Upstream's
-# boost_numpy, which its CMake builds only where it finds NumPy, is not
-# built.
+# A static library.  The tests cover a program that embeds Python, with its
+# modules linked in (PyImport_AppendInittab), not an extension module that
+# Python loads from a file; on Windows, Cabin cannot give such a module the
+# .pyd name that Python needs.  Upstream's boost_numpy, which its CMake
+# builds only where it finds NumPy, is not built.
 [target.boost_python]
 type = "library"
 sources = [

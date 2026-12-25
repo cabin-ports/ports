@@ -32,7 +32,7 @@ interface-cxx-standard = "c++98"
 # The static foxi_loader library (CMakeLists.txt:52); consumers write
 # `#include <foxi/onnxifi_loader.h>`, the source root being the include
 # directory (:46-49, 53-55).  Not ported: foxi_dummy, a shared test backend,
-# and foxi_wrapper, a module library; Cabin has no such target kind.
+# and foxi_wrapper, a module library.
 [target.foxi_loader]
 type = "library"
 sources = ["foxi/onnxifi_loader.c"]

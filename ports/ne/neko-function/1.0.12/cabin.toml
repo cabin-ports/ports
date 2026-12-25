@@ -45,12 +45,11 @@ include = [
 # returns the input's type when it is empty (:102-108), so f must return
 # that type too.
 # Not ported: the archive feature (src/neko/function/archiveZip.cpp,
-# needing minizip-ng) and the hash feature (OpenSSL), since neither is a
-# cabin-ports package; the C++20 module units (*.cppm), since a Cabin
-# target cannot build a module unit (upstream builds them only with
-# NEKO_FUNCTION_ENABLE_MODULE, CMakeLists.txt:16, off by default, though its
-# install rule copies them, :344-349); the tests and the vcpkg and Conan
-# recipes.
+# needing minizip-ng, which has no port) and the hash feature (OpenSSL);
+# the C++20 module units (*.cppm), which upstream builds only with
+# NEKO_FUNCTION_ENABLE_MODULE (CMakeLists.txt:16, off by default), though
+# its install rule copies them (:344-349); the tests and the vcpkg and
+# Conan recipes.
 [target.neko-function]
 type = "header-only"
 include-dirs = ["include"]

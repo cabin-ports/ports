@@ -17,13 +17,12 @@ interface-cxx-standard = "c++11"
 # significance is uncertain.
 license = "MIT"
 
-# Upstream's CMakeLists.txt:8 and README.md state C++11.  Only GTestRunner.h
+# Upstream's CMakeLists.txt:9 and README.md state C++11.  Only GTestRunner.h
 # needs GoogleTest, which a consumer using it adds as its own dependency (built
-# and run with googletest 1.17.0 from a throwaway probe package); a second,
-# feature-gated target for it would make the bare package name ambiguous in a
-# consumer's deps (measured).  Run.h:62 (runScenario) and ParserCommon.h:37
-# (trim) are non-inline definitions, so a program includes each header in one
-# translation unit only (measured: duplicate-symbol link errors).
+# and run with googletest 1.17.0 from a throwaway probe package).  Run.h:62
+# (runScenario) and ParserCommon.h:37 (trim) are non-inline definitions, so a
+# program includes each header in one translation unit only (measured:
+# duplicate-symbol link errors).
 [target.gurkenlaeufer]
 type = "header-only"
 include-dirs = ["include"]

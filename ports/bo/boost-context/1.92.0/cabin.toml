@@ -47,9 +47,9 @@ include = [
 
 # The fcontext implementation, upstream's default: src/fcontext.cpp plus
 # the make/jump/ontop assembly for the platform, as upstream's CMake
-# picks it.  The ucontext and winfib alternatives (src/continuation.cpp,
-# src/fiber.cpp) would need consumers to define BOOST_USE_UCONTEXT or
-# BOOST_USE_WINFIB, which a port cannot propagate.
+# picks it.  Not ported: the ucontext and winfib alternatives
+# (src/continuation.cpp, src/fiber.cpp), which need consumers to define
+# BOOST_USE_UCONTEXT or BOOST_USE_WINFIB.
 #
 # The MASM sources declare `PROC BOOST_CONTEXT_EXPORT FRAME`, so a static
 # build defines BOOST_CONTEXT_EXPORT empty, as upstream's CMake does.
