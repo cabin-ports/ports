@@ -60,6 +60,8 @@ include = ["README.md", "include", "patches"]
 # YAS_SERIALIZE_ABSL_TYPES, which need those libraries from the consumer.
 # Below C++20, Clang's -Wpedantic flags each YAS_OBJECT and YAS_OBJECT_NVP
 # use (-Wvariadic-macro-arguments-omitted).
+# Big-endian builds fail (measured on s390x): detail/tools/base64.hpp:578,
+# "'src' was not declared in this scope".
 [target.yas]
 type = "header-only"
 include-dirs = ["include"]
