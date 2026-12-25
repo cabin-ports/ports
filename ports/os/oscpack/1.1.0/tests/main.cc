@@ -1,4 +1,5 @@
 #include <ip/IpEndpointName.h>
+#include <osc/OscHostEndianness.h>
 #include <osc/OscOutboundPacketStream.h>
 #include <osc/OscReceivedElements.h>
 
