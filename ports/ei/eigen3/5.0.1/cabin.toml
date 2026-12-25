@@ -8,6 +8,7 @@ strip-prefix = "eigen-5.0.1"
 name = "cabin-ports/eigen3"
 version = "5.0.1"
 description = "Work with matrices, vectors and numerical solvers in C++."
+repository = "https://gitlab.com/libeigen/eigen"
 keywords = ["linear-algebra", "math"]
 # The LicenseRefs name in-file notices that match no SPDX licence:
 # COLAMD-2.3 Eigen/src/OrderingMethods/Eigen_Colamd.h:26-44, Fabian-Giesen-2016

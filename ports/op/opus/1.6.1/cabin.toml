@@ -31,6 +31,7 @@ to = "public/opus/opus_types.h"
 name = "cabin-ports/opus"
 version = "1.6.1"
 description = "Encode and decode speech and audio for interactive transmission."
+repository = "https://gitlab.xiph.org/xiph/opus"
 keywords = ["audio", "opus"]
 license = "BSD-3-Clause AND BSD-2-Clause"
 # BSD-3-Clause (COPYING).

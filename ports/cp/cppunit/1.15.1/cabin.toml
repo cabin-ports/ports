@@ -22,6 +22,7 @@ patches = ["patches/0001-add-the-generated-config-auto-h.patch"]
 name = "cabin-ports/cppunit"
 version = "1.15.1"
 description = "Write unit tests with the CppUnit framework."
+repository = "https://git.libreoffice.org/cppunit"
 keywords = ["testing", "c++"]
 # COPYING is the LGPL 2.1, and no file offers a later version.  Conveying
 # a binary statically linked with it carries the obligations of LGPL-2.1

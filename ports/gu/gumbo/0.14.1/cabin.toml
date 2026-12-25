@@ -20,6 +20,7 @@ to = "include/tag_enum.h"
 name = "cabin-ports/gumbo"
 version = "0.14.1"
 description = "Parse HTML5 documents in C99."
+repository = "https://codeberg.org/gumbo-parser/gumbo-parser"
 keywords = ["html", "parsing"]
 license = "Apache-2.0 AND MIT"
 include = ["doc/COPYING", "include", "src", "visualc"]

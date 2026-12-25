@@ -27,6 +27,7 @@ fill = { cmocka_VERSION_MAJOR = "2", cmocka_VERSION_MINOR = "0", cmocka_VERSION_
 name = "cabin-ports/cmocka"
 version = "2.0.2"
 description = "Write C unit tests with mock objects."
+repository = "https://gitlab.com/cmocka/cmocka"
 keywords = ["testing", "mock", "c"]
 license = "Apache-2.0"
 include = ["AUTHORS", "LICENSE", "include", "public", "src"]

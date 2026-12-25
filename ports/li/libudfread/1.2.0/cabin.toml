@@ -53,6 +53,7 @@ fill = { UDFREAD_VERSION_MAJOR = "1", UDFREAD_VERSION_MINOR = "2", UDFREAD_VERSI
 name = "cabin-ports/libudfread"
 version = "1.2.0"
 description = "Open UDF volume images and read their files and directories."
+repository = "https://code.videolan.org/videolan/libudfread"
 keywords = ["udf", "files"]
 license = "LGPL-2.1-or-later"
 # src/udfread.h is left out so that udfread.c includes the copy in

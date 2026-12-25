@@ -10,6 +10,7 @@ strip-prefix = "lilv-v0.28.0"
 name = "cabin-ports/lilv"
 version = "0.28.0"
 description = "Load and use LV2 plugins in C applications."
+repository = "https://gitlab.com/lv2/lilv"
 keywords = ["plugins", "lv2"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;

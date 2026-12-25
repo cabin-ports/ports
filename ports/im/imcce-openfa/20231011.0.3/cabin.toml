@@ -17,6 +17,7 @@ name = "cabin-ports/imcce-openfa"
 # macros and openfa_getversion() report, is 231011.0.3 (CMakeLists.txt:13).
 version = "20231011.0.3"
 description = "Perform fundamental astronomy calculations in C with OpenFA."
+repository = "https://gitlab.obspm.fr/imcce_openfa/openfa"
 keywords = ["astronomy", "c"]
 license = "BSD-3-Clause"
 include = ["LICENSE", "copyright", "extra", "src"]

@@ -14,6 +14,7 @@ patches = ["patches/0001-windows-af-inet6.patch"]
 name = "cabin-ports/udns"
 version = "0.7.0"
 description = "Resolve DNS queries asynchronously with a stub resolver."
+homepage = "https://www.corpit.ru/mjt/udns.html"
 keywords = ["dns", "networking"]
 # udns_jran.c and inet_XtoX.c state "Public domain" in their headers.
 license = "LGPL-2.1-or-later AND LicenseRef-PublicDomain"

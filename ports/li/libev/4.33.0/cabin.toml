@@ -18,6 +18,7 @@ empty-files = ["cabin/config.h"]
 name = "cabin-ports/libev"
 version = "4.33.0"
 description = "Handle events with the libev event loop."
+homepage = "https://software.schmorp.de/pkg/libev.html"
 keywords = ["events", "event-loop"]
 # LICENSE offers every file under the BSD-2-Clause terms or the GPL version
 # 2 or later, which the source headers repeat, as does the libecb copy

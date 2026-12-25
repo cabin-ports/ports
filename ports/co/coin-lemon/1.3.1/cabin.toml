@@ -29,6 +29,7 @@ patches = [
 name = "cabin-ports/coin-lemon"
 version = "1.3.1"
 description = "Model and solve optimization problems on networks."
+homepage = "https://lemon.cs.elte.hu/trac/lemon"
 keywords = ["graphs", "optimization"]
 # LICENSE gives the Boost Software License to code without its own notice.
 # random.h's Mersenne Twister carries Makoto Matsumoto and Takuji

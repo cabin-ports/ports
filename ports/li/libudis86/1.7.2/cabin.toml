@@ -51,6 +51,7 @@ to = "include/libudis86/itab.h"
 name = "cabin-ports/libudis86"
 version = "1.7.2"
 description = "Decode x86 and x86-64 instructions."
+repository = "https://github.com/vmt/udis86"
 keywords = ["x86", "assembly"]
 license = "BSD-2-Clause"
 include = ["README", "libudis86", "include", "patches"]

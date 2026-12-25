@@ -11,6 +11,7 @@ strip-prefix = "6856583-f6512b0830a4e9e06b26e32fc2509d67bbfa93d8"
 name = "cabin-ports/panzi-portable-endian"
 version = "2022.5.9"
 description = "Convert integers between byte orders with a portable C header."
+repository = "https://gist.github.com/panzi/6856583"
 keywords = ["endianness", "c"]
 # Licence: portable_endian.h:1-5 places the file in the public domain, with
 # BSD, MIT and Apache-2.0 as an optional fallback.

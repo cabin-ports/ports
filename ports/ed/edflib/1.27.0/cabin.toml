@@ -8,6 +8,7 @@ strip-prefix = "EDFlib-v1.27"
 name = "cabin-ports/edflib"
 version = "1.27.0"
 description = "Read and write EDF+ and BDF+ recordings from C or C++."
+repository = "https://gitlab.com/Teuniz/EDFlib"
 keywords = ["edf", "bdf", "recordings"]
 license = "BSD-3-Clause"
 # unittest/ carries its own license and is left out.
