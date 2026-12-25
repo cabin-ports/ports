@@ -83,7 +83,7 @@ int main(void) {
   CHECK(redisxConnect(r, FALSE) == X_NO_SERVICE);
   CHECK(redisxIsConnected(r) == FALSE);
 #endif
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
   /* Only built with _POSIX_C_SOURCE >= 200112L (cabin.toml's define). */
   CHECK(redisxDeleteEntries(r, NULL) == X_NULL);
 #endif
