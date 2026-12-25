@@ -204,33 +204,40 @@ links = "opencv_core"
 
 [target.core.instruction-sets]
 "modules/core/src/mathfuncs_core.avx.cpp" = ["avx"]
-"modules/core/src/mathfuncs_core.avx2.cpp" = ["avx2"]
+"modules/core/src/mathfuncs_core.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/stat.sse4_2.cpp" = ["sse4.2"]
-"modules/core/src/stat.avx2.cpp" = ["avx2"]
+"modules/core/src/stat.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/stat.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/core/src/arithm.sse4_1.cpp" = ["sse4.1"]
-"modules/core/src/arithm.avx2.cpp" = ["avx2"]
+"modules/core/src/arithm.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/math.sse4_1.cpp" = ["sse4.1"]
-"modules/core/src/math.avx2.cpp" = ["avx2"]
-"modules/core/src/convert.avx2.cpp" = ["avx2"]
-"modules/core/src/convert_scale.avx2.cpp" = ["avx2"]
-"modules/core/src/count_non_zero.avx2.cpp" = ["avx2"]
-"modules/core/src/has_non_zero.avx2.cpp" = ["avx2"]
+"modules/core/src/math.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/convert.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/convert_scale.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/count_non_zero.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/count_non_zero.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/core/src/has_non_zero.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/matmul.sse4_1.cpp" = ["sse4.1"]
-"modules/core/src/matmul.avx2.cpp" = ["avx2"]
-"modules/core/src/mean.avx2.cpp" = ["avx2"]
-"modules/core/src/merge.avx2.cpp" = ["avx2"]
+"modules/core/src/matmul.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/matmul.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/core/src/mean.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/mean.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/core/src/merge.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/minmax.sse4_1.cpp" = ["sse4.1"]
-"modules/core/src/minmax.avx2.cpp" = ["avx2"]
-"modules/core/src/nan_mask.avx2.cpp" = ["avx2"]
-"modules/core/src/split.avx2.cpp" = ["avx2"]
-"modules/core/src/sum.avx2.cpp" = ["avx2"]
-"modules/core/src/reduce.avx2.cpp" = ["avx2"]
+"modules/core/src/minmax.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/minmax.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/core/src/nan_mask.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/split.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/sum.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/sum.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/core/src/reduce.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/norm.sse4_1.cpp" = ["sse4.1"]
 "modules/core/src/norm.avx.cpp" = ["avx"]
-"modules/core/src/norm.avx2.cpp" = ["avx2"]
+"modules/core/src/norm.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/norm.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/core/src/transpose.avx.cpp" = ["avx"]
-"modules/core/src/transpose.avx2.cpp" = ["avx2"]
-"modules/core/src/dxt.avx2.cpp" = ["avx2"]
+"modules/core/src/transpose.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/core/src/dxt.avx2.cpp" = ["avx2", "f16c", "fma"]
 
 [target.flann]
 type = "library"
@@ -380,32 +387,39 @@ links = "opencv_imgproc"
 [target.imgproc.instruction-sets]
 "modules/imgproc/src/accum.sse4_1.cpp" = ["sse4.1"]
 "modules/imgproc/src/accum.avx.cpp" = ["avx"]
-"modules/imgproc/src/accum.avx2.cpp" = ["avx2"]
-"modules/imgproc/src/bilateral_filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/accum.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/bilateral_filter.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/bilateral_filter.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/box_filter.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/box_filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/box_filter.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/box_filter.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/filter.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/filter.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/filter.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/color_hsv.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/color_hsv.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_hsv.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/color_hsv.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/color_rgb.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/color_rgb.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_rgb.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/color_rgb.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/color_yuv.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/color_yuv.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/color_yuv.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/color_yuv.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/median_blur.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/median_blur.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/median_blur.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/median_blur.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/morph.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/morph.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/morph.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/smooth.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/smooth.avx2.cpp" = ["avx2"]
-"modules/imgproc/src/sumpixels.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/smooth.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/sumpixels.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/sumpixels.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/imgproc/src/warp_kernels.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/warp_kernels.avx2.cpp" = ["avx2"]
-"modules/imgproc/src/undistort.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/warp_kernels.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/imgproc/src/undistort.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/cabin_corner.avx.cpp" = ["avx"]
-"modules/imgproc/src/cabin_imgwarp.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/cabin_imgwarp.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/cabin_imgwarp.sse4_1.cpp" = ["sse4.1"]
-"modules/imgproc/src/cabin_resize.avx2.cpp" = ["avx2"]
+"modules/imgproc/src/cabin_resize.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/cabin_resize.sse4_1.cpp" = ["sse4.1"]
 
 [target.imgcodecs]
@@ -493,8 +507,9 @@ links = "opencv_features"
 
 [target.features.instruction-sets]
 "modules/features/src/sift.sse4_1.cpp" = ["sse4.1"]
-"modules/features/src/sift.avx2.cpp" = ["avx2"]
-"modules/features/src/cabin_fast.avx2.cpp" = ["avx2"]
+"modules/features/src/sift.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/features/src/sift.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
+"modules/features/src/cabin_fast.avx2.cpp" = ["avx2", "f16c", "fma"]
 
 [target.stereo]
 type = "library"
@@ -549,7 +564,8 @@ links = "opencv_video"
 
 [target.video.instruction-sets]
 "modules/video/src/lkpyramid.sse4_1.cpp" = ["sse4.1"]
-"modules/video/src/lkpyramid.avx2.cpp" = ["avx2"]
+"modules/video/src/lkpyramid.avx2.cpp" = ["avx2", "f16c", "fma"]
+"modules/video/src/lkpyramid.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 
 [target.photo]
 type = "library"
@@ -687,18 +703,19 @@ deps = [
 ]
 
 # Functions compiled once more per instruction set, among which OpenCV picks as
-# the program runs.  Of the sets upstream's x86-64 build uses, Cabin can request
-# SSE4.1, SSE4.2, AVX, and AVX2, but not AVX-512, nor the FMA and F16C that
-# upstream's AVX2 code also uses.  The baseline is SSE2, which every x86-64
-# processor has, where upstream's is at least SSE3.  On AArch64 it can request
-# none: the forms for the dot-product and half-precision instructions are used
-# only when the compiler already targets them, as Apple's does for macOS.
+# the program runs.  As in upstream's build, the code it picks for AVX2 and
+# AVX-512 also uses FMA and F16C, without a check of its own for these two.  The
+# baseline is SSE2, which every x86-64 processor has, where upstream's is at
+# least SSE3.  `instruction-sets` covers x86 alone: on AArch64, the forms for the
+# dot-product and half-precision instructions are used only when the compiler
+# already targets them, as Apple's does for macOS.
 [target.'cfg(arch = "x86_64")'.sources]
 core = [
   "modules/core/src/mathfuncs_core.avx.cpp",
   "modules/core/src/mathfuncs_core.avx2.cpp",
   "modules/core/src/stat.sse4_2.cpp",
   "modules/core/src/stat.avx2.cpp",
+  "modules/core/src/stat.avx512_skx.cpp",
   "modules/core/src/arithm.sse4_1.cpp",
   "modules/core/src/arithm.avx2.cpp",
   "modules/core/src/math.sse4_1.cpp",
@@ -706,20 +723,26 @@ core = [
   "modules/core/src/convert.avx2.cpp",
   "modules/core/src/convert_scale.avx2.cpp",
   "modules/core/src/count_non_zero.avx2.cpp",
+  "modules/core/src/count_non_zero.avx512_skx.cpp",
   "modules/core/src/has_non_zero.avx2.cpp",
   "modules/core/src/matmul.sse4_1.cpp",
   "modules/core/src/matmul.avx2.cpp",
+  "modules/core/src/matmul.avx512_skx.cpp",
   "modules/core/src/mean.avx2.cpp",
+  "modules/core/src/mean.avx512_skx.cpp",
   "modules/core/src/merge.avx2.cpp",
   "modules/core/src/minmax.sse4_1.cpp",
   "modules/core/src/minmax.avx2.cpp",
+  "modules/core/src/minmax.avx512_skx.cpp",
   "modules/core/src/nan_mask.avx2.cpp",
   "modules/core/src/split.avx2.cpp",
   "modules/core/src/sum.avx2.cpp",
+  "modules/core/src/sum.avx512_skx.cpp",
   "modules/core/src/reduce.avx2.cpp",
   "modules/core/src/norm.sse4_1.cpp",
   "modules/core/src/norm.avx.cpp",
   "modules/core/src/norm.avx2.cpp",
+  "modules/core/src/norm.avx512_skx.cpp",
   "modules/core/src/transpose.avx.cpp",
   "modules/core/src/transpose.avx2.cpp",
   "modules/core/src/dxt.avx2.cpp",
@@ -729,23 +752,30 @@ imgproc = [
   "modules/imgproc/src/accum.avx.cpp",
   "modules/imgproc/src/accum.avx2.cpp",
   "modules/imgproc/src/bilateral_filter.avx2.cpp",
+  "modules/imgproc/src/bilateral_filter.avx512_skx.cpp",
   "modules/imgproc/src/box_filter.sse4_1.cpp",
   "modules/imgproc/src/box_filter.avx2.cpp",
+  "modules/imgproc/src/box_filter.avx512_skx.cpp",
   "modules/imgproc/src/filter.sse4_1.cpp",
   "modules/imgproc/src/filter.avx2.cpp",
   "modules/imgproc/src/color_hsv.sse4_1.cpp",
   "modules/imgproc/src/color_hsv.avx2.cpp",
+  "modules/imgproc/src/color_hsv.avx512_skx.cpp",
   "modules/imgproc/src/color_rgb.sse4_1.cpp",
   "modules/imgproc/src/color_rgb.avx2.cpp",
+  "modules/imgproc/src/color_rgb.avx512_skx.cpp",
   "modules/imgproc/src/color_yuv.sse4_1.cpp",
   "modules/imgproc/src/color_yuv.avx2.cpp",
+  "modules/imgproc/src/color_yuv.avx512_skx.cpp",
   "modules/imgproc/src/median_blur.sse4_1.cpp",
   "modules/imgproc/src/median_blur.avx2.cpp",
+  "modules/imgproc/src/median_blur.avx512_skx.cpp",
   "modules/imgproc/src/morph.sse4_1.cpp",
   "modules/imgproc/src/morph.avx2.cpp",
   "modules/imgproc/src/smooth.sse4_1.cpp",
   "modules/imgproc/src/smooth.avx2.cpp",
   "modules/imgproc/src/sumpixels.avx2.cpp",
+  "modules/imgproc/src/sumpixels.avx512_skx.cpp",
   "modules/imgproc/src/warp_kernels.sse4_1.cpp",
   "modules/imgproc/src/warp_kernels.avx2.cpp",
   "modules/imgproc/src/undistort.avx2.cpp",
@@ -758,15 +788,14 @@ imgproc = [
 features = [
   "modules/features/src/sift.sse4_1.cpp",
   "modules/features/src/sift.avx2.cpp",
+  "modules/features/src/sift.avx512_skx.cpp",
   "modules/features/src/cabin_fast.avx2.cpp",
 ]
 video = [
   "modules/video/src/lkpyramid.sse4_1.cpp",
   "modules/video/src/lkpyramid.avx2.cpp",
+  "modules/video/src/lkpyramid.avx512_skx.cpp",
 ]
-
-[target.'cfg(arch = "x86_64")'.profile]
-defines = ["OPENCV_SUPRESS_WARNING_AVX2_WITHOUT_FP16C"]
 
 # Carotene, the AArch64 functions that core and the modules above it call.
 # Upstream passes GCC and Clang -fwrapv for these files, and -fsigned-char for
