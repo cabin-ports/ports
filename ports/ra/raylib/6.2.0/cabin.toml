@@ -79,10 +79,6 @@ include = [
 # As in upstream's static library, functions of the files in src/external are
 # visible and can clash with another copy of such a file in the same program,
 # for example the miniaudio port.
-#
-# Upstream adds -fno-strict-aliasing for GCC and Clang, because of jar_xm.h
-# (src/Makefile:382), which a package cannot do.  Measured with gcc 16 and
-# clang at -O2 and -O3: an XM song gives the same samples without it.
 [target.raylib]
 type = "library"
 sources = [
@@ -102,6 +98,8 @@ deps = ["cabin-ports/glfw"]
 c-standard = "c11"
 interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
+# As upstream, because of jar_xm.h (src/Makefile:382).
+strict-aliasing = false
 links = "raylib"
 
 # Upstream's Linux default is X11, so a Wayland desktop needs XWayland.  raylib

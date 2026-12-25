@@ -27,19 +27,14 @@ license = "(LicenseRef-PublicDomain OR Apache-2.0) AND IJG AND LicenseRef-Intel-
 include = ["README.md", "jpge.cpp", "jpge.h", "jpgd.cpp", "jpgd.h", "jpgd_idct.h", "patches"]
 
 # Upstream's CMake builds only the jpge example program from these sources
-# (CMakeLists.txt:51-61), so the library name is the package's.  Its
-# file-offset defines apply to non-MSVC builds (CMakeLists.txt:28); they make
+# (CMakeLists.txt:51-62), so the library name is the package's.  Its
+# file-offset defines apply to non-MSVC builds (CMakeLists.txt:30); they make
 # off_t 64-bit.
-# Upstream's CMake, which builds only the example program, adds
-# -fno-strict-aliasing for GCC and Clang (CMakeLists.txt:28); this port cannot
-# carry raw compiler flags, so the library compiles under the compilers'
-# default aliasing rules (measured: the consumer test passes at -O2 and -O3
-# with gcc 16 and clang).
 [target.'cfg(family = "unix")'.profile]
 defines = ["_LARGEFILE64_SOURCE=1", "_FILE_OFFSET_BITS=64"]
 
 # Consumers write <jpge.h> and <jpgd.h>.  Upstream requires C++11
-# (CMakeLists.txt:27); C++14 is the oldest standard Cabin can request from
+# (CMakeLists.txt:29); C++14 is the oldest standard Cabin can request from
 # MSVC.
 [target.jpeg-compressor]
 type = "library"
@@ -47,4 +42,6 @@ sources = ["jpge.cpp", "jpgd.cpp"]
 include-dirs = ["."]
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
+# Upstream's flag for GCC and Clang (CMakeLists.txt:30).
+strict-aliasing = false
 links = "jpeg-compressor"

@@ -360,13 +360,14 @@ sources = [
 include-dirs = ["."]
 cxx-standard = "c++17"
 interface-cxx-standard = "c++17"
+# Upstream's GNU make build does so by default for g++, but not for Clang
+# (include/makeinclude/platform_g++_common.GNU:108-117,
+# platform_clang_common.GNU:50-52).
+strict-aliasing = false
 defines = ["ACE_AS_STATIC_LIBS", "ACE_HAS_CUSTOM_EXPORT_MACROS=0"]
 interface-defines = ["ACE_AS_STATIC_LIBS", "ACE_HAS_CUSTOM_EXPORT_MACROS=0"]
 links = "ACE"
 
-# Upstream's GNU make build adds -fno-strict-aliasing for g++ only
-# (include/makeinclude/platform_g++_common.GNU:108-117), and this port cannot
-# carry raw compiler flags, so it builds as upstream's clang and CMake builds do.
 [target.'cfg(os = "linux")'.profile]
 link-libs = ["pthread", "dl", "rt"]
 
