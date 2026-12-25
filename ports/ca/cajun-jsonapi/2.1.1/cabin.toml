@@ -3,11 +3,11 @@ url = "https://github.com/cajun-jsonapi/cajun-jsonapi/archive/refs/tags/2.1.1.ta
 checksum = "sha256:88f1eecf105e7ea337cd4142d1ea1bd165e84b0fa91cdaa098437b2e153a234c"
 format = "tar.gz"
 strip-prefix = "cajun-jsonapi-2.1.1"
-# reader.inl uses uint16_t without including <cstdint>, which check-linux
-# rejects ("'uint16_t' was not declared in this scope"); elements.inl derives
-# from std::unary_function without including <functional>, which
-# check-windows rejects ("'unary_function': is not a member of 'std'").
-# Patches 0001 and 0002 include them.
+# Patch 0001 includes <cstdint> in reader.inl, which uses uint16_t without it
+# (check-linux: "'uint16_t' was not declared in this scope").  Patch 0002
+# drops the base class of a private predicate in elements.inl, of which nothing
+# is used: C++17 removed std::unary_function (check-macos: "no template named
+# 'unary_function' in namespace 'std'").
 # BSD 3-Clause License notice of include/cajun/json/reader.inl and include/cajun/json/elements.inl,
 # whose lines 0001 and 0002 carry (the License's condition that redistributions of source code
 # retain it), identical in both:
@@ -37,7 +37,7 @@ strip-prefix = "cajun-jsonapi-2.1.1"
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 patches = [
   "patches/0001-include-cstdint.patch",
-  "patches/0002-include-functional.patch",
+  "patches/0002-drop-unary-function.patch",
 ]
 
 [package]
@@ -59,7 +59,5 @@ include = ["LICENSE", "Readme.md", "include", "patches"]
 type = "header-only"
 include-dirs = ["include"]
 # Upstream states no standard; C++11 is inferred from its tests' -std=c++11
-# (Makefile:14).  elements.inl:254 derives from std::unary_function, which
-# libc++ removes in C++17: check-macos fails there ("no template named
-# 'unary_function' in namespace 'std'"), so the range stops at C++14.
-interface-cxx-standard = { min = "c++11", max = "c++14" }
+# (Makefile:14).
+interface-cxx-standard = "c++11"

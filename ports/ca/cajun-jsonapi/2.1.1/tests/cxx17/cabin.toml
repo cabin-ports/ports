@@ -1,0 +1,13 @@
+# A C++17 consumer: C++17 removed a class that upstream's headers derive from.
+[package]
+name = "cxx17"
+version = "0.0.0"
+
+[dependencies]
+"cabin-ports/cajun-jsonapi" = "=2.1.1"
+
+[target.cxx17]
+type = "test"
+sources = ["src/main.cc"]
+deps = ["cabin-ports/cajun-jsonapi"]
+cxx-standard = "c++17"

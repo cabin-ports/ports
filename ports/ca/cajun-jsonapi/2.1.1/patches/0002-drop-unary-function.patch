@@ -1,0 +1,11 @@
+--- a/include/cajun/json/elements.inl
++++ b/include/cajun/json/elements.inl
+@@ -251,7 +251,7 @@
+           element == member.element;
+ }
+ 
+-class Object::Finder : public std::unary_function<Object::Member, bool>
++class Object::Finder
+ {
+ public:
+    Finder(const std::string& name) : m_name(name) {}
