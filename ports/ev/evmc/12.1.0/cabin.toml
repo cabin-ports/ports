@@ -23,9 +23,7 @@ c-standard = "c11"
 # ported: the evmc and evmc-vmtester tools and the examples (EVMC_TOOLS,
 # EVMC_EXAMPLES, off by default), and the Go and Rust bindings.  Not
 # reproduced: the position-independent code of instructions and loader
-# (lib/instructions/CMakeLists.txt:15, lib/loader/CMakeLists.txt:14; Cabin
-# drops a dependency's raw compiler flags), so their archives are not built
-# for linking into a shared object.
+# (lib/instructions/CMakeLists.txt:15, lib/loader/CMakeLists.txt:14).
 [target.evmc]
 type = "header-only"
 include-dirs = ["include"]

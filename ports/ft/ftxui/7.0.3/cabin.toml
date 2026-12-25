@@ -23,9 +23,8 @@ include = ["LICENSE", "include", "src"]
 # component links dom publicly (:167-168).  Not ported: examples, tests,
 # docs, the C++20 module units (src/ftxui/*.cppm), and src/ftxui/component/loop.cpp,
 # which no upstream build compiles.  Not reproduced: position-independent
-# code (cmake/ftxui_set_options.cmake:79-83), so the archives are not built
-# for linking into a shared object.  C++17 is upstream's stated standard
-# (cmake/ftxui_set_options.cmake:71).
+# code (cmake/ftxui_set_options.cmake:79-83).  C++17 is upstream's stated
+# standard (cmake/ftxui_set_options.cmake:71).
 [profile]
 include-dirs = ["src"]
 

@@ -30,8 +30,7 @@ include = ["license.txt", "data/doxygen.h", "include", "src"]
 # `#include <gul14/gul.h>`.  C++14 is upstream's floor (meson.build:6).
 # Not ported: the shared library, the tests, the examples and the Debian
 # packaging.  Not reproduced: position-independent code (Meson's b_staticpic
-# default for src/meson.build:117; Cabin drops a dependency's raw compiler
-# flags), so the archive is not built for linking into a shared object.
+# default for src/meson.build:117).
 [target.gul14]
 type = "library"
 sources = [

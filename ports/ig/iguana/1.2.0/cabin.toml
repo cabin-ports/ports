@@ -53,22 +53,13 @@ include = ["LICENSE", "iguana"]
 # a translation unit gets whichever copy it includes first, and the
 # program has two definitions of the same entities, an ODR violation.
 #
-# MSVC reports __cplusplus as 199711L without /Zc:__cplusplus, which
-# upstream's CMakeLists.txt sets (with /bigobj) for its own targets.
-# Cabin passes neither, and a registry package cannot pass flags to its
-# consumers.  At C++20, headers that test __cplusplus (define.h:24-25,
-# detail/traits.hpp, util.hpp, json_reader.hpp,
-# ylt/reflection/member_names.hpp and member_value.hpp) then take their
-# C++17 branches, without the [[likely]] hints, std::span support or the
-# get<"name">() accessors.  A consumer that wants them, or whose
-# translation unit outgrows the default object format (C1128), adds the
-# flags to its own build.  Below C++20, MSVC's countr_zero (define.h:43-60)
-# has bodies only for x64 and x86, so ARM64 builds stop at C4716.  The
-# JSON and XML scanners load eight bytes at a time through a uint64_t
-# pointer at any offset and take the first match from the low byte
-# (json_util.hpp:108-111, xml_util.hpp:260-267), so they assume a
-# little-endian target that tolerates unaligned loads; an alignment
-# sanitizer reports those loads as undefined behavior.
+# Below C++20, MSVC's countr_zero (define.h:43-60) has bodies only for x64
+# and x86, so ARM64 builds stop at C4716.  The JSON and XML scanners load
+# eight bytes at a time through a uint64_t pointer at any offset and take
+# the first match from the low byte (json_util.hpp:108-111,
+# xml_util.hpp:260-267), so they assume a little-endian target that
+# tolerates unaligned loads; an alignment sanitizer reports those loads as
+# undefined behavior.
 #
 # version.hpp still says 1.0.5 (IGUANA_VERSION 100005).  vcpkg rewrites
 # it to 100200; the package keeps upstream's header, as cabin-ports/frozen

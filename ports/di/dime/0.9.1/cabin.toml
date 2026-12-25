@@ -21,9 +21,7 @@ include = ["AUTHORS", "COPYING", "include", "src"]
 # or DIME_DLL.  Not ported: the shared library, the dxf2vrml and dxfsphere
 # tools, and DIME_FIXBIG, which widens some entity fields to 32 bits and
 # which upstream's build files never define.  Not reproduced: the
-# position-independent code CMake enables on Linux (CMakeLists.txt:116;
-# Cabin drops a dependency's raw compiler flags), so the archive is not
-# built for linking into a shared object there.
+# position-independent code CMake enables on Linux (CMakeLists.txt:116).
 # Upstream states no standard; src/Input.cpp declares register variables,
 # which C++17 removed, and C++14 is the oldest standard cl accepts.  The
 # interface floor, C++98, is measured with clang and GCC -pedantic-errors

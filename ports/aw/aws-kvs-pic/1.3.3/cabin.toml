@@ -20,8 +20,7 @@ include = ["LICENSE", "NOTICE", "src"]
 # the .pc files, the shared-library build and the non-default options
 # (BUILD_DEBUG_HEAP, ALIGNED_MEMORY_MODEL, FIXUP_ANNEX_B_TRAILING_NALU_ZERO,
 # thread stack size).  Not reproduced: position-independent code
-# (CMakeLists.txt:114; Cabin drops a dependency's raw compiler flags), so the
-# archives are not built for linking into a shared object.  Upstream states no language standard: C99 is what the
+# (CMakeLists.txt:114).  Upstream states no language standard: C99 is what the
 # headers' // comments and long long need, and C++11 is what its tests build
 # with (tst/CMakeLists.txt:6).
 [target.kvspic]

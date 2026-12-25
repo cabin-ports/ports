@@ -25,8 +25,7 @@ include = ["LICENSE", "include"]
 # TAO_PEGTL_STD_EXPERIMENTAL_FILESYSTEM or TAO_PEGTL_BOOST_FILESYSTEM
 # (CMakeLists.txt:52-118); those configurations are not ported.
 # include/tao/pegtl/contrib/icu needs ICU, which a consumer of those
-# headers provides itself.  Upstream notes that larger grammars often need
-# MSVC's /bigobj (doc/Installing-and-Using.md:41) in the consumer's build.
+# headers provides itself.
 [target.pegtl]
 type = "header-only"
 include-dirs = ["include"]

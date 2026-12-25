@@ -20,9 +20,7 @@ interface-cxx-standard = "c++11"
 # The static library CMake builds as iir_static, from its LIBSRC sources,
 # with Iir.h at the root beside iir/ as upstream installs them.  Not
 # ported: the shared library and the IIR1_NO_EXCEPTIONS option.  Not
-# reproduced: position-independent code (CMakeLists.txt:123; Cabin drops a
-# dependency's raw compiler flags), so the archive is not built for
-# linking into a shared object.
+# reproduced: position-independent code (CMakeLists.txt:123).
 [target.iir_static]
 type = "library"
 sources = [

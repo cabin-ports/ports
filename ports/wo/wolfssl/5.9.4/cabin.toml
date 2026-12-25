@@ -349,8 +349,7 @@ include-dirs = ["."]
 defines = ["WOLFSSL_USER_SETTINGS"]
 interface-defines = ["WOLFSSL_USER_SETTINGS"]
 # configure compiles with the compiler's default C dialect, a GNU one on GCC
-# and Clang.  Cabin's gnu-extensions cannot be limited to those compilers,
-# so the build is strict C11, and the Unix profile below defines
+# and Clang.  The build is strict C11, and the Unix profile below defines
 # _DEFAULT_SOURCE, which glibc implies outside strict modes.
 c-standard = "c11"
 # The headers declare anonymous unions and structs, which change the layout

@@ -21,10 +21,8 @@ license = "MIT"
 include = ["AUTHORS", "LICENSE", "src"]
 
 # The static library of CMakeLists.txt:55-63 (libiniparser.a, :88-92).  Not
-# reproduced: position-independent code (CMakeLists.txt:112-118; Cabin drops a
-# dependency's raw compiler flags), so the archive is not built for linking into
-# a shared object.  Not ported: the shared library, the tests, the examples and
-# the documentation.
+# reproduced: position-independent code (CMakeLists.txt:112-118).  Not ported:
+# the shared library, the tests, the examples and the documentation.
 [target.iniparser]
 type = "library"
 sources = ["src/dictionary.c", "src/iniparser.c"]

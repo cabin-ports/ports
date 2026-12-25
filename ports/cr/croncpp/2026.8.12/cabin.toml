@@ -16,9 +16,7 @@ keywords = ["cron", "scheduling", "c++"]
 license = "MIT AND Apache-2.0"
 include = ["LICENSE", "README.md", "include"]
 
-# Upstream supports C++11 and newer.  Without /Zc:__cplusplus, which Cabin
-# does not pass, cl reports __cplusplus as 199711L and so takes croncpp.h's
-# C++11 branches at any standard.
+# Upstream supports C++11 and newer.
 [target.croncpp]
 type = "header-only"
 include-dirs = ["include"]

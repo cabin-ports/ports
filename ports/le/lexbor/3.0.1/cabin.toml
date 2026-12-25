@@ -43,9 +43,7 @@ interface-cxx-standard = "c++20"
 # the options off by default: LEXBOR_BUILD_SEPARATELY's per-module
 # libraries, LEXBOR_WITH_PERF, and the tests, examples, benchmarks,
 # utilities and WASM build.  Not reproduced: position-independent code
-# (source/lexbor/ports/posix/config.cmake:6; Cabin drops a dependency's raw
-# compiler flags), so the archive is not built for linking into a shared
-# object.
+# (source/lexbor/ports/posix/config.cmake:6).
 [target.lexbor]
 type = "library"
 sources = [

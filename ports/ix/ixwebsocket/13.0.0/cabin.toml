@@ -33,13 +33,11 @@ include = ["LICENSE.txt", "ixwebsocket"]
 # :227-231): zlib on, asynchronous DNS, and no TLS.  Not ported: TLS
 # (USE_TLS, off by default) and its OpenSSL, LibreSSL, mbedtls,
 # SecureTransport and Network.framework backends.  Not reproduced: the
-# position-independent code CMake enables on Linux (CMakeLists.txt:32-34;
-# Cabin drops a dependency's raw compiler flags), so the archive is not built
-# for linking into a shared object there; and the libatomic link
-# CMake/CheckAtomic.cmake adds on targets whose 64-bit std::atomic needs it,
-# which consumers on such targets add themselves.  IXWebSocketSendInfo.h uses
-# size_t without including a header that declares it, so it compiles only
-# after one that does (measured).
+# position-independent code CMake enables on Linux (CMakeLists.txt:32-34); and
+# the libatomic link CMake/CheckAtomic.cmake adds on targets whose 64-bit
+# std::atomic needs it, which consumers on such targets add themselves.
+# IXWebSocketSendInfo.h uses size_t without including a header that declares
+# it, so it compiles only after one that does (measured).
 [target.ixwebsocket]
 type = "library"
 sources = [

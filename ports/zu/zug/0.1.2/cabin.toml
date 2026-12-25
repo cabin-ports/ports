@@ -56,12 +56,8 @@ include = ["LICENSE", "patches", "zug"]
 "cabin-ports/boost-variant" = "^1.92"
 
 # Consumers write <zug/...>.  Not ported: the Catch2 tests and the docs.
+# The C++14 consumer test takes the Boost.Variant path on every OS.
 # Limitations:
-# - Cabin passes cl no /Zc:__cplusplus, so on MSVC zug takes its pre-C++17
-#   paths, Boost.Variant included, at every /std:.  The C++14 consumer test
-#   takes the Boost.Variant path on every OS.  MSVC's STL removes those
-#   paths' std::result_of in C++20, so at /std:c++20 and later define
-#   _HAS_DEPRECATED_RESULT_OF=1.
 # - sequence.hpp and transducer/distinct.hpp need <functional>, and
 #   transducer/range.hpp <algorithm>, included before them.
 # - cl at /std:c++14 rejects uses of zug::write (zug/transducer/write.hpp,

@@ -95,13 +95,11 @@ include = [
 # gets whichever comes first.  SPIRV-Cross never uses spirv-headers.
 #
 # Not reproduced, since Cabin drops a dependency's raw compiler flags:
-# upstream's warning flags and the /bigobj it gives MSVC Debug builds, the
-# configuration closest to Cabin's dev profile (:114, :148-149).  Not
-# ported: the spirv-cross command-line tool (main.cpp), the shared C library
-# (SPIRV_CROSS_SHARED), the CMake, pkg-config, GN, Makefile and Swift
-# package builds, the tests and samples, and include/spirv_cross, the
-# runtime headers that code from the C++ backend includes, which upstream
-# does not install.
+# upstream's warning flags.  Not ported: the spirv-cross command-line tool
+# (main.cpp), the shared C library (SPIRV_CROSS_SHARED), the CMake,
+# pkg-config, GN, Makefile and Swift package builds, the tests and samples,
+# and include/spirv_cross, the runtime headers that code from the C++
+# backend includes, which upstream does not install.
 [target.spirv-cross]
 type = "library"
 sources = [

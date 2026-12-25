@@ -54,9 +54,7 @@ include = ["LICENSE.md", "src/Imath"]
 # (config/ImathSetup.cmake:65) and its IMATH_DLL/IMATH_EXPORTS, the
 # Python bindings, and the tests.  Not reproduced: position-independent
 # code and the hidden visibility presets
-# (src/Imath/CMakeLists.txt:97-108; Cabin drops a dependency's raw
-# compiler flags), so the archive is not built for linking into a shared
-# object.
+# (src/Imath/CMakeLists.txt:97-108).
 [target.imath]
 type = "library"
 sources = [

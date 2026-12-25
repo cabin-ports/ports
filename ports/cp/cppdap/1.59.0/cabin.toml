@@ -21,11 +21,10 @@ include = ["LICENSE", "include", "src"]
 # Not ported: the RapidJSON and JsonCpp alternatives to upstream's default
 # nlohmann/json backend, the examples, tests and fuzzer, and the CMake
 # package files.  Not reproduced: position-independent code
-# (CMakeLists.txt:230; Cabin drops a dependency's raw compiler flags), so the
-# archive is not built for linking into a shared object.  A message header
-# whose Content-Length line lacks a length or is not followed by a blank line
-# makes a session's reader re-scan it forever, at full CPU, and handle no
-# later message on that connection (measured over dap::pipe()).
+# (CMakeLists.txt:230).  A message header whose Content-Length line lacks a
+# length or is not followed by a blank line makes a session's reader re-scan
+# it forever, at full CPU, and handle no later message on that connection
+# (measured over dap::pipe()).
 [target.cppdap]
 type = "library"
 sources = [

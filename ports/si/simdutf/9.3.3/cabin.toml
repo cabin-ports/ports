@@ -39,9 +39,7 @@ include-dirs = ["src"]
 # kernel enables its instruction set in the source and the best one the CPU
 # supports is chosen at run time, so no source needs its own flags.  Not
 # ported: the shared library, the command-line tools and their libraries,
-# and simdutf-nostdlibcxx.  Not reproduced: position-independent code
-# (Cabin drops a dependency's raw compiler flags), so the archive is not
-# built for linking into a shared object.
+# and simdutf-nostdlibcxx.  Not reproduced: position-independent code.
 [target.simdutf]
 type = "library"
 sources = ["src/simdutf.cpp"]

@@ -39,8 +39,7 @@ include-dirs = ["src"]
 # src/, each guarded by the platform or binding it serves.  Not reproduced,
 # since Cabin drops a dependency's raw compiler flags: upstream's flags
 # disabling exceptions and RTTI (src/CMakeLists.txt:80-85), and the hidden
-# visibility and position-independent code (:76-79) it sets so that consumers
-# can link the static library into a shared object.  Not ported: the shared
+# visibility and position-independent code (:76-79).  Not ported: the shared
 # library and Apple framework, the Java, Node-API, Python, Go and C# bindings,
 # the C++20 module bq.log, the Unreal Engine adapter, the tools, and the iOS,
 # HarmonyOS and console platform builds.

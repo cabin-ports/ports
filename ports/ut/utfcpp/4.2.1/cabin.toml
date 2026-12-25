@@ -19,9 +19,7 @@ include = ["LICENSE", "source"]
 # extra include root also allows is not provided.  The headers pick the
 # C++11/17/20 overloads (utf8/cpp11.h, cpp17.h, cpp20.h) and code-unit
 # types from __cplusplus, or from UTF_CPP_CPLUSPLUS when a consumer
-# defines it; cl.exe reports 199711L unless /Zc:__cplusplus is given, so
-# its consumers get the C++98 API by default, as with upstream's CMake
-# target.
+# defines it.
 [target.utf8cpp]
 type = "header-only"
 include-dirs = ["source"]

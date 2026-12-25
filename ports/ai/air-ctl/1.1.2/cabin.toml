@@ -15,9 +15,8 @@ keywords = ["c", "templates"]
 license = "BSL-1.0 AND MIT AND LicenseRef-PLEASE-LICENSE"
 include = ["LICENSE", "README.md", "include", "src"]
 # CMakeLists.txt:4 sets CMAKE_C_STANDARD 17, which CMake compiles as gnu17 on
-# GCC and Clang.  Cabin's gnu-extensions cannot be limited to those compilers
-# (MSVC rejects it), so the build is strict C17, and _DEFAULT_SOURCE below
-# exposes the declarations the sources use (PTHREAD_MUTEX_RECURSIVE, alloca).
+# GCC and Clang.  The build is strict C17, and _DEFAULT_SOURCE below exposes
+# the declarations the sources use (PTHREAD_MUTEX_RECURSIVE, alloca).
 c-standard = "c17"
 interface-c-standard = "c17"
 interface-cxx-standard = "none"

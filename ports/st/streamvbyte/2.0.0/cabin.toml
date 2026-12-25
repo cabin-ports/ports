@@ -41,8 +41,8 @@ sources = [
   "src/streamvbyte_0124_decode.c",
 ]
 include-dirs = ["include"]
-# Upstream requires C99; Cabin rejects C99 and GNU dialects on MSVC, so the
-# library builds as strict C11 everywhere.
+# Upstream requires C99; C11 is the oldest standard Cabin can request from
+# MSVC, and the library builds as strict C11 everywhere.
 c-standard = "c11"
 # The public headers include <stdbool.h> and <stdint.h>: C99 / C++11.
 interface-c-standard = "c99"

@@ -68,9 +68,7 @@ include-dirs = [
 # (kaffpaE, kahip_parallel_static, ParHIP), the Fortran and Python bindings,
 # reduced_nd_fast (built only when CMake finds METIS and GKlib, :77-90), and
 # the 64BITMODE, OPTIMIZED_OUTPUT, USE_TCMALLOC and USE_ILP options.
-# Not reproduced: position-independent code (:21; Cabin drops a dependency's
-# raw compiler flags), so the archive is not built for linking into a shared
-# object.
+# Not reproduced: position-independent code (:21).
 [target.kahip]
 type = "library"
 sources = [

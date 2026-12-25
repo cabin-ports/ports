@@ -15,10 +15,6 @@ license = "MIT"
 include = ["LICENSE", "README.md", "dbg.h"]
 
 # Consumers write `#include <dbg.h>`, as upstream's README and install do.
-# dbg.h picks its standard from __cplusplus alone (dbg.h:61-67), which cl
-# leaves at 199711L without /Zc:__cplusplus, a flag a port cannot pass to
-# its consumers; by default cl therefore takes its C++11 path, which has no
-# std::optional, std::variant or std::string_view printers.
 [target.dbg-macro]
 type = "header-only"
 include-dirs = ["."]

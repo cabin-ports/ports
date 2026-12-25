@@ -100,9 +100,8 @@ sources = [
 ]
 include-dirs = ["include"]
 # Upstream compiles as C99 (CMakeLists.txt:39), in CMake's GNU dialect.
-# C11 is the oldest standard Cabin lowers for MSVC, and Cabin's
-# gnu-extensions cannot be limited to GCC and Clang, so the build is strict
-# C11 with upstream's _GNU_SOURCE (Unix profile below).
+# C11 is the oldest standard Cabin lowers for MSVC; the build is strict C11
+# with upstream's _GNU_SOURCE (Unix profile below).
 c-standard = "c11"
 interface-c-standard = "c99"
 # Measured: nng.h's enumerator lists end in commas, which C++ accepts from

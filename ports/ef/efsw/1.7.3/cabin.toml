@@ -26,8 +26,7 @@ interface-cxx-standard = "c++11"
 # define of upstream's debug configurations, and, as in CMake, the kqueue
 # backend that base.hpp:47-50 selects on OpenBSD, NetBSD and DragonFly.
 # Not reproduced: position-independent code (CMakeLists.txt:5, :125;
-# premake5.lua:28-29; Cabin drops a dependency's raw compiler flags), so the
-# archive is not built for linking into a shared object.
+# premake5.lua:28-29).
 [target.efsw]
 type = "library"
 links = "efsw"

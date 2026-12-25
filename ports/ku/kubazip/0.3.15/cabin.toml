@@ -59,10 +59,10 @@ interface-cxx-standard = "c++11"
 # miniz itself does, so an archive holding a stored, password-encrypted entry
 # stamped 00:00:00 or 00:00:01 does not open, even one kubazip wrote.  Not
 # reproduced: position-independent code and hidden symbol visibility
-# (CMakeLists.txt:17, 41-45), which matter only to a shared object linking
-# the library, and upstream's warning options (CMakeLists.txt:82-92).  Not
-# ported: the shared library, zipcli and unzipcli, the fuzz targets, and the
-# tests.
+# (CMakeLists.txt:17, 41-45), the latter mattering only to a shared object
+# linking the library, and upstream's warning options (CMakeLists.txt:82-92).
+# Not ported: the shared library, zipcli and unzipcli, the fuzz targets, and
+# the tests.
 [target.zip]
 type = "library"
 sources = ["src/zip.c"]
