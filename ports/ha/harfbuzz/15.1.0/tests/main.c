@@ -1,11 +1,16 @@
 /* Consumer test from C99: the version and feature macros, the built-in
  * Unicode functions, buffers and segment properties, tags, languages,
  * features, sets, shaping with an OpenType font built in memory, buffer
- * (de)serialization, and the FreeType integration on that same font. */
+ * (de)serialization, the FreeType integration and subsetting on that same
+ * font, and a square drawn by the raster, vector, and GPU libraries. */
 #include <hb.h>
 #include <hb-features.h>
 #include <hb-ft.h>
+#include <hb-gpu.h>
 #include <hb-ot.h>
+#include <hb-raster.h>
+#include <hb-subset.h>
+#include <hb-vector.h>
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -13,10 +18,11 @@
 #include <stdio.h>
 #include <string.h>
 
-#ifndef HB_HAS_FREETYPE
-#error "hb-features.h must report the FreeType integration"
+#if !defined(HB_HAS_FREETYPE) || !defined(HB_HAS_SUBSET) || !defined(HB_HAS_RASTER) || \
+    !defined(HB_HAS_VECTOR) || !defined(HB_HAS_GPU)
+#error "hb-features.h must report every part this port builds"
 #endif
-#if defined(HB_HAS_SUBSET) || defined(HB_HAS_GLIB) || defined(HB_HAS_ICU)
+#if defined(HB_HAS_CAIRO) || defined(HB_HAS_GLIB) || defined(HB_HAS_ICU)
 #error "hb-features.h reports a part this port does not build"
 #endif
 
@@ -297,6 +303,117 @@ static void test_freetype(hb_face_t *face) {
   hb_font_destroy(font);
 }
 
+/* A font with 'B' alone: .notdef and one more glyph. */
+static void test_subset(hb_face_t *face) {
+  hb_subset_input_t *input = hb_subset_input_create_or_fail();
+  hb_face_t *subset;
+  hb_font_t *font;
+  hb_codepoint_t glyph = 0;
+
+  hb_set_add(hb_subset_input_unicode_set(input), 'B');
+  subset = hb_subset_or_fail(face, input);
+  hb_subset_input_destroy(input);
+  CHECK(subset != NULL);
+  if (subset == NULL)
+    return;
+  CHECK(hb_face_get_glyph_count(subset) == 2);
+  font = hb_font_create(subset);
+  CHECK(hb_font_get_nominal_glyph(font, 'B', &glyph) && glyph == 1);
+  CHECK(!hb_font_get_nominal_glyph(font, 'A', &glyph));
+  CHECK(hb_font_get_glyph_h_advance(font, 1) == 700);
+  hb_font_destroy(font);
+  hb_face_destroy(subset);
+}
+
+/* The square from (2, 2) to (30, 30). */
+static void draw_square(hb_draw_funcs_t *funcs, void *data) {
+  hb_draw_state_t state = HB_DRAW_STATE_DEFAULT;
+  hb_draw_move_to(funcs, data, &state, 2, 2);
+  hb_draw_line_to(funcs, data, &state, 30, 2);
+  hb_draw_line_to(funcs, data, &state, 30, 30);
+  hb_draw_line_to(funcs, data, &state, 2, 30);
+  hb_draw_close_path(funcs, data, &state);
+}
+
+static void test_raster(void) {
+  hb_raster_draw_t *draw = hb_raster_draw_create_or_fail();
+  hb_raster_paint_t *paint = hb_raster_paint_create_or_fail();
+  hb_raster_image_t *image;
+  hb_raster_extents_t extents = {0, 0, 0, 0, 0};
+  hb_blob_t *png;
+  uint32_t pixel;
+  unsigned x, y, filled = 0;
+
+  draw_square(hb_raster_draw_get_funcs(draw), draw);
+  image = hb_raster_draw_render(draw);
+  CHECK(image != NULL && hb_raster_image_get_format(image) == HB_RASTER_FORMAT_A8);
+  hb_raster_image_get_extents(image, &extents);
+  CHECK(extents.x_origin == 2 && extents.y_origin == 2);
+  CHECK(extents.width == 28 && extents.height == 28);
+  for (y = 0; y < extents.height; ++y)
+    for (x = 0; x < extents.width; ++x)
+      filled += hb_raster_image_get_buffer(image)[y * extents.stride + x] == 255;
+  CHECK(filled == 28 * 28);
+  hb_raster_image_destroy(image);
+
+  /* An orange image survives being written and read as PNG. */
+  extents.width = 3;
+  extents.height = 2;
+  extents.stride = 0;
+  hb_raster_paint_set_extents(paint, &extents);
+  hb_paint_color(hb_raster_paint_get_funcs(paint), paint, 0, HB_COLOR(0, 128, 255, 255));
+  image = hb_raster_paint_render(paint);
+  CHECK(image != NULL && hb_raster_image_get_format(image) == HB_RASTER_FORMAT_BGRA32);
+  png = hb_raster_image_serialize_to_png_or_fail(image);
+  CHECK(png != NULL && hb_blob_get_length(png) > 8 &&
+        memcmp(hb_blob_get_data(png, NULL), "\x89PNG", 4) == 0);
+  CHECK(hb_raster_image_configure(image, HB_RASTER_FORMAT_A8, &extents));
+  CHECK(hb_raster_image_deserialize_from_png_or_fail(image, png));
+  hb_raster_image_get_extents(image, &extents);
+  CHECK(hb_raster_image_get_format(image) == HB_RASTER_FORMAT_BGRA32);
+  CHECK(extents.width == 3 && extents.height == 2);
+  memcpy(&pixel, hb_raster_image_get_buffer(image) + extents.stride + 2 * 4, 4);
+  CHECK(pixel == 0xffff8000u);
+  hb_blob_destroy(png);
+  hb_raster_image_destroy(image);
+  hb_raster_paint_destroy(paint);
+  hb_raster_draw_destroy(draw);
+}
+
+static void test_vector(hb_vector_format_t format, const char *start) {
+  const hb_vector_extents_t extents = {0, 0, 32, 32};
+  hb_vector_draw_t *draw = hb_vector_draw_create_or_fail(format);
+  hb_blob_t *empty, *file;
+
+  hb_vector_draw_set_extents(draw, &extents);
+  draw_square(hb_vector_draw_get_funcs(draw), draw);
+  file = hb_vector_draw_render(draw);
+  hb_vector_draw_set_extents(draw, &extents);
+  empty = hb_vector_draw_render(draw);
+  CHECK(file != NULL && hb_blob_get_length(file) > hb_blob_get_length(empty) + 10 &&
+        memcmp(hb_blob_get_data(file, NULL), start, strlen(start)) == 0);
+  hb_blob_destroy(empty);
+  hb_blob_destroy(file);
+  hb_vector_draw_destroy(draw);
+}
+
+static void test_gpu(void) {
+  hb_gpu_draw_t *draw = hb_gpu_draw_create_or_fail();
+  hb_glyph_extents_t extents = {0, 0, 0, 0};
+  hb_blob_t *texels;
+
+  draw_square(hb_gpu_draw_get_funcs(draw), draw);
+  texels = hb_gpu_draw_encode(draw, &extents);
+  CHECK(hb_blob_get_length(texels) > 0 && hb_blob_get_length(texels) % 8 == 0);
+  CHECK(extents.x_bearing == 2 && extents.y_bearing == 30);
+  CHECK(extents.width == 28 && extents.height == -28);
+  CHECK(strstr(hb_gpu_draw_shader_source(HB_GPU_SHADER_STAGE_FRAGMENT,
+                                         HB_GPU_SHADER_LANG_GLSL),
+               "hb_gpu_draw") != NULL);
+  hb_blob_destroy(texels);
+  hb_gpu_draw_destroy(draw);
+}
+
 int main(void) {
   hb_face_t *face = build_face();
 
@@ -306,6 +423,11 @@ int main(void) {
   test_set();
   test_shaping(face);
   test_freetype(face);
+  test_subset(face);
+  test_raster();
+  test_vector(HB_VECTOR_FORMAT_SVG, "<svg");
+  test_vector(HB_VECTOR_FORMAT_PDF, "%PDF");
+  test_gpu();
   hb_face_destroy(face);
 
   if (failures != 0) {
