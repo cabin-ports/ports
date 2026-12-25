@@ -351,5 +351,5 @@ defines = ["WIN32"]
 link-libs = ["pthread"]
 
 # CMAKE_DL_LIBS (highs/CMakeLists.txt:505), for the dlopen of the extras.
-[target.'cfg(os = "linux")'.profile]
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
 link-libs = ["dl"]

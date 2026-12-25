@@ -44,7 +44,7 @@ include = [
   "3rd_party/include/opentracing/variant",
 ]
 
-# Upstream sets CMAKE_CXX_STANDARD 11 (CMakeLists.txt:34); C++14 is the oldest
+# Upstream sets CMAKE_CXX_STANDARD 11 (CMakeLists.txt:51); C++14 is the oldest
 # standard Cabin can request from MSVC for the implementation.
 [target.opentracing]
 type = "library"
@@ -75,7 +75,8 @@ opentracing = ["src/dynamic_load_windows.cpp"]
 [target.'cfg(os = "windows")'.interface-defines]
 opentracing = ["WIN32"]
 
-[target.'cfg(os = "linux")'.profile]
+# CMAKE_DL_LIBS (CMakeLists.txt:155), for the dlopen in dynamic_load_unix.cpp.
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
 link-libs = ["dl"]
 
 # Not ported: the shared libraries, and the mocktracer plugin entry point
