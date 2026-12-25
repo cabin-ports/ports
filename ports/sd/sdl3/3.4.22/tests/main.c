@@ -2,6 +2,11 @@
 #include <SDL3/SDL_main.h>
 #include <stdio.h>
 
+#ifdef SDL_PLATFORM_MACOS
+#include <mach-o/dyld.h>
+#include <mach-o/loader.h>
+#endif
+
 #define CHECK(condition)                                                       \
   do {                                                                         \
     if (!(condition)) {                                                        \
@@ -157,6 +162,29 @@ static int processes(void) {
   return 0;
 }
 
+#ifdef SDL_PLATFORM_MACOS
+/* The program starts on a macOS without these two, as upstream's does. */
+static int weak_frameworks(void) {
+  const struct mach_header_64 *header =
+      (const struct mach_header_64 *)_dyld_get_image_header(0);
+  const char *at = (const char *)(header + 1);
+  bool haptics = false, types = false;
+  uint32_t i;
+  for (i = 0; i < header->ncmds; i++) {
+    const struct load_command *command = (const struct load_command *)at;
+    if (command->cmd == LC_LOAD_WEAK_DYLIB) {
+      const char *name =
+          at + ((const struct dylib_command *)at)->dylib.name.offset;
+      haptics |= SDL_strstr(name, "/CoreHaptics.framework/") != NULL;
+      types |= SDL_strstr(name, "/UniformTypeIdentifiers.framework/") != NULL;
+    }
+    at += command->cmdsize;
+  }
+  CHECK(haptics && types);
+  return 0;
+}
+#endif
+
 int main(int argc, char *argv[]) {
   (void)argc;
   (void)argv;
@@ -164,6 +192,10 @@ int main(int argc, char *argv[]) {
   CHECK(SDL_VERSION == SDL_VERSIONNUM(3, 4, 22));
   if (native_drivers())
     return 1;
+#ifdef SDL_PLATFORM_MACOS
+  if (weak_frameworks())
+    return 1;
+#endif
   /* Also where the environment asks for others. */
   CHECK(SDL_SetHintWithPriority(SDL_HINT_VIDEO_DRIVER, "dummy",
                                 SDL_HINT_OVERRIDE));
