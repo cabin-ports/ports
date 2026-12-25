@@ -26,10 +26,8 @@ include = [
 ]
 
 # Upstream's mio::mio target, which on Windows exports WIN32_LEAN_AND_MEAN
-# and NOMINMAX to consumers (README.md, "WINDOWS USERS").  Cabin cannot make
-# interface defines platform-conditional, so they reach consumers everywhere;
-# outside Windows they matter only to code that tests or redefines them.  Not
-# ported: mio_full_winapi, the same headers without the two defines.
+# and NOMINMAX to consumers (README.md, "WINDOWS USERS").  Not ported:
+# mio_full_winapi, the same headers without the two defines.
 # Limitations: a map() by path that fails after opening the file never
 # closes the handle it opened (detail/mmap.ipp).  basic_mmap leaves
 # is_handle_internal_ uninitialized until a map() succeeds (mmap.hpp:100), so
@@ -40,4 +38,6 @@ include = [
 type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++11"
-interface-defines = ["NOMINMAX", "WIN32_LEAN_AND_MEAN"]
+
+[target.'cfg(os = "windows")'.interface-defines]
+mio = ["NOMINMAX", "WIN32_LEAN_AND_MEAN"]
