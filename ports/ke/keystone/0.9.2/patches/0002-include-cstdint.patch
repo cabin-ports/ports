@@ -1,0 +1,4 @@
+--- a/llvm/include/llvm/ADT/STLExtras.h
++++ b/llvm/include/llvm/ADT/STLExtras.h
+@@ -23,0 +24 @@
++#include <cstdint>

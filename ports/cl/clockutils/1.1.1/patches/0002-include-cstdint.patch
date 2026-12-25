@@ -1,0 +1,5 @@
+--- a/include/clockUtils/compression/algorithm/HuffmanBase.h
++++ b/include/clockUtils/compression/algorithm/HuffmanBase.h
+@@ -27,0 +28,2 @@
++// Changed for cabin-ports on 2026-12-25: include <cstdint>.
++#include <cstdint>

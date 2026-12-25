@@ -1,0 +1,4 @@
+--- a/c9y/jthread.cpp
++++ b/c9y/jthread.cpp
+@@ -24,0 +25 @@
++#include <algorithm>

@@ -1,0 +1,5 @@
+--- a/ormpp/query.hpp
++++ b/ormpp/query.hpp
+@@ -1,0 +2,2 @@
++// Changed for cabin-ports on 2026-12-25: include <coroutine>.
++#include <coroutine>
