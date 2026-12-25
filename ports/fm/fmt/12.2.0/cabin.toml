@@ -3,6 +3,40 @@ url = "https://github.com/fmtlib/fmt/archive/refs/tags/12.2.0.tar.gz"
 checksum = "sha256:8b852bb5aa6e7d8564f9e81394055395dd1d1936d38dfd3a17792a02bebd7af0"
 format = "tar.gz"
 strip-prefix = "fmt-12.2.0"
+# format.h's stand-in for a missing __int128 lacks the operator~ that format.h
+# itself uses, so format.cc does not compile for 32-bit x86 (measured); patch
+# 0001 is upstream's fix, commit 588b3a0f.
+# MIT License notice of include/fmt/format.h, whose lines 0001 carries (the License's condition
+# that copies include it):
+# Copyright (c) 2012 - present, Victor Zverovich and {fmt} contributors
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files (the
+# "Software"), to deal in the Software without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to
+# the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+# LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+# OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+# WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+#
+# --- Optional exception to the license ---
+#
+# As an exception, if, as a result of your compiling your source code, portions
+# of this Software are embedded into a machine-executable object form of such
+# source code, you may redistribute such embedded portions in such object form
+# without including the above copyright and permission notices.
+patches = ["patches/0001-negate-the-fallback-uint128.patch"]
+
 [package]
 name = "cabin-ports/fmt"
 version = "12.2.0"
@@ -15,7 +49,7 @@ keywords = ["formatting", "text", "c++"]
 license = "MIT WITH fmt-exception AND MIT"
 # Leaves out support/: its Sublime syntax file carries no notice, and its
 # docopt and Rust-derived scripts point to MIT texts upstream does not ship.
-include = ["LICENSE", "README.md", "doc/LICENSE-exception", "include", "src"]
+include = ["LICENSE", "README.md", "doc/LICENSE-exception", "include", "patches", "src"]
 
 # CMake also builds fmt-c by default. Keep its C wrapper as a separate
 # object in the same archive so the bare dependency still resolves to
