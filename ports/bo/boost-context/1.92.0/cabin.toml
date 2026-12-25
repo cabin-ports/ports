@@ -154,6 +154,14 @@ boost_context = [
   "src/asm/ontop_loongarch64_sysv_elf_gas.S",
 ]
 
+# Only upstream's Jamfile selects these; its CMake build knows no SPARC.
+[target.'cfg(all(os = "linux", arch = "sparc64"))'.sources]
+boost_context = [
+  "src/asm/jump_sparc64_sysv_elf_gas.S",
+  "src/asm/make_sparc64_sysv_elf_gas.S",
+  "src/asm/ontop_sparc64_sysv_elf_gas.S",
+]
+
 # Upstream's universal-binary stubs pick the architecture from the
 # compiler's target macros.
 [target.'cfg(os = "macos")'.sources]
