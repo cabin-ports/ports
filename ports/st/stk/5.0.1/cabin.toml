@@ -116,3 +116,8 @@ stk = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
 [target.'cfg(os = "windows")'.profile]
 defines = ["__WINDOWS_MM__", "__WINDOWS_DS__"]
 link-libs = ["winmm", "ole32", "wsock32", "dsound", "user32"]
+
+# RtAudio uses pthreads with every compiler but MSVC (RtAudio.h:650-670),
+# and CMake links them (CMakeLists.txt:60-63).
+[target.'cfg(all(os = "windows", any(cxx = "gcc", env = "gnu")))'.profile]
+link-libs = ["pthread"]
