@@ -65,8 +65,9 @@ link-libs = ["ws2_32"]
 
 # What glibc defines under GCC's and Clang's default GNU C, with which src/
 # resolves hosts through getaddrinfo, with IPv6, and builds
-# redisxDeleteEntries (#if _POSIX_C_SOURCE >= 200112L).  macOS defines no
-# _POSIX_C_SOURCE, so there, as with upstream's build, hosts resolve through
-# gethostbyname, IPv4 only, and redisxDeleteEntries is absent (measured).
+# redisxDeleteEntries (#if _POSIX_C_SOURCE >= 200112L).  macOS and Android
+# define no _POSIX_C_SOURCE, so there, as with upstream's build, hosts resolve
+# through gethostbyname, IPv4 only, and redisxDeleteEntries is absent (measured
+# on macOS).
 [target.'cfg(os = "linux")'.profile]
 defines = ["_DEFAULT_SOURCE"]
