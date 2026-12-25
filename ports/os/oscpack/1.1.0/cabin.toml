@@ -7,10 +7,8 @@ strip-prefix = "oscpack-release_1_1_0"
 # overloads. Otherwise OutboundPacketStream aborts on macOS arm64, where
 # long is 64 bits. The patch keeps long for osc::int64 on x86-64 only
 # under LP64, since long is 32 bits on MinGW-w64.
-# The installed OscHostEndianness.h needs to recognize MSVC's _WIN32.
-# Cabin cannot pass CMake's WIN32 define to consumers on Windows alone.
-# MIT notice of osc/OscTypes.h, OscOutboundPacketStream.h, OscReceivedElements.h
-# and OscHostEndianness.h, whose lines 0001 carries (copies must include it).
+# MIT notice of osc/OscTypes.h, OscOutboundPacketStream.h and
+# OscReceivedElements.h, whose lines 0001 carries (copies must include it).
 # Copyright (c) 2004-2013 Ross Bencina <rossb@audiomulch.com>
 #
 # Permission is hereby granted, free of charge, to any person obtaining
@@ -31,7 +29,7 @@ strip-prefix = "oscpack-release_1_1_0"
 # ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
 # CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 # WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-detect-lp64-and-win32.patch"]
+patches = ["patches/0001-detect-lp64.patch"]
 
 [package]
 name = "cabin-ports/oscpack"
@@ -66,5 +64,11 @@ oscpack = ["ip/posix/NetworkingUtils.cpp", "ip/posix/UdpSocket.cpp"]
 [target.'cfg(os = "windows")'.sources]
 oscpack = ["ip/win32/NetworkingUtils.cpp", "ip/win32/UdpSocket.cpp"]
 
+# osc/OscHostEndianness.h:55 tests WIN32, which CMake's default MSVC flags
+# define and cl itself does not.
 [target.'cfg(os = "windows")'.profile]
+defines = ["WIN32"]
 link-libs = ["ws2_32", "winmm"]
+
+[target.'cfg(os = "windows")'.interface-defines]
+oscpack = ["WIN32"]
