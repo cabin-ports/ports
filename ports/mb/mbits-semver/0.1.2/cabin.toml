@@ -1,0 +1,46 @@
+[package.upstream]
+url = "https://github.com/mbits-libs/semver/archive/refs/tags/v0.1.2.tar.gz"
+checksum = "sha256:18ebc6413ebdeaf3b1a7f63a51af88daefad46a113b158ba0596e4c69bedd3f2"
+format = "tar.gz"
+strip-prefix = "semver-0.1.2"
+
+# CMake generates include/semver/version.hh from src/version.hh.in
+# (CMakeLists.txt).  The copy step fills it in as configure_file does, with the
+# values of CMakeLists.txt:5-6 and :10.
+[[package.upstream.copy]]
+from = "src/version.hh.in"
+to = "include/semver/version.hh"
+[package.upstream.copy.fill]
+PROJECT_NAME = "semver"
+PROJECT_VERSION = "0.1.2"
+PROJECT_VERSION_MAJOR = "0"
+PROJECT_VERSION_MINOR = "1"
+PROJECT_VERSION_PATCH = "2"
+PROJECT_VERSION_STABILITY = ""
+
+[package]
+name = "cabin-ports/mbits-semver"
+version = "0.1.2"
+description = "Parse Semantic Versioning 2.0 version strings in C++17."
+repository = "https://github.com/mbits-libs/semver"
+keywords = ["semver", "parsing"]
+license = "MIT AND CC-BY-3.0"
+# MIT (LICENSE).  The comments in include/semver/semver.hh quote clauses of
+# Semantic Versioning 2.0.0 by Tom Preston-Werner, CC BY 3.0
+# (https://creativecommons.org/licenses/by/3.0/), credited by its Source line.
+include = ["LICENSE", "include", "src"]
+cxx-standard = "c++17"
+interface-cxx-standard = "c++17"
+
+# The static library CMake builds.  Not ported: tests and CMake files.
+# Upstream defects in semver.hh: version_view compares a differing patch
+# number against major, and component::get_number() returns bool, so numeric
+# pre-release identifiers compare and print as 0 or 1.  project_version splits
+# the pre-release at its first dot only, holds string_views into the text it
+# parses, which must outlive it, and leaves a copy's pre-release identifiers
+# pointing into the original object.
+[target.semver]
+type = "library"
+sources = ["src/semver.cc", "src/version.cc"]
+include-dirs = ["include"]
+links = "semver"
