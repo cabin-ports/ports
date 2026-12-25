@@ -1,0 +1,4 @@
+ports/fa/fann/2.2.0/cabin.toml
+ports/ea/eabase/2.9.12/cabin.toml
+ports/ea/eastl/3.27.1/cabin.toml
+ports/ea/eathread/1.32.9/cabin.toml
