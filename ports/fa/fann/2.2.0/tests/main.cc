@@ -44,6 +44,19 @@ int main() {
   check(net.get_total_neurons() == 7, "neurons");
   check(net.get_total_connections() == 9, "connections");
 
+  // The variadic forms, which patch 0001 corrects.
+  FANN::neural_net variadic;
+  unsigned int sizes[3] = {0, 0, 0};
+  check(variadic.create_standard(3, 2, 2, 1), "create_standard");
+  variadic.get_layer_array(sizes);
+  check(sizes[0] == 2 && sizes[1] == 2 && sizes[2] == 1, "standard layers");
+  check(variadic.create_sparse(1, 3, 4, 3, 2), "create_sparse");
+  variadic.get_layer_array(sizes);
+  check(sizes[0] == 4 && sizes[1] == 3 && sizes[2] == 2, "sparse layers");
+  check(variadic.create_shortcut(3, 5, 4, 3), "create_shortcut");
+  variadic.get_layer_array(sizes);
+  check(sizes[0] == 5 && sizes[1] == 4 && sizes[2] == 3, "shortcut layers");
+
   net.set_activation_function_hidden(FANN::SIGMOID_SYMMETRIC);
   net.set_activation_steepness_hidden(0.5f);
   net.set_activation_function_output(FANN::LINEAR);

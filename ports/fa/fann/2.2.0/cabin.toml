@@ -3,6 +3,29 @@ url = "https://github.com/libfann/fann/archive/refs/tags/2.2.0.tar.gz"
 checksum = "sha256:f31c92c1589996f97d855939b37293478ac03d24b4e1c08ff21e0bd093449c3c"
 format = "tar.gz"
 strip-prefix = "fann-2.2.0"
+# FANN::neural_net's variadic create_standard, create_sparse and
+# create_shortcut (fann_cpp.h) cast their va_list to an array of layer sizes,
+# which does not compile on ARM Linux and gives wrong sizes on x86-64 Linux
+# and macOS arm64 (measured); the patch reads them with va_arg, as fann.c does.
+# LGPL-2.1 section 1 notices of src/include/fann_cpp.h, whose lines 0001 carries (the License's
+# condition that copies keep them):
+# Fast Artificial Neural Network (fann) C++ Wrapper
+# Copyright (C) 2004-2006 created by freegoldbar (at) yahoo dot com
+#
+# This wrapper is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public
+# License as published by the Free Software Foundation; either
+# version 2.1 of the License, or (at your option) any later version.
+#
+# This wrapper is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with this library; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+patches = ["patches/0001-read-the-variadic-layer-sizes.patch"]
 
 # config.h, which upstream does not install (src/include/CMakeLists.txt:3),
 # goes beside the sources that include it, and `include` leaves out its
@@ -21,6 +44,7 @@ license = "LGPL-2.1-or-later"
 include = [
   "COPYING.txt",
   "README.txt",
+  "patches",
   "src/config.h",
   "src/doublefann.c",
   "src/fann.c",
@@ -58,10 +82,6 @@ interface-cxx-standard = "c++98"
 # is the default, and a consumer that enables the doublefann or fixedfann
 # feature names cabin-ports/fann:doublefann or cabin-ports/fann:fixedfann
 # in deps.  Not ported: the shared builds, the only ones CMake makes.
-# FANN::neural_net's variadic create_standard, create_sparse and
-# create_shortcut (fann_cpp.h) pass their va_list on as an array of layer
-# sizes: on macOS arm64 the first two crash and the third builds a wrong
-# network (measured); their *_array forms work.
 [features]
 default = []
 doublefann = []
