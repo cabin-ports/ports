@@ -6,7 +6,35 @@ strip-prefix = "nng-2.1.0"
 # Cabin cannot probe the target libc. Use glibc's headers to select
 # arc4random (2.36+) and strlcpy (2.38+) as CMake does, keeping getentropy
 # and NNG's own string copy on older versions.
-patches = ["patches/0001-glibc-functions.patch"]
+# udp.c's big-endian branch calls NNI_GET16LE with one argument of two and does
+# not compile (measured); patch 0002 is upstream's fix, commit 17d25e99.
+# MIT License notice of src/sp/transport/udp/udp.c (LICENSE.txt), whose lines
+# 0002 carries (the License's condition that copies include it):
+# Copyright 2026 Staysail Systems, Inc. <info@staysail.tech>
+# Copyright 2021 Staysail Systems, Inc. <info@staysail.tech>
+# Copyright 2018 Capitar IT Group BV <info@capitar.com>
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom
+# the Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included
+# in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+# IN THE SOFTWARE.
+patches = [
+  "patches/0001-glibc-functions.patch",
+  "patches/0002-pass-the-udp-header-fields.patch",
+]
 
 [package]
 name = "cabin-ports/nng"

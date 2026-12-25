@@ -179,6 +179,7 @@ interface-cxx-standard = "c++17"
 # position-independent code (LASlib/src/CMakeLists.txt:74; Cabin drops a
 # dependency's raw compiler flags), so the archive is not built for linking
 # into a shared object.
+# On big-endian s390x, points read back from a LAZ file are wrong (measured).
 [target.LASlib]
 type = "library"
 sources = [
