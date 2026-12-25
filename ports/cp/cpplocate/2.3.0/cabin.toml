@@ -49,6 +49,10 @@ interface-cxx-standard = "c++11"
 type = "library"
 sources = ["source/liblocate/source/liblocate.c", "source/liblocate/source/utils.c"]
 include-dirs = ["source/liblocate/include"]
+# Upstream's CMake compiles these files as gnu11, where glibc declares the
+# readlink that liblocate.c calls; as strict C11 the file does not compile with
+# GCC 15 (measured).
+gnu-extensions = "if-available"
 # The static build's PUBLIC definition (source/liblocate/CMakeLists.txt:135-136).
 defines = ["LIBLOCATE_STATIC_DEFINE"]
 interface-defines = ["LIBLOCATE_STATIC_DEFINE"]
