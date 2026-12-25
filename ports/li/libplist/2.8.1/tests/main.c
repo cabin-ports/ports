@@ -1,8 +1,8 @@
 /* Builds a dictionary holding every scalar type, round-trips it through
    the XML and binary formats and a JSON-compatible array through JSON,
    checks every value, the XML date and unsigned integer text, format
-   detection and the version, and checks that malformed and truncated input
-   is rejected. */
+   detection and the version, parses a binary plist with three-byte offsets,
+   and checks that malformed and truncated input is rejected. */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -67,6 +67,38 @@ static int check(plist_t dict, const char *format) {
   return 0;
 }
 
+/* A binary plist of 64 KiB or more has three-byte offsets, which the library
+   reads through __BIG_ENDIAN__ even where the C library has be64toh. */
+static int check_three_byte_offsets(void) {
+  static const char zeros[70000];
+  plist_t items = plist_new_array();
+  plist_t back = NULL;
+  char *out = NULL;
+  uint32_t out_len = 0;
+  uint64_t len = 0;
+  const char *s;
+
+  plist_array_append_item(items, plist_new_data(zeros, sizeof zeros));
+  plist_array_append_item(items, plist_new_string("two"));
+  if (plist_to_bin(items, &out, &out_len) != PLIST_ERR_SUCCESS) {
+    return fail("large plist_to_bin failed");
+  }
+  plist_free(items);
+  /* The 32-byte trailer holds the offset size at byte 6. */
+  if (out_len < 32 || out[out_len - 32 + 6] != 3) return fail("offset size");
+  if (plist_from_bin(out, out_len, &back) != PLIST_ERR_SUCCESS ||
+      plist_array_get_size(back) != 2) {
+    return fail("large plist_from_bin failed");
+  }
+  s = plist_get_data_ptr(plist_array_get_item(back, 0), &len);
+  if (s == NULL || len != sizeof zeros) return fail("large data");
+  s = plist_get_string_ptr(plist_array_get_item(back, 1), NULL);
+  if (s == NULL || strcmp(s, "two") != 0) return fail("string at a large offset");
+  plist_free(back);
+  plist_mem_free(out);
+  return 0;
+}
+
 int main(void) {
   plist_t dict = build();
   plist_t back = NULL;
@@ -111,6 +143,8 @@ int main(void) {
   }
   plist_mem_free(out);
   out = NULL;
+
+  if (check_three_byte_offsets()) return 1;
 
   /* JSON has no date or data type, so only the array goes through it. */
   if (plist_to_json(plist_dict_get_item(dict, "items"), &out, &out_len, 0) !=

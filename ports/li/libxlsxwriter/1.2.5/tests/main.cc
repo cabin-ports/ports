@@ -36,6 +36,14 @@ const unsigned char kBluePng[] = {
     0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
 };
 
+// A 1x1 JPEG written for this test, cut after its frame header, the last part
+// the library reads.
+const unsigned char kJpeg[] = {
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+    0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x0b,
+    0x08, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x11, 0x00, 0xff, 0xd9,
+};
+
 unsigned read_le16(const std::string &data, std::size_t at) {
     return static_cast<unsigned char>(data[at]) |
            (static_cast<unsigned>(static_cast<unsigned char>(data[at + 1]))
@@ -82,13 +90,17 @@ int main() {
     CHECK(worksheet_merge_range(worksheet, 2, 0, 2, 3, "merged", bold) ==
           LXW_NO_ERROR);
 
-    // Images are stored once per MD5 digest: three inserts, two media parts.
+    // Images are stored once per MD5 digest: three PNG inserts, two media parts.
     CHECK(worksheet_insert_image_buffer(worksheet, 4, 0, kRedPng,
                                         sizeof kRedPng) == LXW_NO_ERROR);
     CHECK(worksheet_insert_image_buffer(worksheet, 4, 2, kRedPng,
                                         sizeof kRedPng) == LXW_NO_ERROR);
     CHECK(worksheet_insert_image_buffer(worksheet, 4, 4, kBluePng,
                                         sizeof kBluePng) == LXW_NO_ERROR);
+    // Built for the wrong byte order, the library finds no JPEG marker and
+    // reports LXW_ERROR_IMAGE_DIMENSIONS.
+    CHECK(worksheet_insert_image_buffer(worksheet, 4, 6, kJpeg,
+                                        sizeof kJpeg) == LXW_NO_ERROR);
 
     CHECK(workbook_close(workbook) == LXW_NO_ERROR);
     CHECK(buffer != NULL);
@@ -107,11 +119,12 @@ int main() {
     CHECK(contains(data, "xl/media/image1.png"));
     CHECK(contains(data, "xl/media/image2.png"));
     CHECK(!contains(data, "xl/media/image3.png"));
+    CHECK(contains(data, "xl/media/image3.jpeg"));
 
-    // End of central directory record: fifteen parts, no archive comment.
+    // End of central directory record: sixteen parts, no archive comment.
     const std::size_t eocd = data.size() - 22;
     CHECK(data.compare(eocd, 4, "PK\005\006") == 0);
-    CHECK(read_le16(data, eocd + 10) == 15);
+    CHECK(read_le16(data, eocd + 10) == 16);
 
     if (failures) {
         std::cerr << failures << " check(s) failed\n";
