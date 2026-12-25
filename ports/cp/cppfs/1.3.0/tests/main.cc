@@ -13,7 +13,16 @@
 #include <cppfs/FileWatcher.h>
 #include <cppfs/Tree.h>
 #include <cppfs/Url.h>
+#include <cppfs/cppfs-version.h>
 #include <cppfs/fs.h>
+
+#if defined(_WIN32) && !defined(SYSTEM_WINDOWS)
+#error "SYSTEM_WINDOWS is not defined"
+#elif defined(__APPLE__) && !defined(SYSTEM_DARWIN)
+#error "SYSTEM_DARWIN is not defined"
+#elif defined(__linux__) && !defined(SYSTEM_LINUX)
+#error "SYSTEM_LINUX is not defined"
+#endif
 
 #define CHECK(cond)                                                         \
   do {                                                                      \
@@ -34,6 +43,8 @@ static std::string tempBase() {
 }
 
 int main() {
+  CHECK(std::string(CPPFS_NAME_VERSION) == "cppfs v1.3.0 (0)");
+
   // FilePath: unified separators, parts and resolution.
   cppfs::FilePath path("/usr/local/../bin/./tool.tar.gz");
   CHECK(path.isAbsolute());
