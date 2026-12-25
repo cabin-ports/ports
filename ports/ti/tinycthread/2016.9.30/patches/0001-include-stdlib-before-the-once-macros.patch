@@ -1,0 +1,6 @@
+--- a/source/tinycthread.h
++++ b/source/tinycthread.h
+@@ -83,0 +84,3 @@
++/* Changed for cabin-ports on 2026-12-25: include <stdlib.h> before the once_flag and call_once macros. */
++#include <stdlib.h>
++#undef ONCE_FLAG_INIT
