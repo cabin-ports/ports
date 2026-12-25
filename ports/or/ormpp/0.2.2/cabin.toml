@@ -3,6 +3,10 @@ url = "https://github.com/qicosmos/ormpp/archive/refs/tags/0.2.2.tar.gz"
 checksum = "sha256:29786f9b2afec42f263c659e720f2e82219b8a4b68303fbcdb473aa45d7355c5"
 format = "tar.gz"
 strip-prefix = "ormpp-0.2.2"
+# ormpp/query.hpp defines coroutines without including <coroutine>, and does not
+# compile with GCC 15 (measured); patch 0001 includes it, as upstream does since
+# commit 2c26bb98.
+patches = ["patches/0001-include-coroutine.patch"]
 
 [package]
 name = "cabin-ports/ormpp"
@@ -23,6 +27,7 @@ include = [
   "ormpp",
   "iguana",
   "frozen",
+  "patches",
   "thirdparty/sqlite3/sqlite3.c",
   "thirdparty/sqlite3/sqlite3.h",
   "thirdparty/sqlite3/sqlite3ext.h",

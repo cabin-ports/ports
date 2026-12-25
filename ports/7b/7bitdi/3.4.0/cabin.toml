@@ -3,6 +3,9 @@ url = "https://github.com/7bitcoder/7bitDI/archive/refs/tags/v3.4.0.tar.gz"
 checksum = "sha256:8381102f5966a5d83cf590b8fa45904d055d74ec90822628240786ab100fb929"
 format = "tar.gz"
 strip-prefix = "7bitDI-3.4.0"
+# Include/SevenBit/DI/Details/Utils/Cast.hpp uses intptr_t without including
+# <cstdint>, and does not compile with GCC 15 (measured); patch 0001 includes it.
+patches = ["patches/0001-include-cstdint.patch"]
 
 # ConanCenter's name; upstream spells it 7bitDI, and vcpkg has no port.
 [package]
@@ -12,7 +15,7 @@ description = "Supply dependencies to C++17 objects through dependency injection
 repository = "https://github.com/7bitcoder/7bitDI"
 keywords = ["c++", "dependency-injection"]
 license = "MIT"
-include = ["LICENSE", "README.md", "Include", "Source"]
+include = ["LICENSE", "README.md", "Include", "Source", "patches"]
 
 # C++17 is upstream's floor (README.md:37).  Not ported: upstream's Shared
 # and HeaderOnly library types; this is its default Static build.

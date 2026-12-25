@@ -3,6 +3,9 @@ url = "https://github.com/veselink1/refl-cpp/archive/refs/tags/v0.12.4.tar.gz"
 checksum = "sha256:8f6e02535ac3d1e51c1d8288d755378b914bb72f817020d2dec261de33f78b5c"
 format = "tar.gz"
 strip-prefix = "refl-cpp-0.12.4"
+# include/refl.hpp uses intptr_t without including <cstdint>, and does not
+# compile with GCC 15 (measured); patch 0001 includes it.
+patches = ["patches/0001-include-cstdint.patch"]
 
 # vcpkg's and ConanCenter's name.  CMakeLists.txt still says 0.12.1; the tag
 # and CHANGELOG.md say 0.12.4.
@@ -14,7 +17,7 @@ repository = "https://github.com/veselink1/refl-cpp"
 documentation = "https://veselink1.github.io/refl-cpp/md__r_e_a_d_m_e.html"
 keywords = ["reflection", "c++"]
 license = "MIT"
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 # The single header, included as <refl.hpp>.
 [target.refl-cpp]

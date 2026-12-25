@@ -1,0 +1,4 @@
+--- a/json11.cpp
++++ b/json11.cpp
+@@ -24,0 +25 @@
++#include <cstdint>

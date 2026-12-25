@@ -1,0 +1,4 @@
+--- a/Include/SevenBit/DI/Details/Utils/Cast.hpp
++++ b/Include/SevenBit/DI/Details/Utils/Cast.hpp
+@@ -2,0 +3 @@
++#include <cstdint>

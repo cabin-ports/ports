@@ -1,0 +1,4 @@
+--- a/GLTFSDK/Inc/GLTFSDK/Schema.h
++++ b/GLTFSDK/Inc/GLTFSDK/Schema.h
+@@ -5,0 +6 @@
++#include <cstdint>

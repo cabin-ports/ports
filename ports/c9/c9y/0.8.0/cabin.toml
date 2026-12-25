@@ -8,6 +8,8 @@ strip-prefix = "c9y-0.8.0"
 # also gates them behind C9Y_OLD_COROUTINE, not applied here): libc++ rejects
 # them (measured on macOS arm64: "class template partial specialization of
 # 'coroutine_traits' not in a namespace enclosing '__1'").
+# Patch 0002 includes <algorithm> in jthread.cpp, which calls std::find and does
+# not compile with GCC 15 without it (measured).
 # MIT License notice of coroutine.h, whose lines 0001 carries (the License's
 # condition that copies include it):
 # Copyright 2017-2023 Sean Farrell
@@ -29,7 +31,10 @@ strip-prefix = "c9y-0.8.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-specialize-coroutine-traits-in-namespace-std.patch"]
+patches = [
+  "patches/0001-specialize-coroutine-traits-in-namespace-std.patch",
+  "patches/0002-include-algorithm.patch",
+]
 
 [package]
 name = "cabin-ports/c9y"

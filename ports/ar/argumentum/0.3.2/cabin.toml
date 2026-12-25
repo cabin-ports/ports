@@ -3,6 +3,9 @@ url = "https://github.com/mmahnic/argumentum/archive/refs/tags/v0.3.2.tar.gz"
 checksum = "sha256:3db84bfbd4d459b3128f449de9b88ae1e222cb62a4ba95dc4db6eb48a2af9f80"
 format = "tar.gz"
 strip-prefix = "argumentum-0.3.2"
+# src/value.h uses uintptr_t without including <cstdint>, and does not compile
+# with GCC 15 (measured); patch 0001 includes it.
+patches = ["patches/0001-include-cstdint.patch"]
 
 [package]
 name = "cabin-ports/argumentum"
@@ -14,7 +17,7 @@ license = "MPL-2.0"
 # include/CMakeLists.txt and prepare-headers.cmake only relocate src/*.h for
 # installation and stay out; src/ ships because include/argumentum/argparse.h
 # includes "../../src/argparser.h" in place.
-include = ["LICENSE", "README.md", "ChangeLog.md", "doc", "include", "src"]
+include = ["LICENSE", "README.md", "ChangeLog.md", "doc", "include", "src", "patches"]
 
 # Not ported: include/argumentum/argparse-h.h, upstream's header-only variant
 # (ARGUMENTUM_INSTALL_HEADERONLY, off by default); it ships in the package but

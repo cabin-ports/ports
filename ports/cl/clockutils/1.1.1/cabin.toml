@@ -6,9 +6,14 @@ strip-prefix = "clockUtils-1.1.1"
 # Patch 0001 replaces the declarations of std::thread in TcpSocket.h and
 # UdpSocket.h with #include <thread> (measured with libc++: reference to
 # 'thread' is ambiguous), and adds <cstddef> to LockFreeQueue.h (measured with
-# g++ 16: 'size_t' has not been declared).  Each patched file gets a dated
-# notice of the change, as LGPL-2.1 section 2(b) asks.
-patches = ["patches/0001-include-cstddef-and-thread.patch"]
+# g++ 16: 'size_t' has not been declared).  Patch 0002 adds <cstdint> to
+# HuffmanBase.h, which uses uint32_t and uint8_t and does not compile with
+# GCC 15 without it (measured).  Each patched file gets a dated notice of the
+# change, as LGPL-2.1 section 2(b) asks.
+patches = [
+  "patches/0001-include-cstddef-and-thread.patch",
+  "patches/0002-include-cstdint.patch",
+]
 
 # Fills in Config.h as CMake's configure_file @ONLY writes it for the static
 # build (CMakeLists.txt:210; the template has no ${...} that @ONLY would keep),
