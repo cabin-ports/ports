@@ -1,0 +1,10 @@
+--- a/include/bw/sqlitemap/sqlitemap.hpp
++++ b/include/bw/sqlitemap/sqlitemap.hpp
+@@ -7,6 +7,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <chrono>
+ #include <cstddef>
+ #include <cstring>
