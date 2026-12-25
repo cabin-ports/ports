@@ -1,0 +1,48 @@
+[package.upstream]
+url = "https://github.com/fast-pack/streamvbyte/archive/refs/tags/v3.3.2.tar.gz"
+checksum = "sha256:c072f50586f247beaf6bd9c577f36dee7417a0157cbe0a1f03903a963ccc4c5d"
+format = "tar.gz"
+strip-prefix = "streamvbyte-3.3.2"
+
+[package]
+name = "cabin-ports/streamvbyte"
+version = "3.3.2"
+description = "Compress integer sequences with SIMD instructions."
+repository = "https://github.com/fast-pack/streamvbyte"
+keywords = ["compression", "simd"]
+license = "Apache-2.0 AND BSD-3-Clause"
+# src/ ships whole: the encoders and decoders #include their x64 and ARM
+# kernels (src/*_x64_*.c, src/*_arm_*.c) and the shuffle tables from it.
+# AUTHORS is upstream's list of copyright holders.
+include = ["AUTHORS", "LICENSE", "include", "src"]
+
+# Upstream's static streamvbyte library.
+#
+# On x86-64 the library picks its SSE4.1 kernels at run time, so it needs no
+# ISA flags.  Little-endian AArch64 builds use NEON; other ARM and big-endian
+# builds stay scalar.
+#
+# Unlike upstream's CMake build, a standalone static archive may lack PIC.
+[target.streamvbyte]
+type = "library"
+sources = [
+  "src/streamvbyte_encode.c",
+  "src/streamvbyte_decode.c",
+  "src/streamvbyte_zigzag.c",
+  "src/streamvbytedelta_encode.c",
+  "src/streamvbytedelta_decode.c",
+  "src/streamvbyte_0124_encode.c",
+  "src/streamvbyte_0124_decode.c",
+]
+include-dirs = ["include"]
+# Upstream requires C99; C11 is the oldest Cabin can request from MSVC.
+c-standard = "c11"
+# The public headers include <stdbool.h> and <stdint.h>: C99 / C++11.
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "streamvbyte"
+
+# As upstream's MSVC build.  Only the library's own sources spell
+# __restrict__; the public headers do not.
+[target.'cfg(any(cc = "msvc", cc = "clang-cl"))'.profile]
+defines = ["__restrict__=__restrict"]
