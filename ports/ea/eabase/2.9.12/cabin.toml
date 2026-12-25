@@ -22,9 +22,8 @@ include = ["LICENSE", "include"]
 # reaches no consumer.
 #
 # Upstream limitations:
-# - config/eaplatform.h defines no byte order for Linux on ARM, and stops
-#   with #error on Linux CPUs other than x86, ARM, and PowerPC and on
-#   FreeBSD other than x86 and PowerPC.
+# - config/eaplatform.h stops with #error on Linux CPUs other than x86, ARM,
+#   and PowerPC and on FreeBSD other than x86 and PowerPC.
 # - earesult.h, int128.h, and nullptr.h, and the eaunits.h scaling,
 #   EA_OFFSETOF (GCC and Clang), and EA_GET_INSTRUCTION_POINTER macros are
 #   C++ only.
@@ -40,3 +39,8 @@ include-dirs = ["include/Common"]
 interface-c-standard = "c99"
 # eabase.h includes int128.h in C++, which needs C++11.
 interface-cxx-standard = "c++11"
+
+# config/eaplatform.h names the byte order of every platform it supports but
+# this one.
+[target.'cfg(all(os = "linux", any(arch = "aarch64", arch = "arm"), endian = "little"))'.interface-defines]
+eabase = ["EA_SYSTEM_LITTLE_ENDIAN=1"]

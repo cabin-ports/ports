@@ -59,9 +59,6 @@ int main(void) {
     check(probe.bytes[0] == 0x04, "detected little-endian");
 #elif defined(EA_SYSTEM_BIG_ENDIAN) && !defined(EA_SYSTEM_LITTLE_ENDIAN)
     check(probe.bytes[0] == 0x01, "detected big-endian");
-#elif defined(__linux__) && (defined(EA_PROCESSOR_ARM32) || defined(EA_PROCESSOR_ARM64)) && \
-    !defined(EA_SYSTEM_LITTLE_ENDIAN) && !defined(EA_SYSTEM_BIG_ENDIAN)
-    /* EABase defines no byte order on ARM Linux: see cabin.toml. */
 #else
     check(0, "exactly one byte order is detected");
 #endif
