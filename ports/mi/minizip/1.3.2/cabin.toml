@@ -81,7 +81,11 @@ sources = [
   "contrib/minizip/zip.c",
 ]
 include-dirs = ["include"]
+# Upstream sets no C standard, so its build uses the compiler's GNU dialect;
+# ioapi.c needs it on musl, whose <stdio.h> hides fseeko and ftello under a
+# strict -std=.
 c-standard = "c11"
+gnu-extensions = "if-available"
 # ints.h falls back to `long long` on Windows (C99, C++11); the C floor is
 # cabin-ports/zlib's c11, whose zlib.h the headers include.
 interface-c-standard = "c11"
