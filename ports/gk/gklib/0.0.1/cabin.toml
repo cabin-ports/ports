@@ -4,14 +4,12 @@ checksum = "sha256:9ab4e0b4c3e06fde1de5b83991b9bcd9a3f424e8fe435e46020045fdc8a8e
 format = "tar.gz"
 strip-prefix = "GKlib-0.0.1"
 # Upstream's CMake passes its consumers __thread=__declspec(thread) on cl,
-# which gk_externs.h's thread-local declarations need, and HAVE_REGEX_H where
-# the C library has POSIX regex; without it GKlib.h declares gkregex.h's
-# regex types, which conflict with a consumer's <regex.h> (measured on
-# macOS).  Interface defines cannot depend on the platform, so patch 0001
-# derives both in GKlib.h.  It also gives those thread-local declarations the
-# C linkage of their definitions in error.c, which C++ consumers on cl need
-# (measured: check-windows, LNK2001 gk_cur_jbufs).  Its comment lines are the
-# change notices Apache-2.0 section 4(b) requires.
+# which gk_externs.h's thread-local declarations need.  Interface defines
+# cannot depend on the compiler, so patch 0001 derives it in GKlib.h.  It also
+# gives those thread-local declarations the C linkage of their definitions in
+# error.c, which C++ consumers on cl need (measured: check-windows, LNK2001
+# gk_cur_jbufs).  Its comment lines are the change notices Apache-2.0 section
+# 4(b) requires.
 # include/GKlib.h and include/gk_externs.h, whose lines 0001 carries, are under LICENSE.txt's
 # Apache-2.0 and have no notice of their own.  LICENSE.txt:
 # Copyright 1995-2018, Regents of the University of Minnesota
@@ -70,8 +68,14 @@ links = "GKlib"
 defines = ["NDEBUG", "NDEBUG2"]
 
 [target.'cfg(family = "unix")'.profile]
-defines = ["HAVE_GETLINE"]
+defines = ["HAVE_GETLINE", "HAVE_REGEX_H"]
 link-libs = ["m"]
+
+# Upstream passes consumers HAVE_REGEX_H where the C library has POSIX regex
+# (CMakeLists.txt:236); without it GKlib.h declares gkregex.h's regex types,
+# which conflict with a consumer's <regex.h> (measured on macOS).
+[target.'cfg(family = "unix")'.interface-defines]
+GKlib = ["HAVE_REGEX_H"]
 
 [target.'cfg(os = "linux")'.profile]
 defines = ["LINUX", "_POSIX_C_SOURCE=200809L"]
