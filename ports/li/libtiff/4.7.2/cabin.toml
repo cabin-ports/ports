@@ -1,0 +1,251 @@
+[package.upstream]
+url = "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
+checksum = "sha256:672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a"
+format = "tar.gz"
+strip-prefix = "tiff-4.7.2"
+# CMake writes this private header; [profile] defines what it would.
+empty-files = ["libtiff/tif_config.h"]
+# 0001 makes tiffconf.h choose TIFF_SSIZE_T by the platform, where upstream's
+# build measures size_t.
+patches = ["patches/0001-size-the-signed-size-type.patch"]
+
+[[package.upstream.copy]]
+from = "libtiff/tiffconf.h.cmake.in"
+to = "libtiff/tiffconf.h"
+
+[package.upstream.copy.fill]
+HOST_BIG_ENDIAN = "(__BYTE_ORDER__ != 0 && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)"
+TIFF_INT8_T = "int8_t"
+TIFF_INT16_T = "int16_t"
+TIFF_INT32_T = "int32_t"
+TIFF_INT64_T = "int64_t"
+TIFF_UINT8_T = "uint8_t"
+TIFF_UINT16_T = "uint16_t"
+TIFF_UINT32_T = "uint32_t"
+TIFF_UINT64_T = "uint64_t"
+TIFF_SSIZE_T = "int64_t"
+CCITT_SUPPORT = true
+CHECK_JPEG_YCBCR_SUBSAMPLING = true
+DEFAULT_EXTRASAMPLE_AS_ALPHA = true
+HAVE_IEEEFP = true
+JPEG_SUPPORT = true
+LERC_SUPPORT = true
+LIBDEFLATE_SUPPORT = true
+LOGLUV_SUPPORT = true
+LZW_SUPPORT = true
+MDI_SUPPORT = true
+NEXT_SUPPORT = true
+OJPEG_SUPPORT = true
+PACKBITS_SUPPORT = true
+PIXARLOG_SUPPORT = true
+STRIPCHOP_DEFAULT = true
+SUBIFD_SUPPORT = true
+THUNDER_SUPPORT = true
+ZIP_SUPPORT = true
+JBIG_SUPPORT = false
+# A comment of the template uses it as an example.
+VAR = ""
+
+[package]
+name = "cabin-ports/libtiff"
+version = "4.7.2"
+description = "Read and write TIFF images."
+homepage = "https://libtiff.gitlab.io/libtiff/"
+repository = "https://gitlab.com/libtiff/libtiff"
+keywords = ["tiff", "image", "codec", "graphics"]
+# BSD-4.3TAHOE: tif_lzw.c.  MIT: tif_hash_set.c and tif_hash_set.h.
+license = "libtiff AND BSD-4.3TAHOE AND MIT"
+include = [
+  "LICENSE.md",
+  "README.md",
+  "libtiff/t4.h",
+  "libtiff/tif_aux.c",
+  "libtiff/tif_close.c",
+  "libtiff/tif_codec.c",
+  "libtiff/tif_color.c",
+  "libtiff/tif_compress.c",
+  "libtiff/tif_config.h",
+  "libtiff/tif_dir.c",
+  "libtiff/tif_dir.h",
+  "libtiff/tif_dirinfo.c",
+  "libtiff/tif_dirread.c",
+  "libtiff/tif_dirwrite.c",
+  "libtiff/tif_dumpmode.c",
+  "libtiff/tif_error.c",
+  "libtiff/tif_extension.c",
+  "libtiff/tif_fax3.c",
+  "libtiff/tif_fax3.h",
+  "libtiff/tif_fax3sm.c",
+  "libtiff/tif_flush.c",
+  "libtiff/tif_getimage.c",
+  "libtiff/tif_hash_set.c",
+  "libtiff/tif_hash_set.h",
+  "libtiff/tif_jbig.c",
+  "libtiff/tif_jpeg.c",
+  "libtiff/tif_jpeg_12.c",
+  "libtiff/tif_lerc.c",
+  "libtiff/tif_luv.c",
+  "libtiff/tif_lzma.c",
+  "libtiff/tif_lzw.c",
+  "libtiff/tif_next.c",
+  "libtiff/tif_ojpeg.c",
+  "libtiff/tif_open.c",
+  "libtiff/tif_packbits.c",
+  "libtiff/tif_pixarlog.c",
+  "libtiff/tif_predict.c",
+  "libtiff/tif_predict.h",
+  "libtiff/tif_print.c",
+  "libtiff/tif_read.c",
+  "libtiff/tif_stream.cxx",
+  "libtiff/tif_strip.c",
+  "libtiff/tif_swab.c",
+  "libtiff/tif_thunder.c",
+  "libtiff/tif_tile.c",
+  "libtiff/tif_unix.c",
+  "libtiff/tif_version.c",
+  "libtiff/tif_warning.c",
+  "libtiff/tif_webp.c",
+  "libtiff/tif_win32.c",
+  "libtiff/tif_write.c",
+  "libtiff/tif_zip.c",
+  "libtiff/tif_zstd.c",
+  "libtiff/tiff.h",
+  "libtiff/tiffconf.h",
+  "libtiff/tiffio.h",
+  "libtiff/tiffio.hxx",
+  "libtiff/tiffiop.h",
+  "libtiff/tiffvers.h",
+  "libtiff/uvcode.h",
+  "patches",
+]
+
+[dependencies]
+"cabin-ports/lerc" = "=4.1.1"
+"cabin-ports/libdeflate" = "^1.26"
+"cabin-ports/libjpeg" = "^9.6"
+"cabin-ports/libwebp" = "=1.6.0"
+"cabin-ports/zlib" = "^1.3"
+"cabin-ports/zstd" = "^1.5.2"
+
+# Every codec upstream has is on except LZMA, JBIG, and 12-bit JPEG, whose
+# libraries the catalog does not have.  Not ported: the shared library and the
+# programs, such as tiffcp and tiffinfo.
+[target.tiff]
+type = "library"
+sources = [
+  "libtiff/tif_aux.c",
+  "libtiff/tif_close.c",
+  "libtiff/tif_codec.c",
+  "libtiff/tif_color.c",
+  "libtiff/tif_compress.c",
+  "libtiff/tif_dir.c",
+  "libtiff/tif_dirinfo.c",
+  "libtiff/tif_dirread.c",
+  "libtiff/tif_dirwrite.c",
+  "libtiff/tif_dumpmode.c",
+  "libtiff/tif_error.c",
+  "libtiff/tif_extension.c",
+  "libtiff/tif_fax3.c",
+  "libtiff/tif_fax3sm.c",
+  "libtiff/tif_flush.c",
+  "libtiff/tif_getimage.c",
+  "libtiff/tif_hash_set.c",
+  "libtiff/tif_jbig.c",
+  "libtiff/tif_jpeg.c",
+  "libtiff/tif_jpeg_12.c",
+  "libtiff/tif_lerc.c",
+  "libtiff/tif_luv.c",
+  "libtiff/tif_lzma.c",
+  "libtiff/tif_lzw.c",
+  "libtiff/tif_next.c",
+  "libtiff/tif_ojpeg.c",
+  "libtiff/tif_open.c",
+  "libtiff/tif_packbits.c",
+  "libtiff/tif_pixarlog.c",
+  "libtiff/tif_predict.c",
+  "libtiff/tif_print.c",
+  "libtiff/tif_read.c",
+  "libtiff/tif_strip.c",
+  "libtiff/tif_swab.c",
+  "libtiff/tif_thunder.c",
+  "libtiff/tif_tile.c",
+  "libtiff/tif_version.c",
+  "libtiff/tif_warning.c",
+  "libtiff/tif_webp.c",
+  "libtiff/tif_write.c",
+  "libtiff/tif_zip.c",
+  "libtiff/tif_zstd.c",
+]
+include-dirs = ["libtiff"]
+deps = [
+  "cabin-ports/lerc",
+  "cabin-ports/libdeflate",
+  "cabin-ports/libjpeg",
+  "cabin-ports/libwebp:webp",
+  "cabin-ports/zlib",
+  "cabin-ports/zstd",
+]
+# Upstream compiles C99; C11 is the oldest standard Cabin can request from MSVC.
+c-standard = "c11"
+interface-c-standard = "c99"
+interface-cxx-standard = "c++11"
+links = "tiff"
+
+# TIFFStreamOpen, which reads and writes C++ streams.
+[target.tiffxx]
+type = "library"
+sources = ["libtiff/tif_stream.cxx"]
+include-dirs = ["libtiff"]
+deps = [{ name = "tiff", public = true }]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "tiffxx"
+
+[target.'cfg(family = "unix")'.sources]
+tiff = ["libtiff/tif_unix.c"]
+
+[target.'cfg(os = "windows")'.sources]
+tiff = ["libtiff/tif_win32.c"]
+
+[profile]
+defines = [
+  "HAVE_ASSERT_H=1",
+  "HAVE_FCNTL_H=1",
+  "HAVE_SYS_TYPES_H=1",
+  'TIFF_SIZE_FORMAT="zu"',
+  "WEBP_SUPPORT=1",
+  "ZSTD_SUPPORT=1",
+]
+
+[target.'cfg(family = "unix")'.profile]
+defines = [
+  "HAVE_MMAP=1",
+  "HAVE_UNISTD_H=1",
+  "SIZEOF_SIZE_T=__SIZEOF_SIZE_T__",
+  "_FILE_OFFSET_BITS=64",
+]
+link-libs = ["m"]
+
+[target.'cfg(os = "linux")'.profile]
+defines = ["_DEFAULT_SOURCE"]
+
+[target.'cfg(os = "windows")'.profile]
+defines = ["HAVE_IO_H=1", "USE_WIN32_FILEIO=1"]
+
+[target.'cfg(all(os = "windows", arch = "x86"))'.profile]
+defines = ["SIZEOF_SIZE_T=4"]
+
+[target.'cfg(all(os = "windows", not(arch = "x86")))'.profile]
+defines = ["SIZEOF_SIZE_T=8"]
+
+# The format of TIFF_SSIZE_T.  On Apple's systems int64_t is a long long, and
+# intptr_t a long.
+[target.'cfg(any(os = "ios", os = "macos"))'.profile]
+defines = ["TIFF_SSIZE_FORMAT=PRId64"]
+
+[target.'cfg(not(any(os = "ios", os = "macos")))'.profile]
+defines = ["TIFF_SSIZE_FORMAT=PRIdPTR"]
+
+[target.'cfg(endian = "big")'.profile]
+defines = ["WORDS_BIGENDIAN=1"]
