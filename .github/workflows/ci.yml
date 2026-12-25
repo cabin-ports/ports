@@ -1,294 +1,33 @@
 name: CI
 
-# A pull request's run ends its title with the merge commit it tests:
-# its merge group reads there what is already verified
-# (.github/scripts/untested-ports.sh).
-run-name: ${{ github.event_name == 'pull_request' && format('{0} ({1})', github.event.pull_request.title, github.sha) || '' }}
-
-# The merge queue's run is the authoritative pre-merge validation;
-# `required` is the only required check.
 on:
-  pull_request:
-  merge_group:
-  # Every port on main, every archive fetched from upstream: what shows
-  # an upstream archive gone or an image change that breaks a port,
-  # which no commit records.
-  schedule:
-    - cron: "23 3 * * *"
+  push:
+    branches: [probe/b07-intel-mac]
 
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-env:
-  CARGO_TERM_COLOR: always
-
 jobs:
-  lint:
-    runs-on: ubuntu-24.04
+  intel:
+    runs-on: macos-26-intel
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          repository: cabinpkg/cabin
+          ref: a8a7f81d7768466ca769a523adf8bbea6c1adb88
           persist-credentials: false
-      - run: shellcheck .github/scripts/*.sh
-      - uses: actions/setup-go@v7.1.0
-        with:
-          go-version: "1.27.3"
-          cache: false
-      - run: go run mvdan.cc/sh/v3/cmd/shfmt@v3.14.1 -d -i 2 .github/scripts
-      # actionlint does not know publish.yml's `concurrency.queue`.
-      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -ignore 'unexpected key "queue" for "concurrency" section'
-      - run: .github/scripts/check-inline-runs.sh
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          toolchain: "1.100.1"
-          components: clippy, rustfmt
-          cache: false
-          rustflags: ""
-      - name: Check prepare-source
-        working-directory: tools/prepare-source
+      - name: Compilers
         run: |
-          cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
-      # .github/workflows/actions.lock is generated; see AGENTS.md.
-      - name: Verify the actions lockfile
-        env:
-          GH_TOKEN: ${{ github.token }}
+          uname -m; sw_vers
+          echo "$(brew --prefix llvm@20)/bin" >> "$GITHUB_PATH"
+          "$(brew --prefix llvm@20)/bin/clang++" --version
+          ls /usr/local/bin/g++-1* || true
+          which ninja || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet ninja
+      - name: Header units and modules
         run: |
-          gh extension install github/gh-actions-lock --pin v0.4.1
-          gh actions-lock --verify
-
-  # Which ports the run verifies, once for every platform: the choice
-  # reads manifests and Git history, never the host.  It runs no port
-  # code.
-  select:
-    runs-on: ubuntu-24.04
-    outputs:
-      cabin-rev: ${{ steps.rev.outputs.cabin-rev }}
-      work: ${{ steps.untested.outputs.work }}
-      selected: ${{ steps.upload.outputs.artifact-id }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          # The selection compares the tested commit with its base.
-          fetch-depth: 0
-      # The pin must be one full commit on cabinpkg/cabin's main. A
-      # fork-only commit resolves through the parent URL too, and
-      # publish.yml runs the pinned cabin beside the OIDC token.
-      - id: rev
-        name: Check the pinned Cabin commit
+          set -o pipefail
+          cargo build --workspace --bins --all-features --locked 2>&1 | tail -3
+          cargo test --locked -p cabinpkg --all-features --no-fail-fast --test cli -- --show-output header_units cxx_modules 2>&1 | grep -v '^    '
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: .github/scripts/cabin-rev.sh --on-main
-      # No caches: a pull request's saves are restorable only by that
-      # pull request, so they almost never hit and only evict others.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          toolchain: "1.100.1"
-          cache: false
-          rustflags: ""
-      - name: Install the pinned cabin
-        env:
-          CABIN_REV: ${{ steps.rev.outputs.cabin-rev }}
-        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
-
-      # The test merge's first parent, or the merge group's base.
-      # Unverified, the variable stays unset and every port is checked.
-      - name: Find the selection's comparison base
-        env:
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          GROUP_BASE: ${{ github.event.merge_group.base_sha }}
-          GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
-        run: .github/scripts/dry-run-base.sh
-      - name: List the ports
-        run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin/bin/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      - name: Check where they are and what their tests require
-        run: .github/scripts/check-layout.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/cabin/bin/cabin"
-      - name: Select the ports the change needs
-        run: .github/scripts/select-ports.sh "$RUNNER_TEMP/ports.jsonl" >"$RUNNER_TEMP/needed"
-      - id: untested
-        name: Leave out what the pull request's run verified
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GROUP_REF: ${{ github.event.merge_group.head_ref }}
-        run: .github/scripts/untested-ports.sh "$RUNNER_TEMP/ports.jsonl" "$RUNNER_TEMP/needed" >"$RUNNER_TEMP/selected"
-      - id: upload
-        if: steps.untested.outputs.work == 'true'
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: selected
-          path: ${{ runner.temp }}/selected
-          # As long as GitHub lets a failed job run again.
-          retention-days: 30
-
-  # `cabin publish --dry-run` of every selected port: its recipe is
-  # staged, the package rebuilt from it, and its consumer tests run, on
-  # each platform the ports must support (docs/maintaining.md, "CI").
-  # One job per platform, never a matrix: `needs` has one result per job.
-  # Each names its image: a label that moves to a new release by itself
-  # brings a toolchain no port was checked with.
-  check-linux:
-    needs: select
-    if: needs.select.outputs.work == 'true'
-    runs-on: ubuntu-24.04
-    steps: &check
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      # By id: another artifact can take a name, never an id.
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          artifact-ids: ${{ needs.select.outputs.selected }}
-          path: ${{ runner.temp }}
-      # No caches, as in `select`.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          toolchain: "1.100.1"
-          cache: false
-          rustflags: ""
-
-      # Before the MSVC environment: with it, Git Bash's `link.exe`
-      # would shadow MSVC's.
-      - name: Install the pinned cabin and prepare-source
-        shell: bash
-        env:
-          CABIN_REV: ${{ needs.select.outputs.cabin-rev }}
-          # Shared, so the second reuses what the first compiled.
-          CARGO_TARGET_DIR: ${{ runner.temp }}/target
-        run: |
-          cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
-          cargo install --locked --debug --path tools/prepare-source --root "$RUNNER_TEMP/cabin"
-
-      - name: Set up MSVC environment
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1.13.0
-
-      # The checks install from Ubuntu's archive only.  The image's other
-      # APT source, packages.microsoft.com, at times answers 403, which
-      # fails every `apt-get update` of the job, the MPI action's too.
-      - name: Drop the image's Microsoft APT source
-        if: runner.os == 'Linux'
-        run: sudo rm /etc/apt/sources.list.d/microsoft-prod.list
-
-      # Servers for probe packages that talk to one: the image's MySQL,
-      # whose root password is root, and the distribution's Redis, which
-      # starts once installed.  For a probe's OpenCL kernel, PoCL's CPU
-      # device, and the distribution's ICD loader, which the probe links
-      # as libOpenCL.  Then, in rows, the development files of the
-      # libraries that ports use on Linux: X11 and Wayland, wayland-scanner
-      # included; OpenGL and direct output; sound; and input, text, and I/O.
-      - name: Start MySQL and install Redis, OpenCL, and the window, sound, and input libraries
-        if: runner.os == 'Linux'
-        run: |
-          sudo systemctl start mysql.service
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends redis-server pocl-opencl-icd ocl-icd-opencl-dev \
-            libdecor-0-dev libwayland-dev libxcursor-dev libxi-dev libxinerama-dev libxkbcommon-dev libxrandr-dev libxss-dev libxtst-dev \
-            libdrm-dev libegl-dev libgbm-dev libgl-dev libgles-dev \
-            libasound2-dev libjack-dev libpipewire-0.3-dev libpulse-dev libsndio-dev \
-            libdbus-1-dev libfribidi-dev libibus-1.0-dev libthai-dev libudev-dev libusb-1.0-0-dev liburing-dev
-
-      # A probe finds OpenSSL's DLLs through PATH: these, before any
-      # other program's copy.
-      - name: Put the image's OpenSSL first on PATH
-        if: runner.os == 'Windows'
-        shell: bash
-        run: printf '%s\n' 'C:\Program Files\OpenSSL\bin' >> "$GITHUB_PATH"
-
-      # The directory of the image's Python, which holds `include` and
-      # `libs`: an MSVC build finds Python no other way.
-      - name: Name the image's Python for build scripts
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          # inline: one expression; only the runner knows where its Python is
-          Add-Content $env:GITHUB_ENV ("CABIN_SDK_PYTHON_DIR=" + (Split-Path (Get-Command python).Source))
-
-      # Open MPI, and Microsoft MPI on Windows, with the `mpiexec` a
-      # probe starts its processes with.
-      - name: Install MPI
-        uses: mpi4py/setup-mpi@v1.4.5
-        with:
-          mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
-
-      # Against a registry that holds nothing: a port finds what it
-      # depends on among the ports verified with it.
-      - name: Verify them
-        shell: bash
-        env:
-          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
-          # Windows' default %TEMP% sits on C:, slower than RUNNER_TEMP's
-          # D:; Cabin's scratch trees and MSVC's temporaries follow TMP.
-          TMP: ${{ runner.temp }}
-          TEMP: ${{ runner.temp }}
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/selected" --registry-dir "$RUNNER_TEMP/registry" --keep-going --fetch-first
-
-      # Cabin builds a package without `[package.upstream]` as it is and
-      # leaves out its consumer tests.  Every port declares the table.
-      - name: Check that each was verified as a recipe
-        shell: bash
-        run: jq -e 'all(.packages[]; .upstream)' "$RUNNER_TEMP/record.json"
-
-      - name: Prepare the source packages among them
-        shell: bash
-        run: .github/scripts/prepare-sources.sh "$RUNNER_TEMP/cabin/bin/prepare-source" "$RUNNER_TEMP/selected" "$RUNNER_TEMP/cabin-cache" "$RUNNER_TEMP/sources" >"$RUNNER_TEMP/source-manifests"
-
-      # With a registry and a cache that hold nothing: a source package
-      # builds from its own files and those of others verified with it.
-      - name: Verify the source packages
-        shell: bash
-        env:
-          CABIN_CACHE_DIR: ${{ runner.temp }}/source-cache
-          TMP: ${{ runner.temp }}
-          TEMP: ${{ runner.temp }}
-        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/source-manifests" --registry-dir "$RUNNER_TEMP/source-registry" --consumer-tests ../tests --keep-going
-
-      - name: Check that they are the reviewed archives
-        shell: bash
-        run: .github/scripts/check-sources.sh "$RUNNER_TEMP/record.json" "$RUNNER_TEMP/selected"
-
-  # Only the scheduled run has it while GitHub's hosted macOS runners are
-  # short of capacity: https://github.com/orgs/community/discussions/211885
-  # To resume in pull requests and merge groups, drop the event from the
-  # `if:` and add the job to the `needs` of `required`.
-  check-macos:
-    needs: select
-    if: github.event_name == 'schedule' && needs.select.outputs.work == 'true'
-    runs-on: macos-26
-    env:
-      # Which of the image's OpenSSL installations a build script links.
-      # On Linux pkg-config finds the distribution's.
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-    steps: *check
-
-  # Cabin opens a directory under Program Files to a build script only
-  # because the runner is an administrator.
-  check-windows:
-    needs: select
-    if: needs.select.outputs.work == 'true'
-    runs-on: windows-2025-vs2026
-    env:
-      CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
-      # Where the `Install MPI` step puts the Microsoft MPI SDK.
-      CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
-    steps: *check
-
-  # The required check: green only when every job it needs succeeded, or
-  # `select` succeeded and left the platforms nothing to verify.  Its
-  # steps carry no `if:`; a skipped step would read as green.  `jq -e`
-  # exits 0 only on `true`: any other result of any job fails it.
-  required:
-    needs: [lint, select, check-linux, check-windows]
-    if: always()
-    runs-on: ubuntu-slim
-    permissions: {}
-    steps:
-      - name: Fail unless every job succeeded or had nothing to verify
-        env:
-          NEEDS: ${{ toJSON(needs) }}
-        run: jq -en --argjson needs "$NEEDS" '$needs.lint.result == "success" and $needs.select.result == "success" and all($needs[]; .result == "success" or (.result == "skipped" and $needs.select.outputs.work == "false"))'
+          REQUIRE_CLANG_HEADER_UNITS: "true"
