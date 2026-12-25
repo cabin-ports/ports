@@ -1,9 +1,12 @@
 // Checks what Boost.Compute does on the host, which needs no OpenCL library
 // or device: the OpenCL C type names it writes, the definition it writes for
-// an adapted struct, the source of user functions, the host vector types, and
-// its error strings.  The kernel probe package runs that code on a device.
+// an adapted struct, the source of user functions, the host vector types, image
+// formats, and its error strings.  The image headers need the OpenCL headers to
+// give cl_image_desc its OpenCL 2.0 member mem_object.  The kernel probe
+// package runs code on a device.
 #include <boost/compute/exception/opencl_error.hpp>
 #include <boost/compute/function.hpp>
+#include <boost/compute/image.hpp>
 #include <boost/compute/type_traits/type_definition.hpp>
 #include <boost/compute/type_traits/type_name.hpp>
 #include <boost/compute/types/fundamental.hpp>
@@ -73,6 +76,15 @@ int main() {
   std::ostringstream printed;
   printed << v;
   check_equal(printed.str(), "int4(1, 2, 3, 4)", "int4_ <<");
+
+  check_equal(compute::type_name<compute::image1d>(), "image1d_t", "type_name<image1d>");
+  check_equal(compute::type_name<compute::image2d>(), "image2d_t", "type_name<image2d>");
+  check_equal(compute::type_name<compute::image3d>(), "image3d_t", "type_name<image3d>");
+  const compute::image_format rgba8(CL_RGBA, CL_UNSIGNED_INT8);
+  check(rgba8.get_format_ptr()->image_channel_order == CL_RGBA &&
+            rgba8.get_format_ptr()->image_channel_data_type == CL_UNSIGNED_INT8,
+        "image_format::get_format_ptr");
+  check(rgba8 != compute::image_format(CL_RGBA, CL_FLOAT), "image_format !=");
 
   check_equal(compute::opencl_error::to_string(CL_SUCCESS), "Success", "to_string(CL_SUCCESS)");
   check_equal(compute::opencl_error::to_string(CL_INVALID_VALUE), "Invalid Value",
