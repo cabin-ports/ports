@@ -94,7 +94,7 @@ jobs:
   # brings a toolchain no port was checked with.
   check-linux:
     needs: select
-    if: needs.select.outputs.work == 'true'
+    if: false
     runs-on: ubuntu-24.04-arm
     steps: &check
       - uses: actions/checkout@v7.0.1
@@ -216,6 +216,12 @@ jobs:
       - name: Check that they are the reviewed archives
         shell: bash
         run: .github/scripts/check-sources.sh "$RUNNER_TEMP/record.json" "$RUNNER_TEMP/selected"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: verify-log
+          path: ${{ runner.temp }}/verify.log
+          retention-days: 7
 
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.

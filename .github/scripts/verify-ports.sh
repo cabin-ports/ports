@@ -55,8 +55,10 @@ classify() {
 log="$(mktemp)"
 echo "verifying $(wc -l <"$list" | tr -d ' ') port versions"
 if ! PATH="${PATH#"$git_bash"}" "$cabin" publish --dry-run "$@" \
-  --record "$RUNNER_TEMP/record.json" --test-timeout 600 --manifest-path-file "$list" 2>&1 |
-  tee "$log"; then
+  --record "$RUNNER_TEMP/record.json" --test-timeout 600 --manifest-path-file "$list" \
+  >"$RUNNER_TEMP/verify.log" 2>&1; then
+  cp "$RUNNER_TEMP/verify.log" "$log"
+  sed -n '/packages were not verified:$/,$p' "$log"
   rows="$(mktemp)"
   classify "$log" | sort -u >"$rows"
   if [[ -s $rows ]]; then
