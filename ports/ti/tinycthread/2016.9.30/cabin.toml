@@ -3,6 +3,12 @@ url = "https://github.com/tinycthread/tinycthread/archive/6957fc8383d6c7db25b60b
 checksum = "sha256:7068d21ddffaab68eea6d41a39ea8b6597984ef2436eee3d4bcf664ec67528f9"
 format = "tar.gz"
 strip-prefix = "tinycthread-6957fc8383d6c7db25b60b8c849b29caab1caaee"
+# tinycthread.h defines _GNU_SOURCE, with which glibc 2.43's <stdlib.h>
+# declares C23's once_flag and call_once, and then macros of the same names:
+# in C, <stdlib.h> does not compile after it (measured), as in tinycthread.c.
+# Patch 0001 includes <stdlib.h> before the macros and undefines its
+# ONCE_FLAG_INIT, which tinycthread.h defines again.
+patches = ["patches/0001-include-stdlib-before-the-once-macros.patch"]
 
 [package]
 name = "cabin-ports/tinycthread"
@@ -17,7 +23,7 @@ keywords = ["threads", "c"]
 # source/tinycthread.c:635 credits a Stack Overflow answer for a one-line
 # CloseHandle call; its copyright significance is uncertain.
 license = "Zlib"
-include = ["README.txt", "source"]
+include = ["README.txt", "source", "patches"]
 # cl accepts no C89 flag; C11 is the oldest standard Cabin can request.
 c-standard = "c11"
 
