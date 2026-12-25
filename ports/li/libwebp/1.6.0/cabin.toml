@@ -75,8 +75,8 @@ defines = ["WEBP_HAVE_AVX2", "WEBP_HAVE_SSE2", "WEBP_HAVE_SSE41"]
 
 # libm for sharpyuv's gamma tables and the encoder; pthread for
 # WEBP_USE_THREAD.
-[target.'cfg(os = "linux")'.profile]
-link-libs = ["m", "pthread"]
+[target.'cfg(any(os = "linux", os = "android"))'.profile]
+link-libs = ["m"]
 
 [target.sharpyuv]
 type = "library"

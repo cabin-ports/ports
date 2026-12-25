@@ -12,10 +12,10 @@ defaults:
     shell: bash
 
 jobs:
-  s390x:
+  android:
     runs-on: ubuntu-24.04
     env:
-      REGEX: 'name = "cabin-ports/boost-|^"cabin-ports/boost-asio'
+      REGEX: 'android|ANDROID'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -29,13 +29,14 @@ jobs:
         run: git clone -q https://github.com/cabinpkg/cabin "$RUNNER_TEMP/cabin-src" && cd "$RUNNER_TEMP/cabin-src" && git checkout -q "$(cat "$GITHUB_WORKSPACE/.github/cabin-rev")" && git apply "$GITHUB_WORKSPACE/.github/verify-for-target.patch" && cargo build --locked -p cabinpkg --bin cabin
       - name: List the ports
         run: .github/scripts/port-table.sh "$RUNNER_TEMP/cabin-src/target/debug/cabin" >"$RUNNER_TEMP/ports.jsonl"
-      - name: Select the Boost ports
-        run: .github/scripts/probe-select.sh "$RUNNER_TEMP/ports.jsonl" "$REGEX" >"$RUNNER_TEMP/selected"
-      - run: sudo apt-get update && sudo apt-get install --yes g++-s390x-linux-gnu qemu-user
-      - name: Verify them
-        env:
-          CC: s390x-linux-gnu-gcc
-          CXX: s390x-linux-gnu-g++
-          AR: s390x-linux-gnu-ar
-          LDFLAGS: -static
-        run: .github/scripts/probe-verify.sh s390x-unknown-linux-gnu '["qemu-s390x"]'
+      - name: Select those to repeat
+        run: .github/scripts/probe-list.sh "$RUNNER_TEMP/ports.jsonl" "$REGEX" >"$RUNNER_TEMP/selected"
+      - name: Name the NDK's compilers
+        run: printf '%s\n' "CC=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" "CXX=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" "AR=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar" "LDFLAGS=-static-libstdc++" >>"$GITHUB_ENV"
+      - run: sudo chmod 666 /dev/kvm
+      - uses: ReactiveCircus/android-emulator-runner@v2.38.0
+        with:
+          api-level: 24
+          arch: x86_64
+          disk-size: 4G
+          script: .github/scripts/probe-verify.sh x86_64-linux-android24 "[\"$GITHUB_WORKSPACE/.github/scripts/probe-adb.sh\"]"

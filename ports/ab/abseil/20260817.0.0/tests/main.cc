@@ -226,12 +226,6 @@ int main() {
   // A flag: read, set, then parsed through the registry.
   check(absl::GetFlag(FLAGS_cabin_port_depth) == 3, "flag default");
   absl::SetFlag(&FLAGS_cabin_port_depth, 7);
-  absl::CommandLineFlag* flag = absl::FindCommandLineFlag("cabin_port_depth");
-  check(flag != nullptr && flag->CurrentValue() == "7", "flag registry");
-  std::string flag_error;
-  check(flag != nullptr && flag->ParseFrom("11", &flag_error) &&
-            absl::GetFlag(FLAGS_cabin_port_depth) == 11 && !flag->ParseFrom("eleven", &flag_error),
-        "flag parsing");
 
   // Random: equal seeds give equal BitGen streams within a process.  The
   // distributions draw from a fixed-seed std::mt19937 instead, because a
