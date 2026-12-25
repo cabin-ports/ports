@@ -2,8 +2,8 @@
 url = "https://gitlab.com/twdev_projects/boxes/-/archive/v0.1.1/boxes-v0.1.1.tar.gz"
 checksum = "sha256:a9943a47abd820b7847e1f7abd15fc733c028379542815f8038192a0e4902cd0"
 format = "tar.gz"
-# Notice of LICENSE.md, whose files 0001 carries lines of (include/boxes/cache.hpp,
-# src/hashes.cpp; clause 1, retain the copyright notice, conditions and disclaimer):
+# Notice of LICENSE.md, whose files 0001 carries lines of (include/boxes/bloom_filter.hpp,
+# include/boxes/cache.hpp, src/hashes.cpp; clause 1, retain the copyright notice, conditions and disclaimer):
 # Copyright 2024 Tomasz Wisniewski <twdev.blogger@gmail.com>
 #
 # Redistribution and use in source and binary forms, with or without
@@ -32,8 +32,9 @@ format = "tar.gz"
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 # Patch 0001 adds <stdexcept> to cache.hpp and hashes.cpp, which use std::out_of_range
 # and std::runtime_error without it (measured: check-windows, cl: C2039
-# 'runtime_error': is not a member of 'std').
-patches = ["patches/0001-include-stdexcept.patch"]
+# 'runtime_error': is not a member of 'std'), and <cstdlib> to bloom_filter.hpp
+# (measured: Clang 23, libc++: "no member named 'div' in namespace 'std'").
+patches = ["patches/0001-include-missing-standard-headers.patch"]
 strip-prefix = "boxes-v0.1.1"
 
 [package]
