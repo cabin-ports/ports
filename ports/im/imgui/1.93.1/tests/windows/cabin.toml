@@ -1,0 +1,29 @@
+[package]
+name = "windows"
+version = "0.0.0"
+
+[target.'cfg(os = "windows")'.dependencies]
+"cabin-ports/imgui" = { version = "=1.93.1", features = [
+  "dx10",
+  "dx11",
+  "dx12",
+  "dx9",
+  "opengl2",
+  "win32",
+] }
+
+[target.windows]
+type = "test"
+sources = ["src/main.cc"]
+deps = [
+  "cabin-ports/imgui:imgui_impl_dx10",
+  "cabin-ports/imgui:imgui_impl_dx11",
+  "cabin-ports/imgui:imgui_impl_dx12",
+  "cabin-ports/imgui:imgui_impl_dx9",
+  "cabin-ports/imgui:imgui_impl_opengl2",
+  "cabin-ports/imgui:imgui_impl_win32",
+]
+cxx-standard = "c++17"
+
+[profile]
+link-libs = ["d3d10_1"]
