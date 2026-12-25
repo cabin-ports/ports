@@ -28,13 +28,10 @@ include = ["LICENSE", "README.md", "include"]
 # NUMCPP_NO_USE_BOOST is not defined.  Not ported: the Boost.Python and
 # pybind11 interfaces and NUMCPP_USE_MULTITHREAD, all off by default.
 # C++17 is upstream's stated standard (README.md:22-25, CMakeLists.txt:161).
-# NOMINMAX is upstream's interface definition on MSVC only (CMakeLists.txt:69);
-# Cabin has no conditional interface definitions, so it is defined everywhere.
 [target.numcpp]
 type = "header-only"
 include-dirs = ["include"]
 interface-cxx-standard = "c++17"
-interface-defines = ["NOMINMAX"]
 deps = [
   { name = "cabin-ports/boost-algorithm", public = true },
   { name = "cabin-ports/boost-core", public = true },
@@ -47,3 +44,9 @@ deps = [
   { name = "cabin-ports/boost-random", public = true },
   { name = "cabin-ports/boost-smart-ptr", public = true },
 ]
+
+# The headers call std::min and std::max, which windows.h's macros break.
+# Upstream defines this for MSVC in its own tests and examples alone
+# (CMakeLists.txt:66-69).
+[target.'cfg(env = "msvc")'.interface-defines]
+numcpp = ["NOMINMAX"]
