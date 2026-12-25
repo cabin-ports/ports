@@ -1,0 +1,19 @@
+--- a/src/SFML/Window/macOS/AutoreleasePoolWrapper.mm
++++ b/src/SFML/Window/macOS/AutoreleasePoolWrapper.mm
+@@ -48,3 +48,6 @@
+ }
+ 
+ } // namespace sf
++
++// Changed for cabin-ports on 2026-12-24: compiles this category here, since a static link drops an object of categories.
++#include <SFML/Window/macOS/NSImage+raw.mm>
+--- a/src/SFML/Window/macOS/SFOpenGLView.mm
++++ b/src/SFML/Window/macOS/SFOpenGLView.mm
+@@ -367,3 +367,7 @@
+ 
+ 
+ @end
++
++// Changed for cabin-ports on 2026-12-24: compiles these categories here, since a static link drops an object of categories.
++#include <SFML/Window/macOS/SFOpenGLView+keyboard.mm>
++#include <SFML/Window/macOS/SFOpenGLView+mouse.mm>

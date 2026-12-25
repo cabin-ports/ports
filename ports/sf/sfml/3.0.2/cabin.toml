@@ -1,0 +1,331 @@
+[package.upstream]
+url = "https://github.com/SFML/SFML/archive/refs/tags/3.0.2.tar.gz"
+checksum = "sha256:0034e05f95509e5d3fb81b1625713e06da7b068f210288ce3fd67106f8f46995"
+format = "tar.gz"
+strip-prefix = "SFML-3.0.2"
+patches = [
+  # A link leaves out an archive member that holds only Objective-C
+  # categories, and upstream's -ObjC cannot be passed on.
+  "patches/0001-keep-the-objective-c-categories-in-static-links.patch",
+]
+
+# Cabin counts Objective-C as C, and a target with C sources cannot depend on
+# the C++-only sfml-system.  These files compile the same as Objective-C++.
+[[package.upstream.copy]]
+from = "src/SFML/Window/macOS/SFApplication.m"
+to = "src/SFML/Window/macOS/SFApplication.mm"
+
+[[package.upstream.copy]]
+from = "src/SFML/Window/macOS/SFApplicationDelegate.m"
+to = "src/SFML/Window/macOS/SFApplicationDelegate.mm"
+
+[[package.upstream.copy]]
+from = "src/SFML/Window/macOS/SFSilentResponder.m"
+to = "src/SFML/Window/macOS/SFSilentResponder.mm"
+
+[[package.upstream.copy]]
+from = "src/SFML/Window/macOS/SFWindow.m"
+to = "src/SFML/Window/macOS/SFWindow.mm"
+
+[package]
+name = "cabin-ports/sfml"
+version = "3.0.2"
+description = "Create windows, draw 2D graphics, play audio, and use the network."
+homepage = "https://www.sfml-dev.org/"
+repository = "https://github.com/SFML/SFML"
+documentation = "https://www.sfml-dev.org/documentation/3.0.2/"
+keywords = ["window", "graphics", "audio", "network", "game"]
+# The headers under extlibs/headers state their own terms: stb_image, a choice
+# of MIT and the Unlicense; miniaudio, of the Unlicense and MIT-0; minimp3,
+# CC0-1.0; vulkan and part of glad/egl.h, Apache-2.0; and the notice of
+# khrplatform.h in glad's headers.
+license = "Zlib AND (MIT OR Unlicense) AND (Unlicense OR MIT-0) AND CC0-1.0 AND Apache-2.0 AND LicenseRef-khrplatform"
+include = [
+  "extlibs/headers/glad",
+  "extlibs/headers/miniaudio",
+  "extlibs/headers/minimp3",
+  "extlibs/headers/stb_image",
+  "extlibs/headers/vulkan",
+  "include",
+  "license.md",
+  "patches",
+  "readme.md",
+  "src",
+]
+
+[dependencies]
+"cabin-ports/freetype" = "^2.15"
+"cabin-ports/libflac" = "^1.5"
+"cabin-ports/libvorbis" = "^1.3.7"
+
+# The static libraries of upstream's default build, with the catalog's
+# FreeType, FLAC, and Vorbis in place of the versions upstream downloads.  Not
+# ported: Android, iOS, the BSDs, OpenGL ES, and the DRM backend.
+#
+# A Linux build needs the development files of OpenGL, Xlib, Xrandr, Xcursor,
+# Xi, and udev.  Every library of this package brings the system libraries of
+# all of them, sfml-system and sfml-network included.
+[target.sfml-system]
+type = "library"
+sources = [
+  "src/SFML/System/Clock.cpp",
+  "src/SFML/System/Err.cpp",
+  "src/SFML/System/FileInputStream.cpp",
+  "src/SFML/System/MemoryInputStream.cpp",
+  "src/SFML/System/Sleep.cpp",
+  "src/SFML/System/String.cpp",
+  "src/SFML/System/Utils.cpp",
+  "src/SFML/System/Vector2.cpp",
+  "src/SFML/System/Vector3.cpp",
+]
+include-dirs = ["include"]
+interface-defines = ["SFML_STATIC"]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "sfml-system"
+
+[target.sfml-window]
+type = "library"
+sources = [
+  "src/SFML/Window/Clipboard.cpp",
+  "src/SFML/Window/Context.cpp",
+  "src/SFML/Window/Cursor.cpp",
+  "src/SFML/Window/GlContext.cpp",
+  "src/SFML/Window/GlResource.cpp",
+  "src/SFML/Window/Joystick.cpp",
+  "src/SFML/Window/JoystickManager.cpp",
+  "src/SFML/Window/Keyboard.cpp",
+  "src/SFML/Window/Mouse.cpp",
+  "src/SFML/Window/Sensor.cpp",
+  "src/SFML/Window/SensorManager.cpp",
+  "src/SFML/Window/Touch.cpp",
+  "src/SFML/Window/VideoMode.cpp",
+  "src/SFML/Window/Vulkan.cpp",
+  "src/SFML/Window/Window.cpp",
+  "src/SFML/Window/WindowBase.cpp",
+  "src/SFML/Window/WindowImpl.cpp",
+]
+include-dirs = ["include"]
+interface-defines = ["SFML_STATIC"]
+deps = [{ name = "sfml-system", public = true }]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "sfml-window"
+
+[target.sfml-graphics]
+type = "library"
+sources = [
+  "src/SFML/Graphics/BlendMode.cpp",
+  "src/SFML/Graphics/CircleShape.cpp",
+  "src/SFML/Graphics/ConvexShape.cpp",
+  "src/SFML/Graphics/Font.cpp",
+  "src/SFML/Graphics/GLCheck.cpp",
+  "src/SFML/Graphics/GLExtensions.cpp",
+  "src/SFML/Graphics/Glsl.cpp",
+  "src/SFML/Graphics/Image.cpp",
+  "src/SFML/Graphics/RectangleShape.cpp",
+  "src/SFML/Graphics/RenderStates.cpp",
+  "src/SFML/Graphics/RenderTarget.cpp",
+  "src/SFML/Graphics/RenderTexture.cpp",
+  "src/SFML/Graphics/RenderTextureImplDefault.cpp",
+  "src/SFML/Graphics/RenderTextureImplFBO.cpp",
+  "src/SFML/Graphics/RenderWindow.cpp",
+  "src/SFML/Graphics/Shader.cpp",
+  "src/SFML/Graphics/Shape.cpp",
+  "src/SFML/Graphics/Sprite.cpp",
+  "src/SFML/Graphics/StencilMode.cpp",
+  "src/SFML/Graphics/Text.cpp",
+  "src/SFML/Graphics/Texture.cpp",
+  "src/SFML/Graphics/TextureSaver.cpp",
+  "src/SFML/Graphics/Transform.cpp",
+  "src/SFML/Graphics/Transformable.cpp",
+  "src/SFML/Graphics/VertexArray.cpp",
+  "src/SFML/Graphics/VertexBuffer.cpp",
+  "src/SFML/Graphics/View.cpp",
+]
+include-dirs = ["include"]
+defines = ["STBI_FAILURE_USERMSG"]
+interface-defines = ["SFML_STATIC"]
+deps = [{ name = "sfml-window", public = true }, "cabin-ports/freetype"]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "sfml-graphics"
+# src/SFML/Graphics/CMakeLists.txt:161 sets this for Image.cpp under GCC:
+# saving a PNG may crash otherwise.
+strict-aliasing = false
+
+[target.sfml-audio]
+type = "library"
+sources = [
+  "src/SFML/Audio/AudioDevice.cpp",
+  "src/SFML/Audio/AudioResource.cpp",
+  "src/SFML/Audio/InputSoundFile.cpp",
+  "src/SFML/Audio/Listener.cpp",
+  "src/SFML/Audio/Miniaudio.cpp",
+  "src/SFML/Audio/MiniaudioUtils.cpp",
+  "src/SFML/Audio/Music.cpp",
+  "src/SFML/Audio/OutputSoundFile.cpp",
+  "src/SFML/Audio/PlaybackDevice.cpp",
+  "src/SFML/Audio/Sound.cpp",
+  "src/SFML/Audio/SoundBuffer.cpp",
+  "src/SFML/Audio/SoundBufferRecorder.cpp",
+  "src/SFML/Audio/SoundFileFactory.cpp",
+  "src/SFML/Audio/SoundFileReaderFlac.cpp",
+  "src/SFML/Audio/SoundFileReaderMp3.cpp",
+  "src/SFML/Audio/SoundFileReaderOgg.cpp",
+  "src/SFML/Audio/SoundFileReaderWav.cpp",
+  "src/SFML/Audio/SoundFileWriterFlac.cpp",
+  "src/SFML/Audio/SoundFileWriterOgg.cpp",
+  "src/SFML/Audio/SoundFileWriterWav.cpp",
+  "src/SFML/Audio/SoundRecorder.cpp",
+  "src/SFML/Audio/SoundSource.cpp",
+  "src/SFML/Audio/SoundStream.cpp",
+]
+include-dirs = ["include"]
+defines = [
+  "OV_EXCLUDE_STATIC_CALLBACKS",
+  "MA_NO_MP3",
+  "MA_NO_FLAC",
+  "MA_NO_ENCODING",
+  "MA_NO_RESOURCE_MANAGER",
+  "MA_NO_GENERATION",
+  "MA_USE_STDINT",
+]
+interface-defines = ["SFML_STATIC"]
+deps = [
+  { name = "sfml-system", public = true },
+  "cabin-ports/libflac:flac",
+  "cabin-ports/libvorbis:vorbisenc",
+  "cabin-ports/libvorbis:vorbisfile",
+]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "sfml-audio"
+
+[target.sfml-network]
+type = "library"
+sources = [
+  "src/SFML/Network/Ftp.cpp",
+  "src/SFML/Network/Http.cpp",
+  "src/SFML/Network/IpAddress.cpp",
+  "src/SFML/Network/Packet.cpp",
+  "src/SFML/Network/Socket.cpp",
+  "src/SFML/Network/SocketSelector.cpp",
+  "src/SFML/Network/TcpListener.cpp",
+  "src/SFML/Network/TcpSocket.cpp",
+  "src/SFML/Network/UdpSocket.cpp",
+]
+include-dirs = ["include"]
+interface-defines = ["SFML_STATIC"]
+deps = [{ name = "sfml-system", public = true }]
+cxx-standard = "c++17"
+interface-c-standard = "none"
+interface-cxx-standard = "c++17"
+links = "sfml-network"
+
+[target.'cfg(family = "unix")'.sources]
+sfml-system = [
+  "src/SFML/System/Unix/SleepImpl.cpp",
+]
+sfml-network = [
+  "src/SFML/Network/Unix/SocketImpl.cpp",
+]
+
+[target.'cfg(os = "linux")'.sources]
+sfml-window = [
+  "src/SFML/Window/Unix/ClipboardImpl.cpp",
+  "src/SFML/Window/Unix/CursorImpl.cpp",
+  "src/SFML/Window/Unix/Display.cpp",
+  "src/SFML/Window/Unix/GlxContext.cpp",
+  "src/SFML/Window/Unix/InputImpl.cpp",
+  "src/SFML/Window/Unix/JoystickImpl.cpp",
+  "src/SFML/Window/Unix/KeyboardImpl.cpp",
+  "src/SFML/Window/Unix/KeySymToKeyMapping.cpp",
+  "src/SFML/Window/Unix/KeySymToUnicodeMapping.cpp",
+  "src/SFML/Window/Unix/SensorImpl.cpp",
+  "src/SFML/Window/Unix/VideoModeImpl.cpp",
+  "src/SFML/Window/Unix/VulkanImplX11.cpp",
+  "src/SFML/Window/Unix/WindowImplX11.cpp",
+]
+
+[target.'cfg(os = "macos")'.sources]
+sfml-window = [
+  "src/SFML/Window/macOS/AutoreleasePoolWrapper.mm",
+  "src/SFML/Window/macOS/cg_sf_conversion.mm",
+  "src/SFML/Window/macOS/ClipboardImpl.mm",
+  "src/SFML/Window/macOS/CursorImpl.mm",
+  "src/SFML/Window/macOS/HIDInputManager.mm",
+  "src/SFML/Window/macOS/HIDJoystickManager.cpp",
+  "src/SFML/Window/macOS/InputImpl.mm",
+  "src/SFML/Window/macOS/JoystickImpl.cpp",
+  "src/SFML/Window/macOS/SensorImpl.cpp",
+  "src/SFML/Window/macOS/SFApplication.mm",
+  "src/SFML/Window/macOS/SFApplicationDelegate.mm",
+  "src/SFML/Window/macOS/SFContext.mm",
+  "src/SFML/Window/macOS/SFKeyboardModifiersHelper.mm",
+  "src/SFML/Window/macOS/SFOpenGLView.mm",
+  "src/SFML/Window/macOS/SFSilentResponder.mm",
+  "src/SFML/Window/macOS/SFViewController.mm",
+  "src/SFML/Window/macOS/SFWindow.mm",
+  "src/SFML/Window/macOS/SFWindowController.mm",
+  "src/SFML/Window/macOS/VideoModeImpl.cpp",
+  "src/SFML/Window/macOS/WindowImplCocoa.mm",
+]
+
+[target.'cfg(os = "windows")'.sources]
+# The last file is upstream's sfml-main, a WinMain that calls main.  It has no
+# target here because it has no source on Linux and macOS.
+sfml-system = [
+  "src/SFML/System/Win32/SleepImpl.cpp",
+  "src/SFML/Main/MainWin32.cpp",
+]
+sfml-window = [
+  "src/SFML/Window/Win32/ClipboardImpl.cpp",
+  "src/SFML/Window/Win32/CursorImpl.cpp",
+  "src/SFML/Window/Win32/InputImpl.cpp",
+  "src/SFML/Window/Win32/JoystickImpl.cpp",
+  "src/SFML/Window/Win32/SensorImpl.cpp",
+  "src/SFML/Window/Win32/VideoModeImpl.cpp",
+  "src/SFML/Window/Win32/VulkanImplWin32.cpp",
+  "src/SFML/Window/Win32/WglContext.cpp",
+  "src/SFML/Window/Win32/WindowImplWin32.cpp",
+]
+sfml-network = [
+  "src/SFML/Network/Win32/SocketImpl.cpp",
+]
+
+# Upstream's private include directories.
+[profile]
+include-dirs = [
+  "extlibs/headers/glad/include",
+  "extlibs/headers/miniaudio",
+  "extlibs/headers/minimp3",
+  "extlibs/headers/stb_image",
+  "extlibs/headers/vulkan",
+  "src",
+]
+defines = ["SFML_STATIC"]
+
+[target.'cfg(endian = "little")'.profile]
+defines = ["SFML_IS_BIG_ENDIAN=0"]
+
+[target.'cfg(endian = "big")'.profile]
+defines = ["SFML_IS_BIG_ENDIAN=1"]
+
+[target.'cfg(os = "linux")'.profile]
+link-libs = ["GL", "X11", "Xrandr", "Xcursor", "Xi", "udev", "dl", "pthread", "rt"]
+
+[target.'cfg(os = "macos")'.profile]
+frameworks = ["AppKit", "Carbon", "Foundation", "IOKit", "OpenGL"]
+
+# Upstream names gdi32, opengl32, winmm, and ws2_32; advapi32, shell32, and
+# user32 come from CMake's default libraries.
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["advapi32", "gdi32", "opengl32", "shell32", "user32", "winmm", "ws2_32"]
+
+[target.'cfg(env = "msvc")'.profile]
+defines = ["_CRT_SECURE_NO_WARNINGS", "_WINSOCK_DEPRECATED_NO_WARNINGS"]
