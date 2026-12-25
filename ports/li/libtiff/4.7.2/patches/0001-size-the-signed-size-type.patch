@@ -1,0 +1,10 @@
+--- a/libtiff/tiffconf.h
++++ b/libtiff/tiffconf.h
+@@ -47 +47,6 @@
+-#define TIFF_SSIZE_T int64_t
++/* Changed for cabin-ports on 2026-12-24: tests the platform here. */
++#if defined(_WIN64) || defined(__LP64__)
++#define TIFF_SSIZE_T int64_t
++#else
++#define TIFF_SSIZE_T int32_t
++#endif
