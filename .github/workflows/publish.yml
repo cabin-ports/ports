@@ -160,10 +160,10 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The only job that builds ports and runs their consumer tests, so it
-  # holds no OIDC token and may push nothing: `cabin publish --dry-run`
-  # verifies what the run would upload, against the registry it would
-  # upload to, and records it for `publish`.
+  # Builds the ports and runs their consumer tests, as only this job and
+  # `prepare-macos` do, so it holds no OIDC token and may push nothing:
+  # `cabin publish --dry-run` verifies what the run would upload, against
+  # the registry it would upload to, and records it for `publish`.
   prepare:
     needs: [build, sources]
     if: needs.build.outputs.work == 'true'
@@ -212,6 +212,49 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # `prepare` on macOS, where CI checks the ports only once a day.  It
+  # leaves nothing for `publish`, which only waits for it.
+  prepare-macos:
+    needs: [build, sources]
+    if: needs.build.outputs.work == 'true'
+    runs-on: macos-26
+    env:
+      # As for `check-macos` (`ci.yml`).
+      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.tools }}
+          path: ${{ runner.temp }}/tools
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.sources.outputs.sources }}
+          path: ${{ runner.temp }}/sources
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          toolchain: "1.100.1"
+          cache: false
+          rustflags: ""
+      # `build` built its own for Linux.
+      - name: Install the pinned cabin
+        env:
+          CABIN_REV: ${{ needs.build.outputs.cabin-rev }}
+        run: cargo install --locked --debug --git https://github.com/cabinpkg/cabin --rev "$CABIN_REV" cabinpkg --root "$RUNNER_TEMP/cabin"
+      - name: Install MPI
+        uses: mpi4py/setup-mpi@v1.4.5
+        with:
+          mpi: openmpi
+
+      - name: List their source packages
+        run: .github/scripts/source-manifests.sh "$RUNNER_TEMP/tools/selected" "$RUNNER_TEMP/sources" >"$RUNNER_TEMP/manifests"
+      - name: Verify them
+        env:
+          CABIN_CACHE_DIR: ${{ runner.temp }}/cabin-cache
+        run: .github/scripts/verify-ports.sh "$RUNNER_TEMP/cabin/bin/cabin" "$RUNNER_TEMP/manifests" -Z remote-registry --index-url "$REGISTRY" --consumer-tests ../tests
+
   # The pinned client can send metadata only a Worker built from a
   # Cabin commit containing it accepts, and cabinpkg/cabin deploys the
   # registry independently: wait for such a deploy with Cabin's own
@@ -244,7 +287,7 @@ jobs:
   # `prepare` verified it in this run, and `check-sources.sh` lets the
   # run upload only the archives this commit names as reviewed.
   publish:
-    needs: [build, sources, prepare, await-deploy]
+    needs: [build, sources, prepare, prepare-macos, await-deploy]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

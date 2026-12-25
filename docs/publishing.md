@@ -29,9 +29,9 @@ file names, which the maintainers reviewed
 - **Credential boundary.**  The `build` job installs the pinned `cabin` without any credential.
   The `sources` job, which holds none either, builds `prepare-source`, downloads the pinned
   upstream archives, and makes the source packages from them; it runs nothing of theirs.
-  Only the `prepare` job builds ports and runs their consumer tests, with no OIDC token and no
-  permission to push: `cabin publish --dry-run --record` verifies what the run would upload,
-  against the registry it would upload to, and writes a
+  Only the `prepare` and `prepare-macos` jobs build ports and run their consumer tests, with no
+  OIDC token and no permission to push: on Linux and on macOS, `cabin publish --dry-run` verifies
+  what the run would upload, against the registry it would upload to, and `prepare` keeps its
   [verification record](https://cabinpkg.com/docs/package-format/#verification-records).  A build
   is where a port's build script runs, and a test is upstream's code, so no other job does
   either.  Only the `publish` job may request the run's OIDC token for a publish.  It runs just
@@ -40,16 +40,16 @@ file names, which the maintainers reviewed
   only when the record is its own run's, names the same commit, and lists the version with exactly
   the archive, metadata, and consumer tests it has just staged, read against the same registry.
   `check-sources.sh` first requires the record to name exactly the versions the run selected, each
-  with the archive the commit's `package.sha256` names, so neither `sources` nor `prepare` can
-  change a byte of an upload.  Otherwise it uploads nothing and fails.  Nothing `prepare` writes
-  is trusted.  Its record can stop an upload and cannot change a byte of one; it shows that the
-  verification passed only as far as `prepare` itself is trusted, whose tests could have written
-  it, and `sources`, which hands it the tests.  `publish` restores no cache.  It extracts the
-  record by its fixed name into a directory of its own, and takes `cabin`, the list of versions,
-  and the source packages by the ids of the artifacts `build` and `sources` uploaded.  Another
-  artifact can take a name, never an id.  The record keeps its name because its id would be
-  `prepare`'s to give.  (The `exchange-check` probe
-  below also requests the token, but runs only `curl`.)  No job may push.
+  with the archive the commit's `package.sha256` names, so none of `sources`, `prepare`, and
+  `prepare-macos` can change a byte of an upload.  Otherwise it uploads nothing and fails.  Nothing
+  the two verifying jobs write is trusted.  The record can stop an upload and cannot change a byte
+  of one; it shows that the verification passed only as far as those two jobs are trusted, whose
+  tests could have written it, and `sources`, which hands them the tests.  `publish` restores no
+  cache.  It extracts the record by its fixed name into a directory of its own, and takes `cabin`,
+  the list of versions, and the source packages by the ids of the artifacts `build` and `sources`
+  uploaded.  Another artifact can take a name, never an id.  The record keeps its name because its
+  id would be `prepare`'s to give.  (The `exchange-check` probe below also requests the token, but
+  runs only `curl`.)  No job may push.
   What `cabin` prints about a port can hold a line the runner reads as a workflow command.  Such
   a line can annotate or mask the log, or fail the run; it reaches no token and changes no
   upload, because no step that runs `cabin` has an `id`, so nothing reads an output of one, and
@@ -112,8 +112,11 @@ arrived is taken again, so a rerun uploads exactly what is missing.  Rerunning o
 job reuses the run's tools, source packages, and record, which are kept one day; after that,
 dispatch `new`.
 
-A port that does not build, or whose consumer tests fail, fails the `prepare` job, and the run
-uploads nothing.  Once the port is fixed or removed from the catalog, dispatch `new` for the
+When GitHub has no macOS runner free, `prepare-macos` ends as cancelled after about 15 minutes and
+nothing is uploaded.  Rerun the failed jobs, within the same day.
+
+A port that does not build, or whose consumer tests fail, on Linux or on macOS, fails that job, and
+the run uploads nothing.  Once the port is fixed or removed from the catalog, dispatch `new` for the
 run's other versions.
 
 ### Freshness
