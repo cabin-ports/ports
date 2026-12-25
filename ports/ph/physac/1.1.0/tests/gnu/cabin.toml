@@ -1,0 +1,14 @@
+# The implementation in a C source that also uses what glibc declares only in GNU modes.
+[package]
+name = "gnu"
+version = "0.0.0"
+
+[target.'cfg(os = "linux")'.dependencies]
+"cabin-ports/physac" = "=1.1.0"
+
+[target.gnu]
+type = "test"
+sources = ["src/main.c"]
+deps = ["cabin-ports/physac"]
+c-standard = "c99"
+gnu-extensions = true

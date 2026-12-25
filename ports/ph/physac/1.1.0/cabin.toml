@@ -3,7 +3,9 @@ url = "https://github.com/victorfisac/Physac/archive/refs/tags/1.1.tar.gz"
 checksum = "sha256:7def4e93a33862d051a912f5be7d55aca51aef5f6572f50eb3a51f1e57f3d8cb"
 format = "tar.gz"
 strip-prefix = "Physac-1.1"
-# physac.h defines _POSIX_C_SOURCE after its libc includes (measured: check-linux, "'CLOCK_MONOTONIC' undeclared").
+# physac.h defines _POSIX_C_SOURCE after its libc includes, too late for glibc (measured: check-linux,
+# "'CLOCK_MONOTONIC' undeclared").  Only ISO C modes need it: in GNU modes it would hide usleep and
+# M_PI from the file that holds the implementation.
 # zlib/libpng License notice of src/physac.h, whose lines 0001 carries (the License's condition
 # that it not be removed from any source distribution):
 # Copyright (c) 2016-2020 Victor Fisac (github: @victorfisac)
