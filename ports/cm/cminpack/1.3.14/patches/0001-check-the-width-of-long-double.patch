@@ -1,0 +1,6 @@
+--- /dev/null
++++ b/src/check_long_double.c
+@@ -0,0 +1,3 @@
++/* The check that upstream's CMakeLists.txt makes before it builds cminpackld. */
++_Static_assert(sizeof(long double) > sizeof(double),
++               "cminpackld needs a long double wider than double");

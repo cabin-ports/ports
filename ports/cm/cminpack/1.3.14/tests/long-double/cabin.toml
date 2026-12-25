@@ -1,0 +1,14 @@
+[package]
+name = "long-double"
+version = "0.0.0"
+c-standard = "c11"
+
+# On x86-64 Unix long double is wider than double; with MSVC and on Apple
+# arm64 it is not.
+[target.'cfg(all(family = "unix", arch = "x86_64"))'.dependencies]
+"cabin-ports/cminpack" = { version = "=1.3.14", features = ["long-double"] }
+
+[target.long-double]
+type = "test"
+sources = ["src/main.c"]
+deps = ["cabin-ports/cminpack:cminpackld"]
