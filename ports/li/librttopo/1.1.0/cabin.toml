@@ -12,6 +12,7 @@ strip-prefix = "librttopo-1.1.0"
 name = "cabin-ports/librttopo"
 version = "1.1.0"
 description = "Create and maintain spatial topologies with the RT Topology Library."
+repository = "https://git.osgeo.org/gitea/rttopo/librttopo"
 keywords = ["gis", "topology"]
 # GPL-2.0-or-later: the file headers of src/ and headers/ (COPYING is GPL-2.0).
 # MIT: src/rtalgorithm.c:594 and :660 credit geohash-native.c (D. Troy) for

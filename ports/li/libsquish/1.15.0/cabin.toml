@@ -18,6 +18,7 @@ to = "include/squish.h"
 name = "cabin-ports/libsquish"
 version = "1.15.0"
 description = "Compress texture data in DXT formats."
+homepage = "https://sourceforge.net/projects/libsquish/"
 keywords = ["textures", "compression"]
 license = "MIT"
 include = [

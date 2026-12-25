@@ -48,6 +48,7 @@ patches = [
 name = "cabin-ports/pngpp"
 version = "0.2.10"
 description = "Use libpng through a C++ interface."
+homepage = "https://savannah.nongnu.org/projects/pngpp/"
 keywords = ["png", "images"]
 license = "BSD-3-Clause"
 include = [

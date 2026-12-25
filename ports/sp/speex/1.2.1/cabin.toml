@@ -23,6 +23,7 @@ USIZE32 = "uint32_t"
 name = "cabin-ports/speex"
 version = "1.2.1"
 description = "Encode and decode speech with the Speex codec."
+repository = "https://gitlab.xiph.org/xiph/speex"
 keywords = ["audio", "speech"]
 license = "BSD-3-Clause AND TU-Berlin-1.0"
 # TU-Berlin-1.0: libspeex/lpc.c, from GSM 06.10; the rest is BSD-3-Clause

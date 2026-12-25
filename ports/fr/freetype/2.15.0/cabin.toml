@@ -14,6 +14,7 @@ patches = ["patches/0001-detect-apple-hvf.patch"]
 name = "cabin-ports/freetype"
 version = "2.15.0"
 description = "Render fonts with the FreeType engine."
+repository = "https://gitlab.freedesktop.org/freetype/freetype"
 keywords = ["fonts", "graphics"]
 license = "(FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND BSL-1.0 AND MIT AND MIT-Modern-Variant AND MIT-open-group AND Zlib AND bcrypt-Solar-Designer"
 # LICENSE.TXT offers the FreeType License (docs/FTL.TXT) or the GPLv2

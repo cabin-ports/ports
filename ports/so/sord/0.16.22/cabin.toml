@@ -10,6 +10,7 @@ strip-prefix = "sord-v0.16.22"
 name = "cabin-ports/sord"
 version = "0.16.22"
 description = "Store RDF statements in memory from C."
+repository = "https://gitlab.com/drobilla/sord"
 keywords = ["rdf", "c"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;

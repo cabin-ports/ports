@@ -10,6 +10,7 @@ strip-prefix = "serd-v0.32.10"
 name = "cabin-ports/serd"
 version = "0.32.10"
 description = "Read and write RDF data in Turtle, TriG, N-Triples and N-Quads from C."
+repository = "https://gitlab.com/drobilla/serd"
 keywords = ["rdf", "turtle", "c"]
 license = "ISC"
 # Licence: ISC (COPYING), under which every published file is available;

@@ -13,6 +13,7 @@ strip-prefix = "tinyxml"
 name = "cabin-ports/tinyxml"
 version = "2.6.2"
 description = "Parse XML documents in C++ with TinyXML."
+homepage = "https://sourceforge.net/projects/tinyxml/"
 keywords = ["xml", "c++"]
 # Every source carries the zlib notice; readme.txt repeats it.
 license = "Zlib"

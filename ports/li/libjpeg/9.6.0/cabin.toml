@@ -24,6 +24,7 @@ to = "jconfig.h"
 name = "cabin-ports/libjpeg"
 version = "9.6.0"
 description = "Read and write JPEG images with the Independent JPEG Group library."
+homepage = "https://www.ijg.org/"
 keywords = ["jpeg", "images"]
 license = "IJG"
 include = [
