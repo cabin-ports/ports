@@ -1,0 +1,5 @@
+--- a/include/dap/network.h
++++ b/include/dap/network.h
+@@ -19,0 +20,2 @@
++// Changed for cabin-ports on 2026-12-25: include <stdint.h>.
++#include <stdint.h>

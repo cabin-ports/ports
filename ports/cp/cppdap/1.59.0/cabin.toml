@@ -3,6 +3,10 @@ url = "https://github.com/google/cppdap/archive/refs/tags/dap-1.58.0-a.tar.gz"
 checksum = "sha256:5d35ca5db78570b6bef698e3365f79bd82a4f78e8393546387f78d7bdb2a2a08"
 format = "tar.gz"
 strip-prefix = "cppdap-dap-1.58.0-a"
+# include/dap/network.h uses uint32_t without including <stdint.h>, and does
+# not compile with GCC 15 (measured); patch 0001 includes it, as upstream does
+# since commit c69444ed.
+patches = ["patches/0001-include-stdint.patch"]
 
 # The dap-1.58.0-a tag, whose CMakeLists.txt:17 and include/dap/protocol.h:18
 # declare 1.59.0.
@@ -13,7 +17,7 @@ description = "Implement the Debug Adapter Protocol in C++11."
 repository = "https://github.com/google/cppdap"
 keywords = ["debugging", "dap", "c++"]
 license = "Apache-2.0"
-include = ["LICENSE", "include", "src"]
+include = ["LICENSE", "include", "src", "patches"]
 
 [dependencies]
 "cabin-ports/nlohmann_json" = "=3.12.0"
