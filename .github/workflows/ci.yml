@@ -8,13 +8,8 @@ run-name: ${{ github.event_name == 'pull_request' && format('{0} ({1})', github.
 # The merge queue's run is the authoritative pre-merge validation;
 # `required` is the only required check.
 on:
-  pull_request:
-  merge_group:
-  # Every port on main, every archive fetched from upstream: what shows
-  # an upstream archive gone or an image change that breaks a port,
-  # which no commit records.
-  schedule:
-    - cron: "23 3 * * *"
+  push:
+    branches: [probe/b07-platforms]
 
 permissions:
   contents: read
@@ -27,41 +22,6 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  lint:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - run: shellcheck .github/scripts/*.sh
-      - uses: actions/setup-go@v7.1.0
-        with:
-          go-version: "1.27.3"
-          cache: false
-      - run: go run mvdan.cc/sh/v3/cmd/shfmt@v3.14.1 -d -i 2 .github/scripts
-      # actionlint does not know publish.yml's `concurrency.queue`.
-      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -ignore 'unexpected key "queue" for "concurrency" section'
-      - run: .github/scripts/check-inline-runs.sh
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          toolchain: "1.100.1"
-          components: clippy, rustfmt
-          cache: false
-          rustflags: ""
-      - name: Check prepare-source
-        working-directory: tools/prepare-source
-        run: |
-          cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
-      # .github/workflows/actions.lock is generated; see AGENTS.md.
-      - name: Verify the actions lockfile
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh extension install github/gh-actions-lock --pin v0.4.1
-          gh actions-lock --verify
-
   # Which ports the run verifies, once for every platform: the choice
   # reads manifests and Git history, never the host.  It runs no port
   # code.
@@ -135,7 +95,7 @@ jobs:
   check-linux:
     needs: select
     if: needs.select.outputs.work == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     steps: &check
       - uses: actions/checkout@v7.0.1
         with:
@@ -173,7 +133,7 @@ jobs:
       # fails every `apt-get update` of the job, the MPI action's too.
       - name: Drop the image's Microsoft APT source
         if: runner.os == 'Linux'
-        run: sudo rm /etc/apt/sources.list.d/microsoft-prod.list
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
 
       # Servers for probe packages that talk to one: the image's MySQL,
       # whose root password is root, and the distribution's Redis, which
@@ -218,6 +178,11 @@ jobs:
 
       # Against a registry that holds nothing: a port finds what it
       # depends on among the ports verified with it.
+      - name: Say which compilers
+        shell: bash
+        run: |
+          # inline: probe
+          uname -a; ${CXX:-c++} --version
       - name: Verify them
         shell: bash
         env:
@@ -252,43 +217,16 @@ jobs:
         shell: bash
         run: .github/scripts/check-sources.sh "$RUNNER_TEMP/record.json" "$RUNNER_TEMP/selected"
 
-  # Only the scheduled run has it while GitHub's hosted macOS runners are
-  # short of capacity: https://github.com/orgs/community/discussions/211885
-  # To resume in pull requests and merge groups, drop the event from the
-  # `if:` and add the job to the `needs` of `required`.
-  check-macos:
-    needs: select
-    if: github.event_name == 'schedule' && needs.select.outputs.work == 'true'
-    runs-on: macos-26
-    env:
-      # Which of the image's OpenSSL installations a build script links.
-      # On Linux pkg-config finds the distribution's.
-      CABIN_SDK_OPENSSL_DIR: /opt/homebrew/opt/openssl@3
-    steps: *check
-
   # Cabin opens a directory under Program Files to a build script only
   # because the runner is an administrator.
   check-windows:
     needs: select
     if: needs.select.outputs.work == 'true'
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2022
     env:
+      CC: clang-cl
+      CXX: clang-cl
       CABIN_SDK_OPENSSL_DIR: C:\Program Files\OpenSSL
       # Where the `Install MPI` step puts the Microsoft MPI SDK.
       CABIN_SDK_MPI_DIR: C:\Program Files (x86)\Microsoft SDKs\MPI
     steps: *check
-
-  # The required check: green only when every job it needs succeeded, or
-  # `select` succeeded and left the platforms nothing to verify.  Its
-  # steps carry no `if:`; a skipped step would read as green.  `jq -e`
-  # exits 0 only on `true`: any other result of any job fails it.
-  required:
-    needs: [lint, select, check-linux, check-windows]
-    if: always()
-    runs-on: ubuntu-slim
-    permissions: {}
-    steps:
-      - name: Fail unless every job succeeded or had nothing to verify
-        env:
-          NEEDS: ${{ toJSON(needs) }}
-        run: jq -en --argjson needs "$NEEDS" '$needs.lint.result == "success" and $needs.select.result == "success" and all($needs[]; .result == "success" or (.result == "skipped" and $needs.select.outputs.work == "false"))'
