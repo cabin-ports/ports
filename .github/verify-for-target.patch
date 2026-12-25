@@ -1,0 +1,39 @@
+diff --git a/crates/cabin/src/cli/publish_verify.rs b/crates/cabin/src/cli/publish_verify.rs
+index 44c3c03eb..1dfa0403b 100644
+--- a/crates/cabin/src/cli/publish_verify.rs
++++ b/crates/cabin/src/cli/publish_verify.rs
+@@ -688,7 +688,7 @@ fn run_consumer_tests(
+         }
+     }
+     packages.sort();
+-    let platform = cabin_core::TargetPlatform::current();
++    let platform = probe_toolchain().platform();
+     let here = cabin_core::ConditionContext::platform_only(&platform);
+     for (number, path) in packages.iter().enumerate() {
+         let declared = cabin_manifest::load_manifest(path.join("cabin.toml"))?.package;
+@@ -819,6 +819,16 @@ fn run_consumer_tests(
+     Ok(built)
+ }
+ 
++/// Probe only: verify for the triple `CABIN_PROBE_TARGET` names.
++fn probe_toolchain() -> ToolchainSelectionArgs {
++    ToolchainSelectionArgs {
++        target: std::env::var("CABIN_PROBE_TARGET").ok().map(|triple| {
++            cabin_core::TargetPlatform::from_triple(&triple).expect("a target triple")
++        }),
++        ..ToolchainSelectionArgs::default()
++    }
++}
++
+ /// Prepare the workspace of `manifest` for a verifying build in
+ /// `build_dir`, selecting `package` (else the default selection).
+ fn prepare(
+@@ -850,7 +860,7 @@ fn prepare(
+                 package: package.into_iter().map(str::to_owned).collect(),
+                 ..WorkspaceSelectionArgs::default()
+             },
+-            toolchain: &ToolchainSelectionArgs::default(),
++            toolchain: &probe_toolchain(),
+             dev,
+             build_context: true,
+             install: false,
