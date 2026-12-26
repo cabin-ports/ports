@@ -181,9 +181,14 @@ fixed by changing the pin.  Cabin writes the record only when every port verifie
 A source package is an ordinary Cabin package that holds a port's complete sources, so building it
 downloads nothing from upstream.  `tools/prepare-source` makes one from a port: it has Cabin
 rebuild the port's tree from the pinned upstream archive, as every consumer build of the recipe
-does, then removes the patches and `[package.upstream]`, which that tree no longer needs.  The
-comments on `[package.upstream]` go with it, and the tool prints them: a notice the package must
-carry belongs above another part of the manifest.  It runs nothing of the port's.
+does, then removes the patches and `[package.upstream]`, which that tree no longer needs.
+The tool runs nothing of the port's.
+
+Compare the port's `cabin.toml` with the prepared one.  The tool reports a standalone comment
+line only if its text appears nowhere in the prepared manifest.  It can miss a comment that
+forms part of a longer line and skips inline comments.  If the package retains material from
+the recipe that requires a notice, put the notice in a comment that survives preparation.
+Supply missing texts for upstream's code as [separate files](../CONTRIBUTING.md#licenses-and-notices).
 
 After the selection is verified, each check job prepares the source package of every selected
 version whose directory holds a `package.sha256` (`.github/scripts/prepare-sources.sh`) and runs
