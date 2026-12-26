@@ -9,9 +9,11 @@ version = "3.12.0"
 description = "Read, manipulate and write JSON data in C++."
 repository = "https://github.com/nlohmann/json"
 keywords = ["json", "c++"]
-# MIT, and Apache-2.0 for the Abseil code in
-# include/nlohmann/detail/meta/cpp_future.hpp (:40-144).
-license = "MIT AND Apache-2.0"
+# MIT, Apache-2.0 for the Abseil code in
+# include/nlohmann/detail/meta/cpp_future.hpp (:40-144), and CC0-1.0 for
+# include/nlohmann/thirdparty/hedley: upstream's README (:1335) names that
+# license, though the header's own SPDX line (hedley.hpp:10) says MIT.
+license = "MIT AND Apache-2.0 AND CC0-1.0"
 # The archive's tests/thirdparty and docs carry third-party terms whose
 # texts do not ship, so only the headers and their licenses ship.
 include = ["LICENSE.MIT", "LICENSES/Apache-2.0.txt", "include"]
