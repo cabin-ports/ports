@@ -19,6 +19,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: A program with a code page in its manifest
         if: ${{ !cancelled() }}
         shell: pwsh
