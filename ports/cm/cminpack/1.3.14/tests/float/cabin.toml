@@ -1,0 +1,17 @@
+[package]
+name = "float"
+version = "0.0.0"
+c-standard = "c11"
+
+[dependencies]
+"cabin-ports/cminpack" = { version = "=1.3.14", features = ["float"] }
+
+[target.float]
+type = "test"
+sources = ["src/float.c"]
+deps = ["cabin-ports/cminpack:cminpacks"]
+
+[target.double]
+type = "test"
+sources = ["src/double.c"]
+deps = ["cabin-ports/cminpack"]
