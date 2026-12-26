@@ -14,11 +14,14 @@ documentation = "https://github.com/ocornut/imgui/wiki"
 keywords = ["gui", "imgui", "tools", "graphics", "games"]
 # CC-BY-4.0: the Japanese character table (imgui_draw.cpp:6560).  Unlicense:
 # backends/imgui_impl_opengl3_loader.h.  Public domain, as upstream states:
-# the decompression code from stb.h (imgui_draw.cpp:7785).
+# the decompression code from stb.h (imgui_draw.cpp:7785).  CeCILL-C: upstream
+# states it for the code that the LunaSVG part of
+# misc/freetype/imgui_freetype.cpp comes from, but links FreeType's license file
+# for it; no library here compiles that part.
 # The Simplified Chinese character table (imgui_draw.cpp:6485) names a page of
 # the Chinese Wiktionary as its source and states no terms; a comparison found
 # the same characters on that page, which is under CC-BY-SA-4.0: unresolved.
-license = "MIT AND CC-BY-4.0 AND Unlicense AND LicenseRef-PublicDomain"
+license = "MIT AND CC-BY-4.0 AND Unlicense AND CECILL-C AND LicenseRef-PublicDomain"
 include = [
   "LICENSE.txt",
   "backends/imgui_impl_dx10.cpp",
@@ -44,6 +47,13 @@ include = [
   "backends/imgui_impl_opengl3_loader.h",
   "backends/imgui_impl_osx.h",
   "backends/imgui_impl_osx.mm",
+  "backends/imgui_impl_sdl3.cpp",
+  "backends/imgui_impl_sdl3.h",
+  "backends/imgui_impl_sdlgpu3.cpp",
+  "backends/imgui_impl_sdlgpu3.h",
+  "backends/imgui_impl_sdlgpu3_shaders.h",
+  "backends/imgui_impl_sdlrenderer3.cpp",
+  "backends/imgui_impl_sdlrenderer3.h",
   "backends/imgui_impl_win32.cpp",
   "backends/imgui_impl_win32.h",
   "docs/README.md",
@@ -60,6 +70,8 @@ include = [
   "imstb_truetype.h",
   "misc/cpp/imgui_stdlib.cpp",
   "misc/cpp/imgui_stdlib.h",
+  "misc/freetype/imgui_freetype.cpp",
+  "misc/freetype/imgui_freetype.h",
 ]
 
 # Upstream has no build system: a project compiles the sources with the
@@ -67,9 +79,9 @@ include = [
 # need no other package, and the std::string helpers of misc/cpp.  Each other
 # backend is a library of its own, behind the feature its name ends in: a
 # consumer enables `dx11` and lists cabin-ports/imgui:imgui_impl_dx11.  Not
-# ported: the backends for Allegro, Android, GLUT, QNX, SDL, Vulkan, and
-# WebGPU, and misc/freetype.  All are built with upstream's imconfig.h, so a
-# consumer must not change a setting of it that alters the library's types.
+# ported: the backends for Allegro, Android, GLUT, QNX, SDL 2, Vulkan, and
+# WebGPU.  All are built with upstream's imconfig.h, so a consumer must not
+# change a setting of it that alters the library's types.
 [target.imgui]
 type = "library"
 sources = [
@@ -90,8 +102,10 @@ interface-c-standard = "none"
 interface-cxx-standard = "c++11"
 links = "imgui"
 
+# The port's tests do not build the libraries that need another package: those
+# for GLFW, SDL 3, and FreeType.
 # The GLFW backend calls no OpenGL, and GLFW_INCLUDE_NONE keeps glfw3.h from
-# including the system's OpenGL header.  The port's tests do not build this library.
+# including the system's OpenGL header.
 [target.imgui_impl_glfw]
 type = "library"
 sources = ["backends/imgui_impl_glfw.cpp"]
@@ -103,6 +117,62 @@ interface-c-standard = "none"
 interface-cxx-standard = "c++11"
 links = "imgui_impl_glfw"
 required-features = ["glfw"]
+
+# The SDL 3 backends work on Linux, macOS, and Windows, which the sdl3 port
+# covers.  Upstream also names iOS and Android (docs/BACKENDS.md:81).
+[target.imgui_impl_sdl3]
+type = "library"
+sources = ["backends/imgui_impl_sdl3.cpp"]
+include-dirs = ["backends"]
+deps = [{ name = "imgui", public = true }, "cabin-ports/sdl3"]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_sdl3"
+required-features = ["sdl3"]
+
+[target.imgui_impl_sdlrenderer3]
+type = "library"
+sources = ["backends/imgui_impl_sdlrenderer3.cpp"]
+include-dirs = ["backends"]
+deps = [
+  { name = "imgui", public = true },
+  { name = "cabin-ports/sdl3", public = true },
+]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_sdlrenderer3"
+required-features = ["sdlrenderer3"]
+
+[target.imgui_impl_sdlgpu3]
+type = "library"
+sources = ["backends/imgui_impl_sdlgpu3.cpp"]
+include-dirs = ["backends"]
+deps = [
+  { name = "imgui", public = true },
+  { name = "cabin-ports/sdl3", public = true },
+]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_impl_sdlgpu3"
+required-features = ["sdlgpu3"]
+
+# Fonts drawn with FreeType: call
+# `io.Fonts->SetFontLoader(ImGuiFreeType::GetFontLoader())`, because the
+# library is built without IMGUI_ENABLE_FREETYPE.  Not ported: its use of
+# LunaSVG or PlutoSVG for fonts whose glyphs are SVG images.
+[target.imgui_freetype]
+type = "library"
+sources = ["misc/freetype/imgui_freetype.cpp"]
+include-dirs = ["misc/freetype"]
+deps = [{ name = "imgui", public = true }, "cabin-ports/freetype"]
+cxx-standard = "c++14"
+interface-c-standard = "none"
+interface-cxx-standard = "c++11"
+links = "imgui_freetype"
+required-features = ["freetype"]
 
 # On Linux, this needs the system's OpenGL headers and library.
 [target.imgui_impl_opengl2]
@@ -211,7 +281,9 @@ links = "imgui_impl_metal4"
 required-features = ["metal4"]
 
 [dependencies]
+"cabin-ports/freetype" = { version = "^2.15", optional = true }
 "cabin-ports/glfw" = { version = "=3.5.1", optional = true }
+"cabin-ports/sdl3" = { version = "^3.4", optional = true }
 
 [features]
 default = []
@@ -219,11 +291,15 @@ dx10 = []
 dx11 = []
 dx12 = []
 dx9 = []
+freetype = ["dep:cabin-ports/freetype"]
 glfw = ["dep:cabin-ports/glfw"]
 metal = []
 metal4 = []
 opengl2 = []
 osx = []
+sdl3 = ["dep:cabin-ports/sdl3"]
+sdlgpu3 = ["dep:cabin-ports/sdl3"]
+sdlrenderer3 = ["dep:cabin-ports/sdl3"]
 win32 = []
 
 # The OpenGL 3 backend loads the system's OpenGL when it starts, except on
