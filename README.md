@@ -12,7 +12,7 @@ You depend on a foundation port the way you depend on any registry package, by i
 
 ```toml
 [dependencies]
-"cabin-ports/zlib" = "=1.3.1"
+"cabin-ports/zlib" = "=1.4.0"
 ```
 
 Consumers use the published registry packages, never the port definitions in this repository.
