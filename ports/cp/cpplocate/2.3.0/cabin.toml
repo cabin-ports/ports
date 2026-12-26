@@ -45,7 +45,11 @@ interface-cxx-standard = "c++11"
 # the DEPRECATED ones) or its other PUBLIC definitions (SYSTEM_<OS>,
 # cpplocate's LIBLOCATE_EXPORTS and liblocate_EXPORTS, and for cl the CRT's
 # _CRT_SECURE_NO_WARNINGS and _SCL_SECURE_NO_WARNINGS), which no header here reads.
-[target.liblocate]
+#
+# Cabin adds `lib` to the target's name, so `locate` gives upstream's liblocate.a
+# (its target is liblocate with PREFIX "", source/liblocate/CMakeLists.txt:12 and
+# :90); on MSVC it gives locate.lib where upstream's is liblocate.lib.
+[target.locate]
 type = "library"
 sources = ["source/liblocate/source/liblocate.c", "source/liblocate/source/utils.c"]
 include-dirs = ["source/liblocate/include"]
@@ -66,7 +70,7 @@ include-dirs = ["source/cpplocate/include"]
 defines = ["CPPLOCATE_STATIC_DEFINE"]
 interface-defines = ["CPPLOCATE_STATIC_DEFINE"]
 links = "cpplocate"
-deps = [{ name = "liblocate", public = true }]
+deps = [{ name = "locate", public = true }]
 
 # SYSTEM_<OS> selects the platform code (cmake/CompileOptions.cmake:49-51).
 # dladdr lives in libdl before glibc 2.34 (CompileOptions.cmake:159-167).
