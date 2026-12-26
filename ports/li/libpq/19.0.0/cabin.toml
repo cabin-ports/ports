@@ -199,7 +199,7 @@ vendored-openssl = ["cabin-ports/openssl/vendored"]
 # directory, /usr/local/pgsql/etc (on Windows, of the current drive), unless
 # PGSYSCONFDIR names another.  With `vendored-openssl`, sslrootcert=system
 # looks for the certificates under /usr/local/ssl.
-[target.libpq]
+[target.pq]
 type = "library"
 sources = [
   "src/common/base64.c",
@@ -282,7 +282,7 @@ wrapv = true
 links = "pq"
 
 [target.'cfg(os = "linux")'.sources]
-libpq = [
+pq = [
   "src/port/getpeereid.c",
   "src/port/strlcat.c",
   "src/port/strlcpy.c",
@@ -290,12 +290,12 @@ libpq = [
 ]
 
 [target.'cfg(os = "macos")'.sources]
-libpq = [
+pq = [
   "src/port/explicit_bzero.c",
 ]
 
 [target.'cfg(os = "windows")'.sources]
-libpq = [
+pq = [
   "src/interfaces/libpq/pthread-win32.c",
   "src/interfaces/libpq/win32.c",
   "src/port/dirmod.c",
