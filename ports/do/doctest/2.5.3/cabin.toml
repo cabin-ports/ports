@@ -26,10 +26,8 @@ strip-prefix = "doctest-2.5.3"
 # isDebuggerActive on macOS (:6312-6337) comes through Catch (Catch2's
 # catch_debugger.cpp), "taken directly from" Apple's Technical Q&A
 # QA1361 (Copyright 2004 Apple Computer, Inc.), whose site Terms of Use
-# reserve all rights.  It ships as is, as the NullBuffer above does,
-# because it is too slight or functional to carry copyright: its code is
-# the sysctl(KERN_PROC_PID) query and P_TRACED test that the API
-# dictates, and its comments are the note's five short sentences.
+# reserve all rights.  It and the NullBuffer above ship as they are; whether
+# their sources' terms apply is unresolved, and no term is declared for them.
 
 [package]
 name = "cabin-ports/doctest"

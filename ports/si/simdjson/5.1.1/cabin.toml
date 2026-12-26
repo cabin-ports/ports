@@ -21,8 +21,7 @@ strip-prefix = "simdjson-5.1.1"
 # (:319-320, :581).  Credited without terms, and shipped as is:
 # parse_eight_digits_unrolled's three-line SWAR digit sum, credited to
 # johnnylee-sde.github.io in the arm64, fallback, ppc64, rvv-vls, lsx and
-# lasx numberparsing_defs.h, a common idiom too slight to carry
-# copyright; and the bit-count table of
+# lasx numberparsing_defs.h, a common idiom; and the bit-count table of
 # src/internal/simdprune_tables.cpp:10-11, from Sean Eron Anderson's Bit
 # Twiddling Hacks, whose snippets that page places in the public domain.
 # include/simdjson/dom/fractured_json.h implements the layout of

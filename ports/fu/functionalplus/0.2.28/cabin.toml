@@ -11,11 +11,12 @@ description = "Write C++ programs using functional programming utilities."
 repository = "https://github.com/Dobiasd/FunctionalPlus"
 keywords = ["functional", "c++"]
 license = "BSL-1.0 AND CC-BY-SA-3.0"
-# CC-BY-SA-3.0: the Stack Exchange and cppreference.com code in include/fplus.
+# CC-BY-SA-3.0: the Stack Exchange and cppreference.com code in include/fplus,
+# apart from the idioms below.
 # include/fplus/function_traits.hpp is kennytm's utils/traits.hpp, also under
 # the Boost Software License 1.0, with its own notice kept in the file (:1-8,
-# :32).  Credited code too slight to carry copyright: the one-line or
-# few-line idioms at variant.hpp:83
+# :32).  No term is declared, and it is unresolved whether one applies, for
+# these credited idioms of one or a few lines: variant.hpp:83
 # (https://stackoverflow.com/a/3273571) and :177
 # (https://stackoverflow.com/a/36934374), internal/meta.hpp:13 (cppreference's
 # void_t) and :60 (https://stackoverflow.com/a/27221517), and
