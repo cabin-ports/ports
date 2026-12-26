@@ -61,8 +61,8 @@ json-serialization = ["dep:cabin-ports/nlohmann_json"]
 # constexpr check (cmake/MultiSenseCxxCheckConstexpr.cmake:8).
 # Not ported: MultiSenseWire's headers for consumers (upstream installs it as
 # its own CMake package, source/Wire/CMakeLists.txt:159-171), the OpenCV
-# helpers (BUILD_OPENCV, off by default, CMakeLists.txt:50; OpenCV has no
-# port), MULTISENSE_USE_MONOTONIC_CLOCK (off by default,
+# helpers (BUILD_OPENCV, off by default, CMakeLists.txt:50),
+# MULTISENSE_USE_MONOTONIC_CLOCK (off by default,
 # source/Wire/CMakeLists.txt:8), the stdc++fs or c++fs link that
 # std::filesystem needs before GCC 9 and LLVM 9
 # (cmake/MultiSenseCxxCheckFilesystem.cmake:13-26), the Python bindings and
