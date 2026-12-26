@@ -1,0 +1,71 @@
+[package.upstream]
+url = "https://github.com/jtv/libpqxx/archive/refs/tags/8.0.2.tar.gz"
+checksum = "sha256:028c5fba4982e759fe182af1103ccd08b02bb4e1f9f12a551e01d21cac0c4440"
+format = "tar.gz"
+strip-prefix = "libpqxx-8.0.2"
+# Patch 0001 adds the config.h that upstream's build generates and its headers
+# include.
+patches = ["patches/0001-add-the-build-settings.patch"]
+
+[package]
+name = "cabin-ports/libpqxx"
+version = "8.0.2"
+description = "Use PostgreSQL from C++ with transactions and typed results."
+homepage = "https://pqxx.org/libpqxx/"
+repository = "https://github.com/jtv/libpqxx"
+documentation = "https://libpqxx.readthedocs.io/stable/"
+keywords = ["postgresql", "database", "sql", "c++"]
+license = "BSD-3-Clause"
+include = ["AUTHORS", "COPYING", "README.md", "include/pqxx", "patches", "src"]
+
+# Requests the openssl port's own build of OpenSSL in place of the system's.
+# It is not supported on Windows, as the openssl port's is not.
+[features]
+vendored-openssl = ["cabin-ports/libpq/vendored-openssl"]
+
+[dependencies]
+"cabin-ports/libpq" = "^19.0"
+
+# The static library of upstream's CMake build, whose default is C++20.  As in
+# that default build, three things are off, also in a consumer that compiles as
+# C++23: `row[name, location]`, `result[row, column]`, and std::stacktrace in
+# exceptions.  Not ported: the benchmark program, which that build leaves out.
+[target.pqxx]
+type = "library"
+links = "pqxx"
+sources = [
+  "src/array.cxx",
+  "src/blob.cxx",
+  "src/connection.cxx",
+  "src/cursor.cxx",
+  "src/encodings.cxx",
+  "src/errorhandler.cxx",
+  "src/except.cxx",
+  "src/field.cxx",
+  "src/largeobject.cxx",
+  "src/notification.cxx",
+  "src/params.cxx",
+  "src/pipeline.cxx",
+  "src/result.cxx",
+  "src/robusttransaction.cxx",
+  "src/row.cxx",
+  "src/sql_cursor.cxx",
+  "src/strconv.cxx",
+  "src/stream_from.cxx",
+  "src/stream_to.cxx",
+  "src/subtransaction.cxx",
+  "src/time.cxx",
+  "src/transaction_base.cxx",
+  "src/transaction.cxx",
+  "src/types.cxx",
+  "src/util.cxx",
+  "src/wait.cxx",
+]
+include-dirs = ["include"]
+deps = ["cabin-ports/libpq"]
+cxx-standard = "c++20"
+interface-c-standard = "none"
+interface-cxx-standard = "c++20"
+
+[target.'cfg(os = "windows")'.profile]
+link-libs = ["ws2_32", "wsock32"]
