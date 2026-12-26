@@ -7,7 +7,7 @@ strip-prefix = "charconv-boost-1.92.0"
 [package]
 name = "cabin-ports/boost-charconv"
 version = "1.92.0"
-description = "Convert numbers to and from text with a charconv implementation for C++14."
+description = "Convert numbers to and from text with a charconv implementation for C++11."
 repository = "https://github.com/boostorg/charconv"
 keywords = ["conversion", "boost"]
 license = "BSL-1.0 AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0)"
@@ -17,18 +17,43 @@ license = "BSL-1.0 AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0)"
 "cabin-ports/boost-config" = "=1.92.0"
 "cabin-ports/boost-core" = "=1.92.0"
 
-# BOOST_CHARCONV_HAS_QUADMATH stays undefined: the __float128 overloads
-# need GCC's libquadmath, an external library a port cannot declare.
+[features]
+quadmath = []
+
+# Where upstream's build finds GCC's libquadmath, its library has __float128
+# overloads, and its consumers get BOOST_CHARCONV_HAS_QUADMATH, which declares
+# them (CMakeLists.txt:24-41).  Here feature `quadmath` builds them in and links
+# libquadmath, for GCC on a target that has it, and a target that calls them
+# depends on `cabin-ports/boost-charconv:boost_charconv_quadmath`, which
+# defines the macro.  A dependency on the bare package name means
+# boost_charconv.
+# The headers also declare overloads for C++23's <stdfloat> types, but the
+# library defines those only when it is compiled as C++23 itself, which neither
+# this port nor upstream's default build does.
 [target.boost_charconv]
 type = "library"
 sources = ["src/from_chars.cpp", "src/to_chars.cpp"]
 include-dirs = ["include"]
 defines = ["BOOST_CHARCONV_SOURCE"]
 cxx-standard = "c++14"
-interface-cxx-standard = "c++14"
+# The __float128 code uses Q literals, which GCC has only in its GNU dialect,
+# the default of upstream's build.
+gnu-extensions = "if-available"
+interface-cxx-standard = "c++11"
 links = "boost_charconv"
 deps = [
   { name = "cabin-ports/boost-assert", public = true },
   { name = "cabin-ports/boost-config", public = true },
   { name = "cabin-ports/boost-core", public = true },
 ]
+
+[target.boost_charconv_quadmath]
+type = "header-only"
+required-features = ["quadmath"]
+interface-defines = ["BOOST_CHARCONV_HAS_QUADMATH"]
+interface-cxx-standard = "c++11"
+deps = [{ name = "boost_charconv", public = true }]
+
+[target.'cfg(feature = "quadmath")'.profile]
+defines = ["BOOST_CHARCONV_HAS_QUADMATH"]
+link-libs = ["quadmath"]

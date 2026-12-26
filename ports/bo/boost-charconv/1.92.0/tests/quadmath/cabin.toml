@@ -1,0 +1,17 @@
+[package]
+name = "quadmath"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[target.'cfg(all(os = "linux", arch = "x86_64"))'.dependencies]
+"cabin-ports/boost-charconv" = { version = "=1.92.0", features = ["quadmath"] }
+
+[target.float128]
+type = "test"
+sources = ["src/float128.cc"]
+deps = ["cabin-ports/boost-charconv:boost_charconv_quadmath"]
+
+[target.plain]
+type = "test"
+sources = ["src/plain.cc"]
+deps = ["cabin-ports/boost-charconv"]
