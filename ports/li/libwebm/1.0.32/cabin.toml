@@ -1,0 +1,82 @@
+[package.upstream]
+# Upstream's release tag libwebm-1.0.0.N maps to version 1.0.N.
+url = "https://github.com/webmproject/libwebm/archive/refs/tags/libwebm-1.0.0.32.tar.gz"
+checksum = "sha256:7fd5e085bda9f8031cf2ad2a1e52d9b7b29cba9c0b96ad2ce794ce89e4249eb8"
+format = "tar.gz"
+strip-prefix = "libwebm-libwebm-1.0.0.32"
+
+# The public headers, where upstream installs them (CMakeLists.txt:469-476).
+# They include each other as "common/...", "mkvmuxer/..." and "mkvparser/...".
+[[package.upstream.copy]]
+from = "common/webmids.h"
+to = "include/webm/common/webmids.h"
+
+[[package.upstream.copy]]
+from = "mkvmuxer/mkvmuxer.h"
+to = "include/webm/mkvmuxer/mkvmuxer.h"
+
+[[package.upstream.copy]]
+from = "mkvmuxer/mkvmuxertypes.h"
+to = "include/webm/mkvmuxer/mkvmuxertypes.h"
+
+[[package.upstream.copy]]
+from = "mkvmuxer/mkvmuxerutil.h"
+to = "include/webm/mkvmuxer/mkvmuxerutil.h"
+
+[[package.upstream.copy]]
+from = "mkvmuxer/mkvwriter.h"
+to = "include/webm/mkvmuxer/mkvwriter.h"
+
+[[package.upstream.copy]]
+from = "mkvparser/mkvparser.h"
+to = "include/webm/mkvparser/mkvparser.h"
+
+[[package.upstream.copy]]
+from = "mkvparser/mkvreader.h"
+to = "include/webm/mkvparser/mkvreader.h"
+
+[package]
+name = "cabin-ports/libwebm"
+version = "1.0.32"
+license = "BSD-3-Clause"
+include = [
+  "AUTHORS.TXT",
+  "LICENSE.TXT",
+  "PATENTS.TXT",
+  "common/file_util.cc",
+  "common/file_util.h",
+  "common/hdr_util.cc",
+  "common/hdr_util.h",
+  "common/webmids.h",
+  "include",
+  "mkvmuxer",
+  "mkvparser",
+]
+
+# The sources include the private common/file_util.h and common/hdr_util.h
+# from the archive root (CMakeLists.txt:45).
+[profile]
+include-dirs = ["."]
+
+# The webm library of upstream's CMakeLists.txt (:337-342).  Not ported:
+# the sample programs, webm_info, the webm2pes and webm2ts tools, and the
+# new parser API that ENABLE_WEBM_PARSER adds (:364-371, default off).
+[target.webm]
+type = "library"
+links = "webm"
+sources = [
+  "common/file_util.cc",
+  "common/hdr_util.cc",
+  "mkvmuxer/mkvmuxer.cc",
+  "mkvmuxer/mkvmuxerutil.cc",
+  "mkvmuxer/mkvwriter.cc",
+  "mkvparser/mkvparser.cc",
+  "mkvparser/mkvreader.cc",
+]
+include-dirs = ["include/webm"]
+# As upstream defines them for its own build (:40-42).
+defines = ["__STDC_CONSTANT_MACROS", "__STDC_FORMAT_MACROS", "__STDC_LIMIT_MACROS"]
+# Upstream requires C++11 (:31-38); C++14 is the oldest standard Cabin
+# accepts on MSVC.
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
