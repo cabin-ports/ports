@@ -169,7 +169,7 @@ static void write_kernels(size_t first, size_t last) {
     fputs("}}}\n", cpp);
     close_file(cpp);
 
-    fprintf(result, "include-dir %s %s\nsource %s %s/%s\n", module, out, module, out, file);
+    fprintf(result, "include-dir opencv_%s %s\nsource opencv_%s %s/%s\n", module, out, module, out, file);
     fprintf(result, "rerun-if-changed %s/modules/%s/src/opencl\n", root, module);
 }
 
