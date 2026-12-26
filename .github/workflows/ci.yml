@@ -1,4 +1,4 @@
-# Temporary probe: Cabin and its tools on Windows with an East Asian code page.
+# Temporary probe: what a dependent job does after a job that no runner took for a day.
 name: CI
 
 on:
@@ -8,57 +8,35 @@ on:
 permissions:
   contents: read
 
-env:
-  CABIN_REF: 76c4be5dc0a4c91e1a46dd506857b678e65f86f4
-
 jobs:
-  cabin:
-    runs-on: windows-2022
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          repository: cabinpkg/cabin
-          ref: ${{ env.CABIN_REF }}
-          persist-credentials: false
-      - run: cargo build --locked -p cabinpkg --bin cabin
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: cabin
-          path: target/debug/cabin.exe
-          retention-days: 3
-  code-pages:
-    needs: cabin
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2022, windows-2025]
-        acp: [932]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+  # The lockfile check wants one locked action.
+  checkout:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: cabin
-          path: cabin
-      - name: Tools and images
-        shell: pwsh
-        run: ./probe/host.ps1 -Tag ltsc${{ matrix.os == 'windows-2022' && '2022' || '2025' }} -Acp ${{ matrix.acp }}
-      - name: Checks
-        shell: pwsh
-        run: |
-          Copy-Item cabin\cabin.exe C:\probe
-          docker run --rm --isolation=process `
-            --mount type=bind,source=C:\probe,target=C:\probe,readonly `
-            --mount "type=bind,source=$env:VS,target=$env:VS,readonly" `
-            --mount "type=bind,source=C:\Program Files (x86)\Windows Kits,target=C:\Program Files (x86)\Windows Kits,readonly" `
-            --mount "type=bind,source=C:\Program Files\LLVM,target=C:\Program Files\LLVM,readonly" `
-            --mount "type=bind,source=$env:MINGW,target=$env:MINGW,readonly" -e CABIN_REF `
-            probe powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\all.ps1 -Acp ${{ matrix.acp }} -MinGW $env:MINGW > results.txt
-          "exit $LASTEXITCODE" >> results.txt
-          openssl cms -encrypt -binary -aes256 -in results.txt -outform PEM -out results.pem probe/cert.pem
-          if ($LASTEXITCODE) { throw 'could not encrypt the results' }
-          Get-Content results.pem
+  test:
+    runs-on: b07-no-such-runner
+    timeout-minutes: 5
+    steps:
+      - run: echo unreachable
+  report-always:
+    needs: test
+    if: ${{ always() && needs.test.result != 'success' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - run: echo "$RESULT" && exit 1
+        env:
+          RESULT: ${{ needs.test.result }}
+  report-not-cancelled:
+    needs: test
+    if: ${{ !cancelled() && needs.test.result != 'success' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - run: echo "$RESULT" && exit 1
+        env:
+          RESULT: ${{ needs.test.result }}
