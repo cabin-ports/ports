@@ -29,9 +29,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: windows-2022, tag: ltsc2022 }
-          - { os: windows-2025, tag: ltsc2025 }
+        os: [windows-2022, windows-2025]
+        acp: [932, 936, 949, 950, 1252]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -44,17 +43,18 @@ jobs:
           path: cabin
       - name: Tools and images
         shell: pwsh
-        run: ./probe/host.ps1 -Tag ${{ matrix.tag }}
-      - name: Tools in the containers
+        run: ./probe/host.ps1 -Tag ltsc${{ matrix.os == 'windows-2022' && '2022' || '2025' }} -Acp ${{ matrix.acp }}
+      - name: Checks
         shell: pwsh
         run: |
           Copy-Item cabin\cabin.exe C:\probe
-          foreach ($acp in 932, 936, 949, 950) {
-            docker run --rm --isolation=process `
-              --mount type=bind,source=C:\probe,target=C:\probe,readonly `
-              --mount "type=bind,source=$env:VS,target=$env:VS,readonly" `
-              --mount "type=bind,source=C:\Program Files (x86)\Windows Kits,target=C:\Program Files (x86)\Windows Kits,readonly" `
-              --mount "type=bind,source=C:\Program Files\LLVM,target=C:\Program Files\LLVM,readonly" `
-              "a$acp" powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\tools.ps1
-          }
-          exit 0
+          docker run --rm --isolation=process `
+            --mount type=bind,source=C:\probe,target=C:\probe,readonly `
+            --mount "type=bind,source=$env:VS,target=$env:VS,readonly" `
+            --mount "type=bind,source=C:\Program Files (x86)\Windows Kits,target=C:\Program Files (x86)\Windows Kits,readonly" `
+            --mount "type=bind,source=C:\Program Files\LLVM,target=C:\Program Files\LLVM,readonly" `
+            probe powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\all.ps1 -Acp ${{ matrix.acp }} > results.txt
+          "exit $LASTEXITCODE" >> results.txt
+          openssl cms -encrypt -binary -aes256 -in results.txt -outform PEM -out results.pem probe/cert.pem
+          if ($LASTEXITCODE) { throw 'could not encrypt the results' }
+          Get-Content results.pem
