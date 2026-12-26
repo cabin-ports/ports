@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/poly_collection/archive/refs/tags/boost-1.92.
 checksum = "sha256:aa865ba27fdc46a0332d44c2619dcc0fee79a7045e84a7133995b9821aa9f6ce"
 format = "tar.gz"
 strip-prefix = "poly_collection-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 # include/boost/poly_collection/detail/allocator_adaptor.hpp:49 adapts libc++'s
 # std::scoped_allocator_adaptor, under its MIT and University of Illinois/NCSA
 # dual licence.

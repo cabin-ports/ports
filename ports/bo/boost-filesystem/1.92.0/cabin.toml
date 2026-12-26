@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/filesystem/archive/refs/tags/boost-1.92.0.tar
 checksum = "sha256:40789a21ec8105cfe788edd8eb90bf4be25ba300836b699e048d3c147e3b95dd"
 format = "tar.gz"
 strip-prefix = "filesystem-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 
 [package]
 name = "cabin-ports/boost-filesystem"
@@ -49,6 +53,8 @@ include = [
   "meta",
   "src",
   "test",
+  "LICENSE_1_0.txt",
+  "patches",
 ]
 
 [dependencies]

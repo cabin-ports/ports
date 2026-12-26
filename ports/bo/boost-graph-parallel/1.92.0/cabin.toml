@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/graph_parallel/archive/refs/tags/boost-1.92.0
 checksum = "sha256:c38c5b25a5dac4589bca3c6b43210177fce032bb41b42a4432a0b96bb256d38a"
 format = "tar.gz"
 strip-prefix = "graph_parallel-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 
 [package]
 name = "cabin-ports/boost-graph-parallel"

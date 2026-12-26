@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/preprocessor/archive/refs/tags/boost-1.92.0.t
 checksum = "sha256:7c8f444bb5cf5f37d594ca421938ef0271f7d9866275347f25ceabffb931de7d"
 format = "tar.gz"
 strip-prefix = "preprocessor-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 
 [package]
 name = "cabin-ports/boost-preprocessor"
@@ -28,6 +32,8 @@ include = [
   "index.html",
   "meta",
   "test",
+  "LICENSE_1_0.txt",
+  "patches",
 ]
 
 [target.boost_preprocessor]
