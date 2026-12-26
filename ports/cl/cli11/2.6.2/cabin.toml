@@ -9,7 +9,9 @@ version = "2.6.2"
 description = "Parse command line options in C++11 applications."
 repository = "https://github.com/CLIUtils/CLI11"
 keywords = ["cli", "c++"]
-license = "BSD-3-Clause AND MIT"
+license = "BSD-3-Clause"
+# The headers the target needs; tests/module_test holds files under MIT.
+include = ["LICENSE", "README.md", "include"]
 
 # CLI11 is consumed in its upstream-default header-only form:
 # consumers include <CLI/CLI.hpp>, which pulls the impl/ headers
