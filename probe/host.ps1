@@ -32,6 +32,8 @@ Copy-Item "$env:SystemRoot\System32\vcruntime140*.dll" C:\probe\tools
 Copy-Item "$PSScriptRoot\*.ps1" C:\probe
 
 $image = "mcr.microsoft.com/windows/servercore:$Tag"
+# On some machines the service is not up yet.
+Start-Service docker
 docker pull --quiet $image
 if ($LASTEXITCODE) { throw 'could not pull the image' }
 # 1252 is what the image has.
