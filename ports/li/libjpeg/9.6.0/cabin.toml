@@ -109,9 +109,9 @@ interface-c-standard = "c89"
 # and short comment phrases: the coder registers' descriptions at
 # jcarith.c:26-28 and 31-32 and jdarith.c:26-28, and jcarith.c:140-141,
 # 146, 149, 179, 237, 239-242, 248, 250, 252-254, 266, 269, 283, 286, 288
-# and 306; jdarith.c's decoding procedure is of a different design.  That
-# is too slight to carry copyright, so the package carries IJG's terms
-# only.
+# and 306; jdarith.c's decoding procedure is of a different design.  Whether
+# JBIG-KIT's license applies to that is unresolved, and no term is declared for
+# it: the package carries IJG's terms only.
 #
 # The static library configure builds: Makefile.am's LIBSOURCES with
 # configure's default memory manager, jmemnobs.c, which keeps every image in

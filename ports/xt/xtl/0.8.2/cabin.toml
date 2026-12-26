@@ -17,23 +17,21 @@ license = "BSD-3-Clause AND BSL-1.0 AND MIT AND CC-BY-SA-3.0"
 # tcb/span, Loki and Stack Overflow code in include/xtl; MIT also covers
 # include/xtl/xhalf_float_impl.hpp, Christian Rau's half library, whose notice
 # is in the file.
-# basic_fast_dispatcher (include/xtl/xmultimethods.hpp:191-341) has no Loki
-# counterpart; it is xtl's own N-argument form of the BasicFastDispatcher
-# listing in Andrei Alexandrescu's book Modern C++ Design (2001),
-# multimethods chapter.  What follows that listing, the static per-class
-# index of XTL_IMPLEMENT_INDEXABLE_CLASS (:195-204), the callback storage and
-# next-index counter (:260-261, :321-324), and the lazy index assignment in
-# resize_container (:263-276), is a few lines of a functional indexing
-# pattern, too slight to carry copyright; this was compared against two
-# third-party transcriptions of the listing, not the book itself.
-# include/xtl/xhash.hpp's dummy hash (:33-44), load_bytes (:96-105), and the
-# 64-bit murmur_hash's constant spelling and aligned-tail split (:107-140)
-# follow libstdc++'s libsupc++/hash_bytes.cc (gcc-7.1.0,
-# GPL-3.0-or-later WITH GCC-exception-3.1): a one-line comment and a few
-# lines of functional hashing code, too slight to carry copyright.  The
-# 64-bit hash is Austin Appleby's public-domain MurmurHash64A algorithm, and
-# :47-88 and :141-186 are his public-domain MurmurHash2 and MurmurHash2A
-# from SMHasher, credited at :46.
+# include/xtl/xmultimethods.hpp:25-27 credits Loki's multimethods;
+# basic_fast_dispatcher (:191-341) has no Loki counterpart.  Its indexing
+# pattern (:195-204, :260-261, :263-276, :321-324) follows the
+# BasicFastDispatcher listing in Andrei Alexandrescu's Modern C++ Design
+# (2001) as two third-party transcriptions give it; the book itself was not
+# compared.  Unresolved, and no term is declared for it.
+# include/xtl/xhash.hpp:46 credits Austin Appleby's MurmurHash2 from
+# SMHasher: :47-88 and :141-186 are his public-domain MurmurHash2 and
+# MurmurHash2A, and the 64-bit hash (:107-140) is his public-domain
+# MurmurHash64A algorithm.  The dummy hash (:33-44), load_bytes (:96-105)
+# and the 64-bit hash's constant spelling and aligned-tail split share a
+# one-line comment and a few lines of code with libstdc++'s
+# libsupc++/hash_bytes.cc (gcc-7.1.0, GPL-3.0-or-later WITH
+# GCC-exception-3.1), which upstream does not credit.  Unresolved, and no
+# term is declared for it.
 include = [
   "LICENSE",
   "include",

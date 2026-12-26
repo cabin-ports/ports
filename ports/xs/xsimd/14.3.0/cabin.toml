@@ -17,11 +17,10 @@ license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND MIT AN
 # CC-BY-SA-4.0), sse2neon (MIT), fast-bitset-from-bool-array
 # (BSD-3-Clause) and Sun's fdlibm (SunPro, below).
 # Credited, with no license to ship: arch/xsimd_sse2.hpp:447-455 is
-# samyvilar/vect's _mm_srai_epi64 (vect_128.h:789-797 at d0cbf333, a
-# repository with no license), a five-intrinsic arithmetic-shift
-# emulation that leaves no real expressive choice; the division at
-# arch/xsimd_neon.hpp:1166 shares with Ne10's NE10_divc.neon.c only the
-# reciprocal-refinement steps NEON dictates; the averages of
+# samyvilar/vect's _mm_srai_epi64 (vect_128.h:789-797 at d0cbf333), whose
+# repository has no license (its terms are unresolved, and none is declared
+# for it); the division at arch/xsimd_neon.hpp:1166 shares with Ne10's
+# NE10_divc.neon.c only the reciprocal-refinement steps; the averages of
 # arch/xsimd_scalar.hpp:166-173 and
 # arch/common/xsimd_common_math.hpp:57-66 are Hacker's Delight's formula
 # (section 2-5), by way of https://stackoverflow.com/a/36046765; the

@@ -20,18 +20,16 @@ license = "BSL-1.0"
 # GetLineIntersectPt that only CLIPPER2_HI_PRECISION compiles
 # (CPP/Clipper2Lib/include/clipper2/clipper.core.h:891-948), adapted from
 # https://github.com/AngusJohnson/Clipper2/issues/317#issuecomment-1314023253.
-# Contributed to a repository that carries BSL-1.0, both come under its
-# terms (GitHub Terms of Service D.6), so the BSL-1.0 above covers them;
-# the macros are also too slight to carry copyright.  GetAngle
+# Both were contributed to upstream's repository, which carries BSL-1.0, and
+# no other term is declared for them.  GetAngle
 # (CPP/Clipper2Lib/src/clipper.triangulation.cpp:163-173) credits Stack
 # Overflow answer https://stackoverflow.com/a/3487062 by valdo, whose
-# revision 4 (2012-11-12, CC BY-SA 3.0) added the method it follows; no
-# CC BY-SA terms ship, because the code is the standard angle formula,
-# atan2 of the cross and dot products of two vector differences, which
-# the function dictates and which is too slight to carry copyright.  The
-# other Stack Overflow links name a standard idiom (clipper.core.h:664),
-# an explanation without code (clipper.offset.cpp:66) and Angus Johnson's
-# own merge sort, which he placed in the public domain
+# revision 4 (2012-11-12, CC BY-SA 3.0) added the method it follows, atan2
+# of the cross and dot products of two vector differences.  Whether that
+# license applies is unresolved, and no term is declared for it.  The other
+# Stack Overflow links name a standard idiom (clipper.core.h:664), an
+# explanation without code (clipper.offset.cpp:66) and Angus Johnson's own
+# merge sort, which he placed in the public domain
 # (clipper.engine.cpp:2400); the Wikipedia and MathWorld links name
 # formulas.
 include = ["CPP/Clipper2Lib", "LICENSE"]
