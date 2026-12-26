@@ -300,11 +300,9 @@ include = [
 # C on Arm64.
 #
 # Not reproduced: the shared library and its hidden visibility, which a static
-# library does not need; -fwrapv, which configure's hardening adds but a
-# registry package's cflags cannot carry, as upstream's CMake build also
-# omits it; and the configure arguments and flags wolfSSL_configure_args()
-# and wolfSSL_global_cflags() report, which return NULL here.  Not ported:
-# the examples, tests, benchmark and sniffer.
+# library does not need, and the configure arguments and flags
+# wolfSSL_configure_args() and wolfSSL_global_cflags() report, which return
+# NULL here.  Not ported: the examples, tests, benchmark and sniffer.
 [target.wolfssl]
 type = "library"
 sources = [
@@ -358,6 +356,8 @@ c-standard = "c11"
 # for long long and trailing enum commas (types.h:212-221 and 384-389).
 interface-c-standard = "c11"
 interface-cxx-standard = "c++11"
+# configure compiles with -fwrapv (m4/ax_harden_compiler_flags.m4:161).
+wrapv = true
 links = "wolfssl"
 
 # configure links libm and pthreads; on Linux the RNG's fork handlers also
