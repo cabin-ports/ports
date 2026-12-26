@@ -1,15 +1,18 @@
 # Checks that Cabin builds projects with non-ASCII paths and defines under this
 # machine's code page, or refuses to with a Ninja that does not read UTF-8.
 #
-# -Compiler: cl or clang-cl, by name or path, with its environment set.
-# -Expect:   build, or refuse for a Ninja that does not read UTF-8.
-# -Acp:      the code page that this machine must have.
+# -Compiler:   cl, clang-cl or g++, by name or path, with its environment set.
+# -Expect:     build, or refuse for a Ninja that does not read UTF-8.
+# -Acp:        the code page that this machine must have.
+# -InCodePage: the compiler takes its command line in that code page, so only
+#              characters that the code page has are expected to arrive.
 param(
     [Parameter(Mandatory = $true)][string]$Cabin,
     [Parameter(Mandatory = $true)][string]$Ninja,
     [Parameter(Mandatory = $true)][string]$Compiler,
     [Parameter(Mandatory = $true)][ValidateSet('refuse', 'build')][string]$Expect,
-    [Parameter(Mandatory = $true)][int]$Acp
+    [Parameter(Mandatory = $true)][int]$Acp,
+    [switch]$InCodePage
 )
 $ErrorActionPreference = 'Continue'
 $script:failed = 0
@@ -104,27 +107,29 @@ $defines]
 }
 
 # A library with one source for each character, named with it, and a program.
-function Test-Names([string[]]$want, [int[]]$codes) {
+# With $copies, so many of each belong to the program itself.
+function Test-Names([string[]]$want, [int[]]$codes, [int]$copies = 0) {
     $dir = New-Dir
     $sources = @(); $declarations = ''; $sum = '0'
-    foreach ($code in $codes) {
-        $name = 'n{0:X4}' -f $code
-        $file = "$name$([char]$code).cc"
-        Save (Join-Path $dir $file) "int $name() { return 0; }`n"
-        $sources += "`"$file`""
-        $declarations += "int $name();`n"
-        $sum += " + $name()"
+    foreach ($copy in 1..[Math]::Max(1, $copies)) {
+        foreach ($code in $codes) {
+            $name = 'n{0:X4}_{1}' -f $code, $copy
+            $file = "$name$([char]$code).cc"
+            Save (Join-Path $dir $file) "int $name() { return 0; }`n"
+            $sources += "`"$file`""
+            $declarations += "int $name();`n"
+            $sum += " + $name()"
+        }
     }
     Save (Join-Path $dir 'main.cc') "${declarations}int main() { return $sum; }`n"
-    Save (Join-Path $dir 'cabin.toml') (Get-Manifest @"
+    $app = if ($copies) { "sources = [`"main.cc`", $($sources -join ', ')]" } else { @"
+sources = ["main.cc"]
+deps = ["names"]
 [target.names]
 type = "library"
 sources = [$($sources -join ', ')]
-[target.app]
-type = "executable"
-sources = ["main.cc"]
-deps = ["names"]
-"@)
+"@ }
+    Save (Join-Path $dir 'cabin.toml') (Get-Manifest "[target.app]`ntype = `"executable`"`n$app`n")
     $got = Build $dir
     if ($got -eq 'built' -and (Start-App $dir) -ne 0) { $got = 'wrong program' }
     Step $want $got
@@ -177,16 +182,18 @@ function Plan([string]$dir) {
 
 $codePage = [Text.Encoding]::Default.CodePage
 $kind = [IO.Path]::GetFileNameWithoutExtension($Compiler)
-Write-Host "code page $codePage, compiler $kind, expect $Expect"
+Write-Host "code page $codePage, compiler $kind, expect $Expect, in code page: $InCodePage"
 Step @("$Acp") "$codePage"
 if ($script:failed) { exit 1 }
 
 $env:NINJA = $Ninja
 $env:CABIN_NO_CONFIG = '1'
 $env:CABIN_NET_OFFLINE = '1'
+$gnu = $kind -like '*g++*'
 $folder = Split-Path -Parent $Compiler
 if ($folder) { $env:PATH = $folder + [IO.Path]::PathSeparator + $env:PATH }
-$select = @('--cc', $Compiler, '--cxx', $Compiler)
+$select = @('--cc', $(if ($gnu) { $Compiler -replace 'g\+\+(\.exe)?$', 'gcc$1' } else { $Compiler }), '--cxx', $Compiler)
+if ($gnu -and $env:OS -eq 'Windows_NT') { $select += @('--target', 'x86_64-w64-mingw32') }
 $base = Join-Path ([IO.Path]::GetTempPath()) ('cabin-check-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 [void][IO.Directory]::CreateDirectory($base)
 
@@ -199,6 +206,11 @@ $ranges = @(
     (0xFF01..0xFF9F),
     (0x0391..0x03A1 + 0x0410..0x044F + 0x0840..0x0858 + 0x0860..0x086A)
 )
+# The characters that the code page has.
+function Get-Own([int[]]$codes) {
+    $page = [Text.Encoding]::Default
+    return @($codes | Where-Object { $page.GetString($page.GetBytes([string][char]$_)) -ceq [string][char]$_ })
+}
 $plain = 0x30..0x39 + 0x41..0x5A
 
 # ASCII builds with every Ninja.
@@ -213,13 +225,33 @@ if ($Expect -eq 'refuse') {
     Test-Names @('refused') $ranges[2]
     Test-Paths @('refused') (-join [char[]](0x65E5, 0x672C, 0x8A9E))
 } else {
+    # A GCC-style toolchain may be refused what its tools cannot be given.
+    $same = @('same text') + @(if ($gnu) { 'refused' })
+    $built = @('built') + @(if ($gnu) { 'refused' })
     foreach ($range in $ranges) {
-        Test-Defines @('same text') $range 0 $false
-        Test-Names @('built') $range
-        if ($kind -eq 'cl') { Test-Defines @('same text') $range 0 $true }
+        $own = Get-Own $range
+        if ($InCodePage) {
+            if ($own) { Test-Defines $same $own 0 $false }
+            Test-Defines @('same text', 'other text', 'refused') $range 0 $false
+        } else {
+            Test-Defines $same $range 0 $false
+        }
+        # The archiver and the linker of a GCC-style toolchain take the code page.
+        $names = if ($gnu) { $own } else { $range }
+        if ($names) { Test-Names $built $names }
+        if ($kind -eq 'cl') { Test-Defines $same $range 0 $true }
     }
-    Test-Defines @('same text') ($ranges[2] + $ranges[3] + $ranges[5]) 400 $false
-    Test-Paths @('built') (-join [char[]](0x2713, 0xE9, 0x65E5, 0x672C, 0x8A9E, 0x308B, 0x8868, 0xD45C))
+    if (-not $InCodePage) { Test-Defines $same ($ranges[2] + $ranges[3] + $ranges[5]) 400 $false }
+    $own = Get-Own (0xE9, 0xFC, 0x8868, 0x4E00, 0x30BD, 0x308B, 0xD45C, 0xAC00)
+    Test-Paths $built (-join [char[]]$own)
+    if (-not $gnu) {
+        # Spaces in names: a short and a long link, and a long library.
+        $spaces = 0xA0, 0x1680, 0x180E + 0x2000..0x200B + 0x2028, 0x2029, 0x202F, 0x205F, 0x3000
+        Test-Names $built $spaces 1
+        Test-Names $built $spaces 16
+        Test-Names $built ($spaces + $ranges[2] | Select-Object -Unique)
+        Test-Paths $built (-join [char[]](0x2713, 0xE9, 0x65E5, 0x672C, 0x8A9E, 0x308B, 0x8868, 0xD45C))
+    }
 }
 
 Set-Location -LiteralPath ([IO.Path]::GetTempPath())

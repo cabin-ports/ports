@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  CABIN_REF: 76c4be5dc0a4c91e1a46dd506857b678e65f86f4
+
 jobs:
   cabin:
     runs-on: windows-2022
@@ -16,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: cabinpkg/cabin
-          ref: 6060e39d8dca7cf50275c942747113b1e3f08fcf
+          ref: ${{ env.CABIN_REF }}
           persist-credentials: false
       - run: cargo build --locked -p cabinpkg --bin cabin
       - uses: actions/upload-artifact@v7.0.2
@@ -29,8 +32,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022]
-        acp: [932, 1252]
+        os: [windows-2022, windows-2025]
+        acp: [932, 936, 949, 950, 1252]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -53,7 +56,8 @@ jobs:
             --mount "type=bind,source=$env:VS,target=$env:VS,readonly" `
             --mount "type=bind,source=C:\Program Files (x86)\Windows Kits,target=C:\Program Files (x86)\Windows Kits,readonly" `
             --mount "type=bind,source=C:\Program Files\LLVM,target=C:\Program Files\LLVM,readonly" `
-            probe powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\all.ps1 -Acp ${{ matrix.acp }} > results.txt
+            --mount "type=bind,source=$env:MINGW,target=$env:MINGW,readonly" -e CABIN_REF `
+            probe powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\all.ps1 -Acp ${{ matrix.acp }} -MinGW $env:MINGW > results.txt
           "exit $LASTEXITCODE" >> results.txt
           openssl cms -encrypt -binary -aes256 -in results.txt -outform PEM -out results.pem probe/cert.pem
           if ($LASTEXITCODE) { throw 'could not encrypt the results' }

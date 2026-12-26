@@ -11,8 +11,6 @@ function Fetch($name, $sha, $url) {
   if ($LASTEXITCODE) { throw "could not unpack $name" }
 }
 $ninja = 'https://github.com/ninja-build/ninja/releases/download'
-Fetch ninja-1.10 bbde850d247d2737c5764c927d1071cbb1f1957dcabda4a130fa8547c12c695f "$ninja/v1.10.2/ninja-win.zip"
-Fetch ninja-1.11 524b344a1a9a55005eaf868d991e090ab8ce07fa109f1820d40e74642e289abc "$ninja/v1.11.1/ninja-win.zip"
 Fetch ninja-1.13 07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65 "$ninja/v1.13.2/ninja-win.zip"
 
 # What vcvars64 sets, for a container that has neither the registry keys nor vswhere.
@@ -42,4 +40,5 @@ docker run --isolation=process --name setup $image powershell -NoProfile -Comman
 docker commit setup probe | Out-Null
 if ($LASTEXITCODE) { throw 'could not make the image' }
 "VS=$vs" >> $env:GITHUB_ENV
+"MINGW=$(Split-Path (Split-Path (Get-Command g++.exe).Source))" >> $env:GITHUB_ENV
 exit 0
