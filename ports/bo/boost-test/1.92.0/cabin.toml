@@ -31,12 +31,17 @@ license = "BSL-1.0"
 "cabin-ports/boost-type-traits" = "=1.92.0"
 "cabin-ports/boost-utility" = "=1.92.0"
 
-# The static Unit Test Framework.  src/unit_test_main.cpp supplies
-# main(), so a consumer defines BOOST_TEST_MODULE and no main of its
-# own.  prg_exec_monitor and test_exec_monitor are left out: they are
-# alternative entry points (main() around the user's cpp_main or
-# test_main) built from the same sources, so a consumer links exactly
-# one of the three.
+[features]
+prg-exec-monitor = []
+test-exec-monitor = []
+
+# Upstream's three static libraries, each with a main() of its own, so a
+# program links exactly one.  A dependency on the bare package name means the
+# Unit Test Framework, whose src/unit_test_main.cpp supplies main(): a
+# consumer defines BOOST_TEST_MODULE and no main of its own.  The other two
+# run the user's cpp_main or test_main: feature `prg-exec-monitor` with
+# `cabin-ports/boost-test:boost_prg_exec_monitor`, and feature
+# `test-exec-monitor` with `cabin-ports/boost-test:boost_test_exec_monitor`.
 [target.boost_unit_test_framework]
 type = "library"
 sources = [
@@ -62,8 +67,89 @@ sources = [
 ]
 include-dirs = ["include"]
 cxx-standard = "c++14"
-interface-cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
 links = "boost_unit_test_framework"
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-assert", public = true },
+  { name = "cabin-ports/boost-bind", public = true },
+  { name = "cabin-ports/boost-config", public = true },
+  { name = "cabin-ports/boost-core", public = true },
+  { name = "cabin-ports/boost-detail", public = true },
+  { name = "cabin-ports/boost-exception", public = true },
+  { name = "cabin-ports/boost-function", public = true },
+  { name = "cabin-ports/boost-io", public = true },
+  { name = "cabin-ports/boost-iterator", public = true },
+  { name = "cabin-ports/boost-mpl", public = true },
+  { name = "cabin-ports/boost-numeric-conversion", public = true },
+  { name = "cabin-ports/boost-optional", public = true },
+  { name = "cabin-ports/boost-preprocessor", public = true },
+  { name = "cabin-ports/boost-smart-ptr", public = true },
+  { name = "cabin-ports/boost-type-traits", public = true },
+  { name = "cabin-ports/boost-utility", public = true },
+]
+
+[target.boost_prg_exec_monitor]
+type = "library"
+required-features = ["prg-exec-monitor"]
+sources = [
+  "src/cpp_main.cpp",
+  "src/debug.cpp",
+  "src/execution_monitor.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "boost_prg_exec_monitor"
+deps = [
+  { name = "cabin-ports/boost-algorithm", public = true },
+  { name = "cabin-ports/boost-assert", public = true },
+  { name = "cabin-ports/boost-bind", public = true },
+  { name = "cabin-ports/boost-config", public = true },
+  { name = "cabin-ports/boost-core", public = true },
+  { name = "cabin-ports/boost-detail", public = true },
+  { name = "cabin-ports/boost-exception", public = true },
+  { name = "cabin-ports/boost-function", public = true },
+  { name = "cabin-ports/boost-io", public = true },
+  { name = "cabin-ports/boost-iterator", public = true },
+  { name = "cabin-ports/boost-mpl", public = true },
+  { name = "cabin-ports/boost-numeric-conversion", public = true },
+  { name = "cabin-ports/boost-optional", public = true },
+  { name = "cabin-ports/boost-preprocessor", public = true },
+  { name = "cabin-ports/boost-smart-ptr", public = true },
+  { name = "cabin-ports/boost-type-traits", public = true },
+  { name = "cabin-ports/boost-utility", public = true },
+]
+
+[target.boost_test_exec_monitor]
+type = "library"
+required-features = ["test-exec-monitor"]
+sources = [
+  "src/compiler_log_formatter.cpp",
+  "src/debug.cpp",
+  "src/decorator.cpp",
+  "src/execution_monitor.cpp",
+  "src/framework.cpp",
+  "src/junit_log_formatter.cpp",
+  "src/plain_report_formatter.cpp",
+  "src/progress_monitor.cpp",
+  "src/results_collector.cpp",
+  "src/results_reporter.cpp",
+  "src/test_framework_init_observer.cpp",
+  "src/test_main.cpp",
+  "src/test_tools.cpp",
+  "src/test_tree.cpp",
+  "src/unit_test_log.cpp",
+  "src/unit_test_main.cpp",
+  "src/unit_test_monitor.cpp",
+  "src/unit_test_parameters.cpp",
+  "src/xml_log_formatter.cpp",
+  "src/xml_report_formatter.cpp",
+]
+include-dirs = ["include"]
+cxx-standard = "c++14"
+interface-cxx-standard = "c++11"
+links = "boost_test_exec_monitor"
 deps = [
   { name = "cabin-ports/boost-algorithm", public = true },
   { name = "cabin-ports/boost-assert", public = true },

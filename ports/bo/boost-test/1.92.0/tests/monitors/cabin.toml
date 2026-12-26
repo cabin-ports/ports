@@ -1,0 +1,22 @@
+[package]
+name = "monitors"
+version = "0.0.0"
+cxx-standard = "c++14"
+
+[dependencies]
+"cabin-ports/boost-test" = { version = "=1.92.0", features = ["prg-exec-monitor", "test-exec-monitor"] }
+
+[target.program]
+type = "test"
+sources = ["src/program.cc"]
+deps = ["cabin-ports/boost-test:boost_prg_exec_monitor"]
+
+[target.test-main]
+type = "test"
+sources = ["src/test_main.cc"]
+deps = ["cabin-ports/boost-test:boost_test_exec_monitor"]
+
+[target.framework]
+type = "test"
+sources = ["src/framework.cc"]
+deps = ["cabin-ports/boost-test"]
