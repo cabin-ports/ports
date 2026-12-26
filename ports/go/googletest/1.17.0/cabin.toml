@@ -10,6 +10,18 @@ description = "Write C++ unit tests and mocks with GoogleTest and GoogleMock."
 repository = "https://github.com/google/googletest"
 keywords = ["testing", "mocking"]
 license = "BSD-3-Clause"
+# The headers and sources of both libraries.  The rest is upstream's own build,
+# tests, samples and documentation; googletest/cmake/internal_utils.cmake holds
+# code from the CMake wiki, whose terms upstream does not state.
+include = [
+  "CONTRIBUTORS",
+  "LICENSE",
+  "README.md",
+  "googlemock/include",
+  "googlemock/src",
+  "googletest/include",
+  "googletest/src",
+]
 
 # GoogleTest's portable build is the single umbrella translation
 # unit gtest-all.cc, which #includes every gtest-*.cc implementation
