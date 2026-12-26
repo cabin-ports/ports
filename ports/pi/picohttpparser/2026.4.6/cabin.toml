@@ -9,15 +9,18 @@ version = "2026.4.6"
 description = "Parse HTTP requests and responses with a stateless parser."
 repository = "https://github.com/h2o/picohttpparser"
 keywords = ["http", "parser"]
-license = "MIT"
+# Upstream offers the MIT License or "the Perl license", which is itself a
+# choice of the Artistic License 1.0 or the GPL.
+license = "MIT OR Artistic-1.0-Perl OR GPL-1.0-or-later"
+# The library.  README.md:114 credits the benchmark to another project without
+# stating its terms, and test.c needs the picotest submodule, which is not in
+# the archive.
+include = ["README.md", "picohttpparser.c", "picohttpparser.h"]
 
 # picohttpparser is a single translation unit: picohttpparser.c plus
-# its header at the archive root. The repository's test.c/bench.c
-# and the picotest/ submodule directory (empty in the tarball) are
-# the upstream test harness, not part of the library. The optional
-# SSE4.2 fast path stays compile-time-gated behind __SSE4_2__, so
-# the default build is portable C; no defines or extra link
-# libraries are needed.
+# its header at the archive root. The optional SSE4.2 fast path stays
+# compile-time-gated behind __SSE4_2__, so the default build is
+# portable C; no defines or extra link libraries are needed.
 [target.picohttpparser]
 type = "library"
 sources = ["picohttpparser.c"]
