@@ -590,9 +590,7 @@ link-libs = ["m", "pthread"]
 defines = ["USING_GENERATED_CONFIG_H"]
 link-libs = ["dl"]
 
-# CMake's checks add these to what SDL_build_config_macos.h defines.  Upstream
-# links CoreHaptics and UniformTypeIdentifiers weakly, which Cabin cannot, so
-# programs need macOS 11 or newer.
+# CMake's checks add these to what SDL_build_config_macos.h defines.
 [target.'cfg(os = "macos")'.profile]
 defines = [
   "HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR_NP",
@@ -606,7 +604,6 @@ frameworks = [
   "Carbon",
   "Cocoa",
   "CoreAudio",
-  "CoreHaptics",
   "CoreMedia",
   "CoreVideo",
   "ForceFeedback",
@@ -615,8 +612,9 @@ frameworks = [
   "IOKit",
   "Metal",
   "QuartzCore",
-  "UniformTypeIdentifiers",
 ]
+# Not on every macOS that SDL runs on.
+weak-frameworks = ["CoreHaptics", "UniformTypeIdentifiers"]
 
 [target.'cfg(os = "windows")'.profile]
 defines = ["SDL_STORAGE_STEAM"]
