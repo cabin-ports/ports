@@ -92,7 +92,7 @@ include = [
 #
 # build.c writes the OpenCL kernels and the font as C++, as cl2cpp.cmake and
 # ocv_blob2hdr do.
-[target.core]
+[target.opencv_core]
 type = "library"
 sources = [
   "modules/core/src/algorithm.cpp",
@@ -202,7 +202,7 @@ deps = [
 ]
 links = "opencv_core"
 
-[target.core.instruction-sets]
+[target.opencv_core.instruction-sets]
 "modules/core/src/mathfuncs_core.avx.cpp" = ["avx"]
 "modules/core/src/mathfuncs_core.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/stat.sse4_2.cpp" = ["sse4.2"]
@@ -239,7 +239,7 @@ links = "opencv_core"
 "modules/core/src/transpose.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/core/src/dxt.avx2.cpp" = ["avx2", "f16c", "fma"]
 
-[target.flann]
+[target.opencv_flann]
 type = "library"
 sources = [
   "modules/flann/src/flann.cpp",
@@ -247,11 +247,11 @@ sources = [
 ]
 include-dirs = ["modules/flann/include"]
 deps = [
-  { name = "core", public = true },
+  { name = "opencv_core", public = true },
 ]
 links = "opencv_flann"
 
-[target.geometry]
+[target.opencv_geometry]
 type = "library"
 sources = [
   "modules/geometry/src/ap3p.cpp",
@@ -310,11 +310,11 @@ sources = [
 ]
 include-dirs = ["modules/geometry/include"]
 deps = [
-  { name = "flann", public = true },
+  { name = "opencv_flann", public = true },
 ]
 links = "opencv_geometry"
 
-[target.imgproc]
+[target.opencv_imgproc]
 type = "library"
 sources = [
   "modules/imgproc/src/accum.cpp",
@@ -378,13 +378,13 @@ sources = [
 ]
 include-dirs = ["modules/imgproc/include"]
 deps = [
-  { name = "geometry", public = true },
+  { name = "opencv_geometry", public = true },
   "cabin-ports/harfbuzz:harfbuzz-raster",
   "cabin-ports/zlib",
 ]
 links = "opencv_imgproc"
 
-[target.imgproc.instruction-sets]
+[target.opencv_imgproc.instruction-sets]
 "modules/imgproc/src/accum.sse4_1.cpp" = ["sse4.1"]
 "modules/imgproc/src/accum.avx.cpp" = ["avx"]
 "modules/imgproc/src/accum.avx2.cpp" = ["avx2", "f16c", "fma"]
@@ -422,7 +422,7 @@ links = "opencv_imgproc"
 "modules/imgproc/src/cabin_resize.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/imgproc/src/cabin_resize.sse4_1.cpp" = ["sse4.1"]
 
-[target.imgcodecs]
+[target.opencv_imgcodecs]
 type = "library"
 sources = [
   "modules/imgcodecs/src/bitstrm.cpp",
@@ -461,7 +461,7 @@ defines = [
   "HAVE_WEBP",
 ]
 deps = [
-  { name = "imgproc", public = true },
+  { name = "opencv_imgproc", public = true },
   "cabin-ports/libjpeg",
   "cabin-ports/libpng",
   "cabin-ports/libtiff:tiff",
@@ -473,7 +473,7 @@ deps = [
 ]
 links = "opencv_imgcodecs"
 
-[target.features]
+[target.opencv_features]
 type = "library"
 sources = [
   "modules/features/src/affine_feature.cpp",
@@ -500,18 +500,18 @@ sources = [
 ]
 include-dirs = ["modules/features/include"]
 deps = [
-  { name = "imgproc", public = true },
-  { name = "flann", public = true },
+  { name = "opencv_imgproc", public = true },
+  { name = "opencv_flann", public = true },
 ]
 links = "opencv_features"
 
-[target.features.instruction-sets]
+[target.opencv_features.instruction-sets]
 "modules/features/src/sift.sse4_1.cpp" = ["sse4.1"]
 "modules/features/src/sift.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/features/src/sift.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 "modules/features/src/cabin_fast.avx2.cpp" = ["avx2", "f16c", "fma"]
 
-[target.stereo]
+[target.opencv_stereo]
 type = "library"
 sources = [
   "modules/stereo/src/main.cpp",
@@ -521,11 +521,11 @@ sources = [
 ]
 include-dirs = ["modules/stereo/include"]
 deps = [
-  { name = "imgproc", public = true },
+  { name = "opencv_imgproc", public = true },
 ]
 links = "opencv_stereo"
 
-[target.video]
+[target.opencv_video]
 type = "library"
 sources = [
   "modules/video/src/bgfg_KNN.cpp",
@@ -558,16 +558,16 @@ sources = [
 ]
 include-dirs = ["modules/video/include"]
 deps = [
-  { name = "features", public = true },
+  { name = "opencv_features", public = true },
 ]
 links = "opencv_video"
 
-[target.video.instruction-sets]
+[target.opencv_video.instruction-sets]
 "modules/video/src/lkpyramid.sse4_1.cpp" = ["sse4.1"]
 "modules/video/src/lkpyramid.avx2.cpp" = ["avx2", "f16c", "fma"]
 "modules/video/src/lkpyramid.avx512_skx.cpp" = ["avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "f16c", "fma"]
 
-[target.photo]
+[target.opencv_photo]
 type = "library"
 sources = [
   "modules/photo/src/align.cpp",
@@ -596,11 +596,11 @@ sources = [
 ]
 include-dirs = ["modules/photo/include"]
 deps = [
-  { name = "imgproc", public = true },
+  { name = "opencv_imgproc", public = true },
 ]
 links = "opencv_photo"
 
-[target.objdetect]
+[target.opencv_objdetect]
 type = "library"
 sources = [
   "modules/objdetect/src/aruco/apriltag/apriltag_quad_thresh.cpp",
@@ -641,11 +641,11 @@ sources = [
 ]
 include-dirs = ["modules/objdetect/include"]
 deps = [
-  { name = "features", public = true },
+  { name = "opencv_features", public = true },
 ]
 links = "opencv_objdetect"
 
-[target.calib]
+[target.opencv_calib]
 type = "library"
 sources = [
   "modules/calib/src/calibration.cpp",
@@ -656,12 +656,12 @@ sources = [
 ]
 include-dirs = ["modules/calib/include"]
 deps = [
-  { name = "objdetect", public = true },
-  { name = "stereo", public = true },
+  { name = "opencv_objdetect", public = true },
+  { name = "opencv_stereo", public = true },
 ]
 links = "opencv_calib"
 
-[target.stitching]
+[target.opencv_stitching]
 type = "library"
 sources = [
   "modules/stitching/src/autocalib.cpp",
@@ -679,7 +679,7 @@ sources = [
 ]
 include-dirs = ["modules/stitching/include"]
 deps = [
-  { name = "features", public = true },
+  { name = "opencv_features", public = true },
 ]
 links = "opencv_stitching"
 
@@ -688,18 +688,18 @@ links = "opencv_stitching"
 type = "header-only"
 include-dirs = ["include"]
 deps = [
-  { name = "core", public = true },
-  { name = "flann", public = true },
-  { name = "geometry", public = true },
-  { name = "imgproc", public = true },
-  { name = "imgcodecs", public = true },
-  { name = "features", public = true },
-  { name = "stereo", public = true },
-  { name = "video", public = true },
-  { name = "photo", public = true },
-  { name = "objdetect", public = true },
-  { name = "calib", public = true },
-  { name = "stitching", public = true },
+  { name = "opencv_core", public = true },
+  { name = "opencv_flann", public = true },
+  { name = "opencv_geometry", public = true },
+  { name = "opencv_imgproc", public = true },
+  { name = "opencv_imgcodecs", public = true },
+  { name = "opencv_features", public = true },
+  { name = "opencv_stereo", public = true },
+  { name = "opencv_video", public = true },
+  { name = "opencv_photo", public = true },
+  { name = "opencv_objdetect", public = true },
+  { name = "opencv_calib", public = true },
+  { name = "opencv_stitching", public = true },
 ]
 
 # Functions compiled once more per instruction set, among which OpenCV picks as
@@ -710,7 +710,7 @@ deps = [
 # dot-product and half-precision instructions are used only when the compiler
 # already targets them, as Apple's does for macOS.
 [target.'cfg(arch = "x86_64")'.sources]
-core = [
+opencv_core = [
   "modules/core/src/mathfuncs_core.avx.cpp",
   "modules/core/src/mathfuncs_core.avx2.cpp",
   "modules/core/src/stat.sse4_2.cpp",
@@ -747,7 +747,7 @@ core = [
   "modules/core/src/transpose.avx2.cpp",
   "modules/core/src/dxt.avx2.cpp",
 ]
-imgproc = [
+opencv_imgproc = [
   "modules/imgproc/src/accum.sse4_1.cpp",
   "modules/imgproc/src/accum.avx.cpp",
   "modules/imgproc/src/accum.avx2.cpp",
@@ -785,13 +785,13 @@ imgproc = [
   "modules/imgproc/src/cabin_resize.avx2.cpp",
   "modules/imgproc/src/cabin_resize.sse4_1.cpp",
 ]
-features = [
+opencv_features = [
   "modules/features/src/sift.sse4_1.cpp",
   "modules/features/src/sift.avx2.cpp",
   "modules/features/src/sift.avx512_skx.cpp",
   "modules/features/src/cabin_fast.avx2.cpp",
 ]
-video = [
+opencv_video = [
   "modules/video/src/lkpyramid.sse4_1.cpp",
   "modules/video/src/lkpyramid.avx2.cpp",
   "modules/video/src/lkpyramid.avx512_skx.cpp",
@@ -801,7 +801,7 @@ video = [
 # Upstream passes GCC and Clang -fwrapv for these files, and -fsigned-char for
 # every file; Cabin has neither for C++.
 [target.'cfg(all(arch = "aarch64", not(os = "ios")))'.sources]
-core = [
+opencv_core = [
   "hal/carotene/src/absdiff.cpp",
   "hal/carotene/src/accumulate.cpp",
   "hal/carotene/src/add.cpp",
@@ -862,7 +862,7 @@ defines = ["CAROTENE_NS=carotene_o4t", "WITH_NEON"]
 frameworks = ["Accelerate"]
 
 [target.'cfg(not(any(os = "macos", os = "ios")))'.sources]
-core = [
+opencv_core = [
   "3rdparty/clapack/runtime/cblas_wrap.c",
   "3rdparty/clapack/runtime/dlamch_custom.c",
   "3rdparty/clapack/runtime/lapack_stubs.c",
@@ -906,7 +906,7 @@ core = [
 ]
 
 [target.'cfg(os = "macos")'.sources]
-imgcodecs = [
+opencv_imgcodecs = [
   "modules/imgcodecs/src/apple_conversions.mm",
   "modules/imgcodecs/src/macosx_conversions.mm",
 ]
