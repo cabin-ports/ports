@@ -1,7 +1,10 @@
+#include <INIReader.h>
 #include <ini.h>
 
 #include <cstdlib>
 #include <cstring>
+#include <string>
+#include <vector>
 
 struct State {
   int count;
@@ -26,5 +29,18 @@ int main() {
   if (s.port != 8080) return 4;
   // A line without '=' is reported as an error at its line number.
   if (ini_parse_string("[a]\nbroken\n", handler, &s) != 2) return 5;
+
+  // The C++ interface.
+  const std::string config =
+      "[user]\nname = Cabin\nlines = first\n  second\nactive = yes\npi = 3.25\nbig = 1000000000000\n";
+  const INIReader reader(config.data(), config.size());
+  if (reader.ParseError() != 0) return 6;
+  if (reader.GetString("user", "NAME", "") != "Cabin") return 7;
+  if (reader.Get("user", "lines", "") != "first\nsecond") return 8;
+  if (!reader.GetBoolean("user", "active", false) || reader.GetReal("user", "pi", 0) != 3.25) return 9;
+  if (reader.GetInteger64("user", "big", 0) != 1000000000000 || reader.GetInteger("user", "none", -1) != -1)
+    return 10;
+  if (reader.Sections() != std::vector<std::string>{"user"} || reader.HasValue("user", "none")) return 11;
+  if (INIReader("no-such-file.ini").ParseError() != -1) return 12;
   return 0;
 }
