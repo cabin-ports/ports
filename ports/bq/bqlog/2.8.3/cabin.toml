@@ -4,12 +4,6 @@ checksum = "sha256:63b2f801f417e4fd21abc891b0c8cb78542d3bb54b09dbeca812400e81f4c
 format = "tar.gz"
 strip-prefix = "BqLog-Release_2.8.3"
 
-# Upstream compiles src/bq_common/platform/mac_misc.mm on macOS; it is plain
-# C++, and Cabin compiles no .mm source, so this places it under a .cpp name.
-[[package.upstream.copy]]
-from = "src/bq_common/platform/mac_misc.mm"
-to = "src/bq_common/platform/mac_misc.cpp"
-
 [package]
 name = "cabin-ports/bqlog"
 version = "2.8.3"
@@ -124,7 +118,7 @@ defines = ["_FILE_OFFSET_BITS=64"]
 links = "BqLog"
 
 [target.'cfg(os = "macos")'.sources]
-BqLog = ["src/bq_common/platform/mac_misc.cpp"]
+BqLog = ["src/bq_common/platform/mac_misc.mm"]
 
 # Upstream's link libraries (src/CMakeLists.txt:335-348, 395-399): pthread,
 # but log and android on Android; libexecinfo, for backtrace(), where it
