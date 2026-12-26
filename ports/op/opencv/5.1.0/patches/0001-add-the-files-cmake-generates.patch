@@ -49,9 +49,18 @@
 +#define CV_CPU_COMPILE_AVX 1
 --- /dev/null
 +++ b/modules/core/src/cabin_avx2.hpp
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,4 @@
 +#include "cabin_avx.hpp"
++#define CV_CPU_COMPILE_FP16 1
++#define CV_CPU_COMPILE_FMA3 1
 +#define CV_CPU_COMPILE_AVX2 1
+--- /dev/null
++++ b/modules/core/src/cabin_avx512_skx.hpp
+@@ -0,0 +1,4 @@
++#include "cabin_avx2.hpp"
++#define CV_CPU_COMPILE_AVX_512F 1
++#define CV_CPU_COMPILE_AVX512_COMMON 1
++#define CV_CPU_COMPILE_AVX512_SKX 1
 --- /dev/null
 +++ b/modules/core/src/cabin_sse4_1.hpp
 @@ -0,0 +1,3 @@
@@ -110,13 +119,22 @@
 +#include "precomp.hpp"
 +#include "count_non_zero.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/count_non_zero.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "count_non_zero.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/count_non_zero.simd_declarations.hpp
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/count_non_zero.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -129,7 +147,7 @@
 +#endif
 --- /dev/null
 +++ b/modules/core/src/cv_cpu_config.h
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,38 @@
 +#if defined(__x86_64__) || defined(_M_X64)
 +#define CV_CPU_COMPILE_SSE 1
 +#define CV_CPU_BASELINE_COMPILE_SSE 1
@@ -139,8 +157,10 @@
 +#define CV_CPU_DISPATCH_COMPILE_SSE4_1 1
 +#define CV_CPU_DISPATCH_COMPILE_SSE4_2 1
 +#define CV_CPU_DISPATCH_COMPILE_AVX 1
++#define CV_CPU_DISPATCH_COMPILE_FP16 1
 +#define CV_CPU_DISPATCH_COMPILE_AVX2 1
-+#define CV_CPU_DISPATCH_FEATURES 0, CV_CPU_SSE4_1, CV_CPU_SSE4_2, CV_CPU_AVX, CV_CPU_AVX2
++#define CV_CPU_DISPATCH_COMPILE_AVX512_SKX 1
++#define CV_CPU_DISPATCH_FEATURES 0, CV_CPU_SSE4_1, CV_CPU_SSE4_2, CV_CPU_AVX, CV_CPU_FP16, CV_CPU_AVX2, CV_CPU_AVX512_SKX
 +#elif defined(__aarch64__) || defined(_M_ARM64)
 +#define CV_CPU_COMPILE_NEON 1
 +#define CV_CPU_BASELINE_COMPILE_NEON 1
@@ -274,15 +294,24 @@
 +#include "precomp.hpp"
 +#include "matmul.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/matmul.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "matmul.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/matmul.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/matmul.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -302,13 +331,22 @@
 +#include "precomp.hpp"
 +#include "mean.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/mean.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "mean.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/mean.simd_declarations.hpp
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/mean.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -340,15 +378,24 @@
 +#include "precomp.hpp"
 +#include "minmax.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/minmax.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "minmax.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/minmax.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/minmax.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -394,8 +441,15 @@
 +#include "precomp.hpp"
 +#include "norm.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/norm.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "norm.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/norm.simd_declarations.hpp
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,15 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/norm.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
@@ -404,7 +458,9 @@
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, AVX, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, AVX, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -479,15 +535,24 @@
 +#include "precomp.hpp"
 +#include "stat.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/stat.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "stat.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/stat.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/stat.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -507,13 +572,22 @@
 +#include "precomp.hpp"
 +#include "sum.simd.hpp"
 --- /dev/null
++++ b/modules/core/src/sum.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "sum.simd.hpp"
+--- /dev/null
 +++ b/modules/core/src/sum.simd_declarations.hpp
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../core/src/sum.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -564,15 +638,24 @@
 +#include "precomp.hpp"
 +#include "sift.simd.hpp"
 --- /dev/null
++++ b/modules/features/src/sift.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "sift.simd.hpp"
+--- /dev/null
 +++ b/modules/features/src/sift.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../features/src/sift.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -629,13 +712,22 @@
 +#include "precomp.hpp"
 +#include "bilateral_filter.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/bilateral_filter.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "bilateral_filter.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/bilateral_filter.simd_declarations.hpp
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/bilateral_filter.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -648,15 +740,24 @@
 +#include "precomp.hpp"
 +#include "box_filter.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/box_filter.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "box_filter.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/box_filter.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/box_filter.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -706,15 +807,24 @@
 +#include "precomp.hpp"
 +#include "color_hsv.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/color_hsv.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "color_hsv.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/color_hsv.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_hsv.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -734,15 +844,24 @@
 +#include "precomp.hpp"
 +#include "color_rgb.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/color_rgb.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "color_rgb.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/color_rgb.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_rgb.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -762,15 +881,24 @@
 +#include "precomp.hpp"
 +#include "color_yuv.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/color_yuv.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "color_yuv.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/color_yuv.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/color_yuv.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -824,15 +952,24 @@
 +#include "precomp.hpp"
 +#include "median_blur.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/median_blur.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "median_blur.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/median_blur.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/median_blur.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -908,13 +1045,22 @@
 +#include "precomp.hpp"
 +#include "sumpixels.simd.hpp"
 --- /dev/null
++++ b/modules/imgproc/src/sumpixels.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "sumpixels.simd.hpp"
+--- /dev/null
 +++ b/modules/imgproc/src/sumpixels.simd_declarations.hpp
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../imgproc/src/sumpixels.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
@@ -974,15 +1120,24 @@
 +#include "precomp.hpp"
 +#include "lkpyramid.simd.hpp"
 --- /dev/null
++++ b/modules/video/src/lkpyramid.avx512_skx.cpp
+@@ -0,0 +1,4 @@
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "../../core/src/cabin_avx512_skx.hpp"
++#include "precomp.hpp"
++#include "lkpyramid.simd.hpp"
+--- /dev/null
 +++ b/modules/video/src/lkpyramid.simd_declarations.hpp
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +#define CV_CPU_SIMD_FILENAME "../../../../../video/src/lkpyramid.simd.hpp"
 +#ifdef CV_CPU_DISPATCH_COMPILE_AVX2
 +#define CV_CPU_DISPATCH_MODE SSE4_1
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
 +#define CV_CPU_DISPATCH_MODE AVX2
 +#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
-+#define CV_CPU_DISPATCH_MODES_ALL AVX2, SSE4_1, BASELINE
++#define CV_CPU_DISPATCH_MODE AVX512_SKX
++#include "opencv2/core/private/cv_cpu_include_simd_declarations.hpp"
++#define CV_CPU_DISPATCH_MODES_ALL AVX512_SKX, AVX2, SSE4_1, BASELINE
 +#else
 +#define CV_CPU_DISPATCH_MODES_ALL BASELINE
 +#endif
