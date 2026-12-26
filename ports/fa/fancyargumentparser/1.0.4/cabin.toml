@@ -11,8 +11,8 @@ description = "Parse command-line arguments in C++ with a single header."
 repository = "https://github.com/simfeo/FancyArgumentParser"
 keywords = ["cli", "arguments"]
 license = "MIT"
-# Not ported: argparse.ixx, upstream's C++20 module wrapper of the same header,
-# as Cabin builds no modules; the tests and CI files.
+# Not ported: argparse.ixx, upstream's C++20 module wrapper of the same header;
+# the tests and CI files.
 include = ["LICENSE", "argparse.h"]
 
 # The header is included as "argparse.h".  C++11 is upstream's stated floor

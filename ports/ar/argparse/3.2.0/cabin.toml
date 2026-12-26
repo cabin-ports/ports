@@ -13,8 +13,7 @@ repository = "https://github.com/p-ranav/argparse"
 keywords = ["cli", "c++"]
 license = "MIT"
 # Not ported: module/argparse.cppm, upstream's C++20 named-module wrapper of
-# the same header, as Cabin builds no modules; the tests, samples and build
-# files.
+# the same header; the tests, samples and build files.
 include = ["LICENSE", "include"]
 
 [target.argparse]

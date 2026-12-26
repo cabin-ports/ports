@@ -57,7 +57,7 @@ interface-cxx-standard = "c++20"
 
 # libconfuse.la as src/Makefile.am builds it, without the NLS that
 # AM_GNU_GETTEXT makes optional (ENABLE_NLS stays undefined) and without
-# -DBUILDING_DLL: Cabin builds static libraries, so BUILDING_STATIC makes
+# -DBUILDING_DLL: this port builds a static library, so BUILDING_STATIC makes
 # confuse.h:39-48 declare no dllimport, for the library and its consumers.
 # Not ported: the autotools build, the examples, the documentation, the
 # translations and upstream's tests.

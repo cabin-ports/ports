@@ -16,8 +16,7 @@ license = "BSD-3-Clause"
 # file (that is also how upstream's own CMake builds the library).
 # GoogleMock is built into the same library, as upstream's
 # BUILD.bazel does, by the umbrella unit gmock-all.cc.  The main()
-# libraries (gtest_main.cc, gmock_main.cc) are not built: a Cabin
-# package resolves dependencies to its unique library target, so
+# libraries (gtest_main.cc, gmock_main.cc) are not built, so
 # consumers supply their own main calling InitGoogleTest (or
 # InitGoogleMock) + RUN_ALL_TESTS.
 [target.gtest]

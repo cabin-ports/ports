@@ -74,8 +74,8 @@ interface-cxx-standard = "c++11"
 [dependencies]
 "cabin-ports/egl-registry" = "=2024.9.9"
 
-# The two libraries CMake builds, as static libraries: upstream's default is
-# shared (CMakeLists.txt:57), for which Cabin has no target kind.
+# The two libraries CMake builds, as static libraries, where upstream's
+# default is shared (CMakeLists.txt:57).
 # <KHR/khrplatform.h> comes from egl-registry, as from the KHR package that
 # upstream's find_package(KHR) prefers to its copy in source/3rdparty
 # (source/glbinding/CMakeLists.txt:7-12).  Not ported: the tools, examples

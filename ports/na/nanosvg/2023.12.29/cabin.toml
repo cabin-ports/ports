@@ -39,9 +39,8 @@ include = ["LICENSE.txt", "src"]
 # NANOSVG_IMPLEMENTATION before including <nanosvg.h>, and
 # NANOSVGRAST_IMPLEMENTATION before <nanosvgrast.h>.  Upstream's
 # CMakeLists.txt instead copies each header to a .c file and compiles it into
-# a static library (nanosvg, nanosvgrast), which Cabin cannot express without
-# adding sources.  The headers need C11 (the anonymous union in NSVGpaint)
-# and C++11 (long long, strtoll).
+# a static library (nanosvg, nanosvgrast).  The headers need C11 (the
+# anonymous union in NSVGpaint) and C++11 (long long, strtoll).
 [target.nanosvg]
 type = "header-only"
 include-dirs = ["src"]

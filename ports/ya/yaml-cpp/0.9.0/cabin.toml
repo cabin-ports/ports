@@ -18,8 +18,7 @@ include = ["LICENSE", "include", "src"]
 # YAML_CPP_BUILD_CONTRIB includes by default.  The sources include
 # their private headers relative to themselves, so only include/ is an
 # include directory.  Not ported: the parse tools in util/
-# (YAML_CPP_BUILD_TOOLS) and the shared-library build, for which Cabin
-# has no target kind.
+# (YAML_CPP_BUILD_TOOLS) and the shared-library build.
 #
 # Upstream defects this release keeps, unpatched:
 # - contrib/graphbuilder.h declares GraphBuilderInterface's destructor

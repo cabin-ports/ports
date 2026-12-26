@@ -34,13 +34,12 @@ include = [
 # The static runtime library upstream's CMake builds (FLATBUFFERS_BUILD_FLATLIB):
 # the builder, verifier and FlexBuffers headers plus the schema and JSON
 # parser, text generator and reflection support, with include/flatbuffers
-# as CMake installs it.  Not ported: the flatc schema compiler, which
-# consumers run on the build host to generate *_generated.h headers and
-# which a Cabin build cannot run; flathash; the shared-library build;
-# the gRPC integration (flatbuffers/grpc.h includes gRPC's headers, which
-# this package does not depend on); and CMake's
-# FLATBUFFERS_MAX_PARSING_DEPTH override, so the parser keeps idl.h's
-# nesting limit of 64.
+# as CMake installs it.  The flatc schema compiler, which generates
+# *_generated.h headers, is the package cabin-ports/flatc.  Not ported:
+# flathash; the shared-library build; the gRPC integration
+# (flatbuffers/grpc.h includes gRPC's headers, which this package does not
+# depend on); and CMake's FLATBUFFERS_MAX_PARSING_DEPTH override, so the
+# parser keeps idl.h's nesting limit of 64.
 #
 # CMake defines FLATBUFFERS_LOCALE_INDEPENDENT for the library from a
 # strtof_l/strtoull_l probe.  It is left to include/flatbuffers/base.h,

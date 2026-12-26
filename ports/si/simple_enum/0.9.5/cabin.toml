@@ -15,9 +15,8 @@ include = ["LICENSE", "include"]
 
 # C++20 is the standard upstream documents for the core (docs/compiler_and_standard_support.md:18).
 # Not ported: ext_support/ (fmt and glaze support) and module/.
-# enum_bitfield.h uses explicit object parameters and needs C++23, which Cabin cannot request
-# from cl (measured, Apple clang 21 -std=c++20: "explicit object parameters are incompatible
-# with C++ standards before C++2b").
+# enum_bitfield.h uses explicit object parameters and needs C++23 (measured, Apple clang 21
+# -std=c++20: "explicit object parameters are incompatible with C++ standards before C++2b").
 [target.simple_enum]
 type = "header-only"
 include-dirs = ["include"]
