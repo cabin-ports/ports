@@ -1,4 +1,4 @@
-# Temporary probe: which code page a program on a hosted Windows runner can get.
+# Temporary probe: Cabin and its tools on Windows with an East Asian code page.
 name: CI
 
 on:
@@ -9,7 +9,23 @@ permissions:
   contents: read
 
 jobs:
+  cabin:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: cabinpkg/cabin
+          ref: 6060e39d8dca7cf50275c942747113b1e3f08fcf
+          persist-credentials: false
+      - run: cargo build --locked -p cabinpkg --bin cabin
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cabin
+          path: target/debug/cabin.exe
+          retention-days: 3
   code-pages:
+    needs: cabin
     strategy:
       fail-fast: false
       matrix:
@@ -17,51 +33,28 @@ jobs:
           - { os: windows-2022, tag: ltsc2022 }
           - { os: windows-2025, tag: ltsc2025 }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: A program with a code page in its manifest
-        if: ${{ !cancelled() }}
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: cabin
+          path: cabin
+      - name: Tools and images
+        shell: pwsh
+        run: ./probe/host.ps1 -Tag ${{ matrix.tag }}
+      - name: Tools in the containers
         shell: pwsh
         run: |
-          mkdir work | Out-Null; cd work
-          '#include <stdio.h>
-          #include <windows.h>
-          int main(void) { printf("ACP %u OEM %u\n", GetACP(), GetOEMCP()); return 0; }' | Set-Content acp.c
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
-          "@call `"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul`r`n@cl /nologo acp.c /link /MANIFEST:NO >nul`r`n@for %%l in (ja-JP zh-CN ko-KR zh-TW UTF-8) do @(copy acp.exe acp-%%l.exe >nul && mt -nologo -manifest %%l.manifest -outputresource:acp-%%l.exe;1)" | Set-Content build.bat
-          foreach ($l in 'ja-JP','zh-CN','ko-KR','zh-TW','UTF-8') {
-            "<assembly xmlns=`"urn:schemas-microsoft-com:asm.v1`" manifestVersion=`"1.0`"><application xmlns=`"urn:schemas-microsoft-com:asm.v3`"><windowsSettings><activeCodePage xmlns=`"http://schemas.microsoft.com/SMI/2019/WindowsSettings`">$l</activeCodePage></windowsSettings></application></assembly>" | Set-Content "$l.manifest"
+          Copy-Item cabin\cabin.exe C:\probe
+          foreach ($acp in 932, 936, 949, 950) {
+            docker run --rm --isolation=process `
+              --mount type=bind,source=C:\probe,target=C:\probe,readonly `
+              --mount "type=bind,source=$env:VS,target=$env:VS,readonly" `
+              --mount "type=bind,source=C:\Program Files (x86)\Windows Kits,target=C:\Program Files (x86)\Windows Kits,readonly" `
+              --mount "type=bind,source=C:\Program Files\LLVM,target=C:\Program Files\LLVM,readonly" `
+              "a$acp" powershell -NoProfile -ExecutionPolicy Bypass -File C:\probe\tools.ps1
           }
-          cmd /c build.bat
-          "no manifest: $(./acp.exe)"
-          foreach ($l in 'ja-JP','zh-CN','ko-KR','zh-TW','UTF-8') { "manifest ${l}: $(& "./acp-$l.exe")" }
-      - name: Containers
-        if: ${{ !cancelled() }}
-        shell: pwsh
-        env:
-          IMAGE: mcr.microsoft.com/windows/servercore:${{ matrix.tag }}
-        run: |
-          mkdir share | Out-Null
-          @'
-          Add-Type -Namespace W -Name K -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint GetACP(); [DllImport("kernel32.dll")] public static extern uint GetOEMCP();'
-          $r = Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage
-          "ACP $([W.K]::GetACP()) OEM $([W.K]::GetOEMCP()) registry $($r.ACP)/$($r.OEMCP) locale $((Get-WinSystemLocale).Name)"
-          '@ | Set-Content share\acp.ps1
-          docker version --format '{{.Server.Version}} {{.Server.Os}}'
-          docker images --format '{{.Repository}}:{{.Tag}}'
-          docker pull --quiet $env:IMAGE
-          $mount = "$PWD\share:C:\share"
-          function Show($image) { docker run --rm --isolation=process -v $mount $image powershell -NoProfile -ExecutionPolicy Bypass -File C:\share\acp.ps1 }
-          "as shipped: $(Show $env:IMAGE)"
-          foreach ($l in @('ja-JP', 932), @('zh-CN', 936), @('ko-KR', 949), @('zh-TW', 950)) {
-            docker run --isolation=process --name "a$($l[1])" $env:IMAGE powershell -NoProfile -Command "Set-WinSystemLocale $($l[0])"
-            docker commit "a$($l[1])" "a$($l[1])" | Out-Null
-            "Set-WinSystemLocale $($l[0]): $(Show "a$($l[1])")"
-          }
-          docker run --isolation=process --name r932 $env:IMAGE powershell -NoProfile -Command "Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage -Name ACP -Value 932; Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage -Name OEMCP -Value 932"
-          docker commit r932 r932 | Out-Null
-          "registry 932: $(Show r932)"
           exit 0
