@@ -3,6 +3,10 @@ url = "https://github.com/Immediate-Mode-UI/Nuklear/archive/refs/tags/v4.13.4.ta
 checksum = "sha256:1ce8e78346017518810e3307d85e0b8f701e5ee2f5c34ab9203d99f2ab73ff77"
 format = "tar.gz"
 strip-prefix = "Nuklear-4.13.4"
+# For the cursor bitmap and base85 decoders in nuklear.h,
+# LICENSE.imgui is LICENSE from ocornut/imgui v1.49, SHA-256
+# 0a52f6d4954d4054faa85b1a6e25dc36562283dcb10d9b1f7d6c105e176be253.
+patches = ["patches/0001-add-the-dear-imgui-license.patch"]
 
 [package]
 name = "cabin-ports/nuklear"
@@ -18,7 +22,7 @@ keywords = ["gui", "c"]
 # nuklear.h:6529-6530 credits Wikipedia's fast inverse square root article for
 # nk_inv_sqrt; its copyright significance is uncertain.
 license = "MIT"
-include = ["LICENSE", "nuklear.h"]
+include = ["LICENSE", "LICENSE.imgui", "nuklear.h", "patches"]
 
 # The single-header library; consumers write `#include <nuklear.h>` and
 # define NK_IMPLEMENTATION in one C or C++ file (README.md:37-42), with the
