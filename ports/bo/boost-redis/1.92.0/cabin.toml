@@ -3,6 +3,15 @@ url = "https://github.com/boostorg/redis/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:567726d8fa9cb8538d6e83caf1cfc37ab783a60aec8c9ac50c46853509865804"
 format = "tar.gz"
 strip-prefix = "redis-boost-1.92.0"
+# The patch adds notices for the Boost.System and Boost.MySQL adaptations in
+# impl/log_utils.hpp and detail/coroutine.hpp. It quotes Boost 1.92.0 headers
+# boost/system/detail/error_code.hpp:4-9 and boost/mysql/impl/internal/coroutine.hpp:2-5.
+# It also copies the following LICENSE files for the echo server benchmarks.
+# LICENSE.libuv comes from libuv/libuv at 06948c6ee502862524f233af4e2c3e4ca876f5f6
+# (sha256:5daa11a4a5d0133fdc3d4867315756ab32bab277590056d7478c37c86c8db966).
+# LICENSE.tokio comes from the tokio 1.20.0 crate pinned in the benchmark lockfile
+# (sha256:697fc7385b1b0593f77d00db6e3ae8c146c2ccef505c4f09327bbedf952bfe35).
+patches = ["patches/0001-add-adaptation-and-benchmark-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-redis"
@@ -10,7 +19,10 @@ version = "1.92.0"
 description = "Communicate with Redis asynchronously using Boost.Asio."
 repository = "https://github.com/boostorg/redis"
 keywords = ["redis", "async", "boost"]
-license = "BSL-1.0"
+license = "BSL-1.0 AND MIT"
+# The C and Rust echo servers in benchmarks/ adapt the MIT examples credited in
+# doc/modules/ROOT/pages/benchmarks.adoc:51-52. The Tokio 1.20.0 example differs in
+# imports, runtime settings and port. The libuv example differs in port and backlog.
 
 [dependencies]
 "cabin-ports/boost-asio" = "=1.92.0"
