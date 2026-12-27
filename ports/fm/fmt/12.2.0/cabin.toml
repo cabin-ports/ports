@@ -35,7 +35,18 @@ strip-prefix = "fmt-12.2.0"
 # of this Software are embedded into a machine-executable object form of such
 # source code, you may redistribute such embedded portions in such object form
 # without including the above copyright and permission notices.
-patches = ["patches/0001-negate-the-fallback-uint128.patch"]
+#
+# Patch 0002 adds the notices for the generated is_printable code in
+# format-inl.h.  fmt's support/printable.py credits Rust's generator.
+# LICENSE.rust comes from
+# https://raw.githubusercontent.com/rust-lang/rust/1.92.0/LICENSE-MIT
+# (sha256:b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1).
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = [
+  "patches/0001-negate-the-fallback-uint128.patch",
+  "patches/0002-add-notices-for-printable-tables.patch",
+]
 
 [package]
 name = "cabin-ports/fmt"
@@ -46,10 +57,22 @@ documentation = "https://fmt.dev/"
 keywords = ["formatting", "text", "c++"]
 # The sources follow format.h's MIT notice with its optional exception;
 # LICENSE carries the MIT text without it.
-license = "MIT WITH fmt-exception AND MIT"
+# The printable tables in format-inl.h match UnicodeData.txt from
+# Unicode 13.0.0 (Unicode-3.0).  The range lookup follows Rust's
+# MIT-licensed printable helper.
+license = "MIT WITH fmt-exception AND MIT AND Unicode-3.0"
 # Leaves out support/: its Sublime syntax file carries no notice, and its
 # docopt and Rust-derived scripts point to MIT texts upstream does not ship.
-include = ["LICENSE", "README.md", "doc/LICENSE-exception", "include", "patches", "src"]
+include = [
+  "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.rust",
+  "README.md",
+  "doc/LICENSE-exception",
+  "include",
+  "patches",
+  "src",
+]
 
 # CMake also builds fmt-c by default. Keep its C wrapper as a separate
 # object in the same archive so the bare dependency still resolves to
