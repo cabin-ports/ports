@@ -37,7 +37,14 @@ strip-prefix = "pfr-boost-1.92.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-exclude-clang-from-gcc7-alignment-workaround.patch"]
+#
+# Patch 0002 adds the notice for the hash functions in detail/functional.hpp.
+# It quotes include/boost/container_hash/hash.hpp lines 2–4 at the revision
+# PFR cites, boostorg/container_hash 171c012d4723c5e93cc7cffe42919afdf8b27dfa.
+patches = [
+  "patches/0001-exclude-clang-from-gcc7-alignment-workaround.patch",
+  "patches/0002-add-the-container-hash-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-pfr"
@@ -45,7 +52,10 @@ version = "1.92.0"
 description = "Inspect fields of user-defined C++ types through reflection."
 repository = "https://github.com/boostorg/pfr"
 keywords = ["reflection", "boost"]
-license = "BSL-1.0"
+# include/boost/pfr/detail/functional.hpp:128-132 identifies MurmurHash
+# code in the hash functions and quotes Austin Appleby's public domain
+# dedication for MurmurHash3.
+license = "BSL-1.0 AND LicenseRef-PublicDomain"
 
 [target.boost_pfr]
 type = "header-only"
