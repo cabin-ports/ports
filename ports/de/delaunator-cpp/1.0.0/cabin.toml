@@ -3,6 +3,10 @@ url = "https://github.com/abellgithub/delaunator-cpp/archive/refs/tags/v1.0.0.ta
 checksum = "sha256:27fdcbd92b3d0147a3952ee61fb34e86cfc3e87b7fb05afccca045582d0a83f4"
 format = "tar.gz"
 strip-prefix = "delaunator-cpp-1.0.0"
+# Patch 0001 adds the ISC grant named in THIRD-PARTY-NOTICES
+# from mapbox/delaunator at ee12be3585b5c541f6c778b9e50261d20e44b5e3,
+# LICENSE (sha256:27043d1a6a0e1985fde12660decbbd3b23c67de900b00609c90d4f0aa492f425).
+patches = ["patches/0001-add-delaunator-license.patch"]
 
 [package]
 name = "cabin-ports/delaunator-cpp"
@@ -14,9 +18,11 @@ keywords = ["triangulation", "c++"]
 license = "MIT AND ISC"
 include = [
   "LICENSE",
+  "LICENSE.delaunator",
   "README.md",
   "THIRD-PARTY-NOTICES",
   "include",
+  "patches",
 ]
 
 # Consumers include <delaunator.hpp>.
