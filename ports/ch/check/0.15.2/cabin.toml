@@ -33,12 +33,17 @@ version = "0.15.2"
 description = "Write and run unit tests for C code."
 repository = "https://github.com/libcheck/check"
 keywords = ["testing", "c"]
-# include/check.h:44-50 and lib/libcompat.h:28-34 credit Stack Overflow
-# answer 1936745 for GCC_VERSION_AT_LEAST; its copyright significance is
-# uncertain.
+# The comments above GCC_VERSION_AT_LEAST in include/check.h and
+# lib/libcompat.h cite Stack Overflow answer 1936745. Its passage on
+# __GNUC_PATCHLEVEL__ matches the GCC 4.4.2 preprocessor manual. The
+# terms for that passage remain unresolved.
 license = "LGPL-2.1-or-later"
+# Omit src/CMakeLists.txt, whose Windows naming comment quotes Stack
+# Overflow answer 2152157. The port does not run the upstream CMake build.
 include = [
+  "AUTHORS",
   "COPYING.LESSER",
+  "THANKS",
   "cabin/config.h",
   "include",
   "lib/alarm.c",
@@ -54,7 +59,26 @@ include = [
   "lib/timer_create.c",
   "lib/timer_delete.c",
   "lib/timer_settime.c",
-  "src",
+  "src/.cvsignore",
+  "src/Makefile.am",
+  "src/check.c",
+  "src/check.h.in",
+  "src/check_error.c",
+  "src/check_error.h",
+  "src/check_impl.h",
+  "src/check_list.c",
+  "src/check_list.h",
+  "src/check_log.c",
+  "src/check_log.h",
+  "src/check_msg.c",
+  "src/check_msg.h",
+  "src/check_pack.c",
+  "src/check_pack.h",
+  "src/check_print.c",
+  "src/check_print.h",
+  "src/check_run.c",
+  "src/check_str.c",
+  "src/check_str.h",
 ]
 
 # libcheck as src/CMakeLists.txt builds it, static, with the lib/ sources it
