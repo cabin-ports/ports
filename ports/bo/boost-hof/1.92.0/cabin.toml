@@ -11,6 +11,16 @@ description = "Compose and transform C++ functions with higher-order functions."
 repository = "https://github.com/boostorg/hof"
 keywords = ["functions", "boost"]
 license = "BSL-1.0"
+# The manual reproduces example/static_if.cpp, which credits a sample from
+# Baptiste Wicht without giving the sample's terms.
+include = [
+  "doc/src/acknowledgements.md",
+  "doc/src/license.md",
+  "include",
+  "LICENSE.md",
+  "meta",
+  "README.md",
+]
 
 [target.boost_hof]
 type = "header-only"

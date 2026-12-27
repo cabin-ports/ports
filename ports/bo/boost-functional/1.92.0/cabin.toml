@@ -15,6 +15,26 @@ description = "Inspect and adapt C++ function objects and predicates."
 repository = "https://github.com/boostorg/functional"
 keywords = ["functions"]
 license = "BSL-1.0"
+# The optional test/function_test.cpp reproduces correspondence about specific
+# licensing edits. Its terms for redistribution are unclear.
+include = [
+  "binders.html",
+  "doc",
+  "factory",
+  "forward",
+  "function_traits.html",
+  "hash",
+  "include",
+  "index.html",
+  "LICENSE_1_0.txt",
+  "mem_fun.html",
+  "meta",
+  "negators.html",
+  "overloaded_function",
+  "patches",
+  "ptr_fun.html",
+  "sublibs",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"

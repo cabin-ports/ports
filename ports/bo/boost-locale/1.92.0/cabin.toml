@@ -11,6 +11,17 @@ description = "Handle Unicode text and adapt C++ applications to different local
 repository = "https://github.com/boostorg/locale"
 keywords = ["unicode", "localization", "boost"]
 license = "BSL-1.0"
+# Keep the credits without the Doxygen theme and logo images, whose separate
+# terms are unclear.
+include = [
+  "doc/special_thanks.txt",
+  "doc/templates/footer.html",
+  "include",
+  "LICENSE",
+  "meta",
+  "README.md",
+  "src",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"

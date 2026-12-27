@@ -15,6 +15,18 @@ description = "Test set membership with Bloom filters."
 repository = "https://github.com/boostorg/bloom"
 keywords = ["bloom-filter", "boost"]
 license = "BSL-1.0"
+# Keep the debugger helpers and credits. The tutorial embeds a Visual Studio
+# screenshot (doc/img/natvis.png) whose reuse terms are unclear.
+include = [
+  "doc/bloom/acknowledgements.adoc",
+  "doc/bloom/copyright.adoc",
+  "extra",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "README.md",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"

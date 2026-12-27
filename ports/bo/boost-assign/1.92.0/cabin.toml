@@ -11,6 +11,20 @@ description = "Fill C++ containers with fixed or generated values."
 repository = "https://github.com/boostorg/assign"
 keywords = ["containers"]
 license = "BSL-1.0"
+# Keep the five examples linked by doc/index.html. The optional test/Jamfile.v2
+# adapts a WinAPI rule without its original author notice.
+include = [
+  "doc",
+  "include",
+  "LICENSE",
+  "meta",
+  "README.md",
+  "test/array.cpp",
+  "test/list_inserter.cpp",
+  "test/list_of.cpp",
+  "test/list_of_workaround.cpp",
+  "test/std.cpp",
+]
 
 [dependencies]
 "cabin-ports/boost-array" = "=1.92.0"

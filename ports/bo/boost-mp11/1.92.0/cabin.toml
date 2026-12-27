@@ -15,6 +15,19 @@ description = "Write template metaprograms with C++11 types and algorithms."
 repository = "https://github.com/boostorg/mp11"
 keywords = ["metaprogramming", "boost"]
 license = "BSL-1.0"
+# The optional doc/article tutorials present Eric Niebler's tuple_cat solution
+# and quote the C++11 standard. Their reuse terms are unclear.
+include = [
+  "doc/mp11",
+  "doc/mp11.adoc",
+  "doc/mp11-docinfo-footer.html",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "README.md",
+  "tools",
+]
 
 [target.boost_mp11]
 type = "header-only"

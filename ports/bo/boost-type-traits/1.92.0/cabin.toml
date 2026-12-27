@@ -15,6 +15,19 @@ description = "Query properties of C++ types at compile time."
 repository = "https://github.com/boostorg/type_traits"
 keywords = ["types", "boost"]
 license = "BSL-1.0"
+# The optional test/integral_constant_test.cpp adapts a cppreference example
+# without specifying the terms for that example.
+include = [
+  "cxx_type_traits.htm",
+  "doc",
+  "examples",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "README.md",
+  "tools",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"

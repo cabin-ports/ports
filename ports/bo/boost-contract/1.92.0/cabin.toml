@@ -11,38 +11,16 @@ description = "Check preconditions, postconditions and other C++ contracts."
 repository = "https://github.com/boostorg/contract"
 keywords = ["contracts", "boost"]
 license = "BSL-1.0"
-# `include` lists the tree without example/, examples nothing here builds;
-# several reprogram examples from books (Meyer's OOSC, Mitchell and McKim's)
-# and from N1962, whose terms are not established.  It also leaves out
-# test/cmake_test/, upstream's CMake smoke test, whose main.cpp is a copy of
-# example/mitchell02/stack.cpp.
+# The manual quotes Hoare and Meyer. The examples adapt code from Meyer's
+# OOSC, Mitchell and McKim's book and N1962. The CMake smoke test copies
+# example/mitchell02/stack.cpp. Their reuse terms are unclear.
 include = [
-  ".gitattributes",
-  ".github",
-  ".gitignore",
-  "CMakeLists.txt",
-  "LICENSE_1_0.txt",
-  "README.md",
-  "appveyor.yml",
-  "build.jam",
-  "doc",
+  "doc/acknowledgments.qbk",
   "include",
-  "index.html",
+  "LICENSE_1_0.txt",
   "meta",
+  "README.md",
   "src",
-  "test/Jamfile.v2",
-  "test/call_if",
-  "test/check",
-  "test/constructor",
-  "test/destructor",
-  "test/detail",
-  "test/disable",
-  "test/function",
-  "test/invariant",
-  "test/old",
-  "test/public_function",
-  "test/result",
-  "test/specify",
 ]
 
 [dependencies]
