@@ -34,7 +34,14 @@ strip-prefix = "mDNSResponder-mDNSResponder-2881.120.11"
 # ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fix-msvc-build.patch"]
+#
+# LICENSE links to the Apache License 2.0. Patch 0002 adds its text from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-fix-msvc-build.patch",
+  "patches/0002-add-the-apache-license.patch",
+]
 
 # dns_sd.h is the one header upstream installs (mDNSPosix/Makefile:302);
 # mDNSShared also holds private headers such as general.h, so it stays off
@@ -52,6 +59,7 @@ keywords = ["dns", "networking"]
 license = "BSD-3-Clause AND Apache-2.0"
 include = [
   "LICENSE",
+  "LICENSE.Apache-2.0",
   "include",
   "mDNSCore/mdns_strict.h",
   "mDNSShared/CommonServices.h",
