@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/thread/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:b7c6aa98627af2e0e1e5dde53f2e028c91dce802349222756c0f63b5d1684e73"
 format = "tar.gz"
 strip-prefix = "thread-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 # include/boost/thread/detail/{invoke,invoker,make_tuple_indices}.hpp and 260
 # tests adapt libc++ code under its MIT and University of Illinois/NCSA dual
 # licence.
@@ -34,6 +38,8 @@ include = [
   "src",
   "test",
   "tutorial",
+  "LICENSE_1_0.txt",
+  "patches",
 ]
 
 [dependencies]

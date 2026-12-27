@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/chrono/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:d0a77a26df5edb589bd77fee7296555c34206fb6a07497896d7590fdf850fd92"
 format = "tar.gz"
 strip-prefix = "chrono-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 # include/boost/chrono/detail/scan_keyword.hpp and io/time_point_io.hpp, and 44
 # tests, adapt libc++ code under its MIT and University of Illinois/NCSA dual
 # licence.
@@ -34,6 +38,8 @@ include = [
   "src",
   "sublibs",
   "test",
+  "LICENSE_1_0.txt",
+  "patches",
 ]
 
 [dependencies]

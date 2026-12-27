@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/intrusive/archive/refs/tags/boost-1.92.0.tar.
 checksum = "sha256:1df09194b4e223cbc86616d6747f6df35d3bb2b24456a58e4fb5b8483ca37f26"
 format = "tar.gz"
 strip-prefix = "intrusive-boost-1.92.0"
+# Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
+# archive lacks, from boostorg/boost at tag boost-1.92.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 # include/boost/intrusive/rbtree_algorithms.hpp:115-127 reproduces, lightly
 # edited, SGI stl_tree.h's description of its red-black tree, and
 # treap_algorithms.hpp:71-79 its points (1) and (2); HP's 1994 and SGI's
