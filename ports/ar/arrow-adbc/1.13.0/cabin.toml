@@ -5,6 +5,10 @@ url = "https://github.com/apache/arrow-adbc/releases/download/apache-arrow-adbc-
 checksum = "sha256:de2910f951eeb3c57d882e621a32d133580cc6b0ad01ac25056f4ac709b8b2c0"
 format = "tar.gz"
 strip-prefix = "apache-arrow-adbc-25"
+# For the UTF-8 decoder in c/vendor/toml++/toml.hpp, include both
+# copyright lines and the MIT grant from Bjoern Hoehrmann's decoder
+# page at https://bjoern.hoehrmann.de/utf-8/decoder/dfa/.
+patches = ["patches/0001-add-utf8-decoder-license.patch"]
 
 [package]
 name = "cabin-ports/arrow-adbc"
@@ -21,6 +25,7 @@ license = "Apache-2.0 AND MIT"
 include = [
   "LICENSE.txt",
   "NOTICE.txt",
+  "LICENSE.utf8-dfa-revised",
   "c/driver_manager/adbc_driver_manager.cc",
   "c/driver_manager/adbc_driver_manager_api.cc",
   "c/driver_manager/adbc_driver_manager_driver_loading.cc",
@@ -32,6 +37,7 @@ include = [
   "c/include/arrow-adbc/adbc.h",
   "c/include/arrow-adbc/adbc_driver_manager.h",
   "c/vendor/toml++/toml.hpp",
+  "patches",
 ]
 # Upstream builds its C as C99 and its C++ as C++20 (c/CMakeLists.txt:25-26);
 # the headers' C++ floor, C++11, is measured.
