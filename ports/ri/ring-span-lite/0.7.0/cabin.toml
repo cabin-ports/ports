@@ -3,6 +3,10 @@ url = "https://github.com/martinmoene/ring-span-lite/archive/refs/tags/v0.7.0.ta
 checksum = "sha256:7650bb1bcf76cb0f7ac75240c5346203cbe7eb7027c0843c60253f6db08a93c1"
 format = "tar.gz"
 strip-prefix = "ring-span-lite-0.7.0"
+# LICENSE.ring-view is LICENSE from Quuxplusone/ring_view at
+# 6b6ffb9b08367ea1ec141f18c4ad14818693dd33
+# (sha256:16bcdd6ce60eafca77af3eb9a59d95ef629e29ddf7f60d73ce0d05fe2b1a4890).
+patches = ["patches/0001-add-ring-view-license.patch"]
 
 [package]
 name = "cabin-ports/ring-span-lite"
@@ -13,9 +17,11 @@ keywords = ["buffers"]
 # MIT covers the ring_view code in include/nonstd/ring_span.hpp.
 license = "BSL-1.0 AND MIT"
 include = [
+  "LICENSE.ring-view",
   "LICENSE.txt",
   "README.md",
   "include",
+  "patches",
 ]
 
 # Consumers include <nonstd/ring_span.hpp> and <nonstd/ring.hpp>.
