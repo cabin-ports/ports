@@ -13,7 +13,14 @@ strip-prefix = "GKlib-0.0.1"
 # include/GKlib.h and include/gk_externs.h, whose lines 0001 carries, are under LICENSE.txt's
 # Apache-2.0 and have no notice of their own.  LICENSE.txt:
 # Copyright 1995-2018, Regents of the University of Minnesota
-patches = ["patches/0001-consumer-defines-and-tls-c-linkage.patch"]
+#
+# LICENSE.txt links to the Apache License 2.0. Patch 0002 adds its text from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-consumer-defines-and-tls-c-linkage.patch",
+  "patches/0002-add-the-apache-license.patch",
+]
 
 [package]
 name = "cabin-ports/gklib"
@@ -22,7 +29,15 @@ description = "Use the GKlib collection of C helper routines."
 repository = "https://github.com/KarypisLab/GKlib"
 keywords = ["utilities", "c"]
 license = "Apache-2.0 AND LGPL-2.1-or-later AND BSD-3-Clause"
-include = ["LICENSE.txt", "LICENSES", "LICENSES.md", "include", "patches", "src"]
+include = [
+  "LICENSE.txt",
+  "LICENSE.Apache-2.0",
+  "LICENSES",
+  "LICENSES.md",
+  "include",
+  "patches",
+  "src",
+]
 
 [target.GKlib]
 type = "library"
