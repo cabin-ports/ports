@@ -10,7 +10,9 @@ version = "1.92.0"
 description = "Represent and handle failures with Boost.Outcome."
 repository = "https://github.com/boostorg/outcome"
 keywords = ["errors", "boost"]
-license = "BSL-1.0 AND MIT AND (Apache-2.0 OR BSL-1.0)"
+# doc/src/themes/boostdoc/LICENSE carries the MIT license for the
+# navigation code from DocDock.
+license = "BSL-1.0 AND MIT"
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
