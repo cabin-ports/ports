@@ -21,10 +21,28 @@ version = "0.1.0"
 description = "Handle messages in the CBOR Object Signing and Encryption format in C."
 repository = "https://github.com/cose-wg/COSE-C"
 keywords = ["cbor", "cose", "c"]
-# src/mbedtls.c:995 credits the Mbed TLS knowledge base for a commented-out
-# random-generator example; its copyright significance is uncertain.
 license = "BSD-3-Clause"
-include = ["LICENSE", "include", "src"]
+# Select the OpenSSL build below. This leaves out the unused mbedTLS
+# backend and its example from the Mbed TLS knowledge base.
+include = [
+  "LICENSE",
+  "include",
+  "src/Cose.c",
+  "src/CounterSign.c",
+  "src/CounterSign0.c",
+  "src/Encrypt.c",
+  "src/Encrypt0.c",
+  "src/MacMessage.c",
+  "src/MacMessage0.c",
+  "src/Recipient.c",
+  "src/Sign.c",
+  "src/Sign1.c",
+  "src/SignerInfo.c",
+  "src/cbor.c",
+  "src/cose_crypto.h",
+  "src/cose_int.h",
+  "src/openssl.c",
+]
 
 [dependencies]
 "cabin-ports/cn-cbor" = "=1.0.0"
