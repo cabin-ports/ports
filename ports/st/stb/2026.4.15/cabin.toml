@@ -3,6 +3,11 @@ url = "https://github.com/nothings/stb/archive/31c1ad37456438565541f4919958214b6
 checksum = "sha256:e4e3bba9c572a4a4148373a914d88ea0f0d11de8cc2c66739926e7eca0223319"
 format = "tar.gz"
 strip-prefix = "stb-31c1ad37456438565541f4919958214b6e762fb4"
+# With GCC in strict C99 through C17, hmput and hmget expand to an
+# unrecognized typeof. Patch 0001 uses stb_ds.h's existing __typeof__
+# spelling for both GCC and Clang.
+patches = ["patches/0001-use-typeof-in-strict-c.patch"]
+
 # deprecated/stb.h's stb_hash_fast and stb_hash_number (:3511-3569) are Paul
 # Hsieh's SuperFastHash, with his comments.  Of the terms he offers for the
 # code (http://www.azillionmonkeys.com/qed/hash.html), the package takes his
@@ -27,6 +32,7 @@ include = [
   "LICENSE",
   "README.md",
   "deprecated",
+  "patches",
   "stb_c_lexer.h",
   "stb_connected_components.h",
   "stb_divide.h",
@@ -50,21 +56,27 @@ include = [
   "stb_voxel_render.h",
 ]
 
-# The stb libraries are single-file headers designed around the
-# implementation-macro pattern: exactly one consumer translation
-# unit defines STB_<NAME>_IMPLEMENTATION before the include and
-# receives the function bodies; every other TU gets declarations
-# only. A header-only target with the archive root on the include
-# path is therefore the whole port - there is nothing to compile
-# here, and which headers (and which implementation TUs) to use is
-# entirely the consumer's choice.
+# Most headers use a per-library implementation macro in one translation
+# unit. stb_vorbis.c and deprecated/stb_image.c include the implementation
+# by default. Define STB_VORBIS_HEADER_ONLY or STBI_HEADER_FILE_ONLY,
+# respectively, for declarations only. The legacy image decoder's optional
+# STBI_SIMD path uses __declspec(align(16)), which requires compiler support.
+# deprecated/stb.h uses an anonymous union in stbfile (C11 or an extension).
+# With STB_DEFINE, strict C on glibc needs _DEFAULT_SOURCE for DT_DIR
+# and strdup. On MSVC, define WIN32 for the directory code. The registry
+# functions need Advapi32.lib unless disabled with STB_NO_REGISTRY.
+# For STBIR_PROFILE in stb_image_resize2.h, define STBIR_PROFILE_FUNC
+# before the implementation on targets other than x86 and AArch64.
+# Their built-in timers use asm on GCC and Clang in GNU C, so supply
+# the macro in strict C there too.
+# In C99 and later, stb_ds.h uses compound literals on GCC and Clang.
+# Array keys fail in lookups, including in STBDS_UNIT_TESTS. Wrap the
+# array in a struct and use the struct as the key.
 [target.stb]
 type = "header-only"
 include-dirs = ["."]
-# Header-only targets must declare an interface standard; upstream
-# is portable ANSI C, so c89 is the floor and no consumer's own
-# C standard can fall below it.
-interface-c-standard = "c89"
+# Consumers compile stb_vorbis.c, which uses inline on GCC and Clang.
+interface-c-standard = "c99"
 
 # Several stb implementations call libm routines from the consumer
 # TU that hosts them (stb_truetype's floor/ceil/sqrt/pow, stb_image's
