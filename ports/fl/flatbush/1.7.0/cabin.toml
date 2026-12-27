@@ -3,6 +3,13 @@ url = "https://github.com/chusitoo/flatbush/archive/refs/tags/v1.7.0.tar.gz"
 checksum = "sha256:7b437bc25001d1f10178b58aefa24e1ae86c331785f65ad2a333d35b5b966084"
 format = "tar.gz"
 strip-prefix = "flatbush-1.7.0"
+# The C++ translation does not identify a single JavaScript revision.
+# The patch includes both dated copies of LICENSE from mourner/flatbush.
+# LICENSE.flatbush-2018 comes from 306fecfbef8485b3a0740ed591f02cbb06126ee8
+# (sha256:597034cb7c11c916ad407344ea99a0b08e3c443a6b4421460f1d23c411c69707).
+# LICENSE.flatbush-2022 comes from bcab4dd210aca667e18396c7e1ddc48db93a23fa
+# (sha256:08a9d45b1300baf1925a966bcbec26cf9bd4137883d96b79089cba2c72d872bc).
+patches = ["patches/0001-include-the-original-flatbush-licenses.patch"]
 
 [package]
 name = "cabin-ports/flatbush"
@@ -13,7 +20,7 @@ keywords = ["spatial", "index"]
 # MIT, and BSL-1.0 for the Boost-derived bit_cast: LICENSE.  ISC: flatbush.h
 # translates mourner/flatbush's index.js.
 license = "MIT AND BSL-1.0 AND ISC"
-include = ["LICENSE", "flatbush.h"]
+include = ["LICENSE", "LICENSE.flatbush-2018", "LICENSE.flatbush-2022", "flatbush.h", "patches"]
 
 # Upstream's flatbush::flatbush, with flatbush.h at the include root as its
 # build and install trees have it.  C++11 is upstream's stated floor
