@@ -1,5 +1,3 @@
-/* stb_sprintf, stb_image_write (PNG to a memory callback) and stb_image (decode
- * from memory), each implemented in this translation unit. */
 #define STB_SPRINTF_IMPLEMENTATION
 #include <stb_sprintf.h>
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -7,6 +5,10 @@
 #define STBI_ONLY_PNG
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
+#define STB_DS_IMPLEMENTATION
+#include <stb_ds.h>
+#include <stb_vorbis.c>
+#undef CHECK
 
 #include <stdio.h>
 #include <string.h>
@@ -33,6 +35,13 @@ int main(void) {
   unsigned char pixels[4 * 3 * 3];
   unsigned char *back;
   int i, w, h, comp;
+  int error = 0;
+  struct entry { int key, value; } *map = NULL;
+  int k = 42;
+
+  hmput(map, k, 17);
+  CHECK(hmget(map, k) == 17);
+  hmfree(map);
 
   CHECK(stbsp_snprintf(buf, sizeof buf, "%d|%5.2f|%s|%x", 42, 3.14159, "ok", 255) == 14);
   CHECK(strcmp(buf, "42| 3.14|ok|ff") == 0);
@@ -48,6 +57,9 @@ int main(void) {
   CHECK(w == 4 && h == 3 && comp == 3);
   CHECK(memcmp(back, pixels, sizeof pixels) == 0);
   stbi_image_free(back);
+
+  CHECK(stb_vorbis_open_memory(png, png_len, &error, NULL) == NULL);
+  CHECK(error == VORBIS_missing_capture_pattern);
 
   png[1] = 'X';
   CHECK(stbi_load_from_memory(png, png_len, &w, &h, &comp, 0) == NULL);
