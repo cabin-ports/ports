@@ -11,7 +11,7 @@ description = "Encode still images and animations in GIF format from C."
 repository = "https://github.com/dloebl/cgif"
 keywords = ["gif", "images"]
 license = "MIT"
-include = ["LICENSE", "inc", "src"]
+include = ["AUTHORS", "LICENSE", "inc", "src"]
 # Upstream builds C99 (meson.build:7); C11 is the oldest standard Cabin can
 # request from MSVC.  Upstream installs only cgif.h; inc/cgif_raw.h, the
 # low-level encoder API the library is built on, is on the include path too.
