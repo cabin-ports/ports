@@ -3,6 +3,11 @@ url = "https://github.com/mariusbancila/croncpp/archive/refs/tags/v2026.08.12.ta
 checksum = "sha256:14441a5f46607e5fce97558cf12505087a1e052d5f5b9a4474ee118fe3303ba2"
 format = "tar.gz"
 strip-prefix = "croncpp-2026.08.12"
+# The patch supplies the terms for the ccronexpr translation.
+# NOTICE.ccronexpr quotes ccronexpr.c. LICENSE.Apache-2.0 is LICENSE.txt
+# from staticlibs/ccronexpr at 5d7e772df34aadc938f1246ebe2551b9c1c19012
+# (sha256:3579036a374d81f17a8f8c5a8c807be42298eccbc9d8ec94d6cb36f8ed838882).
+patches = ["patches/0001-add-the-apache-license-and-notices.patch"]
 
 [package]
 name = "cabin-ports/croncpp"
@@ -14,7 +19,7 @@ repository = "https://github.com/mariusbancila/croncpp"
 keywords = ["cron", "scheduling", "c++"]
 # Apache-2.0: include/croncpp.h translates ccronexpr, which README.md credits.
 license = "MIT AND Apache-2.0"
-include = ["LICENSE", "README.md", "include"]
+include = ["LICENSE", "LICENSE.Apache-2.0", "NOTICE.ccronexpr", "README.md", "include", "patches"]
 
 # Upstream supports C++11 and newer.
 [target.croncpp]
