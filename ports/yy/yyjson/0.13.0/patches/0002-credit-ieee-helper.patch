@@ -1,0 +1,6 @@
+--- a/LICENSE.double-conversion
++++ b/LICENSE.double-conversion
+@@ -30,2 +30,3 @@
++// Copyright 2012 the V8 project authors. All rights reserved.
+ // Copyright 2010 the V8 project authors. All rights reserved.
+ // Redistribution and use in source and binary forms, with or without
