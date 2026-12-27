@@ -3,6 +3,13 @@ url = "https://github.com/SpartanJ/efsw/archive/refs/tags/1.7.3.tar.gz"
 checksum = "sha256:e96b1c15c9903ec84e43e2f99b564a7b12e2b117d6307bba9e38854f283bc392"
 format = "tar.gz"
 strip-prefix = "efsw-1.7.3"
+# LICENSE.SFML pairs two SFML 2 credits with their common Zlib notice.
+# Lines 3-21 of String.hpp and Utf.hpp in SFML/SFML at a991fe8e match
+# the notices in efsw at 531ee186. For the sleep implementation,
+# the second credit is from SFML/SFML at 109d914b, Unix/SleepImpl.cpp:4.
+# SHA-256 of LICENSE.SFML
+# 30842aa18fcc7cdd6fd9a3d00085d5c6121142cfabb5b5fbc79526f5c5292339.
+patches = ["patches/0001-add-the-sfml-notice.patch"]
 
 [package]
 name = "cabin-ports/efsw"
@@ -12,10 +19,11 @@ repository = "https://github.com/SpartanJ/efsw"
 keywords = ["filesystem", "events"]
 # Zlib: the SFML 2 code that src/efsw/Utf.hpp:1-4, String.hpp:1-5 and
 # platform/posix/SystemImpl.cpp:37-38 credit (Utf.inl and String.cpp implement
-# Utf.hpp and String.hpp).
+# Utf.hpp and String.hpp). efsw adapted SFML's POSIX sleep routine to
+# convert milliseconds to microseconds with ms * 1000.
 # LicenseRef-PublicDomain: src/efsw/sophist.h, "public domain" by Sean Barrett.
 license = "MIT AND Zlib AND LicenseRef-PublicDomain"
-include = ["LICENSE", "include", "src/efsw"]
+include = ["LICENSE", "LICENSE.SFML", "include", "patches", "src/efsw"]
 # Upstream builds C++11 (CMakeLists.txt:7, :72); C++14 is cl's oldest standard.
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
