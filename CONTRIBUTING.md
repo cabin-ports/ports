@@ -157,8 +157,9 @@ the header.
 
 ### Correcting sources with `[package.upstream].patches`
 
-Small corrections that no copy step can express - build-system fixes, portability tweaks - are
-declared as unified-diff files under the port's `patches/` directory:
+Use unified diffs under the port's `patches/` directory for build or portability fixes that a
+copy step cannot express and for the missing texts described in
+[Licenses and notices](#licenses-and-notices).
 
 ```toml
 [package.upstream]
@@ -223,26 +224,24 @@ requires it build only
   disable features, introduce stubs, or weaken tests merely to make a port pass CI.  Document
   limitations explicitly, for example in a `cabin.toml` comment; a library whose required build
   model Cabin cannot represent is not ported.
-- Patches under `patches/` (if any) should be limited to what is strictly required to make a port
-  build through Cabin - build-system fixes and portability tweaks - and the notices the recipe
-  itself requires
-  ([Licenses and notices](#licenses-and-notices)), never feature changes or divergence from
-  upstream behavior.
+- Limit patches to fixes strictly necessary to build the port through Cabin and the texts
+  required under [Licenses and notices](#licenses-and-notices).  Never change upstream features
+  or behavior.
   Upstream bugs and quality concerns are not a reason to patch; document a limitation instead
   when it matters to consumers.
 - **Keep the recipe minimal.**  A port is a thin layer over upstream's archive: each adaptation
   takes the first of a manifest setting, a copy step ([Upstream sources](#upstream-sources)), a
   patch, or a [build script](#build-scripts) that can express it, except where a script may run
-  upstream's own build.  A patch changes only what the build needs, besides the notices a
-  license requires of the recipe ([Licenses and notices](#licenses-and-notices)).  A template
-  is filled by a copy step's `fill`.  Where [`fill` cannot state a
-  value](#filling-a-template-with-fill) or read the template, a copy step places it and the patch
-  edits only what the fill-in changes, unless a patch that adds the whole file is smaller.  A
-  patch never carries an unchanged copy of upstream's files or of
-  another project's code.  A consumer test carries only the inputs it needs that the package
-  does not include, with their origin and notices.  Every patch has a purpose its `cabin.toml`
-  states, and a published version's manifest and patches stay as they are for a cosmetic change
-  such as rewording a comment.
+  upstream's own build.  Use a copy step's `fill` for templates.  Where
+  [`fill` cannot state a value](#filling-a-template-with-fill) or read the template, a copy step
+  places it and the patch edits only what the fill-in changes, unless a patch that adds the
+  whole file is smaller.  Never import upstream or third-party code in a patch.  The only
+  upstream files a patch may copy unchanged are the missing
+  [license texts and notices](#licenses-and-notices) a copy requires.
+  A consumer test carries only the inputs it needs that the package does not include, with
+  their origin and notices.  Every patch has a purpose its `cabin.toml` states, and a published
+  version's manifest and patches stay as they are for a cosmetic change such as rewording a
+  comment.
 - Verify dependencies, public include paths, link requirements, platform assumptions, and
   upstream checksums, and declare the license terms upstream states
   ([Licenses and notices](#licenses-and-notices)).
@@ -251,9 +250,10 @@ requires it build only
 
 A port in the catalog is a recipe, and the registry distributes the package made from it once its
 sources have been reviewed ([Source review](#source-review)).  A port keeps upstream's license
-files and notices intact and declares the package's terms as upstream states them.  It does not
-repair gaps in upstream's notices.  A user who redistributes sources, a vendor directory, or what
-they build meets the licenses of what they redistribute.
+files and notices intact and declares the package's terms as upstream states them.  It adds a
+license text or notice that upstream's archive lacks only where the package made from it needs one.
+A user who redistributes sources, a vendor directory, or what they build meets the licenses of what
+they redistribute.
 
 A port's license information is a best effort that relies on upstream's own statements.  It is
 not legal advice, and no review certifies it: a port does not promise that its `license` is
@@ -268,7 +268,7 @@ the right to submit it, and the maintainers answer for what they publish.
   not take searching for copies upstream does not credit, reconstructing who wrote what,
   comparing the sources with books or other codebases, or tracing a credited snippet to its
   original post.  A credit that names a source without stating its terms adds no term by
-  itself, and accepting a port does not take looking those terms up.
+  itself.  Investigate specific concerns during [source review](#source-review).
 - **Keep what upstream ships.**  The package keeps upstream's license and notice files; when
   `[package] include` narrows the package's files, keep those files among them.
   Never edit an upstream file to move or tidy its license information, and never remove a
@@ -276,12 +276,23 @@ the right to submit it, and the maintainers answer for what they publish.
   file whose license makes changed files say so (such as Apache-2.0, the GPL family, Zlib, and
   Creative Commons BY) adds that statement, with the date of the change, to the file as one
   comment line.
-- **Add no notices for upstream's archive.**  A port adds no license text, notices file, or
-  attribution for code in upstream's archive, even where upstream's own files lack one.  The
-  recipe's own contents are the exception: where the manifest, a patch (its added, context, or
-  removed lines), or a build script carries code whose license asks for a notice with a copy of
-  it, `cabin.toml` keeps that notice in comments, under a line that names the file, the code,
-  and the license clause.
+- **Add only the texts a copy requires.**  A gap in upstream's notices does not prevent catalog
+  acceptance.  Before adding `package.sha256`, check which license texts and notices must accompany
+  a copy of the packaged files.  If upstream ships a required text, keep it in the package.  If
+  upstream omits it, add that text in a separate file with a patch.  Leave upstream's files intact.
+  If the port uses `[package] include`, cover both the new file and the patch itself in that list.
+
+  In a comment on `patches`, identify the source of the text.  Use the project the code comes from
+  or the license publisher.  Copy a published file unchanged and record its SHA-256.  Copy text
+  from a page or comment word for word.  If the text leaves the year or holder blank, include the
+  copyright notice the source states alongside it.  If a license specifies attribution details
+  without prescribing wording, supply those details.  Add no other attribution for upstream's code.
+
+- **Keep notices for the recipe in the manifest.**  The manifest, a build script or a patch
+  (including context and removed lines) may itself contain code that requires a notice with a
+  copy.  Keep that notice in `cabin.toml` comments under a line naming the file, code and
+  license clause.
+
 - **`license` is metadata.**  The `[package] license` SPDX expression describes the package Cabin
   makes from the recipe - upstream's files as `include` selects them, with the port's patches
   applied - never the recipe's own files: `AND` between components under different terms, `OR`
@@ -318,14 +329,27 @@ the right to submit it, and the maintainers answer for what they publish.
 
 ### Source review
 
-A maintainer adds `package.sha256` after reading the files of the source package itself, not only
-the port.  The package must carry every license text and notice that the terms of its files require
-with a copy, and nothing in it may lack a stated permission to redistribute it.  While a material
-question about either is open, the version stays unpublished.  Where the package lacks a text that
-upstream ships, name that file in `[package] include`; where it holds a file that must not be
-distributed and that no build needs, leave the file out of it.  A change to the archive's bytes
-needs the review again, and then the checksum CI reports.  Read the comments the tool did not keep
-([Source packages](docs/maintaining.md#source-packages)) for such a notice too.
+Before adding `package.sha256`, a maintainer reads the files in the actual source package.
+Check that each file has stated permission for redistribution and that the package carries every
+required license text and notice.  Compare the original and
+[prepared manifests](docs/maintaining.md#source-packages) for any lost notices.
+If a required file was left out, list it in `[package] include`.  If upstream omitted a required
+text, follow [Licenses and notices](#licenses-and-notices).  Leave out a file that must not be
+distributed if no build needs it.
+
+Rely on the license upstream declares by default.  References, inspiration, independent
+implementations of published algorithms and credits alone do not block publication.  If upstream
+identifies copied or adapted material and there is a concrete concern about its terms, examine
+that material and the terms its source states.  For example, the source may reserve all rights or
+specify different terms.  This requires neither exhaustive provenance research nor confirmation
+from upstream for every credit.  Where redistribution is permitted and the package can meet the
+terms, declare them in `license` and supply any required notices.
+
+Keep the version unpublished while any material question about permission or a required notice
+remains open, including contradictory declarations or terms the package cannot meet.  Record the
+reason in `cabin.toml`.  A comment describing an unresolved fact alone does not decide whether
+it is material.  If the archive bytes change, repeat the review before recording the new checksum
+reported by CI.
 
 ## Consumer tests
 

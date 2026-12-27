@@ -55,19 +55,23 @@ summaries, lists of settings or ports, or script source into prose.
   patches, from which Cabin rebuilds the package out of the pinned
   upstream archive.  The registry distributes the rebuilt package, and
   only of a version whose `package.sha256` records a review of it.
-  Keep upstream's license files, notices, and credits intact, and add
-  no license text, notices file, or attribution for upstream's code
-  beyond what the recipe's own contents require: a port does not
-  repair upstream's notices.  `license` states the terms of the
-  package, never the recipe's own files, and has no term for code the
-  package does not contain.
+  Keep upstream's license files, notices, and credits intact. Keep any
+  notices the recipe itself requires in `cabin.toml` comments. Before
+  adding `package.sha256`, supply only the missing license texts and
+  notices required with a copy of the packaged files (CONTRIBUTING.md,
+  "Licenses and notices").
+  `license` states the terms of the package, never the recipe's own
+  files, and has no term for code the package does not contain.
 - Take a port's license terms from what upstream declares: its
   license and notice files, the headers of the files the package
   includes, and the third-party terms it documents.  That is the whole
   inquiry a port needs: accepting one takes no search for uncredited
   copies, no comparison with books or other codebases, and no tracing
   of a credited snippet to its origin, so do none of these as routine,
-  and do not present `license` as a legal clearance.  Never drop a
+  and do not present `license` as a legal clearance.  The source
+  review before a `package.sha256` relies on the same declarations and
+  looks further only at a concrete concern, such as material that
+  upstream says it copied from a source under other terms.  Never drop a
   term upstream documents for a component just to shorten the
   expression to the top-level license.  A known, concrete concern gets
   one recorded disposition that keeps apart what upstream states, what
