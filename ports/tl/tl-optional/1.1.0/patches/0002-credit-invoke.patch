@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.invoke
+@@ -0,0 +1,10 @@
++The two tl::detail::invoke overloads in include/tl/optional.hpp, lines
++171-190, adapt "C++11/14 INVOKE workaround" by T.C.
++(https://stackoverflow.com/users/2756719/t-c), July 10, 2016.
++https://stackoverflow.com/a/38288251
++
++Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
++
++Changes include renaming my_invoke, using trailing return types and
++local type aliases, changing the template constraints and adding a
++libc++ workaround for member functions.
