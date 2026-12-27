@@ -3,6 +3,9 @@ url = "https://github.com/jedisct1/libhydrogen/archive/05d569efd91bde52f722f29b5
 checksum = "sha256:ed7396161899b010cab7297051d9ca1d34f9b6def4855c01bc54d7ccc2bdd99b"
 format = "tar.gz"
 strip-prefix = "libhydrogen-05d569efd91bde52f722f29b5937df99c75d22bc"
+# LICENSE.STROBE pairs the Cryptography Research notice in impl/x25519.h
+# with the MIT grant and disclaimer from https://opensource.org/license/mit.
+patches = ["patches/0001-add-the-strobe-notice.patch"]
 
 [package]
 name = "cabin-ports/libhydrogen"
@@ -14,7 +17,15 @@ repository = "https://github.com/jedisct1/libhydrogen"
 keywords = ["cryptography"]
 # MIT: impl/x25519.h (Cryptography Research); everything else is ISC (LICENSE).
 license = "ISC AND MIT"
-include = ["LICENSE", "README.md", "hydrogen.c", "hydrogen.h", "impl"]
+include = [
+  "LICENSE",
+  "LICENSE.STROBE",
+  "README.md",
+  "hydrogen.c",
+  "hydrogen.h",
+  "impl",
+  "patches",
+]
 
 # hydrogen.c includes every impl/*.h, so it is the whole library (CMakeLists.txt compiles only
 # it on hosted targets).  Not reproduced: -march=native and the freestanding wasm32 libc layer
