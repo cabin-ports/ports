@@ -3,6 +3,11 @@ url = "https://github.com/librats/librats/archive/refs/tags/3.0.7.tar.gz"
 checksum = "sha256:95282b30ce6158d2ad9593cfebd7d41b70b78551be6e240440addb899eef7c10"
 format = "tar.gz"
 strip-prefix = "librats-3.0.7"
+# DelayHistory in utp_stream.h credits timestamp_history from libtorrent.
+# Patch 0001 includes the notices from timestamp_history.hpp and .cpp and the
+# BSD terms from LICENSE (lines 1-27) in libtorrent v2.1.1. The ported revision
+# is not specified.
+patches = ["patches/0001-include-the-libtorrent-notice.patch"]
 # The copy steps fill in the two templates as CMake configures them
 # (CMakeLists.txt:114-136) for a source archive with
 # RATS_VERSION_OVERRIDE=3.0.7 (:3-10, 63-69) and the default static build,
@@ -24,9 +29,17 @@ version = "3.0.7"
 description = "Build peer-to-peer networking applications."
 repository = "https://github.com/librats/librats"
 keywords = ["networking", "p2p"]
-# BSD-3-Clause: curve25519-donna, src/librats/crypto/curve25519.{c,h}.
+# BSD-3-Clause covers curve25519-donna in src/librats/crypto/curve25519.{c,h}
+# and the libtorrent code in src/librats/bittorrent/utp_stream.{h,cpp}.
 license = "MIT AND BSD-3-Clause"
-include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses", "src/librats"]
+include = [
+  "LICENSE",
+  "NOTICE.libtorrent",
+  "THIRD_PARTY_NOTICES.md",
+  "licenses",
+  "patches",
+  "src/librats",
+]
 # C++17 is upstream's stated standard (CMakeLists.txt:74-75).  Upstream sets
 # no C standard: C11 is the oldest Cabin can lower for MSVC, and the C
 # headers' floor is measured: a consumer including them as -isystem builds
