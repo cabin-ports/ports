@@ -6,7 +6,14 @@ strip-prefix = "detail-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 provides the HP and SGI notices from boost/detail/binary_search.hpp
+# lines 6–26 in supporting documentation. It also includes the notice from
+# Boost.Iostreams 1.92.0, boost/iostreams/char_traits.hpp lines 1–4, for the
+# workaround copied into test/test_utf8_codecvt.cpp.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-supporting-notices.patch",
+]
 
 [package]
 name = "cabin-ports/boost-detail"
