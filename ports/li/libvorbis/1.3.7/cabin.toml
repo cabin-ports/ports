@@ -12,8 +12,9 @@ version = "1.3.7"
 description = "Process Ogg Vorbis audio streams."
 repository = "https://github.com/xiph/vorbis"
 keywords = ["vorbis", "audio"]
-license = "BSD-3-Clause AND TU-Berlin-1.0 AND FSFULLRWD"
-# BSD-3-Clause (COPYING).
+# lib/lpc.c:17-43 retains the TU Berlin notice for two derived routines
+# alongside the Xiph license in COPYING.
+license = "BSD-3-Clause AND TU-Berlin-1.0"
 include = ["COPYING", "include", "lib"]
 c-standard = "c11"
 # The public headers include <ogg/ogg.h>, whose integer types are the
