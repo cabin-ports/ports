@@ -15,6 +15,17 @@ description = "Customize conversions between C++ types."
 repository = "https://github.com/boostorg/convert"
 keywords = ["conversion", "boost"]
 license = "BSL-1.0"
+# The optional benchmark test/performance_spirit.cpp refers elsewhere for two
+# notices. Keep the credits without the manual's epigraphs.
+include = [
+  "doc/acknowledgments.qbk",
+  "doc/html/boost_convert/acknowledgements.html",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "README.md",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"

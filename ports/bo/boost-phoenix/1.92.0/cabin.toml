@@ -15,6 +15,19 @@ description = "Build anonymous function objects using Boost.Phoenix expressions.
 repository = "https://github.com/boostorg/phoenix"
 keywords = ["expressions", "boost"]
 license = "BSL-1.0"
+# The manual quotes Wikipedia and example/bind_goose.cpp credits a CodeProject
+# article. Their reuse terms are unclear. Keep the acknowledgments and header
+# generation inputs.
+include = [
+  "ChangeLog",
+  "doc/acknowledgment.qbk",
+  "doc/html/phoenix/acknowledgments.html",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "preprocess",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"

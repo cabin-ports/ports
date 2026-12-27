@@ -15,6 +15,9 @@ description = "Use components from newer C++ standards in C++11 programs."
 repository = "https://github.com/boostorg/compat"
 keywords = ["portability", "c++"]
 license = "BSL-1.0"
+# The optional test/move_only_function_test.cpp copies assertions from
+# libstdc++ tests whose original terms are unclear.
+include = ["doc", "include", "LICENSE_1_0.txt", "meta", "patches", "README.md"]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"

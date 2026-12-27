@@ -15,27 +15,21 @@ description = "Match and search text with regular expressions."
 repository = "https://github.com/boostorg/regex"
 keywords = ["regex", "boost"]
 license = "BSL-1.0"
-# `include` leaves out test/, which nothing here builds:
-# test/regress/test_perl_ex.cpp takes its cases from PCRE's test data, whose
-# licence does not ship.
+# The tests use PCRE data without its license. The MFC sample, benchmarks and
+# manual include expressions credited to regxlib with unclear reuse terms.
+# Keep the credits and table generator.
 include = [
-  ".gitattributes",
-  ".github",
-  "CMakeLists.txt",
-  "README.md",
-  "build.jam",
-  "doc",
-  "example",
+  "doc/acknowledgements.qbk",
+  "doc/html/boost_regex/background/acknowledgements.html",
   "include",
-  "index.html",
+  "LICENSE_1_0.txt",
   "meta",
   "module",
-  "performance",
+  "patches",
+  "README.md",
   "readme.txt",
   "src",
-  "tools",
-  "LICENSE_1_0.txt",
-  "patches",
+  "tools/generate/tables.cpp",
 ]
 
 [dependencies]

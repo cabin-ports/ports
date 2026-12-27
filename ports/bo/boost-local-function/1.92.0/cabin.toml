@@ -15,6 +15,16 @@ description = "Define local functions inside other C++ functions."
 repository = "https://github.com/boostorg/local_function"
 keywords = ["functions", "boost"]
 license = "BSL-1.0"
+# Keep the acknowledgments. The manual identifies two examples as adaptations
+# of papers N2529 and N2550. The papers' reuse terms are unclear.
+include = [
+  "doc/acknowledgements.qbk",
+  "doc/html/boost_localfunction/acknowledgments.html",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"

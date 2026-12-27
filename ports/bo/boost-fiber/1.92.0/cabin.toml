@@ -15,6 +15,18 @@ description = "Schedule lightweight threads in user space."
 repository = "https://github.com/boostorg/fiber"
 keywords = ["fibers", "concurrency", "boost"]
 license = "BSL-1.0"
+# Keep all platform and NUMA sources and the acknowledgments. The optional
+# Skynet benchmark and the manual's UML database have unclear reuse terms.
+include = [
+  "doc/acknowledgements.qbk",
+  "doc/html/fiber/acknowledgements.html",
+  "include",
+  "LICENSE_1_0.txt",
+  "meta",
+  "patches",
+  "README.md",
+  "src",
+]
 
 [dependencies]
 "cabin-ports/boost-algorithm" = "=1.92.0"
