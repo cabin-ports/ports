@@ -3,6 +3,12 @@ url = "https://github.com/ktprime/emhash/archive/refs/tags/v1.3.0.tar.gz"
 checksum = "sha256:94327989a23eb6027d81b267c607a0a5c62d47deb0db3eb22cbdc580a165ba74"
 format = "tar.gz"
 strip-prefix = "emhash-1.3.0"
+# LICENSE_1_0.txt comes from https://www.boost.org/LICENSE_1_0.txt
+# SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+# emilib/emihmap4.hpp credits Boost.Unordered for hashing and the table
+# design without naming a revision. NOTICE.boost uses Boost 1.91.0's
+# boost/unordered/detail/mulx.hpp and foa/{core,table}.hpp.
+patches = ["patches/0001-add-boost-notices.patch"]
 
 [package]
 name = "cabin-ports/emhash"
@@ -14,7 +20,14 @@ keywords = ["containers", "hash-table"]
 # wyhash in emhash/config.hpp (config.hpp:128-129); it also covers
 # emhash/lru_size.hpp and lru_time.hpp, which are Unlicense OR MIT-0.
 license = "MIT AND BSL-1.0 AND Unlicense"
-include = ["LICENSE", "README.md", "include"]
+include = [
+  "LICENSE",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost",
+  "README.md",
+  "include",
+  "patches",
+]
 
 # Consumers write <emhash/hash_table8.hpp> (README.md:94) or
 # <emilib/emihmap1.hpp>; sse2neon.h stays at include/ because the emilib
