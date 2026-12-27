@@ -40,7 +40,16 @@ strip-prefix = "bit-lite-2.0.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-include-cstdint-type-traits-and-stddef-h.patch"]
+#
+# Patch 0002 supplies the MIT terms for the compiler version checks
+# that include/nonstd/bit.hpp credits to gsl-lite. NOTICE.gsl-lite quotes
+# include/gsl/gsl-lite.hpp and LICENSE.gsl-lite copies LICENSE from
+# gsl-lite/gsl-lite at 0a45abbca9dd33f68cd30160db289d4386a7795d.
+# SHA-256 of LICENSE 775d121dccad9612c0eff17543ccb091ffb4695f58dd8191de7607130977b2f8
+patches = [
+  "patches/0001-include-cstdint-type-traits-and-stddef-h.patch",
+  "patches/0002-add-gsl-lite-notices.patch",
+]
 
 [package]
 name = "cabin-ports/bit-lite"
@@ -48,8 +57,8 @@ version = "2.0.0"
 description = "Use modern bit operations in projects targeting C++98 or later."
 repository = "https://github.com/nonstd-lite/bit-lite"
 keywords = ["bits", "portability"]
-license = "BSL-1.0"
-include = ["LICENSE.txt", "include", "patches"]
+license = "BSL-1.0 AND MIT"
+include = ["LICENSE.txt", "LICENSE.gsl-lite", "NOTICE.gsl-lite", "include", "patches"]
 
 # Header-only, as upstream's CMake interface target nonstd::bit-lite:
 # include/ is the include root, so consumers write `#include <nonstd/bit.hpp>`.
