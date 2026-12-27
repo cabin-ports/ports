@@ -25,9 +25,9 @@ version = "0.0.3"
 description = "Work with UTF-8 strings in C without copying their contents."
 repository = "https://github.com/SamuelMarks/c-str-span"
 keywords = ["utf8", "strings", "c"]
-# LICENSE-MIT is the MIT text; the sources carry the same term (Microsoft
-# Corporation's and Samuel Marks's copyrights).
-license = "MIT"
+# The MIT-licensed library uses c_str_span_stdint.h for _MSC_VER < 1600.
+# That fallback header declares itself public domain.
+license = "MIT AND LicenseRef-PublicDomain"
 include = ["LICENSE-MIT", "c_str_span", "patches"]
 c-standard = "c11"
 
