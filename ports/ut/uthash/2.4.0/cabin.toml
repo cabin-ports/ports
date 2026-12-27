@@ -3,27 +3,43 @@ url = "https://github.com/troydhanson/uthash/archive/refs/tags/v2.4.0.tar.gz"
 checksum = "sha256:387ba027946d7c64e9aa19cc53b2edcd714f8f9dca9fa8e3aaef17e0e8e3d736"
 format = "tar.gz"
 strip-prefix = "uthash-2.4.0"
-# HASH_SRT (src/uthash.h:886-972) and LL_SORT2, DL_SORT2 and CDL_SORT2
-# (src/utlist.h:107-311) adapt Simon Tatham's listsort.c, under an MIT-style
-# license.  HASH_SFH (src/uthash.h:688-742) is Paul Hsieh's SuperFastHash, with
-# his comments; of the terms he offers for it
-# (http://www.azillionmonkeys.com/qed/hash.html) the package takes his
-# old-style BSD license.
+# Patch 0001 adds LICENSE.listsort from lines 19-40 of Simon Tatham's
+# https://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.c
+# without the comment markers.  Patch 0002 adds Paul Hsieh's 2010
+# notice as LICENSE.superfasthash from
+# https://www.azillionmonkeys.com/qed/license-oldbsd.html
+patches = [
+  "patches/0001-add-mit-license-for-listsort-code.patch",
+  "patches/0002-add-old-bsd-license-for-superfasthash-code.patch",
+]
+
 [package]
 name = "cabin-ports/uthash"
 version = "2.4.0"
 description = "Use C macros to build hash tables."
 repository = "https://github.com/troydhanson/uthash"
 keywords = ["hashing", "containers", "c"]
-# LICENSE is BSD-1-Clause; MIT and LicenseRef-Paul-Hsieh-OLD-BSD are the
-# listsort and SuperFastHash terms above.
-license = "BSD-1-Clause AND MIT AND LicenseRef-Paul-Hsieh-OLD-BSD"
+# LICENSE is BSD-1-Clause.  HASH_SRT (src/uthash.h:886-972) and
+# LL_SORT2, DL_SORT2 and CDL_SORT2 (src/utlist.h:107-311) adapt
+# Simon Tatham's listsort.c (MIT, see LICENSE.listsort).
+# HASH_SFH (src/uthash.h:688-742) uses Paul Hsieh's SuperFastHash
+# (2004-2008, https://www.azillionmonkeys.com/qed/hash.html).
+# The package takes his old-style BSD option for the raw code
+# (LICENSE.superfasthash).  His weblicense.html distinguishes
+# comments in the exposition from raw source.
+# The terms for the three matching comments at lines 708, 717 and 735 remain unresolved.
+# uthash.h credits the SAX, FNV, OAT and JEN variants to Julienne
+# Walker's hashing tutorial.  Walker placed the tutorials in the
+# public domain unless marked otherwise (jsw_license.aspx, 2015).
+license = "BSD-1-Clause AND MIT AND LicenseRef-Paul-Hsieh-OLD-BSD AND LicenseRef-PublicDomain"
 # Everything but upstream's CI and Git files, its include link to src,
 # doc/rss.png, the generic feed icon that no grant covers, and tests/, where
 # test65.c is under the Unlicense and test89.c comes from tinydtls without
 # its terms.
 include = [
   "LICENSE",
+  "LICENSE.listsort",
+  "LICENSE.superfasthash",
   "README.md",
   "doc/ChangeLog.txt",
   "doc/Makefile",
@@ -43,6 +59,7 @@ include = [
   "doc/utstack.txt",
   "doc/utstring.txt",
   "package.json",
+  "patches",
   "src",
 ]
 
