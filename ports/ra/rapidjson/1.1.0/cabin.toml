@@ -10,7 +10,46 @@ strip-prefix = "rapidjson-1.1.0"
 # and which GCC 16 and LLVM clang 23 reject even unused, so nothing that
 # includes document.h compiled there.  GenericStringRef stays
 # non-assignable, its members being const.
-patches = ["patches/0001-remove-non-compiling-assignment-operator.patch"]
+# Patch 0001 carries lines of include/rapidjson/document.h. Its MIT notice
+# for copies and substantial portions follows (license.txt:53-57).
+# Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip. All
+# rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+#
+# Patch 0002 adds the texts for the components listed below the license field.
+# LICENSE.utf8-dfa quotes https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+# and LICENSE.nfa quotes https://swtch.com/~rsc/regexp/nfa.c.txt.
+# LICENSE.grisu copies src/grisu/LICENSE from miloyip/dtoa-benchmark
+# at bf1fb58ade01658c908a498679e47f0b4e89aff7
+# (sha256:0d764e307ca5b6688150463f8994ba0ab3c4ef188c93d2aa9eca125efa8d19e6).
+# LICENSE.Boost copies Boost 1.42.0's LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# LICENSE.double-conversion-1.1.5 copies google/double-conversion's
+# LICENSE at v1.1.5
+# (sha256:4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca).
+# NOTICE.Boost and NOTICE.double-conversion quote the corresponding
+# header and source notices from those releases.
+patches = [
+  "patches/0001-remove-non-compiling-assignment-operator.patch",
+  "patches/0002-add-license-texts-and-notices.patch",
+]
 
 [package]
 name = "cabin-ports/rapidjson"
@@ -18,6 +57,7 @@ version = "1.1.0"
 description = "Parse and generate JSON in C++ using either a DOM or SAX events."
 repository = "https://github.com/Tencent/rapidjson"
 keywords = ["json", "dom", "sax", "c++"]
+# Terms for the MSVC.NET div.c adaptation in msinttypes/inttypes.h:283-284 remain unresolved.
 license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
 # license.txt carries RapidJSON's MIT terms and the BSD terms of the
 # bundled msinttypes headers (include/rapidjson/msinttypes, which keep
@@ -62,6 +102,13 @@ license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
 include = [
   "include",
   "license.txt",
+  "LICENSE.Boost",
+  "LICENSE.double-conversion-1.1.5",
+  "LICENSE.grisu",
+  "LICENSE.nfa",
+  "LICENSE.utf8-dfa",
+  "NOTICE.Boost",
+  "NOTICE.double-conversion",
   "patches",
 ]
 
