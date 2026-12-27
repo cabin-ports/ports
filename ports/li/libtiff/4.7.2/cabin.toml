@@ -7,7 +7,12 @@ strip-prefix = "tiff-4.7.2"
 empty-files = ["libtiff/tif_config.h"]
 # 0001 makes tiffconf.h choose TIFF_SSIZE_T by the platform, where upstream's
 # build measures size_t.
-patches = ["patches/0001-size-the-signed-size-type.patch"]
+# LICENSE.md requires credit for the Berkeley code in libtiff/tif_lzw.c
+# in documentation accompanying the distribution.
+patches = [
+  "patches/0001-size-the-signed-size-type.patch",
+  "patches/0002-acknowledge-berkeley-lzw-code.patch",
+]
 
 [[package.upstream.copy]]
 from = "libtiff/tiffconf.h.cmake.in"
@@ -56,6 +61,7 @@ keywords = ["tiff", "image", "codec", "graphics"]
 # BSD-4.3TAHOE: tif_lzw.c.  MIT: tif_hash_set.c and tif_hash_set.h.
 license = "libtiff AND BSD-4.3TAHOE AND MIT"
 include = [
+  "ACKNOWLEDGMENTS",
   "LICENSE.md",
   "README.md",
   "libtiff/t4.h",

@@ -1,0 +1,5 @@
+--- /dev/null
++++ b/ACKNOWLEDGMENTS
+@@ -0,0 +1,2 @@
++The LZW implementation in libtiff/tif_lzw.c includes software developed
++by the University of California, Berkeley.
