@@ -5,6 +5,10 @@ url = "https://github.com/memononen/nanovg/archive/ce3bf745eb2d2dbc14a50bf244678
 checksum = "sha256:655fe16920f1d2ec0895adf3a0eed1d3d0403cc4e2de247f3600d136f206a520"
 format = "tar.gz"
 strip-prefix = "nanovg-ce3bf745eb2d2dbc14a50bf2446783f691ac4353"
+# For the UTF-8 decoder in src/fontstash.h, include both copyright
+# lines and the MIT grant from Bjoern Hoehrmann's decoder page
+# at https://bjoern.hoehrmann.de/utf-8/decoder/dfa/.
+patches = ["patches/0001-add-utf8-decoder-license.patch"]
 
 [package]
 name = "cabin-ports/nanovg"
@@ -22,11 +26,13 @@ license = "Zlib AND MIT"
 # single-header implementations the consumer compiles with its own GL headers.
 include = [
   "LICENSE.txt",
+  "LICENSE.utf8-dfa-revised",
   "src/fontstash.h",
   "src/nanovg.c",
   "src/nanovg.h",
   "src/nanovg_gl.h",
   "src/nanovg_gl_utils.h",
+  "patches",
 ]
 
 [dependencies]
