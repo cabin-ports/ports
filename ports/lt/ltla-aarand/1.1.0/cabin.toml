@@ -5,19 +5,22 @@ url = "https://github.com/LTLA/aarand/archive/refs/tags/v1.1.0.tar.gz"
 checksum = "sha256:af0bc29e38a02a23a95e0ab988f42510c73fbeb89c6f22162fa6a98f1b863dbe"
 format = "tar.gz"
 strip-prefix = "aarand-1.1.0"
+# LICENSE_1_0.txt comes from https://www.boost.org/LICENSE_1_0.txt
+# SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+# NOTICE.boost quotes boost/random/uniform_01.hpp in Boost 1.67.0,
+# the source aarand.hpp names for standard_uniform's scaling.
+patches = ["patches/0001-add-boost-notices.patch"]
 
 # Named after vcpkg's port and upstream's CMake package, ltla_aarand
-# (CMakeLists.txt:33-55).  include/aarand/aarand.hpp:42 credits
-# standard_uniform's scaling to Boost's uniform_01.hpp; the archive, like
-# vcpkg's port, carries only aarand's MIT LICENSE.
+# (CMakeLists.txt:33-55).
 [package]
 name = "cabin-ports/ltla-aarand"
 version = "1.1.0"
 description = "Sample probability distributions using C++11 random number generators."
 repository = "https://github.com/LTLA/aarand"
 keywords = ["random", "statistics"]
-license = "MIT"
-include = ["LICENSE", "include"]
+license = "MIT AND BSL-1.0"
+include = ["LICENSE", "LICENSE_1_0.txt", "NOTICE.boost", "include", "patches"]
 
 # Header-only, as upstream's CMake interface target ltla::aarand
 # (CMakeLists.txt:9-15): include/ is the include root in the build tree
