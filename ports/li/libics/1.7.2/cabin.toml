@@ -27,7 +27,14 @@ strip-prefix = "libics-1.7.2"
 # You should have received a copy of the GNU Library General Public
 # License along with this library; if not, write to the Free
 # Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-patches = ["patches/0001-include-cstddef-and-stdexcept.patch"]
+#
+# Patch 0002 supplies the terms for the gzio.c code in libics_gzip.c.
+# LICENSE.zlib quotes zlib.h, lines 4-23 in madler/zlib v1.1.3.
+# That release matches the 1995-1998 gzio.c credit.
+patches = [
+  "patches/0001-include-cstddef-and-stdexcept.patch",
+  "patches/0002-add-the-zlib-license.patch",
+]
 
 # CMakeLists.txt:48 copies libics_conf.h.in verbatim (COPYONLY) to libics_conf.h.
 [[package.upstream.copy]]
@@ -46,6 +53,7 @@ keywords = ["images", "ics"]
 license = "LGPL-2.0-or-later AND Zlib"
 include = [
   "GNU_LICENSE",
+  "LICENSE.zlib",
   "patches",
   "README",
   "libics.h",
