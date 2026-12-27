@@ -3,6 +3,14 @@ url = "https://github.com/lexbor/lexbor/archive/refs/tags/v3.0.1.tar.gz"
 checksum = "sha256:08ce3d18efdd09b8b3488779b97509f83cc181e09a5a4cd8162ac08d77266600"
 format = "tar.gz"
 strip-prefix = "lexbor-3.0.1"
+# The patch supplies the terms for the Unicode and encoding tables.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# LICENSE.WHATWG quotes the copyright, source code provision and BSD
+# terms from whatwg/encoding LICENSE. The indexes dated 2018-01-06 match
+# e20f58670315d5e528a5783b3172c06b4b568511. The GB18030 index matches
+# 2c3853e461afd718be198772170d024e427aee21. Both use the same terms.
+patches = ["patches/0001-add-the-unicode-and-whatwg-licenses.patch"]
 
 [package]
 name = "cabin-ports/lexbor"
@@ -19,10 +27,19 @@ keywords = ["html", "css"]
 # which WHATWG licenses under BSD-3-Clause where incorporated into source
 # code.  Unicode-3.0: source/lexbor/unicode/res.h, generated from the
 # Unicode Character Database and IdnaMappingTable.txt
-# (utils/lexbor/unicode/build.pl:3-9).  No shipped file names these two
-# licenses, so both terms are inferred from the data's origin.
+# (utils/lexbor/unicode/build.pl:3-9). Both terms follow from the data's origin.
 license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Unicode-3.0"
-include = ["CHANGELOG.md", "LICENSE", "NOTICE", "README.md", "source", "version"]
+include = [
+  "CHANGELOG.md",
+  "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.WHATWG",
+  "NOTICE",
+  "README.md",
+  "patches",
+  "source",
+  "version",
+]
 # Upstream builds C99 (source/lexbor/ports/posix/config.cmake:6); C11 is the
 # oldest standard Cabin can request from MSVC.
 c-standard = "c11"
