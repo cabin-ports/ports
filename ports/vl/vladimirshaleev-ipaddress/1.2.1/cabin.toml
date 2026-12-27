@@ -28,7 +28,18 @@ strip-prefix = "ipaddress-1.2.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-limits.patch"]
+#
+# Patch 0002 covers the .NET algorithms credited in uint128.hpp and
+# the conversions that UInt128.cs traces to floatconv.
+# LICENSE.dotnet is dotnet/runtime v8.0.0 LICENSE.TXT, SHA-256
+# cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310.
+# LICENSE.floatconv is LICENSE from m-ou-se/floatconv at
+# d3089ad29e46e1e822c3ab64bc0b183d388971be, SHA-256
+# 665862a864c605d86139f65517b62802106f9cd55a53cfb6237a243f7487be98.
+patches = [
+  "patches/0001-include-limits.patch",
+  "patches/0002-add-the-uint128-notices.patch",
+]
 
 # vcpkg's name: upstream and ConanCenter call it ipaddress, which is too
 # generic for this registry.
@@ -41,7 +52,7 @@ keywords = ["networking", "ipv4", "ipv6", "c++"]
 # BSD-2-Clause: uint128.hpp's double conversions derive from floatconv.
 license = "MIT AND BSD-2-Clause"
 # Not ported: the optional C++20 module unit, src/ipaddress.ixx.
-include = ["LICENSE", "include", "patches"]
+include = ["LICENSE", "LICENSE.dotnet", "LICENSE.floatconv", "include", "patches"]
 
 # C++11 is upstream's floor (README.md:14).  The IPADDRESS_* configuration
 # macros stay consumer opt-ins.
