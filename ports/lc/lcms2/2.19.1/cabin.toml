@@ -10,8 +10,8 @@ version = "2.19.1"
 description = "Manage color using ICC profiles with Little CMS."
 repository = "https://github.com/mm2/Little-CMS"
 keywords = ["color", "icc"]
-license = "MIT AND softSurfer AND FSFULLRWD AND Graphics-Gems"
-include = ["LICENSE", "include", "src"]
+license = "MIT AND softSurfer AND Graphics-Gems"
+include = ["AUTHORS", "LICENSE", "include", "src"]
 
 # The static library upstream's CMake and Meson builds compile:
 # src/*.c (cmake/Lcms2Library.cmake:3-34, src/meson.build) with include/
