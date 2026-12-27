@@ -7,8 +7,8 @@ strip-prefix = "robin-hood-hashing-3.11.5"
 # library provides; without it the bitness test picks the 32-bit branch,
 # which then fails.  Patch 0001 adds just that include, as Conan Center and
 # vcpkg do; upstream is archived and takes no fix.
-# MIT License notice of src/include/robin_hood.h, whose lines 0001 carries (the License's condition
-# that copies include it):
+# MIT License notice for the lines of src/include/robin_hood.h in
+# patches 0001 and 0002 (the condition that copies include it):
 # Copyright (c) 2018-2021 Martin Ankerl <http://martin.ankerl.com>
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -28,7 +28,14 @@ strip-prefix = "robin-hood-hashing-3.11.5"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-cstdint.patch"]
+#
+# Patch 0002 credits the macro from Stack Overflow answer 31798726,
+# links to Creative Commons BY-SA 3.0 and records the include added
+# by patch 0001. The credited macro stays unchanged.
+patches = [
+  "patches/0001-include-cstdint.patch",
+  "patches/0002-credit-the-compiler-workaround.patch",
+]
 
 [package]
 name = "cabin-ports/robin-hood-hashing"
@@ -42,7 +49,7 @@ license = "MIT AND CC-BY-SA-3.0"
 # credits (:96, :866, :906 as released) name techniques, not copied code;
 # hash_bytes() and hash_int() follow MurmurHash64A and MurmurHash3's
 # finalizer, which their author placed in the public domain.
-include = ["LICENSE", "patches", "src/include/robin_hood.h"]
+include = ["LICENSE", "NOTICE.CC-BY-SA-3.0", "patches", "src/include/robin_hood.h"]
 
 # Upstream is archived and unmaintained; its README names
 # ankerl::unordered_dense as the successor.  Master's one unreleased header

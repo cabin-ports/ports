@@ -1,0 +1,19 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,9 @@
++Stack Overflow answer to "‘is_trivially_copyable’ is not a member of ‘std’"
++Kipton Barros (https://stackoverflow.com/users/500314)
++https://stackoverflow.com/a/31798726
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
++
++ROBIN_HOOD_IS_TRIVIALLY_COPYABLE in src/include/robin_hood.h adapts the
++macro in this answer. It adds a project prefix, accepts a variadic argument
++and changes the GCC check to defined(__GNUC__) && __GNUC__ < 5.
+--- a/src/include/robin_hood.h
++++ b/src/include/robin_hood.h
+@@ -41,3 +41,4 @@
+ #include <algorithm>
++// Cabin added <cstdint> for the bitness check on 2026-11-07.
+ #include <cstdint>
+ #include <cstdlib>
