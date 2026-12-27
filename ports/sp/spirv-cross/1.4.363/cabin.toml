@@ -3,6 +3,12 @@ url = "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-
 checksum = "sha256:f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721"
 format = "tar.gz"
 strip-prefix = "SPIRV-Cross-vulkan-sdk-1.4.363.0"
+# The patch supplies the notices for the half-float conversion.
+# LICENSE.GLM quotes the MIT terms in g-truc/glm 0.9.9.8, copying.txt.
+# LICENSE.OpenEXR quotes the header of IlmBase/Half/toFloat.cpp in
+# AcademySoftwareFoundation/openexr v2.2.0.
+patches = ["patches/0001-add-the-glm-and-openexr-notices.patch"]
+
 # f16_to_f32 in spirv_common.hpp:1266-1316, "based on the GLM implementation",
 # is GLM's toFloat32 (glm/detail/type_half.inl; MIT), itself OpenEXR's
 # halfToFloat (IlmBase/Half/toFloat.cpp; BSD-3-Clause).
@@ -17,9 +23,9 @@ version = "1.4.363"
 description = "Convert SPIR-V shaders to languages such as GLSL and Metal."
 repository = "https://github.com/KhronosGroup/SPIRV-Cross"
 keywords = ["spir-v", "shaders", "glsl"]
-license = "(Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND MIT-Khronos-old"
-# Licence: (Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND
-# MIT-Khronos-old.  The 25 library sources are Apache-2.0 OR MIT
+# The components below already require both Apache-2.0 and MIT.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND MIT-Khronos-old"
+# The 25 library sources offer Apache-2.0 OR MIT
 # (LICENSE, LICENSES/), apart from the half-float conversion above and
 # spvGradientCube in spirv_msl.cpp:6399-6420, which follows Alexey
 # Knyazev's GLSL in
@@ -37,10 +43,13 @@ license = "(Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND BSD-3-Clause AND MIT-K
 include = [
   "GLSL.std.450.h",
   "LICENSE",
+  "LICENSE.GLM",
+  "LICENSE.OpenEXR",
   "LICENSES/Apache-2.0.txt",
   "LICENSES/LicenseRef-KhronosFreeUse.txt",
   "LICENSES/MIT.txt",
   "NonSemanticShaderDebugInfo100.h",
+  "patches",
   "spirv.h",
   "spirv.hpp",
   "spirv_cfg.cpp",
