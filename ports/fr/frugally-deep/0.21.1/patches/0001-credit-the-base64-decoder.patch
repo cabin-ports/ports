@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,9 @@
++Stack Overflow answer to "Base64 decode snippet in C++"
++DaedalusAlpha (https://stackoverflow.com/users/498519)
++https://stackoverflow.com/a/31322410
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
++
++The lookup table, alphabet and Base64_decode in include/fdeep/base64.hpp are
++adapted from this answer. The decoder uses std::uint8_t and reads from a
++character provider. The encoder is omitted.
