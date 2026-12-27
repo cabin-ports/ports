@@ -6,7 +6,12 @@ strip-prefix = "c-ares-1.34.9"
 # Patch 0001 gives the released ares_build.h two macros that the one CMake
 # writes for Linux and macOS defines.  Without them, ares_nameser.h defines
 # again what <arpa/nameser.h> does, and a program cannot include both.
-patches = ["patches/0001-include-arpa-nameser.patch"]
+# Patch 0002 supplies the APSL 2.0 text required by section 2.1(b) for
+# src/lib/thirdparty/apple/dnsinfo.h, from https://opensource.apple.com/apsl/
+patches = [
+  "patches/0001-include-arpa-nameser.patch",
+  "patches/0002-add-apple-public-source-license.patch",
+]
 # CMake writes this header; its settings are among the defines below.
 empty-files = ["src/lib/ares_config.h"]
 
@@ -24,6 +29,7 @@ keywords = ["dns", "resolver", "async"]
 license = "MIT AND ISC AND BSD-3-Clause AND APSL-2.0"
 include = [
   "AUTHORS",
+  "LICENSE.APSL-2.0",
   "LICENSE.md",
   "README.md",
   "RELEASE-NOTES.md",
