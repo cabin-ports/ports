@@ -5,6 +5,11 @@ url = "https://github.com/ToruNiina/toml11/archive/refs/tags/v4.4.0.tar.gz"
 checksum = "sha256:815bfe6792aa11a13a133b86e7f0f45edc5d71eb78f5fb6686c49c7f792b9049"
 format = "tar.gz"
 strip-prefix = "toml11-4.4.0"
+# The bare-key ranges in include/toml11/impl/syntax_impl.hpp:771-779
+# come from the TOML grammar. LICENSE.toml is LICENSE from toml-lang/toml
+# at 8132f34a48e2ea5555b4f9f8463921abef58d384, SHA-256
+# a9e276d27f1f71f0ca7601eac41bd1b94418d782119190a03f1d966de76065ce.
+patches = ["patches/0001-add-the-toml-license.patch"]
 
 [package]
 name = "cabin-ports/toml11"
@@ -13,7 +18,7 @@ description = "Work with TOML documents in C++11 and later."
 repository = "https://github.com/ToruNiina/toml11"
 keywords = ["toml", "c++"]
 license = "MIT"
-include = ["LICENSE", "include"]
+include = ["LICENSE", "LICENSE.toml", "include", "patches"]
 
 # toml11 in its default header-only mode, as upstream's CMake interface
 # target toml11::toml11 (TOML11_PRECOMPILE is off, CMakeLists.txt:19;
