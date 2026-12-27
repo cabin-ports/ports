@@ -3,6 +3,15 @@ url = "https://github.com/taskflow/taskflow/archive/refs/tags/v4.1.0.tar.gz"
 checksum = "sha256:2107f90e315e48a676922010b036357ff2b0c6b9160ce17fa9396e5860b1d715"
 format = "tar.gz"
 strip-prefix = "taskflow-4.1.0"
+# For the adaptations listed under license, NOTICE.Eigen reproduces
+# lines 1-8 of both ThreadPool headers under 3rd-party/eigen-3.3.7.
+# LICENSE.LLVM is the NCSA text in LLVM 3.9.0 LICENSE.TXT, lines 4-43.
+# For the parallel sort, LICENSE.pdqsort is orlp/pdqsort license.txt at
+# b1ef26a55cdb60d236a5cb199c4234c704f46726, SHA-256
+# 323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38.
+# Boost's https://www.boost.org/LICENSE_1_0.txt has SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566.
+patches = ["patches/0001-add-the-licenses-for-adapted-code.patch"]
 
 [package]
 name = "cabin-ports/taskflow"
@@ -11,12 +20,22 @@ description = "Express parallel programs as a set of tasks."
 repository = "https://github.com/taskflow/taskflow"
 keywords = ["parallelism", "tasks"]
 license = "MIT AND Zlib AND MPL-2.0 AND NCSA AND BSL-1.0"
-# LICENSE is MIT.  Zlib: taskflow/algorithm/sort.hpp:31-525, pdqsort.  MPL-2.0:
-# core/nonblocking_notifier.hpp:84-637 and utility/mpmc.hpp:294-504, from Eigen
-# 3.3.7's ThreadPool EventCount and RunQueue.  NCSA: utility/small_vector.hpp,
-# from LLVM's SmallVector as of 2016.  BSL-1.0: utility/uuid.hpp, from
-# Boost.UUID.
-include = ["LICENSE", "taskflow"]
+# LICENSE gives the MIT terms. Taskflow adapted pdqsort (Zlib) to sort
+# with parallel tasks in taskflow/algorithm/sort.hpp:31-525.
+# core/nonblocking_notifier.hpp:84-637 and utility/mpmc.hpp:294-504
+# adapt Eigen 3.3.7's ThreadPool EventCount and RunQueue (MPL-2.0).
+# utility/small_vector.hpp derives from LLVM's SmallVector as of 2016
+# (NCSA). utility/uuid.hpp derives from Boost.UUID (BSL-1.0).
+include = [
+  "LICENSE",
+  "LICENSE.LLVM",
+  "LICENSE.pdqsort",
+  "LICENSE_1_0.txt",
+  "NOTICE.Eigen",
+  "3rd-party/eigen-3.3.7/COPYING.MPL2",
+  "patches",
+  "taskflow",
+]
 
 # The taskflow/ headers, which upstream installs whole (CMakeLists.txt:348);
 # consumers write `#include <taskflow/taskflow.hpp>`.
