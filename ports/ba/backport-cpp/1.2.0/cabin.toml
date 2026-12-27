@@ -3,6 +3,16 @@ url = "https://github.com/bitwizeshift/BackportCpp/archive/refs/tags/v1.2.0.tar.
 checksum = "sha256:8efded40a1d0e6674824336499d8706043a62bd8ae8aef62210c8c215f710b84"
 format = "tar.gz"
 strip-prefix = "BackportCpp-1.2.0"
+# LICENSE_1_0.txt comes from https://www.boost.org/LICENSE_1_0.txt
+# SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+# bpstd/exception.hpp retains the Boost.Core notice. NOTICE.boost adds
+# the credit from the earlier boost/exception/uncaught_exception_count.hpp
+# in evgeny-panasyuk/stack_unwinding at 91fbf828976071aa2008332639d1d503b9e601c2.
+# For the GSL byte implementation in bpstd/cstddef.hpp and its aliasing
+# attribute in bpstd/detail/config.hpp, LICENSE.gsl copies
+# https://github.com/microsoft/GSL/blob/v3.1.0/LICENSE
+# SHA-256 4c21dc82a1c7186ea754fd59d504c00947953a3401fe8e24eaa44109ef8e2555
+patches = ["patches/0001-add-boost-and-gsl-notices.patch"]
 
 # ConanCenter's name.
 [package]
@@ -13,7 +23,15 @@ repository = "https://github.com/bitwizeshift/BackportCpp"
 keywords = ["c++", "backport"]
 # BSL-1.0 covers uncaught_exceptions in bpstd/exception.hpp, from Boost.Core.
 license = "MIT AND BSL-1.0"
-include = ["LICENSE", "README.md", "include"]
+include = [
+  "LICENSE",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost",
+  "LICENSE.gsl",
+  "README.md",
+  "include",
+  "patches",
+]
 
 # Consumers include <bpstd/string_view.hpp>, <bpstd/optional.hpp> and so on.
 # basic_string_view::cend() and crend() call themselves (string_view.hpp:1189,
