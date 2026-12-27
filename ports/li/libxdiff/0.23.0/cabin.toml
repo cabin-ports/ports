@@ -9,7 +9,14 @@ strip-prefix = "libxdiff-77e30f3190685efd87cce2c9c5d688cbaa1b0134"
 # include/xdiff/; the copy steps lay the tree out that way, and patch 0001
 # adds that config.h, which stands in for the generated one with what its
 # checks find on every current system.
-patches = ["patches/0001-add-a-config-h.patch"]
+#
+# Patch 0002 adds the GPLv2 text for src/xrabdiff.c from
+# https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+# (sha256:edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6).
+patches = [
+  "patches/0001-add-a-config-h.patch",
+  "patches/0002-add-the-gplv2-text.patch",
+]
 
 [[package.upstream.copy]]
 from = "include/xadler32.h"
@@ -63,12 +70,12 @@ repository = "https://github.com/Drako/libxdiff"
 keywords = ["diff", "patch"]
 # README.md and COPYING state LGPL 2.1, and the source headers add "or any
 # later version".  src/xrabdiff.c, which the library compiles, instead carries
-# a GPL notice, "version 2 ... or (at your option) any later version", while
-# the package ships no GPL text: unresolved.
+# a GPL notice, "version 2 ... or (at your option) any later version".
 license = "LGPL-2.1-or-later AND GPL-2.0-or-later"
 include = [
   "AUTHORS",
   "COPYING",
+  "COPYING.GPL-2.0",
   "patches",
   "src/xadler32.c",
   "src/xalloc.c",
