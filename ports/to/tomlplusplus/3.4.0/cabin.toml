@@ -5,6 +5,10 @@ url = "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.4.0.tar.gz"
 checksum = "sha256:8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155"
 format = "tar.gz"
 strip-prefix = "tomlplusplus-3.4.0"
+# For utf8_decoder in include/toml++/impl/unicode.hpp, include both
+# copyright lines and the MIT grant from Bjoern Hoehrmann's decoder
+# page at https://bjoern.hoehrmann.de/utf-8/decoder/dfa/.
+patches = ["patches/0001-add-utf8-decoder-license.patch"]
 
 [package]
 name = "cabin-ports/tomlplusplus"
@@ -14,8 +18,8 @@ repository = "https://github.com/marzer/tomlplusplus"
 keywords = ["toml", "c++"]
 license = "MIT"
 # The headers under include/toml++, which both of upstream's builds
-# install, and the MIT license.
-include = ["LICENSE", "include/toml++"]
+# install, and the MIT notices for toml++ and the UTF-8 decoder.
+include = ["LICENSE", "LICENSE.utf8-dfa-revised", "include/toml++", "patches"]
 
 # toml++ in its default header-only mode, as upstream's CMake interface
 # target tomlplusplus::tomlplusplus: include/ is the include root, so
