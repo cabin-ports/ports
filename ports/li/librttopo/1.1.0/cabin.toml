@@ -7,6 +7,10 @@ url = "https://ftp.openbsd.org/pub/OpenBSD/distfiles/librttopo-1.1.0.tar.gz"
 checksum = "sha256:a77d8b787ba13f685de819348d5146f9f6ec56fd3bcf71e880dfc5e0086d4cb0"
 format = "tar.gz"
 strip-prefix = "librttopo-1.1.0"
+# The patch supplies the MIT terms for the geohash-native.c code.
+# LICENSE.geohash quotes the credit in src/rtalgorithm.c, followed by
+# the grant and disclaimer at https://opensource.org/license/mit.
+patches = ["patches/0001-add-the-mit-terms-for-geohash.patch"]
 
 [package]
 name = "cabin-ports/librttopo"
@@ -18,7 +22,7 @@ keywords = ["gis", "topology"]
 # MIT: src/rtalgorithm.c:594 and :660 credit geohash-native.c (D. Troy) for
 # geohash_point and geohash_point_as_int, under the MIT License.
 license = "GPL-2.0-or-later AND MIT"
-include = ["COPYING", "CREDITS", "headers", "src"]
+include = ["COPYING", "LICENSE.geohash", "CREDITS", "headers", "patches", "src"]
 # Upstream's autoconf build states no standard; C11 is the oldest Cabin can
 # lower for MSVC.  Upstream builds in the compiler's default GNU dialect, so
 # the Unix profile below defines _DEFAULT_SOURCE for the M_PI that glibc hides
