@@ -7,7 +7,14 @@ strip-prefix = "font-chef-1.1.0"
 # generate_export_header writes (src/font-chef/CMakeLists.txt:34).  The patch
 # adds it with FONT_CHEF_EXPORT, the only macro of it that the sources use,
 # empty, as it is for a static library.
-patches = ["patches/0001-add-the-export-header.patch"]
+#
+# Patch 0002 supplies the 2019 Unicode data notice for Blocks.txt.
+# LICENSE.Unicode-DFS-2016 quotes the copyright and permission notice
+# in unicode-org/icu release-64-2, icu4c/LICENSE, lines 3-33.
+patches = [
+  "patches/0001-add-the-export-header.patch",
+  "patches/0002-add-unicode-license.patch",
+]
 
 [package]
 name = "cabin-ports/font-chef"
@@ -23,6 +30,7 @@ keywords = ["fonts", "graphics"]
 license = "MIT AND Unicode-DFS-2016"
 include = [
   "LICENSE.md",
+  "LICENSE.Unicode-DFS-2016",
   "include",
   "patches",
   "src/font-chef",
