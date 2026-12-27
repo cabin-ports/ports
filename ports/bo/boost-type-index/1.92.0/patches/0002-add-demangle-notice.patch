@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.boost-demangle.txt
+@@ -0,0 +1,11 @@
++include/boost/type_index/stl_type_index.hpp identifies code copied from
++boost/core/demangle.hpp. The Boost.Core 1.92.0 header carries this notice.
++
++// core::demangle
++//
++// Copyright 2014 Peter Dimov
++// Copyright 2014 Andrey Semashev
++//
++// Distributed under the Boost Software License, Version 1.0.
++// See accompanying file LICENSE_1_0.txt or copy at
++// http://www.boost.org/LICENSE_1_0.txt
