@@ -4,6 +4,11 @@ url = "https://github.com/greg7mdp/parallel-hashmap/archive/refs/tags/v2.0.0.tar
 checksum = "sha256:4f462f51a3468166ea4cf87c80e001dc1999093264cf55cbda3492ca39a7730b"
 format = "tar.gz"
 strip-prefix = "parallel-hashmap-2.0.0"
+# Credit the meminfo.h adaptation of https://stackoverflow.com/a/64166
+# (revision 7, CC BY-SA 3.0) and include the Boost Software License
+# named by phmap_utils.h, from https://www.boost.org/LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-third-party-notices.patch"]
 
 [package]
 name = "cabin-ports/parallel-hashmap"
@@ -18,7 +23,9 @@ license = "Apache-2.0 AND BSL-1.0 AND CC-BY-SA-3.0"
 # 73-75), with LICENSE.
 include = [
   "LICENSE",
+  "THIRD_PARTY_NOTICES",
   "parallel_hashmap",
+  "patches",
 ]
 
 # Upstream's header-only phmap target (CMakeLists.txt:41, 60), whose include
