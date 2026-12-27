@@ -3,6 +3,10 @@ url = "https://github.com/imageworks/pystring/archive/refs/tags/v1.2.0.tar.gz"
 checksum = "sha256:020a603a757ba1e429f4b1ea6feb3afbe0fb34bcafa355032e1f1b8a0019d198"
 format = "tar.gz"
 strip-prefix = "pystring-1.2.0"
+# For the translations in pystring_impl.h, the patch includes a summary
+# of changes and LICENSE from python/cpython v2.6 as LICENSE.python,
+# SHA-256 f7a0d9a43d04eade9ecb2f677a617b7c22794355ac49f0b141ab194fb030a64f.
+patches = ["patches/0001-add-the-python-license.patch"]
 
 # The two headers upstream installs, in the pystring/ directory it installs
 # them in (CMakeLists.txt, meson.build).  Upstream's targets put the source
@@ -28,7 +32,10 @@ keywords = ["strings", "python"]
 license = "BSD-3-Clause AND Python-2.0.1"
 include = [
   "LICENSE",
+  "LICENSE.python",
+  "NOTICE.python",
   "include",
+  "patches",
   "pystring.cpp",
   "pystring.h",
   "pystring_impl.h",
