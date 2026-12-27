@@ -45,7 +45,7 @@ version = "1.6.0"
 description = "Encode and decode WebP images."
 repository = "https://chromium.googlesource.com/webm/libwebp"
 keywords = ["webp", "images"]
-license = "BSD-3-Clause AND FSFULLRWD"
+license = "BSD-3-Clause"
 # COPYING is the BSD-3-Clause license; PATENTS grants the additional
 # patent rights and AUTHORS lists the contributors both refer to.
 include = ["AUTHORS", "COPYING", "PATENTS", "include", "sharpyuv", "src"]
