@@ -3,13 +3,16 @@ url = "https://github.com/ada-url/idna/archive/refs/tags/v0.8.0.tar.gz"
 checksum = "sha256:66912d2a6a7d2b5316222309945a460e1af3e0a63b9d054bf1caacc39d1259da"
 format = "tar.gz"
 strip-prefix = "idna-0.8.0"
+# The patch adds the license for the Unicode data in src/table_blob.inc.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-the-unicode-license.patch"]
 
 # "(Apache-2.0 OR MIT) AND Unicode-3.0": the library is under either of
 # LICENSE-APACHE and LICENSE-MIT (README.md, "License"); src/table_blob.inc
 # packs data derived from the Unicode Character Database and IdnaMappingTable.txt
 # (scripts/idna_table.py:24, scripts/derived_table.py:55), under the Unicode
-# License v3.  No shipped file names that license; the term is inferred from the
-# data's origin.
+# License v3. The term follows from the data's origin.
 # src/normalization.cpp:9-10 credits uni-algo for the Hangul composition
 # constants; their copyright significance is uncertain.
 [package]
@@ -19,7 +22,15 @@ description = "Convert internationalized domain names between Unicode and ASCII 
 repository = "https://github.com/ada-url/idna"
 keywords = ["idna", "unicode", "dns"]
 license = "(Apache-2.0 OR MIT) AND Unicode-3.0"
-include = ["LICENSE-APACHE", "LICENSE-MIT", "README.md", "include", "src"]
+include = [
+  "LICENSE-APACHE",
+  "LICENSE-MIT",
+  "LICENSE.Unicode-3.0",
+  "README.md",
+  "include",
+  "patches",
+  "src",
+]
 
 # src/idna.cpp is upstream's single translation unit and #includes the other
 # sources, so it is the only one listed.  C++20 is upstream's stated standard
