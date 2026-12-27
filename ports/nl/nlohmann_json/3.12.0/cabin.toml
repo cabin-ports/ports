@@ -3,20 +3,42 @@ url = "https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz"
 checksum = "sha256:4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187"
 format = "tar.gz"
 strip-prefix = "json-3.12.0"
+# Patch 0001 adds the cpp_future notices from absl/utility/utility.h at
+# https://github.com/abseil/abseil-cpp/tree/10cb35e459f5ecca5b2ff107635da0bfa41011b4
+# and include/range/v3/{range_fwd.hpp,utility/static_const.hpp} at
+# https://github.com/ericniebler/range-v3/tree/0.3.0.
+# BSL-1.0.txt is https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# The 2013 notice for both adaptations of RFC 7049, Appendix D, Figure 3
+# uses section 4.c of https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
+patches = ["patches/0001-add-notices-for-helpers-and-rfc-7049.patch"]
+
 [package]
 name = "cabin-ports/nlohmann_json"
 version = "3.12.0"
 description = "Read, manipulate and write JSON data in C++."
 repository = "https://github.com/nlohmann/json"
 keywords = ["json", "c++"]
-# MIT, Apache-2.0 for the Abseil code in
-# include/nlohmann/detail/meta/cpp_future.hpp (:40-144), and CC0-1.0 for
-# include/nlohmann/thirdparty/hedley: upstream's README (:1335) names that
-# license, though the header's own SPDX line (hedley.hpp:10) says MIT.
-license = "MIT AND Apache-2.0 AND CC0-1.0"
-# The archive's tests/thirdparty and docs carry third-party terms whose
-# texts do not ship, so only the headers and their licenses ship.
-include = ["LICENSE.MIT", "LICENSES/Apache-2.0.txt", "include"]
+# include/nlohmann/detail/meta/cpp_future.hpp adapts Abseil (:40-144,
+# Apache-2.0) and range-v3 (:148-162, BSL-1.0).
+# Upstream's README:1335 names CC0 for thirdparty/hedley even though
+# include/nlohmann/thirdparty/hedley/hedley.hpp:10 says MIT.
+# detail/input/binary_reader.hpp:855,2412 credits RFC 7049 for the two
+# half-precision decoders (IETF Trust Legal Provisions 4.0, section 4).
+# The notice placement and the terms for the edited RFC prose remain unresolved.
+# The extent of reuse of Stack Overflow answer 1001328 at :54-59 is unclear.
+# Terms for excerpts in detail/conversions/to_chars.hpp:345-348,900-907 are open.
+license = "MIT AND Apache-2.0 AND CC0-1.0 AND BSL-1.0 AND LicenseRef-IETF-TLP-4.0-Code"
+# Omit the tests and documentation with separate third-party terms.
+include = [
+  "LICENSE.MIT",
+  "LICENSES/Apache-2.0.txt",
+  "LICENSES/BSL-1.0.txt",
+  "LICENSES/IETF-TLP-4.0-Code.txt",
+  "LICENSES/cpp_future.txt",
+  "include",
+  "patches",
+]
 
 # JSON for Modern C++ is header-only; consumers include
 # <nlohmann/json.hpp> from the multi-header include/ root (the
