@@ -3,6 +3,11 @@ url = "https://github.com/jerryscript-project/jerryscript/archive/refs/tags/v3.0
 checksum = "sha256:4d586d922ba575d95482693a45169ebe6cb539c4b5a0d256a6651a39e47bf0fc"
 format = "tar.gz"
 strip-prefix = "jerryscript-3.0.0"
+# The patch supplies the 2020 Unicode data notice for the generated
+# tables in jerry-core/lit. LICENSE.Unicode-DFS-2016 quotes LICENSE,
+# lines 16-46 in unicode-org/unicodetools at
+# 845c658ed9b9acb64177a6f5ccab273f84d82457.
+patches = ["patches/0001-add-unicode-license.patch"]
 
 [package]
 name = "cabin-ports/jerryscript"
@@ -13,7 +18,14 @@ keywords = ["javascript", "embedded"]
 # MIT: jerry-core/ecma/base/ecma-helpers-errol.c.  Unicode-DFS-2016: the
 # jerry-core/lit/lit-unicode-*.inc.h tables, generated from Unicode 13.0 data files.
 license = "Apache-2.0 AND MIT AND Unicode-DFS-2016"
-include = ["LICENSE", "jerry-core", "jerry-ext", "jerry-port"]
+include = [
+  "LICENSE",
+  "LICENSE.Unicode-DFS-2016",
+  "jerry-core",
+  "jerry-ext",
+  "jerry-port",
+  "patches",
+]
 # Upstream: -std=c99 (CMakeLists.txt:219), which cl lacks; interface floors measured.
 c-standard = "c11"
 interface-c-standard = "c99"
