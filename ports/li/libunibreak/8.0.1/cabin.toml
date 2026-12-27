@@ -3,6 +3,10 @@ url = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0
 checksum = "sha256:ac0dcc96c395bc86ff7f86f6b91d8b45bc8c39db775f3f1e73f947a11520737b"
 format = "tar.gz"
 strip-prefix = "libunibreak-8.0.1"
+# Patch 0001 adds the license for the Unicode 17.0.0 data.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-unicode-license.patch"]
 
 # Upstream installs these five headers (src/Makefile.am:1-6); the other
 # headers in src/ are internal, so only a copy of the five is exported.
@@ -38,8 +42,10 @@ license = "Zlib AND Unicode-3.0"
 include = [
   "AUTHORS",
   "LICENCE",
+  "LICENSE.Unicode-3.0",
   "README.md",
   "include",
+  "patches",
   "src/eastasianwidthdata.c",
   "src/eastasianwidthdef.c",
   "src/eastasianwidthdef.h",
