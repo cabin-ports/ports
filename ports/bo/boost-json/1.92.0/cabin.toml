@@ -10,7 +10,9 @@ version = "1.92.0"
 description = "Parse, manipulate and serialize JSON in C++."
 repository = "https://github.com/boostorg/json"
 keywords = ["json", "boost"]
-license = "BSL-1.0 AND MIT AND (Apache-2.0 OR BSL-1.0)"
+# test/README.md carries the MIT license for the JSONTestSuite vectors.
+# The Ryū files offer the same BSL-1.0 as the rest of the library.
+license = "BSL-1.0 AND MIT"
 # `include` leaves out bench/, which nothing here builds: bench/data holds
 # third-party JSON samples (Twitter and GitHub API output and others) with
 # no stated terms.
