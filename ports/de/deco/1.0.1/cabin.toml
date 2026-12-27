@@ -17,7 +17,9 @@ description = "Represent text in a human-readable format that avoids delimiter c
 repository = "https://github.com/Enhex/Deco"
 keywords = ["text", "serialization"]
 license = "Apache-2.0 WITH LLVM-exception"
-include = ["LICENSE.txt", "README.md", "include", "patches"]
+# The upstream README illustrates the format with a Wikipedia JSON example
+# without identifying its revision. Package the headers and license.
+include = ["LICENSE.txt", "include", "patches"]
 
 [dependencies]
 "cabin-ports/boost-spirit" = "=1.92.0"
@@ -25,7 +27,7 @@ include = ["LICENSE.txt", "README.md", "include", "patches"]
 "cabin-ports/enhex-strong_type" = "=1.0.0"
 "cabin-ports/fmt" = "=12.2.0"
 
-# README.md:90: "header-only and uses C++17".
+# Upstream README.md:92: "header-only and uses C++17".
 [target.deco]
 type = "header-only"
 include-dirs = ["include"]
