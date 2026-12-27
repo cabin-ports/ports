@@ -3,8 +3,15 @@ url = "https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz"
 checksum = "sha256:34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae"
 format = "tar.gz"
 strip-prefix = "yyjson-0.13.0"
-# src/yyjson.c's slow path for reading doubles (:4343-4470) is translated from
-# google/double-conversion (:4348-4349), BSD-3-Clause.
+# LICENSE.double-conversion includes LICENSE from google/double-conversion v3.4.0
+# (sha256:4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca)
+# and the notices from double-conversion/bignum.cc and strtod.cc.
+# Patch 0002 adds the 2012 credit from ieee.h for the significand
+# calculation in src/yyjson.c:4394-4401. All three share the same terms.
+patches = [
+  "patches/0001-add-double-conversion-notice.patch",
+  "patches/0002-credit-ieee-helper.patch",
+]
 
 [package]
 name = "cabin-ports/yyjson"
@@ -12,8 +19,10 @@ version = "0.13.0"
 description = "Read and write JSON documents in ANSI C."
 repository = "https://github.com/ibireme/yyjson"
 keywords = ["json", "c"]
+# The slow path for reading doubles in src/yyjson.c:4343-4470 adapts
+# google/double-conversion (BSD-3-Clause).
 license = "MIT AND BSD-3-Clause"
-include = ["LICENSE", "src"]
+include = ["LICENSE", "LICENSE.double-conversion", "patches", "src"]
 
 # Upstream's library (CMakeLists.txt:56-57): src/yyjson.c, with src/ as
 # the public include directory.  The default build enables every
