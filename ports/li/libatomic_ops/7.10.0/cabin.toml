@@ -44,7 +44,7 @@ keywords = ["atomics", "concurrency"]
 # (Boehm-GC); the gpl library's atomic_ops_stack.c and atomic_ops_malloc.c
 # are under the GPL version 2 or later, which COPYING carries.
 license = "MIT AND Boehm-GC AND GPL-2.0-or-later"
-include = ["COPYING", "LICENSE", "patches", "src"]
+include = ["AUTHORS", "COPYING", "LICENSE", "patches", "src"]
 
 # The two static libraries upstream's CMake build makes by default
 # (CMakeLists.txt:145-187, enable_gpl being ON): atomic_ops, the MIT core,
