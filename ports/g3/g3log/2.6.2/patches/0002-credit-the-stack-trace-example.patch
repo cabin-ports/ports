@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-2.5
+@@ -0,0 +1,11 @@
++Stack Overflow answer to "How to automatically generate a stacktrace when my
++program crashes"
++jschmier (https://stackoverflow.com/users/203667)
++https://stackoverflow.com/a/2526298
++CC BY-SA 2.5
++https://creativecommons.org/licenses/by-sa/2.5/
++
++In src/crashhandler_unix.cpp, g3log adapts the stack trace example in this
++answer. It separates stackdump from the signal handler, parses stack frames
++with C++ strings, recognizes a second symbol format and writes the trace to
++a string stream.
