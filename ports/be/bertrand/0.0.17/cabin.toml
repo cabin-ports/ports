@@ -3,6 +3,11 @@ url = "https://github.com/bernedom/bertrand/archive/refs/tags/0.0.17.tar.gz"
 checksum = "sha256:72e59971bd8ae48d95da9337ad78004b99ba4e8d0eeb3b613ce17b577ca41012"
 format = "tar.gz"
 strip-prefix = "bertrand-0.0.17"
+# The LGPLv3 text in LICENSE incorporates GPLv3.
+# The patch adds the GPLv3 text from
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# (sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-add-the-gplv3-text.patch"]
 
 [package]
 name = "cabin-ports/bertrand"
@@ -13,9 +18,11 @@ keywords = ["contracts", "c++"]
 license = "LGPL-3.0-or-later"
 include = [
   "CHANGELOG.md",
+  "COPYING.GPL-3.0",
   "LICENSE",
   "README.md",
   "include",
+  "patches",
 ]
 
 # The unprefixed macros Require, Ensure and Invariant take those names with
