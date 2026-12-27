@@ -13,7 +13,16 @@ description = "Read and write JSON in Arduino and other embedded C++ application
 repository = "https://github.com/bblanchon/ArduinoJson"
 keywords = ["json", "arduino", "c++"]
 license = "MIT"
-include = ["LICENSE.txt", "README.md", "CHANGELOG.md", "src"]
+# Keep the public headers. The CMake install rules in src/CMakeLists.txt
+# require extras/ArduinoJsonConfig.cmake.in, outside this package.
+include = [
+  "LICENSE.txt",
+  "README.md",
+  "CHANGELOG.md",
+  "src/ArduinoJson",
+  "src/ArduinoJson.h",
+  "src/ArduinoJson.hpp",
+]
 
 # Header-only, as upstream's CMake interface target (src/CMakeLists.txt).  The
 # ARDUINOJSON_* configuration macros stay consumer opt-ins.
