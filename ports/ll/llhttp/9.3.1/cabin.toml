@@ -3,6 +3,12 @@ url = "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.3.1.tar.gz"
 checksum = "sha256:c14a93f287d3dbd6580d08af968294f8bcc61e1e1e3c34301549d00f3cf09365"
 format = "tar.gz"
 strip-prefix = "llhttp-release-v9.3.1"
+# LICENSE.http-parser is LICENSE-MIT from nodejs/http-parser v2.9.4
+# (sha256:79e6ba8b687cb54786207342b9b6fcee0ac10218453ed9009b84d949b2233cc0).
+# NOTICE.llhttp.http-parser includes the notice from http_parser.h:1-20
+# at the same tag. NOTICE.llhttp.IETF credits RFC 7230 section 3.3.3
+# under the IETF Trust Legal Provisions 4.0, section 3.c.iii.
+patches = ["patches/0001-add-http-parser-and-ietf-notices.patch"]
 
 [package]
 name = "cabin-ports/llhttp"
@@ -10,8 +16,17 @@ version = "9.3.1"
 description = "Parse HTTP messages with a parser built on llparse."
 repository = "https://github.com/nodejs/llhttp"
 keywords = ["http", "parser"]
-license = "MIT"
-include = ["LICENSE", "include", "src"]
+# Two comments on message body length in src/http.c quote RFC 7230.
+license = "MIT AND LicenseRef-IETF-TLP-4.0"
+include = [
+  "LICENSE",
+  "LICENSE.http-parser",
+  "NOTICE.llhttp.IETF",
+  "NOTICE.llhttp.http-parser",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream's CMake builds C99; C11 is the oldest standard Cabin can lower
 # for MSVC.  llhttp.h includes <stdint.h>, which C++ has from C++11.
 c-standard = "c11"
