@@ -3,6 +3,14 @@ url = "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.
 checksum = "sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
 format = "tar.gz"
 strip-prefix = "zstd-1.5.7"
+# LICENSE.farsh is LICENSE from Bulat-Ziganshin/FARSH at
+# d74ef3a21cd4cde0a97639ec400f42c6169cca93
+# (sha256:45f50bc5bbb292bc1f051813ed234305070c9a184ec0017dfd09b9b380355b34).
+# LICENSE.highwayhash is LICENSE from google/highwayhash at
+# 0aaf66bb8a1634ceee4b778df51a652bdf4e1f17
+# (sha256:8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac).
+# NOTICE.highwayhash includes the Google notice from hh_vsx.h and hh_avx2.h.
+patches = ["patches/0001-add-farsh-and-highwayhash-notices.patch"]
 
 # The public headers upstream installs (lib/*.h).  lib/ itself also
 # holds module.modulemap and the private source tree, so it is not the
@@ -25,10 +33,23 @@ version = "1.5.7"
 description = "Compress and decompress data with the lossless Zstandard algorithm."
 repository = "https://github.com/meta/zstd"
 keywords = ["compression", "zstd"]
-license = "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT"
+# lib/common/xxhash.h takes a table from FARSH (MIT), adapts PowerPC
+# helpers from HighwayHash and quotes its commentary (Apache-2.0).
+# lib/libzstd.pc.in names BSD 2-Clause. Its terms appear in
+# lib/legacy/zstd_v05.c:22-45.
+license = "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT AND Apache-2.0"
 # zstd is dual-licensed: BSD (LICENSE) or GPLv2 (COPYING), at the
 # user's choice.
-include = ["COPYING", "LICENSE", "include", "lib"]
+include = [
+  "COPYING",
+  "LICENSE",
+  "LICENSE.farsh",
+  "LICENSE.highwayhash",
+  "NOTICE.highwayhash",
+  "include",
+  "lib",
+  "patches",
+]
 
 # libzstd as upstream's CMake build compiles it (build/cmake): the
 # common, compress, decompress, dictBuilder and legacy sources, with
