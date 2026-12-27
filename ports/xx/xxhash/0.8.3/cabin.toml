@@ -3,32 +3,43 @@ url = "https://github.com/Cyan4973/xxHash/archive/refs/tags/v0.8.3.tar.gz"
 checksum = "sha256:aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80"
 format = "tar.gz"
 strip-prefix = "xxHash-0.8.3"
+# Patch 0001 adds the LICENSE files from Bulat-Ziganshin/FARSH at
+# d74ef3a21cd4cde0a97639ec400f42c6169cca93 as LICENSE.farsh
+# (sha256:45f50bc5bbb292bc1f051813ed234305070c9a184ec0017dfd09b9b380355b34)
+# and google/highwayhash at 0aaf66bb8a1634ceee4b778df51a652bdf4e1f17
+# as LICENSE.highwayhash
+# (sha256:8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac).
+# NOTICE.highwayhash carries the Google notice from hh_vsx.h and
+# hh_avx2.h and identifies the adaptation and quotation.
+patches = ["patches/0001-add-farsh-and-highwayhash-notices.patch"]
+
 [package]
 name = "cabin-ports/xxhash"
 version = "0.8.3"
 description = "Compute hashes with the xxHash family of algorithms."
 repository = "https://github.com/Cyan4973/xxHash"
 keywords = ["hashing"]
-license = "BSD-2-Clause"
-# Only the BSD-2-Clause library ships: cli/ and most of tests/ are under
-# the GPL (version 2 or later, or 2 only), and .github/ holds a GitHub
-# starter workflow without its MIT notice.
+# xxhash.h takes the XXH3 table from FARSH (MIT), adapts PowerPC
+# vector helpers from HighwayHash and quotes its commentary (Apache-2.0).
+license = "BSD-2-Clause AND MIT AND Apache-2.0"
+# Match upstream's CMake install without DISPATCH. The unbuilt
+# xxh_x86dispatch.c quotes external documentation and includes a
+# CPUID routine whose terms are unresolved. The package omits that
+# source and its header, so it cannot be used to build the optional
+# x86 dispatcher by hand. Compile-time vector selection is unchanged.
+# Leave out cli/ and most of tests/ (GPL) and the GitHub starter
+# workflow, which lacks its MIT notice.
 include = [
   "LICENSE",
+  "LICENSE.farsh",
+  "LICENSE.highwayhash",
+  "NOTICE.highwayhash",
+  "patches",
   "xxh3.h",
-  "xxh_x86dispatch.c",
-  "xxh_x86dispatch.h",
   "xxhash.c",
   "xxhash.h",
 ]
 
-# xxHash's whole implementation lives in `xxhash.c` (it pulls in
-# `xxhash.h` and `xxh3.h` as headers). The optional
-# `xxh_x86dispatch.c` runtime-SIMD-dispatch translation unit is
-# x86-only and gated behind `XXH_X86DISPATCH`; it is intentionally
-# not built here. The base TU auto-selects vector code paths at
-# compile time, compiles with a strict C compiler, and needs no
-# defines or extra link libraries (only libc).
 [target.xxhash]
 type = "library"
 sources = ["xxhash.c"]
