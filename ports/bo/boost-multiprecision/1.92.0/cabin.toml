@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/multiprecision/archive/refs/tags/boost-1.92.0
 checksum = "sha256:9da997843edd802f9d5e25d53872a7676330f31a52a5e47a418d1c94ba3b01d0"
 format = "tar.gz"
 strip-prefix = "multiprecision-boost-1.92.0"
+# Patch 0001 keeps the original copyright notices for the port in
+# boost/multiprecision/detail/uniform_int_distribution.hpp, from Boost.Random
+# 1.92.0, include/boost/random/uniform_int_distribution.hpp lines 3–4.
+patches = ["patches/0001-add-the-boost-random-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-multiprecision"
@@ -14,6 +18,9 @@ license = "BSL-1.0"
 # `include` leaves out performance/, which nothing here builds:
 # performance/linpack-benchmark.cpp is an f2c translation of netlib's LINPACK
 # benchmark (1000d.f), with no stated terms.
+# Keep the manual’s history and acknowledgements. The terms for the
+# standard excerpts and debugger screenshots in the rest of the manual
+# are unresolved, so leave out the manual and its redirect.
 include = [
   ".circleci",
   ".clang-format",
@@ -28,14 +35,15 @@ include = [
   "build.jam",
   "codecov.yml",
   "config",
-  "doc",
+  "doc/history.qbk",
   "example",
   "include",
-  "index.html",
   "meta",
   "plots",
   "test",
   "tools",
+  "BOOST_RANDOM_NOTICE.txt",
+  "patches",
 ]
 
 [dependencies]
