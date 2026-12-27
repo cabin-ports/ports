@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/NOTICE.boost-core
+@@ -0,0 +1,12 @@
++doc/enable_if.qbk
++Copyright 2003 Jaakko Järvi, Jeremiah Willcock, Andrew Lumsdaine.
++Copyright 2011 Matt Calabrese.
++https://www.boost.org/doc/libs/1_49_0/libs/utility/enable_if.html
++
++include/boost/core/uncaught_exceptions.hpp
++The ABI fallback credits Evgeny Panasyuk's implementation.
++Copyright Evgeny Panasyuk 2012.
++https://github.com/evgeny-panasyuk/stack_unwinding/blob/91fbf828976071aa2008332639d1d503b9e601c2/boost/exception/uncaught_exception_count.hpp
++
++Distributed under the Boost Software License, Version 1.0.
++See LICENSE_1_0.txt.
