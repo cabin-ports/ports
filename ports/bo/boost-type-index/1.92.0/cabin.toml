@@ -6,7 +6,12 @@ strip-prefix = "type_index-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice from Boost.Core 1.92.0, boost/core/demangle.hpp
+# lines 4–11, for the code copied into boost/type_index/stl_type_index.hpp.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-demangle-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-type-index"
@@ -15,6 +20,26 @@ description = "Work with copyable type information at compile time or runtime."
 repository = "https://github.com/boostorg/type_index"
 keywords = ["types"]
 license = "BSL-1.0"
+# Leave out patched/. Its optional patches for other Boost libraries include
+# excerpts without their original notices. TypeIndex uses none of them.
+include = [
+  ".gitattributes",
+  ".github",
+  ".gitignore",
+  "CMakeLists.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-demangle.txt",
+  "README.md",
+  "build.jam",
+  "doc",
+  "examples",
+  "include",
+  "index.html",
+  "meta",
+  "modules",
+  "patches",
+  "test",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"
