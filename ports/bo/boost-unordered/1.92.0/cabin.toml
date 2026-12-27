@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/unordered/archive/refs/tags/boost-1.92.0.tar.
 checksum = "sha256:cc2eac1c597c221f20d166273825bba3581e64b75c295e97eb67bd5444d4bef0"
 format = "tar.gz"
 strip-prefix = "unordered-boost-1.92.0"
+# NOTICE.simde.txt copies the MIT notice from simde/x86/sse2.h:1-30
+# in simd-everywhere/simde v0.8.2.
+patches = ["patches/0001-add-simde-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-unordered"
@@ -10,7 +13,9 @@ version = "1.92.0"
 description = "Store and retrieve values with unordered associative containers."
 repository = "https://github.com/boostorg/unordered"
 keywords = ["containers", "boost"]
-license = "BSL-1.0"
+# The ARM movemask helper in include/boost/unordered/detail/foa/core.hpp
+# comes from SIMDe (MIT).
+license = "BSL-1.0 AND MIT"
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
