@@ -3,6 +3,9 @@ url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2
 checksum = "sha256:929f0b20e62879252a15886b06c89f1edef61a363cbd5826fb041080a5e557ae"
 format = "tar.gz"
 strip-prefix = "pcre2-10.49"
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-unicode-data-license.patch"]
 
 # The hand-build steps of NON-AUTOTOOLS-BUILD: the generic config.h,
 # pcre2.h, and default character tables.  The two public headers go to
@@ -32,13 +35,17 @@ description = "Match text with Perl-compatible regular expressions using PCRE2."
 repository = "https://github.com/PCRE2Project/pcre2"
 keywords = ["regex", "pcre2"]
 # BSD-2-Clause: the JIT compiler in deps/sljit (its LICENSE; LICENCE.md).
-license = "BSD-3-Clause WITH PCRE2-exception AND BSD-2-Clause"
+# Unicode-3.0 covers the tables generated from Unicode 17.0.0 data.
+license = "BSD-3-Clause WITH PCRE2-exception AND BSD-2-Clause AND Unicode-3.0"
 include = [
   "COPYING",
   "LICENCE.md",
+  "LICENSE.Unicode-3.0",
   "deps/sljit/LICENSE",
   "deps/sljit/sljit_src",
   "include",
+  # Upstream also ships unrelated release fixes under patches/.
+  "patches/0001-add-unicode-data-license.patch",
   "src",
 ]
 # Upstream compiles as C99 (CMakeLists.txt:122); C11 is the oldest
