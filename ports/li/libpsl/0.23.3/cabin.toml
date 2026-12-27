@@ -3,6 +3,11 @@ url = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23
 checksum = "sha256:93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be"
 format = "tar.gz"
 strip-prefix = "libpsl-0.23.3"
+# src/psl.c adapts inet_pton from musl. LICENSE.musl reproduces the MIT
+# notice from COPYRIGHT, lines 4-23, in
+# https://musl.libc.org/releases/musl-1.2.6.tar.gz
+# (sha256:d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a).
+patches = ["patches/0001-add-musl-notice.patch"]
 
 [package]
 name = "cabin-ports/libpsl"
@@ -20,10 +25,12 @@ include = [
   "AUTHORS",
   "COPYING",
   "LICENSE",
+  "LICENSE.musl",
   "NEWS",
   "README.md",
   "include/libpsl.h",
   "list/public_suffix_list.dat",
+  "patches",
   "src/LICENSE.chromium",
   "src/lookup_string_in_fixed_set.c",
   "src/psl-make-dafsa",
