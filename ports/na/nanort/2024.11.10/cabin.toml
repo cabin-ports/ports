@@ -3,6 +3,11 @@ url = "https://github.com/lighttransport/nanort/archive/cdf474ae9176b87a9334c858
 checksum = "sha256:99c011d695b8e158ce317ab5d47aa69f6c5ad272062ab26801f15f56b7122e49"
 format = "tar.gz"
 strip-prefix = "nanort-cdf474ae9176b87a9334c858bb06c9e028ed0e0d"
+# The patch supplies the license for base/stack_container.h in nanort.h.
+# LICENSE.Chromium is LICENSE from chromium/chromium at
+# 1456372b7f52d49751535bc096d7590b10141f87
+# (sha256:ec68693372a025d4cba5214a0b97c66ae62025c80cc34ef6c01c92b32bd0f2d6).
+patches = ["patches/0001-add-the-chromium-license.patch"]
 
 # Upstream has no tags; the version is the date of the release branch's head
 # commit.
@@ -15,7 +20,7 @@ keywords = ["ray-tracing", "graphics"]
 # MIT: nanort's LICENSE.  BSD-3-Clause: the copy of Chromium's
 # stack_container.h in nanort.h.
 license = "MIT AND BSD-3-Clause"
-include = ["LICENSE", "nanort.h"]
+include = ["LICENSE", "LICENSE.Chromium", "nanort.h", "patches"]
 
 # The single header, included as "nanort.h".
 [target.nanort]
