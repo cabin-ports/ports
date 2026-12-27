@@ -3,6 +3,12 @@ url = "https://github.com/boostorg/geometry/archive/refs/tags/boost-1.92.0.tar.g
 checksum = "sha256:aeacb5806df277ad9afc1376480b93d167f8231b7da0598e71617290fe41ee3c"
 format = "tar.gz"
 strip-prefix = "geometry-boost-1.92.0"
+# Patch 0001 adds the GeographicLib 1.49 MIT license for the Karney formulas
+# and series expansion
+# (sha256:edc9241a9e81d2bb2bcd6d7317134c527926286aa2ae0627368a14a3b972c6f3).
+# It also includes the credits from Boost.GIL 1.92.0 test/Jamfile for the
+# rule in test/headers/Jamfile.
+patches = ["patches/0001-include-the-geographiclib-and-gil-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-geometry"
@@ -10,7 +16,12 @@ version = "1.92.0"
 description = "Implement geometry algorithms and spatial indexes in C++."
 repository = "https://github.com/boostorg/geometry"
 keywords = ["geometry", "boost"]
-license = "BSL-1.0 AND MIT"
+# The original PROJ notice in srs/projections/proj/isea.hpp describes
+# Nathan Wagner's code as public domain and retains the MIT grant.
+license = "BSL-1.0 AND MIT AND LicenseRef-PublicDomain"
+# Terms for the Apple profile in nine buffer test images, the RealEstate3D
+# cities, the World Borders buffer cases and the GeodTest fixtures in
+# test/formulas remain unresolved.
 # `include` leaves out doc/, which nothing here builds: its logo font
 # doc/other/logo/DENMARK.TTF (Altsys Fontographer, 1992) has no notice or
 # stated terms.
@@ -23,6 +34,8 @@ include = [
   "CMakeLists.txt",
   "CONTRIBUTING.md",
   "LICENSE_1_0.txt",
+  "LICENSE.GeographicLib-1.49.txt",
+  "NOTICE.boost-gil.txt",
   "README.md",
   "build.jam",
   "example",
@@ -30,6 +43,7 @@ include = [
   "index",
   "index.html",
   "meta",
+  "patches",
   "sublibs",
   "test",
 ]
