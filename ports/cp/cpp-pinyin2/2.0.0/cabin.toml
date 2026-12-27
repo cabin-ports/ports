@@ -3,6 +3,10 @@ url = "https://github.com/wolfgitpr/cpp-pinyin/archive/refs/tags/v2.0.0.tar.gz"
 checksum = "sha256:f2b96e5891f6c0626bb2bee532ddd02b21060b2e86b11f3db7169bf09abe053a"
 format = "tar.gz"
 strip-prefix = "cpp-pinyin-2.0.0"
+# For the tables in ManTone.cpp, LICENSE.pypinyin-MIT is LICENSE.txt
+# from mozillazg/python-pinyin v0.55.0, SHA-256
+# 1e6c90014b4912815c296ee64bb6f6280af47e6d4c5d80e86232dfc5defe764c.
+patches = ["patches/0001-add-the-pypinyin-license.patch"]
 
 [package]
 name = "cabin-ports/cpp-pinyin2"
@@ -14,7 +18,15 @@ keywords = ["chinese", "transliteration"]
 # the <cpp-pinyin2/...> include prefix).
 # src/toneUtil/ManTone.cpp:262 credits pypinyin (MIT) for the tables it ports.
 license = "Apache-2.0 AND MIT"
-include = ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "include", "src"]
+include = [
+  "LICENSE",
+  "LICENSE.pypinyin-MIT",
+  "README.md",
+  "THIRD_PARTY_NOTICES.md",
+  "include",
+  "patches",
+  "src",
+]
 cxx-standard = "c++17"
 
 # Not ported: the dictionaries under data/ (CC BY-SA, so not packaged).  The
