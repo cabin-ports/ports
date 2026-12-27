@@ -3,6 +3,11 @@ url = "https://github.com/facontidavide/cloudini/archive/refs/tags/1.5.1.tar.gz"
 checksum = "sha256:87b61b4f563b730fe868cc1c5c9a781cd32f4f87999616070b79b46426cbf949"
 format = "tar.gz"
 strip-prefix = "cloudini-1.5.1"
+# For CompressedPointCloud2 in ros_message_definitions.hpp, the patch
+# includes LICENSE from ros-perception/point_cloud_transport_plugins
+# at 2eff5f8c46bc04fe56505667555b3798d2f7e75c, SHA-256
+# 0b415c13d94f6a1d1b0621ba43518c7a91db88af71055dc2208dafb8c971a8a3.
+patches = ["patches/0001-add-the-compressed-point-cloud-notice.patch"]
 
 [package]
 name = "cabin-ports/cloudini"
@@ -14,7 +19,13 @@ keywords = ["compression", "point-cloud"]
 # CompressedPointCloud2 definition in ros_message_definitions.hpp, as its
 # SPDX tag states.
 license = "Apache-2.0 AND BSD-3-Clause AND MIT"
-include = ["LICENSE", "cloudini_lib/include", "cloudini_lib/src"]
+include = [
+  "LICENSE",
+  "LICENSE.point_cloud_interfaces",
+  "cloudini_lib/include",
+  "cloudini_lib/src",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/lz4" = "=1.11.0"
