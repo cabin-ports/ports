@@ -6,7 +6,12 @@ strip-prefix = "serialization-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 makes the notice in the HTML comment at
+# doc/codecvt.html lines 4–12 readable in supporting documentation.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-codecvt-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-serialization"
@@ -15,6 +20,73 @@ description = "Serialize C++ objects for storage and transmission."
 repository = "https://github.com/boostorg/serialization"
 keywords = ["serialization", "boost"]
 license = "BSL-1.0 AND HPND-sell-variant AND LicenseRef-Nuffer-2001"
+# The terms for the gprof text in doc/profile1.txt through
+# doc/profile3.txt are unresolved. Omit the reports and the navigation
+# pages leading to them, including the top-level redirect.
+include = [
+  ".drone",
+  ".drone.star",
+  ".gitattributes",
+  ".github",
+  ".gitignore",
+  ".travis.yml",
+  "CMake",
+  "CMakeLists.txt",
+  "appveyor.yml",
+  "build.jam",
+  "example",
+  "include",
+  "meta",
+  "performance",
+  "src",
+  "test",
+  "util",
+  "doc/acknowledgments.html",
+  "doc/archive_reference.html",
+  "doc/archives.html",
+  "doc/bibliography.html",
+  "doc/class_diagram.html",
+  "doc/codecvt.html",
+  "doc/configuration.html",
+  "doc/dataflow.html",
+  "doc/definitions.html",
+  "doc/derivation.html",
+  "doc/dot.gif",
+  "doc/exception_safety.html",
+  "doc/exceptions.html",
+  "doc/extended_type_info.html",
+  "doc/faq.html",
+  "doc/headers.html",
+  "doc/history.html",
+  "doc/implementation.html",
+  "doc/minus.gif",
+  "doc/new_case_studies.html",
+  "doc/overview.html",
+  "doc/pimpl.html",
+  "doc/plus.gif",
+  "doc/private_base.html",
+  "doc/rationale.html",
+  "doc/reference.html",
+  "doc/release.html",
+  "doc/serialization.html",
+  "doc/shared_ptr.html",
+  "doc/shared_ptr2.html",
+  "doc/simple_log.html",
+  "doc/singleton.html",
+  "doc/smart_cast.html",
+  "doc/special.html",
+  "doc/state_saver.html",
+  "doc/static_warning.html",
+  "doc/strong_typedef.html",
+  "doc/style.css",
+  "doc/traits.html",
+  "doc/tutorial.html",
+  "doc/void_cast.html",
+  "doc/wrappers.html",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-serialization.txt",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/boost-array" = "=1.92.0"
