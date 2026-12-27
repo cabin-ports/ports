@@ -5,6 +5,16 @@ url = "https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19-2026-02
 checksum = "sha256:ccbce58684691de1e7d51f5e87786266b37d06ab66e9dfe2d0ec106fe50aace0"
 format = "tar.gz"
 strip-prefix = "flatbuffers-25.12.19-2026-02-06-03fffb2"
+# The files under grpc/src/compiler adapt gRPC generators.
+# NOTICE.FlatBuffers keeps the Google credits from google/flatbuffers
+# a2b23896, the C++ heading from grpc/grpc 4f4f5ace and the Swift
+# credit from grpc/grpc-swift 92435274. NOTICE.grpc-java comes from
+# grpc/grpc-java d87ef740, NOTICE.txt lines 1-13.
+# NOTICE.grpc is NOTICE.txt at 4f4f5ace, SHA-256
+# 693ff28ec216d5112ac1bbfe64ef539005867d1c7bd427b57d579683293b947f.
+# PATENTS.grpc-swift is PATENTS at 92435274, SHA-256
+# b2942a3ad96f5de0addfccb2a971cba469f1f472221de61ce75d76f4a6b4c05d.
+patches = ["patches/0001-add-the-grpc-generator-notices.patch"]
 
 [package]
 name = "cabin-ports/flatc"
@@ -15,8 +25,13 @@ keywords = ["flatbuffers", "code-generation"]
 license = "Apache-2.0"
 include = [
   "LICENSE",
+  "NOTICE.FlatBuffers",
+  "NOTICE.grpc",
+  "NOTICE.grpc-java",
+  "PATENTS.grpc-swift",
   "grpc/src/compiler",
   "include/codegen",
+  "patches",
   "src/annotated_binary_text_gen.cpp",
   "src/annotated_binary_text_gen.h",
   "src/bfbs_gen.h",
