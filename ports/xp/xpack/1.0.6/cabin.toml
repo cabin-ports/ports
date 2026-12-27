@@ -21,9 +21,14 @@ format = "tar.gz"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Patch 0003 supplies the notice for the copy in json_data.h.
+# It takes the copyright from rapidjson/rapidjson.h:3 in this archive
+# and the MIT text from RapidJSON 2022.5.24, license.txt lines 53-57.
 patches = [
   "patches/0001-add-xpack-include-forwarders.patch",
   "patches/0002-include-rapidxml.patch",
+  "patches/0003-add-the-rapidjson-notice.patch",
 ]
 
 [package]
@@ -36,6 +41,7 @@ keywords = ["json", "xml", "serialization"]
 # upstream states in rapidjson/rapidjson.h.
 license = "Apache-2.0 AND MIT"
 include = [
+  "LICENSE.RapidJSON-MIT",
   "patches",
   "xpack",
   "xpack-1.0.6/LICENSE",
