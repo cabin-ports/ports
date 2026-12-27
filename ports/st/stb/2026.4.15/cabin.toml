@@ -6,30 +6,42 @@ strip-prefix = "stb-31c1ad37456438565541f4919958214b6e762fb4"
 # With GCC in strict C99 through C17, hmput and hmget expand to an
 # unrecognized typeof. Patch 0001 uses stb_ds.h's existing __typeof__
 # spelling for both GCC and Clang.
-patches = ["patches/0001-use-typeof-in-strict-c.patch"]
+# Patch 0002 adds Paul Hsieh's 2010 notice from
+# https://www.azillionmonkeys.com/qed/license-oldbsd.html
+patches = [
+  "patches/0001-use-typeof-in-strict-c.patch",
+  "patches/0002-add-old-bsd-license-for-superfasthash-code.patch",
+]
 
-# deprecated/stb.h's stb_hash_fast and stb_hash_number (:3511-3569) are Paul
-# Hsieh's SuperFastHash, with his comments.  Of the terms he offers for the
-# code (http://www.azillionmonkeys.com/qed/hash.html), the package takes his
-# old-style BSD license.
 [package]
 name = "cabin-ports/stb"
 version = "2026.4.15"
 description = "Use single-file libraries for tasks such as loading, resizing and writing images."
 repository = "https://github.com/nothings/stb"
 keywords = ["images", "graphics"]
-# The libraries are MIT or public domain (the Unlicense), at the user's
-# choice (LICENSE).  stb_herringbone_wang_tile.h carries its own grant
-# instead (:4-8), named LicenseRef-stbhw; LicenseRef-Paul-Hsieh-OLD-BSD is
-# the SuperFastHash license above.
-license = "(MIT OR Unlicense) AND LicenseRef-stbhw AND LicenseRef-Paul-Hsieh-OLD-BSD"
+# LICENSE offers MIT or the Unlicense. LicenseRef-stbhw names the dual
+# grant in stb_herringbone_wang_tile.h:4-8. Separate public domain
+# declarations include rrsprintf (deprecated/rrsprintf.h:7-8), the Mersenne
+# Twister (deprecated/stb.h:8429) and the JPEG writer on which
+# stb_image_write.h:1246-1247 is based.
+# For stb_hash_fast and stb_hash_number in deprecated/stb.h:3511-3569,
+# the package takes the old-style BSD option for Paul Hsieh's raw code
+# (2004-2008, https://www.azillionmonkeys.com/qed/hash.html).
+# His weblicense.html distinguishes comments from raw code.
+# Terms for the matching comments at lines 3521, 3531 and 3549 remain unclear.
+# stb_vorbis.c:1945-2012 imports the inverse dB table from the Vorbis I
+# specification, section 10.1 (LicenseRef-Vorbis-Spec).
+# The applicable IJG release for the jidctint adaptations in stb_image.h:2429
+# and deprecated/stb_image.c:1230 remains unresolved.
+license = "(MIT OR Unlicense) AND LicenseRef-stbhw AND LicenseRef-PublicDomain AND LicenseRef-Paul-Hsieh-OLD-BSD AND LicenseRef-Vorbis-Spec"
 # The libraries, deprecated/ (still part of the API: stb_image_resize2.h
-# points to its stb_image_resize.h) and LICENSE.  tests/ and data/
+# points to its stb_image_resize.h) and the licenses.  tests/ and data/
 # hold files that no grant covers (a packed Windows binary, renders of
 # commercial fonts, an Atari font image); the docs, tools and CI files
 # are not needed.
 include = [
   "LICENSE",
+  "LICENSE.superfasthash",
   "README.md",
   "deprecated",
   "patches",
