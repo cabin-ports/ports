@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/NOTICE.boost-scope-exit.txt
+@@ -0,0 +1,6 @@
++Copyright (C) 2005 Igor Chesnokov, mailto:ichesnokov@gmail.com (VC 6.5,VC 7.1 + counter code)
++Copyright (C) 2005-2007 Peder Holt (VC 7.0 + framework)
++Copyright (C) 2006 Steven Watanabe (VC 8.0)
++
++Use, modification and distribution is subject to the Boost Software
++License, Version 1.0. (http://www.boost.org/LICENSE_1_0.txt)
