@@ -3,11 +3,18 @@ url = "https://www.sqlite.org/2026/sqlite-autoconf-3530200.tar.gz"
 checksum = "sha256:588ad51949419a56ebe81fe56193d510c559eb94c9a57748387860b5d3069316"
 format = "tar.gz"
 strip-prefix = "sqlite-autoconf-3530200"
-# sqlite3.c's decimal-to-binary conversion, sqlite3Fp10Convert2
-# (:37152-37200), is "adapted from the work of Ross Cox at
-# https://github.com/rsc/fpfmt" (BSD-3-Clause, Copyright (c) 2009 The Go
-# Authors), and its twin sqlite3Fp2Convert10 (:37134-37150) and the
-# pwr10to2/pwr2to10 constants (:37104-37105) follow the same code.
+# Patch 0001 supplies rsc/fpfmt's LICENSE at b6f0da9 as LICENSE.fpfmt
+# (sha256:2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067).
+# Patch 0002 supplies Fossil 1.33's src/delta.c notice and COPYRIGHT-BSD2.txt
+# (sha256:f65c4693891811303213aad3cc737d85114fc0ede82ec65bc0b923069b646c55)
+# together in LICENSE.fossil, and https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96)
+# in LICENSE.Unicode-3.0.
+patches = [
+  "patches/0001-add-bsd-3-clause-license-for-fpfmt-code.patch",
+  "patches/0002-add-fossil-and-unicode-notices.patch",
+]
+
 [package]
 name = "cabin-ports/sqlite3"
 version = "3.53.2"
@@ -15,12 +22,28 @@ description = "Embed the SQLite database engine using its C amalgamation."
 homepage = "https://www.sqlite.org/"
 repository = "https://sqlite.org/src"
 keywords = ["sqlite", "database", "sql", "c"]
-# The SQLite blessing, and BSD-3-Clause for the fpfmt-derived code above.
-license = "blessing AND BSD-3-Clause"
-# Only the amalgamation: the include root is the upstream tree root, whose
-# `VERSION` file a case-insensitive file system would open for every consumer's
-# `#include <version>`.
-include = ["sqlite3.c", "sqlite3.h", "sqlite3ext.h"]
+# sqlite3.c's decimal-to-binary conversion, sqlite3Fp10Convert2
+# (:37152-37200), is "adapted from the work of Ross Cox at
+# https://github.com/rsc/fpfmt" (BSD-3-Clause, Copyright (c) 2009 The Go
+# Authors), and its twin sqlite3Fp2Convert10 (:37134-37150) and the
+# pwr10to2/pwr2to10 constants (:37104-37105) follow the same code.
+# SQLite's blessing applies to its own code.
+# The RBU delta routines come from Fossil (BSD-2-Clause-Views).
+# FTS uses tables generated from UnicodeData.txt and CaseFolding.txt
+# in the Unicode Character Database 6.1.0 (Unicode-3.0).
+license = "blessing AND BSD-3-Clause AND BSD-2-Clause-Views AND Unicode-3.0"
+# Keep the amalgamation and its notices.  The include root is the
+# upstream tree root, where VERSION would shadow <version> on
+# case-insensitive file systems.
+include = [
+  "LICENSE.Unicode-3.0",
+  "LICENSE.fossil",
+  "LICENSE.fpfmt",
+  "patches",
+  "sqlite3.c",
+  "sqlite3.h",
+  "sqlite3ext.h",
+]
 
 # SQLite ships as a single-file "amalgamation": sqlite3.c plus the
 # sqlite3.h / sqlite3ext.h headers. The CLI shell (shell.c) is not
