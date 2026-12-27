@@ -4,7 +4,14 @@ checksum = "sha256:4c0acd31c28ef81b8f37b30f489a4b64c2025e3262bcc458a78e45b7335c7
 format = "tar.gz"
 strip-prefix = "Linq-2.0"
 # With libc++, make_map.h uses std::multimap before group_by.h includes <map>.
-patches = ["patches/0001-include-map.patch"]
+#
+# Patch 0002 supplies LICENSE_1_0.txt as referenced by linq.h,
+# from https://www.boost.org/LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = [
+  "patches/0001-include-map.patch",
+  "patches/0002-add-the-boost-software-license-text.patch",
+]
 
 [package]
 name = "cabin-ports/pfultz2-linq"
@@ -13,7 +20,7 @@ description = "Query C++ ranges with LINQ-style list comprehensions."
 repository = "https://github.com/pfultz2/Linq"
 keywords = ["linq", "ranges"]
 license = "BSL-1.0"
-include = ["linq.h", "linq", "patches"]
+include = ["LICENSE_1_0.txt", "linq.h", "linq", "patches"]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"
