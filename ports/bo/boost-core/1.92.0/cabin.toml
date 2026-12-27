@@ -6,7 +6,14 @@ strip-prefix = "core-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 restores the author notices for the example in doc/enable_if.qbk
+# from the Boost 1.49 enable_if documentation and for the ABI fallback in
+# uncaught_exceptions.hpp from Evgeny Panasyuk’s stack_unwinding at
+# 91fbf828976071aa2008332639d1d503b9e601c2. NOTICE.boost-core links both sources.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-missing-credits.patch",
+]
 
 [package]
 name = "cabin-ports/boost-core"
