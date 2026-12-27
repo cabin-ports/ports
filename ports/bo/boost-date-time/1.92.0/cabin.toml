@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/date_time/archive/refs/tags/boost-1.92.0.tar.
 checksum = "sha256:15be4f5bc8e0c7d601214168d03fc865a843ef624bf33bdc49802cd5679c6e04"
 format = "tar.gz"
 strip-prefix = "date_time-boost-1.92.0"
+# Patch 0001 adds the 2004 CrystalClear notice from xmldoc/Jamfile.v2
+# lines 81–90 to the supporting documentation it requires. The manual
+# in xmldoc/license.xml carries the separate 2002 notice.
+patches = ["patches/0001-document-the-2004-crystalclear-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-date-time"
@@ -23,6 +27,7 @@ include = [
   ".ubsan-ignorelist",
   "CMakeLists.txt",
   "LICENSE",
+  "NOTICE.boost-date-time.txt",
   "README.md",
   "build.jam",
   "data",
@@ -31,6 +36,7 @@ include = [
   "include",
   "index.html",
   "meta",
+  "patches",
   "src",
   "test",
   "xmldoc/Jamfile.v2",
