@@ -3,6 +3,12 @@ url = "https://github.com/nodejs/http-parser/archive/refs/tags/v2.9.4.tar.gz"
 checksum = "sha256:467b9e30fd0979ee301065e70f637d525c28193449e1b13fbcb1b1fab3ad224f"
 format = "tar.gz"
 strip-prefix = "http-parser-2.9.4"
+# The patch supplies the attribution for the excerpts in http_parser.c
+# from RFC 7230, section 3.3.3. The notice uses the section heading, editor
+# credits and copyright at https://www.rfc-editor.org/rfc/rfc7230.html
+# and the attribution provision in section 3.c.iii of
+# https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf.
+patches = ["patches/0001-add-the-ietf-notice.patch"]
 
 # http_parser.h sits at the archive root beside the sources and test
 # programs, so it is copied out and the root stays off the include path.
@@ -16,8 +22,17 @@ version = "2.9.4"
 description = "Parse HTTP requests and responses in C."
 repository = "https://github.com/nodejs/http-parser"
 keywords = ["http", "parser"]
-license = "MIT"
-include = ["LICENSE-MIT", "http_parser.c", "http_parser.h", "include"]
+# Two comments on message length in http_parser.c quote RFC 7230.
+license = "MIT AND LicenseRef-IETF-TLP-4.0"
+include = [
+  "AUTHORS",
+  "LICENSE-MIT",
+  "NOTICE.http-parser.IETF",
+  "http_parser.c",
+  "http_parser.h",
+  "include",
+  "patches",
+]
 # http_parser.c is C99; C11 is the oldest standard Cabin can request from
 # MSVC.  http_parser.h includes <stdint.h>, which C++ has from C++11.
 c-standard = "c11"
