@@ -22,9 +22,9 @@ keywords = ["lidar", "compression"]
 # Pearlman's BSD-2-Clause notice; src/arithmeticmodel.cpp carries their 2004
 # notice (LicenseRef-FastAC), which grants permission to copy and redistribute
 # the code provided the notices are not removed or altered.
-# src/laspoint.hpp:885 credits axonflux.com for the colour conversion; its
-# copyright significance is uncertain.
 license = "Apache-2.0 AND BSD-2-Clause AND LicenseRef-FastAC"
+# The library does not use src/laspoint.hpp. Its color conversion code
+# credits axonflux.com without specifying terms.
 include = [
   "AUTHORS.txt",
   "COPYING.txt",
@@ -52,7 +52,6 @@ include = [
   "src/lasattributer.hpp",
   "src/lasindex.hpp",
   "src/lasinterval.hpp",
-  "src/laspoint.hpp",
   "src/lasquadtree.hpp",
   "src/lasquantizer.hpp",
   "src/lasreaditem.hpp",
