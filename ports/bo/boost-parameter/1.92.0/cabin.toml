@@ -6,7 +6,12 @@ strip-prefix = "parameter-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice from Boost.Timer 1.92.0,
+# include/boost/timer.hpp lines 3–5, for the copy in test/timer.hpp.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-timer-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-parameter"
