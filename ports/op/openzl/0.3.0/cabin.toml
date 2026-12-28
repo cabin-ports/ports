@@ -46,6 +46,14 @@ patches = [
   # in the public codecs and C++ aggregate syntax in the other headers
   # compiled by the bindings.
   "patches/0003-use-cxx-aggregate-syntax-in-the-bindings.patch",
+  # LICENSE.farsh is LICENSE from Bulat-Ziganshin/FARSH at
+  # d74ef3a21cd4cde0a97639ec400f42c6169cca93
+  # (SHA-256 45f50bc5bbb292bc1f051813ed234305070c9a184ec0017dfd09b9b380355b34).
+  # LICENSE.highwayhash is LICENSE from google/highwayhash at
+  # 0aaf66bb8a1634ceee4b778df51a652bdf4e1f17
+  # (SHA-256 8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac).
+  # NOTICE.highwayhash keeps the Google notice from hh_vsx.h and hh_avx2.h.
+  "patches/0004-add-farsh-and-highwayhash-notices.patch",
 ]
 
 [package]
@@ -58,8 +66,22 @@ keywords = ["compression"]
 # Zlib and common/assertion.h credits its fallback static assertion to
 # code under the GNU All-Permissive License.
 # 13 experimental/trace files say "Confidential and proprietary". The conflict with LICENSE is unresolved.
-license = "BSD-3-Clause AND BSD-2-Clause AND Zlib AND FSFAP"
-include = ["LICENSE", "cpp/include", "cpp/src", "include", "patches", "src"]
+# xxhash.h takes the XXH3 table from FARSH (MIT), adapts HighwayHash
+# vector helpers and quotes its commentary (Apache-2.0).
+# The notice for the Pixelbeat assertion and the terms for the Folly
+# and Thrift code in shared/cpu.h and shared/varint.h remain unresolved.
+license = "BSD-3-Clause AND BSD-2-Clause AND Zlib AND FSFAP AND MIT AND Apache-2.0"
+include = [
+  "LICENSE",
+  "LICENSE.farsh",
+  "LICENSE.highwayhash",
+  "NOTICE.highwayhash",
+  "cpp/include",
+  "cpp/src",
+  "include",
+  "patches",
+  "src",
+]
 
 [dependencies]
 # OpenZL uses zstd's version-specific static API. Its LZ4 codec uses the
