@@ -44,6 +44,9 @@ version = "1.19.0"
 description = "Implement HTTP/3 message exchange over QUIC."
 repository = "https://github.com/ngtcp2/nghttp3"
 keywords = ["http3", "quic"]
+# nghttp3.h credits libcurl for the WIN32 definition. Whether curl's notice applies is unresolved.
+# lib/nghttp3_http.c:397-400 and 477-480 quote part of IETF RFC 7230,
+# section 4.1.2. The notice requirements for those excerpts remain unresolved.
 license = "MIT"
 include = ["AUTHORS", "COPYING", "README.rst", "lib", "patches"]
 
