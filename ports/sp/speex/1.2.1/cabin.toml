@@ -28,7 +28,7 @@ keywords = ["audio", "speech"]
 license = "BSD-3-Clause AND TU-Berlin-1.0"
 # TU-Berlin-1.0: libspeex/lpc.c, from GSM 06.10; the rest is BSD-3-Clause
 # (COPYING).
-include = ["COPYING", "include", "libspeex"]
+include = ["AUTHORS", "COPYING", "include", "libspeex"]
 # Upstream states no standard; C11 is the oldest Cabin can request from
 # MSVC.
 c-standard = "c11"
