@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/iostreams/archive/refs/tags/boost-1.92.0.tar.
 checksum = "sha256:e472d918eae777d2256a59c0cebde6ab7a25b4f8d27b7bcc6799923b95316af9"
 format = "tar.gz"
 strip-prefix = "iostreams-boost-1.92.0"
+# Patch 0001 retains the statement for the storage class taken from
+# Boost.Optional (boostorg/optional at boost-1.32.0,
+# include/boost/optional/optional.hpp:1,89-104).
+patches = ["patches/0001-include-the-boost-optional-credit.patch"]
 
 [package]
 name = "cabin-ports/boost-iostreams"
@@ -11,25 +15,16 @@ description = "Define C++ streams, buffers and filters."
 repository = "https://github.com/boostorg/iostreams"
 keywords = ["streams", "boost"]
 license = "BSL-1.0"
-# `include` leaves out test/, which nothing here builds: it vendors the zlib
-# 1.2.11 and bzip2 1.0.8 trees, whose files carry further terms (GPL in
-# zlib's contrib/ada, Info-ZIP in minizip).
+# Keep the library and its credits. The tutorial names Boost License 2.0
+# but links to 1.0, and four example filters adapt James Kanze's examples
+# on uncertain terms. The tests vendor other copies of zlib and bzip2.
 include = [
-  ".drone",
-  ".drone.star",
-  ".gitattributes",
-  ".github",
-  ".travis.yml",
-  "CMakeLists.txt",
   "LICENSE",
-  "README.md",
-  "appveyor.yml",
-  "build.jam",
-  "doc",
-  "example",
+  "NOTICE.Boost-Optional",
+  "doc/acknowledgments.html",
+  "doc/bibliography.html",
   "include",
-  "index.html",
-  "meta",
+  "patches",
   "src",
 ]
 
