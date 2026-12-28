@@ -1,0 +1,21 @@
+--- /dev/null
++++ b/BOOST_REGEX_NOTICE.txt
+@@ -0,0 +1,18 @@
++Copyright (c) 1998-2002
++John Maddock
++
++Use, modification and distribution are subject to the
++Boost Software License, Version 1.0. (See accompanying file
++LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
++
++Copyright (c) 2004
++John Maddock
++
++Use, modification and distribution are subject to the 
++Boost Software License, Version 1.0. (See accompanying file 
++LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
++
++Copyright 2006-2007 John Maddock.
++Distributed under the Boost Software License, Version 1.0.
++(See accompanying file LICENSE_1_0.txt or copy at
++http://www.boost.org/LICENSE_1_0.txt).

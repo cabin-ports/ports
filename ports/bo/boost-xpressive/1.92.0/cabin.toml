@@ -6,7 +6,14 @@ strip-prefix = "xpressive-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the Boost.Regex 1.92.0 notices for the Windows guard in
+# xpressive_fwd.hpp, the cases in test/regress.txt and the Concepts chapter.
+# It quotes include/boost/regex/config.hpp:3-8, test/regress/test_tricky_cases.cpp:3-8
+# and doc/concepts.qbk:2-5 from Regex, respectively.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-boost-regex-notices.patch",
+]
 
 [package]
 name = "cabin-ports/boost-xpressive"
@@ -15,6 +22,8 @@ description = "Express regular expressions as strings or C++ expressions."
 repository = "https://github.com/boostorg/xpressive"
 keywords = ["regex", "boost"]
 license = "BSL-1.0"
+# Terms for the N1429 adaptation in doc/concepts.qbk:330-331 remain unresolved.
+# Terms for the RegxLib patterns in perf/ remain unresolved. B2 builds perf in the all target.
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
