@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,6 @@
++The safeGetline function in src/sass2scss.cpp credits Johan Råde's
++Stack Overflow answer to “Getting std :: ifstream to handle LF, CR, and CRLF?”
++https://stackoverflow.com/a/6089413
++
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
