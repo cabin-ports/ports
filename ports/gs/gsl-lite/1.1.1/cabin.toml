@@ -12,6 +12,7 @@ version = "1.1.1"
 description = "Use a lightweight implementation of the C++ Core Guidelines Support Library."
 repository = "https://github.com/gsl-lite/gsl-lite"
 keywords = ["guidelines", "c++"]
+# Terms for the cppreference code in gsl-lite.hpp:1560 and 1570 are unresolved.
 license = "MIT"
 # include/ is what upstream installs (src/CMakeLists.txt:58-62).
 include = ["LICENSE", "include"]
