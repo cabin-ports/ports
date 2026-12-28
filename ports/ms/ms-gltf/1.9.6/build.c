@@ -71,7 +71,9 @@ int main(void) {
     int c;
     snprintf(path, sizeof path, "%s/SchemaJson.h", out);
     if (!(header = fopen(path, "wb"))) fail("write", path);
-    fputs("#pragma once\n#include <string>\n#include <unordered_map>\n"
+    fputs("// Copyright (c) Microsoft Corporation. All rights reserved.\n"
+          "// Licensed under the MIT License.\n"
+          "#pragma once\n#include <string>\n#include <unordered_map>\n"
           "namespace Microsoft {\nnamespace glTF {\nclass SchemaJson {\npublic:\n",
           header);
     for (i = 0; i < COUNT; i++) {

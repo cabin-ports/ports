@@ -9,6 +9,7 @@ strip-prefix = "glTF-SDK-r1.9.6.0"
 # GLTFSDK/GenerateSchemaJsonHeader.ps1 does, and the target compiles a copy of
 # Schema.cpp beside it, so the header stays private as upstream keeps it.  It
 # needs nothing of the machine.
+# The generator links to Khronos glTF 2.0. The schemas' revision and terms remain unresolved.
 # 0001 includes <limits> and <vector> in the seven files that use them without
 # including them, which g++ 16 rejects (measured: "'numeric_limits' is not a
 # member of 'std'"); upstream's d01d1090, after r1.9.6.0, adds four of them.
@@ -50,6 +51,7 @@ repository = "https://github.com/microsoft/glTF-SDK"
 keywords = ["gltf", "graphics"]
 # BSL-1.0: thirdPartyNotices.txt states it for "Files with code adopted from
 # Boost", and GLTFSDK/Inc/GLTFSDK/ExtensionHandlers.h credits boost::hash_combine.
+# The holder notice for that Boost 1.67 adaptation remains unresolved.
 # thirdPartyNotices.txt also lists json-schema-spec (BSD-3-Clause), json-test-suite
 # (Apache-2.0) and seven other projects without placing them in a packaged file,
 # no packaged file names them, and which files they cover is unresolved.
