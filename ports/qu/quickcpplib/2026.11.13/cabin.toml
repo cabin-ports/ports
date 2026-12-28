@@ -14,7 +14,10 @@ keywords = ["utilities", "c++"]
 # 11190d4ee2d8c1f13fe4a60cfbfb9350e121b4ec on master.
 # CC-BY-SA-3.0: Stack Overflow answer 12942652's allocator in
 # include/quickcpplib/aligned_allocator.hpp.
-license = "BSL-1.0 AND bzip2-1.0.6 AND CC-BY-SA-3.0"
+# algorithm/hash.hpp identifies its amosnier/sha-2 source as public domain.
+# The allocator attribution and notices for the dynamic_annotations.h
+# comments in valgrind/helgrind.h remain unresolved.
+license = "BSL-1.0 AND bzip2-1.0.6 AND CC-BY-SA-3.0 AND LicenseRef-PublicDomain"
 include = ["Licence.txt", "include"]
 
 # The archive lacks upstream's span-lite submodule, so span.hpp includes
