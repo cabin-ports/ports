@@ -5,7 +5,17 @@ format = "tar.gz"
 strip-prefix = "opencv-5.1.0"
 # Patch 0001 adds the headers and the sources per instruction set that CMake
 # generates.
-patches = ["patches/0001-add-the-files-cmake-generates.patch"]
+# Patch 0002 supplies LICENSE_1_0.txt for FLANN's any.h from
+# https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566)
+# and README.IJG-6b, the jpeg-6b/README in
+# https://www.ijg.org/files/jpegsrc.v6b.tar.gz (README SHA-256
+# 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+# CHANGES.IJG-6b describes the adaptation of jdmarker.c.
+patches = [
+  "patches/0001-add-the-files-cmake-generates.patch",
+  "patches/0002-add-the-boost-and-ijg-notices.patch",
+]
 # CMake writes the build's settings into cvconfig.h.  They are defines below.
 empty-files = ["modules/core/src/cvconfig.h"]
 
@@ -25,20 +35,34 @@ keywords = ["computer-vision", "image-processing"]
 # intrin_math.hpp (Zlib), the Rubik font (OFL-1.1), Joseph O'Rourke's polygon
 # code in geometry.cpp, and Rob Hess's SIFT, whose license adds patent notices
 # to the BSD terms.
-license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND BSD-3-Clause-Open-MPI AND MIT-Khronos-old AND SunPro AND MIT AND Zlib AND OFL-1.1 AND LicenseRef-ORourke AND LicenseRef-Hess-SIFT"
+# mathfuncs.cpp retains the terms of Ken Turkowski's cubic solver.
+# grfmt_jpeg.cpp names jpeg6b as the source of its DHT reader (IJG).
+# Notices for mman-win32, binomial_nfa, Wagner's BSD headers and the
+# PNG and TIFF samples remain unresolved, as do the terms for the
+# Stack Overflow excerpts and the scope of the polygon adaptation.
+# median_filter.cpp cites optmed.c and lda.cpp cites JAMA's EigenvalueSolver
+# as public-domain sources.
+license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND BSD-3-Clause-Open-MPI AND MIT-Khronos-old AND SunPro AND MIT AND Zlib AND OFL-1.1 AND LicenseRef-ORourke AND LicenseRef-Hess-SIFT AND LicenseRef-Turkowski AND IJG AND LicenseRef-PublicDomain"
 cxx-standard = "c++17"
 interface-c-standard = "none"
 interface-cxx-standard = "c++17"
 include = [
   "COPYRIGHT",
   "LICENSE",
+  "LICENSE_1_0.txt",
+  "README.IJG-6b",
+  "CHANGES.IJG-6b",
+  "doc/LICENSE_BSD.txt",
+  "doc/LICENSE_CHANGE_NOTICE.txt",
   "3rdparty/clapack",
   "3rdparty/include/opencl",
+  "3rdparty/libspng/LICENSE",
   "hal/carotene/hal",
   "hal/carotene/include",
   "hal/carotene/src",
   "include",
   "modules/core/src",
+  "modules/core/3rdparty/SoftFloat/COPYING.txt",
   "patches",
   "modules/core/include",
   "modules/flann/include",
