@@ -35,7 +35,7 @@ keywords = ["ogg", "multimedia"]
 # src/framing.c:16-18 says the CRC code derives from a public domain
 # implementation.
 license = "BSD-3-Clause AND LicenseRef-PublicDomain"
-include = ["COPYING", "include", "src"]
+include = ["AUTHORS", "COPYING", "include", "src"]
 c-standard = "c11"
 # ogg.h's integer types are the C99 exact-width ones (os_types.h).
 interface-c-standard = "c99"
