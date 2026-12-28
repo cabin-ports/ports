@@ -25,7 +25,16 @@ strip-prefix = "sole-1.0.4"
 # 2. Altered source versions must be plainly marked as such, and must not be
 # misrepresented as being the original software.
 # 3. This notice may not be removed or altered from any source distribution.
-patches = ["patches/0001-use-thread-local-on-clang.patch"]
+# Patch 0002 takes the POCO notice from Environment_WIN32.cpp:10-33
+# https://github.com/pocoproject/poco/blob/b9acb9f263d0f3776d87d0de49ded660ab675061/Foundation/src/Environment_WIN32.cpp
+# and the cppuuid license from
+# https://github.com/otoolep/cppuuid/blob/c898151d66d04e2e70d857ce83c75ca1ecfaddf1/LICENSE
+# (sha256:8d80dc5d500f8b837792e3a136cea950e68d6ad259f837fd8c8a7aad95019673).
+# The clock_gettime credit follows revision 1 of Stack Overflow answer 9781275.
+patches = [
+  "patches/0001-use-thread-local-on-clang.patch",
+  "patches/0002-supply-notices-for-credited-code.patch",
+]
 
 [package]
 name = "cabin-ports/sole"
@@ -33,14 +42,24 @@ version = "1.0.4"
 description = "Generate UUIDs from C++11 applications."
 repository = "https://github.com/r-lyeh-archived/sole"
 keywords = ["uuid", "c++"]
-# sole.hpp:6 credits Poco, Philip O'Toole and Dmitri Bouianov.  The Windows
-# adapter lookup (sole.hpp:492-537) matches Poco's Environment_WIN32.cpp
-# (BSL-1.0), and get_time() and uuid1() (sole.hpp:469-487, 682-715) match
-# cppuuid's uuid.cpp (MIT).  The clock_gettime() shim (sole.hpp:455-462)
-# credits Bouianov's Stack Overflow answer; its copyright significance is
-# uncertain.
-license = "Zlib AND BSL-1.0 AND MIT"
-include = ["LICENSE", "README.md", "patches", "sole.fwd.hpp", "sole.hpp"]
+# sole.hpp:7 credits Poco, Philip O'Toole and Dmitri Bouianov. The Windows
+# adapter lookup (492-537) shares code with Environment_WIN32.cpp (BSL-1.0).
+# get_time() and uuid1() (469-487, 682-715) match code in cppuuid's uuid.cpp
+# that predates its 2017 MIT notice. The exact source revisions are unknown.
+# The clock_gettime shim (455-462) matches revision 1 of Bouianov's answer
+# (CC-BY-SA-3.0) apart from inline and spacing. The scope of those terms
+# remains unresolved.
+license = "Zlib AND BSL-1.0 AND MIT AND CC-BY-SA-3.0"
+include = [
+  "LICENSE",
+  "LICENSE.POCO",
+  "LICENSE.cppuuid",
+  "NOTICE.clock_gettime",
+  "README.md",
+  "patches",
+  "sole.fwd.hpp",
+  "sole.hpp",
+]
 
 # C++11 is stated in sole.hpp:1 and README.md.
 [target.sole]
