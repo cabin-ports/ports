@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/uuid/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:a5fca6d0499b7e47e7bbdf59afb1aaf6876d7788b27c3c6b2bbacfc795234e35"
 format = "tar.gz"
 strip-prefix = "uuid-boost-1.92.0"
+# test/Jamfile.v2 credits Boost.WinAPI for its test logic. The patch
+# adds the notice from Boost.WinAPI 1.92.0, test/Jamfile.v2 lines 2–5.
+patches = ["patches/0001-add-the-winapi-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-uuid"
