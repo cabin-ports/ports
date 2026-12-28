@@ -11,6 +11,27 @@ description = "Format typed arguments using a C++ format string."
 repository = "https://github.com/boostorg/format"
 keywords = ["formatting", "boost"]
 license = "BSL-1.0"
+# Leave out the optional benchmark. Its bench_format.cpp:36–78 credits
+# James Kanze for NulStream without stating separate terms. The B2
+# aggregate in build.jam expects that directory. The Cabin library
+# uses only the headers.
+include = [
+  ".appveyor.yml",
+  ".codecov.yml",
+  ".gitattributes",
+  ".github",
+  "CMakeLists.txt",
+  "LICENSE",
+  "README.md",
+  "build.jam",
+  "doc",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "test",
+  "tools",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
