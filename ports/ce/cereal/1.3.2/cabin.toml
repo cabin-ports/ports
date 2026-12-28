@@ -3,6 +3,21 @@ url = "https://github.com/USCiLab/cereal/archive/refs/tags/v1.3.2.tar.gz"
 checksum = "sha256:16a7ad9b31ba5880dac55d62b5d6f243c3ebc8d46a3514149e56b5e7ea81f85f"
 format = "tar.gz"
 strip-prefix = "cereal-1.3.2"
+# cereal bundles a modified RapidJSON 1.1.0. The patch adds notices in
+# include/cereal/external/rapidjson without changing the bundled headers.
+# LICENSE.rapidjson quotes license.txt lines 3 and 53–57 of RapidJSON
+# v1.1.0. LICENSE.utf8-dfa quotes https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+# and LICENSE.nfa quotes https://swtch.com/~rsc/regexp/nfa.c.txt.
+# LICENSE.grisu copies src/grisu/LICENSE in miloyip/dtoa-benchmark
+# at bf1fb58ade01658c908a498679e47f0b4e89aff7
+# (sha256:0d764e307ca5b6688150463f8994ba0ab3c4ef188c93d2aa9eca125efa8d19e6).
+# LICENSE.double-conversion-1.1.5 copies google/double-conversion's
+# LICENSE at v1.1.5
+# (sha256:4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca).
+# NOTICE.double-conversion and NOTICE.Boost quote the corresponding
+# source notices from that release and Boost 1.42.0. The bundled RapidXML
+# license file already carries the Boost Software License.
+patches = ["patches/0001-add-rapidjson-component-notices.patch"]
 
 [package]
 name = "cabin-ports/cereal"
@@ -10,11 +25,19 @@ version = "1.3.2"
 description = "Serialize C++11 objects with the cereal library."
 repository = "https://github.com/USCiLab/cereal"
 keywords = ["serialization", "c++"]
-license = "BSD-3-Clause AND BSL-1.0 AND MIT AND LicenseRef-Nyffenegger-base64"
+# In RapidJSON, the UTF-8 decoder, Grisu and regex code carry MIT terms.
+# BSD-3-Clause also covers double-conversion. The Boost adaptations
+# include the SGI notice for the endian check in rapidjson.h
+# (HPND-sell-variant).
+#
+# The Stack Overflow adaptation in types/tuple.hpp, the CRT fallback
+# in external/rapidjson/msinttypes/inttypes.h and the change notice
+# for external/base64.hpp still need source review.
+license = "BSD-3-Clause AND BSL-1.0 AND MIT AND LicenseRef-Nyffenegger-base64 AND HPND-sell-variant"
 # include/cereal is what upstream's CMake installs, with the licenses of
 # the bundled RapidJSON (and its msinttypes), RapidXML and base64 code
 # under external/.
-include = ["LICENSE", "include"]
+include = ["LICENSE", "include", "patches"]
 
 # Upstream's header-only cereal::cereal target.  Not ported: its tests,
 # sandbox and documentation.  cereal/types/optional.hpp and

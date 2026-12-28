@@ -1,0 +1,196 @@
+--- /dev/null
++++ b/include/cereal/external/rapidjson/LICENSE.double-conversion-1.1.5
+@@ -0,0 +1,26 @@
++Copyright 2006-2011, the V8 project authors. All rights reserved.
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are
++met:
++
++    * Redistributions of source code must retain the above copyright
++      notice, this list of conditions and the following disclaimer.
++    * Redistributions in binary form must reproduce the above
++      copyright notice, this list of conditions and the following
++      disclaimer in the documentation and/or other materials provided
++      with the distribution.
++    * Neither the name of Google Inc. nor the names of its
++      contributors may be used to endorse or promote products derived
++      from this software without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
++A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
++LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
++DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
++THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+--- /dev/null
++++ b/include/cereal/external/rapidjson/LICENSE.grisu
+@@ -0,0 +1,22 @@
++Copyright (c) 2009 Florian Loitsch
++
++  Permission is hereby granted, free of charge, to any person
++  obtaining a copy of this software and associated documentation
++  files (the "Software"), to deal in the Software without
++  restriction, including without limitation the rights to use,
++  copy, modify, merge, publish, distribute, sublicense, and/or sell
++  copies of the Software, and to permit persons to whom the
++  Software is furnished to do so, subject to the following
++  conditions:
++
++  The above copyright notice and this permission notice shall be
++  included in all copies or substantial portions of the Software.
++
++  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
++  OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
++  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++  OTHER DEALINGS IN THE SOFTWARE.
+--- /dev/null
++++ b/include/cereal/external/rapidjson/LICENSE.nfa
+@@ -0,0 +1,23 @@
++Copyright (c) 2007 Russ Cox.
++
++Permission is hereby granted, free of charge, to any person
++obtaining a copy of this software and associated
++documentation files (the "Software"), to deal in the
++Software without restriction, including without limitation
++the rights to use, copy, modify, merge, publish, distribute,
++sublicense, and/or sell copies of the Software, and to
++permit persons to whom the Software is furnished to do so,
++subject to the following conditions:
++
++The above copyright notice and this permission notice shall
++be included in all copies or substantial portions of the
++Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
++KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
++WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
++PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS
++OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
++OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
++OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
++SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--- /dev/null
++++ b/include/cereal/external/rapidjson/LICENSE.rapidjson
+@@ -0,0 +1,7 @@
++Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.  All rights reserved.
++
++Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--- /dev/null
++++ b/include/cereal/external/rapidjson/LICENSE.utf8-dfa
+@@ -0,0 +1,7 @@
++Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>
++
++Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--- /dev/null
++++ b/include/cereal/external/rapidjson/NOTICE.Boost
+@@ -0,0 +1,65 @@
++Code in include/ that follows files of the Boost C++ Libraries, which
++are under the Boost Software License, Version 1.0 (include/cereal/external/rapidxml/license.txt, lines 4 and 9-29), and
++the copyright notices of those files as of Boost 1.42.0, verbatim:
++
++cereal/external/rapidjson/rapidjson.h (CEREAL_RAPIDJSON_ENDIAN detection)
++follows boost/detail/endian.hpp:
++
++// Copyright 2005 Caleb Epstein
++// Copyright 2006 John Maddock
++// Distributed under the Boost Software License, Version 1.0. (See accompany-
++// ing file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
++
++/*
++ * Copyright (c) 1997
++ * Silicon Graphics Computer Systems, Inc.
++ *
++ * Permission to use, copy, modify, distribute and sell this software
++ * and its documentation for any purpose is hereby granted without fee,
++ * provided that the above copyright notice appear in all copies and
++ * that both that copyright notice and this permission notice appear
++ * in supporting documentation.  Silicon Graphics makes no
++ * representations about the suitability of this software for any
++ * purpose.  It is provided "as is" without express or implied warranty.
++ */
++
++/*
++ * Copyright notice reproduced from <boost/detail/limits.hpp>, from
++ * which this code was originally taken.
++ *
++ * Modified by Caleb Epstein to use <endian.h> with GNU libc and to
++ * defined the BOOST_ENDIAN macro.
++ */
++
++cereal/external/rapidjson/rapidjson.h (STATIC_ASSERTION_FAILURE,
++StaticAssertTest and CEREAL_RAPIDJSON_STATIC_ASSERT) follow
++boost/static_assert.hpp:
++
++//  (C) Copyright John Maddock 2000.
++//  Use, modification and distribution are subject to the 
++//  Boost Software License, Version 1.0. (See accompanying file 
++//  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
++
++cereal/external/rapidjson/rapidjson.h (CEREAL_RAPIDJSON_JOIN, CEREAL_RAPIDJSON_DO_JOIN and
++CEREAL_RAPIDJSON_DO_JOIN2) follow boost/config/suffix.hpp:
++
++//  Copyright (c) 2001-2003 John Maddock
++//  Copyright (c) 2001 Darin Adler
++//  Copyright (c) 2001 Peter Dimov
++//  Copyright (c) 2002 Bill Kempf 
++//  Copyright (c) 2002 Jens Maurer
++//  Copyright (c) 2002-2003 David Abrahams
++//  Copyright (c) 2003 Gennaro Prota
++//  Copyright (c) 2003 Eric Friedman
++//
++// Distributed under the Boost Software License, Version 1.0. (See
++// accompanying file LICENSE_1_0.txt or copy at
++// http://www.boost.org/LICENSE_1_0.txt)
++
++cereal/external/rapidjson/internal/meta.h (IsBaseOfImpl and the pre-C++11
++IsBaseOf) follow boost/type_traits/is_base_and_derived.hpp:
++
++//  (C) Copyright Rani Sharoni 2003.
++//  Use, modification and distribution are subject to the Boost Software License,
++//  Version 1.0. (See accompanying file LICENSE_1_0.txt or copy at
++//  http://www.boost.org/LICENSE_1_0.txt).
+--- /dev/null
++++ b/include/cereal/external/rapidjson/NOTICE.double-conversion
+@@ -0,0 +1,25 @@
++Code in include/ that follows files of google/double-conversion v1.1.5,
++which are under the terms in LICENSE.double-conversion-1.1.5, and the
++copyright notices those files open with, verbatim:
++
++cereal/external/rapidjson/internal/biginteger.h
++(the decimal-string constructor, MultiplyPow5, AppendDecimal64 and
++ParseUint64) follow src/bignum.cc:
++
++// Copyright 2010 the V8 project authors. All rights reserved.
++
++cereal/external/rapidjson/internal/diyfp.h (the cached powers of ten and their
++lookup) follows src/cached-powers.cc:
++
++// Copyright 2006-2008 the V8 project authors. All rights reserved.
++
++cereal/external/rapidjson/internal/strtod.h (StrtodDiyFp, StrtodBigInteger and
++StrtodFullPrecision) follows src/strtod.cc:
++
++// Copyright 2010 the V8 project authors. All rights reserved.
++
++cereal/external/rapidjson/internal/diyfp.h (DiyFp::ToDouble and
++kDpDenormalExponent) and cereal/external/rapidjson/internal/ieee754.h
++(EffectiveSignificandSize) follow src/ieee.h:
++
++// Copyright 2012 the V8 project authors. All rights reserved.
