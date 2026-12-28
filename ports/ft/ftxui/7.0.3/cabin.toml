@@ -3,6 +3,11 @@ url = "https://github.com/ArthurSonzogni/FTXUI/archive/refs/tags/v7.0.3.tar.gz"
 checksum = "sha256:e7c62ffe19009759821b4f0f8df7f2a6fb83784c3a9f1477d81f56d3ee723c88"
 format = "tar.gz"
 strip-prefix = "FTXUI-7.0.3"
+# The patch supplies the 2020 Unicode data notice for the width and
+# word break tables. LICENSE.Unicode-DFS-2016 quotes LICENSE,
+# lines 16-46 in unicode-org/unicodetools at
+# 845c658ed9b9acb64177a6f5ccab273f84d82457.
+patches = ["patches/0001-add-unicode-license.patch"]
 
 [package]
 name = "cabin-ports/ftxui"
@@ -12,10 +17,12 @@ repository = "https://github.com/ArthurSonzogni/FTXUI"
 keywords = ["terminal", "ui"]
 # MIT: LICENSE.
 # WTFPL: the easing functions of src/ftxui/component/animation.cpp (:15-26), taken from AHEasing.
-# Unicode-DFS-2016: src/ftxui/screen/string.cpp, tables generated from the Unicode data files cited at :5-8 (Unicode 13.0.0, 2020, per :32).
+# Unicode-DFS-2016: src/ftxui/screen/string.cpp names Unicode 13.0.0 for
+# character widths. Its word break link points to the latest data, but
+# the 993 ranges match WordBreakProperty.txt from Unicode 13.0.0.
 # string.cpp:5-10 credits Markus Kuhn's wcwidth.c for its width logic; its copyright significance is uncertain.
 license = "MIT AND WTFPL AND Unicode-DFS-2016"
-include = ["LICENSE", "include", "src"]
+include = ["LICENSE", "LICENSE.Unicode-DFS-2016", "include", "patches", "src"]
 
 # The three static libraries of CMakeLists.txt (screen :41-62, dom :64-118,
 # component :120-165), named ftxui-<library> by
