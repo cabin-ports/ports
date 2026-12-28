@@ -12,6 +12,8 @@ repository = "https://github.com/boostorg/compute"
 keywords = ["gpu", "parallel", "boost"]
 # include/boost/compute/random/threefry_engine.hpp:147-175 carries
 # Random123's Threefry code under D. E. Shaw Research's BSD-3-Clause terms.
+# Terms for the TBB manual example credited at perf/perf_tbb_merge.cpp:19
+# remain unresolved. The optional benchmark ships in the source package.
 license = "BSL-1.0 AND BSD-3-Clause"
 # `include` lists the tree without cmake/, whose FindBolt.cmake,
 # FindEigen.cmake, and FindTBB.cmake carry terms of their own.
