@@ -28,7 +28,21 @@ keywords = ["tls", "cryptography"]
 # GPL.  external/perl/Text-Template-1.56, which upstream's Configure
 # runs, is under the terms its LICENSE carries: the GPL, version 1 or
 # later, or the Artistic License 1.0.
-license = "Apache-2.0 AND BSD-Source-Code AND (BSD-3-Clause OR GPL-1.0-or-later) AND (Artistic-1.0 OR GPL-1.0-or-later)"
+# crypto/siphash/siphash.c retains a CC0 1.0 dedication. Separate
+# public-domain statements cover the contributions in aes_core.c,
+# bsaes-x86_64.pl, the vpaes scripts and chacha_enc.c.
+# Miller and Polyakov name BSD-2-Clause for their four SPARC T4
+# modules alongside the OpenSSL headers. The matching disclaimer
+# and how the grants apply together remain unresolved.
+# CRYPTOGAMS names no GPL version. GPL-1.0-or-later reflects the
+# unnumbered case in the bundled GPL. Text-Template explicitly
+# offers version 1 or later.
+#
+# Other open questions concern the x86 Camellia assembly terms,
+# RFC extracts and ASN.1 modules, the Alpha SDK excerpt in
+# apps/lib/vms_term_sock.c, documentation excerpts and changes
+# to the bundled Text-Template modules.
+license = "Apache-2.0 AND BSD-2-Clause AND BSD-Source-Code AND CC0-1.0 AND LicenseRef-PublicDomain AND (BSD-3-Clause OR GPL-1.0-or-later) AND (Artistic-1.0 OR GPL-1.0-or-later)"
 # Upstream's Configure reads every build.info, so those of the test
 # suite, the manual, the demos, and the fuzzers stay; the rest of those
 # four directories is left out.
