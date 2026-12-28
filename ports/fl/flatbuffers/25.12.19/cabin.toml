@@ -18,6 +18,9 @@ version = "25.12.19"
 description = "Serialize data in the FlatBuffers binary format."
 repository = "https://github.com/google/flatbuffers"
 keywords = ["flatbuffers", "serialization"]
+# util.h:67-71 cites and adapts cppreference's isxdigit notes. A comparison
+# also found matching strtoul prose at lines 375-377. The terms and notice
+# requirements for both passages are unresolved.
 license = "Apache-2.0"
 include = [
   "LICENSE",
