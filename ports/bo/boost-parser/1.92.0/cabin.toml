@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/parser/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:11c5ce26d3c02cc32bbbea7a14226fee78a59faf28064eaa0d2e2bc7bfac7d1b"
 format = "tar.gz"
 strip-prefix = "parser-boost-1.92.0"
+# Patch 0001 adds the Unicode data notice from https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-include-the-unicode-data-license.patch"]
 
 [package]
 name = "cabin-ports/boost-parser"
@@ -10,7 +13,10 @@ version = "1.92.0"
 description = "Combine small parsers to describe more complex grammars."
 repository = "https://github.com/boostorg/parser"
 keywords = ["parsing", "boost"]
-license = "BSL-1.0"
+# The case-fold tables and tests use CaseFolding.txt. The character sets
+# and decimal zero list credit UnicodeSet. Only the symbol table names
+# an edition (16.0.0).
+license = "BSL-1.0 AND Unicode-3.0"
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
