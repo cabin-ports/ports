@@ -3,6 +3,11 @@ url = "https://github.com/jeremydumais/CPP-SMTPClient-library/archive/refs/tags/
 checksum = "sha256:de525707607b45c74467aec81f729b7f00798fae904c9d03cd68be7b72034883"
 format = "tar.gz"
 strip-prefix = "CPP-SMTPClient-library-1.1.14"
+# Leave the damaged notice intact. Mark the adaptations separately and
+# retain the matching 2004-2008 notice from malaterre/GDCM v3.0.8,
+# Source/Common/gdcmBase64.cxx:21-43. The author's cpp-base64 at 67a6dcb5
+# confirms the spelling and grant. The exact source version is unknown.
+patches = ["patches/0001-include-the-base64-notice.patch"]
 
 [package]
 # vcpkg's and ConanCenter's name for upstream's smtpclient library.
@@ -11,9 +16,18 @@ version = "1.1.14"
 description = "Send email from C++ programs using SMTP."
 repository = "https://github.com/jeremydumais/CPP-SMTPClient-library"
 keywords = ["smtp", "email", "c++"]
-# LICENSE is MIT; src/base64.cpp is under the zlib license (lines 1-27).
+# LICENSE is MIT. The Zlib notice at src/base64.cpp:1-26 names both
+# base64.cpp and base64.h. CHANGELOG.md:147-152 describes the line breaks.
+# The namespace and class wrapper predate that change.
 license = "MIT AND Zlib"
-include = ["CHANGELOG.md", "LICENSE", "README.md", "src"]
+include = [
+  "CHANGELOG.md",
+  "LICENSE",
+  "NOTICE.base64",
+  "README.md",
+  "patches",
+  "src",
+]
 # Upstream builds C++17 where the compiler offers it and requires C++14
 # (CMakeLists.txt:66-87).
 cxx-standard = "c++17"
