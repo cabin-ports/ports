@@ -14,13 +14,15 @@ documentation = "https://github.com/ocornut/imgui/wiki"
 keywords = ["gui", "imgui", "tools", "graphics", "games"]
 # CC-BY-4.0: the Japanese character table (imgui_draw.cpp:6560).  Unlicense:
 # backends/imgui_impl_opengl3_loader.h.  Public domain, as upstream states:
-# the decompression code from stb.h (imgui_draw.cpp:7785).  CeCILL-C: upstream
-# states it for the code that the LunaSVG part of
-# misc/freetype/imgui_freetype.cpp comes from, but links FreeType's license file
-# for it; no library here compiles that part.
-# The Simplified Chinese character table (imgui_draw.cpp:6485) names a page of
-# the Chinese Wiktionary as its source and states no terms; a comparison found
-# the same characters on that page, which is under CC-BY-SA-4.0: unresolved.
+# the decompression code from stb.h (imgui_draw.cpp:7785).
+# The OpenGL loader adapts KHR/khrplatform.h. The applicable notice is unresolved.
+# misc/freetype/imgui_freetype.cpp names CeCILL-C for code from the rsvg-port.c
+# demo but links the FreeType engine license. The demo revision and notices
+# remain unresolved. No library here enables the LunaSVG code.
+# The Simplified Chinese table (imgui_draw.cpp:6485) cites Wiktionary.
+# A comparison with revision 9239490 (2025) found the same 2,500 characters
+# and a CC-BY-SA-4.0 footer. The terms for the 2018 contribution remain
+# unresolved.
 license = "MIT AND CC-BY-4.0 AND Unlicense AND CECILL-C AND LicenseRef-PublicDomain"
 include = [
   "LICENSE.txt",
