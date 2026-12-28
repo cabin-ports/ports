@@ -16,9 +16,14 @@ strip-prefix = "RxCpp-4.1.1"
 # 0001 and 0002 carry (the License's section 4(c), that copies retain it):
 # Copyright (c) Microsoft Open Technologies, Inc. All rights reserved. See License.txt in the
 # project root for license information.
+# LICENSE.range-v3 is https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# COPYRIGHT.range-v3 is from include/range/v3/range_fwd.hpp:4 at
+# https://github.com/ericniebler/range-v3/tree/630fc70baa07cbfd222f329e44a3122ab64ce364.
 patches = [
   "patches/0001-delete-on-error-notification-assignment.patch",
   "patches/0002-include-iterator.patch",
+  "patches/0003-add-the-range-v3-notices.patch",
 ]
 
 [package]
@@ -27,11 +32,12 @@ version = "4.1.1"
 description = "Process sequences of values over time with Reactive Extensions for C++."
 repository = "https://github.com/ReactiveX/RxCpp"
 keywords = ["reactive", "c++"]
-license = "Apache-2.0"
-# Credited code with no term declared: Rx/v2/src/rxcpp/rx-util.hpp:77-85
-# copies range-v3's as_const (Eric Niebler, BSL-1.0), two one-line templates,
-# and :172-187 (types_checked_from) follows the void_t idiom of WG21 N3911.
+# Rx/v2/src/rxcpp/rx-util.hpp:77-85 adapts range-v3's as_const (BSL-1.0).
+# Its types_checked_from (:172-187) follows the void_t idiom of WG21 N3911.
+license = "Apache-2.0 AND BSL-1.0"
 include = [
+  "LICENSE.range-v3",
+  "COPYRIGHT.range-v3",
   "AUTHORS.txt",
   "license.md",
   "patches",
