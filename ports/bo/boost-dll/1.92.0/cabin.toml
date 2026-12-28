@@ -6,7 +6,14 @@ strip-prefix = "dll-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 preserves the notice for the path handling that library_info.hpp:136
+# credits to boost/filesystem/fstream.hpp. The same code appears in Boost.DLL
+# 1.70.0. The notice comes from boostorg/filesystem at tag boost-1.70.0,
+# include/boost/filesystem/fstream.hpp:3.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-boost-filesystem-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-dll"
