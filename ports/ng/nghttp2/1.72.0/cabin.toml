@@ -17,6 +17,7 @@ homepage = "https://nghttp2.org/"
 repository = "https://github.com/nghttp2/nghttp2"
 documentation = "https://nghttp2.org/documentation/"
 keywords = ["http2", "hpack", "network"]
+# nghttp2.h credits libcurl for the WIN32 definition. Whether curl's notice applies is unresolved.
 license = "MIT"
 include = [
   "AUTHORS",
