@@ -3,6 +3,10 @@ url = "https://github.com/Naios/continuable/archive/4.2.2.tar.gz"
 checksum = "sha256:49bf82a349b26c01194631e4fe5d1dbad080b3b4a347eebc5cf95326ea130fba"
 format = "tar.gz"
 strip-prefix = "continuable-4.2.2"
+# Use the notice from boost/asio/detail/config.hpp:5-8, identical in Boost
+# 1.76.0 and 1.78.0, and LICENSE_1_0.txt from boostorg/boost at boost-1.78.0
+# (SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-include-the-asio-notice.patch"]
 
 [package]
 name = "cabin-ports/continuable"
@@ -10,8 +14,19 @@ version = "4.2.2"
 description = "Chain asynchronous C++ operations with promises and continuations."
 repository = "https://github.com/Naios/continuable"
 keywords = ["async", "c++"]
-license = "MIT"
-include = ["LICENSE.txt", "Readme.md", "include"]
+# include/continuable/detail/features.hpp:89-124 adapts parts of the
+# coroutine detection from Boost.Asio (BSL-1.0). The MSVC and GCC checks
+# share conditions with Boost 1.76.0 and 1.78.0. The exact version used
+# and the scope of the adaptation remain open.
+license = "MIT AND BSL-1.0"
+include = [
+  "LICENSE.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.Asio",
+  "Readme.md",
+  "include",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/function2" = "^4.2"
@@ -20,8 +35,6 @@ include = ["LICENSE.txt", "Readme.md", "include"]
 # (Readme.md:19).  Upstream links Threads unconditionally (CMakeLists.txt:80-82,
 # 108); Android provides pthreads in libc.  Optional features are the consumer's
 # CONTINUABLE_WITH_* macros, identically in every translation unit.
-# include/continuable/detail/features.hpp:90 credits boost::asio for the
-# coroutine detection conditions; its copyright significance is uncertain.
 # Not ported: upstream's tests, examples, docs and CMake files.
 [target.continuable]
 type = "header-only"
