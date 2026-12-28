@@ -12,6 +12,28 @@ description = "Read and write meshes in the Gamma Mesh Format."
 repository = "https://github.com/LoicMarechal/libMeshb"
 keywords = ["mesh", "geometry"]
 license = "MIT"
+# Keep the manual sources. The prebuilt PDF embeds fonts whose
+# license files are absent from the archive.
+include = [
+  ".gitignore",
+  "CMakeLists.txt",
+  "Documentation/fortran_api.md",
+  "Documentation/libMeshb7.tex",
+  "Documentation/tape.jpeg",
+  "LICENSE.txt",
+  "README.md",
+  "_config.yml",
+  "copyright.txt",
+  "docs",
+  "examples",
+  "legacy_sources",
+  "sample_meshes",
+  "sources",
+  "testing",
+  "todolist.md",
+  "utilities",
+  "whatsnew.md",
+]
 # README.md:17 states C99; C11 is the oldest Cabin can lower for MSVC.
 # Upstream states no C++ standard for consumers; c++98 is measured (both installed headers,
 # -isystem, -std=c++98 -pedantic on g++ 16 and clang++ 23).
