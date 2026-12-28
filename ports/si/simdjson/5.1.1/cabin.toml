@@ -3,6 +3,15 @@ url = "https://github.com/simdjson/simdjson/archive/refs/tags/v5.1.1.tar.gz"
 checksum = "sha256:d669fa399613c20bbf7705f057a72984331b223cd5e8d20666ef063dbf97f3e6"
 format = "tar.gz"
 strip-prefix = "simdjson-5.1.1"
+# Patch 0001 supplies MIT notices for the number formatters and the
+# FracturedJson option descriptions. The sources for the three files are
+# jeaiii/itoa 69308f65e8, include/itoa/jeaiii_to_text.h lines 2-22,
+# simdjson v4.6.11, src/to_chars.cpp lines 14-27, with nlohmann/json
+# v3.9.1 LICENSE.MIT (SHA-256
+# 50be9457e5c9faaba5e60d9c73f8eabe9e0737a2d9c3e58357d856661862c18e),
+# and j-brooke/FracturedJson f12babcdac65, LICENSE (SHA-256
+# d379def51a574571a10ff92e0ed46fb91e2b25a0afc1121019031654ba699425).
+patches = ["patches/0001-add-mit-notices-for-formatting.patch"]
 # BSL-1.0: string-view-lite (include/simdjson/nonstd/string_view.hpp:1-7) and
 # the Dragonbox port in src/to_chars.cpp (:22-26).  MIT: src/to_chars.cpp's
 # append_exponent, format_buffer and to_chars (:1047-1189), the Grisu2 number
@@ -11,7 +20,8 @@ strip-prefix = "simdjson-5.1.1"
 # BSD-3-Clause: src/fallback.cpp's UTF-8 validator (:450-511), credited as
 # Apache-licensed Google Fuchsia code (:450), and its uncredited copy in
 # include/simdjson/compile_time_json-inl.h (:417-507), both after Fuchsia's
-# zircon/system/ulib/fidl/validate_string.cc.
+# zircon/system/ulib/fidl/validate_string.cc. The conflict between the
+# Apache and BSD descriptions of this code remains unresolved.
 # tools/vendor_fast_float.sh:45 renames the holder in the vendored
 # include/simdjson/internal/fast_float.h's notices (:46, :74); fast_float
 # v8.2.10's own fast_float.h reads "Copyright (c) 2021 The fast_float
@@ -34,16 +44,22 @@ version = "5.1.1"
 description = "Parse JSON with SIMD instructions."
 repository = "https://github.com/simdjson/simdjson"
 keywords = ["json", "simd"]
-license = "(Apache-2.0 OR MIT) AND BSL-1.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR MIT OR BSL-1.0)"
+license = "BSL-1.0 AND MIT AND BSD-3-Clause"
 # simdjson is Apache-2.0 or MIT, at the user's option.  fast_float
 # (include/simdjson/internal/fast_float.h) and the PyTorch-derived CPU
 # detection (src/internal/isadetection.h,
 # include/simdjson/internal/instruction_set.h) carry their license texts
 # inline.
 include = [
+  "AUTHORS",
+  "CONTRIBUTORS",
   "LICENSE",
   "LICENSE-MIT",
+  "LICENSE-MIT.FracturedJson",
+  "LICENSE-MIT.jeaiii-itoa",
+  "LICENSE-MIT.nlohmann-json",
   "include",
+  "patches",
   "src",
 ]
 
