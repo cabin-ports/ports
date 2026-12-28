@@ -6,7 +6,14 @@ strip-prefix = "chrono-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the LICENSE.TXT cited by the libc++ adaptations as
+# LICENSE.libcxx.txt, from llvm/llvm-project at llvmorg-8.0.1,
+# libcxx/LICENSE.TXT (with credits in libcxx/CREDITS.TXT)
+# (sha256:c3b21ee90de785b9e45590253fd08fb22b269abccaadb175c4d96d7f420340cd).
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-libcxx-license.patch",
+]
 # include/boost/chrono/detail/scan_keyword.hpp and io/time_point_io.hpp, and 44
 # tests, adapt libc++ code under its MIT and University of Illinois/NCSA dual
 # licence.
@@ -39,6 +46,7 @@ include = [
   "sublibs",
   "test",
   "LICENSE_1_0.txt",
+  "LICENSE.libcxx.txt",
   "patches",
 ]
 
