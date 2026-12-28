@@ -15,6 +15,8 @@ keywords = ["multigrid", "linear-algebra", "c++"]
 # BSD-4-Clause), amgcl/solver/bicgstabl.hpp (PETSc, BSD-2-Clause) and
 # amgcl/solver/lgmres.hpp (SciPy, BSD-3-Clause) and amgcl/detail/qr.hpp
 # (LAPACK, BSD-3-Clause-Open-MPI: its extra patent disclaimer).
+# amgcl/solver/idrs.hpp was ported from MATLAB idrs.m. The terms for
+# the MATLAB code remain unresolved.
 license = "MIT AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND BSD-4-Clause"
 include = ["LICENSE.md", "amgcl"]
 
