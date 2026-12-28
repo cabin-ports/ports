@@ -37,7 +37,13 @@ strip-prefix = "asl-1.0.2"
 # CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-fill-in-details-c.patch"]
+# Patch 0002 copies the supporting documentation notices from the file headers
+# in src/solvers and src/solvers2, including dtoa.c:1-18. LICENSE.2 supplies
+# the 1997 Lucent notice.
+patches = [
+  "patches/0001-fill-in-details-c.patch",
+  "patches/0002-add-the-supporting-notices.patch",
+]
 
 # The files CMake generates in its build tree's include directory, which
 # asl and asl2 share (CMakeLists.txt:107-114, 198-202).
@@ -62,11 +68,17 @@ keywords = ["ampl", "optimization"]
 # SMLNJ: LICENSE.2 and the Lucent file headers.  LicenseRef-AMPL-SMLNJ-variant:
 # the AMPL Optimization and David M. Gay file headers (e.g. asl.h,
 # avltree.c), SMLNJ's grant without its name clause.  dtoa: dtoa.c, which
-# dtoa1.c includes.  Files without a header fall under LICENSE.
+# dtoa1.c includes.
+# Terms for the messages and attachment in src/solvers/README.SGI remain unresolved.
+# Both fpinit.c files retain their Lucent notices. Lines 164-167 match statements
+# in the attachment after whitespace removal. The scope of the grant remains open.
+# Both copies of configure and configurehere cite Sandia release approvals.
+# The terms for these scripts remain unresolved.
 license = "BSD-3-Clause AND SMLNJ AND LicenseRef-AMPL-SMLNJ-variant AND dtoa"
 include = [
   "LICENSE",
   "LICENSE.2",
+  "NOTICES.ASL",
   "README.md",
   "include",
   "patches",
