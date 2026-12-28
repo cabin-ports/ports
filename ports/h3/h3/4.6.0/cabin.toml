@@ -22,7 +22,8 @@ keywords = ["geospatial", "indexing"]
 # src/h3lib/lib/polygon.c:236 credits jeffreythompson.org for lineCrossesLine
 # and mathExtensions.c:23 credits StackOverflow for _ipow; their copyright
 # significance is uncertain.
-license = "Apache-2.0"
+# h3Assert.h reproduces the SQLite blessing for its adapted assertions.
+license = "Apache-2.0 AND blessing"
 include = ["LICENSE", "NOTICE", "include", "src/h3lib"]
 # Upstream's CMake build (CMakeLists.txt:385) requires C99 of consumers and
 # sets no implementation standard; C11 is the oldest Cabin can lower for MSVC.
