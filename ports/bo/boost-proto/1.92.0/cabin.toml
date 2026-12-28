@@ -6,7 +6,13 @@ strip-prefix = "proto-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice from Boost.MPL 1.92.0,
+# include/boost/mpl/aux_/template_arity.hpp lines 9–13.
+# boost/proto/detail/template_arity.hpp credits a similar MPL file.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-mpl-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-proto"
@@ -15,6 +21,22 @@ description = "Build expression templates and compilers for domain-specific lang
 repository = "https://github.com/boostorg/proto"
 keywords = ["expressions", "boost"]
 license = "BSL-1.0"
+# The terms for the PETE adaptations in example/ are unresolved.
+# Leave out those examples and the manual and B2 entry point that
+# use them. Keep the credits, history, preprocessing inputs and tests.
+include = [
+  ".gitattributes",
+  "CMakeLists.txt",
+  "doc/acknowledgements.qbk",
+  "doc/history.qbk",
+  "include",
+  "meta",
+  "preprocess",
+  "test",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-proto-mpl.txt",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"
