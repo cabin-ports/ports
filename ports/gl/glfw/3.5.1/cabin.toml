@@ -3,6 +3,13 @@ url = "https://github.com/glfw/glfw/releases/download/3.5.1/glfw-3.5.1.zip"
 checksum = "sha256:ea79bc5feffc254c87291980c2d0bce9acebb68c4983b79f961dcd2cb8a611a0"
 format = "zip"
 strip-prefix = "glfw-3.5.1"
+# The 922 database entries in src/mappings.h match the snapshot below.
+# Its notice runs through 2020. Keep it alongside the 2013 notice in
+# the header and its template. GLFW does not pin the imported revision.
+# mdqinc/SDL_GameControllerDB LICENSE at
+# 3b4999a2781f4dd9cf913ec6ab6a7c8c2aaffe7b, SHA-256
+# 0e5113279ead065d8d4d86317c5c10924283c00998fd244db95b885ee1e7b079
+patches = ["patches/0001-include-controller-database-license.patch"]
 
 # build.c is the package's build script, because upstream's build generates
 # the Wayland protocol headers on Linux: the script runs wayland-scanner on
@@ -27,8 +34,10 @@ include = [
   "CONTRIBUTORS.md",
   "LICENSE.md",
   "README.md",
+  "SDL-GameControllerDB-LICENSE.txt",
   "deps/wayland",
   "include",
+  "patches",
   "src",
 ]
 
