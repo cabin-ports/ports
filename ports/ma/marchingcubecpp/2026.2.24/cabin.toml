@@ -12,12 +12,13 @@ version = "2026.2.24"
 description = "Generate surfaces with the marching cubes algorithm in C++."
 repository = "https://github.com/aparis69/MarchingCubeCpp"
 keywords = ["geometry", "graphics"]
-license = "Unlicense OR MIT"
-# MC.h's triangle table and slab-indexed mesher adapt nsf/mc, which
-# README.md credits and which is public domain, adding no term.
+# README.md credits nsf/mc, whose README declares it public domain.
+# MC.h uses the same triangle table and edge order as the slab-indexed
+# mesher in that repository (MC.cpp).
+license = "(Unlicense OR MIT) AND LicenseRef-PublicDomain"
 # Not ported: main.cpp and noise.h, upstream's OBJ-export example and its
 # Perlin noise.
-include = ["LICENSE", "MC.h"]
+include = ["LICENSE", "MC.h", "README.md"]
 
 # Single-header library: one translation unit defines MC_IMPLEM_ENABLE
 # before including <MC.h>, and includes it there only once, since the
