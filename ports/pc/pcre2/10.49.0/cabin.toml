@@ -38,6 +38,7 @@ keywords = ["regex", "pcre2"]
 # Unicode-3.0 covers the tables generated from Unicode 17.0.0 data.
 license = "BSD-3-Clause WITH PCRE2-exception AND BSD-2-Clause AND Unicode-3.0"
 include = [
+  "AUTHORS.md",
   "COPYING",
   "LICENCE.md",
   "LICENSE.Unicode-3.0",
