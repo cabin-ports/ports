@@ -19,7 +19,12 @@ keywords = ["networking", "async", "boost"]
 # target.  A consumer compiles it by defining BOOST_ASIO_DISABLE_GETADDRINFO, or
 # by targeting Windows before XP (_WIN32_WINNT below 0x0501, or _WIN32_WINDOWS
 # without _WIN32_WINNT) or macOS before 10.5.
+# socket_ops.ipp credits Stevens for the emulation. The extent of reuse
+# and the applicable terms remain unresolved.
 license = "BSL-1.0"
+# Ship the full header tree. This leaves out the optional manual and its
+# Proactor diagram, which doc/overview/async.qbk credits to POSA2.
+include = ["LICENSE_1_0.txt", "include", "patches"]
 
 [dependencies]
 "cabin-ports/boost-align" = "=1.92.0"
