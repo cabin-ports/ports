@@ -45,7 +45,10 @@ version = "1.0.0"
 description = "Solve quadratic programs by operator splitting."
 repository = "https://github.com/osqp/osqp"
 keywords = ["optimization", "math"]
-license = "Apache-2.0 AND BSD-3-Clause"
+# Under algebra/_common/lin_sys/qdldl/amd, include/SuiteSparse_config.h:33-35
+# and src/SuiteSparse_config.c:7-9 state that no licensing restrictions
+# apply to those files or the SuiteSparse_config directory.
+license = "Apache-2.0 AND BSD-3-Clause AND LicenseRef-SuiteSparse-config"
 include = ["LICENSE", "NOTICE", "algebra/_common", "algebra/builtin", "include", "src"]
 # Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.
 c-standard = "c11"
