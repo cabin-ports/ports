@@ -3,6 +3,10 @@ url = "https://github.com/spnda/fastgltf/archive/refs/tags/v1.0.2.tar.gz"
 checksum = "sha256:a0c5eb24f39e1fc5f54f104ca30648856f8618a6d8eaf3fcc15f1c0ac65de073"
 format = "tar.gz"
 strip-prefix = "fastgltf-1.0.2"
+# include/fastgltf/containers/exception_guard.hpp credits libc++.
+# LICENSE.LLVM reproduces the Apache license and LLVM exceptions from
+# llvm/llvm-project at llvmorg-22.1.0, libcxx/LICENSE.TXT lines 1-222.
+patches = ["patches/0001-add-the-libcxx-license.patch"]
 
 [package]
 name = "cabin-ports/fastgltf"
@@ -13,7 +17,7 @@ keywords = ["gltf", "graphics"]
 # include/fastgltf/math.hpp:995-996 credits euclideanspace.com for the
 # quaternion-from-matrix formula; its copyright significance is uncertain.
 license = "MIT AND Apache-2.0 WITH LLVM-exception"
-include = ["LICENSE.md", "include", "src"]
+include = ["LICENSE.md", "LICENSE.LLVM", "include", "patches", "src"]
 
 # Upstream accepts simdjson 5.0.0 and simdutf 9.0.0 or later
 # (cmake/dependencies.cmake:72, :110).
