@@ -22,8 +22,11 @@ version = "5.0.9"
 description = "Decode machine instructions with the Capstone disassembly library."
 repository = "https://github.com/capstone-engine/capstone"
 keywords = ["assembly"]
+# LICENSE_LLVM.TXT lists a separate ARM notice at llvm/lib/Target/ARM/LICENSE.TXT.
+# The archive lacks that file. Its scope for this backend remains unresolved.
 license = "BSD-3-Clause AND NCSA AND MIT"
 include = [
+  "CREDITS.TXT",
   "LICENSE.TXT",
   "LICENSE_LLVM.TXT",
   "arch",
