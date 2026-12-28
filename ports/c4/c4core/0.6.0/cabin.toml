@@ -3,6 +3,14 @@ url = "https://github.com/biojppm/c4core/releases/download/v0.6.0/c4core-0.6.0-s
 checksum = "sha256:fd0a3e2c39a5985c6699e306ead71e8a73a6ada2577c905734a2a6ba0a61c1b7"
 format = "tar.gz"
 strip-prefix = "c4core-0.6.0-src"
+# Patch 0001 adds libcxx/LICENSE.TXT from llvm/llvm-project at r211563
+# (f9af6140ff4a14b84f090daf41cf56e25cf0ef1f) as LICENSE.libcxx.txt
+# (sha256:02f1756aae5637e3ef51bb9437d98fb826a50bf3dd1602b2c4595bdc1ea7bcd1).
+# The contributor list it refers to is libcxx/CREDITS.TXT at that revision.
+# LICENSE.strtk.txt pairs the author and copyright notice in ArashPartow/strtk
+# at 48c9554b3f079e34205c0af661c81c6f75f1da05 (strtk_tokenizer_cmp.cpp:6-13)
+# with the MIT terms from https://opensource.org/license/mit.
+patches = ["patches/0001-add-the-libcxx-and-strtk-notices.patch"]
 
 [package]
 name = "cabin-ports/c4core"
@@ -10,7 +18,7 @@ version = "0.6.0"
 description = "Use low-level utilities shared by C4 C++ projects."
 repository = "https://github.com/biojppm/c4core"
 keywords = ["utilities", "c++"]
-# Credited snippets, whose copyright significance is uncertain: src/c4/enum.hpp:18
+# Terms remain unresolved for the snippets credited in src/c4/enum.hpp:18
 # (stackoverflow.com/questions/15586163), hash.hpp:21 (stackoverflow.com/a/34597785),
 # preprocessor.hpp:50 (stackoverflow.com/a/1872506), type_name.hpp:41 and
 # language.hpp:95-118 (stackoverflow.com/a/20170989), and the debugger helpers at
@@ -19,10 +27,23 @@ keywords = ["utilities", "c++"]
 # Apache-2.0 OR MIT OR BSL-1.0, which MIT or BSL-1.0 covers.  LICENSE.txt
 # is MIT; LICENSE-BOOST.txt covers src/c4/ext/sg14/inplace_function.h
 # (BSL-1.0), src/c4/ext/debugbreak/COPYING is BSD-2-Clause, and
-# src/c4/ext/rng/rng.hpp is MIT.  The libc++ code copied into types.hpp
-# (:370-508) was MIT or UIUC licensed, which MIT covers.
+# src/c4/ext/rng/rng.hpp is MIT. For the libc++ copy in types.hpp:370-509
+# this port selects the MIT option. The bundled fast_float tests also
+# credit strtk under MIT. The link in tests/string_test.cpp points to v,
+# but the list matches strint_list after three additions and removal of
+# leading plus signs.
+# The edition and terms of the quotation in fast_float/README.md:212-213
+# remain unresolved.
 license = "MIT AND BSD-2-Clause AND BSL-1.0"
-include = ["LICENSE-BOOST.txt", "LICENSE.txt", "README.md", "src"]
+include = [
+  "LICENSE-BOOST.txt",
+  "LICENSE.txt",
+  "LICENSE.libcxx.txt",
+  "LICENSE.strtk.txt",
+  "README.md",
+  "src",
+  "patches",
+]
 
 # Upstream's c4core library (CMakeLists.txt:122-127): the ten sources under
 # src, with src public.  Upstream's C4CORE_WITH_FASTFLOAT_SYSTEM configuration
