@@ -10,7 +10,9 @@ version = "1.92.0"
 description = "Convert numbers to and from text with a charconv implementation for C++11."
 repository = "https://github.com/boostorg/charconv"
 keywords = ["conversion", "boost"]
-license = "BSL-1.0 AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0)"
+license = "BSL-1.0"
+# Dragonbox offers BSL-1.0 as an alternative to Apache-2.0 with the LLVM exception.
+# Terms for the testbase and RapidJSON values in test/from_chars_float.cpp:585-644 are unresolved.
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
