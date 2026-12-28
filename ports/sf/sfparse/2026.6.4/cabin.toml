@@ -14,6 +14,7 @@ description = "Parse structured field values for HTTP in C."
 repository = "https://github.com/ngtcp2/sfparse"
 documentation = "https://nghttp2.org/sfparse/"
 keywords = ["http", "parser"]
+# sfparse.h credits libcurl for the WIN32 definition. Whether curl's notice applies is unresolved.
 license = "MIT"
 include = ["COPYING", "README.rst", "sfparse.c", "sfparse.h"]
 
