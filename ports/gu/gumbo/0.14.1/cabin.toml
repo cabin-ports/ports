@@ -3,6 +3,10 @@ url = "https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.14.1.tar.gz"
 checksum = "sha256:ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365"
 format = "tar.gz"
 strip-prefix = "gumbo-parser"
+# The decoder notice in src/utf8.c stops before the disclaimer. The
+# patch supplies the revised table credit and complete MIT notice from
+# https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+patches = ["patches/0001-add-the-utf8-decoder-notice.patch"]
 
 # The two headers upstream installs, gumbo.h and the tag_enum.h it includes.
 # src/ also holds the private headers, among them an error.h that would
@@ -22,8 +26,18 @@ version = "0.14.1"
 description = "Parse HTML5 documents in C99."
 repository = "https://codeberg.org/gumbo-parser/gumbo-parser"
 keywords = ["html", "parsing"]
+# Attribution and terms for the WHATWG character references in
+# src/char_ref_gperf.gperf and the generated lookup remain unresolved.
 license = "Apache-2.0 AND MIT"
-include = ["doc/COPYING", "include", "src", "visualc"]
+include = [
+  "LICENSE.utf8-dfa-revised",
+  "doc/COPYING",
+  "doc/THANKS",
+  "include",
+  "patches",
+  "src",
+  "visualc",
+]
 # Upstream builds C99; C11 is the oldest standard Cabin can request from
 # MSVC.  gumbo.h needs <stdbool.h>, which C++ has from C++11.
 c-standard = "c11"
