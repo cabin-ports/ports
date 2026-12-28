@@ -14,7 +14,9 @@ strip-prefix = "simdutf-9.3.3"
 # Fuchsia code as "Apache Licensed", and validate_with_errors (:117-218)
 # follows the same code uncredited; they are the validator simdjson took
 # from Fuchsia's zircon/system/ulib/fidl/validate_string.cc (Copyright 2020
-# The Fuchsia Authors), which is under Fuchsia's BSD-3-Clause LICENSE.
+# The Fuchsia Authors). Fuchsia's BSD-3-Clause license differs from
+# the Apache credit. The source revision and applicable terms remain
+# unresolved.
 [package]
 name = "cabin-ports/simdutf"
 version = "9.3.3"
@@ -23,6 +25,8 @@ repository = "https://github.com/simdutf/simdutf"
 keywords = ["unicode", "utf-8", "simd"]
 license = "(Apache-2.0 OR MIT) AND BSD-3-Clause"
 include = [
+  "AUTHORS",
+  "CONTRIBUTORS",
   "LICENSE-APACHE",
   "LICENSE-MIT",
   "include",
