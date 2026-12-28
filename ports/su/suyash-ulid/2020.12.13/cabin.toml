@@ -4,6 +4,11 @@ url = "https://github.com/suyash/ulid/archive/3a46362db2c0f5fece10e59a52bdefbf7e
 checksum = "sha256:4a9756e5d481f591c0ea4f4e767b5eecf05fea32e5b74915b044d1401548485a"
 format = "tar.gz"
 strip-prefix = "ulid-3a46362db2c0f5fece10e59a52bdefbf7eec0877"
+# The patch adds the license and notice for both MarshalTo functions.
+# NOTICE.oklog quotes ulid.go. LICENSE.Apache-2.0 is LICENSE from
+# oklog/ulid at 0774f81f6e44af5ce5e91c8d7d76cf710e889ebb
+# (sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4).
+patches = ["patches/0001-add-the-apache-license-and-notices.patch"]
 
 [package]
 name = "cabin-ports/suyash-ulid"
@@ -11,10 +16,19 @@ version = "2020.12.13"
 description = "Work with ULID identifiers in C++."
 repository = "https://github.com/suyash/ulid"
 keywords = ["ulid", "c++"]
-# src/ulid_uint128.hh:235 and src/ulid_struct.hh:381 credit oklog/ulid (Apache-2.0)
-# for the marshal bit layout; its copyright significance is uncertain.
-license = "MIT"
-include = ["LICENSE", "README.md", "src/ulid.hh", "src/ulid_struct.hh", "src/ulid_uint128.hh"]
+# The MarshalTo implementations in src/ulid_uint128.hh and
+# src/ulid_struct.hh credit the Apache-2.0 implementation in oklog/ulid.
+license = "MIT AND Apache-2.0"
+include = [
+  "LICENSE",
+  "LICENSE.Apache-2.0",
+  "NOTICE.oklog",
+  "README.md",
+  "patches",
+  "src/ulid.hh",
+  "src/ulid_struct.hh",
+  "src/ulid_uint128.hh",
+]
 
 # C++11 is measured: upstream states no standard.
 [target.suyash-ulid]
