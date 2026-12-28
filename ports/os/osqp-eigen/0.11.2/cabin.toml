@@ -37,7 +37,12 @@ strip-prefix = "osqp-eigen-0.11.2"
 # CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-export-windows-api.patch"]
+# Patch 0002 credits the first revision of Vlad Faust's Stack Overflow
+# answer (https://stackoverflow.com/posts/59673391/revisions).
+patches = [
+  "patches/0001-export-windows-api.patch",
+  "patches/0002-credit-the-null-stream-implementation.patch",
+]
 
 [package]
 name = "cabin-ports/osqp-eigen"
@@ -45,8 +50,12 @@ version = "0.11.2"
 description = "Call the OSQP quadratic programming solver from C++ using Eigen."
 repository = "https://github.com/gbionics/osqp-eigen"
 keywords = ["optimization", "eigen"]
-license = "BSD-3-Clause"
-include = ["LICENSE", "include", "patches", "src"]
+# src/Debug.cpp links to answer 8243866, which sets badbit. The class and
+# operator at lines 12-28 match revision 1 of answer 59673391 (CC-BY-SA-4.0)
+# apart from formatting and an unused parameter name. The scope of the
+# share-alike terms remains unresolved.
+license = "BSD-3-Clause AND CC-BY-SA-4.0"
+include = ["LICENSE", "NOTICE.CC-BY-SA-4.0", "include", "patches", "src"]
 # CMakeLists.txt requires cxx_std_14 for the library and its consumers.
 cxx-standard = "c++14"
 

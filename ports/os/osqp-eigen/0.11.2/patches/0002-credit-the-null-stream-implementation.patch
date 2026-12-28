@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-4.0
+@@ -0,0 +1,11 @@
++Stack Overflow answer to "Is there a null std::ostream implementation in C++ or libraries?"
++Vlad Faust (https://stackoverflow.com/users/3645337), 9 January 2020
++https://stackoverflow.com/a/59673391
++https://stackoverflow.com/posts/59673391/revisions
++CC BY-SA 4.0
++https://creativecommons.org/licenses/by-sa/4.0/
++
++The first revision credits user5406764's answer (https://stackoverflow.com/a/59513185).
++The NullStream class and insertion operator in src/Debug.cpp match that first
++revision with formatting changes and the unused value parameter name removed.
++OSQP-Eigen places them in its namespace and uses the stream for disabled logging.
