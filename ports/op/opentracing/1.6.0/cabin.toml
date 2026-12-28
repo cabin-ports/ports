@@ -3,6 +3,10 @@ url = "https://github.com/opentracing/opentracing-cpp/archive/refs/tags/v1.6.0.t
 checksum = "sha256:5b170042da4d1c4c231df6594da120875429d5231e9baa5179822ee8d1054ac3"
 format = "tar.gz"
 strip-prefix = "opentracing-cpp-1.6.0"
+# The bundled variant/recursive_wrapper.hpp refers to this license.
+# LICENSE_1_0.txt is https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-boost-license.patch"]
 
 [[package.upstream.copy]]
 from = "version.h.in"
@@ -26,13 +30,14 @@ keywords = ["tracing", "c++"]
 # src/dynamic_load_windows.cpp:12-31 (GetLastErrorAsString) and
 # mocktracer/src/json.cpp (WriteEscapedString) credit or follow
 # https://stackoverflow.com/a/17387176 and https://stackoverflow.com/a/33799784
-# (CC BY-SA 3.0).
+# (CC BY-SA 3.0). Their attribution remains unresolved.
 # mocktracer/src/utility.cpp:10 and :30, include/opentracing/util.h:44, the GCC
 # macro at src/dynamic_load_unix.cpp:28 and the table at
 # mocktracer/src/base64.cpp:20 credit outside sources; their copyright
 # significance is uncertain.
 license = "Apache-2.0 AND MIT AND BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0"
 include = [
+  "LICENSE_1_0.txt",
   "LICENSE",
   "AUTHORS",
   "include",
@@ -42,6 +47,7 @@ include = [
   "mocktracer/src",
   "3rd_party/include/opentracing/expected",
   "3rd_party/include/opentracing/variant",
+  "patches",
 ]
 
 # Upstream sets CMAKE_CXX_STANDARD 11 (CMakeLists.txt:51); C++14 is the oldest
