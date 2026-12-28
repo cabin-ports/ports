@@ -3,6 +3,10 @@ url = "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
 checksum = "sha256:e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec"
 format = "tar.gz"
 strip-prefix = "eigen-5.0.1"
+# Patch 0001 restores Julien Pommier's notice from lines 11-30 of
+# http://gruntthepeon.free.fr/ssemath/sse_mathfun.h (2013-03-17, SHA-256
+# 32b6e7ce6bb5e4dd7a5daa1a76a88b33bab17bfb4a4634ba987c9488f6183250).
+patches = ["patches/0001-add-the-sse-mathfun-zlib-license.patch"]
 
 [package]
 name = "cabin-ports/eigen3"
@@ -19,9 +23,9 @@ keywords = ["linear-algebra", "math"]
 # LicenseRef-Hackers-Delight: the Hacker's Delight website's terms for the
 # book's magic() routine, which
 # unsupported/Eigen/CXX11/src/Tensor/TensorIntDiv.h:215-245 reproduces.  Zlib:
-# Julien Pommier's sse_mathfun.h, the source of the log, exp, sin and cos code
-# in Eigen/src/Core/arch/ZVector/MathFunctions.h, MSA/MathFunctions.h and
-# Default/GenericPacketMathFunctions.h.
+# Eigen adapts the log, exp, sin and cos code in Julien Pommier's
+# sse_mathfun.h. Under Eigen/src/Core/arch, Default/GenericPacketMathFunctions.h
+# and MathFunctions.h in ZVector, MSA, SSE, AVX, LSX and AltiVec credit him.
 license = "MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND Minpack AND Boehm-GC AND Zlib AND LicenseRef-COLAMD-2.3 AND LicenseRef-Fabian-Giesen-2016 AND LicenseRef-Intel-Matrix-Library-2001 AND LicenseRef-Hackers-Delight"
 # The header directories upstream's CMake installs into include/eigen3,
 # plus the license files; the rest of the archive (tests, benchmarks,
@@ -35,6 +39,8 @@ include = [
     "COPYING.README",
     "Eigen",
     "LICENSE",
+    "LICENSE.sse_mathfun",
+    "patches",
     "signature_of_eigen3_matrix_library",
     "unsupported/Eigen",
 ]
