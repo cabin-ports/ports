@@ -76,6 +76,7 @@ license = "BSD-3-Clause AND CC0-1.0"
 # which are not packaged.  Of include/share, only the BSD headers the
 # libraries include.
 include = [
+  "AUTHORS",
   "COPYING.Xiph",
   "include/share/alloc.h",
   "include/share/compat.h",
