@@ -27,7 +27,20 @@ strip-prefix = "CascLib-3.0"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-assert-h-for-c-consumers.patch"]
+# Patch 0002 adds three license files.
+# OpenSSL 1.1.1w's LICENSE includes the SSLeay terms and acknowledgments.
+# The three OpenSSL notices in src/overwatch match both 1.1.1h and
+# 1.1.1w, whose LICENSE files have the same SHA-256
+# c32913b33252e71190af2066f08115c69bc9fddadf3bf29296e20c835389841c.
+# overtools/TACTLib's LICENSE at 5ebcbf3b, current when the conversion
+# was committed, has SHA-256
+# 3e9646167f2fbd5cfe5b373667f7dbcc3c1d272ec02ce7a32061af82bcdd390b.
+# https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt has SHA-256
+# edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6.
+patches = [
+  "patches/0001-include-assert-h-for-c-consumers.patch",
+  "patches/0002-include-referenced-licenses.patch",
+]
 
 # The two headers upstream installs (CMakeLists.txt:179); src/ also holds the
 # private headers.
@@ -46,17 +59,23 @@ version = "3.0.0"
 description = "Read files stored in Blizzard CASC archives."
 repository = "https://github.com/ladislav-zezula/CascLib"
 keywords = ["archives", "casc"]
-# MIT: LICENSE, and the TACTLib (MIT) key providers that src/overwatch/cmf.cpp
-# and cmf-key.cpp credit.  OpenSSL: src/overwatch/aes.cpp, aes.h and
-# aes_local.h.  GPL-2.0-only OR BSD-3-Clause: src/hashes/sha1.cpp and sha1.h
-# (Jouni Malinen).  src/hashes/md5.cpp and md5.h (Solar Designer) and
-# src/jenkins/lookup3.c (Bob Jenkins) are in the public domain, which adds
-# no term.
-license = "MIT AND OpenSSL AND (GPL-2.0-only OR BSD-3-Clause)"
+# CascLib and TACTLib state MIT. src/overwatch/cmf.cpp credits
+# the TACTLib authors' permission for the conversion in cmf-key.cpp.
+# Any further attribution requirements remain unresolved.
+# src/overwatch/aes.cpp, aes.h and aes_local.h cite the OpenSSL license.
+# Jouni Malinen's src/hashes/sha1.cpp and sha1.h offer GPL v2 or
+# BSD. The specific BSD variant remains unresolved.
+# Public-domain declarations appear in aes.cpp and sha1.cpp,
+# Solar Designer's src/hashes/md5.cpp and md5.h and Bob Jenkins'
+# src/jenkins/lookup3.c.
+license = "MIT AND OpenSSL AND (GPL-2.0-only OR LicenseRef-Malinen-BSD) AND LicenseRef-PublicDomain"
 # Upstream's bundled zlib (src/zlib), listfile/, test/ and the Visual Studio
 # and WDK build files are left out.
 include = [
   "LICENSE",
+  "LICENSE.GPL-2.0",
+  "LICENSE.OpenSSL",
+  "LICENSE.TACTLib",
   "debian/copyright",
   "include",
   "README.md",
