@@ -5,6 +5,21 @@ url = "https://github.com/qicosmos/iguana/archive/refs/tags/1.2.0.tar.gz"
 checksum = "sha256:29ad1ff853a278df0b1598db992e1507167bd4521b232a55e360928cf751a9af"
 format = "tar.gz"
 strip-prefix = "iguana-1.2.0"
+# The patch supplies notices for the components listed below.
+# For detail/itoa.hpp it takes the msp430-libc 20120716 notice from
+# xtoa.inc in pabigot/embtextf 6567a053. For pb_util.hpp it includes
+# Protocol Buffers 7.37.1 LICENSE, SHA-256
+# 6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d.
+# LICENSE.Glaze comes from include/glaze/glaze.hpp:4-30 in v0.2.6.
+# LICENSE.reflect-cpp is LICENSE from reflect-cpp 7f0350f5, SHA-256
+# c809f6f0311c3ffc0bbb5fe41a951c622fe7f9fde446ff9ca114694e1f7d950c.
+# The other MIT texts come from RapidJSON 1.1.0 license.txt, the
+# UTF-8 decoder page at https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+# and RapidXml 1.13 rapidxml.hpp:4 and license.txt:34-52.
+# For Dragonbox the patch adds the LLVM exceptions from llvmorg-22.1.0
+# libcxx/LICENSE.TXT:208-222. The CC BY-SA notice links to cppreference,
+# Stack Overflow answer 26852703 and the Creative Commons license.
+patches = ["patches/0001-add-the-notices-for-adapted-code.patch"]
 
 # Apache-2.0: iguana's LICENSE.
 # MIT: detail/itoa.hpp, and code from RapidJSON, Bjoern Hoehrmann's UTF-8
@@ -25,7 +40,20 @@ description = "Serialize data in C++ using compile-time reflection."
 repository = "https://github.com/qicosmos/iguana"
 keywords = ["serialization", "reflection"]
 license = "Apache-2.0 AND MIT AND MIT WITH fmt-exception AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND BSD-3-Clause AND CC0-1.0 AND CC-BY-SA-3.0"
-include = ["LICENSE", "iguana"]
+include = [
+  "LICENSE",
+  "LICENSE.Glaze",
+  "LICENSE.RapidJSON",
+  "LICENSE.RapidXml",
+  "LICENSE.UTF-8",
+  "LICENSE.msp430-libc",
+  "LICENSE.protobuf",
+  "LICENSE.reflect-cpp",
+  "LLVM-exception",
+  "NOTICE.CC-BY-SA-3.0",
+  "iguana",
+  "patches",
+]
 
 # The archive also vendors an older frozen (frozen/, reformatted, without
 # 1.2.0's bits/mpl.h) that the headers reach as "frozen/*.h" through the
