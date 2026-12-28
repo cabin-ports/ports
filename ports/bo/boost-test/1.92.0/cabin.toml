@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/test/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:7c32dab7846f42ac514dde65974299f2ccd8d77d930c1ed34e225e3b60bb7675"
 format = "tar.gz"
 strip-prefix = "test-boost-1.92.0"
+# The patch credits the trait in floating_point_comparison.hpp:55-68
+# from https://stackoverflow.com/a/16509511 and its revision history.
+patches = ["patches/0001-credit-the-comparison-trait.patch"]
 
 [package]
 name = "cabin-ports/boost-test"
@@ -10,7 +13,28 @@ version = "1.92.0"
 description = "Write and run C++ program checks and unit tests."
 repository = "https://github.com/boostorg/test"
 keywords = ["testing", "boost"]
-license = "BSL-1.0"
+# The comparison trait comes from a CC BY-SA 3.0 answer. The scope
+# of sharing and compatibility with the library remain unresolved.
+# The terms for Apple QA1361 in include/boost/test/impl/debug.ipp:673-699 are unresolved.
+license = "BSL-1.0 AND CC-BY-SA-3.0"
+# Keep the contributor credits and the files linked by the README
+# without the manual's Visual Studio screenshots or the test harness.
+include = [
+  "CMakeLists.txt",
+  "CONTRIBUTE.md",
+  "LICENSE",
+  "NOTICE.StackOverflow",
+  "README.md",
+  "doc/README.md",
+  "doc/closing_chapters/acknowledgments.qbk",
+  "doc/closing_chapters/change_log.qbk",
+  "doc/html/images/boost.test.logo.png",
+  "include",
+  "meta/libraries.json",
+  "patches",
+  "src",
+  "test/README.md",
+]
 
 [dependencies]
 "cabin-ports/boost-algorithm" = "=1.92.0"
