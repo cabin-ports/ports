@@ -3,6 +3,13 @@ url = "https://github.com/boostorg/gil/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:6d20dbc568efeb0336c1cf4e988a50ad028eb0837b6b7dc85356d46a32955f66"
 format = "tar.gz"
 strip-prefix = "gil-boost-1.92.0"
+# The patch quotes SGI STL 3.3 stl_algobase.h and stl_function.h:3-24
+# and the first four lines of jpegxx ea2492a1a4a6 src/read.cpp and
+# src/ijg_headers.hpp for the JPEG and TIFF adapters. The iterator
+# concepts and color conversion use code from Boost concept_check.hpp
+# and algorithm/clamp.hpp. Keep their notices from lines 2-5 of
+# Boost 1.34.0 and 1.68.0 respectively.
+patches = ["patches/0001-include-header-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-gil"
@@ -10,7 +17,12 @@ version = "1.92.0"
 description = "Use generic C++14 image types and algorithms."
 repository = "https://github.com/boostorg/gil"
 keywords = ["images", "boost"]
-license = "BSL-1.0"
+# utilities.hpp credits SGI STL for copy_n and identity (HPND-sell-variant).
+# The exact SGI and Boost source releases are unknown. The JPEG reader
+# credits jerror.c for the comment above error_exit. The comment matches
+# IJG 6b, 7, 8c and 8d. The READMEs differ, so the source edition and
+# applicable notice remain unresolved.
+license = "BSL-1.0 AND HPND-sell-variant AND IJG"
 # `include` leaves out doc/, example/ and test/, which nothing here builds.
 # They hold third-party images with no stated terms: a photograph in
 # doc/images, sample photos in example/, and the bmpsuite, PngSuite and
@@ -27,6 +39,10 @@ include = [
   "CMakeLists.txt",
   "CONTRIBUTING.md",
   "LICENSE.txt",
+  "NOTICE.clamp",
+  "NOTICE.concept-check",
+  "NOTICE.jpegxx",
+  "NOTICE.sgi",
   "README.md",
   "RELEASES.md",
   "build.jam",
@@ -35,6 +51,7 @@ include = [
   "include",
   "index.html",
   "meta",
+  "patches",
   "sublibs",
 ]
 
