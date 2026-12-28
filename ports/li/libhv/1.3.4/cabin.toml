@@ -38,7 +38,23 @@ strip-prefix = "libhv-1.3.4"
 # CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-per-platform-hconfig-values.patch"]
+# Patch 0002 adds https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+# (SHA-256 edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6).
+# cpputil/json.hpp matches nlohmann/json v3.12.0's single header.
+# LICENSE.MIT and LICENSES/Apache-2.0.txt are from that release
+# (SHA-256 in that order)
+# 46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603
+# 074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+# cpp_future.txt credits absl/utility/utility.h at abseil/abseil-cpp
+# 10cb35e4 and range_fwd.hpp and static_const.hpp in range-v3 0.3.0.
+# https://www.boost.org/LICENSE_1_0.txt has SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566.
+# The RFC 7049 notice uses section 4.c of the IETF Trust Legal
+# Provisions 4.0 with the year of the RFC.
+patches = [
+  "patches/0001-per-platform-hconfig-values.patch",
+  "patches/0002-include-license-texts.patch",
+]
 
 [package]
 name = "cabin-ports/libhv"
@@ -61,9 +77,19 @@ keywords = ["networking", "event-loop"]
 # (Steve Reid).
 # base/htime.h:28 credits BSD's sys/time.h for a commented-out struct timeval;
 # its copyright significance is uncertain.
-license = "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND GPL-2.0-or-later AND GPL-2.0-only AND curl AND LicenseRef-PublicDomain"
+# cpputil/json.hpp also takes helpers from range-v3 (BSL-1.0)
+# and two decoders from RFC 7049 Figure 3 (IETF TLP 4.0). Hedley
+# says MIT in the header and CC0 in nlohmann/json's README.
+# The extent of reuse of Stack Overflow answer 1001328 at :9830-9835
+# is unclear. RFC notice placement and the terms for the edited RFC
+# prose and the paper and cppreference excerpts at :17965-17968 and
+# :18520-18527 remain unresolved.
+# The GPL and Apache combination and the curl excerpt's version remain unresolved.
+license = "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND BSL-1.0 AND CC0-1.0 AND LicenseRef-IETF-TLP-4.0-Code AND GPL-2.0-or-later AND GPL-2.0-only AND curl AND LicenseRef-PublicDomain"
 include = [
   "LICENSE",
+  "LICENSE.MIT",
+  "LICENSES",
   "base",
   "cpputil",
   "event",
