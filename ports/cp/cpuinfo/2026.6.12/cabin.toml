@@ -24,7 +24,34 @@ license = "BSD-2-Clause"
 # src/riscv/linux/riscv-isa.c:6-17 and riscv-hw.c:28-86 copy Linux's UAPI
 # hwcap and hwprobe bit values and its two-field struct riscv_hwprobe: bare
 # numeric identifiers and an ABI layout.
-include = ["LICENSE", "deps/clog/LICENSE", "include/cpuinfo.h", "src"]
+# Omit src/arm/tlb.c, an unused switch fragment with manual excerpts.
+# Keep the cache implementations. Terms for the Arm manual excerpts in
+# src/arm/cache.c and the Intel, Cyrix and Geode excerpts in
+# src/x86/cache/descriptor.c remain unresolved.
+include = [
+  "LICENSE",
+  "deps/clog/LICENSE",
+  "include/cpuinfo.h",
+  "src/api.c",
+  "src/arm/android",
+  "src/arm/api.h",
+  "src/arm/cache.c",
+  "src/arm/linux",
+  "src/arm/mach",
+  "src/arm/midr.h",
+  "src/arm/uarch.c",
+  "src/arm/windows",
+  "src/cache.c",
+  "src/cpuinfo",
+  "src/emscripten",
+  "src/freebsd",
+  "src/init.c",
+  "src/linux",
+  "src/log.c",
+  "src/mach",
+  "src/riscv",
+  "src/x86",
+]
 # Upstream asks for strict C99 (CMakeLists.txt:37-41, 264); C11 is the
 # oldest standard Cabin can lower for MSVC.
 c-standard = "c11"
