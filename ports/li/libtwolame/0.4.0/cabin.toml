@@ -3,6 +3,12 @@ url = "https://github.com/njh/twolame/releases/download/0.4.0/twolame-0.4.0.tar.
 checksum = "sha256:cc35424f6019a88c6f52570b63e1baf50f62963a3eac52a03a800bb070d7c87d"
 format = "tar.gz"
 strip-prefix = "twolame-0.4.0"
+# The patch adds the GNU Free Documentation License 1.2 from doc/fdl.txt
+# in GNU Bash 3.2 (file SHA-256
+# a08ab70a2efdd55045c4481ca1dda2e6743ebb3197e8ca9bc71488c191774619).
+# The credit cites English Wikipedia revisions 28405914 and 27783557
+# from the time of TwoLAME's README change in 90a57c0493.
+patches = ["patches/0001-carry-the-readme-excerpt-notices.patch"]
 # common.h includes a config.h (:30) that configure generates; it is empty
 # here and the non-Windows profile defines what the sources read.  Windows uses
 # upstream's win32/configwin.h.
@@ -20,15 +26,23 @@ version = "0.4.0"
 description = "Encode audio in MPEG Audio Layer II format."
 repository = "https://github.com/njh/twolame"
 keywords = ["audio", "mp2"]
-# libtwolame/fft.c:32-42 (Copyright 1988, 1993 Ron Mayer) says the FHT code may
-# be under patent claims and the restrictions of other parties; unresolved.
-license = "LGPL-2.1-or-later"
+# README:7-8 states the terms for changes to the ISO source. Lines 47-55
+# credit Wikipedia. The GFDL term records its 2005 notice. The precise
+# edition, attribution and requirements for the excerpt remain open.
+# libtwolame/fft.c:25-54 (Copyright 1988, 1993 Ron Mayer) raises questions
+# about an earlier GPL release, patent claims and third-party restrictions
+# on the FHT. Those questions and the terms of the ISO quotation in
+# libtwolame/ath.c:81-83 remain unresolved.
+license = "LGPL-2.1-or-later AND GFDL-1.2-no-invariants-or-later"
 include = [
   "AUTHORS",
   "COPYING",
+  "COPYING.FDL-1.2",
+  "NOTICE.Wikipedia",
   "README",
   "include",
   "libtwolame",
+  "patches",
   "win32",
 ]
 
