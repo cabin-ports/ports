@@ -10,7 +10,10 @@ version = "1.1.2"
 description = "Encode and decode speech with the G.729 Annex A and B codec."
 repository = "https://github.com/BelledonneCommunications/bcg729"
 keywords = ["audio", "speech", "codec"]
-license = "GPL-3.0-or-later"
+# The library is GPL-3.0-or-later. The included src/CMakeLists.txt allows
+# GPL version 2 or later, and LICENSE.txt supplies version 3.
+# The terms for the ITU excerpts and SID table remain unresolved.
+license = "GPL-3.0-or-later AND GPL-2.0-or-later"
 include = ["AUTHORS.md", "CHANGELOG.md", "LICENSE.txt", "README.md", "include/bcg729", "src"]
 
 # Every src/*.c, as src/CMakeLists.txt lists them.  Nothing generated is
