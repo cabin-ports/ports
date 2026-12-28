@@ -3,6 +3,11 @@ url = "https://github.com/boostorg/math/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:aa84eec67402a51cb98172ece53b82f0500e95a80656de109074a71920cd2c48"
 format = "tar.gz"
 strip-prefix = "math-boost-1.92.0"
+# color_maps.hpp uses Kenneth Moreland's tables. For Smooth Cool Warm
+# take the BSD notice from https://www.paraview.org/license/. For Inferno,
+# Plasma and Viridis retain the agreement for Matplotlib 1.3 and later
+# (matplotlib/matplotlib v3.5.1, LICENSE/LICENSE:1-49) and describe the changes.
+patches = ["patches/0001-include-the-color-map-notices.patch"]
 
 # The full release tree (doc/, test/, reporting/) is 30.6 MB compressed,
 # above the registry's 16 MiB archive cap; consumers need only the headers.
@@ -12,8 +17,23 @@ version = "1.92.0"
 description = "Use mathematical constants, floating-point utilities and statistical distributions."
 repository = "https://github.com/boostorg/math"
 keywords = ["math", "statistics", "boost"]
-license = "BSL-1.0"
-include = ["LICENSE", "include"]
+# Moreland applies CC0 to his original maps. For the three Matplotlib
+# maps he cites its license (LicenseRef-Matplotlib). Their authors released
+# the palettes under CC0 in BIDS/colormap. The scope of those terms for the
+# differing table values is unresolved.
+# lambert_w.hpp credits Fukushima and Veberic. Veberic's 9d34df11 sources
+# and README give different terms. The versions used and terms for the W-1
+# implementation remain open, as do those for the Hull et al. transcriptions
+# in complex/acos.hpp and asin.hpp and Hansen's pseudocode in cma_es.hpp.
+license = "BSL-1.0 AND BSD-3-Clause AND CC0-1.0 AND LicenseRef-Matplotlib"
+include = [
+  "LICENSE",
+  "LICENSE.ParaView",
+  "NOTICE.Matplotlib",
+  "doc/overview/credits.qbk",
+  "include",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
@@ -28,8 +48,9 @@ include = ["LICENSE", "include"]
 
 # Header-only, as upstream builds it by default.  The legacy C99/TR1
 # libraries (src/tr1) are not built, so <boost/math/tr1.hpp> has nothing
-# to link against.  boost/math/bindings (gmpfrxx, mpreal, NTL) and
-# boost/math/optimization/cma_es.hpp (Eigen) need libraries with no port.
+# to link against. This port does not supply the optional dependencies
+# of boost/math/bindings (gmpfrxx, mpreal, NTL) or the Eigen headers
+# required by boost/math/optimization/cma_es.hpp.
 [target.boost_math]
 type = "header-only"
 include-dirs = ["include"]
