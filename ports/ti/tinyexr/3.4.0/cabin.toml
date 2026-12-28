@@ -36,7 +36,19 @@ strip-prefix = "tinyexr-3.4.0"
 # CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-map-msvc-bitscan-to-builtin-ctz-clz.patch"]
+# Patch 0002 includes the following LICENSE files and the Google notice
+# from HighwayHash's hh_vsx.h and hh_avx2.h. The Apache text also
+# covers the fpnge code identified in NOTICE.
+# aous72/OpenJPH at 1d155a05, SHA-256
+# 5ddf5177863dfc9ab65fa129d587db651241f00e21ed2427b218bea997591f98
+# Bulat-Ziganshin/FARSH at d74ef3a2, SHA-256
+# 45f50bc5bbb292bc1f051813ed234305070c9a184ec0017dfd09b9b380355b34
+# google/highwayhash at 0aaf66bb, SHA-256
+# 8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac
+patches = [
+  "patches/0001-map-msvc-bitscan-to-builtin-ctz-clz.patch",
+  "patches/0002-include-third-party-notices.patch",
+]
 
 # The private zstd wrapper header goes next to its includer, so deps/zstd
 # stays off consumers' include path.
@@ -53,10 +65,19 @@ keywords = ["openexr", "images"]
 # The tinyexr files are BSD-3-Clause; deps/zstd is zstd under its BSD option;
 # NOTICE credits Apache-2.0 code from fpnge and Unlicense code from fpng, and
 # src/exr_jph.c and exr_jph_table*.inc carry OpenJPH's BSD-2-Clause tables.
-license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND Unlicense"
+# The bundled deps/zstd/tinyexr_zstd.c retains a FARSH table (MIT)
+# and HighwayHash excerpts (Apache-2.0) in a disabled section.
+# NOTICE identifies the miniz and Moffat and Katajainen code in fpng
+# as public domain. The terms for the modified ISPC reference in
+# tinyexr.h and the change notice for src/exr_simd_x86.c remain open.
+license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND Unlicense AND MIT AND LicenseRef-PublicDomain"
 include = [
   "LICENSE",
+  "LICENSE.OpenJPH",
+  "LICENSE.farsh",
+  "LICENSE.highwayhash",
   "NOTICE",
+  "NOTICE.highwayhash",
   "deps/zstd",
   "exr_reader.hh",
   "include",
