@@ -11,8 +11,8 @@ description = "Write C++ unit tests without preprocessor macros."
 repository = "https://github.com/boost-ext/ut"
 keywords = ["testing", "c++"]
 license = "BSL-1.0"
-# ut.hpp:500 and :2616 credit Stack Overflow answers for a one-line concept
-# and the ordinal suffix rule, short idioms; no term is declared for them.
+# ut.hpp:500 and :2616 credit Stack Overflow answers for explicitly_convertible_to
+# and get_ordinal_suffix. The terms for those passages remain unresolved.
 include = ["LICENSE.md", "include/boost/ut.hpp"]
 
 # boost-ext/ut is not part of Boost and needs none of it; consumers write
