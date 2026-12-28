@@ -13,9 +13,19 @@ strip-prefix = "bacnet-stack-bacnet-stack-1.7.0"
 # @author Steve Karg <skarg@users.sourceforge.net>
 # @date 2005
 # @copyright SPDX-License-Identifier: GPL-2.0-or-later WITH GCC-exception-2.0
+# Patch 0003 supplies notices for the Contiki timers (mstimer.c), uIP
+# address parsing (bvlc.c) and PCRE UTF-8 check (bacstr.c) from
+# core/sys/stimer.c:14-39 in Contiki 2.3, uip/uiplib.c:2-28 in uIP 1.0
+# and pcre_valid_utf8.c:8-36 in PCRE 8.12. They also match Contiki 3.0
+# (timers and uiplib.c) and PCRE 8.00 and 8.11. The exact editions and
+# the source file for bvlc6.c remain unknown.
+# For the two UUID functions it retains the full copyright statement
+# from https://www.rfc-editor.org/rfc/rfc4122.txt and the notice at
+# https://www.cryptosys.net/pki/Uuid.c.html (lines 21-29).
 patches = [
   "patches/0001-bacport-forwarder.patch",
   "patches/0002-bacapp-no-vla.patch",
+  "patches/0003-preserve-the-component-notices.patch",
 ]
 
 [package]
@@ -24,10 +34,18 @@ version = "1.7.0"
 description = "Implement the BACnet protocol in C for building automation."
 repository = "https://github.com/bacnet-stack/bacnet-stack"
 keywords = ["bacnet", "c"]
-# src/bacnet/basic/object/device.c:2115 credits cryptosys.net/pki/Uuid.c.html for the
-# UUID version bits; src/bacnet/basic/sys/bigend.c:4 credits Jan Wolter's byte-order notes
-# for the endianness test; src/bacnet/basic/sys/color_rgb.c:564 credits T. Helland for the
-# color-temperature approximation.  The copyright significance of all three is uncertain.
+# In src/bacnet, basic/object/device.c:2084-2117 and datalink/mstp.c:1365-1403
+# quote RFC 4122 section 4.4 and the CryptoSys step headings and explanation.
+# Both adapt the two UUID assignments. Only device.c is built. The scope
+# of BCP 78 and the CryptoSys restriction on distribution outside an
+# application, including compatibility with the file terms, is unresolved.
+# basic/sys/bigend.c:16-31,37-56 matches the terminology, examples, history
+# and union test on Jan Wolter's cited page with minor edits. The page
+# gives no explicit grant. The fallback compiles only if BACNET_BIG_ENDIAN
+# remains undefined after bigend.h checks __BYTE_ORDER__.
+# The MIT headers in basic/object/alert_enrollment.c and .h omit the
+# copyright holder and year. Their notice remains unresolved.
+# basic/sys/color_rgb.c:568-570 cites T. Helland's formula.
 license = "GPL-2.0-or-later WITH GCC-exception-2.0 AND MIT AND BSD-3-Clause AND CC-PDDC"
 # Not ported: upstream's apps and the options CMake leaves off by default (BACnet MS/TP,
 # BACnet/SC, Ethernet, ARCNET, UCI, intrinsic reporting), so the port headers rs485.h,
@@ -35,6 +53,11 @@ license = "GPL-2.0-or-later WITH GCC-exception-2.0 AND MIT AND BSD-3-Clause AND 
 # directories, which only those apps and options use, are left out of the package.
 include = [
   "license",
+  "NOTICE.Contiki",
+  "NOTICE.uIP",
+  "NOTICE.PCRE",
+  "NOTICE.CryptoSys",
+  "NOTICE.RFC4122",
   "patches",
   "src/bacport.h",
   "src/bacnet/abort.c",
