@@ -17,8 +17,13 @@ description = "Repack JPEG files without losing image data."
 repository = "https://github.com/google/brunsli"
 keywords = ["jpeg", "compression"]
 license = "MIT AND CC0-1.0"
-# MIT is LICENSE.  c/common/port.h and platform.h carry Evan Nemerson's
-# Hedley macros, which are CC0-1.0.
+# Upstream's selected sources cite the MIT terms in LICENSE:1-20.
+# The BSD notice at lines 24-46 matches the excluded contrib/ngx_brunsli/config.
+# Its scope for the selected files is unresolved. c/common/port.h and
+# platform.h credit Hedley and cite Evan Nemerson's permission. Hedley v15
+# declares CC0-1.0. The headers do not name the borrowed version.
+# c/common/constants.cc embeds a 1998 HP sRGB profile. Its rendering intent
+# differs from the file in Apache PDFBox 2.0.3. Terms for this variant are open.
 include = ["LICENSE", "c/common", "c/dec", "c/enc", "c/include", "patches"]
 
 [dependencies]
