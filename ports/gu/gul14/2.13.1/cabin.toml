@@ -3,6 +3,9 @@ url = "https://github.com/gul-cpp/gul14/archive/refs/tags/v2.13.1.tar.gz"
 checksum = "sha256:705c913fd2b14b711476f6cd2d7b12717e4bf59f05ea77e78f88529910e32a46"
 format = "tar.gz"
 strip-prefix = "gul14-2.13.1"
+# Include the attribution and CC BY-SA 3.0 link for the swap traits
+# from Stack Overflow answer 26852703 via Sy Brand's expected header.
+patches = ["patches/0001-include-attribution.patch"]
 # Upstream's Meson build generates src/version.cc from version.cc.in
 # (src/meson.build:83-88): the copy step fills the template with what Meson
 # writes from this archive, which has no git checkout:
@@ -23,7 +26,20 @@ keywords = ["utilities", "c++"]
 # hexdump.h:141 credits a Stack Overflow answer by epatel for the hexdump
 # layout; its copyright significance is uncertain.
 license = "LGPL-2.1-or-later AND BSL-1.0 AND MIT AND CC0-1.0 AND CC-BY-SA-3.0"
-include = ["license.txt", "data/doxygen.h", "include", "src"]
+# Keep debian/copyright.in for the per-header credits. Its LGPL summary
+# says version 2, but its label and the headers specify 2.1 or later.
+# The scope of share-alike for the traits remains unresolved.
+# include/gul14/catch.h takes the debugger check from Apple QA1361.
+# The terms for that example remain unresolved.
+include = [
+  "license.txt",
+  "NOTICE.StackOverflow",
+  "data/doxygen.h",
+  "debian/copyright.in",
+  "include",
+  "patches",
+  "src",
+]
 
 # Upstream's static library (src/meson.build:117-120, :131-134) from the nine
 # sources it lists (:3-13) plus the generated version.cc; consumers write
