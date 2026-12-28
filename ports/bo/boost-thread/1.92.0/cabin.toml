@@ -6,7 +6,12 @@ strip-prefix = "thread-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds libcxx/LICENSE.TXT from llvm/llvm-project at llvmorg-8.0.1
+# (sha256:c3b21ee90de785b9e45590253fd08fb22b269abccaadb175c4d96d7f420340cd).
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-libcxx-license.patch",
+]
 # include/boost/thread/detail/{invoke,invoker,make_tuple_indices}.hpp and 260
 # tests adapt libc++ code under its MIT and University of Illinois/NCSA dual
 # licence.
@@ -17,6 +22,8 @@ version = "1.92.0"
 description = "Coordinate multiple threads across operating systems."
 repository = "https://github.com/boostorg/thread"
 keywords = ["threads", "boost"]
+# The terms for the MFC adaptation in src/win32/tss_pe.cpp and the
+# Metrowerks project files test/Carbon.r and test/test.mcp remain unresolved.
 license = "BSL-1.0 AND (MIT OR NCSA)"
 # `include` leaves out doc/, which nothing here builds: doc/async_executors.qbk
 # and doc/parallel.qbk adapt the text of WG21 papers N3785 and N4088, whose
@@ -39,6 +46,7 @@ include = [
   "test",
   "tutorial",
   "LICENSE_1_0.txt",
+  "LICENSE.libcxx.txt",
   "patches",
 ]
 
