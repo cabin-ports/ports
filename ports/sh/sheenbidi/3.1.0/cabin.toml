@@ -3,6 +3,10 @@ url = "https://github.com/Tehreer/SheenBidi/archive/refs/tags/v3.1.0.tar.gz"
 checksum = "sha256:623545ee563622f60e87a8bdb9c4ae708d979416dcaad10d497ac06c5cd5dac1"
 format = "tar.gz"
 strip-prefix = "SheenBidi-3.1.0"
+# Patch 0001 adds the license for the Unicode 18.0.0 data.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-unicode-license.patch"]
 
 [package]
 name = "cabin-ports/sheenbidi"
@@ -10,8 +14,18 @@ version = "3.1.0"
 description = "Order mixed left-to-right and right-to-left text for display."
 repository = "https://github.com/Tehreer/SheenBidi"
 keywords = ["unicode", "bidi", "text", "rtl"]
-license = "Apache-2.0"
-include = ["Headers", "LICENSE", "NOTICE", "README.md", "Source"]
+# The four lookup tables included by Source/SheenBidi.c use Unicode
+# data from Tools/Unicode.
+license = "Apache-2.0 AND Unicode-3.0"
+include = [
+  "Headers",
+  "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "NOTICE",
+  "README.md",
+  "Source",
+  "patches",
+]
 
 # Upstream's default CMake build: one source file that includes the others.
 # Not ported: the experimental text API (SB_CONFIG_EXPERIMENTAL_TEXT_API),
