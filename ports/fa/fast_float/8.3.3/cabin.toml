@@ -10,6 +10,8 @@ version = "8.3.3"
 description = "Convert decimal strings to correctly rounded floating-point values in C++."
 repository = "https://github.com/fastfloat/fast_float"
 keywords = ["parsing", "floating-point"]
+# README.md:210-213 quotes text after citing Jonathan Wakely's interpretation
+# of the standard. The quotation's source edition and terms are unresolved.
 license = "Apache-2.0 OR MIT OR BSL-1.0"
 include = ["AUTHORS", "CONTRIBUTORS", "LICENSE-APACHE", "LICENSE-BOOST", "LICENSE-MIT", "README.md", "include"]
 
