@@ -42,9 +42,10 @@ version = "2.1.0"
 description = "Detect collisions between convex shapes."
 repository = "https://github.com/danfis/libccd"
 keywords = ["collision", "geometry"]
-# BSD-3-Clause, from upstream's BSD-LICENSE.  src/list.h:35-82, five list
-# macros and their comments, follow the Linux kernel's list.h (GPL-2.0-only)
-# uncredited, of uncertain copyright significance; no term is declared.
+# Upstream declares BSD-3-Clause. Five macro bodies in src/list.h:35-82
+# match Linux v2.6.35 list.h after normalizing names, type arguments,
+# parentheses and spacing. Nine parameter comments match verbatim.
+# The origin and terms of the shared material remain unresolved.
 license = "BSD-3-Clause"
 include = [
   "BSD-LICENSE",
