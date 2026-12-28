@@ -3,6 +3,12 @@ url = "https://github.com/nextsilicon/cpp-subprocess/archive/refs/tags/v2.1.tar.
 checksum = "sha256:5d006e36fb23f7549f878b993831e01525c255b9f0bcbb3d81ad4c007029ecd2"
 format = "tar.gz"
 strip-prefix = "cpp-subprocess-2.1"
+# Patch 0001 adds the module credit (Lib/subprocess.py:5-8), the PSF
+# agreement (LICENSE:63-109) and a summary of the changes. Both passages
+# are in python/cpython v2.7.11, current when the C++ comments appeared
+# in March 2016. SHA-256 of LICENSE in that release
+# 0a4f3b38055f50f047a42521568fa6ddb9a5976c2884f6ae138796d0f71150ca.
+patches = ["patches/0001-add-the-psf-notice.patch"]
 
 # The header under include/cpp-subprocess/, where upstream's install rule puts it
 # (CMakeLists.txt:16).
@@ -16,8 +22,18 @@ version = "2.1.0"
 description = "Launch and manage child processes in C++."
 repository = "https://github.com/nextsilicon/cpp-subprocess"
 keywords = ["processes", "c++"]
-license = "MIT"
-include = ["LICENSE.MIT", "README.md", "include"]
+# subprocess.hpp:1488 and :1899 credit subprocess.py. The
+# ECHILD and single-pipe comments adapt Python 2.7 wording (PSF-2.0).
+# The exact revision and the scope beyond those comments are unresolved.
+license = "MIT AND PSF-2.0"
+include = [
+  "LICENSE.MIT",
+  "LICENSE.python",
+  "NOTICE.python",
+  "README.md",
+  "include",
+  "patches",
+]
 
 # C++11 is upstream's floor (README.md:32, CMakeLists.txt:4).  Not ported:
 # the tests.
