@@ -3,6 +3,10 @@ url = "https://github.com/embotech/ecos/archive/refs/tags/v2.0.10.tar.gz"
 checksum = "sha256:1aa24b5782b84fa33df2987510fb8f60f5f999cc2d3a5c73cfc3eb5e5f3b46af"
 format = "tar.gz"
 strip-prefix = "ecos-2.0.10"
+# AMD and LDL refer to the LGPL. The patch supplies the GNU text
+# from COPYING.LIB in https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz
+# (SHA-256 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551).
+patches = ["patches/0001-supply-the-lgpl-text.patch"]
 
 [package]
 name = "cabin-ports/ecos"
@@ -11,9 +15,21 @@ description = "Solve convex second-order cone programs."
 repository = "https://github.com/embotech/ecos"
 keywords = ["optimization", "math"]
 # GPL-3.0-or-later: COPYING and the headers of src/, include/ and ecos_bb/.
-# LGPL-2.1-or-later: external/amd and external/ldl (their README.txt).
-license = "GPL-3.0-or-later AND LGPL-2.1-or-later"
-include = ["COPYING", "ecos_bb", "external", "include", "src"]
+# The README.txt files in external/amd and external/ldl state
+# LGPL-2.1-or-later and additional conditions for user documentation.
+# How to meet those conditions for this package remains open.
+# external/SuiteSparse_config/SuiteSparse_config.h:33-35 states that
+# no licensing restrictions apply to that file or its directory.
+license = "GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-SuiteSparse-config"
+include = [
+  "COPYING",
+  "COPYING.LGPL-2.1",
+  "ecos_bb",
+  "external",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream's CMake sets no C standard; C11 is the oldest Cabin lowers for MSVC.
 c-standard = "c11"
 
