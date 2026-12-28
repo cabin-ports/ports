@@ -3,6 +3,9 @@ url = "https://github.com/approvals/ApprovalTests.cpp/archive/refs/tags/v.10.14.
 format = "tar.gz"
 checksum = "sha256:a0dc6350b5b0e812878c0438c0d90fa603110653175253ebcca4b5df642bd399"
 strip-prefix = "ApprovalTests.cpp-v.10.14.0"
+# Patch 0001 credits the answer quoted in ClipboardReporter.cpp. The text
+# matches revision 7 at https://stackoverflow.com/posts/750466/revisions.
+patches = ["patches/0001-credit-the-clipboard-quotation.patch"]
 
 [package]
 name = "cabin-ports/approval-tests-cpp"
@@ -11,13 +14,14 @@ description = "Check C++ program output against approved results."
 repository = "https://github.com/approvals/ApprovalTests.cpp"
 documentation = "https://approvaltestscpp.readthedocs.io/en/latest/"
 keywords = ["testing", "c++"]
-# utilities/CartesianProduct.h:49 credits cppreference for apply(); its
-# copyright significance is uncertain.
-license = "Apache-2.0"
+# Stack Overflow lists CC-BY-SA-3.0 for the revision quoted in
+# ClipboardReporter.cpp:33-42. How share-alike applies to the rest of
+# the file remains unresolved.
+license = "Apache-2.0 AND CC-BY-SA-3.0"
 # The test-framework integrations are headers the consumer selects with a
 # macro (APPROVALS_CATCH2_V3, APPROVALS_GOOGLETEST, ...) and builds against
 # its own framework; third_party/ is left out.
-include = ["ApprovalTests", "LICENSE", "README.md"]
+include = ["ApprovalTests", "LICENSE", "NOTICE.ClipboardReporter", "README.md", "patches"]
 
 # The static library ApprovalTests/CMakeLists.txt builds from these 70
 # sources; its include paths are the package root and ApprovalTests/.

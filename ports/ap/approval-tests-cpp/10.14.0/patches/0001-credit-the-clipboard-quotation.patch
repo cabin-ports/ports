@@ -1,0 +1,21 @@
+--- /dev/null
++++ b/NOTICE.ClipboardReporter
+@@ -0,0 +1,18 @@
++ApprovalTests/reporters/ClipboardReporter.cpp, lines 33-42
++
++Excerpt from the answer to "Pipe to/from the clipboard in a Bash script"
++by lhunath (https://stackoverflow.com/users/58803).
++https://stackoverflow.com/a/750466
++
++The quotation matches revision 7 (January 30, 2017).
++https://stackoverflow.com/posts/750466/revisions
++Editors through that revision:
++  Daniel Darabos (https://stackoverflow.com/users/3318517)
++  James (https://stackoverflow.com/users/1062714)
++  Kenny Evitt (https://stackoverflow.com/users/173497)
++
++Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
++https://creativecommons.org/licenses/by-sa/3.0/
++
++Changes: excerpted the last five paragraphs, removed markup and
++rewrapped the text in a source comment.
