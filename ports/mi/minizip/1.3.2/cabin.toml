@@ -3,7 +3,13 @@ url = "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz
 checksum = "sha256:bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
 format = "tar.gz"
 strip-prefix = "zlib-1.3.2"
-patches = ["patches/0001-macos-stdio.patch"]
+# Patch 0002 supplies the license for the PCG32 code in skipset.h, from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-macos-stdio.patch",
+  "patches/0002-add-the-apache-license.patch",
+]
 
 # The headers upstream installs, under include/minizip as its autotools
 # build and vcpkg place them.  contrib/minizip itself is not exported: its
@@ -45,6 +51,7 @@ license = "Zlib AND Info-ZIP AND Apache-2.0"
 # and skipset.h's random-number generator is Apache-2.0 PCG32 code.
 include = [
   "LICENSE",
+  "LICENSE.Apache-2.0",
   "contrib/minizip/LICENSE.Info-Zip",
   "contrib/minizip/MiniZip64_info.txt",
   "contrib/minizip/crypt.h",
