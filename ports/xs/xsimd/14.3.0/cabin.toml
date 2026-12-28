@@ -3,6 +3,18 @@ url = "https://github.com/xtensor-stack/xsimd/archive/refs/tags/14.3.0.tar.gz"
 checksum = "sha256:b3d50e7a73fbf4642ceef30131c93414901d69eee41c2a5302db650b03e2c792"
 format = "tar.gz"
 strip-prefix = "xsimd-14.3.0"
+# Include the text for NumScale's Boost.SIMD notices, the grants for
+# the AVX-512 bitset and NEON movemasks, and the attributions for
+# the Stack Overflow adaptations and Wikipedia excerpts.
+# boostorg/boost boost-1.92.0 LICENSE_1_0.txt, SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+# serge-sans-paille/fast-bitset-from-bool-array LICENSE at
+# 0e5058b5b651b72f51cca2054a9681fe44c76883, SHA-256
+# 2c7117d083813b8a63ec0c7c7f4cd4461c4b65eaf970de894d7dab885ac36e54
+# DLTcollab/sse2neon LICENSE at
+# ade5552a32852422e4f34f0beaa51790ef9f4171, SHA-256
+# 0ef2c9e065290d905293756f9d6e4d8f6052f51024af4dfa42a92a118f6602dd
+patches = ["patches/0001-add-component-notices.patch"]
 
 [package]
 name = "cabin-ports/xsimd"
@@ -16,10 +28,12 @@ license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND MIT AN
 # NumScale's Boost.SIMD (BSL-1.0), Stack Overflow answers (CC-BY-SA-3.0 and
 # CC-BY-SA-4.0), sse2neon (MIT), fast-bitset-from-bool-array
 # (BSD-3-Clause) and Sun's fdlibm (SunPro, below).
-# Credited, with no license to ship: arch/xsimd_sse2.hpp:447-455 is
-# samyvilar/vect's _mm_srai_epi64 (vect_128.h:789-797 at d0cbf333), whose
-# repository has no license (its terms are unresolved, and none is declared
-# for it); the division at arch/xsimd_neon.hpp:1166 shares with Ne10's
+# The Wikipedia revisions and the scope of share-alike for the
+# excerpts and adaptations remain unresolved.
+# arch/xsimd_sse2.hpp:447-455 credits samyvilar/vect. Its repository
+# has no license at d0cbf333 (vect_128.h:789-797, _mm_srai_epi64).
+# The terms remain unresolved.
+# The division at arch/xsimd_neon.hpp:1166 shares with Ne10's
 # NE10_divc.neon.c only the reciprocal-refinement steps; the averages of
 # arch/xsimd_scalar.hpp:166-173 and
 # arch/common/xsimd_common_math.hpp:57-66 are Hacker's Delight's formula
@@ -36,7 +50,12 @@ license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND MIT AN
 # set" articles (CC BY-SA 4.0), each marked with its URL.
 include = [
   "LICENSE",
+  "LICENSE.Boost",
+  "LICENSE.fast-bitset",
+  "LICENSE.sse2neon",
+  "NOTICE.CC-BY-SA",
   "include",
+  "patches",
 ]
 
 # Upstream's header-only xsimd::xsimd target.  The instruction sets come
