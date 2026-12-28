@@ -3,6 +3,11 @@ url = "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
 checksum = "sha256:98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
 format = "tar.gz"
 strip-prefix = "brotli-1.2.1"
+# Patch 0001 includes the Snappy notice for the fragment search in
+# c/enc/compress_fragment.c and c/enc/compress_fragment_two_pass.c.
+# It quotes snappy.cc line 1 and COPYING lines 1-28 at google/snappy
+# efb39e81b8b66b757ec900db33657c47b4750740.
+patches = ["patches/0001-add-the-snappy-notice.patch"]
 
 [package]
 name = "cabin-ports/brotli"
@@ -10,8 +15,19 @@ version = "1.2.1"
 description = "Compress and decompress data without loss using Brotli."
 repository = "https://github.com/google/brotli"
 keywords = ["compression", "brotli"]
-license = "MIT"
-include = ["LICENSE", "c/common", "c/dec", "c/enc", "c/include"]
+# The fast fragment encoders adapt Snappy code under BSD-3-Clause.
+# Terms for the edited RFC 7932 text in c/dec/decode.c remain unresolved.
+# The cppreference excerpt in c/enc/static_init_lazy.cc has unresolved terms.
+license = "MIT AND BSD-3-Clause"
+include = [
+  "LICENSE",
+  "THIRD-PARTY-NOTICES.txt",
+  "c/common",
+  "c/dec",
+  "c/enc",
+  "c/include",
+  "patches",
+]
 
 # The three libraries upstream's CMake build produces, each from every
 # .c file of its directory, sharing c/include as their public include
