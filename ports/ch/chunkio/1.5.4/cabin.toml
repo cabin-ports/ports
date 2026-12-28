@@ -36,6 +36,9 @@ strip-prefix = "chunkio-1.5.4"
 patches = [
   "patches/0001-fill-in-the-configured-headers.patch",
   "patches/0002-spell-typeof-as-gnu-keyword.patch",
+  # Credit Stack Overflow answer 27808574, revision 1. ChunkIO's 2018
+  # import predates the edits under CC-BY-SA-4.0.
+  "patches/0003-credit-the-recursive-directory-code.patch",
 ]
 
 [[package.upstream.copy]]
@@ -53,9 +56,9 @@ version = "1.5.4"
 description = "Manage chunks of data on disk and load them into memory."
 repository = "https://github.com/fluent/chunkio"
 keywords = ["storage", "io"]
-# LICENSE and the file headers are Apache-2.0.  CC-BY-SA-3.0: the Stack
-# Overflow code in src/cio_utils.c's cio_utils_recursive_delete (:38-94),
-# which every build but MSVC's compiles.
+# src/cio_utils.c:38-97 adapts a CC-BY-SA-3.0 answer for the non-MSVC
+# implementation of cio_utils_recursive_delete. The scope of those terms
+# alongside the Apache-2.0 file header remains open.
 license = "Apache-2.0 AND CC-BY-SA-3.0"
 # Not ported: the cio tool (tools/), the tests, and CMake's shared-library
 # and CIO_BACKEND_FILESYSTEM=Off options.  src/cio_sha1.c and
@@ -64,6 +67,7 @@ license = "Apache-2.0 AND CC-BY-SA-3.0"
 include = [
   "AUTHORS.md",
   "LICENSE",
+  "NOTICE.StackOverflow",
   "deps/crc32/crc32.c",
   "deps/crc32/crc32.h",
   "deps/monkey/include/monkey/mk_core/mk_list.h",

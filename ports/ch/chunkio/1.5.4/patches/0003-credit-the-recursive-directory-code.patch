@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,11 @@
++src/cio_utils.c, cio_utils_recursive_delete (non-MSVC implementation)
++
++Adapted from Andrew Gunnerson's answer to "Removing a non empty directory
++programmatically in C or C++" on Stack Overflow, January 6, 2015.
++https://stackoverflow.com/a/27808574
++https://stackoverflow.com/revisions/27808574/1
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++ChunkIO renamed recursive_delete, omitted comments, reformatted the code
++and added a stat check before opening the file hierarchy.
