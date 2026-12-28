@@ -11,7 +11,7 @@ description = "Convert measurement units and parse their text representations at
 repository = "https://github.com/llnl/units"
 keywords = ["units", "conversion"]
 license = "BSD-3-Clause"
-include = ["LICENSE", "NOTICE", "units"]
+include = ["CONTRIBUTORS.md", "LICENSE", "NOTICE", "units"]
 
 # The static library upstream's CMake builds by default.  Not ported: the
 # header-only target, the Python bindings, the webserver and the units_convert
