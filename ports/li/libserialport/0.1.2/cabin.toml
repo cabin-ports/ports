@@ -3,6 +3,11 @@ url = "https://github.com/sigrokproject/libserialport/archive/refs/tags/libseria
 checksum = "sha256:cbb1192a09ff31d34e7efdb17a2f50d9d1974461c0b81c29bb449515d78d8950"
 format = "tar.gz"
 strip-prefix = "libserialport-libserialport-0.1.2"
+# The LGPLv3 text in COPYING incorporates GPLv3.
+# The patch adds the GPLv3 text from
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# (sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-add-the-gplv3-text.patch"]
 # linux.c, linux_termios.c and macosx.c include "config.h" (linux.c:21,
 # linux_termios.c:36, macosx.c:21), and so do the other sources through
 # libserialport_internal.h:39-42 under LIBSERIALPORT_ATBUILD, which
@@ -25,6 +30,7 @@ license = "LGPL-3.0-or-later"
 include = [
   "AUTHORS",
   "COPYING",
+  "COPYING.GPL-3.0",
   "cabin/config.h",
   "NEWS",
   "README",
@@ -34,6 +40,7 @@ include = [
   "linux_termios.c",
   "linux_termios.h",
   "macosx.c",
+  "patches",
   "serialport.c",
   "timing.c",
   "windows.c",
