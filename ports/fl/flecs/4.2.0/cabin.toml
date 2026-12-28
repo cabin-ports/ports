@@ -3,6 +3,9 @@ url = "https://github.com/SanderMertens/flecs/archive/refs/tags/v4.2.0.tar.gz"
 checksum = "sha256:4107b0a36aa25f80ddcd6f939451ccfe1bacafcccdd2695840a4a8c413d05b40"
 format = "tar.gz"
 strip-prefix = "flecs-4.2.0"
+# Give the author, source and CC BY-SA 3.0 link for the adaptation of
+# Stack Overflow answer 27024665 in function_traits.hpp.
+patches = ["patches/0001-include-attribution.patch"]
 
 [package]
 name = "cabin-ports/flecs"
@@ -14,7 +17,17 @@ keywords = ["games", "ecs"]
 # include/flecs/addons/cpp/utils/utils.hpp:28 credits foonathan.net for FLECS_MOV and FLECS_FWD; its copyright significance is uncertain.
 # src/addons/http/http.c:248 credits Stack Overflow q/10156409 for http_hex_2_int; its copyright significance is uncertain.
 license = "MIT AND BSD-2-Clause AND Unlicense AND CC-BY-SA-3.0"
-include = ["LICENSE", "include", "src"]
+# The header cites the question. The extent of the adaptation from
+# the credited answer and the scope of share-alike remain unresolved.
+# src/datastructures/strbuf.c carries an STM32tpl credit before the
+# conversion helpers. Its scope and terms remain unresolved.
+include = [
+  "LICENSE",
+  "NOTICE.StackOverflow",
+  "include",
+  "patches",
+  "src",
+]
 
 # Upstream builds C99 (cmake/target_default_compile_options.cmake:13); C11 is
 # the oldest standard Cabin can request from MSVC.  README.md:11-12 states the
