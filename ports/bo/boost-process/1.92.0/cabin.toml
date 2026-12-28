@@ -6,7 +6,13 @@ strip-prefix = "process-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 supplies the CC BY 4.0 attribution for the layouts adapted
+# in v2/ext/detail/proc_info.hpp from winsiderss/phnt, ntrtl.h at
+# 7c1adb8a7391939dfd684f27a37e31f18d303944.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-attribute-the-phnt-layouts.patch",
+]
 
 [package]
 name = "cabin-ports/boost-process"
@@ -15,6 +21,8 @@ description = "Start and manage child processes across platforms."
 repository = "https://github.com/boostorg/process"
 keywords = ["process", "boost"]
 # CC-BY-4.0: phnt's NT structure layouts in proc_info.hpp.
+# v1/detail/config.hpp credits a Linux specification. The source and
+# terms of the VFORK and SIGTIMEDWAIT tests remain unresolved.
 license = "BSL-1.0 AND CC-BY-4.0"
 
 [dependencies]

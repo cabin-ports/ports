@@ -1,0 +1,18 @@
+--- /dev/null
++++ b/NOTICE.boost-process.txt
+@@ -0,0 +1,15 @@
++Boost.Process 1.92.0
++include/boost/process/v2/ext/detail/proc_info.hpp, lines 39 through 101
++
++The Process Hacker project
++https://processhacker.sourceforge.io/
++phnt, ntrtl.h
++https://github.com/winsiderss/phnt/blob/7c1adb8a7391939dfd684f27a37e31f18d303944/ntrtl.h
++Creative Commons Attribution 4.0 International
++https://creativecommons.org/licenses/by/4.0/
++
++Boost.Process adapts the CURDIR, RTL_DRIVE_LETTER_CURDIR and
++RTL_USER_PROCESS_PARAMETERS definitions. The adapted definitions are
++anonymous typedefs without pointer typedefs. The last type is renamed
++RTL_USER_PROCESS_PARAMETERS_EXTENDED. The array bound is written as 32.
++Formatting and comments also differ.
