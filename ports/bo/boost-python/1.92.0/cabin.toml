@@ -3,6 +3,12 @@ url = "https://github.com/boostorg/python/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:5683ddec117d9b70b956ff02e4e4d7361b5baecf5c7f4d5bf7bb1f3f39ee3b75"
 format = "tar.gz"
 strip-prefix = "python-boost-1.92.0"
+# Include LICENSE from each release named in python22_fixed.h.
+# https://www.python.org/ftp/python/2.2/Python-2.2.tgz
+# LICENSE SHA-256 636c31aaf8c7e98df69560b35f70aca36312576c1fb2e52e6189e9dc8985e529
+# https://www.python.org/ftp/python/2.2.1/Python-2.2.1.tgz
+# LICENSE SHA-256 cf86c1152697c1aef3d46a69eb7d4de4a60026c563c16a23a9c75fe5c4fd6385
+patches = ["patches/0001-include-python-licenses.patch"]
 # build.c is the package's build script.  It supplies the target
 # `python`, the system's Python 3.8 or newer: the installation
 # CABIN_SDK_PYTHON_DIR names, or else pkg-config's python3-embed, which
@@ -14,8 +20,10 @@ version = "1.92.0"
 description = "Connect C++ libraries with Python code."
 repository = "https://github.com/boostorg/python"
 keywords = ["python", "bindings", "boost"]
-# include/boost/python/detail/python22_fixed.h is Python 2.2's Python.h,
-# modified, under Python 2.2's terms.
+# include/boost/python/detail/python22_fixed.h identifies both Python
+# 2.2 and 2.2.1 and lists the changes to Python.h. The Python excerpts
+# in src/object/class.cpp, src/object/function.cpp and src/object_protocol.cpp
+# name no release. The terms for those excerpts remain unresolved.
 license = "BSL-1.0 AND Python-2.0.1"
 # `include` lists the tree without doc/, whose files carry terms of their
 # own or none: doc/article.rst reserves all rights.  It leaves out build/,
@@ -27,6 +35,8 @@ include = [
   ".gitignore",
   "CMakeLists.txt",
   "LICENSE_1_0.txt",
+  "LICENSE.Python-2.2",
+  "LICENSE.Python-2.2.1",
   "README.md",
   "build.jam",
   "example",
@@ -34,6 +44,7 @@ include = [
   "include",
   "index.html",
   "meta",
+  "patches",
   "src",
   "test",
   "todo.txt",
