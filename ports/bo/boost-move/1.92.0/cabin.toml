@@ -10,10 +10,13 @@ version = "1.92.0"
 description = "Use move semantics across C++03 and C++11 compilers."
 repository = "https://github.com/boostorg/move"
 keywords = ["portability", "boost"]
+# meta_utils.hpp:476-562 credits Jeffrey Lee Hellrung for code and review
+# ideas. Terms for the code and quoted review text remain unresolved.
 license = "BSL-1.0"
-# `include` leaves out doc/, which nothing here builds: doc/move.qbk adapts
-# several pages of Hinnant, Stroustrup and Kozicki's article "A Brief
-# Introduction to Rvalue References", which has no stated terms.
+# The manual adapts Hinnant, Stroustrup and Kozicki's "A Brief Introduction
+# to Rvalue References", which has no stated terms. The clone_ptr example
+# overlaps the article, so omit doc/ and example/doc_clone_ptr.cpp. The
+# example Jamfile discovers the remaining programs with a glob.
 include = [
   ".drone",
   ".drone.star",
@@ -24,7 +27,17 @@ include = [
   "LICENSE",
   "README.md",
   "build.jam",
-  "example",
+  "example/Jamfile.v2",
+  "example/copymovable.hpp",
+  "example/doc_construct_forward.cpp",
+  "example/doc_file_descriptor.cpp",
+  "example/doc_how_works.cpp",
+  "example/doc_move_algorithms.cpp",
+  "example/doc_move_inserter.cpp",
+  "example/doc_move_iterator.cpp",
+  "example/doc_move_return.cpp",
+  "example/doc_template_assign.cpp",
+  "example/movable.hpp",
   "include",
   "index.html",
   "meta",
