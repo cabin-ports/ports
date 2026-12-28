@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,11 @@
++Function traits in include/flecs/addons/cpp/utils/function_traits.hpp
++
++Flecs adapts Piotr Skotnicki's Stack Overflow answer to
++“C++ template mechanism to get the number of function arguments, which
++would work for lambdas and normal functions”
++https://stackoverflow.com/a/27024665
++
++The Flecs version uses function_traits_impl and function_traits_defs
++in the flecs::_ namespace to expose argument and return types.
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
