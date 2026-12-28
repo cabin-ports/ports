@@ -6,7 +6,13 @@ strip-prefix = "random-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice for the Joe and Kuo direction numbers from
+# https://web.maths.unsw.edu.au/~fkuo/sobol/licence
+# (sha256:9d10226b50eeb34be0ab06bfa3392c7bd1f04bf602f9af4343295d1fd003d0e3).
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-sobol-data-license.patch",
+]
 
 [package]
 name = "cabin-ports/boost-random"
@@ -14,7 +20,10 @@ version = "1.92.0"
 description = "Generate random numbers with Boost.Random."
 repository = "https://github.com/boostorg/random"
 keywords = ["random", "boost"]
-license = "BSL-1.0 AND 0BSD"
+# LicenseRef-Joe-Kuo-Sobol covers the direction numbers from new-joe-kuo-6.21201
+# in detail/sobol_table.hpp. Its non-endorsement clause names the copyright
+# holders and both universities. See LICENSE.Joe-Kuo-Sobol.
+license = "BSL-1.0 AND 0BSD AND LicenseRef-Joe-Kuo-Sobol"
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
