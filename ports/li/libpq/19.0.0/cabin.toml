@@ -3,6 +3,18 @@ url = "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz"
 checksum = "sha256:763a0da85d78278db309b7fdc63dc7f980b256507a97384f074a6c78dd6d926a"
 format = "tar.gz"
 strip-prefix = "postgresql-19.0"
+# Patch 0001 supplies the license for the five Unicode tables in
+# src/include/common, generated from UCD 17.0.0 (src/Makefile.global.in).
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (SHA-256 e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# Patch 0002 carries the license for the utf_utils table reproduced in
+# src/common/wchar.c:1548-1566, from the revision that file cites.
+# https://github.com/BobSteagall/utf_utils/blob/6b7a465265de2f5fa6133d653df0c9bdd73bbcf8/LICENSE.txt
+# (SHA-256 999c8457c99be1a1c7e9d67d06b2fd17efe8dc78b8ae2c55f914be22cb6f2b17).
+patches = [
+  "patches/0001-add-unicode-license.patch",
+  "patches/0002-include-utf-utils-license.patch",
+]
 # Upstream's build generates them; the defines below hold their settings.
 empty-files = ["src/include/pg_config.h", "src/port/pg_config_paths.h"]
 
@@ -50,11 +62,19 @@ keywords = ["postgresql", "database", "sql", "client"]
 # COPYRIGHT, and the terms at the top of files in src/port: the ISC license of
 # inet_net_ntop.c, strlcat.c, strlcpy.c, and timingsafe_bcmp.c, and the
 # BSD license of inet_aton.c and snprintf.c.
-license = "PostgreSQL AND ISC AND BSD-3-Clause"
+# src/common/wchar.c:584 marks Markus Kuhn's original wcwidth code as
+# public domain. The utf_utils table below it has its own three conditions.
+license = "PostgreSQL AND ISC AND BSD-3-Clause AND Unicode-3.0 AND LicenseRef-PublicDomain AND LicenseRef-utf-utils"
 include = [
-  "config",
+  # Select the copied OS headers without pulling in the upstream build tools.
+  "config/darwin/pg_config_os.h",
+  "config/linux/pg_config_os.h",
+  "config/win32/pg_config_os.h",
   "COPYRIGHT",
   "include",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.utf_utils",
+  "patches",
   "README.md",
   "src/common/base64.c",
   "src/common/cryptohash_openssl.c",
