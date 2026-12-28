@@ -6,7 +6,14 @@ strip-prefix = "tti-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# doc/tti_acknowledgements.qbk credits Concept Traits' type_traits_ext
+# implementation. Patch 0002 adds the copyright line shared by its seven
+# headers dated 2004-10-08 (Latin-1 to UTF-8). The BSL text is in 0001.
+# https://web.archive.org/web/20150907204505/http://home.broadpark.no/~terjesl/files/concept_traits.zip
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-retain-the-concept-traits-credit.patch",
+]
 
 [package]
 name = "cabin-ports/boost-tti"
