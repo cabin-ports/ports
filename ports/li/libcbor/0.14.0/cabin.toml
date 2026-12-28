@@ -3,6 +3,10 @@ url = "https://github.com/PJK/libcbor/archive/refs/tags/v0.14.0.tar.gz"
 checksum = "sha256:a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae"
 format = "tar.gz"
 strip-prefix = "libcbor-0.14.0"
+# LICENSE.utf8-dfa supplies the original 2008-2009 notice from
+# https://bjoern.hoehrmann.de/utf-8/decoder/dfa/ for unicode.c
+# (SHA-256 1da87af8d463ae6d68c65aab46c7574e338fec745b98ab0cc80c7480c062a7cb).
+patches = ["patches/0001-add-the-utf8-decoder-notice.patch"]
 
 # The two headers CMake generates, from the copies upstream keeps under
 # examples/bazel: the default static library's values.  They keep restrict
@@ -26,13 +30,15 @@ license = "MIT AND BSD-3-Clause"
 # - src/cbor/internal/unicode.c:11-95: Bjoern Hoehrmann's UTF-8 decoder, its
 #   table, and a code point count after his example, Copyright (c) 2008-2009
 #   Bjoern Hoehrmann, MIT.
-# - src/cbor/internal/loaders.c:52-78: adapted from the half-precision
-#   decoder of RFC 7049 Appendix D, Copyright (c) 2013 IETF Trust and the
-#   persons identified as authors of the code, Simplified BSD License.
-# - src/cbor/common.h:51-60 and :71-73: debug-print macros after Jonathan
-#   Leffler's Stack Overflow answer 1644898, CC BY-SA; no term is declared
-#   for a few lines of a standard do-while idiom.
-include = ["LICENSE.md", "src"]
+# - BSD-3-Clause is provisional. The earlier attribution of the half-precision
+#   decoder in src/cbor/internal/loaders.c names RFC 7049, Appendix D
+#   (Copyright (c) 2013 IETF Trust and the persons identified as authors
+#   of the code). The file cites RFC 8949. The source, applicable terms
+#   and placement of the IETF notice remain unresolved.
+# - src/cbor/common.h links the debug macros to Stack Overflow question
+#   1644868. The extent of reuse of Jonathan Leffler's answer 1644898
+#   and the applicable CC BY-SA version and attribution remain unresolved.
+include = ["LICENSE.md", "LICENSE.utf8-dfa", "patches", "src"]
 # Upstream builds as C23 where the compiler accepts C's [[nodiscard]], else
 # as C99, or MSVC's default; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
