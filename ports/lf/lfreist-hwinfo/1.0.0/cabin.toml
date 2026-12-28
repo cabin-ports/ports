@@ -10,6 +10,9 @@ strip-prefix = "hwinfo-c-17"
 # defines the same function, which upstream links into another shared library,
 # and a static link of both fails (measured on macOS: "duplicate symbol
 # 'hwinfo::getVendor()'").
+# Patch 0003 supplies the GPL text for the option in data/pci.ids
+# from https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt, SHA-256
+# edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6.
 # MIT License notice of src/apple/battery.cpp, whose lines 0002 carries (the
 # License's condition that copies include it):
 # Copyright (c) 2022 Leon Freist
@@ -31,7 +34,10 @@ strip-prefix = "hwinfo-c-17"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0002-give-battery-getvendor-internal-linkage.patch"]
+patches = [
+  "patches/0002-give-battery-getvendor-internal-linkage.patch",
+  "patches/0003-include-the-gpl-for-pci-ids.patch",
+]
 
 [package]
 name = "cabin-ports/lfreist-hwinfo"
@@ -43,7 +49,17 @@ repository = "https://github.com/lfreist/hwinfo"
 keywords = ["hardware", "system"]
 # data/pci.ids is under the GPL, version 2 or later, or the 3-clause BSD License.
 license = "MIT AND (BSD-3-Clause OR GPL-2.0-or-later)"
-include = ["LICENSE", "README.md", "data/pci.ids", "include", "patches", "src"]
+# The database retains its own credits. The accompanying notice
+# for the BSD alternative remains unresolved.
+include = [
+  "COPYING.GPL-2.0",
+  "LICENSE",
+  "README.md",
+  "data/pci.ids",
+  "include",
+  "patches",
+  "src",
+]
 
 # Upstream's component libraries (src/CMakeLists.txt) as one library; each
 # platform's sources guard themselves.  Not ported: the OpenCL GPU details
