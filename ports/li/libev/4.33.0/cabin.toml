@@ -5,8 +5,15 @@ format = "tar.gz"
 strip-prefix = "libev-4.33"
 # Patch 0002 adds cabin/event.c, which compiles event.c, first declaring
 # struct timeval for it on MSVC (target below).
+#
+# Patch 0003 fills in the MIT text in Linux LICENSES/preferred/MIT
+# with the two credits from include/uapi/linux/io_uring.h:5-6 at
+# bbbdeb4720a0. For the GPL option in LICENSE it includes the FSF
+# text at https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt,
+# SHA-256 edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6.
 patches = [
   "patches/0002-compile-event-c-with-winsock-on-msvc.patch",
+  "patches/0003-add-the-io-uring-notice-and-gplv2.patch",
 ]
 # ev.c includes "config.h" (:41-46), which configure generates from the
 # libev.m4 checks.  The empty config.h under cabin/, outside the public
@@ -33,6 +40,8 @@ keywords = ["events", "event-loop"]
 license = "(BSD-2-Clause OR GPL-2.0-or-later) AND MIT"
 include = [
   "LICENSE",
+  "COPYING.GPL-2.0",
+  "LICENSE.io_uring",
   "cabin/config.h",
   "cabin/event.c",
   "ev++.h",
