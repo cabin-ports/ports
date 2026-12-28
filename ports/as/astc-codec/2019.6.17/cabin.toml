@@ -12,6 +12,8 @@ version = "2019.6.17"
 description = "Decode low dynamic range ASTC textures in software."
 repository = "https://github.com/google/astc-codec"
 keywords = ["astc", "textures"]
+# src/base/utils.h:35-50 adapts ABSL_ASSERT. Whether the package also
+# needs Abseil's 2017 copyright notice remains unresolved.
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 
