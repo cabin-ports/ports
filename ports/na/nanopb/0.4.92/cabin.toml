@@ -20,6 +20,7 @@ keywords = ["protobuf", "embedded"]
 # short code licence offers CC0 among its choices.
 license = "Zlib AND CC0-1.0"
 include = [
+    "AUTHORS.txt",
     "LICENSE.txt",
     "pb.h",
     "pb_common.c",
