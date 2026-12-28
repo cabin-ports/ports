@@ -23,7 +23,16 @@ strip-prefix = "abseil-cpp-20260817.0"
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-patches = ["patches/0001-use-abseil-source-location-and-ordering-types.patch"]
+#
+# Patch 0002 quotes the opening notice of linux_syscall_support.h at
+# chromium.googlesource.com/linux-syscall-support commit
+# 29f7c7e018f4ce706a709f0b0afbf8bacf869480 and the MIT notice in
+# randutils.hpp at https://gist.github.com/imneme/540829265469e673d045
+# revision 8486a610a954a8248c12485fb4cfc390a5f5f854.
+patches = [
+  "patches/0001-use-abseil-source-location-and-ordering-types.patch",
+  "patches/0002-add-randutils-and-syscall-notices.patch",
+]
 
 # Upstream's version is two-part (20260817.0); Cabin versions are SemVer.
 [package]
@@ -32,24 +41,28 @@ version = "20260817.0.0"
 description = "Use common C++ utilities from the Abseil libraries."
 repository = "https://github.com/abseil/abseil-cpp"
 keywords = ["c++", "utilities"]
-license = "Apache-2.0 AND MIT"
-# LICENSE is Apache-2.0.  MIT: absl/random/internal/seed_material.cc:197-227
-# follows Melissa O'Neill's randutils.hpp.  In the public domain: Murmur3's
-# constants and mixing in absl/hash/internal/city.cc:57-69 and :78-86; the AES
-# tables and round in absl/random/internal/randen_slow.cc:49-231 and :251-300,
-# from rijndael-alg-fst.c; and the tz code and data in
-# absl/time/internal/cctz/src/tzfile.h and cctz/testdata/zoneinfo.  No terms
-# ship for absl/numeric/int128.cc:50-89, adapted from Jerry Coffin's answer to
-# Stack Overflow question 5386377 (CC BY-SA), or for the PowerPC time-base read
-# in absl/base/internal/unscaledcycleclock.cc:61-81, which cycleclock.cc:17-21
-# credits to a blog post and FFTW's cycle.h: each shares only a standard idiom.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND LicenseRef-PublicDomain"
+# absl/random/internal/seed_material.cc follows Melissa O'Neill's randutils.hpp
+# (MIT). absl/base/internal/direct_mmap.h extracts code from Linux Syscall
+# Support (BSD-3-Clause). The import revision is unspecified.
+# absl/time/internal/cctz/src/tzfile.h and the zoneinfo tables in testdata/
+# carry public domain statements. The package also includes Murmur3 mixing
+# in absl/hash/internal/city.cc and the rijndael-alg-fst.c tables and round
+# in absl/random/internal/randen_slow.cc.
+# absl/numeric/int128.cc:50-89 credits an adaptation (Stack Overflow 5386377).
+# The CC BY-SA terms for Jerry Coffin's answer remain unresolved here.
+# absl/base/internal/cycleclock.cc credits a blog and cites FFTW for the
+# PowerPC time-base read in unscaledcycleclock.cc.
 # `include` lists absl/ entry by entry to leave out
 # absl/random/internal/distribution_test_util.cc, a test-only helper nothing
 # here builds: it translates the Applied Statistics algorithms AS63 and
 # AS109, whose Royal Statistical Society terms allow distribution only free of
 # charge.  Its header, which only declares the functions, stays.
 include = [
+  "AUTHORS",
   "LICENSE",
+  "LICENSE.lss",
+  "LICENSE.randutils",
   "absl/BUILD.bazel",
   "absl/CMakeLists.txt",
   "absl/abseil.podspec.gen.py",
