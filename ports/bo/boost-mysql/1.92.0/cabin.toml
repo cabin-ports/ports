@@ -3,6 +3,13 @@ url = "https://github.com/boostorg/mysql/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:ea58389ec77ae13de88bfe5abc99df8e89f51589b84b1dbfaff6b079215175b0"
 format = "tar.gz"
 strip-prefix = "mysql-boost-1.92.0"
+# Use fmtlib/fmt 10.2.1 for the February and June 2024 fmt credits.
+# Keep LICENSE (SHA-256
+# 07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8)
+# and the PSF agreement at doc/python-license.txt:99-145 (SHA-256
+# 3f8b368fdcd138f7daafa62cf764eb560612f9df49444dcfd1cd383302e63b6e).
+# NOTICE.python summarizes the changes to the grammar.
+patches = ["patches/0001-add-the-fmt-and-psf-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-mysql"
@@ -10,7 +17,54 @@ version = "1.92.0"
 description = "Connect to MySQL using a client built on Boost.Asio."
 repository = "https://github.com/boostorg/mysql"
 keywords = ["mysql", "database", "boost"]
-license = "BSL-1.0"
+# format_sql.ipp credits fmt for the argument index (MIT WITH fmt-exception)
+# and the adapted grammar. Five rules match fmt's Format String Syntax,
+# which fmt's README places under the PSF license. The exact donor revision
+# and scope of that license for the adapted comment remain unresolved.
+# Keep the error and collation generators and available inputs for provenance.
+# Terms for data from MySQL and MariaDB remain open.
+license = "BSL-1.0 AND MIT WITH fmt-exception AND PSF-2.0"
+# file_headers.py reads .codecov.yml and .drone.star unconditionally.
+# Leave out the CI runners, the install test copied in part from Boost.CI
+# and the external seed corpus and its preparation scripts.
+# The benchmark notebook refers to an omitted CI runner.
+include = [
+  ".clang-format",
+  ".clangd",
+  ".codecov.yml",
+  ".drone.star",
+  ".gitignore",
+  "CMakeLists.txt",
+  "LICENSE.fmt",
+  "LICENSE.python",
+  "LICENSE_1_0.txt",
+  "NOTICE.python",
+  "README.md",
+  "bench",
+  "build.jam",
+  "cmake",
+  "doc",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "patches",
+  "test/CMakeLists.txt",
+  "test/Jamfile",
+  "test/cmake_b2_separate_compilation_test",
+  "test/cmake_b2_test",
+  "test/common",
+  "test/fuzzing",
+  "test/integration",
+  "test/thread_safety",
+  "test/unit",
+  "tools/error_codes.csv",
+  "tools/scripts/check_links.py",
+  "tools/scripts/collations.py",
+  "tools/scripts/examples_qbk.py",
+  "tools/scripts/file_headers.py",
+  "tools/scripts/server_errors.py",
+]
 
 [dependencies]
 "cabin-ports/boost-asio" = "=1.92.0"
