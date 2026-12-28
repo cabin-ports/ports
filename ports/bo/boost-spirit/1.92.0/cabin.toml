@@ -6,7 +6,13 @@ strip-prefix = "spirit-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice for the Unicode data from
+# https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-unicode-license.patch",
+]
 
 [package]
 name = "cabin-ports/boost-spirit"
@@ -14,7 +20,12 @@ version = "1.92.0"
 description = "Express parsers as grammars directly in C++."
 repository = "https://github.com/boostorg/spirit"
 keywords = ["parsing", "boost"]
-license = "BSL-1.0"
+# The four character tables under char_encoding/unicode were reproduced
+# with workbench/unicode/create_tables.cpp and Unicode 15.0.0 data.
+# Terms remain unresolved for the flex.skl 2.91 code in the word count
+# example, the SGI Guide example in classic/doc/functional.html and the
+# John Hughes and Doug Gregor quotations in the Phoenix preface and wrap-up.
+license = "BSL-1.0 AND Unicode-3.0"
 # `include` leaves out doc/, which nothing here builds:
 # doc/refcard/spirit-reference.tex reuses Stephen Gildea's multicolumn macros
 # from the GNU Emacs reference card, whose terms do not ship, and a doc/x3
@@ -40,6 +51,7 @@ include = [
   "test",
   "workbench",
   "LICENSE_1_0.txt",
+  "LICENSE.Unicode-3.0",
   "patches",
 ]
 
