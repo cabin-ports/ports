@@ -9,7 +9,14 @@ strip-prefix = "cmark-gfm-0.29.0.gfm.14"
 # CMARK_GFM_EXPORT, the only macro the sources use, empty.  Not reproduced:
 # CMARK_GFM_NO_EXPORT, CMARK_GFM_DEPRECATED, CMARK_GFM_DEPRECATED_EXPORT and
 # CMARK_GFM_DEPRECATED_NO_EXPORT.
-patches = ["patches/0001-add-the-export-header.patch"]
+# Patch 0002 supplies the 2016 Unicode notice for CaseFolding.txt,
+# identical to icu4c/source/data/unidata/CaseFolding.txt in unicode-org/icu
+# at 409ddcd4596f13863e7c9ec20f48f2fc0021fffc. The notice quotes
+# icu4c/LICENSE, lines 1-33.
+patches = [
+  "patches/0001-add-the-export-header.patch",
+  "patches/0002-add-unicode-notice.patch",
+]
 
 # Upstream installs cmark-gfm.h, cmark-gfm-extension_api.h, cmark-gfm_export.h,
 # cmark-gfm_version.h and cmark-gfm-core-extensions.h flat into include/
@@ -56,8 +63,20 @@ keywords = ["markdown", "gfm", "c"]
 # terms of use.
 # src/config.h.in:34-35 credits Valentin Milea's Stack Overflow answer for the
 # snprintf fallback for MSVC before 2015; its copyright significance is uncertain.
-license = "BSD-2-Clause AND MIT AND Unicode-DFS-2016"
-include = ["COPYING", "data/CaseFolding.txt", "extensions", "include", "patches", "src"]
+# extensions/table.c quotes the GitHub Flavored Markdown spec 0.29
+# (CC-BY-SA-4.0, https://github.github.com/gfm/). The scope of the
+# attribution in COPYING for this excerpt remains unresolved.
+# The terms for the HTML entity data in src/entities.inc remain unresolved.
+license = "BSD-2-Clause AND MIT AND Unicode-DFS-2016 AND CC-BY-SA-4.0"
+include = [
+  "COPYING",
+  "LICENSE.Unicode-DFS-2016",
+  "data/CaseFolding.txt",
+  "extensions",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream compiles C99 (src/CMakeLists.txt:209, extensions/CMakeLists.txt:109);
 # C11 is the oldest standard Cabin can lower for MSVC.
 c-standard = "c11"
