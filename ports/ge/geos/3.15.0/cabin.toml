@@ -18,8 +18,23 @@ strip-prefix = "geos-3.15.0"
 # the terms of the GNU Lesser General Public Licence as published
 # by the Free Software Foundation.
 # See the COPYING file for more information.
-patches = ["patches/0001-add-the-generated-c-api-header.patch"]
+# 0002 supplies notices for include/geos/vend/json.hpp. json.MIT is
+# https://github.com/nlohmann/json/blob/v3.11.3/LICENSE.MIT (SHA-256
+# 86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14).
+# The license file ends its copyright range in 2022, the header in 2023.
+# Helper credits come from absl/utility/utility.h at
+# https://github.com/abseil/abseil-cpp/tree/10cb35e459f5ecca5b2ff107635da0bfa41011b4
+# and include/range/v3/{range_fwd.hpp,utility/static_const.hpp} at
+# https://github.com/ericniebler/range-v3/tree/0.3.0.
+# The notice for both RFC 7049 decoders uses the year of the RFC and
+# section 4.c of https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
+patches = [
+  "patches/0001-add-the-generated-c-api-header.patch",
+  "patches/0002-add-the-bundled-json-notices.patch",
+]
 
+# Whether the generated version.h needs a separate dated change notice
+# under COPYING section 2(b) remains unresolved.
 [[package.upstream.copy]]
 from = "include/geos/version.h.in"
 to = "include/geos/version.h"
@@ -35,7 +50,7 @@ version = "3.15.0"
 description = "Perform operations on two-dimensional vector geometries in C++."
 repository = "https://github.com/libgeos/geos"
 keywords = ["geometry", "gis"]
-license = "LGPL-2.1-only AND (Apache-2.0 OR BSL-1.0) AND MIT AND Apache-2.0"
+license = "LGPL-2.1-only AND Apache-2.0 AND MIT AND CC0-1.0 AND BSL-1.0 AND LicenseRef-IETF-TLP-4.0-Code AND LicenseRef-PublicDomain"
 # LGPL-2.1 (COPYING); distributing a binary that links geos statically
 # carries the obligations of LGPL-2.1 section 6.  Code from elsewhere:
 # - src/deps/ryu: Ulf Adams's Ryu, Apache-2.0 or BSL-1.0, both texts beside it.
@@ -43,7 +58,13 @@ license = "LGPL-2.1-only AND (Apache-2.0 OR BSL-1.0) AND MIT AND Apache-2.0"
 #   which covers its Hoehrmann and Loitsch parts
 #   too; :3100-3201 are The Abseil Authors', Apache-2.0 (its text is
 #   src/deps/ryu/LICENSE-Apache2), and :330-2363 are Evan Nemerson's
-#   Hedley, CC0-1.0, which needs no notice.
+#   Hedley (v15, CC0-1.0, with an MIT header here). The priority_tag
+#   and static_const helpers come from range-v3 (BSL-1.0). Both RFC 7049
+#   decoders use Appendix D, Figure 3 (IETF Trust Legal Provisions 4.0,
+#   section 4).
+#   Notice placement and the terms of the edited RFC prose, excerpts at
+#   :17252-17255 and :17807-17814 and reuse of Stack Overflow answer
+#   1001328 at :9196-9201 remain unresolved.
 # - src/shape/fractal/HilbertCode.cpp:53-193: rawrunprotected's
 #   hilbert_curves, public domain.
 # - src/operation/valid/MakeValid.cpp and
@@ -52,9 +73,19 @@ license = "LGPL-2.1-only AND (Apache-2.0 OR BSL-1.0) AND MIT AND Apache-2.0"
 #   each); src/algorithm/RobustDeterminant.cpp: Olivier Devillers's code,
 #   allowed under the LGPL by its author (:17-28).
 # - src/util/string.cpp:21-30: endsWith after Stack Overflow answer 874160 by
-#   kdt, CC BY-SA 3.0; no term is declared for a length check and one
-#   compare call.
-include = ["COPYING", "capi", "include", "patches", "src"]
+#   kdt, CC BY-SA 3.0. The link identifies the technique. Whether the
+#   implementation uses code from that answer remains unclear.
+include = [
+  "AUTHORS",
+  "COPYING",
+  "LICENSES/IETF-TLP-4.0-Code.txt",
+  "LICENSES/json-helpers.txt",
+  "LICENSES/json.MIT",
+  "capi",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream builds Ryu as C99; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
 cxx-standard = "c++17"
