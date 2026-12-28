@@ -1,0 +1,29 @@
+--- /dev/null
++++ b/NOTICE.Unordered
+@@ -0,0 +1,26 @@
++The comments and static member definitions in include/boost/hash2/
++(blake2.hpp, sha2.hpp and xxh3.hpp) credit Boost.Unordered's
++include/boost/unordered/detail/prime_fmod.hpp.
++
++Copyright (C) 2022 Joaquin M Lopez Munoz.
++Copyright (C) 2022-2023 Christian Mazakas
++
++Distributed under the Boost Software License, Version 1.0.
++https://www.boost.org/LICENSE_1_0.txt
++
++The comments at blake2.hpp:67-71, sha2.hpp:154-158 and xxh3.hpp:59-63
++quote "Constant static members" from "static" by cppreference.com
++contributors, via Boost.Unordered.
++https://en.cppreference.com/w/cpp/language/static#Constant_static_members
++
++The sentence matches revision 147456 (February 3, 2023), with markup
++removed and line breaks added.
++
++The cppreference FAQ (revision 142181) lists these licenses:
++https://en.cppreference.com/mwiki/index.php?title=Cppreference:FAQ&oldid=142181
++
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++GNU Free Documentation License, unversioned, with no invariant sections,
++front-cover texts or back-cover texts.
