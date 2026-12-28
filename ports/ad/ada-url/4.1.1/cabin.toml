@@ -3,14 +3,30 @@ url = "https://github.com/ada-url/ada/archive/refs/tags/v4.1.1.tar.gz"
 checksum = "sha256:ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c"
 format = "tar.gz"
 strip-prefix = "ada-4.1.1"
+# LICENSE.ada-idna is LICENSE-MIT from
+# https://github.com/ada-url/idna/tree/f0eb151b7c839f21a20f429245e4b0e373c328c4
+# (SHA-256 f37a56d90faa0f1660d9fef3ec0515b654011ad6d364d5a32e51d1459f317487).
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt (SHA-256
+# e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# LICENSE.node-and-ipv6 pairs the MIT copyright in parse_ipv6.h at
+# https://github.com/vtlmks/ipv6-avx512/tree/216e4a997fee078e9b1a4c0907be01a36e6ffa88
+# with the copyright and grant at LICENSE lines 4-22 of
+# https://github.com/nodejs/node/tree/df05cf7c369d38893df3ae5f593c1b6c650054ab,
+# which still has both cited URL sources.
+patches = ["patches/0001-add-component-notices.patch"]
 
 # MIT: include/ada/character_sets-inl.h, whose tables follow Node.js's
 #   src/node_url_tables.cc; ada's own Apache-2.0 OR MIT files and the bundled
 #   ada-idna (src/ada_idna.cpp, include/ada/ada_idna.h) add no further term.
+#   Ada also credits Node.js for percent_decode. url_ip-inl.h names
+#   Peter Fors and MIT for the IPv6 code. The exact revisions are unknown.
 # CC0-1.0: tl::expected in include/ada/expected.h.
 # CC-BY-SA-3.0: Stack Overflow answers adapted in expected.h:296-320 and :344-411.
-# Unicode-3.0: src/ada_idna.cpp packs Unicode data tables without a notice;
-#   their Unicode version and license term are uncertain.
+# Unicode-3.0: the tables in src/ada_idna.cpp match Ada IDNA 0.8.0,
+#   whose generators specify Unicode 18.0.0.
+# Notices for the UTS #46, RFC 5893 and WHATWG passages, the simdip IPv4
+# code in checkers-inl.h and attribution for the answers in expected.h
+# remain unresolved.
 [package]
 name = "cabin-ports/ada-url"
 version = "4.1.1"
@@ -18,7 +34,16 @@ description = "Parse URLs in C++ using the WHATWG URL standard."
 repository = "https://github.com/ada-url/ada"
 keywords = ["url", "parser", "c++"]
 license = "MIT AND CC0-1.0 AND CC-BY-SA-3.0 AND Unicode-3.0"
-include = ["LICENSE-APACHE", "LICENSE-MIT", "include", "src"]
+include = [
+  "LICENSE-APACHE",
+  "LICENSE-MIT",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.ada-idna",
+  "LICENSE.node-and-ipv6",
+  "include",
+  "patches",
+  "src",
+]
 
 # The three translation units of upstream's CMake `ada` target
 # (src/CMakeLists.txt:10, :71-79); src/ada.cpp is a unity file that includes
