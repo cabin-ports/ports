@@ -14,6 +14,11 @@ keywords = ["http", "c", "c++"]
 # MIT (LICENSE.md and the file headers), except src/md5.inl (L. Peter Deutsch's
 # MD5 under the zlib-style license at md5.inl:80-101) and src/sha1.inl
 # (Steve Reid's SHA-1, public domain, sha1.inl:1-9).
+# Terms for the BoringSSL mem.h excerpt in src/civetweb.c:1770-1777 remain unresolved.
+# The notice for RFC 2046 section 5.1.1 in src/handle_form.inl:657-662 is unresolved.
+# src/civetweb.c:10830-10845 quotes RFC 4918 sections 9.1 and 9.3 with an omission
+# and a local MKCOL note. The notice requirements for those passages and the
+# WebSocket draft 17 quotation at line 13139 remain unresolved.
 license = "MIT AND Zlib AND LicenseRef-PublicDomain"
 # src/third_party (Lua, Duktape, SQLite) and src/main.c, the server
 # executable, are left out; USE_LUA and USE_DUKTAPE need them.
