@@ -6,7 +6,15 @@ strip-prefix = "ormpp-0.2.2"
 # ormpp/query.hpp defines coroutines without including <coroutine>, and does not
 # compile with GCC 15 (measured); patch 0001 includes it, as upstream does since
 # commit 2c26bb98.
-patches = ["patches/0001-include-coroutine.patch"]
+# Patch 0002 supplies Fossil 1.33's src/delta.c notice and COPYRIGHT-BSD2.txt
+# (SHA-256 f65c4693891811303213aad3cc737d85114fc0ede82ec65bc0b923069b646c55)
+# together in LICENSE.fossil, and https://www.unicode.org/license.txt
+# (SHA-256 e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96)
+# in LICENSE.Unicode-3.0.
+patches = [
+  "patches/0001-include-coroutine.patch",
+  "patches/0002-add-fossil-and-unicode-notices.patch",
+]
 
 [package]
 name = "cabin-ports/ormpp"
@@ -21,9 +29,17 @@ keywords = ["orm", "database"]
 # The frozen port records CC-BY-SA-3.0 for the Wikipedia implementations
 # credited in frozen/algorithm.h.
 # sqlite3.c carries SQLite's blessing and BSD-3-Clause SQLCipher code.
-license = "Apache-2.0 AND MIT AND MIT WITH fmt-exception AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND CC0-1.0 AND CC-BY-SA-3.0 AND blessing AND BSD-3-Clause"
+# Its RBU delta routines come from Fossil (BSD-2-Clause-Views). The
+# FTS tables use UnicodeData.txt and CaseFolding.txt from the Unicode
+# Character Database 6.1.0 (Unicode-3.0). The printf and xoshiro256++
+# comments separately state public domain (LicenseRef-PublicDomain).
+# The component notices in iguana and the attributions for adapted
+# Stack Overflow and Wikipedia material in iguana and frozen remain open.
+license = "Apache-2.0 AND MIT AND MIT WITH fmt-exception AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND CC0-1.0 AND CC-BY-SA-3.0 AND blessing AND BSD-3-Clause AND BSD-2-Clause-Views AND Unicode-3.0 AND LicenseRef-PublicDomain"
 include = [
   "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.fossil",
   "ormpp",
   "iguana",
   "frozen",
