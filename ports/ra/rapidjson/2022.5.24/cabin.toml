@@ -4,6 +4,20 @@ url = "https://github.com/Tencent/rapidjson/archive/232389d4f1012dddec4ef84861fa
 checksum = "sha256:b9290a9a6d444c8e049bd589ab804e0ccf2b05dc5984a19ed5ae75d090064806"
 format = "tar.gz"
 strip-prefix = "rapidjson-232389d4f1012dddec4ef84861face2d2ba85709"
+# Patch 0001 supplies the notices and licenses missing from the archive.
+# LICENSE.utf8-dfa quotes https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+# and LICENSE.nfa quotes https://swtch.com/~rsc/regexp/nfa.c.txt.
+# LICENSE.grisu copies src/grisu/LICENSE from miloyip/dtoa-benchmark
+# at bf1fb58ade01658c908a498679e47f0b4e89aff7
+# (sha256:0d764e307ca5b6688150463f8994ba0ab3c4ef188c93d2aa9eca125efa8d19e6).
+# LICENSE.Boost copies Boost 1.42.0's LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# LICENSE.double-conversion-1.1.5 copies google/double-conversion's
+# LICENSE at v1.1.5
+# (sha256:4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca).
+# NOTICE.Boost and NOTICE.double-conversion quote the corresponding
+# header and source notices from those releases.
+patches = ["patches/0001-add-license-texts-and-notices.patch"]
 
 [package]
 name = "cabin-ports/rapidjson"
@@ -11,13 +25,29 @@ version = "2022.5.24"
 description = "Parse and generate JSON in C++ using either a DOM or SAX events."
 repository = "https://github.com/Tencent/rapidjson"
 keywords = ["json", "dom", "sax", "c++"]
-license = "MIT AND BSD-3-Clause"
-# license.txt: MIT, plus the BSD terms of the bundled msinttypes headers
-# (include/rapidjson/msinttypes); its JSON License covers only bin/jsonchecker,
-# which is not shipped.
+license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
+# license.txt covers RapidJSON (MIT) and the bundled msinttypes headers
+# (BSD-3-Clause). The JSON License applies only to the omitted bin/jsonchecker.
+# The terms of the MSVC.NET div.c adaptation in msinttypes/inttypes.h:283-304
+# remain unresolved.
+# Under include/rapidjson, rapidjson.h and internal/meta.h adapt Boost 1.42.0
+# headers (BSL-1.0), including the Silicon Graphics notice in detail/endian.hpp
+# (HPND-sell-variant). NOTICE.Boost identifies the four headers and credits.
+# The UTF-8 decoder in encodings.h, Grisu2 in internal/diyfp.h and dtoa.h,
+# and the NFA in internal/regex.h carry separate MIT notices for Bjoern Hoehrmann,
+# Florian Loitsch and Russ Cox. The numeric conversions also use V8 code
+# (BSD-3-Clause) in the four headers listed in NOTICE.double-conversion.
 include = [
   "include",
   "license.txt",
+  "LICENSE.Boost",
+  "LICENSE.double-conversion-1.1.5",
+  "LICENSE.grisu",
+  "LICENSE.nfa",
+  "LICENSE.utf8-dfa",
+  "NOTICE.Boost",
+  "NOTICE.double-conversion",
+  "patches",
 ]
 
 [target.rapidjson]
