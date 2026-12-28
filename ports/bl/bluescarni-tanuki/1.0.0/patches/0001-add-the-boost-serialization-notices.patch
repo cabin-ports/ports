@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/NOTICE.Boost-Serialization
+@@ -0,0 +1,4 @@
++Boost.Serialization export macros in include/tanuki/tanuki.hpp:2179-2252
++
++(C) Copyright 2002 Robert Ramey - http://www.rrsd.com .
++(C) Copyright 2006 David Abrahams - http://www.boost.org.
