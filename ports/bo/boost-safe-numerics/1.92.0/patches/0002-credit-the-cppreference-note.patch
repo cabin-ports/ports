@@ -1,0 +1,19 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,16 @@
++include/boost/safe_numerics/utility.hpp, lines 172-173
++
++Excerpt from "std::max", Notes, by cppreference.com contributors
++https://en.cppreference.com/w/cpp/algorithm/max
++
++The wording matches revision 103737 (June 15, 2018), with the markup
++removed, a line break added and the final colon changed to a period.
++
++The cppreference FAQ (revision 101982) lists these licenses:
++https://en.cppreference.com/mwiki/index.php?title=Cppreference:FAQ&oldid=101982
++
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++GNU Free Documentation License, unversioned, with no invariant sections,
++front-cover texts or back-cover texts.
