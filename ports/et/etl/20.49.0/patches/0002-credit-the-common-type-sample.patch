@@ -1,0 +1,11 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,8 @@
++“std::common_type”, possible implementation by cppreference.com contributors
++https://en.cppreference.com/w/cpp/types/common_type
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
++
++ETL adapts this sample in include/etl/type_traits.h. It uses ETL traits and
++the private_common_type namespace, renames the parameter pack R to TRest,
++omits the commented C++11 alternative and reformats the code.
