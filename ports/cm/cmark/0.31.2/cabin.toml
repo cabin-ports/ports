@@ -9,7 +9,13 @@ strip-prefix = "cmark-0.31.2"
 # for the static build, defining CMARK_EXPORT, the only macro the sources use,
 # empty.  Not reproduced: CMARK_NO_EXPORT, CMARK_DEPRECATED,
 # CMARK_DEPRECATED_EXPORT and CMARK_DEPRECATED_NO_EXPORT.
-patches = ["patches/0001-add-the-export-header.patch"]
+# Patch 0002 supplies LICENSE.Unicode-3.0 for the Unicode 17 data
+# from https://www.unicode.org/license.txt (SHA-256
+# e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = [
+  "patches/0001-add-the-export-header.patch",
+  "patches/0002-add-unicode-license.patch",
+]
 
 # Upstream installs cmark.h, cmark_export.h and cmark_version.h flat into
 # include/ (src/CMakeLists.txt:73-78); copying them to include/ keeps the
@@ -34,8 +40,17 @@ keywords = ["markdown", "c"]
 # COPYING: BSD-2-Clause for cmark, MIT for the houdini, buffer.[ch]/chunk.h
 # and utf8 parts.  Unicode-3.0: src/case_fold.inc, generated from
 # data/CaseFolding.txt, whose header names the Unicode terms of use.
+# The terms for the HTML entity data in src/entities.inc remain unresolved.
 license = "BSD-2-Clause AND MIT AND Unicode-3.0"
-include = ["COPYING", "README.md", "data/CaseFolding.txt", "include", "patches", "src"]
+include = [
+  "COPYING",
+  "LICENSE.Unicode-3.0",
+  "README.md",
+  "data/CaseFolding.txt",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream states C99 (CMakeLists.txt:7-9); C11 is the oldest standard Cabin
 # can lower for MSVC.
 c-standard = "c11"
