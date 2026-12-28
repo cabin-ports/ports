@@ -4,10 +4,15 @@ checksum = "sha256:c2fc62a030c4ca5d7c3517e8068531297f938bf4ab52bf951d4fc9bbc9222
 format = "tar.gz"
 strip-prefix = "cpr-1.15.1"
 # include/cpr/threadpool.h includes cpr/cprexport.h, which CMake's
-# generate_export_header writes (cpr/CMakeLists.txt:39).  The patch adds a
+# generate_export_header writes (cpr/CMakeLists.txt:39).  Patch 0001 adds a
 # header that stands in for it in the static build and defines CPR_EXPORT, the
 # only macro the sources use, empty.
-patches = ["patches/0001-add-the-static-build-export-header.patch"]
+# 0002 attributes the paragraph in include/cpr/cookies.h to RFC 6265,
+# section 4.1.1, following IETF Trust Legal Provisions 4.0, section 3.c.iii.
+patches = [
+  "patches/0001-add-the-static-build-export-header.patch",
+  "patches/0002-add-the-rfc-6265-notice.patch",
+]
 
 [[package.upstream.copy]]
 from = "cmake/cprver.h.in"
@@ -25,8 +30,19 @@ keywords = ["http", "curl", "requests", "c++"]
 # include/cpr/api.h:55 and :61 name Stack Overflow answer 19060157 (CC BY-SA
 # 3.0) as the idea of two functions.  A comparison found similar code; whether
 # its terms apply to them is unresolved.
-license = "MIT"
-include = ["LICENSE", "README.md", "cpr", "include/cpr", "patches"]
+# cpr/ssl_ctx.cpp and include/cpr/{ssl_ctx,redirect}.h cite and share
+# wording with the libcurl option documentation. Which notices apply
+# to those passages remains unresolved.
+# LicenseRef-IETF-TLP-4.0 covers the RFC 6265 excerpt in cookies.h.
+license = "MIT AND LicenseRef-IETF-TLP-4.0"
+include = [
+  "IETF-NOTICE.txt",
+  "LICENSE",
+  "README.md",
+  "cpr",
+  "include/cpr",
+  "patches",
+]
 
 # Requests the openssl port's own build of OpenSSL in place of the system's.
 [features]
