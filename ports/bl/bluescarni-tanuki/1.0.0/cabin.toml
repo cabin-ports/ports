@@ -6,6 +6,16 @@ url = "https://github.com/bluescarni/tanuki/archive/797f7a24baeaaaea3bfe1ee72f7d
 checksum = "sha256:d2dc914530757b0a667d2ac63281056b475a99d930576e0d483d7a0ff13f7aaa"
 format = "tar.gz"
 strip-prefix = "tanuki-797f7a24baeaaaea3bfe1ee72f7d39de909c06ea"
+# Patch 0001 includes the credits from boostorg/serialization at boost-1.84.0,
+# include/boost/serialization/export.hpp:12,19.
+patches = ["patches/0001-add-the-boost-serialization-notices.patch"]
+
+# The copy supplies the full Boost license text. It matches LICENSE_1_0.txt
+# in boostorg/boost at boost-1.84.0
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+[[package.upstream.copy]]
+from = "test/catch/LICENSE.txt"
+to = "LICENSE_1_0.txt"
 
 [package]
 name = "cabin-ports/bluescarni-tanuki"
@@ -13,10 +23,18 @@ version = "1.0.0"
 description = "Build type-erased interfaces in C++20."
 repository = "https://github.com/bluescarni/tanuki"
 keywords = ["type-erasure", "c++"]
-# include/tanuki/tanuki.hpp:190-192 and :216-217 credit cppreference for
-# forward_like() and unreachable(); their copyright significance is uncertain.
-license = "MPL-2.0"
-include = ["COPYING", "include"]
+# BSL-1.0 records Boost.Serialization's terms for the export macros that
+# tanuki.hpp:2179-2180 names as its source. The extent of reuse in the
+# tracking specialization at lines 2163-2177 and compatibility with MPL-2.0
+# remain unresolved.
+license = "MPL-2.0 AND BSL-1.0"
+include = [
+  "COPYING",
+  "LICENSE_1_0.txt",
+  "NOTICE.Boost-Serialization",
+  "include",
+  "patches",
+]
 
 # C++20 is upstream's stated standard (CMakeLists.txt:162, cxx_std_20).  Not
 # ported: Boost.Serialization support (TANUKI_WITH_BOOST_S11N, off by default
