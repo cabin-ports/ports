@@ -3,6 +3,12 @@ url = "https://github.com/arun11299/cpp-subprocess/archive/refs/tags/v2.5.tar.gz
 checksum = "sha256:26fe0f3c62c412ee616f56003ea01e2a31497c36c947c0e9d3b7142440ba9ecc"
 format = "tar.gz"
 strip-prefix = "cpp-subprocess-2.5"
+# Patch 0001 adds the module credit (Lib/subprocess.py:5-8), the PSF
+# agreement (LICENSE:63-109) and a summary of the changes. Both passages
+# are in python/cpython v2.7.11, current when the C++ comments appeared
+# in March 2016. SHA-256 of LICENSE in that release
+# 0a4f3b38055f50f047a42521568fa6ddb9a5976c2884f6ae138796d0f71150ca.
+patches = ["patches/0001-add-the-psf-notice.patch"]
 
 [package]
 name = "cabin-ports/arun11299-cpp-subprocess"
@@ -10,11 +16,18 @@ version = "2.5.0"
 description = "Start and manage subprocesses from C++."
 repository = "https://github.com/arun11299/cpp-subprocess"
 keywords = ["process", "c++"]
-# cpp-subprocess/subprocess.hpp:1614 and :2030 credit subprocess.py for a
-# waitpid ECHILD fallback and a single-pipe shortcut; their copyright
-# significance is uncertain.
-license = "MIT"
-include = ["LICENSE.MIT", "README.md", "cpp-subprocess"]
+# cpp-subprocess/subprocess.hpp:1614 and :2030 credit subprocess.py. The
+# ECHILD and single-pipe comments adapt Python 2.7 wording (PSF-2.0).
+# The exact revision and the scope beyond those comments are unresolved.
+license = "MIT AND PSF-2.0"
+include = [
+  "LICENSE.MIT",
+  "LICENSE.python",
+  "NOTICE.python",
+  "README.md",
+  "cpp-subprocess",
+  "patches",
+]
 
 # C++11 is upstream's floor (README.md:32, CMakeLists.txt:4).  Not ported:
 # the tests.
