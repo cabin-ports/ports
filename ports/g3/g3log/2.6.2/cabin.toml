@@ -7,7 +7,13 @@ strip-prefix = "g3log-2.6.2"
 # GenerateMacroDefinitionsFile.cmake writes it for upstream's default
 # options, whose only definition on every platform is G3LOG_DEBUG DEBUG
 # (Options.cmake:61).
-patches = ["patches/0001-add-the-generated-definitions-header.patch"]
+#
+# Patch 0002 credits the stack trace example in Stack Overflow answer
+# 2526298 as of 2011-01-05 and links to Creative Commons BY-SA 2.5.
+patches = [
+  "patches/0001-add-the-generated-definitions-header.patch",
+  "patches/0002-credit-the-stack-trace-example.patch",
+]
 
 [package]
 name = "cabin-ports/g3log"
@@ -17,7 +23,7 @@ repository = "https://github.com/KjellKod/g3log"
 keywords = ["logging", "asynchronous"]
 # CC-BY-SA-2.5: Stack Overflow answer 2526298 adapted in src/crashhandler_unix.cpp (stackdump).
 license = "Unlicense AND CC-BY-SA-2.5"
-include = ["LICENSE", "patches", "src"]
+include = ["LICENSE", "NOTICE.CC-BY-SA-2.5", "patches", "src"]
 
 # The static library of Build.cmake:69 (Options.cmake:128 defaults to the
 # shared one) from the sources Build.cmake:14-24 selects: the Unix crash
