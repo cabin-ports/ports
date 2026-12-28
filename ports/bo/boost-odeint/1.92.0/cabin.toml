@@ -10,7 +10,57 @@ version = "1.92.0"
 description = "Solve ordinary differential equations in C++."
 repository = "https://github.com/boostorg/odeint"
 keywords = ["numerics", "boost"]
-license = "BSL-1.0"
+# doc/html/images/caution.svg and tip.svg mark themselves PublicDomain.
+license = "BSL-1.0 AND LicenseRef-PublicDomain"
+# Omit the unused B2 and uBLAS development patches. The terms for the source
+# excerpts in toolset.jam.patch and ublas_matrix_expression.patch remain unresolved.
+include = [
+  ".codecov.yml",
+  ".github",
+  ".mailmap",
+  ".travis.yml",
+  "CHANGELOG",
+  "CMakeLists.txt",
+  "LICENSE",
+  "README.md",
+  "build.jam",
+  "doc",
+  "examples",
+  "fix-copyright.py",
+  "include/boost/numeric/odeint.hpp",
+  "include/boost/numeric/odeint/algebra",
+  "include/boost/numeric/odeint/config.hpp",
+  "include/boost/numeric/odeint/external",
+  "include/boost/numeric/odeint/integrate",
+  "include/boost/numeric/odeint/iterator",
+  "include/boost/numeric/odeint/stepper",
+  "include/boost/numeric/odeint/tools",
+  "include/boost/numeric/odeint/util/bind.hpp",
+  "include/boost/numeric/odeint/util/copy.hpp",
+  "include/boost/numeric/odeint/util/detail",
+  "include/boost/numeric/odeint/util/is_pair.hpp",
+  "include/boost/numeric/odeint/util/is_resizeable.hpp",
+  "include/boost/numeric/odeint/util/multi_array_adaption.hpp",
+  "include/boost/numeric/odeint/util/n_ary_helper.hpp",
+  "include/boost/numeric/odeint/util/odeint_error.hpp",
+  "include/boost/numeric/odeint/util/resize.hpp",
+  "include/boost/numeric/odeint/util/resizer.hpp",
+  "include/boost/numeric/odeint/util/same_instance.hpp",
+  "include/boost/numeric/odeint/util/same_size.hpp",
+  "include/boost/numeric/odeint/util/split.hpp",
+  "include/boost/numeric/odeint/util/split_adaptor.hpp",
+  "include/boost/numeric/odeint/util/state_wrapper.hpp",
+  "include/boost/numeric/odeint/util/stepper_traits.hpp",
+  "include/boost/numeric/odeint/util/ublas_wrapper.hpp",
+  "include/boost/numeric/odeint/util/unit_helper.hpp",
+  "include/boost/numeric/odeint/util/unwrap_reference.hpp",
+  "include/boost/numeric/odeint/version.hpp",
+  "index.html",
+  "meta",
+  "performance",
+  "test",
+  "test_external",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
@@ -31,8 +81,8 @@ license = "BSL-1.0"
 
 # No mpi or compute edge: only boost/numeric/odeint/external/mpi/ and
 # external/compute/ include them, and they need the MPI and OpenCL SDKs,
-# which no port provides.  The other external/ adaptors (Eigen, Thrust,
-# MKL, ...) likewise need libraries with no port.
+# which no port provides. Consumers of the other external/ adapters must
+# supply their libraries, such as Eigen, Thrust or MKL.
 [target.boost_numeric_odeint]
 type = "header-only"
 include-dirs = ["include"]
