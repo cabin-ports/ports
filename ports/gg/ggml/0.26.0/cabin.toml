@@ -4,6 +4,13 @@ url = "https://github.com/ggml-org/ggml/archive/refs/tags/v0.26.0.tar.gz"
 checksum = "sha256:3db46896650440531f03fd5b6f29b4dbf4f5b0a4157e6f4be4786a12d8545971"
 format = "tar.gz"
 strip-prefix = "ggml-0.26.0"
+# Patch 0001 supplies the terms for exp_ps_sve in src/ggml-cpu/vec.h.
+# NOTICE.OpenVINO quotes the first two lines of the cited
+# src/plugins/intel_cpu/src/nodes/kernels/scaled_attn/common.hpp in
+# openvinotoolkit/openvino 2025.4.0. The import revision is unspecified.
+# LICENSE.Apache-2.0 is https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = ["patches/0001-add-the-openvino-notices.patch"]
 # src/ggml.c:4 includes ggml-version.h, which CMake configures from
 # src/ggml-version.h.in (src/CMakeLists.txt:216).  The copy step fills it
 # as CMake writes it from this archive, which is no git checkout, so the
@@ -21,11 +28,17 @@ repository = "https://github.com/ggml-org/ggml"
 keywords = ["tensors", "ml"]
 # LICENSE is MIT; the MIT code the sources credit to others, the YaRN rope
 # in src/ggml-cpu/ops.cpp and include/ggml-sycl.h, keeps its copyright line.
-# Apache-2.0 is OpenVINO's exp_ps_sve in src/ggml-cpu/vec.h.
+# In src/ggml-cpu/vec.h, exp_ps_sve comes from OpenVINO (Apache-2.0).
+# The source revision and terms of the five adaptations credited to Arm
+# at lines 1148-1379 remain unresolved.
 license = "MIT AND Apache-2.0"
 include = [
+  "AUTHORS",
   "LICENSE",
+  "LICENSE.Apache-2.0",
+  "NOTICE.OpenVINO",
   "include",
+  "patches",
   "src/ggml-alloc.c",
   "src/ggml-backend-dl.cpp",
   "src/ggml-backend-dl.h",
