@@ -1,0 +1,100 @@
+--- /dev/null
++++ b/NOTICE.grpc
+@@ -0,0 +1,13 @@
++Copyright 2014 gRPC authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
+--- /dev/null
++++ b/NOTICE.grpc-java
+@@ -0,0 +1,13 @@
++Copyright 2014, gRPC Authors All rights reserved.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
+--- /dev/null
++++ b/PATENTS.grpc-swift
+@@ -0,0 +1,22 @@
++Additional IP Rights Grant (Patents)
++
++"This implementation" means the copyrightable works distributed by
++Google as part of the GRPC project.
++
++Google hereby grants to You a perpetual, worldwide, non-exclusive,
++no-charge, royalty-free, irrevocable (except as stated in this section)
++patent license to make, have made, use, offer to sell, sell, import,
++transfer and otherwise run, modify and propagate the contents of this
++implementation of GRPC, where such license applies only to those patent
++claims, both currently owned or controlled by Google and acquired in
++the future, licensable by Google that are necessarily infringed by this
++implementation of GRPC.  This grant does not include claims that would be
++infringed only as a consequence of further modification of this
++implementation.  If you or your agent or exclusive licensee institute or
++order or agree to the institution of patent litigation against any
++entity (including a cross-claim or counterclaim in a lawsuit) alleging
++that this implementation of GRPC or any code incorporated within this
++implementation of GRPC constitutes direct or contributory patent
++infringement, or inducement of patent infringement, then any patent
++rights granted to you under this License for this implementation of GRPC
++shall terminate as of the date such litigation is filed.
+--- /dev/null
++++ b/NOTICE.FlatBuffers
+@@ -0,0 +1,40 @@
++gRPC service generators
++=======================
++
++FlatBuffers adapts gRPC service generators in grpc/src/compiler.
++The Apache License, Version 2.0 is in LICENSE.
++
++FlatBuffers credits
++-------------------
++
++cpp_generator.cc, cpp_generator.h, go_generator.cc and go_generator.h
++
++Copyright 2015, Google Inc.
++All rights reserved.
++
++ts_generator.h
++
++Copyright 2020, Google Inc.
++All rights reserved.
++
++FlatBuffers adapts the gRPC compiler in cpp_generator.cc and cpp_generator.h.
++
++Copyright 2015 gRPC authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++
++FlatBuffers adapted the Java service generator from the gRPC Java plugin.
++The Swift generator credits the gRPC Swift plugin. The TypeScript generator
++also references that plugin.
++
++Copyright 2018, gRPC Authors All rights reserved.
