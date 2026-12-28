@@ -14,6 +14,7 @@ version = "3.1.0"
 description = "Compute a truncated singular value decomposition with IRLBA."
 repository = "https://github.com/libscran/irlba"
 keywords = ["linear-algebra", "svd"]
+# Terms for the R irlba package's C code credited in compute.hpp:145 remain unresolved.
 license = "MIT"
 include = ["LICENSE", "include"]
 
