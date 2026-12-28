@@ -3,6 +3,8 @@ url = "https://github.com/erincatto/box2d/archive/refs/tags/v3.2.0.tar.gz"
 checksum = "sha256:ffec747b27a2267016f8d0240d658c82d187fb2271fa0f69fcbe53fbc067180d"
 format = "tar.gz"
 strip-prefix = "box2d-3.2.0"
+# Credit Stack Overflow answer 46251566 and summarize the changes in b2Atan2.
+patches = ["patches/0001-credit-the-atan2-approximation.patch"]
 
 [package]
 name = "cabin-ports/box2d"
@@ -10,9 +12,12 @@ version = "3.2.0"
 description = "Simulate two-dimensional game physics."
 repository = "https://github.com/erincatto/box2d"
 keywords = ["physics", "games"]
-# src/math_functions.c:95 credits Stack Overflow q/46210708 (answer a/46251566, CC BY-SA 3.0) for b2Atan2; its copyright significance is uncertain.
-license = "MIT"
-include = ["LICENSE", "include", "src"]
+# src/math_functions.c:95 credits Stack Overflow question 46210708.
+# The polynomial and quadrant corrections in b2Atan2 match both
+# revisions of njuffa's answer 46251566 (CC-BY-SA-3.0). The source
+# revision and the scope of the share-alike terms remain unresolved.
+license = "MIT AND CC-BY-SA-3.0"
+include = ["LICENSE", "NOTICE.atan2", "include", "patches", "src"]
 # Upstream states C17 (README.md, "Compatibility"); C++11 is the measured
 # floor of the headers.
 c-standard = "c17"
