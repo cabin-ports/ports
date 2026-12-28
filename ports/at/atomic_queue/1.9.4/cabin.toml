@@ -10,8 +10,10 @@ version = "1.9.4"
 description = "Pass data between concurrent producers and consumers with C++ ring buffers."
 repository = "https://github.com/max0x7ba/atomic_queue"
 keywords = ["queues", "concurrency", "c++"]
+# The edition and terms of the GCC Basic Asm notes quoted in
+# include/atomic_queue/defs.h:84-86 remain unresolved.
 license = "MIT"
-include = ["LICENSE", "include/atomic_queue"]
+include = ["CONTRIBUTORS.txt", "LICENSE", "include/atomic_queue"]
 
 # spinlock.h, and atomic_queue_mutex.h, which includes it, use POSIX spinlocks
 # from <pthread.h>, which macOS and Windows lack, so those two headers build
