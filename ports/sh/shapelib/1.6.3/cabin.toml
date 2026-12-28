@@ -19,8 +19,10 @@ keywords = ["shapefile", "gis", "c"]
 license = "MIT OR LGPL-2.0-or-later"
 include = [
   "include",
+  "AUTHORS",
   "LICENSE-LGPL",
   "LICENSE-MIT",
+  "web/license.html",
   "dbfopen.c",
   "safileio.c",
   "sbnsearch.c",
