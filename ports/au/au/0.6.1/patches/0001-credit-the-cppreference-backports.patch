@@ -1,0 +1,72 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,69 @@
++The C++14 backports in au/stdx/ credit these pages by cppreference.com
++contributors in experimental/is_detected.hh, type_traits.hh, functional.hh
++and utility.hh. The revisions below identify the comparison texts. Au
++does not identify the exact revisions used.
++
++std::experimental::nonesuch
++https://en.cppreference.com/w/cpp/experimental/nonesuch
++Revision 106912
++
++std::experimental::is_detected, std::experimental::detected_t,
++std::experimental::detected_or
++https://en.cppreference.com/w/cpp/experimental/is_detected
++Revision 124736
++
++std::type_identity
++https://en.cppreference.com/w/cpp/types/type_identity
++Revision 138733
++
++std::remove_cvref
++https://en.cppreference.com/w/cpp/types/remove_cvref
++Revision 139249
++
++std::conjunction
++https://en.cppreference.com/w/cpp/types/conjunction
++Revision 144716
++
++std::disjunction
++https://en.cppreference.com/w/cpp/types/disjunction
++Revision 144721
++
++std::negation
++https://en.cppreference.com/w/cpp/types/negation
++Revision 144720
++
++std::integral_constant
++https://en.cppreference.com/w/cpp/types/integral_constant
++Revision 138732
++
++std::void_t
++https://en.cppreference.com/w/cpp/types/void_t
++Revision 142904
++
++std::identity
++https://en.cppreference.com/w/cpp/utility/functional/identity
++Revision 144318
++
++std::cmp_equal, cmp_not_equal, cmp_less, cmp_greater, cmp_less_equal,
++cmp_greater_equal
++https://en.cppreference.com/w/cpp/utility/intcmp
++Revision 143706
++
++std::in_range
++https://en.cppreference.com/w/cpp/utility/in_range
++Revision 139750
++
++Au uses its own namespaces, qualifies some names differently and changes
++template parameter names and formatting. It uses SFINAE in place of
++if constexpr for cmp_equal and cmp_less, uses a different cast in
++negation and adds device annotations. Its identity forwards its argument
++without the is_transparent member described on the page.
++
++The cppreference FAQ (revision 142181) lists the following terms.
++https://en.cppreference.com/mwiki/index.php?title=Cppreference:FAQ&oldid=142181
++
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++GNU Free Documentation License, unversioned, with no invariant sections,
++front-cover texts or back-cover texts.
