@@ -10,6 +10,10 @@ version = "5.0.1"
 description = "Use types and functions that support the C++ Core Guidelines."
 repository = "https://github.com/microsoft/GSL"
 keywords = ["guidelines", "c++"]
+# pointers:55-61 credits cppfront for value_or_reference_return_t.
+# cppfront stated CC-BY-NC-ND-4.0 when GSL added the alias in 2022 and
+# Apache-2.0 WITH LLVM-exception when GSL changed its threshold in 2025.
+# Which terms apply to the alias remains unresolved.
 license = "MIT"
 # include/gsl is what upstream installs (CMakeLists.txt); include/
 # itself also holds a CMakeLists.txt.
