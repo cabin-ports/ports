@@ -10,6 +10,11 @@ version = "1.92.0"
 description = "Parse URLs in C++ applications."
 repository = "https://github.com/boostorg/url"
 keywords = ["urls", "boost"]
+# The public headers quote or adapt grammar from RFCs 3986, 5234, 6874
+# and 7230. Examples include the annotated IPv6 rule in rfc/ipv6_address_rule.hpp,
+# the ALPHA rule in grammar/alpha_chars.hpp, the zone identifier in
+# rfc/detail/ipv6_addrz_rule.hpp and the request target in grammar/variant_rule.hpp.
+# The applicable terms and notice requirements for these passages remain unresolved.
 license = "BSL-1.0"
 # `include` leaves out doc/, example/ and test/, which nothing here builds:
 # doc/lib/cpp-reference.js adapts node-lazystream (MIT), example/suffix_list
