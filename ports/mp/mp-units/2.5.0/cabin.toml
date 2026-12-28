@@ -11,11 +11,18 @@ description = "Represent physical quantities and check their dimensions in C++."
 repository = "https://github.com/mpusz/mp-units"
 keywords = ["units", "math"]
 # MIT WITH fmt-exception: src/core/include/mp-units/bits/fmt.h is based on/copied from fmtlib
-# (Victor Zverovich).
+# (Victor Zverovich). The matching fmt revision and notices are
+# unresolved, as are the terms of the range-v3 adaptation in
+# src/core/include/mp-units/bits/hacks.h.
 # src/core/include/mp-units/ext/type_name.h:1 credits Stack Overflow answer 56766138 for
 # type_name<T>(); its copyright significance is uncertain.
 license = "MIT AND MIT WITH fmt-exception"
-include = ["LICENSE.md", "src/core/include", "src/systems/include"]
+include = [
+  "CONTRIBUTORS.md",
+  "LICENSE.md",
+  "src/core/include",
+  "src/systems/include",
+]
 
 # Upstream's default configuration (src/CMakeLists.txt:84-90): std::format, gsl-lite
 # contracts, CRTP, natural units, hosted.  The headers select these themselves when no
