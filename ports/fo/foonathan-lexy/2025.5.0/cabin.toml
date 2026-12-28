@@ -3,6 +3,10 @@ url = "https://github.com/foonathan/lexy/archive/refs/tags/v2025.05.0.tar.gz"
 checksum = "sha256:ae867846b890b7564d633cf28d39dfc4938fe7c54515126f720c1762de5eab30"
 format = "tar.gz"
 strip-prefix = "lexy-2025.05.0"
+# The patch supplies the 2022 Unicode data notice for the generated
+# character database. LICENSE.Unicode-DFS-2016 quotes icu4c/LICENSE,
+# lines 16-46 in unicode-org/icu at ff3514f257ea10afe7e710e9f946f68d256704b1.
+patches = ["patches/0001-add-unicode-license.patch"]
 
 [package]
 name = "cabin-ports/foonathan-lexy"
@@ -13,7 +17,7 @@ keywords = ["parsing", "grammar"]
 # include/lexy/_detail/integer_sequence.hpp:30 credits https://stackoverflow.com/a/32223343 for a make_index_sequence fallback; its copyright significance is uncertain.
 # Unicode-DFS-2016: include/lexy/_detail/unicode_database.hpp, generated from the Unicode Character Database 15.0.0 (2022).
 license = "BSL-1.0 AND Unicode-DFS-2016"
-include = ["LICENSE", "include", "src"]
+include = ["LICENSE", "LICENSE.Unicode-DFS-2016", "include", "patches", "src"]
 
 # Version 2025.05.0 upstream (CMakeLists.txt:5); a semver version has no leading zero.
 # One target for upstream's umbrella `lexy` (src/CMakeLists.txt:224-226): core,
