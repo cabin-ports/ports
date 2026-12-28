@@ -8,7 +8,14 @@ strip-prefix = "freetype-2.15.0"
 # the runtime check (CMakeLists.txt:338-367,565-568). Only the driver
 # object requests libhvf through Mach-O autolinking. A manifest link-libs
 # entry would break older SDKs. Other compilers keep the fallback driver.
-patches = ["patches/0001-detect-apple-hvf.patch"]
+# 0002 adds the change record required by docs/FTL.TXT:109-114, the
+# supporting notice from src/pcf/pcfutil.c:3-23 and the dlg license
+# from https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = [
+  "patches/0001-detect-apple-hvf.patch",
+  "patches/0002-add-freetype-notices.patch",
+]
 
 [package]
 name = "cabin-ports/freetype"
@@ -19,17 +26,60 @@ keywords = ["fonts", "graphics"]
 license = "(FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND BSL-1.0 AND MIT AND MIT-Modern-Variant AND MIT-open-group AND Zlib AND bcrypt-Solar-Designer"
 # LICENSE.TXT offers the FreeType License (docs/FTL.TXT) or the GPLv2
 # (docs/GPLv2.TXT).
-# BSL-1.0: the dlg headers and source.
+# BSL-1.0 covers the dlg headers and source. The Adobe glyph data in
+# src/tools/glnames.py and src/psnames/pstables.h and the gnulib intprops.h
+# condition in include/freetype/internal/compiler-macros.h:112-121 have
+# unresolved source revisions and notice requirements.
+# The explicit source list omits five unused maintenance files,
+# including two callers of tools with unresolved credits.
 include = [
   "LICENSE.TXT",
+  "LICENSE_1_0.txt",
   "builds/unix/ftsystem.c",
   "builds/windows/ftdebug.c",
   "builds/windows/ftsystem.c",
+  "docs/CABIN-CHANGES.txt",
+  "docs/NOTICE.OpenGroup",
   "docs/FTL.TXT",
   "docs/GPLv2.TXT",
   "include",
   "patches",
-  "src",
+  "src/autofit",
+  "src/base",
+  "src/bdf",
+  "src/bzip2",
+  "src/cache",
+  "src/cff",
+  "src/cid",
+  "src/dlg",
+  "src/gxvalid",
+  "src/gzip",
+  "src/hvf",
+  "src/lzw",
+  "src/otvalid",
+  "src/pcf",
+  "src/pfr",
+  "src/psaux",
+  "src/pshinter",
+  "src/psnames",
+  "src/raster",
+  "src/sdf",
+  "src/sfnt",
+  "src/smooth",
+  "src/svg",
+  "src/tools/afblue.pl",
+  "src/tools/cordic.py",
+  "src/tools/ftrandom",
+  "src/tools/glnames.py",
+  "src/tools/make_distribution_archives.py",
+  "src/tools/no-copyright",
+  "src/tools/test_afm.c",
+  "src/tools/test_bbox.c",
+  "src/tools/test_trig.c",
+  "src/truetype",
+  "src/type1",
+  "src/type42",
+  "src/winfonts",
 ]
 
 # The optional backends upstream's CMake build enables when it finds the
