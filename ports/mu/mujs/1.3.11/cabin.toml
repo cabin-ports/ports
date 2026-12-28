@@ -3,6 +3,10 @@ url = "https://mujs.com/downloads/mujs-1.3.11.tar.gz"
 checksum = "sha256:456a395769daf110a30f9bf6f793044261e261481d5dca33b63cdc8714774ca4"
 format = "tar.gz"
 strip-prefix = "mujs-1.3.11"
+# Patch 0001 adds the license for the Unicode 16.0.0 data.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-unicode-license.patch"]
 
 # The public header; the sources include their own copy at the root.
 [[package.upstream.copy]]
@@ -22,6 +26,7 @@ license = "ISC AND MIT AND HPND-UC AND LicenseRef-libutf-Lucent AND Unicode-3.0"
 include = [
   "AUTHORS",
   "COPYING",
+  "LICENSE.Unicode-3.0",
   "README",
   "SpecialCasing.txt",
   "astnames.h",
@@ -54,6 +59,7 @@ include = [
   "mujs.h",
   "one.c",
   "opnames.h",
+  "patches",
   "regexp.c",
   "regexp.h",
   "utf.c",
