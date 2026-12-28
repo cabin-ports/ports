@@ -3,6 +3,11 @@ url = "https://github.com/flashlight/sequence/archive/refs/tags/v0.0.1.tar.gz"
 checksum = "sha256:fd2991ad6bd3b29744bd052ed8d7179dad9e65b73d87ea6d32bb088f0344dea9"
 format = "tar.gz"
 strip-prefix = "sequence-0.0.1"
+# Patch 0001 adds the Apache license with Baidu's copyright notices for
+# the two functions derived from cpu_ctc.h. The text is LICENSE from
+# baidu-research/warp-ctc at 94b2fa178347cf02757bdc7329dc2f1b46f5d094
+# (sha256:67eabb03e6c7adac5044ecb78eea4ab55da9b9312ed48fe018dd73ecbc295d2d).
+patches = ["patches/0001-add-warp-ctc-license.patch"]
 
 # The version is the v0.0.1 tag, upstream's only; CMakeLists.txt says 0.1 and
 # bindings/python/version.txt 0.0.0.
@@ -17,10 +22,12 @@ keywords = ["sequences", "decoding"]
 license = "MIT AND Apache-2.0"
 include = [
   "LICENSE",
+  "LICENSE.warp-ctc",
   "flashlight/lib/sequence/Defines.h",
   "flashlight/lib/sequence/criterion/Defines.h",
   "flashlight/lib/sequence/criterion/Workspace.h",
   "flashlight/lib/sequence/criterion/cpu",
+  "patches",
 ]
 
 # The five CPU sources of criterion/CMakeLists.txt:8-16.  Not ported: the
