@@ -6,7 +6,13 @@ strip-prefix = "graph_parallel-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 adds the notice for the sequential Dijkstra visitor used in
+# include/boost/graph/distributed/eager_dijkstra_shortest_paths.hpp.
+# It quotes Boost.Graph 1.92.0, include/boost/graph/dijkstra_shortest_paths.hpp:2-7.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-dijkstra-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-graph-parallel"
@@ -15,6 +21,7 @@ description = "Work with the parallel Boost Graph Library interface."
 repository = "https://github.com/boostorg/graph_parallel"
 keywords = ["graphs", "parallel", "boost"]
 license = "BSL-1.0"
+# Terms for the Apple color profile in five figures used by doc/overview.rst remain unresolved.
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
