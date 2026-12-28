@@ -5,6 +5,20 @@ url = "https://github.com/danielaparker/jsoncons/archive/refs/tags/v1.9.0.tar.gz
 checksum = "sha256:f1017b36e4e034acd5c0f5f616bacf5d7a161d6d3a43ff9ddb73fd8dca4d3cd9"
 format = "tar.gz"
 strip-prefix = "jsoncons-1.9.0"
+# Include the component notices alongside the original headers.
+# LICENSE.Apache-2.0 from https://www.apache.org/licenses/LICENSE-2.0.txt
+# SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+# LICENSE.tinycbor from intel/tinycbor v0.5.4 LICENSE
+# SHA-256 3c6ba0b5bfa7830505301ffb336a17b0748e0d61c4d34216e9dc98f10e40395e
+# LICENSE.yyjson from ibireme/yyjson 0.10.0 LICENSE
+# SHA-256 45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947
+# LICENSE.ConvertUTF uses the 2004 notice from Unicode's ConvertUTF.c
+# (unicode.org/Public/PROGRAMS/CVTUTF, archived 2008-12-30).
+# LICENSE.base64 uses the opening notice in ReneNyffenegger/cpp-base64
+# at 26a73f38, base64.cpp. NOTICE.Boost quotes the Boost 1.71.0 headers
+# listed there. LICENSE.RFC7049 uses IETF Trust Legal Provisions 4.0,
+# section 4.c, for RFC 7049 by C. Bormann and P. Hoffman, October 2013.
+patches = ["patches/0001-include-component-notices.patch"]
 # Apache-2.0: include/jsoncons_ext/bson/bson_oid.hpp and bson_decimal128.hpp
 # are based on mongo-c-driver's bson-oid and bson-decimal128 (:7-10 of each)
 # and keep MongoDB's copyright and Apache-2.0 notice (:14-28).
@@ -15,7 +29,10 @@ version = "1.9.0"
 description = "Create and process JSON data with C++ headers."
 repository = "https://github.com/danielaparker/jsoncons"
 keywords = ["json", "c++"]
-license = "BSL-1.0 AND Apache-2.0 AND BSD-3-Clause AND MIT AND Zlib AND LicenseRef-Unicode-ConvertUTF"
+# The terms for the adaptation from Hacker's Delight in detail/a5hash.hpp:147-163
+# remain unresolved. So do the placement of the ConvertUTF and RFC notices,
+# the base64 change marking and the scope of the Boost and MongoDB notices.
+license = "BSL-1.0 AND Apache-2.0 AND LicenseRef-IETF-TLP-4.0-Code AND MIT AND Zlib AND LicenseRef-Unicode-ConvertUTF"
 # include/ holds the jsoncons and jsoncons_ext directories upstream installs
 # (CMakeLists.txt:51-53).  LICENSE carries the Boost terms;
 # jsoncons/detail/grisu3.hpp and a5hash.hpp carry their MIT notices inline.
@@ -58,10 +75,19 @@ license = "BSL-1.0 AND Apache-2.0 AND BSD-3-Clause AND MIT AND Zlib AND LicenseR
 #   utils/is_cstring.hpp.
 # The JSON Schema meta-schemas embedded in
 # jsoncons_ext/jsonschema/draft*/schema_draft*.hpp (json-schema.org) carry
-# no notice of their own.
+# no notice of their own. The terms for those editions remain unresolved.
 include = [
   "LICENSE",
+  "LICENSE.Apache-2.0",
+  "LICENSE.ConvertUTF",
+  "LICENSE.RFC7049",
+  "LICENSE.base64",
+  "LICENSE.tinycbor",
+  "LICENSE.yyjson",
+  "NOTICE.Boost",
+  "acknowledgements.md",
   "include",
+  "patches",
 ]
 
 # Header-only: the core is included as <jsoncons/json.hpp> and each extension
