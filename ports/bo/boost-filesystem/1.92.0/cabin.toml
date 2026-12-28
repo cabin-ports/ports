@@ -14,6 +14,10 @@ version = "1.92.0"
 description = "Inspect and manipulate files and paths from C++."
 repository = "https://github.com/boostorg/filesystem"
 keywords = ["filesystem", "boost"]
+# src/path.cpp:35-50 quotes Apple's documentation and two posts to the
+# unix-porting and applescript-users lists. doc/reference.html repeats the
+# documentation excerpt in footnote 4. doc/do_list.html:25-77 also quotes
+# Zach Laine and Scott McMurray. Terms for these passages remain unresolved.
 license = "BSL-1.0"
 # `include` lists the tree without doc/POSIX_filename_encoding.txt, a working
 # note that quotes a 2001 linux-utf8 mailing-list post verbatim, with no grant.
