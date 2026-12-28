@@ -47,21 +47,25 @@ keywords = ["c++", "utilities"]
 # Boehm-GC-without-fee: STLport's notice in bslstp, bdlde's
 #   utf8checkinginstreambufwrapper and bdls_fdstreambuf.
 # HPND-sell-variant: SGI's STL notice in bslstp_hash.h and bslstp_slist.h.
-# RSA-MD: bdlde_md5.cpp.
+# RSA-MD: bdlde_md5.cpp is derived from the RSA Data Security, Inc.
+# MD5 Message-Digest Algorithm.
 # Unicode-3.0: bslfmt_formatterunicodedata's tables.
 # Unicode-DFS-2016: baltzo_windowstimezoneutil's CLDR 32 time-zone table.
 # BSD-3-Clause: PCRE's notice in bdlpcre_regex.h and the Intel decimal
 #   library (thirdparty/inteldfp/eula.txt).
-# CC0-1.0: SipHash.  Unlicense: wyhash.  SpookyHash is public domain.
-# balxml_minireader.cpp credits its UTF-8 encoder to libxml2; it is the
-#   RFC 2044 table written out, so it adds no term.
+# CC0-1.0: SipHash.  Unlicense: wyhash.
+# LicenseRef-PublicDomain: Bob Jenkins marks SpookyHash public domain.
+# balxml_minireader.cpp credits LibXml2 for its UTF-8 encoder. The
+#   matching notice and terms for that adaptation remain unresolved.
 # Twelve files carry a "Property of Bloomberg L.P." or "Bloomberg Finance
 #   L.P." legend naming a BLP or BFLP license agreement, and no Apache
 #   header: ten generated ones (e.g. balxml_decoderoptions.h) and
-#   bdlmt_signaler.{h,cpp}.  Bloomberg publishes them in its repository,
-#   whose LICENSE is Apache-2.0.
-# bdlde quotes RFC 3629, 2781 and 1952 text in comments, which adds no term.
-license = "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND MIT WITH fmt-exception AND MIT AND Boehm-GC-without-fee AND HPND-sell-variant AND RSA-MD AND Unicode-3.0 AND Unicode-DFS-2016 AND BSD-3-Clause AND CC0-1.0 AND Unlicense"
+#   bdlmt_signaler.{h,cpp}. How the repository license applies to those
+#   files and to code marked internal in bsls_buildtarget.h is unresolved.
+# Notices for the JSONTestSuite and Unicode data, changes to Ryu and
+#   STLport and excerpts from RFCs, cxxabi.h, sys/elf.h and N3911
+#   remain unresolved.
+license = "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND MIT WITH fmt-exception AND MIT AND Boehm-GC-without-fee AND HPND-sell-variant AND RSA-MD AND Unicode-3.0 AND Unicode-DFS-2016 AND BSD-3-Clause AND CC0-1.0 AND Unlicense AND LicenseRef-PublicDomain"
 # The components' headers and sources, the bundled Intel decimal and Ryu
 # libraries, and the license texts; the test drivers (*.t.cpp), package
 # documentation and build metadata stay out.
@@ -2589,6 +2593,7 @@ include = [
   "thirdparty/Microsoft-STL-LICENSE.txt",
   "thirdparty/Microsoft-STL-NOTICE.txt",
   "thirdparty/Microsoft-STL-README.md",
+  "thirdparty/bbryu/CONTRIBUTORS",
   "thirdparty/bbryu/LICENSE-Apache2",
   "thirdparty/bbryu/LICENSE-Boost",
   "thirdparty/bbryu/blp_common.h",
