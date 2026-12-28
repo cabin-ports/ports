@@ -6,7 +6,13 @@ strip-prefix = "interprocess-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 quotes the supporting documentation notices in
+# boost/interprocess/streams/bufferstream.hpp and
+# boost/interprocess/sync/posix/mutex.hpp.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-supporting-notices.patch",
+]
 
 [package]
 name = "cabin-ports/boost-interprocess"
@@ -20,6 +26,8 @@ keywords = ["ipc", "boost"]
 # test files, SGI's on the two streams/ headers.
 # include/boost/interprocess/detail/win32_api.hpp:1746 credits an MSDN sample
 # for get_last_bootup_time; its copyright significance is uncertain.
+# Terms for the glibc adaptation in detail/workaround.hpp and the
+# quoted pseudocode in sync/detail/condition_algorithm_8a.hpp remain open.
 license = "BSL-1.0 AND HPND-sell-variant"
 
 [dependencies]
