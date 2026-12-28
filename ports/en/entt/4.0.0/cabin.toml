@@ -14,7 +14,7 @@ description = "Build C++ games with an entity component system."
 repository = "https://github.com/skypjack/entt"
 keywords = ["ecs", "games"]
 license = "MIT"
-include = ["LICENSE", "src"]
+include = ["AUTHORS", "LICENSE", "src"]
 
 # Header-only, as upstream's CMake interface target EnTT::EnTT
 # (CMakeLists.txt:86-96): src/ is the include root in the build tree, and
