@@ -37,7 +37,16 @@ strip-prefix = "yas-7.1.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0002-include-cstdlib.patch"]
+#
+# For base64.hpp, patch 0003 takes the modp_b64 1.3 notice from
+# third_party/modp_b64/modp_b64.cc:10-38 in Chromium 1456372b.
+# NOTICE.MIT pairs the credits in RapidJSON 1.1.0 internal/dtoa.h
+# and nlohmann/json 64d6daa7 src/json.hpp with the MIT text from
+# RapidJSON 1.1.0 license.txt:53-57.
+patches = [
+  "patches/0002-include-cstdlib.patch",
+  "patches/0003-add-the-encoding-notices.patch",
+]
 
 # Upstream's, vcpkg's and ConanCenter's name.
 [package]
@@ -53,7 +62,7 @@ keywords = ["serialization", "c++"]
 # Avanesov Tigran for its UTF-8 conversion; their copyright significance is
 # uncertain.
 license = "BSL-1.0 AND MIT AND BSD-3-Clause"
-include = ["README.md", "include", "patches"]
+include = ["LICENSE.modp_b64", "NOTICE.MIT", "README.md", "include", "patches"]
 
 # Consumers include <yas/serialize.hpp> and <yas/std_types.hpp>.  The Boost
 # and Abseil type support stays opt-in through YAS_SERIALIZE_BOOST_TYPES and
