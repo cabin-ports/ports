@@ -3,6 +3,10 @@ url = "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.ta
 checksum = "sha256:879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4"
 format = "tar.gz"
 strip-prefix = "curl-8.24.0"
+# 0001 restores the OpenSSH 4.6p1 notice for Curl_get_pathname in
+# lib/vssh/vssh.c from curl/curl cd3463d99e2d940058a8a1e65ead7a4304792150,
+# lib/curl_path.c:101-117.
+patches = ["patches/0001-add-the-openssh-notice.patch"]
 # Upstream's build generates it; the defines below hold its settings.
 empty-files = ["lib/curl_config.h"]
 
@@ -17,7 +21,19 @@ keywords = ["http", "ftp", "tls", "network"]
 # COPYING, and the ISC license of lib/curlx/inet_ntop.c, lib/curlx/inet_pton.c,
 # and part of lib/vssh/vssh.c.
 license = "curl AND ISC"
-include = ["COPYING", "README", "include/curl", "lib"]
+# The terms for the Dancer material in lib/vdns/hostip4.c, the OWASP and
+# Windows examples in lib/vtls/openssl.c and the POSIX quotation in
+# lib/curlx/basename.c remain unresolved. The notices required for RFC
+# excerpts and protocol diagrams in lib/ are also unsettled.
+include = [
+  "COPYING",
+  "ISC-OpenSSH.txt",
+  "README",
+  "docs/THANKS",
+  "include/curl",
+  "lib",
+  "patches",
+]
 
 # Requests the openssl port's own build of OpenSSL in place of the system's.
 [features]
