@@ -14,30 +14,15 @@ version = "1.92.0"
 description = "Perform linear algebra with tensors, matrices and vectors."
 repository = "https://github.com/boostorg/ublas"
 keywords = ["linear-algebra", "boost"]
+# operation_sparse.hpp credits MTL for the scaled additions and Alexei
+# Novakov for improvements. The MTL version, extent of reuse and applicable
+# terms remain unresolved.
 license = "BSL-1.0"
-# `include` leaves out doc/, which nothing here builds: doc/js bundles jQuery
-# 1.3.2 (MIT or GPL) and jquery.toc-gw.js (Apache-2.0) without their licence
-# texts.
-include = [
-  ".appveyor.yml",
-  ".ci",
-  ".gitattributes",
-  ".travis.yml",
-  "CMakeLists.txt",
-  "Changelog",
-  "IDEs",
-  "README.md",
-  "benchmarks",
-  "clblas.jam",
-  "examples",
-  "include",
-  "index.html",
-  "meta",
-  "opencl.jam",
-  "test",
-  "LICENSE_1_0.txt",
-  "patches",
-]
+# Keep all library headers and contributor credits. The optional
+# CI script adapts a blog post and a test takes data from the LAPACK
+# Users' Guide. The manual bundles jQuery and jquery.toc-gw.js without
+# their license texts. Leave out the development and documentation trees.
+include = ["Changelog", "LICENSE_1_0.txt", "README.md", "include", "meta", "patches"]
 
 [dependencies]
 "cabin-ports/boost-concept-check" = "=1.92.0"
