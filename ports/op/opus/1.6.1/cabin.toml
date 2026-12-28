@@ -3,6 +3,14 @@ url = "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
 checksum = "sha256:6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
 format = "tar.gz"
 strip-prefix = "opus-1.6.1"
+# 0001 supplies the BSD-3-Clause text that celt/mini_kfft.c refers to.
+# Both files are from mborgerding/kissfft at
+# de93ec32a1bed6360d6c37a71bea4d984394bb42, with SHA-256 digests
+# COPYING
+# a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6
+# LICENSES/BSD-3-Clause
+# 4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed
+patches = ["patches/0001-add-the-kiss-fft-license.patch"]
 
 # The public headers in their installed layout, so consumers can write
 # <opus.h> or <opus/opus.h>.  Upstream's include/ is not exported: it also
@@ -34,8 +42,21 @@ description = "Encode and decode speech and audio for interactive transmission."
 repository = "https://gitlab.xiph.org/xiph/opus"
 keywords = ["audio", "opus"]
 license = "BSD-3-Clause AND BSD-2-Clause"
-# BSD-3-Clause (COPYING).
-include = ["COPYING", "celt", "include", "public", "silk", "src"]
+# In addition to the terms in COPYING, the comparator uses KISS FFT
+# from celt/mini_kfft.c. The pstdint.h edition and notice
+# for the stdint test in include/opus_types.h:44-58 and its public copy
+# remain unresolved.
+include = [
+  "AUTHORS",
+  "COPYING",
+  "celt",
+  "include",
+  "licenses/kissfft",
+  "patches",
+  "public",
+  "silk",
+  "src",
+]
 
 # libopus as upstream's builds compile it by default: the
 # floating-point codec with the float API, without custom modes or the
