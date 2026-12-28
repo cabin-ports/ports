@@ -3,6 +3,13 @@ url = "https://github.com/capnproto/capnproto/archive/refs/tags/v1.5.0.tar.gz"
 checksum = "sha256:d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a"
 format = "tar.gz"
 strip-prefix = "capnproto-1.5.0"
+# Patch 0001 supplies the notice for the MSVC code copied into
+# c++/src/kj/exception.c++:1271-1278. NOTICE.stack_unwinding quotes
+# boost/exception/uncaught_exception_count.hpp:1-4 in
+# panaseleus/stack_unwinding at 91fbf828976071aa2008332639d1d503b9e601c2.
+# LICENSE_1_0.txt is https://www.boost.org/LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = ["patches/0001-add-the-stack-unwinding-notice.patch"]
 
 [package]
 name = "cabin-ports/capnproto"
@@ -14,17 +21,24 @@ keywords = ["serialization", "rpc"]
 # one doc/install.md:21 states.
 cxx-standard = "c++17"
 interface-cxx-standard = "c++14"
-# BSD-3-Clause: the socketpair code in c++/src/kj/async-io-win32.c++:66-183
-# and the Protocol Buffers code in c++/src/kj/string.c++:253-574.  The
-# libb64-derived code (c++/src/kj/encoding.c++:692) and the SHA-1
-# (c++/src/kj/compat/http.c++:41-58) are public domain.
-# c++/src/kj/hash.c++:28 credits libc++ for its murmur2 hash; its copyright
-# significance is uncertain.
-# c++/src/kj/exception.c++:1229 and :1271 credit Evgeny Panasyuk's
-# stack_unwinding for its pre-C++17 uncaught-exception count; its copyright
-# significance is uncertain.
-license = "MIT AND BSD-3-Clause"
-include = ["LICENSE", "c++/src/kj", "c++/src/capnp"]
+# Within c++/src/kj, async-io-win32.c++:66-183 carries the socketpair BSD
+# notice. string.c++:253-574 identifies Google's Protocol Buffers code as
+# BSD. The applicable Protocol Buffers notice remains unconfirmed.
+# encoding.c++:692 credits libb64 and compat/http.c++:41-58 credits Steve Reid
+# for SHA-1. Both passages identify their source as public domain.
+# hash.c++:28 credits libc++ for Murmur2. Its revision and terms are unresolved.
+# exception.c++:1229,1271 credits Evgeny Panasyuk's stack_unwinding (BSL-1.0)
+# for the pre-C++17 exception count. The exact import revision is unknown.
+license = "MIT AND BSD-3-Clause AND BSL-1.0 AND LicenseRef-PublicDomain"
+include = [
+  "CONTRIBUTORS",
+  "LICENSE",
+  "LICENSE_1_0.txt",
+  "NOTICE.stack_unwinding",
+  "c++/src/kj",
+  "c++/src/capnp",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/openssl" = { version = "=4.1.0", optional = true }
