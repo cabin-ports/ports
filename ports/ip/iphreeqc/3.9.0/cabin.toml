@@ -17,7 +17,12 @@ keywords = ["geochemistry", "modeling"]
 # nvector, nvector_serial, sundialsmath and sundialstypes).  CC-BY-SA-3.0: the
 # Stack Overflow code in src/phreeqcpp/Phreeqc.h's c99_vsnprintf and
 # c99_snprintf (:2139-2161), which only MSVC older than 19.0 compiles.
-license = "LicenseRef-USGS-PHREEQC-User-Rights-Notice AND BSD-3-Clause AND CC-BY-SA-3.0"
+# Phreeqc.h cites Stack Overflow question 2915672. The answer, attribution
+# and terms remain uncertain. How to provide the USGS acknowledgment
+# and access to the original distribution is also unresolved.
+# PBasic.cpp and PBasic.h state the separate p2c 1.20 runtime permission
+# (LicenseRef-p2c-runtime).
+license = "LicenseRef-USGS-PHREEQC-User-Rights-Notice AND BSD-3-Clause AND CC-BY-SA-3.0 AND LicenseRef-p2c-runtime"
 include = [
   "doc/NOTICE",
   "src/CSelectedOutput.cpp",
