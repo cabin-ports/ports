@@ -25,9 +25,15 @@ license = "LGPL-2.1-or-later AND MIT"
 # 2007-12), Copyright (C) 1991-2004 Free Software Foundation, Inc.,
 # LGPL-2.1-or-later.  Not ported: plistutil, the Cython bindings, the
 # documentation, the tests and the fuzzers.
+# Upstream also ships COPYING (GPL 2) alongside the library licenses.
+# Whether the memmem fallback needs a separate change notice remains
+# unresolved.
 include = [
+  "AUTHORS",
+  "COPYING",
   "COPYING.LESSER",
   "include",
+  "libcnary/COPYING",
   "libcnary/include",
   "libcnary/node.c",
   "libcnary/node_list.c",
