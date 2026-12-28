@@ -10,6 +10,9 @@ version = "0.2.5"
 description = "Parse and emit YAML documents in C."
 repository = "https://github.com/yaml/libyaml"
 keywords = ["yaml", "c"]
+# src/reader.c:215-221 reproduces the UTF-8 table from RFC 3629 section 3.
+# Lines 322-325 adapt the diagram in RFC 2781 section 2.1 with added bounds.
+# The notice requirements for both excerpts remain unresolved.
 license = "MIT"
 include = ["License", "include", "src"]
 # Upstream's sources and yaml.h are C89; C11 is the oldest standard
