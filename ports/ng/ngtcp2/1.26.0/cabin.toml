@@ -11,6 +11,7 @@ version = "1.26.0"
 description = "Use the QUIC transport protocol in network applications."
 repository = "https://github.com/ngtcp2/ngtcp2"
 keywords = ["quic", "networking"]
+# ngtcp2.h credits libcurl for the WIN32 definition. Whether curl's notice applies is unresolved.
 license = "MIT"
 include = ["AUTHORS", "COPYING", "lib"]
 
