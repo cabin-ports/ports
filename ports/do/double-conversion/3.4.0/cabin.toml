@@ -11,7 +11,7 @@ description = "Convert double-precision values between binary and decimal forms.
 repository = "https://github.com/google/double-conversion"
 keywords = ["floating-point", "conversion"]
 license = "BSD-3-Clause"
-include = ["LICENSE", "double-conversion"]
+include = ["AUTHORS", "COPYING", "LICENSE", "double-conversion"]
 
 # The static library upstream's CMake builds by default: its eight
 # sources, no defines, and the source root as the public include
