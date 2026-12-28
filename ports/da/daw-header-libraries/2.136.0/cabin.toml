@@ -3,6 +3,14 @@ url = "https://github.com/beached/header_libraries/archive/refs/tags/v2.136.0.ta
 checksum = "sha256:b219dddac0e66700b4e62ba3f531d6c7a5d1208c46494e0b28bd85e1c657f530"
 format = "tar.gz"
 strip-prefix = "header_libraries-2.136.0"
+# LICENSE_1_0.txt is https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# LICENSE.LLVM is mlir/LICENSE.TXT from
+# https://github.com/llvm/llvm-project/tree/llvmorg-19.1.0 (SHA-256
+# 94b301bb652ae351f5941655bf533f1a136300ad1396be7452c8a04ff2c91374).
+# It matches the opening of libcxx/LICENSE.TXT through the LLVM exceptions
+# and third-party section, before the legacy licenses.
+patches = ["patches/0001-add-the-boost-and-llvm-licenses.patch"]
 
 [package]
 name = "cabin-ports/daw-header-libraries"
@@ -18,9 +26,17 @@ keywords = ["algorithms", "c++"]
 # without credit (compared with 13.2): some 150 lines of its doxygen comments
 # word for word, such as those of capacity() and reserve() (:715-741), and
 # code with its private members renamed (_M_is_local as m_is_local), so
-# libstdc++'s terms are declared for it.
+# libstdc++'s terms are declared for it. The exact GSL and libstdc++ sources
+# and their notices remain unresolved.
 license = "BSL-1.0 AND Apache-2.0 WITH LLVM-exception AND MIT AND GPL-3.0-or-later WITH GCC-exception-3.1"
-include = ["LICENSE.md", "readme.md", "include"]
+include = [
+  "LICENSE_1_0.txt",
+  "LICENSE.LLVM",
+  "LICENSE.md",
+  "readme.md",
+  "include",
+  "patches",
+]
 
 # Consumers include <daw/daw_string_view.h> and so on.
 [target.daw-header-libraries]
