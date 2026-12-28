@@ -3,6 +3,13 @@ url = "https://github.com/xdf-modules/libxdf/archive/refs/tags/v1.0.4.tar.gz"
 checksum = "sha256:7c51376085d93b736d50a85a1e437f25596a924547b9755e34723c74e21b83e3"
 format = "tar.gz"
 strip-prefix = "libxdf-1.0.4"
+# The smarc sources use LGPLv3 or later. The patch adds the LGPLv3
+# and GPLv3 texts from the Free Software Foundation.
+# https://www.gnu.org/licenses/lgpl-3.0.txt
+# (sha256:e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118).
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# (sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-add-the-lgplv3-and-gplv3-texts.patch"]
 
 # Upstream installs only xdf.h (CMakeLists.txt:49, :72); the copy keeps smarc/
 # and the archive root off consumers' include path.
@@ -21,7 +28,18 @@ keywords = ["xdf", "data"]
 license = "BSD-2-Clause AND LGPL-3.0-or-later"
 # The bundled pugixml/ stays out: pugixml is the dependency below, as in
 # upstream's default build.
-include = ["LICENSE", "README.md", "THIRD-PARTY-NOTICES.md", "include", "smarc", "xdf.cpp", "xdf.h"]
+include = [
+  "COPYING.GPL-3.0",
+  "COPYING.LGPL-3.0",
+  "LICENSE",
+  "README.md",
+  "THIRD-PARTY-NOTICES.md",
+  "include",
+  "patches",
+  "smarc",
+  "xdf.cpp",
+  "xdf.h",
+]
 
 [dependencies]
 "cabin-ports/pugixml" = "=1.16.0"
