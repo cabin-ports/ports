@@ -21,6 +21,7 @@ keywords = ["compression", "bzip2"]
 license = "bzip2-1.0.6"
 include = [
   "LICENSE",
+  "README",
   "include",
   "blocksort.c",
   "bzlib.c",
