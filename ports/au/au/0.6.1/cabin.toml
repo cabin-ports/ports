@@ -3,6 +3,10 @@ url = "https://github.com/aurora-opensource/au/archive/refs/tags/0.6.1.tar.gz"
 checksum = "sha256:40c4ecf782bfc7fa7aa14ccd8d10fcc93e195ff6b2bcdcc9a0d95c75f0c76a04"
 format = "tar.gz"
 strip-prefix = "au-0.6.1"
+# Credit the cppreference pages named in au/stdx/ and describe Au's
+# changes. The license information comes from cppreference's FAQ,
+# revision 142181, and its Copyrights page, revision 109220.
+patches = ["patches/0001-credit-the-cppreference-backports.patch"]
 
 [package]
 name = "cabin-ports/au"
@@ -10,14 +14,16 @@ version = "0.6.1"
 description = "Express and convert physical quantities with C++ units."
 repository = "https://github.com/aurora-opensource/au"
 keywords = ["units", "c++"]
-license = "Apache-2.0"
-# au/stdx/ credits its backports of C++17/20 and Library Fundamentals TS
-# facilities as "adapted from" cppreference; their copyright significance is
-# uncertain.
+# Au's commit 217e01ca describes copying and adapting cppreference
+# implementations for C++14. LicenseRef-cppreference-2022 records the
+# site's CC BY-SA 3.0 and unversioned GFDL statement. The source revisions
+# and the scope of those terms for the code remain unresolved.
+license = "Apache-2.0 AND LicenseRef-cppreference-2022"
 # The headers of upstream's CMake target Au::au.  Not ported: testing.hh and
 # chrono_policy_validation.hh, googletest helpers with their own targets.
 include = [
   "LICENSE.txt",
+  "NOTICE.cppreference",
   "au/abstract_operations.hh",
   "au/au.hh",
   "au/chrono_interop.hh",
@@ -244,6 +250,7 @@ include = [
   "au/view.hh",
   "au/wrapper_operations.hh",
   "au/zero.hh",
+  "patches",
 ]
 
 # Consumers write "au/au.hh" or "au/units/meters.hh", as with upstream's CMake
