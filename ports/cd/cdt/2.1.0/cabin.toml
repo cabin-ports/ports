@@ -14,6 +14,9 @@ license = "MPL-2.0 AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception"
 # CDT/LICENSE (MPL-2.0) covers the library; CDT/include/predicates.h is
 # BSD-3-Clause (CDT/LICENSE-predicates.txt) and portable_nth_element.hpp is
 # Apache-2.0 WITH LLVM-exception (CDT/LICENSE-LLVM.txt).
+# CDT names its libc++ source. Whether it identifies its wrapper and
+# Boost fallback clearly enough under CDT/LICENSE-LLVM.txt:101-102 is open.
+# docs/README.md retains the contributor list and attribution template.
 include = [
   "CDT/LICENSE",
   "CDT/LICENSE-LLVM.txt",
@@ -21,6 +24,7 @@ include = [
   "CDT/extras",
   "CDT/include",
   "LICENSE",
+  "docs/README.md",
 ]
 
 # Header-only, upstream's default mode, with the headers at the include root
