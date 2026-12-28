@@ -15,7 +15,13 @@ keywords = ["audio", "tracker"]
 # BSD-3-Clause: src/mkstemp.c and src/depackers/xfnmatch.c.
 # LicenseRef-PublicDomain: the components docs/CREDITS lists as public domain
 # (MD5, XZ Embedded, stb_vorbis, ptpopen and others).
-license = "MIT AND 0BSD AND ISC AND BSD-3-Clause AND LicenseRef-PublicDomain"
+# src/loaders/vorbis.c:2017-2084 identifies a table copied from
+# the Vorbis specification. The edition is unclear. The decoder
+# separately offers MIT or the Unlicense.
+# The terms for checks merged from the old PowerPack sources in
+# src/depackers/ppdepack.c:6-18 remain unresolved.
+# src/depackers/lzx.c:125-128 quotes unlzx.c, whose terms are unknown.
+license = "MIT AND 0BSD AND ISC AND BSD-3-Clause AND LicenseRef-PublicDomain AND LicenseRef-Vorbis-Spec"
 include = ["docs/COPYING", "docs/CREDITS", "include", "src"]
 
 # The sources of upstream's static xmp library (CMakeLists.txt:69,
