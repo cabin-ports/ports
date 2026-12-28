@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/IETF-NOTICE.txt
+@@ -0,0 +1,12 @@
++include/cpr/cookies.h, comment on Cookies::encode
++
++IETF RFC 6265, HTTP State Management Mechanism, section 4.1.1
++A. Barth, April 2011
++https://www.rfc-editor.org/rfc/rfc6265.html#section-4.1.1
++Copyright (c) 2011 IETF Trust and the persons identified as the document authors. All rights reserved.
++
++The paragraph on encoding arbitrary cookie values is quoted unchanged.
++For this excerpt see IETF Trust Legal Provisions 4.0, section 3.c.iii,
++effective December 28, 2009, which covers unmodified portions of IETF
++documents and specifies attribution and retained notices.
++https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
