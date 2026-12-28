@@ -3,6 +3,11 @@ url = "https://github.com/CrowCpp/Crow/archive/refs/tags/v1.3.5.tar.gz"
 checksum = "sha256:4783bb3522b1de2e6300efd337ac2e234fa8f7fe9853131ee53ee47bf90cf03f"
 format = "tar.gz"
 strip-prefix = "Crow-1.3.5"
+# Copy the license comment in nginx/nginx release-1.21.4 docs/text/LICENSE
+# and the copyright in boostorg/uuid boost-1.92.0 at
+# include/boost/uuid/detail/sha1.hpp:4.
+# NOTICE.StackOverflow names the matching answer revisions and changes.
+patches = ["patches/0001-include-source-notices.patch"]
 
 [package]
 name = "cabin-ports/crow"
@@ -10,17 +15,29 @@ version = "1.3.5"
 description = "Build web applications with the Crow C++ framework."
 repository = "https://github.com/CrowCpp/Crow"
 keywords = ["web", "c++"]
-# include/crow/utility.h:373 and :433 and http_response.h:8 credit Stack Overflow answers for gen_seq, a
-# parameter-pack type test and an S_ISREG fallback; their copyright significance is uncertain.
-license = "BSD-3-Clause AND MIT AND ISC AND BSD-2-Clause AND BSL-1.0"
+# utility.h:373 and :433 link two Stack Overflow questions. The sequence and
+# contains definitions match answers 13073076 (CC BY-SA 3.0) and 2121434
+# (2.5). The S_ISREG fallback in http_response.h:13 matches the cited
+# answer 62371749 (4.0), allowing for comments and whitespace throughout.
+# The revisions, copyright significance and compatibility remain open.
+license = "BSD-3-Clause AND MIT AND ISC AND BSD-2-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-2.5 AND CC-BY-SA-4.0"
 # BSD-3-Clause (LICENSE).  Code from elsewhere:
 # - http_parser_merged.h and query_string.h: http-parser (MIT) and qs_parse (MIT),
-#   with the notices in README.md:110-205.
+#   with notices in README.md:113-156.
 # - TinySHA1.hpp: ISC-style permission notice in the file header; its block
 #   transform follows Boost.Uuid's sha1.hpp (BSL-1.0, Copyright 2007 Andy
 #   Tompkins), credited at :23-24.
-# - mime_types.h: generated from nginx's mime.types (BSD-2-Clause).
-include = ["LICENSE", "README.md", "include"]
+# - mime_types.h: the original 110 pairs match nginx 1.21.4 mime.types
+#   (BSD-2-Clause). Crow added gz later. The nginx and Boost revisions are unknown.
+include = [
+  "LICENSE",
+  "LICENSE.nginx",
+  "NOTICE.Boost-Uuid",
+  "NOTICE.StackOverflow",
+  "README.md",
+  "include",
+  "patches",
+]
 # Upstream's stated requirement (docs/getting_started/setup/linux.md:5).
 # Not ported: HTTPS/WSS (CROW_ENABLE_SSL), compression (CROW_ENABLE_COMPRESSION),
 # the Boost.Asio backend and the amalgamated crow_all.h; upstream's defaults are off.
