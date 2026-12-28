@@ -11,6 +11,7 @@ description = "Implement STL-style iterators and views using C++14 templates."
 repository = "https://github.com/boostorg/stl_interfaces"
 keywords = ["iterators", "boost"]
 license = "BSL-1.0"
+# Terms for the C++17 requirements table in doc/tutorial.qbk:561-676 remain unresolved.
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
