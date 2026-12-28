@@ -6,7 +6,14 @@ strip-prefix = "csv-parser-5.8.0"
 # Upstream probes floating std::from_chars for the library and its clients.
 # The bundled classify_scalar misses libc++ targets that support it without
 # __cpp_lib_to_chars. Use libc++'s deployment check, as in the standalone port.
-patches = ["patches/0001-detect-libcxx-floating-from-chars.patch"]
+#
+# Patch 0002 supplies LICENSE.txt as referenced by string_view.hpp,
+# from https://www.boost.org/LICENSE_1_0.txt
+# (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+patches = [
+  "patches/0001-detect-libcxx-floating-from-chars.patch",
+  "patches/0002-add-the-boost-software-license-text.patch",
+]
 
 # vcpkg's name.  Built as upstream's regular multi-header form (the
 # single-header file is a generated release asset, not in the archive).
@@ -19,7 +26,7 @@ description = "Parse CSV data with C++ iterators."
 repository = "https://github.com/vincentlaucsb/csv-parser"
 keywords = ["csv", "c++"]
 license = "MIT AND BSL-1.0"
-include = ["LICENSE", "README.md", "include", "patches"]
+include = ["LICENSE", "LICENSE.txt", "README.md", "include", "patches"]
 
 # Consumers include <csv.hpp>.
 [target.csv]
