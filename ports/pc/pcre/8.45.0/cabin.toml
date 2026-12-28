@@ -3,6 +3,9 @@ url = "https://sourceforge.net/projects/pcre/files/pcre/8.45/pcre-8.45.tar.gz"
 checksum = "sha256:4e6ce03e0336e8b4a3d6c2b70b1c5e18590a5673a98186da90d4f33c23defc09"
 format = "tar.gz"
 strip-prefix = "pcre-8.45"
+# Patch 0001 adds the Unicode notice from https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-add-unicode-license.patch"]
 # Both builds configure pcrecpp's pcrecpparg.h and pcre_stringpiece.h from
 # their .in templates (configure.ac:483-575, CMakeLists.txt:244-264 and
 # :429-437).  The copy steps below fill in what configure writes with
@@ -57,10 +60,13 @@ version = "8.45.0"
 description = "Match text with the original PCRE library for Perl-compatible regular expressions."
 homepage = "https://www.pcre.org/"
 keywords = ["regex", "pcre"]
-license = "BSD-3-Clause"
+# All three code-unit widths use the Unicode 7.0.0 tables in pcre_ucd.c.
+license = "BSD-3-Clause AND Unicode-3.0"
 include = [
   "COPYING",
   "LICENCE",
+  "LICENSE.Unicode-3.0",
+  "patches",
   "config.h",
   "include",
   "pcre_internal.h",
