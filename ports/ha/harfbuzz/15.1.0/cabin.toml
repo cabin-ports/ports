@@ -32,7 +32,23 @@ strip-prefix = "harfbuzz-15.1.0"
 # FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
 # ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
 # PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
-patches = ["patches/0001-configure-hb-features-h.patch"]
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# 0003 carries the terms from the commits cited in hb-algs.hh and
+# hb-subset-instancer-solver.cc. The paths and SHA-256 digests are
+# https://github.com/linebender/kurbo/tree/fd839c25ea0c98576c7ce5789305822675a89938
+# LICENSE-MIT: 23c23145f6eac25c28cdcc03d38506a5712a9a8cffb5bd5301457f6173ea696e
+# LICENSE-APACHE: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+# https://github.com/fonttools/fonttools/tree/f73220816264fc383b8a75f2146e8d69e455d398
+# LICENSE: 6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383
+# The cu2qu notices come from LICENSE.external and the header of
+# Lib/fontTools/cu2qu/cu2qu.py at the revision checked for the main link
+# in hb-gpu-cu2qu.hh, https://github.com/fonttools/fonttools/tree/2191a70e03309b5ff8372a30e4f842c954edb8b7
+patches = [
+  "patches/0001-configure-hb-features-h.patch",
+  "patches/0002-add-unicode-data-license.patch",
+  "patches/0003-add-the-kurbo-and-fonttools-notices.patch",
+]
 
 [[package.upstream.copy]]
 from = "src/hb-features.h.in"
@@ -44,14 +60,30 @@ version = "15.1.0"
 description = "Shape text for display using OpenType and other font formats."
 repository = "https://github.com/harfbuzz/harfbuzz"
 keywords = ["fonts", "typography"]
-license = "MIT-Modern-Variant AND MIT AND ISC AND Unicode-3.0"
+license = "MIT-Modern-Variant AND MIT AND ISC AND Unicode-3.0 AND Apache-2.0"
 # Unicode-3.0: src/hb-unicode-emoji-table.hh, from Unicode's emoji-data.txt.
+# hb-algs.hh adapts kurbo (MIT or Apache-2.0). The solver.py cited in
+# hb-subset-instancer-solver.cc comes from fontTools (MIT). For the
+# cu2qu port in hb-gpu-cu2qu.hh, fontTools names Apache-2.0. The source
+# header dates the Google notice to 2015 and LICENSE.external to 2016.
+# The revision used for that port remains unresolved.
+# Which notices apply to other fontTools imports, including the tag
+# lists in hb-subset-input.cc and the port in hb-subset-instancer-iup.cc,
+# remains open. So do the terms for material from Cairo (hb-geometry.hh),
+# GLib (hb-map.hh) and the Mozilla bug report cited in hb.hh.
 # COPYING is the Old MIT license; src/ms-use/COPYING, hb-algs.hh's
 # fasthash and hb-ucd.cc carry their own notices.  The list is src/
 # without src/wasm/sample, whose test.ttf, a Roboto subset, states no
 # licence; the samples are not built.
 include = [
+  "AUTHORS",
   "COPYING",
+  "LICENSE.Apache-2.0",
+  "LICENSE.Unicode-3.0",
+  "LICENSE.fontTools",
+  "LICENSE.kurbo",
+  "NOTICE.cu2qu",
+  "THANKS",
   "patches",
   "src/ArabicPUASimplified.txt",
   "src/ArabicPUATraditional.txt",
