@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,10 @@
++confu_json/concept.hxx, is_shared_ptr and IsSharedPtr
++
++From Jarod42's answer to "Concept for smart pointers" on Stack Overflow,
++January 16, 2021. Joel Bodenmann added typename in revision 2. Jarod42
++kept this block in revision 3. confu_json reformatted the block.
++https://stackoverflow.com/a/65752925
++https://stackoverflow.com/revisions/65752925/2
++https://stackoverflow.com/revisions/65752925/3
++Creative Commons Attribution-ShareAlike 4.0 International
++https://creativecommons.org/licenses/by-sa/4.0/

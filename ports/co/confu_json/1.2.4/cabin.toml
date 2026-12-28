@@ -3,6 +3,9 @@ url = "https://github.com/werto87/confu_json/archive/refs/tags/v1.2.4.tar.gz"
 checksum = "sha256:adb87ecd8181f4ac4bb1eac0fbd9d803ce2f4c5bb7982b84b8a1aa95814228c5"
 format = "tar.gz"
 strip-prefix = "confu_json-1.2.4"
+# Attribute the shared pointer code to the authors of Stack Overflow answer
+# 65752925 (revisions 2 and 3). The matching block is identical in both.
+patches = ["patches/0001-credit-the-shared-pointer-code.patch"]
 
 # The version is the v1.2.4 tag; CMakeLists.txt's `VERSION 0.0.1` is never
 # bumped.
@@ -12,10 +15,11 @@ version = "1.2.4"
 description = "Convert between JSON and user-defined C++ types."
 repository = "https://github.com/werto87/confu_json"
 keywords = ["json", "serialization"]
-include = ["LICENSE.md", "README.md", "confu_json"]
-# confu_json/concept.hxx:20 credits Stack Overflow (questions/65752626) for
-# is_shared_ptr; its copyright significance is uncertain.
-license = "BSL-1.0"
+include = ["LICENSE.md", "NOTICE.StackOverflow", "README.md", "confu_json", "patches"]
+# confu_json/concept.hxx:20-28 credits Stack Overflow. The is_shared_ptr
+# trait and IsSharedPtr concept match the CC-BY-SA-4.0 answer apart from
+# formatting. The revision used and the scope of those terms remain open.
+license = "BSL-1.0 AND CC-BY-SA-4.0"
 
 # Upstream's INTERFACE target (confu_json/CMakeLists.txt:8-31) requires C++20
 # (:31).  cabin-ports/boost-json builds Boost.JSON's compiled library, so a
