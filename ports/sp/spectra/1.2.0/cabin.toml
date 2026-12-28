@@ -3,6 +3,10 @@ url = "https://github.com/yixuan/spectra/archive/refs/tags/v1.2.0.tar.gz"
 checksum = "sha256:fdfccacba1c77d9b4ffefae7258c760c99e3c8a2823ca87ea5b11a50d297a73b"
 format = "tar.gz"
 strip-prefix = "spectra-1.2.0"
+# The patch supplies the MIT terms for include/Spectra/contrib/LOBPCGSolver.h.
+# LICENSE.LOBPCGSolver quotes its credit and license lines, followed by
+# the grant and disclaimer at https://opensource.org/license/mit.
+patches = ["patches/0001-add-the-mit-terms-for-lobpcgsolver.patch"]
 
 [package]
 name = "cabin-ports/spectra"
@@ -13,7 +17,7 @@ keywords = ["eigen", "linear-algebra", "c++"]
 # include/Spectra/contrib/LOBPCGSolver.h is MIT (its own header); every
 # other header is MPL-2.0.  AUTHORS.md carries the attributions.
 license = "MPL-2.0 AND MIT"
-include = ["AUTHORS.md", "LICENSE", "README.md", "include"]
+include = ["AUTHORS.md", "LICENSE", "LICENSE.LOBPCGSolver", "README.md", "include", "patches"]
 
 [dependencies]
 "cabin-ports/eigen3" = "=5.0.1"
