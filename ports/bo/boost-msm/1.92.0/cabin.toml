@@ -6,7 +6,14 @@ strip-prefix = "msm-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+#
+# Patch 0002 includes the Boost 1.92.0 credits for the timing code in
+# ParsingDigits.cpp (Xpressive perf/time_boost.cpp) and the state machine
+# in preface.adoc (MPL example/fsm/player1.cpp).
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-credit-the-boost-tutorial-examples.patch",
+]
 
 [package]
 name = "cabin-ports/boost-msm"
