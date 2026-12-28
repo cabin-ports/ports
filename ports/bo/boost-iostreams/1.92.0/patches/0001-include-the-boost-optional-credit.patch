@@ -1,0 +1,6 @@
+--- /dev/null
++++ b/NOTICE.Boost-Optional
+@@ -0,0 +1,3 @@
++Boost.Optional storage class in include/boost/iostreams/detail/optional.hpp:28-44
++
++Copyright (C) 2003, Fernando Luis Cacciola Carballal.
