@@ -28,7 +28,12 @@ strip-prefix = "luau-0.750"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-include-utility-for-std-exchange.patch"]
+# Patch 0002 adds the Unicode notice from https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = [
+  "patches/0001-include-utility-for-std-exchange.patch",
+  "patches/0002-add-unicode-license.patch",
+]
 
 [package]
 name = "cabin-ports/luau"
@@ -37,9 +42,11 @@ version = "0.750.0"
 description = "Embed a gradually typed scripting language derived from Lua."
 repository = "https://github.com/luau-lang/luau"
 keywords = ["luau", "scripting"]
-license = "MIT"
+# Ast/src/Confusables.cpp derives its table from Unicode 10.0.0 confusables.txt.
+license = "MIT AND Unicode-3.0"
 include = [
   "LICENSE.txt",
+  "LICENSE.Unicode-3.0",
   "lua_LICENSE.txt",
   "README.md",
   "Analysis",
