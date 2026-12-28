@@ -12,7 +12,7 @@ description = "Build audio plug-ins and hosts with the CLAP interface."
 repository = "https://github.com/free-audio/clap"
 keywords = ["audio", "plugins", "clap"]
 license = "MIT"
-include = ["LICENSE", "include"]
+include = ["Contributors.md", "LICENSE", "include"]
 
 # The one directory upstream's CMake installs, include/ with clap/ (CMakeLists.txt:21-30).
 # C11 and C++11 are the standards upstream's compile tests build with
