@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.atan2
+@@ -0,0 +1,11 @@
++njuffa's answer to "atan2 approximation with 11bits in mantissa on x86(with SSE2) and ARM(with vfpv4 NEON)"
++Stack Overflow, 16 September 2017
++https://stackoverflow.com/users/780717
++https://stackoverflow.com/a/46251566
++https://stackoverflow.com/posts/46251566/revisions
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
++
++b2Atan2 in src/math_functions.c adapts fast_atan2f. Box2D renames the
++function, handles (0, 0) separately, uses its own math helpers, moves
++declarations to the assignments and changes braces and formatting.
