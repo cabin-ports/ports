@@ -12,6 +12,9 @@ strip-prefix = "libgo-3.1-stable"
 # Patch 0004 includes <stdexcept> in libgo/common/spinlock.h, which, like
 # anys.h after it, throws std::logic_error (measured, check-linux:
 # "'logic_error' is not a member of 'std'").
+# Patch 0005 supplies LICENSE.md for xhook from microsoft/Detours
+# at c0c0ef9bff2355f97e0c34ba7360116c741ad22a, SHA-256
+# b301808b732cfaa60df2b4b422d78cd97d2a15058b207e7e33f0535ba5170dd6.
 # MIT License notice of libgo/common/spinlock.h, libgo/context/context.h,
 # libgo/context/fcontext.h and libgo/netio/unix/hook.cpp, whose lines 0002,
 # 0003 and 0004 carry (the License's condition that copies include it):
@@ -67,6 +70,7 @@ patches = [
   "patches/0002-rename-fcontext-symbols.patch",
   "patches/0003-declare-select-with-c-linkage-on-macos.patch",
   "patches/0004-include-stdexcept.patch",
+  "patches/0005-include-the-detours-license.patch",
 ]
 
 # Fills in libgo/common/cmake_config.h as CMakeLists.txt:47 configures it with
@@ -84,11 +88,15 @@ version = "3.1.0"
 description = "Schedule stackful coroutines cooperatively in C++11."
 repository = "https://github.com/yyzybb537/libgo"
 keywords = ["coroutines", "concurrency"]
-# MIT also covers libgo/netio/windows/xhook (Windows only): Microsoft Detours (MIT) with its names changed; its files carry no notice.
-# libgo/common/anys.h:180 credits g++'s standard library for its align() helper; its copyright significance is uncertain.
+# The port identifies libgo/netio/windows/xhook as a renamed copy of
+# Microsoft Detours. The files name XHOOKS 1.00.00 without a notice.
+# The Detours revision and the scope of its notice remain unresolved.
+# libgo/common/anys.h:180–193 says align() was copied from the g++
+# standard library. Its version, terms and any exception are unresolved.
 license = "MIT AND BSL-1.0"
 include = [
   "LICENSE",
+  "LICENSE.Detours.md",
   "libgo",
   "patches",
   "third_party/boost.context/LICENSE_1_0.txt",
