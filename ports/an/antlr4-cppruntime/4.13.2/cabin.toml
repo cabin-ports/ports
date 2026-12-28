@@ -37,7 +37,13 @@ strip-prefix = "antlr4-4.13.2"
 # LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-patches = ["patches/0001-include-chrono-in-profiling-atn-simulator.patch"]
+# Patch 0002 adds LICENSE.Apache-2.0 from the CEL project at
+# https://github.com/cel-expr/cel-cpp/blob/c2d3dbd478f67cfdb5b343048501d6bc48ea2918/LICENSE
+# (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-include-chrono-in-profiling-atn-simulator.patch",
+  "patches/0002-add-the-apache-license.patch",
+]
 
 [package]
 name = "cabin-ports/antlr4-cppruntime"
@@ -47,8 +53,10 @@ repository = "https://github.com/antlr/antlr4"
 keywords = ["antlr", "parsing", "c++"]
 # LICENSE.txt is BSD-3-Clause; runtime/Cpp/runtime/src/support/Utf8.cpp:12-16
 # says it is based off Google's cel-cpp internal/utf8.cc, which is Apache-2.0.
+# Utf8.cpp also credits Go through CEL. The exact revisions and the
+# applicable CEL and Go notices remain unresolved.
 license = "BSD-3-Clause AND Apache-2.0"
-include = ["LICENSE.txt", "patches", "runtime/Cpp/runtime/src"]
+include = ["LICENSE.Apache-2.0", "LICENSE.txt", "patches", "runtime/Cpp/runtime/src"]
 # Upstream's minimum is C++17 (runtime/Cpp/README.md:38).
 cxx-standard = "c++17"
 interface-cxx-standard = "c++17"
