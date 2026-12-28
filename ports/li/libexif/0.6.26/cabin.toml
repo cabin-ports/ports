@@ -18,10 +18,8 @@ repository = "https://github.com/libexif/libexif"
 keywords = ["exif", "images"]
 # COPYING is the LGPL 2.1.  Most source headers grant the LGPL version 2 or
 # later; exif-ifd.c, exif-ifd.h and exif-mnote-data.c grant 2.1 or later.
-# libexif/Makefile.in, which automake generated, carries the FSF's
-# permission notice.
-license = "LGPL-2.0-or-later AND LGPL-2.1-or-later AND FSFULLRWD"
-include = ["COPYING", "cabin/config.h", "libexif"]
+license = "LGPL-2.0-or-later AND LGPL-2.1-or-later"
+include = ["AUTHORS", "COPYING", "cabin/config.h", "libexif"]
 
 # libexif.la as libexif/Makefile.am builds it, with the canon, fuji, olympus
 # and pentax makernote libraries it links in (the apple one is disabled
