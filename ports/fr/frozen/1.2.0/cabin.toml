@@ -14,8 +14,10 @@ description = "Define immutable and fixed-size containers in C++ headers."
 repository = "https://github.com/serge-sans-paille/frozen"
 keywords = ["containers", "constexpr"]
 license = "Apache-2.0 AND CC-BY-SA-3.0"
-# CC-BY-SA-3.0: the Wikipedia code in include/frozen/algorithm.h.
-include = ["LICENSE", "include"]
+# CC-BY-SA-3.0 records this port's attribution for the searches in algorithm.h.
+# Their Wikipedia revisions and terms are unresolved. Terms for the code from
+# Stack Overflow question 43639122 in bits/defines.h:30-44 are also unresolved.
+include = ["AUTHORS", "LICENSE", "include"]
 
 # Upstream's header-only frozen::frozen target (CMakeLists.txt:61-86):
 # consumers include <frozen/*.h> from include/, with C++14 or newer
