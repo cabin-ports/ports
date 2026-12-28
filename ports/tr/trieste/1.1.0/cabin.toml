@@ -8,7 +8,14 @@ strip-prefix = "Trieste-1.1.0"
 # parsers/yaml/CMakeLists.txt:18-19).  The patch adds headers that stand in for
 # them for the static build, defining JSON_EXPORT and YAML_EXPORT, the only
 # macros the sources use, empty.
-patches = ["patches/0001-add-the-static-build-export-headers.patch"]
+#
+# Patch 0002 adds the license for the Unicode 15.1.0 data.
+# LICENSE.Unicode-3.0 is https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = [
+  "patches/0001-add-the-static-build-export-headers.patch",
+  "patches/0002-add-unicode-license.patch",
+]
 
 [package]
 name = "cabin-ports/trieste"
@@ -19,7 +26,15 @@ keywords = ["compilers", "c++"]
 # Unicode-3.0: include/trieste/unicode_data.h, generated from Unicode 15.1's
 # UnicodeData.txt.
 license = "MIT AND Unicode-3.0"
-include = ["LICENSE", "include", "parsers/include", "parsers/json", "parsers/yaml", "patches"]
+include = [
+  "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "include",
+  "parsers/include",
+  "parsers/json",
+  "parsers/yaml",
+  "patches",
+]
 # C++20 is stated by README.md:22 and CMakeLists.txt:186 (cxx_std_20).
 cxx-standard = "c++20"
 interface-cxx-standard = "c++20"
