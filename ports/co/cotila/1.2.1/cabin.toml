@@ -3,6 +3,10 @@ url = "https://github.com/calebzulawski/cotila/archive/refs/tags/1.2.1.tar.gz"
 checksum = "sha256:898ebfdf562cd1a3622870e17a703b38559cf2c607b2d5f79e6b3a55563af619"
 format = "tar.gz"
 strip-prefix = "cotila-1.2.1"
+# LICENSE gives the Apache 2.0 notice. Add the full license from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = ["patches/0001-add-apache-license.patch"]
 
 [package]
 name = "cabin-ports/cotila"
@@ -11,7 +15,7 @@ description = "Perform linear algebra at compile time in C++."
 repository = "https://github.com/calebzulawski/cotila"
 keywords = ["linear-algebra", "c++"]
 license = "Apache-2.0"
-include = ["AUTHORS", "LICENSE", "include"]
+include = ["AUTHORS", "LICENSE", "LICENSE.Apache-2.0", "include", "patches"]
 
 # Limitation (measured): det() returns the reciprocal of the determinant, so
 # only a determinant of 1, -1 or 0 comes out right (det of {{4,0,0},{0,3,1},{0,1,2}}
