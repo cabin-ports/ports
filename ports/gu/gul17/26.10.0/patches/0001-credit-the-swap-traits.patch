@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,10 @@
++Stack Overflow answer to "What is a proper way to implement is_swappable to
++test for the Swappable concept?"
++orlp (https://stackoverflow.com/users/565635)
++https://stackoverflow.com/a/26852703
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
++
++The swap_adl_tests helpers and the is_swappable and is_nothrow_swappable
++traits in include/gul17/expected.h adapt this answer through Sy Brand's
++expected header. The code is reformatted and placed in gul17::detail.

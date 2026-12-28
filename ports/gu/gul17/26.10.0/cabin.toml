@@ -3,6 +3,10 @@ url = "https://github.com/gul-cpp/gul17/archive/refs/tags/v26.10.0.tar.gz"
 checksum = "sha256:d8163c6a14a58c5bb064866747b74ab08faa3fe095f7d93986e0cbfa47a029b7"
 format = "tar.gz"
 strip-prefix = "gul17-26.10.0"
+# The notice credits the swap traits from Stack Overflow answer 26852703
+# and links to Creative Commons BY-SA 3.0. README.md lists contributors
+# and the terms of the individual headers.
+patches = ["patches/0001-credit-the-swap-traits.patch"]
 
 # Meson configures version.cc from version.cc.in (src/meson.build:34-40)
 # with the project version (:23), which it reads from LIBNO
@@ -23,7 +27,15 @@ keywords = ["utilities", "c++"]
 # Stack Overflow answer by epatel for the hexdump layout; its copyright
 # significance is uncertain.
 license = "MIT AND BSL-1.0 AND CC0-1.0 AND CC-BY-SA-3.0"
-include = ["LICENSE.md", "debian/copyright", "include", "src"]
+include = [
+  "LICENSE.md",
+  "NOTICE.CC-BY-SA-3.0",
+  "README.md",
+  "debian/copyright",
+  "include",
+  "patches",
+  "src",
+]
 cxx-standard = "c++17"
 
 # Sources as src/meson.build:3-13 lists them, plus the generated version.cc
