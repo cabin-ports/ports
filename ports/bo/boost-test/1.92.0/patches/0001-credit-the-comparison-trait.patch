@@ -1,0 +1,10 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,7 @@
++include/boost/test/tools/floating_point_comparison.hpp uses the
++is_abstract_class_or_function trait from danielschemmel's Stack Overflow
++answer to “Determining if ::std::numeric_limits<T> is safe to instantiate”.
++https://stackoverflow.com/a/16509511
++
++CC BY-SA 3.0
++https://creativecommons.org/licenses/by-sa/3.0/
