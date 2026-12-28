@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/yap/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:e86071098a06fa2faea1549aba5a77617c52adc50be2e5adae24dddc7243e183"
 format = "tar.gz"
 strip-prefix = "yap-boost-1.92.0"
+# doc/examples.qbk credits Boost.Proto. Eleven examples share code with
+# Proto examples. The patch adds their common notice from Boost.Proto
+# 1.92.0, example/calc1.cpp:2-4.
+patches = ["patches/0001-add-boost-proto-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-yap"
@@ -11,6 +15,7 @@ description = "Build expression templates using C++14 or later."
 repository = "https://github.com/boostorg/yap"
 keywords = ["expressions", "boost"]
 license = "BSL-1.0 AND MIT"
+# Proto credits PETE in mixed, tarray, vec3 and vector. Further notices remain unresolved.
 
 [dependencies]
 "cabin-ports/boost-hana" = "=1.92.0"
