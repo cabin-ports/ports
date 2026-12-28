@@ -24,7 +24,9 @@ interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
 # LICENSE is Apache-2.0, and NOTICE records Esri's patent grant.
-# CC-BY-SA-3.0: the Wikipedia code in src/LercLib/Lerc2.cpp.
+# CC-BY-SA-3.0 records this port's attribution for the Fletcher checksum.
+# src/LercLib/Lerc2.cpp:1000-1001 credits Wikipedia and Lucian Plesea's
+# changes but names no revision. The applicable terms remain unresolved.
 #
 # 4.2.0 and 4.3.0 add input size, overflow and decoder bounds checks that
 # this version lacks.
