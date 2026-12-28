@@ -10,7 +10,9 @@ version = "1.92.0"
 description = "Perform arithmetic on intervals of numbers."
 repository = "https://github.com/boostorg/interval"
 keywords = ["arithmetic", "boost"]
-license = "BSL-1.0"
+license = "BSL-1.0 AND LicenseRef-RVInterval-1996"
+# examples/findroot_demo.cpp:11-39 credits RVInterval for the 2D function
+# and carries Ronald Van Iwaarden's 1996 permission notice.
 
 [dependencies]
 "cabin-ports/boost-config" = "=1.92.0"
