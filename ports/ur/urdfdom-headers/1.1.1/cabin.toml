@@ -3,6 +3,11 @@ url = "https://github.com/ros/urdfdom_headers/archive/refs/tags/1.1.1.tar.gz"
 checksum = "sha256:b2ee5bffa51eea4958f64479b4fa273881d82a3bfa1d98686a16f8d8ca6c2350"
 format = "tar.gz"
 strip-prefix = "urdfdom_headers-1.1.1"
+# The patch adds the Apache License 2.0 for the Gazebo code in
+# pose.h and model_state.h. The text comes from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = ["patches/0001-add-the-apache-license.patch"]
 
 [package]
 name = "cabin-ports/urdfdom-headers"
@@ -21,7 +26,7 @@ license = "BSD-3-Clause AND Apache-2.0"
 #   Quatern.cc's GetAsEuler and SetFromEuler (c2dd9b61);
 # - include/urdf_model_state/model_state.h:62-103, from
 #   gazebo/common/Time.cc and Time.hh (4cbe0ceaf3).
-include = ["LICENSE", "include"]
+include = ["LICENSE", "LICENSE.Apache-2.0", "include", "patches"]
 
 # The INTERFACE target urdfdom_headers::urdfdom_headers and the whole
 # include/ tree upstream's CMake installs (CMakeLists.txt:29, :62-65),
