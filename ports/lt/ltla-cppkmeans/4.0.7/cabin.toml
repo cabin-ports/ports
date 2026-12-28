@@ -13,6 +13,7 @@ version = "4.0.7"
 description = "Cluster data with k-means using C++ headers."
 repository = "https://github.com/libscran/kmeans"
 keywords = ["clustering", "k-means"]
+# Terms for the R stats Fortran code credited in RefineHartiganWong.hpp:504 are unresolved.
 license = "MIT"
 include = ["LICENSE", "include"]
 
