@@ -3,6 +3,10 @@ url = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz"
 checksum = "sha256:cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475"
 format = "tar.gz"
 strip-prefix = "cglm-0.9.7"
+# For include/cglm/noise.h use the MIT option in g-truc/glm 1.0.1
+# copying.txt:34-54 and LICENSE from stegu/webgl-noise at 4d4f1f5c
+# (SHA-256 bdafce1bb01517c9ae6c4f3620c01340790b5e9d039ae9e356347d1174250916).
+patches = ["patches/0001-include-the-noise-notices.patch"]
 
 [package]
 name = "cabin-ports/cglm"
@@ -10,8 +14,24 @@ version = "0.9.7"
 description = "Use OpenGL mathematics routines in C."
 repository = "https://github.com/recp/cglm"
 keywords = ["opengl", "math", "c"]
+# noise.h quotes GLM 1.0.1 separately from the initial affine transforms
+# in CREDITS. The webgl-noise license distinguishes Gustavson's Classic
+# noise from Ashima Arts' Simplex noise. Comments in noise.h match the
+# 2D, 3D and 4D Classic dot products. The exact revision is unknown.
+# Terms remain open for the Apple SIMD credit (mat4.h), the separate
+# Apple Open Source note (affine.h), the Khronos forum material (bezier.h)
+# and Gerdelan's tutorial (quat.h). The extent of any use of Stack Overflow
+# answer 57793352 (CC BY-SA 4.0) in simd/neon/mat4.h is unresolved.
 license = "MIT"
-include = ["CREDITS", "LICENSE", "include/cglm", "src"]
+include = [
+  "CREDITS",
+  "LICENSE",
+  "LICENSE.GLM",
+  "LICENSE.webgl-noise",
+  "include/cglm",
+  "patches",
+  "src",
+]
 
 # Upstream's static library from the sources its CMake build lists
 # (CMakeLists.txt:73-121).  The sources build as C11 (CMAKE_C_STANDARD); the
