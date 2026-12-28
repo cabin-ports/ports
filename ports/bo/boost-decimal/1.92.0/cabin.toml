@@ -3,6 +3,12 @@ url = "https://github.com/boostorg/decimal/archive/refs/tags/boost-1.92.0.tar.gz
 checksum = "sha256:943b4ae7982e76894c6aca5158c1fbd4a5170472870b98df15b9d77f7534ce22"
 format = "tar.gz"
 strip-prefix = "decimal-boost-1.92.0"
+# The patch quotes Boost.Math 1.92.0's boost/math/special_functions/
+# {acosh,asinh,atanh}.hpp:3-4. It also adds Berkeley SoftFloat 3e's
+# source/s_approxRecipSqrt32_1.c:7-8 notice and COPYING.txt from
+# ucb-bar/berkeley-softfloat-3 at f74b1e48110ac3a27dd49b787d164e55e42d81d1
+# (SHA-256 145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7).
+patches = ["patches/0001-carry-math-and-softfloat-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-decimal"
@@ -10,7 +16,30 @@ version = "1.92.0"
 description = "Calculate with IEEE 754 decimal floating-point numbers."
 repository = "https://github.com/boostorg/decimal"
 keywords = ["decimal", "numbers", "boost"]
-license = "BSL-1.0"
+# detail/cmath/impl/approx_recip_sqrt_impl.hpp adapts SoftFloat
+# (BSD-3-Clause). The precise Boost.Math revisions, the terms for
+# the Zhang and Jin adaptation in detail/cmath/impl/ellint_impl.hpp
+# and the GCC manual example in detail/i256.hpp remain unresolved.
+license = "BSL-1.0 AND BSD-3-Clause"
+# Keep the headers, module, debugger helpers and credits. The manual's
+# embedded display profiles and the AAPL data have no identified terms,
+# so leave the manual images, sample data and development harnesses out.
+include = [
+  "CMakeLists.txt",
+  "LICENSE",
+  "LICENSE.SoftFloat",
+  "NOTICE.Boost-Math",
+  "NOTICE.SoftFloat",
+  "README.md",
+  "cmake",
+  "doc/decimal_float_and_sqrt.md",
+  "doc/modules/ROOT/pages/copyright.adoc",
+  "extra",
+  "include",
+  "meta/libraries.json",
+  "module/decimal.cxx",
+  "patches",
+]
 
 [target.boost_decimal]
 type = "header-only"
