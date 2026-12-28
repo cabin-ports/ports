@@ -3,6 +3,15 @@ url = "https://github.com/guillaumeblanc/ozz-animation/archive/refs/tags/0.17.0.
 checksum = "sha256:22b4401c77a2be68acb0a8aa2e857f94dbaccfed3ab25e304a1ddea4c546e86b"
 format = "tar.gz"
 strip-prefix = "ozz-animation-0.17.0"
+# The patch supplies notices for src/animation/offline/gltf/extern/json.hpp.
+# The Apache text is LICENSE (SHA-256
+# c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747)
+# from abseil/abseil-cpp at 10cb35e459f5ecca5b2ff107635da0bfa41011b4.
+# Helper credits come from absl/utility/utility.h there and from
+# include/range/v3/{range_fwd.hpp,utility/static_const.hpp} in
+# ericniebler/range-v3 0.3.0. The RFC 7049 notice uses the year of the
+# RFC and section 4.c of https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf.
+patches = ["patches/0001-add-json-notices.patch"]
 
 # Cabin excludes dist directories from packages. Keep the JsonCpp layout
 # under a dedicated include root containing only its amalgamated files.
@@ -26,8 +35,26 @@ repository = "https://github.com/guillaumeblanc/ozz-animation"
 keywords = ["animation", "graphics"]
 # tiny_gltf.h includes Zlib-licensed base64 and BSL-1.0 URI decoding.
 # Its json.hpp includes Abseil code under Apache-2.0. JsonCpp offers MIT.
-license = "MIT AND Zlib AND BSL-1.0 AND Apache-2.0"
-include = ["AUTHORS.md", "CHANGES.md", "LICENSE.md", "README.md", "extern/jsoncpp", "include", "src"]
+# json.hpp credits range-v3 (BSL-1.0) and includes Hedley v15 (CC0-1.0,
+# with an MIT header here). Its half-precision decoders use RFC 7049,
+# Appendix D, Figure 3 (IETF Trust Legal Provisions 4.0, section 4).
+# Change notices for Hedley and Abseil and placement of the RFC notice
+# remain open, as do the terms for the edited RFC prose, the quotations at
+# lines 17252-17255 and 17807-17814 and use of answer 1001328.
+license = "MIT AND Zlib AND BSL-1.0 AND Apache-2.0 AND CC0-1.0 AND LicenseRef-IETF-TLP-4.0-Code"
+include = [
+  "AUTHORS.md",
+  "CHANGES.md",
+  "LICENSE.md",
+  "LICENSES/Apache-2.0.txt",
+  "LICENSES/IETF-TLP-4.0-Code.txt",
+  "LICENSES/json-helpers.txt",
+  "README.md",
+  "extern/jsoncpp",
+  "include",
+  "patches",
+  "src",
+]
 # build-utils/cmake/compiler_settings.cmake requires C++17.
 cxx-standard = "c++17"
 
