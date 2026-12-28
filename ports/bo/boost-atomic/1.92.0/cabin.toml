@@ -6,7 +6,13 @@ strip-prefix = "atomic-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 keeps the notice for the addressof detection logic from
+# boostorg/core at boost-1.92.0, include/boost/core/addressof.hpp:2-11.
+# The Config credit in int_sizes.hpp concerns macro names.
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-add-the-core-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-atomic"
@@ -14,6 +20,8 @@ version = "1.92.0"
 description = "Use atomic types with C++11-style operations."
 repository = "https://github.com/boostorg/atomic"
 keywords = ["atomics", "boost"]
+# The terms for the ARM, Intel and MSDN excerpts in the architecture
+# headers and the logo credited in doc/atomic.qbk remain unresolved.
 license = "BSL-1.0"
 
 [dependencies]
