@@ -3,6 +3,12 @@ url = "https://github.com/boostorg/graph/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:60372a4eb59dba735bf008d949443dc245b647b4335c6db9586523755c9b4e03"
 format = "tar.gz"
 strip-prefix = "graph-boost-1.92.0"
+# Patch 0001 quotes the HP and SGI grants in include/boost/detail/algorithm.hpp:7-28
+# for supporting documentation. NOTICE.jung quotes TestBetweennessCentrality.java:2-4
+# from JUNG 1.4.3. LICENSE.jung copies the BSD text that file names,
+# https://jung.sourceforge.net/license.txt
+# (sha256:26f0cf248116efb28b68153b2e71519cfdfcd5aee0ad354b59ac7791c0b50e85).
+patches = ["patches/0001-add-supporting-notices.patch"]
 
 [package]
 name = "cabin-ports/boost-graph"
@@ -10,7 +16,9 @@ version = "1.92.0"
 description = "Represent graphs and apply generic graph algorithms in C++."
 repository = "https://github.com/boostorg/graph"
 keywords = ["graphs", "algorithms", "boost"]
-license = "BSL-1.0 AND HPND-sell-variant AND (BSL-1.0 OR MIT)"
+license = "BSL-1.0 AND HPND-sell-variant AND BSD-3-Clause"
+# test/betweenness_centrality_test.cpp:481-501 credits JUNG. Its edges and
+# expected scores match the JUNG 1.4.3 test, which names the BSD license.
 # `include` leaves out example/ and CODE_OF_CONDUCT.md, which nothing here
 # builds: example/girth.cpp:11 adapts the Stanford GraphBase's GIRTH, whose
 # terms allow changes only in a renamed file marked as not part of the
@@ -34,6 +42,10 @@ include = [
   "meta",
   "src",
   "test",
+  "NOTICE.boost-graph.txt",
+  "NOTICE.jung",
+  "LICENSE.jung",
+  "patches",
 ]
 
 [dependencies]
