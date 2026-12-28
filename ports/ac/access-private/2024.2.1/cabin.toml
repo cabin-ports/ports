@@ -14,6 +14,7 @@ version = "2024.2.1"
 description = "Access private class members from C++ tests using macros."
 repository = "https://github.com/martong/access_private"
 keywords = ["testing"]
+# Terms for the quotation from CWG issue 2118 in README.md:80-81 remain unresolved.
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 
