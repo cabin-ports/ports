@@ -12,6 +12,10 @@ repository = "https://github.com/boostorg/beast"
 keywords = ["http", "websocket", "boost"]
 # Zlib: boost/beast/zlib/, a derivative of zlib.  LicenseRef-Nyffenegger-base64:
 # Rene Nyffenegger's base64 code in core/detail/base64.ipp.
+# The crawl example builds urls_large_data.cpp with data from Alexa.
+# Nine SSL examples include example/common/root_certificates.hpp.
+# Terms for both collections and the README banner (doc/images/readme2.png)
+# remain unresolved.
 license = "BSL-1.0 AND Zlib AND LicenseRef-Nyffenegger-base64"
 # `include` leaves out test/, which nothing here builds:
 # test/bench/parser/nodejs-parser is under the MIT license.
