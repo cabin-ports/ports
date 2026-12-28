@@ -8,7 +8,13 @@ strip-prefix = "jpeg-compressor-92cb85398975de03581a57a2e61a9d4f54b37703"
 # Patch 0001 removes jpge.cpp's #include <malloc.h>, which the macOS SDK lacks
 # (measured on macOS arm64: "'malloc.h' file not found"); malloc comes from
 # <stdlib.h>.
-patches = ["patches/0001-remove-malloc-h.patch"]
+# Patch 0002 supplies the Apache license offered in README.md:70, from
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+# (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-remove-malloc-h.patch",
+  "patches/0002-carry-the-apache-license.patch",
+]
 
 [package]
 name = "cabin-ports/jpeg-compressor"
@@ -20,11 +26,20 @@ keywords = ["images", "jpeg"]
 # user's choice (jpge.cpp:5-20, jpgd.cpp:4-19, README.md:70).  jpgd_idct.h is
 # Intel's (jpgd_idct.h:1-13).
 # IJG: jpge.cpp's forward DCT is derived from the Independent JPEG Group's
-# jfdctint.c (jpge.cpp:132).
+# jfdctint.c (jpge.cpp:132). The version and applicable IJG notice are unresolved.
 license = "(LicenseRef-PublicDomain OR Apache-2.0) AND IJG AND LicenseRef-Intel-IDCT-2009"
 # Not ported: the jpge example program (tga2jpg.cpp, timer.*) and its
 # stb_image headers, the CMake and Visual Studio files.
-include = ["README.md", "jpge.cpp", "jpge.h", "jpgd.cpp", "jpgd.h", "jpgd_idct.h", "patches"]
+include = [
+  "LICENSE.Apache-2.0",
+  "README.md",
+  "jpge.cpp",
+  "jpge.h",
+  "jpgd.cpp",
+  "jpgd.h",
+  "jpgd_idct.h",
+  "patches",
+]
 
 # Upstream's CMake builds only the jpge example program from these sources
 # (CMakeLists.txt:51-62), so the library name is the package's.  Its
