@@ -43,7 +43,7 @@ description = "Calculate with two- and three-dimensional vectors and matrices fo
 repository = "https://github.com/AcademySoftwareFoundation/Imath"
 keywords = ["math", "graphics"]
 license = "BSD-3-Clause AND Graphics-Gems"
-include = ["LICENSE.md", "src/Imath"]
+include = ["CONTRIBUTORS.md", "LICENSE.md", "src/Imath"]
 
 # The Imath library as upstream's CMake build compiles it statically
 # (src/Imath/CMakeLists.txt:10-17, 80-84): its five sources, with
