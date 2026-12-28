@@ -3,6 +3,14 @@ url = "https://github.com/divideconcept/FluidLite/archive/4a01cf1c67419e71da971d
 checksum = "sha256:857961774ba3522dd3463def14597b69c60466d27f57ba90710488bc99c52f7f"
 format = "tar.gz"
 strip-prefix = "FluidLite-4a01cf1c67419e71da971d209f2855bbf4f3bab8"
+# The patch supplies FluidSynth's fluidsynth/COPYING (LGPL 2.0) at
+# f52597be038a5a045fc74b6f96d5f9b0bbbbc044, SHA-256
+# fd5411c9964ea6a0933c2dbc379f65c5389202ef8df248a2598261de1b8b9f63,
+# and COPYING.LIB (LGPL 2.1) from GNU libiconv 1.17, SHA-256
+# dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551.
+# The attribution comes from https://stackoverflow.com/a/8712996 and
+# its revision history.
+patches = ["patches/0001-carry-the-license-texts-and-msvc-credit.patch"]
 
 # CMakeLists.txt:39 and :85 generate these headers; upstream's hand-written
 # copies for its OS/2 build hold the values the templates give a default build
@@ -24,10 +32,20 @@ repository = "https://github.com/divideconcept/FluidLite"
 keywords = ["audio", "synthesis"]
 # LICENSE grants LGPL-2.1-or-later; most file headers grant LGPL-2.0-or-later.
 # LicenseRef-PublicDomain: src/fluid_rev.c, Freeverb by Jezar at Dreampoint.
-# src/fluid_synth.c:3296 credits Stack Overflow question 2915672 for the
-# c99_snprintf shim; its copyright significance is uncertain.
-license = "LGPL-2.1-or-later AND LGPL-2.0-or-later AND LicenseRef-PublicDomain"
-include = ["LICENSE", "include", "src"]
+# src/fluid_synth.c:3296-3324 credits Stack Overflow question 2915672.
+# Its MSVC workaround matches revision 6 of answer 8712996 (CC BY-SA 3.0)
+# apart from blank lines and whitespace. Sharing requirements and
+# compatibility with the library's terms remain unresolved.
+license = "LGPL-2.1-or-later AND LGPL-2.0-or-later AND LicenseRef-PublicDomain AND CC-BY-SA-3.0"
+include = [
+  "COPYING.LGPL-2.0",
+  "COPYING.LGPL-2.1",
+  "LICENSE",
+  "NOTICE.StackOverflow",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream builds C90 with extensions (CMakeLists.txt:184-185); C11 is the
 # oldest standard Cabin can request from MSVC.  Upstream states no interface
 # standard: C89 and C++98 are measured.
