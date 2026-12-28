@@ -14,12 +14,18 @@ version = "1.92.0"
 description = "Read application settings from command lines and configuration files."
 repository = "https://github.com/boostorg/program_options"
 keywords = ["cli", "configuration", "boost"]
+# The edition and terms of the Linux manual quoted in src/parsers.cpp:39-43
+# remain unresolved.
 license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
 # include/boost/program_options/detail/utf8_codecvt_facet.hpp:1-6 is under
 # Ronald Garcia and Andrew Lumsdaine's 2001 Boost permission notice.
-# `include` leaves out doc/, which nothing here builds:
+# Keep the acknowledgements and their entity definitions. The parent
+# doc/program_options.xml credits Vladimir Prus (2002-2004) under the BSL.
+# Leave out the AppVeyor helper ci/mingw.bat. It credits Stack Overflow
+# question 34713621 for a function without identifying the answer.
+# Leave out the rest of doc/.
 # doc/requirements-Rozental is a 2001 mailing-list message and doc/todo.txt
-# quotes review mails, neither with stated terms.
+# quotes review mails. Neither states terms.
 include = [
   ".codecov.yml",
   ".gitattributes",
@@ -29,7 +35,12 @@ include = [
   "README.md",
   "appveyor.yml",
   "build.jam",
-  "ci",
+  "ci/build.sh",
+  "ci/codecov.sh",
+  "ci/coverity.sh",
+  "ci/cppcheck.sh",
+  "doc/acknowledgements.xml",
+  "doc/program_options.ent",
   "example",
   "include",
   "index.html",
