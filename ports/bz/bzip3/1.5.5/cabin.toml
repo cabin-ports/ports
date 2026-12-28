@@ -3,6 +3,11 @@ url = "https://github.com/iczelia/bzip3/releases/download/1.5.5/bzip3-1.5.5.tar.
 checksum = "sha256:dc3bd8237178e1a2b99d8dcf1f4aeb3593c723788a9863606e121b40784e596d"
 format = "tar.gz"
 strip-prefix = "bzip3-1.5.5"
+# The LGPLv3 text in LICENSE incorporates GPLv3.
+# The patch adds the GPLv3 text from
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# (sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-add-the-gplv3-text.patch"]
 
 [package]
 name = "cabin-ports/bzip3"
@@ -10,14 +15,17 @@ version = "1.5.5"
 description = "Compress data with BZip3 and the Burrows-Wheeler transform."
 repository = "https://github.com/iczelia/bzip3"
 keywords = ["compression", "bzip3"]
-# The files' LGPL-3.0-or-later headers (README.md says "LGPLv3 only")
-# and the Apache-2.0 libsais.h and 3rdparty/libsais-LICENSE.
+# common.h, libbz3.h and libbz3.c specify LGPLv3 or later. How that
+# relates to "LGPLv3 only" for bzip3 as a whole in README.md:144 remains
+# unresolved. README.md:138 names Apache-2.0 for libsais and the LZP code.
 license = "LGPL-3.0-or-later AND Apache-2.0"
 include = [
+  "COPYING.GPL-3.0",
   "LICENSE",
   "README.md",
   "3rdparty",
   "include",
+  "patches",
   "src/libbz3.c",
 ]
 
