@@ -19,7 +19,8 @@ description = "Compress three-dimensional geometry and meshes with Draco."
 repository = "https://github.com/google/draco"
 keywords = ["geometry", "compression"]
 # BSD-3-Clause: core/divide.h, core/divide.cc and compression/entropy/ans.h,
-# which say they are based off libvpx's.
+# which identify libvpx as their source. The matching libvpx revision
+# and copyright notices are still unidentified.
 license = "Apache-2.0 AND BSD-3-Clause"
 # The directories holding the default library's sources and headers,
 # with their tests and the transcoder's files, which nothing here
@@ -27,6 +28,7 @@ license = "Apache-2.0 AND BSD-3-Clause"
 # (metadata/property_texture.cc, mesh/mesh_are_equivalent.cc); their
 # content is guarded by DRACO_TRANSCODER_SUPPORTED.
 include = [
+  "AUTHORS",
   "LICENSE",
   "patches",
   "src/draco/animation",
