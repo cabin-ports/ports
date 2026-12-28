@@ -3,6 +3,12 @@ url = "https://github.com/datenwolf/linmath.h/archive/3eef82841046507e16a0f6194a
 checksum = "sha256:786c3f9c5e415cc1607d377242759eca736ea1002dcf6312a7f6ae08bc3d6e87"
 format = "tar.gz"
 strip-prefix = "linmath.h-3eef82841046507e16a0f6194a61cee2eadd34b3"
+# The patch supplies the notices for mat4x4_look_at. NOTICE.Android
+# quotes opengl/java/android/opengl/Matrix.java and the Android-specific
+# section of NOTICE in platform/frameworks/base at android-4.3_r1.
+# LICENSE.Apache-2.0 is https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = ["patches/0001-add-the-apache-license-and-notices.patch"]
 
 # Upstream has no tags; the version is the date of master's head commit.
 [package]
@@ -11,10 +17,10 @@ version = "2022.6.19"
 description = "Perform linear algebra for computer graphics."
 repository = "https://github.com/datenwolf/linmath.h"
 keywords = ["graphics", "math"]
-# linmath.h:402 credits Android's OpenGL Matrix.java for mat4x4_look_at; its
-# copyright significance is uncertain.
-license = "WTFPL"
-include = ["LICENCE", "linmath.h"]
+# linmath.h:402 identifies mat4x4_look_at as an adaptation of Android's
+# Matrix.java, which uses the Apache License 2.0.
+license = "WTFPL AND Apache-2.0"
+include = ["LICENCE", "LICENSE.Apache-2.0", "NOTICE.Android", "linmath.h", "patches"]
 
 # The single header, included as <linmath.h>.  Before C23, GCC's -Wpedantic
 # diagnoses every call that passes a non-const mat4x4 to a `mat4x4 const`
