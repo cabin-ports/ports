@@ -37,7 +37,12 @@ strip-prefix = "safe_numerics-boost-1.92.0"
 # FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-include-exception.patch"]
+# Patch 0002 credits the std::max excerpt in utility.hpp. See the Notes
+# in cppreference revision 103737 and the site FAQ at revision 101982.
+patches = [
+  "patches/0001-include-exception.patch",
+  "patches/0002-credit-the-cppreference-note.patch",
+]
 
 [package]
 name = "cabin-ports/boost-safe-numerics"
@@ -45,7 +50,13 @@ version = "1.92.0"
 description = "Check integer arithmetic for invalid results."
 repository = "https://github.com/boostorg/safe_numerics"
 keywords = ["arithmetic", "boost"]
-license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
+# LicenseRef-PublicDomain records Sean Eron Anderson's declaration for the
+# Bit Twiddling Hacks code in utility.hpp (LogTable256). Terms for his
+# description at lines 104-107 remain unresolved.
+# LicenseRef-cppreference-2018 records the site's CC BY-SA 3.0 and
+# unversioned GFDL declaration for the note at lines 172-173. The exact
+# source revision and applicable notice requirements remain unresolved.
+license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL AND LicenseRef-PublicDomain AND LicenseRef-cppreference-2018"
 # test/test_rational.cpp:16-19 is under Paul Moore's 1999 Boost permission
 # notice.  `include` leaves out doc/ and example/, which nothing here builds:
 # example/motor*.c and the doc pages that embed them reproduce David Austin's
@@ -58,6 +69,7 @@ include = [
   "CMakeLists.txt",
   "Jamfile.v2",
   "LICENSE_1_0.txt",
+  "NOTICE.cppreference",
   "README.md",
   "appveyor.yml",
   "b2.log",
