@@ -13,6 +13,8 @@ version = "2024.3.2"
 description = "Use platform TLS certificate stores with Boost.Asio and OpenSSL."
 repository = "https://github.com/djarek/certify"
 keywords = ["tls", "certificates"]
+# The upstream tests read all four captured certificate chains in tests/res.
+# The terms for redistributing those fixtures remain unresolved.
 license = "BSL-1.0"
 
 [dependencies]
