@@ -3,6 +3,11 @@ url = "https://github.com/itas109/CSerialPort/archive/refs/tags/v5.0.0.tar.gz"
 checksum = "sha256:26bdfaf948a85e38eda7bbffdcee4502cfb33e69e73564f3e6b1853d0bfa811b"
 format = "tar.gz"
 strip-prefix = "CSerialPort-5.0.0"
+# The LGPLv3 text in LICENSE incorporates GPLv3.
+# The patch adds the GPLv3 text from
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# (sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-add-the-gplv3-text.patch"]
 
 [package]
 name = "cabin-ports/cserialport"
@@ -14,7 +19,7 @@ keywords = ["serial", "io"]
 # LGPL-3.0-linking-exception.
 # src/SerialPortInfoUnixBase.cpp:187 credits Stack Overflow q/2530096 for its Linux port enumeration; its copyright significance is uncertain.
 license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
-include = ["LICENSE", "include", "src"]
+include = ["COPYING.GPL-3.0", "LICENSE", "include", "patches", "src"]
 
 # libcserialport from cmake/cserialport_src.cmake with the default
 # asynchronous mode: the common sources, SerialPortAsyncBase.cpp, and the
