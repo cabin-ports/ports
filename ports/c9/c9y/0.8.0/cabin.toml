@@ -43,7 +43,34 @@ description = "Write concurrent C++ programs using reusable algorithms and execu
 repository = "https://github.com/rioki/c9y"
 keywords = ["concurrency"]
 license = "MIT"
-include = ["LICENSE.txt", "c9y", "patches"]
+# Keep the Visual Studio projects without the generated c9y.aps cache.
+include = [
+  "LICENSE.txt",
+  "c9y/async.cpp",
+  "c9y/async.h",
+  "c9y/c9y.h",
+  "c9y/c9y.vcxproj",
+  "c9y/c9y.vcxproj.filters",
+  "c9y/coroutine.h",
+  "c9y/defines.h",
+  "c9y/exceptions.cpp",
+  "c9y/exceptions.h",
+  "c9y/jthread.cpp",
+  "c9y/jthread.h",
+  "c9y/latch.cpp",
+  "c9y/latch.h",
+  "c9y/parallel.cpp",
+  "c9y/parallel.h",
+  "c9y/queue.h",
+  "c9y/sync.cpp",
+  "c9y/sync.h",
+  "c9y/task_pool.cpp",
+  "c9y/task_pool.h",
+  "c9y/thread_pool.cpp",
+  "c9y/thread_pool.h",
+  "c9y/utils.h",
+  "patches",
+]
 
 # C++20 is upstream's build requirement (CMakeLists.txt:41-43).  The interface
 # needs it too: latch.h aliases std::latch on MSVC only when <latch> is available.
