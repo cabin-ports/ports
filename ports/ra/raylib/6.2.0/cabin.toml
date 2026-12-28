@@ -18,7 +18,12 @@ keywords = ["game", "graphics", "audio", "opengl"]
 # (jar_mod.h, jar_xm.h); CC0-1.0 (minimp3 in dr_mp3.h, rprand.h); public domain
 # (parts of m3d.h and miniaudio.h); and the notices of dirent.h and of
 # khrplatform.h inside glad.h.
-license = "Zlib AND MIT AND (Unlicense OR MIT-0) AND WTFPL AND CC0-1.0 AND LicenseRef-PublicDomain AND LicenseRef-Henney-dirent AND LicenseRef-khrplatform"
+# stb_vorbis.c:1945-2012 copies the inverse dB table from the
+# Vorbis I specification, section 10.1 (LicenseRef-Vorbis-Spec).
+# The IJG release behind stb_image.h's jidctint adaptation is unclear.
+# The Windows SDK version and terms for the windows.h excerpt in
+# win32_clipboard.h:16-51 remain unresolved.
+license = "Zlib AND MIT AND (Unlicense OR MIT-0) AND WTFPL AND CC0-1.0 AND LicenseRef-PublicDomain AND LicenseRef-Henney-dirent AND LicenseRef-khrplatform AND LicenseRef-Vorbis-Spec"
 include = [
   "LICENSE",
   "README.md",
