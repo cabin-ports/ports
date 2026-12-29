@@ -3,6 +3,10 @@ url = "https://github.com/kuba--/zip/archive/refs/tags/v0.3.15.tar.gz"
 checksum = "sha256:98132de21f8cd8df203499c575201dea9fab99954461cd7877277ca38fe2e8db"
 format = "tar.gz"
 strip-prefix = "zip-0.3.15"
+# Keep LICENSE from Info-ZIP Zip 3.0 unchanged
+# (SHA-256 8ecd6c1bab449127eb665cef1561e73a8bce52e217375f6f466939e137b1e110).
+# Mark the adaptation and retain the copyright from unix/unix.c:4 alongside it.
+patches = ["patches/0001-retain-the-info-zip-notices.patch"]
 
 # Upstream installs the header as zip/zip.h (CMakeLists.txt:55, 165), so
 # consumers include <zip/zip.h> and the bundled miniz.h stays private.
@@ -18,8 +22,11 @@ repository = "https://github.com/kuba--/zip"
 keywords = ["zip", "archives"]
 license = "MIT AND LicenseRef-Info-ZIP-2007-Mar-4 AND Unlicense"
 include = [
+  "LICENSE.Info-ZIP",
   "LICENSE.txt",
+  "NOTICE.Info-ZIP",
   "include",
+  "patches",
   "src/miniz.h",
   "src/zip.c",
   "src/zip.h",
@@ -38,12 +45,13 @@ interface-cxx-standard = "c++11"
 # (src/miniz.h:1898-1922, 2527-2577, 4088-4092, 4210-4234, 4986-5011).  Its
 # mz_* symbols duplicate cabin-ports/miniz's, so the two must not link into
 # one program: depending on link order the link fails or one copy replaces
-# the other.  src/zip.c:79-86 and 2483-2504 are adapted from Info-ZIP Zip
-# 3.0's unix/unix.c:392-423, Copyright (c) 1990-2008 Info-ZIP, under the
-# Info-ZIP license.  zip_basename and its fallback macros (src/zip.c:60-66,
-# 366-383) are the Free Software Foundation's GPL-2.0-or-later base_name (GNU
-# tar 1.13, lib/basename.c) nearly verbatim, code dictated by its function;
-# no term is declared for them.
+# the other.  src/zip.c:80-86 and 2483-2504 adapt the definitions and mode
+# conversion from Info-ZIP Zip 3.0's unix/unix.c:392-423.
+#
+# zip_basename (src/zip.c:366-383) closely matches base_name in GNU tar 1.13
+# (lib/basename.c, GPL-2.0-or-later), including the loop and comment. The
+# fallback macros at :60-66 differ in slash handling. The extent of reuse and
+# applicable terms remain unresolved.
 #
 # Upstream's static library with its default features (inflate, deflate,
 # symlinks).  Upstream sets CMAKE_C_STANDARD only after creating the target
