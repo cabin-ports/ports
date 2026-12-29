@@ -17,6 +17,9 @@ version = "1.18.2"
 description = "Use a collection of cryptographic primitives in C."
 repository = "https://github.com/libtom/libtomcrypt"
 keywords = ["cryptography", "c"]
+# LICENSE offers a public domain declaration and the WTFPL. The selected
+# src/ciphers/multi2.c:12 says it is not public domain. Whether the WTFPL
+# covers that file remains unresolved.
 license = "WTFPL AND (CC0-1.0 OR OpenSSL OR Apache-2.0)"
 include = ["LICENSE", "patches", "src"]
 
