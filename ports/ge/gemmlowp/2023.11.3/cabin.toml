@@ -12,6 +12,9 @@ version = "2023.11.3"
 description = "Multiply matrices using low-precision arithmetic."
 repository = "https://github.com/google/gemmlowp"
 keywords = ["matrix", "linear-algebra"]
+# fixedpoint/fixedpoint_sse.h:161,170 and fixedpoint/fixedpoint_avx.h:164,307
+# credit Intel's arm_neon_sse.h for mask selection and the AVX half-sum.
+# The source revision and applicable terms remain unresolved.
 license = "Apache-2.0"
 include = [
   "AUTHORS",
