@@ -3,6 +3,10 @@ url = "https://github.com/libspatialindex/libspatialindex/archive/refs/tags/2.1.
 checksum = "sha256:a04513cea04dd20ab2c9d153c14cc45692805ee496b30619103f7929f6fb81bf"
 format = "tar.gz"
 strip-prefix = "libspatialindex-2.1.0"
+# Retain glibc 2.14's notice from misc/sys/cdefs.h:1-18 and GNU's full
+# license from www.gnu.org/licenses/old-licenses/lgpl-2.1.txt.
+# SHA-256 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+patches = ["patches/0001-include-the-glibc-notice.patch"]
 
 [package]
 name = "cabin-ports/libspatialindex"
@@ -10,11 +14,22 @@ version = "2.1.0"
 description = "Index spatial data with R-trees and related structures."
 repository = "https://github.com/libspatialindex/libspatialindex"
 keywords = ["spatial", "indexing"]
-# COPYING is MIT; src/tools/rand48.cc carries Martin Birgmeier's terms
-# (SPDX Martin-Birgmeier); include/spatialindex/tools/rand48.h:39 says its
-# __THROW/__NTH block is copy-pasted from glibc's sys/cdefs.h (LGPL-2.1-or-later).
+# COPYING records the move to MIT. src/tools/rand48.cc carries Martin
+# Birgmeier's terms. The sys/cdefs.h copy predates the switch. The block at
+# include/spatialindex/tools/rand48.h:40-56 matches glibc 2.14
+# (LGPL-2.1-or-later) apart from spacing. The exact release and any
+# additional notices remain unresolved.
 license = "MIT AND Martin-Birgmeier AND LGPL-2.1-or-later"
-include = ["COPYING", "AUTHORS", "README.rst", "include", "src"]
+include = [
+  "COPYING",
+  "AUTHORS",
+  "README.rst",
+  "NOTICE.glibc",
+  "COPYING.LGPL-2.1",
+  "patches",
+  "include",
+  "src",
+]
 # Upstream's stated standard (CMakeLists.txt CMAKE_CXX_STANDARD 11); cl needs c++14.
 cxx-standard = "c++14"
 interface-cxx-standard = "c++11"
