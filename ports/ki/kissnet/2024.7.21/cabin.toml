@@ -6,6 +6,10 @@ url = "https://github.com/Ybalrid/kissnet/archive/d37730a8fbe71a3cb6537190fe3f53
 checksum = "sha256:2b4872e6ba908d498a5ea4983cd7ad7085eaaf64da2f67d46d8654fff46dbb03"
 format = "tar.gz"
 strip-prefix = "kissnet-d37730a8fbe71a3cb6537190fe3f53eea4070602"
+# Keep LICENSE from rxi/dyad at 915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac
+# (SHA-256 504727cc20e477470296b326f3dd57c3ee2ef9dddb42d334c62e85a78c2c36ca)
+# for the Windows inet_ntop credited in kissnet.hpp:145.
+patches = ["patches/0001-include-the-dyad-license.patch"]
 
 [package]
 name = "cabin-ports/kissnet"
@@ -13,9 +17,10 @@ version = "2024.7.21"
 description = "Use sockets across platforms through a header-only C++17 interface."
 repository = "https://github.com/Ybalrid/kissnet"
 keywords = ["sockets", "networking"]
-# kissnet.hpp:145 credits rxi/dyad for the Windows inet_ntop; its copyright significance is uncertain.
+# kissnet.hpp:209-230 uses five WSAStartup error descriptions from MSDN,
+# adding the requested version to one. The terms for this text are unresolved.
 license = "MIT"
-include = ["CONTRIBUTORS.md", "LICENSE", "kissnet.hpp"]
+include = ["CONTRIBUTORS.md", "LICENSE", "LICENSE.dyad", "kissnet.hpp", "patches"]
 
 # The INTERFACE target kissnet (CMakeLists.txt:19-24) with C++17 as it states.
 # KISSNET_NO_EXCEP, KISSNET_USE_OPENSSL (TLS; needs OpenSSL linked by the
