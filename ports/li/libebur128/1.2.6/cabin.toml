@@ -3,6 +3,10 @@ url = "https://github.com/jiixyj/libebur128/archive/refs/tags/v1.2.6.tar.gz"
 checksum = "sha256:baa7fc293a3d4651e244d8022ad03ab797ca3c2ad8442c43199afe8059faa613"
 format = "tar.gz"
 strip-prefix = "libebur128-1.2.6"
+# Preserve the notice from OpenBSD's lib/libc/stdlib/reallocarray.c
+# revision 1.3, lines 3-15 (openbsd/src at
+# 618b6875c7a364632bb25575ca3a4e3df28c1bd8).
+patches = ["patches/0001-include-the-reallocarray-notice.patch"]
 
 [package]
 name = "cabin-ports/libebur128"
@@ -10,16 +14,19 @@ version = "1.2.6"
 description = "Measure audio loudness for EBU R 128 normalization."
 repository = "https://github.com/jiixyj/libebur128"
 keywords = ["audio", "loudness"]
-# ebur128/ebur128.c:22 credits OpenBSD reallocarray for the size_t multiplication overflow check; its copyright significance is uncertain.
+# ISC: safe_size_mul in ebur128/ebur128.c:21-31 adapts the overflow check
+# from OpenBSD's reallocarray. The revision used by libebur128 is unknown.
 # BSD-3-Clause: the bundled ebur128/queue/sys/queue.h, which every build compiles.
-license = "MIT AND BSD-3-Clause"
+license = "MIT AND BSD-3-Clause AND ISC"
 include = [
   "COPYING",
+  "LICENSE.reallocarray",
   "README.md",
   "doc/license",
   "ebur128/ebur128.c",
   "ebur128/ebur128.h",
   "ebur128/queue",
+  "patches",
 ]
 c-standard = "c11"
 # Upstream states no C standard; c89 is inferred from ebur128.h, which uses no
