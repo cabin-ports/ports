@@ -27,7 +27,13 @@ strip-prefix = "faker-cxx-4.4.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-add-the-export-header.patch"]
+# Patch 0002 adds the notice from ulid.go:1-12 and LICENSE from
+# oklog/ulid at 0774f81f6e44af5ce5e91c8d7d76cf710e889ebb.
+# LICENSE SHA-256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+patches = [
+  "patches/0001-add-the-export-header.patch",
+  "patches/0002-include-the-oklog-notices.patch",
+]
 
 # include/faker-cxx/version.h, filled from its template as CMake's
 # configure_file writes it (src/CMakeLists.txt:109-113) with the version of
@@ -44,12 +50,15 @@ description = "Generate sample data such as names, addresses and dates in C++."
 repository = "https://github.com/cieslarmichal/faker-cxx"
 keywords = ["testing", "sample-data"]
 # src/modules/ulid_struct.h:311-312 and ulid_uint128.h:124-125 credit oklog/ulid
-# for MarshalTo; its copyright significance is uncertain.
+# for MarshalTo (Apache-2.0). LICENSES.md covers suyash/ulid separately.
+# The significance of the adaptation remains open.
+# src/modules/word_store.h:7 credits Wiktionary via Kaikki for Spanish
+# data. The snapshot and its terms remain unidentified.
 # src/modules/word_data.h:14 credits Tristan Brindle's constexpr quicksort article
 # for quick_sort, partition and find_if_not; its copyright significance is
 # uncertain.
-license = "MIT"
-include = ["LICENSE", "LICENSES.md", "include", "patches", "src"]
+license = "MIT AND Apache-2.0"
+include = ["LICENSE", "LICENSE.oklog", "LICENSES.md", "NOTICE.oklog", "include", "patches", "src"]
 
 # The sources of upstream's CMake target (src/CMakeLists.txt:5-47) and
 # src/modules/education.cpp, which that list omits but the Bazel glob
