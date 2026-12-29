@@ -3,6 +3,9 @@ url = "https://github.com/slavenf/sfl-library/archive/refs/tags/2.2.0.tar.gz"
 checksum = "sha256:9d7d10c8fd9062db092ca487516f9deaf7e60201345a8a1deae4b29b4529c284"
 format = "tar.gz"
 strip-prefix = "sfl-library-2.2.0"
+# Credit the prime check and describe the changes to Casey's example at
+# https://stackoverflow.com/revisions/18306693/9 (CC BY-SA 3.0).
+patches = ["patches/0001-credit-the-stack-overflow-answer.patch"]
 
 [package]
 name = "cabin-ports/sfl"
@@ -10,8 +13,11 @@ version = "2.2.0"
 description = "Use C++11 sequence containers such as double-ended vectors."
 repository = "https://github.com/slavenf/sfl-library"
 keywords = ["containers", "c++"]
-license = "Zlib"
-include = ["LICENSE.txt", "include"]
+# include/sfl/detail/math/is_prime.hpp:36 links the answer. Its example
+# matches the five functions in is_prime_impl with the changes listed in
+# NOTICE.CC-BY-SA-3.0. The scope of share-alike remains unresolved.
+license = "Zlib AND CC-BY-SA-3.0"
+include = ["LICENSE.txt", "include", "NOTICE.CC-BY-SA-3.0", "patches"]
 
 # The headers are included as <sfl/...>, as from upstream's install tree.
 # README.md ("Requirements") states C++11 or newer.  Not ported: test/,

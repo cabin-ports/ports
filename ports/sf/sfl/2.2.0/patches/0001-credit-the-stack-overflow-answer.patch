@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,13 @@
++The prime check in include/sfl/detail/math/is_prime.hpp adapts Casey's
++Stack Overflow answer to "Compile time prime checking".
++https://stackoverflow.com/a/18306693
++https://stackoverflow.com/users/923854/casey
++
++The example in revision 9 (19 August 2013) is licensed under
++Creative Commons Attribution-ShareAlike 3.0 Unported.
++https://stackoverflow.com/revisions/18306693/9
++https://creativecommons.org/licenses/by-sa/3.0/
++
++SFL groups the functions in is_prime_impl, qualifies size_t, removes
++using declarations, reformats the code and renames the answer's is_prime
++to calculate. Its is_prime wrapper calls calculate.
