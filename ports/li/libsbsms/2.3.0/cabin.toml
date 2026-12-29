@@ -20,6 +20,9 @@ keywords = ["audio", "pitch"]
 # GPL-2.0-or-later (LICENSE.txt, src/real.h:1-18, Erik de Castro Lopo's lrint
 # header, under the same terms).  A program linking it is a GPL-2.0-or-later
 # combined work.
+# LICENSE.txt:2 reads "Version 2 or later" where the FSF text reads
+# "Version 2, June 1991". Lines 6-7 call for verbatim copies. This heading
+# discrepancy remains unresolved.
 license = "GPL-2.0-or-later"
 include = ["AUTHORS", "LICENSE.txt", "include", "src"]
 # Upstream states no standard; c++14 is the oldest cl accepts.
