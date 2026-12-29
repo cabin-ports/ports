@@ -15,9 +15,13 @@ keywords = ["xlsx", "spreadsheets"]
 # conclusions" sentence) and for include/xlsxwriter/third_party/tree.h,
 # BSD-3-Clause for queue.h, Zlib for the bundled minizip, MPL-2.0 for
 # tmpfileplus, and MIT for include/xlsxwriter/third_party/emyg_dtoa.h, which
-# ships uncompiled.  The bundled MD5 (third_party/md5) is placed in the
-# public domain, which adds no term.
-license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT"
+# ships uncompiled. LicenseRef-Peslyak-MD5 covers the public domain
+# declaration for third_party/md5 and the fallback grant if the disclaimer
+# is ineffective (License.txt:185-197).
+# The sentence credited to Wikipedia at src/packager.c:9-13 matches the
+# opening of Open Packaging Conventions in revision 1087635491. The source
+# revision and applicable terms remain unresolved.
+license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT AND LicenseRef-Peslyak-MD5"
 include = [
   "License.txt",
   "include",
