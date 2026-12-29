@@ -34,7 +34,14 @@ strip-prefix = "geographiclib-2.7"
 # WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
-patches = ["patches/0001-fill-in-config-h.patch"]
+# Patch 0002 retains LICENSE.txt from chebfun/chebfun at v5.7.0 for
+# the standardChop clone in src/Trigfun.cpp, including the Oxford
+# endorsement clause. GeographicLib names no source revision.
+# SHA-256 7f575b348352c86b31d6a27fff0d31becacc305c005df1aee0ce64a7f7148077
+patches = [
+  "patches/0001-fill-in-config-h.patch",
+  "patches/0002-include-the-chebfun-license.patch",
+]
 
 [[package.upstream.copy]]
 from = "include/GeographicLib/Config.h.in"
@@ -50,7 +57,14 @@ keywords = ["geodesy", "coordinates"]
 # BSD-3-Clause: src/kissfft.hh, the KISS FFT header upstream vendors.
 # BSD-3-Clause: src/Trigfun.cpp:456-602, Trigfun::chop, a clone of Chebfun's standardChop.
 license = "MIT AND BSD-3-Clause"
-include = ["AUTHORS", "LICENSE.txt", "include/GeographicLib", "patches", "src"]
+include = [
+  "AUTHORS",
+  "LICENSE.Chebfun",
+  "LICENSE.txt",
+  "include/GeographicLib",
+  "patches",
+  "src",
+]
 
 # The static library of src/CMakeLists.txt:6-56 and :122, which OUTPUT_NAME
 # names GeographicLib (:147, :155).
