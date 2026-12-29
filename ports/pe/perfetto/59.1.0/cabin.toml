@@ -2,6 +2,14 @@
 url = "https://github.com/google/perfetto/releases/download/v59.1/perfetto-cpp-sdk-src.zip"
 checksum = "sha256:79951246078ea0406eb4c7c6bb71dbbc31849d5dc13de2c0697995c7acfd0b04"
 format = "zip"
+# Retain the header notices and both versions of LICENSE from
+# https://github.com/chromium/chromium. Each LICENSE hash is SHA-256.
+# Thread annotations at 10d865767e72f494da1e4e868eb6ae9befe87422
+# 368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b
+# Windows TLS at c3cffa634ce1fd84baaab5ba507e240b8abbd977 and legacy
+# tracing at 2e6246682ba9052a8a3c5de6b08e439d748cd7cd
+# 845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308
+patches = ["patches/0001-retain-chromium-notices.patch"]
 
 [package]
 name = "cabin-ports/perfetto"
@@ -11,8 +19,13 @@ description = "Collect application traces with the Perfetto SDK."
 repository = "https://github.com/google/perfetto"
 keywords = ["tracing", "performance"]
 # BSD-2-Clause covers the OpenBSD tree code in perfetto.cc (src/base/intrusive_tree.cc).
-# Additional terms for the thread annotations copied from Chromium in perfetto.h remain unresolved.
-license = "Apache-2.0 AND BSD-2-Clause"
+# The Chromium section of the SDK's LICENSE names other paths. Retain
+# BSD-3-Clause for the copied thread annotations (perfetto.h:14721), the
+# Windows callback (perfetto.cc:53699) and matching legacy trace macros
+# (perfetto.h:25515). Only the annotations identify an exact revision.
+# The trace_event.h credit at :26261 and the earlier CodeProject source
+# of the callback leave the extent of reuse and further terms open.
+license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause"
 
 # examples/sdk/CMakeLists.txt requires C++17. The SDK defaults leave the
 # optional zlib, zstd and RE2 backends off (perfetto.h).
