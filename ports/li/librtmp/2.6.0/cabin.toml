@@ -38,6 +38,9 @@ version = "2.6.0"
 description = "Exchange streaming media over RTMP."
 repository = "https://github.com/mirror/rtmpdump"
 keywords = ["rtmp", "streaming"]
+# README lists GPLv2 for RTMP Dump. Its scope for the README itself is
+# unresolved. The library carries the LGPL.
+# librtmp/rtmp.c:2323-2338 quotes Red5's Ping page. The terms are unresolved.
 license = "LGPL-2.1-or-later"
 include = [
   "README",
