@@ -3,6 +3,11 @@ url = "https://github.com/coin-or/qpOASES/archive/refs/tags/releases/3.2.2.tar.g
 checksum = "sha256:e36d795a17b067ea333793d96f17a14fb2bfbd92a4ab86c7f6f513cd9e3e640d"
 format = "tar.gz"
 strip-prefix = "qpOASES-releases-3.2.2"
+# Supply the three header notices and LICENSE from Ipopt 3.14.9.
+# NOTICE.Ipopt identifies the paths in https://github.com/coin-or/Ipopt
+# at 278d2959e66fbe329aeae3a346f839bf3dd6e406. LICENSE SHA-256
+# fe33d31053be0fbea60137ee7234291049d68c72f4f6880d13c03243c684e0a6.
+patches = ["patches/0001-include-the-ipopt-notices-and-license.patch"]
 
 [package]
 name = "cabin-ports/qpoases"
@@ -12,10 +17,23 @@ repository = "https://github.com/coin-or/qpOASES"
 keywords = ["optimization", "math"]
 # LGPL-2.1-or-later: the file headers of include/ and src/.  A program that
 # links the static library carries the obligations of LGPL-2.1 section 6.
-# src/SparseSolver.cpp:1166-1412 adapts Ipopt's IpMumpsSolverInterface.cpp
-# (EPL-2.0, Ipopt's LICENSE); the code is compiled only with SOLVER_MUMPS.
+# With SOLVER_MUMPS, src/SparseSolver.cpp adapts Ipopt's MUMPS interface
+# (EPL-2.0). The corresponding fields and ComputeMemIncrease in
+# include/qpOASES/SparseSolver.hpp also match Ipopt 3.14.9 with changes.
+# The exact revision used and how these terms combine remain unresolved.
 license = "LGPL-2.1-or-later AND EPL-2.0"
-include = ["AUTHORS", "LICENSE", "LICENSE.txt", "README", "VERSIONS", "include", "src"]
+include = [
+  "AUTHORS",
+  "LICENSE",
+  "LICENSE.txt",
+  "LICENSE.Ipopt",
+  "NOTICE.Ipopt",
+  "patches",
+  "README",
+  "VERSIONS",
+  "include",
+  "src",
+]
 # Upstream states no C++ standard (CMakeLists.txt:87 builds with -pedantic
 # only); C++14 is the oldest Cabin lowers for MSVC.
 cxx-standard = "c++14"
