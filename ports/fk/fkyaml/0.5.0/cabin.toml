@@ -3,6 +3,11 @@ url = "https://github.com/fktn-k/fkYAML/archive/refs/tags/v0.5.0.tar.gz"
 checksum = "sha256:eaab648ff79d4688a8fb41f36a83211e56df3287e1d7ccfb2d09c5daed318143"
 format = "tar.gz"
 strip-prefix = "fkYAML-0.5.0"
+# Keep the notice from boostorg/container_hash at
+# 171c012d4723c5e93cc7cffe42919afdf8b27dfa, include/boost/container_hash/hash.hpp:2-4,
+# and LICENSE_1_0.txt from boostorg/boost at boost-1.84.0.
+# SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+patches = ["patches/0001-include-the-boost-notices.patch"]
 
 [package]
 name = "cabin-ports/fkyaml"
@@ -10,12 +15,17 @@ version = "0.5.0"
 description = "Read, build and serialize YAML documents in C++."
 repository = "https://github.com/fktn-k/fkYAML"
 keywords = ["yaml", "serialization"]
-# include/fkYAML/node.hpp:2108 credits boost::hash_combine for its hash_combine
-# function; its copyright significance is uncertain.
-license = "MIT"
+# include/fkYAML/node.hpp:2108-2112 credits boost::hash_combine.
+# The expression matches the generic implementation in hash.hpp:313
+# apart from spacing, a parameter name and unsigned suffixes. The
+# original revision and the significance of the match remain open.
+license = "MIT AND BSL-1.0"
 include = [
   "LICENSE.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost",
   "include",
+  "patches",
 ]
 
 [target.fkyaml]
