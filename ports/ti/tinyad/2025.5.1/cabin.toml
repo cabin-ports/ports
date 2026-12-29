@@ -3,6 +3,10 @@ url = "https://github.com/patr-schm/TinyAD/archive/4b48d1a1a588874556a692a3abbde
 checksum = "sha256:8eb26aebc64b1357ce6c62ee35d43b3df86b5494b2061433801b4e9c1cbd670b"
 format = "tar.gz"
 strip-prefix = "TinyAD-4b48d1a1a588874556a692a3abbdecd0db4c23e1"
+# Retain Eigen's copyright and MPL 2.0 notice and license link from lines
+# 1-9 of https://gitlab.com/libeigen/eigen/-/blob/3.4.0/Eigen/src/Core/Matrix.h
+# (file SHA-256 fd84dfc1c70b042952d299f39f05694f82ca1f17ca013eb336757a3cf71e6d11).
+patches = ["patches/0001-retain-the-eigen-typedef-notice.patch"]
 
 [package]
 name = "cabin-ports/tinyad"
@@ -12,11 +16,12 @@ version = "2025.5.1"
 description = "Compute second-order derivatives with automatic differentiation in C++."
 repository = "https://github.com/patr-schm/TinyAD"
 keywords = ["differentiation", "math", "c++"]
-# Detail/EigenVectorTypedefs.hh:7 credits Eigen's Matrix.h (MPL-2.0) for its
-# typedefs, and Operations/SVD.hh:33,73 credit a lucidar.me page for its 2x2 SVD;
-# their copyright significance is uncertain.
-license = "MIT"
-include = ["LICENSE", "include"]
+# Detail/EigenVectorTypedefs.hh:7 credits Eigen's Matrix.h. Lines 12-55,
+# including the macros and documentation, match lines 516-559 in Eigen
+# 3.4.0 (MPL-2.0). The exact revision used is unknown.
+# Operations/SVD.hh:33,73 credit a lucidar.me page for the 2x2 SVD. Its copyright significance is uncertain.
+license = "MIT AND MPL-2.0"
+include = ["LICENSE", "include", "NOTICE.Eigen", "patches"]
 
 [dependencies]
 "cabin-ports/eigen3" = "^5.0.1"
