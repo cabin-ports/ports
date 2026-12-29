@@ -31,6 +31,9 @@ repository = "https://github.com/skramm/homog2d"
 keywords = ["geometry", "transformations"]
 # homog2d.hpp:5500 credits a Stack Overflow answer (6853926) for its
 # point-to-segment distance; its copyright significance is uncertain.
+# The same header credits Stack Overflow answers 16814494 for the ellipse
+# test (line 8736) and 236803 for the SVG tokenizer (line 12464). The
+# extent of reuse and applicable terms remain unresolved.
 license = "MPL-2.0"
 include = [
   "LICENCE",
