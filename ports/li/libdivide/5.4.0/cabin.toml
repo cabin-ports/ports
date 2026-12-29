@@ -17,6 +17,8 @@ version = "5.4.0"
 description = "Optimize integer division in C and C++ using a single header."
 repository = "https://github.com/ridiculousfish/libdivide"
 keywords = ["integers", "math"]
+# libdivide.h:690 credits Hacker's Delight for the fallback adapted from
+# "Unsigned Doubleword Division". The terms for that adaptation are unresolved.
 license = "Zlib OR BSL-1.0"
 include = ["LICENSE.txt", "include"]
 
