@@ -22,6 +22,7 @@ keywords = ["sctp", "networking"]
 # user_recv_thread.[ch], user_socket.c, user_uma.h and
 # netinet/sctp_{ss_functions,userspace}.c.  DOC: the condition variables of
 # netinet/sctp_userspace.c:242-405, after ACE's.
+# usrsctplib/netinet/sctp_crc32.c:84-94 cites a BSD license for Intel's tables. Whether the Cisco terms at lines 1-33 cover them remains unresolved.
 license = "BSD-3-Clause AND BSD-2-Clause AND DOC"
 include = ["LICENSE.md", "include", "usrsctplib"]
 # Upstream builds C99 (CMakeLists.txt:196); C11 is the oldest standard Cabin
