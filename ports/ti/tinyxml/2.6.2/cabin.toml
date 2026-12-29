@@ -16,6 +16,7 @@ description = "Parse XML documents in C++ with TinyXML."
 homepage = "https://sourceforge.net/projects/tinyxml/"
 keywords = ["xml", "c++"]
 # Every source carries the zlib notice; readme.txt repeats it.
+# The Wikipedia excerpt at tinyxml.cpp:1045-1050 matches Newline revision 340170613. The source revision and terms remain unresolved.
 license = "Zlib"
 # The rest of the archive is the xmltest harness with its Makefile and
 # data, the changelog, generated docs, and Visual Studio projects.
