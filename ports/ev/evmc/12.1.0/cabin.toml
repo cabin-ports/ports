@@ -3,6 +3,10 @@ url = "https://github.com/ipsilon/evmc/archive/refs/tags/v12.1.0.tar.gz"
 checksum = "sha256:0d5458015bf38a5358fad04cc290d21ec40122d1eb6420e0b33ae25546984bcd"
 format = "tar.gz"
 strip-prefix = "evmc-12.1.0"
+# LICENSE.LLVM keeps the Apache license and LLVM exceptions from
+# llvm/llvm-project at llvmorg-14.0.4, libc/LICENSE.TXT lines 1-222.
+# SHA-256 eb425408dc2905e3506310bfdc33fdf00c1dfc2f2f01de95fb01809b29765be2
+patches = ["patches/0001-include-the-llvm-libc-license.patch"]
 
 [package]
 name = "cabin-ports/evmc"
@@ -10,9 +14,12 @@ version = "12.1.0"
 description = "Connect Ethereum clients to virtual machines through a common binary interface."
 repository = "https://github.com/ipsilon/evmc"
 keywords = ["ethereum", "vm", "abi"]
-# include/evmc/filter_iterator.hpp:13 credits LLVM's libc for isspace; its copyright significance is uncertain.
-license = "Apache-2.0"
-include = ["AUTHORS.md", "LICENSE", "include", "lib"]
+# include/evmc/filter_iterator.hpp:11-15 credits LLVM libc for isspace.
+# EVMC moves the unsigned conversion into the expression. The same test
+# appears in LLVM 13.0.1 and 14.0.4 under the LLVM exception. EVMC
+# names no revision. The significance of the match remains open.
+license = "Apache-2.0 AND (Apache-2.0 WITH LLVM-exception)"
+include = ["AUTHORS.md", "LICENSE", "LICENSE.LLVM", "include", "lib", "patches"]
 # Upstream asks for C99 (lib/CMakeLists.txt:7, README.md:24); C11 is the
 # oldest standard Cabin can request from MSVC.
 c-standard = "c11"
