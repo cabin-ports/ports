@@ -10,6 +10,9 @@ version = "2.18.0"
 description = "Perform NumPy-style array operations with C++ templates."
 repository = "https://github.com/dpilger26/NumCpp"
 keywords = ["arrays", "numerics"]
+# include/NumCpp/Linalg/svd/SVD.hpp:25-27 identifies the implementation as
+# an adaptation of svd.h from Numerical Recipes, Third Edition. Redistribution
+# terms for that adaptation remain unresolved.
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 
