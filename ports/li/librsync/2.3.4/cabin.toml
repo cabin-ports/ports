@@ -61,6 +61,9 @@ version = "2.3.4"
 description = "Compute and apply differences between files to reduce network transfers."
 repository = "https://github.com/librsync/librsync"
 keywords = ["synchronization", "delta"]
+# The quotations in src/scoop.c:23-25, src/prototab.h:24-28 and src/tube.c:23-29
+# credit Shihad, ABC and Popular Mechanics respectively. Their terms remain
+# unresolved.
 license = "LGPL-2.1-or-later"
 include = ["AUTHORS", "COPYING", "NEWS.md", "README.md", "THANKS", "include",
   "src/base64.c",
