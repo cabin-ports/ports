@@ -31,7 +31,12 @@ strip-prefix = "Fastor-0.6.4"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-patches = ["patches/0001-compile-x86-timing-helpers-only-on-x86.patch"]
+# Patch 0002 retains the Intel notice as quoted in Eigen 3.3.0,
+# Eigen/src/LU/arch/Inverse_SSE.h:18-25, including the spelling "Permition".
+patches = [
+  "patches/0001-compile-x86-timing-helpers-only-on-x86.patch",
+  "patches/0002-include-the-intel-matrix-notice.patch",
+]
 
 [package]
 name = "cabin-ports/fastor"
@@ -39,11 +44,13 @@ version = "0.6.4"
 description = "Compute with fixed-size multidimensional arrays in C++."
 repository = "https://github.com/romeric/Fastor"
 keywords = ["tensors", "math"]
-# LicenseRef-Intel-Matrix-Library-2001: the SSE2 4x4 inverse in
-# Fastor/backend/inverse.h:210-444, credited "From Intel's SSE matrix library",
-# matches the code Eigen 3.3's Inverse_SSE.h takes from Intel's 2001 library.
+# LicenseRef-Intel-Matrix-Library-2001 records the credit for both SSE2
+# inverses in Fastor/backend/inverse.h:210-444. Both share long
+# sequences of intrinsics with the routines Eigen attributes to Intel.
+# The exact source revision and any further terms in the referenced
+# LEGAL.TXT remain unknown.
 license = "MIT AND LicenseRef-Intel-Matrix-Library-2001"
-include = ["LICENSE", "Fastor", "patches"]
+include = ["LICENSE", "NOTICE.intel", "Fastor", "patches"]
 
 # C++14 is upstream's floor (Fastor/config/config.h:37-47).
 [target.fastor]
