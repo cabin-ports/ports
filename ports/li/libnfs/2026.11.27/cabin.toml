@@ -24,8 +24,11 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with this program; if not, see <http://www.gnu.org/licenses/>.
+# Patch 0003 retains section 23 of https://www.rfc-editor.org/rfc/rfc3530.txt
+# (SHA-256 9be32b8ebb01d259cc2db474424177451c61020d9eda42c71d33891091249c10).
 patches = [
   "patches/0002-skip-max_align_t-under-msvc.patch",
+  "patches/0003-include-the-rfc-3530-statement.patch",
 ]
 
 # Upstream installs include/nfsc and the seven protocol headers into
@@ -79,17 +82,18 @@ keywords = ["nfs", "filesystem"]
 # COPYING puts lib and include under LGPL-2.1-or-later and the generated
 # */libnfs-raw-<protocol>.[ch] under the simplified BSD licence, whose text
 # in LICENCE-BSD.txt and the files is BSD-2-Clause-Views; the win32 files are
-# MIT.  nfs4/libnfs-raw-nfs4.c and .h say "This is based on RFC3530" (:1) and
-# carry only RFC 3530's notice, "Copyright (C) The Internet Society
-# (1998,1999,2000,2001,2002).  All Rights Reserved." (:6-7), whose terms are
-# RFC 3530's Full Copyright Statement (section 23).
-# include/nfsc/libnfs-zdr.h:26 credits RFC 5531 for the RPC message
-# definitions; its copyright significance is uncertain.
+# MIT.  nfs4/nfs4.x and the generated libnfs-raw-nfs4.c and .h retain the
+# 1998-2002 Internet Society credit from RFC 3530 section 18. Section 23
+# carries the separate 2003 statement. Its scope for the generated files
+# remains unresolved.
+# include/nfsc/libnfs-zdr.h:25-28 identifies modified RPC definitions copied
+# from RFC 5531. The applicable terms and notices remain unresolved.
 license = "LGPL-2.1-or-later AND BSD-2-Clause-Views AND MIT AND LicenseRef-Internet-Society-RFC3530"
 include = [
   "COPYING",
   "LICENCE-BSD.txt",
   "LICENCE-LGPL-2.1.txt",
+  "NOTICE.RFC3530",
   "include",
   "lib",
   "mount",
