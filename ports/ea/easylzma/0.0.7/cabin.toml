@@ -3,6 +3,11 @@ url = "https://github.com/lloyd/easylzma/archive/0.0.7.tar.gz"
 checksum = "sha256:c32565643598ba5147332d094d0392ec5b15b494e237c39a712db3fab9d9939a"
 format = "tar.gz"
 strip-prefix = "easylzma-0.0.7"
+# Retain the decoder notice from LZMA Utils 4.32.7,
+# src/liblzmadec/main.c:1-19, and GNU's LGPL 2.1 text from COPYING.LIB
+# in https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz
+# SHA-256 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+patches = ["patches/0001-include-the-lzmadec-notices.patch"]
 
 # The public headers in their installed layout (src/CMakeLists.txt:53-59), which
 # keeps the internal headers off consumers' include path.
@@ -26,11 +31,12 @@ repository = "https://github.com/lloyd/easylzma"
 keywords = ["compression", "lzma"]
 # README: the wrapper is public domain; the LZMA SDK 4.63 files in
 # src/pavlov say "Public domain" in their headers.  src/lzma_header.c:29-79
-# copies lzmadec_header_properties, lzmadec_header_dictionary and
-# lzmadec_header_uncompressed from LZMA Utils 4.32.7 src/liblzmadec/main.c
-# (LGPL-2.1-or-later).
+# matches the three lzmadec_header_* functions in LZMA Utils 4.32.7
+# src/liblzmadec/main.c:199-247 (LGPL-2.1-or-later) with changes to
+# types and return codes. The exact source revision and the scope of
+# the wrapper's public-domain statement remain open.
 license = "LicenseRef-PublicDomain AND LGPL-2.1-or-later"
-include = ["README", "include", "src"]
+include = ["COPYING.LESSER", "NOTICE.lzmadec", "README", "include", "patches", "src"]
 
 # The sources include the public headers as <easylzma/...> from src, on the
 # package's own include path only (src/CMakeLists.txt:22).
