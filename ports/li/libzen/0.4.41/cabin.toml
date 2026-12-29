@@ -3,6 +3,10 @@ url = "https://github.com/MediaArea/ZenLib/archive/refs/tags/v0.4.41.tar.gz"
 checksum = "sha256:45d5173fa0278f5264daa6836ae297aa303984482227d00b35c4f03929494c8f"
 format = "tar.gz"
 strip-prefix = "ZenLib-0.4.41"
+# Supply the text referenced by debian/copyright:62-66 from
+# https://www.gnu.org/licenses/gpl-3.0.txt (SHA-256
+# 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986).
+patches = ["patches/0001-include-the-gplv3-text.patch"]
 
 [package]
 name = "cabin-ports/libzen"
@@ -10,17 +14,23 @@ version = "0.4.41"
 description = "Use the ZenLib collection of utility classes in C++."
 repository = "https://github.com/MediaArea/ZenLib"
 keywords = ["utilities", "c++"]
-# Source/ZenLib/OS_Utils.cpp:251 credits TBffolder by Torsten Johann for the
-# directory-selection code; its copyright significance is uncertain.
+# Source/ZenLib/OS_Utils.cpp:250-367 identifies the directory selector
+# as an extraction from Torsten Johann's TBffolder. Its terms are unresolved.
 # Source/ZenLib/int128u.cpp:32, int128s.cpp:32 and the int128u.h and int128s.h
 # headers (:22) credit Jan Ringos (2005) for the 128-bit integer code; their
 # copyright significance is uncertain.
-license = "Zlib"
+# debian/copyright is the only selected file under debian/*. Its lines
+# 48-66 specify GPL-3+ for that directory. Lines 28-31 list PreComp.cpp
+# and PreComp.h as LGPL-3+, though upstream corrected the headers to Zlib
+# (730601ce) and called the LGPL wording a typo. The conflict is unresolved.
+license = "Zlib AND GPL-3.0-or-later"
 # Source/ZenLib/HTTP_Client/ (third-party HTTP client code that no target
 # builds) stays out of the package.
 include = [
   "License.txt",
   "debian/copyright",
+  "COPYING.GPL-3.0",
+  "patches",
   "Source/ZenLib/Format",
   "Source/ZenLib/BitStream.h",
   "Source/ZenLib/BitStream_Fast.h",
