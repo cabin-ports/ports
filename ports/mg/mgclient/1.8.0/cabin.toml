@@ -36,6 +36,8 @@ version = "1.8.0"
 description = "Connect C programs to a Memgraph database."
 repository = "https://github.com/memgraph/mgclient"
 keywords = ["database", "client"]
+# src/mgallocator.h:37-38 calls the allocator "more or less copied" from libpq's
+# PGResult allocator. The extent of reuse and applicable notice are unresolved.
 license = "Apache-2.0"
 include = ["LICENSE", "include", "mgclient_cpp/include", "patches", "src"]
 # C11: README.md:124, CMakeLists.txt:87.
