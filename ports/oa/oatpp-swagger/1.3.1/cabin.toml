@@ -3,6 +3,21 @@ url = "https://github.com/oatpp/oatpp-swagger/archive/refs/tags/1.3.1.tar.gz"
 checksum = "sha256:c2ec7d07f4dedbd4a2fef5ee450a839000b59be73fadbe1fbe67857752482a9f"
 format = "tar.gz"
 strip-prefix = "oatpp-swagger-1.3.1"
+# Include the notices for the bundled UI and its source maps. The patch
+# keeps each published file intact, in this order (SHA-256 below each).
+# swagger-api/swagger-ui v3.38.0 LICENSE
+# fbcd92ad94868645f6cf8c06707ec1d2b498658f4345cb27d05606a7a200967f
+# tachyons-sass 4.9.5 package/license (npm)
+# e85b127b1e5ed88c79fb6545e5908bf0fb03c5fb74a09646778c42e28b0d75b4
+# necolas/normalize.css 7.0.0 LICENSE.md
+# 89a9a9ace8be9e79bdc962823479bf980e4a14777ebe51b37e669f658e6f25ef
+# dompurify 2.2.3 package/LICENSE (npm)
+# 8b6902e953e2eb2876412a4ba75291758b77e88e220962e3423af4d080db1a59
+# hoist-non-react-statics 3.3.2 package/LICENSE.md (npm)
+# eb32ff0ec52b6ea86e3d3e06c6ad1b68ee03798b6729af13919f6d5c14b368f3
+# sha.js 2.4.11 package/LICENSE (npm)
+# 58dcf38be1438f739412b87eb70d64bf00e9976d529bb119f700d8b3167924f0
+patches = ["patches/0001-include-swagger-ui-notices.patch"]
 
 [package]
 name = "cabin-ports/oatpp-swagger"
@@ -10,13 +25,30 @@ version = "1.3.1"
 description = "Add Swagger UI to web services built with Oat++."
 repository = "https://github.com/oatpp/oatpp-swagger"
 keywords = ["swagger", "web"]
-# Swagger UI includes normalize.css (MIT). Its source maps also carry
-# DOMPurify (Apache-2.0 and MPL-2.0), hoist-non-react-statics (New BSD)
-# and Zenscroll (Unlicense). sha.js/sha1.js names BSD without a variant.
-license = "Apache-2.0 AND MIT AND MPL-2.0 AND BSD-3-Clause AND Unlicense AND LicenseRef-sha-js-BSD"
+# The UI matches Swagger UI 3.38.0 except for index.html's API URL.
+# Its maps include tachyons-sass and normalize.css (MIT), Zenscroll
+# (Unlicense), hoist-non-react-statics (BSD-3-Clause) and sha.js (MIT
+# and BSD-3-Clause). Despite the "and" in the DOMPurify banner, the
+# license it links offers either Apache-2.0 or MPL-2.0. Apache-2.0 is
+# already required by the UI.
+# Five JS banners name .LICENSE.txt files absent from oatpp-swagger and
+# Swagger UI 3.38.0. The missing notices and any further requirements for
+# the source maps remain unresolved.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND Unlicense"
 # CMake installs the UI separately. Pass the full path to the rebuilt
 # package's res/ directory to Resources::loadResources or streamResources.
-include = ["LICENSE", "res", "src/oatpp-swagger"]
+include = [
+  "LICENSE",
+  "LICENSE.swagger-ui",
+  "LICENSE.tachyons-sass",
+  "LICENSE.normalize.css",
+  "LICENSE.DOMPurify",
+  "LICENSE.hoist-non-react-statics",
+  "LICENSE.sha.js",
+  "patches",
+  "res",
+  "src/oatpp-swagger",
+]
 
 [dependencies]
 # Both 1.3.1 tags retain CMake module version 1.3.0, which oatpp's
