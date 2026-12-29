@@ -3,6 +3,10 @@ url = "https://github.com/machinezone/IXWebSocket/archive/refs/tags/v13.0.0.tar.
 checksum = "sha256:39620f5b7f85f806e8189cffde9c3ffbb37f8374fccf57d3e5aaced929690ea3"
 format = "tar.gz"
 strip-prefix = "IXWebSocket-13.0.0"
+# From chriskohlhoff/asio at asio-1-20-0, retain asio/LICENSE_1_0.txt
+# (SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566)
+# and the notice in asio/include/asio/detail/impl/socket_ops.ipp:5-8.
+patches = ["patches/0001-include-the-asio-notices.patch"]
 
 # The copy step fills in ixwebsocket/IXWebSocketCodecConfig.h, which CMake
 # configures from IXWebSocketCodecConfig.h.in (CMakeLists.txt:314-321),
@@ -18,13 +22,118 @@ version = "13.0.0"
 description = "Build WebSocket clients and servers in C++."
 repository = "https://github.com/machinezone/IXWebSocket"
 keywords = ["websocket", "networking"]
-# IXNetSystem.cpp:557 credits the ASIO library for network_to_host_short;
-# its copyright significance is uncertain.
-# IXSocketMbedTLS.cpp:6-8 credits rottor12/WsClientLib and mbedtls's
-# mini_client.c for some of its code; its copyright significance is
-# uncertain.
-license = "BSD-3-Clause AND MIT AND Zlib"
-include = ["LICENSE.txt", "ixwebsocket"]
+# IXNetSystem.cpp:557 credits Asio for network_to_host_short (BSL-1.0).
+# The type spelling and Windows condition differ from Asio's socket_ops.ipp.
+# The exact revision is unknown.
+license = "BSD-3-Clause AND MIT AND Zlib AND BSL-1.0"
+# List files to omit only IXSocketMbedTLS.cpp, unused with TLS off.
+# The terms for the code it credits to rottor12/WsClientLib and
+# mbedTLS's mini_client.c remain unresolved.
+include = [
+  "LICENSE.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.asio",
+  "ixwebsocket/IXBase64.h",
+  "ixwebsocket/IXBench.cpp",
+  "ixwebsocket/IXBench.h",
+  "ixwebsocket/IXCancellationRequest.cpp",
+  "ixwebsocket/IXCancellationRequest.h",
+  "ixwebsocket/IXConnectionState.cpp",
+  "ixwebsocket/IXConnectionState.h",
+  "ixwebsocket/IXDNSLookup.cpp",
+  "ixwebsocket/IXDNSLookup.h",
+  "ixwebsocket/IXExponentialBackoff.cpp",
+  "ixwebsocket/IXExponentialBackoff.h",
+  "ixwebsocket/IXGetFreePort.cpp",
+  "ixwebsocket/IXGetFreePort.h",
+  "ixwebsocket/IXGzipCodec.cpp",
+  "ixwebsocket/IXGzipCodec.h",
+  "ixwebsocket/IXHttp.cpp",
+  "ixwebsocket/IXHttp.h",
+  "ixwebsocket/IXHttpClient.cpp",
+  "ixwebsocket/IXHttpClient.h",
+  "ixwebsocket/IXHttpServer.cpp",
+  "ixwebsocket/IXHttpServer.h",
+  "ixwebsocket/IXNetSystem.cpp",
+  "ixwebsocket/IXNetSystem.h",
+  "ixwebsocket/IXProgressCallback.h",
+  "ixwebsocket/IXProxyOptions.h",
+  "ixwebsocket/IXSelectInterrupt.cpp",
+  "ixwebsocket/IXSelectInterrupt.h",
+  "ixwebsocket/IXSelectInterruptEvent.cpp",
+  "ixwebsocket/IXSelectInterruptEvent.h",
+  "ixwebsocket/IXSelectInterruptFactory.cpp",
+  "ixwebsocket/IXSelectInterruptFactory.h",
+  "ixwebsocket/IXSelectInterruptPipe.cpp",
+  "ixwebsocket/IXSelectInterruptPipe.h",
+  "ixwebsocket/IXSetThreadName.cpp",
+  "ixwebsocket/IXSetThreadName.h",
+  "ixwebsocket/IXSocket.cpp",
+  "ixwebsocket/IXSocket.h",
+  "ixwebsocket/IXSocketAppleSSL.cpp",
+  "ixwebsocket/IXSocketAppleSSL.h",
+  "ixwebsocket/IXSocketConnect.cpp",
+  "ixwebsocket/IXSocketConnect.h",
+  "ixwebsocket/IXSocketFactory.cpp",
+  "ixwebsocket/IXSocketFactory.h",
+  "ixwebsocket/IXSocketMbedTLS.h",
+  "ixwebsocket/IXSocketNetwork.cpp",
+  "ixwebsocket/IXSocketNetwork.h",
+  "ixwebsocket/IXSocketOpenSSL.cpp",
+  "ixwebsocket/IXSocketOpenSSL.h",
+  "ixwebsocket/IXSocketServer.cpp",
+  "ixwebsocket/IXSocketServer.h",
+  "ixwebsocket/IXSocketTLSOptions.cpp",
+  "ixwebsocket/IXSocketTLSOptions.h",
+  "ixwebsocket/IXSocks5.cpp",
+  "ixwebsocket/IXSocks5.h",
+  "ixwebsocket/IXStrCaseCompare.cpp",
+  "ixwebsocket/IXStrCaseCompare.h",
+  "ixwebsocket/IXUdpSocket.cpp",
+  "ixwebsocket/IXUdpSocket.h",
+  "ixwebsocket/IXUniquePtr.h",
+  "ixwebsocket/IXUrlParser.cpp",
+  "ixwebsocket/IXUrlParser.h",
+  "ixwebsocket/IXUserAgent.cpp",
+  "ixwebsocket/IXUserAgent.h",
+  "ixwebsocket/IXUtf8Validator.h",
+  "ixwebsocket/IXUuid.cpp",
+  "ixwebsocket/IXUuid.h",
+  "ixwebsocket/IXWebSocket.cpp",
+  "ixwebsocket/IXWebSocket.h",
+  "ixwebsocket/IXWebSocketCloseConstants.cpp",
+  "ixwebsocket/IXWebSocketCloseConstants.h",
+  "ixwebsocket/IXWebSocketCloseInfo.h",
+  "ixwebsocket/IXWebSocketCodecConfig.h",
+  "ixwebsocket/IXWebSocketCodecConfig.h.in",
+  "ixwebsocket/IXWebSocketErrorInfo.h",
+  "ixwebsocket/IXWebSocketExport.h",
+  "ixwebsocket/IXWebSocketHandshake.cpp",
+  "ixwebsocket/IXWebSocketHandshake.h",
+  "ixwebsocket/IXWebSocketHandshakeKeyGen.h",
+  "ixwebsocket/IXWebSocketHttpHeaders.cpp",
+  "ixwebsocket/IXWebSocketHttpHeaders.h",
+  "ixwebsocket/IXWebSocketInitResult.h",
+  "ixwebsocket/IXWebSocketMessage.h",
+  "ixwebsocket/IXWebSocketMessageType.h",
+  "ixwebsocket/IXWebSocketOpenInfo.h",
+  "ixwebsocket/IXWebSocketPerMessageDeflate.cpp",
+  "ixwebsocket/IXWebSocketPerMessageDeflate.h",
+  "ixwebsocket/IXWebSocketPerMessageDeflateCodec.cpp",
+  "ixwebsocket/IXWebSocketPerMessageDeflateCodec.h",
+  "ixwebsocket/IXWebSocketPerMessageDeflateOptions.cpp",
+  "ixwebsocket/IXWebSocketPerMessageDeflateOptions.h",
+  "ixwebsocket/IXWebSocketProxyServer.cpp",
+  "ixwebsocket/IXWebSocketProxyServer.h",
+  "ixwebsocket/IXWebSocketSendData.h",
+  "ixwebsocket/IXWebSocketSendInfo.h",
+  "ixwebsocket/IXWebSocketServer.cpp",
+  "ixwebsocket/IXWebSocketServer.h",
+  "ixwebsocket/IXWebSocketTransport.cpp",
+  "ixwebsocket/IXWebSocketTransport.h",
+  "ixwebsocket/IXWebSocketVersion.h",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/zlib" = "^1.3"
