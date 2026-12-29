@@ -13,14 +13,11 @@ version = "1.0.8"
 description = "Detect compiler features and share compatibility utilities across PLF libraries."
 repository = "https://github.com/mattreecebentley/plf_tools"
 keywords = ["portability", "c++"]
-license = "Zlib AND LicenseRef-CFG-1.02"
-# Licence: Zlib AND LicenseRef-CFG-1.02.  LICENSE.md (Zlib) covers all but
-# plf_tools.h:577-621, bits_to_chars, which is by Michiel van Slobbe,
-# contributed as plf_bitsets PR #9 (merged as 4080dd9f3d) under that
-# repository's Computing For Good License; upstream moved it into this Zlib
-# file, but no source shows him granting Zlib for it.  LicenseRef-CFG-1.02 is
-# the v1.02 text in plf_bitset.h's header (the repository's LICENSE file says
-# v1.01); its section 4 field-of-use terms reach users of bits_to_chars.
+# Michiel van Slobbe agreed to the move of bits_to_chars (plf_tools.h:577-621)
+# from plf_bitsets to plf_tools under the zlib license.
+# https://github.com/mattreecebentley/plf_bitsets/pull/9#issuecomment-5984910150
+# https://github.com/mattreecebentley/plf_bitsets/pull/9#issuecomment-5988100968
+license = "Zlib"
 include = [
   "LICENSE.md",
   "plf_tools.h",
