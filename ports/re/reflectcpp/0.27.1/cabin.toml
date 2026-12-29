@@ -44,6 +44,7 @@ description = "Serialize, deserialize and validate C++ data with reflection."
 repository = "https://github.com/munich-data-engineering/reflect-cpp"
 documentation = "https://munich-data-engineering.github.io/reflect-cpp"
 keywords = ["serialization", "reflection", "c++"]
+# cpp20/get_enum_names.hpp:15-33 matches parts of cppreference revisions 156255 and 155940. The revisions used, attribution and sharing terms remain unresolved.
 license = "MIT"
 include = [
   "LICENSE",
