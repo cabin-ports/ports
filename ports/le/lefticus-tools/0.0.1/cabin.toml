@@ -11,8 +11,9 @@ version = "0.0.1"
 description = "Use C++ utilities such as currying to supply function arguments in stages."
 repository = "https://github.com/lefticus/tools"
 keywords = ["functional", "c++"]
-# lambda_coroutines.hpp:39 and has_move_ctor.hpp:46 credit Stack Overflow posts
-# for short snippets; their copyright significance is uncertain.
+# has_move_ctor.hpp:45-52 credits Stack Overflow answer 51912859 for the
+# assignment check. The extent of reuse and applicable terms are unresolved.
+# lambda_coroutines.hpp:39-40 links to background on constexpr and coroutines.
 license = "MIT AND Unlicense"
 include = ["LICENSE", "include"]
 
