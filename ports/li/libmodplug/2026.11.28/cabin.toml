@@ -3,6 +3,12 @@ url = "https://github.com/Konstanty/libmodplug/archive/53044711db8c073ff2d25b07e
 checksum = "sha256:8c685687cb9ba8de0176c24218a90e0ebd503311987993989f791e5df8367bd8"
 format = "tar.gz"
 strip-prefix = "libmodplug-53044711db8c073ff2d25b07eccf42e321b02038"
+# Keep the notices from glibc 2.3.3 bits/byteswap.h:1-18 and SDL 1.2.7
+# include/SDL_endian.h:2-17 for the credited byte swaps.
+# GNU's complete license texts come from www.gnu.org/licenses/old-licenses/.
+# lgpl-2.1.txt SHA-256 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+# lgpl-2.0.txt SHA-256 d7bf9d064ac3e5840f9dd02422b7eeec4f1fd03f37fadbd043602be5e882304f
+patches = ["patches/0001-include-the-byte-swap-notices.patch"]
 # The headers upstream installs as <libmodplug/...> (CMakeLists.txt:155-163),
 # placed together under include/ so consumers see exactly those four.
 [[package.upstream.copy]]
@@ -35,10 +41,23 @@ keywords = ["audio", "tracker"]
 # fit").
 # src/load_umx.cpp:6-8 credits Unreal Media Ripper (UMR) v0.3 for its UPKG
 # parsing; its copyright significance is uncertain.
-# src/libmodplug/sndfile.h:977 credits the GNU C Library and libsdl for its
-# byte-swap functions; its copyright significance is uncertain.
-license = "LicenseRef-PublicDomain AND LicenseRef-Divine-Entertainment"
-include = ["AUTHORS", "COPYING", "include", "src"]
+# src/libmodplug/sndfile.h:977,1031 credits glibc and SDL. The 16- and 32-bit
+# swaps match glibc 2.3.3 apart from the function names (LGPL-2.1-or-later).
+# The eight byte-order macros match SDL 1.2.7's mappings (LGPL-2.0-or-later)
+# with different names and branch order. The exact releases and any
+# additional notices remain unresolved.
+license = "LicenseRef-PublicDomain AND LicenseRef-Divine-Entertainment AND LGPL-2.1-or-later AND LGPL-2.0-or-later"
+include = [
+  "AUTHORS",
+  "COPYING",
+  "NOTICE.glibc",
+  "NOTICE.SDL",
+  "COPYING.LGPL-2.1",
+  "COPYING.LGPL-2.0",
+  "patches",
+  "include",
+  "src",
+]
 
 # The sources of upstream's static modplug library (CMakeLists.txt:85-127)
 # with its defines (:9, :53-82), minus the shared-library ones.  Upstream
