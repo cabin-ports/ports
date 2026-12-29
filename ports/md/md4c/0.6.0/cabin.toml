@@ -3,6 +3,13 @@ url = "https://github.com/mity/md4c/archive/refs/tags/v0.6.0.tar.gz"
 checksum = "sha256:4d151298125a81da3b2efa2e0eed8bdb7a9318569804e4fa4d7a2375ab83ef70"
 format = "tar.gz"
 strip-prefix = "md4c-0.6.0"
+# Keep the data notices alongside the generated tables. LICENSE.UNICODE
+# comes from https://www.unicode.org/license.txt (SHA-256
+# e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# NOTICE.WHATWG keeps the copyright and BSD terms from whatwg/html
+# 2a1c38ff159196f3039b6578c56355bd6ed11400, LICENSE:1-2,329-354 (SHA-256
+# 594771abd645734c5728e993f4629f79f883c7147220b76d6e18558b930c81d2).
+patches = ["patches/0001-include-data-notices.patch"]
 
 # Upstream installs md4c.h and md4c-html.h flat into include/
 # (src/CMakeLists.txt:19, 42); copying them to public/ keeps the private
@@ -21,9 +28,16 @@ version = "0.6.0"
 description = "Parse Markdown documents in C."
 repository = "https://github.com/mity/md4c"
 keywords = ["markdown", "parsing"]
-license = "MIT"
+# The whitespace, punctuation and case-folding tables in src/md4c.c
+# come from Unicode 18.0.0. The named character references in src/entity.c
+# match the semicolon-terminated entries in WHATWG's entities.json.
+# WHATWG specifies BSD-3-Clause for portions used in source code.
+license = "MIT AND Unicode-3.0 AND BSD-3-Clause"
 include = [
   "LICENSE.md",
+  "LICENSE.UNICODE",
+  "NOTICE.WHATWG",
+  "patches",
   "public",
   "src/entity.c",
   "src/entity.h",
