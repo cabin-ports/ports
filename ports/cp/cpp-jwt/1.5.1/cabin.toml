@@ -3,6 +3,13 @@ url = "https://github.com/arun11299/cpp-jwt/archive/refs/tags/v1.5.1.tar.gz"
 checksum = "sha256:7e5ec6891254c8f00128952ed6b9a73d827539136c3b804563521a0042abe72c"
 format = "tar.gz"
 strip-prefix = "cpp-jwt-1.5.1"
+# For the libjwt adaptation, retain the notice from benmcollins/libjwt
+# v1.8.0 libjwt/jwt-openssl.c:1-16 and both GNU license texts.
+# https://www.gnu.org/licenses/lgpl-3.0.txt
+# SHA-256 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# SHA-256 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+patches = ["patches/0001-include-the-libjwt-notices.patch"]
 
 [package]
 name = "cabin-ports/cpp-jwt"
@@ -10,14 +17,20 @@ version = "1.5.1"
 description = "Work with JSON Web Tokens in C++14 applications."
 repository = "https://github.com/arun11299/cpp-jwt"
 keywords = ["jwt", "c++"]
-# include/jwt/algorithm.hpp:27-30 credits libjwt (LGPL-3.0-or-later at the
-# time, COPYING.LIB) for most of the signing and verification code.
+# include/jwt/algorithm.hpp:27-30 credits libjwt. The same adaptation
+# notice at e666406d (2017-12-20) predates libjwt's switch to MPL-2.0
+# at 17076b6b (2018-01-12). The LGPL-3.0-or-later notices match in
+# v1.8.0 and the parent of that change. The exact donor is unknown.
+# Terms for the two functions credited to zogminer issue 39 at :524-525 remain open.
 # include/jwt/impl/string_view.ipp:270-272 credits libstdc++'s hash_bytes.cc
 # for a MurmurHash2 copy, and include/jwt/config.hpp:41-47 credits an akrzemi1
 # blog post for X_ASSERT; their copyright significance is uncertain.
 license = "MIT AND LGPL-3.0-or-later"
 include = [
+  "COPYING",
+  "COPYING.LESSER",
   "LICENSE",
+  "NOTICE.libjwt",
   "README.md",
   "include/jwt/algorithm.hpp",
   "include/jwt/assertions.hpp",
@@ -32,6 +45,7 @@ include = [
   "include/jwt/string_view.hpp",
   "include/jwt/detail",
   "include/jwt/impl",
+  "patches",
 ]
 
 [dependencies]
