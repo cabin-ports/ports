@@ -83,9 +83,14 @@ description = "Assemble instructions for multiple processor architectures."
 repository = "https://github.com/keystone-engine/keystone"
 keywords = ["assembly"]
 # LicenseRef-ARM-Software-Grant: llvm/lib/Target/ARM/LICENSE.TXT, ARM's grant
-# for its contributions to the ARM target.  LicenseRef-Hackers-Delight: the
-# Hacker's Delight website's terms for the book's magic-number routines, which
-# llvm/lib/Support/APInt.cpp:1415-1505 (magic, magicu) reproduces.
+# for its contributions to the ARM target.
+# llvm/lib/Support/APInt.cpp:1417-18,1459-60 cites Hacker's Delight, chapter 10.
+# Whether the website terms (LicenseRef-Hackers-Delight) apply is unresolved.
+# The same file credits a Wikipedia adaptation at :1329. The article revision
+# and applicable terms remain unresolved.
+# llvm/keystone/evm.h says it was copied from Capstone. EVMMapping.cpp also
+# credits Capstone. The directory's LICENSE points to Keystone's terms, but
+# the scope of the Capstone terms remains unresolved.
 license = "GPL-2.0-only AND NCSA AND BSD-3-Clause AND Spencer-94 AND ISC AND LicenseRef-ARM-Software-Grant AND LicenseRef-Hackers-Delight"
 include = [
   "AUTHORS.TXT",
