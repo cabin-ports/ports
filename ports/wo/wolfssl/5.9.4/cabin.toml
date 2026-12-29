@@ -7,9 +7,15 @@ url = "https://github.com/wolfssl/wolfssl/archive/refs/tags/v5.9.4-stable.tar.gz
 checksum = "sha256:7256bfc89b183a75183806c7debfa203443873b0b4a562e1b80d68e01b45ac57"
 format = "tar.gz"
 strip-prefix = "wolfssl-5.9.4-stable"
+# Patch 0003 supplies the copies named in wc_she.h and the BLAKE2 headers.
+# COPYING.GPL-2.0 is https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+# (sha256:edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6).
+# COPYING.CC0-1.0 is https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+# (sha256:a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499).
 patches = [
   "patches/0001-add-a-user-settings-h-with-the-configure-defaults.patch",
   "patches/0002-add-an-options-h-that-selects-the-user-settings.patch",
+  "patches/0003-add-gpl-2-and-cc0-texts.patch",
 ]
 
 [package]
@@ -30,17 +36,14 @@ keywords = ["ssl", "tls", "embedded"]
 # credits (Bernstein's ChaCha and ref10, Andrew Moon's Poly1305, Daniel
 # Beer's curve code, TomsFastMath, LibTomMath) adds no term.  certs_test.h
 # and certs_test_sm.h, generated from wolfSSL's test certificates, and four
-# OpenSSL shim headers of at most nine lines carry no notice.
+# OpenSSL shim headers (engine.h, opensslconf.h, ssl23.h and ui.h) carry no notice.
 # src/pk_rsa.c:2683-2707 quotes RFC 3447's EMSA-PSS figure and
-# wolfcrypt/src/pwdbased.c:856-898 takes the Salsa20/8 core from RFC 7914;
-# each is short, attributed and shaped by the algorithm, and no term is
-# declared for it.
+# wolfcrypt/src/pwdbased.c:856-898 takes the Salsa20/8 core from RFC 7914.
 # wolfcrypt/src/aes.c:2996-3149 and 4072-4243, compiled only under
 # WC_AES_BITSLICED (off by default), transcribe the AES S-box circuits
 # SLP_AES_113.txt ("an improvement, by Cagdas Calik") and Sinv.txt from
-# https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html, gate lists
-# published without a notice, each a minimized circuit; no term is declared
-# for them.
+# https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html.
+# The terms of the RFC excerpts and circuit lists remain unresolved.
 license = "GPL-3.0-or-later WITH AdditionRef-wolfSSL-GPL-2.0-election AND GPL-2.0-or-later AND BSD-2-Clause-first-lines AND CC0-1.0"
 # The 36 sources a default configure compiles (src/include.am), the files
 # they #include, and the headers its `make install` installs
@@ -48,6 +51,8 @@ license = "GPL-3.0-or-later WITH AdditionRef-wolfSSL-GPL-2.0-election AND GPL-2.
 # BUILD_OPENSSL_COMPAT is on by default, wolfssl/openssl/include.am).
 include = [
   "COPYING",
+  "COPYING.CC0-1.0",
+  "COPYING.GPL-2.0",
   "LICENSING",
   "patches",
   "src/bio.c",
