@@ -3,6 +3,9 @@ url = "https://github.com/LAStools/LAStools/archive/refs/tags/v2.0.5.tar.gz"
 checksum = "sha256:3d66320076faed754c2b0bf353a00c5ba8c11d78a9cc4903289ca99a9cb308fe"
 format = "tar.gz"
 strip-prefix = "LAStools-2.0.5"
+# Retain PDAL 2.6.3's notice from io/private/ept/Key.hpp:1-33
+# (SHA-256 c0ca18fb6377b2405829cb7877501bdcd2187dc2e813856b64f5e8a5ced0dce0).
+patches = ["patches/0001-include-the-pdal-notice.patch"]
 
 [package]
 name = "cabin-ports/laslib"
@@ -24,16 +27,19 @@ keywords = ["lidar", "point-clouds"]
 # uncertain.
 # LASzip/src/laspoint.hpp:889, :926, :964 and :994 credit axonflux.com for the
 # RGB, HSL and HSV conversions; their copyright significance is uncertain.
-# LASlib/inc/lascopc.hpp:73 credits PDAL for EPTKeyHasher's hash; its copyright
-# significance is uncertain.
-license = "LGPL-2.1-or-later AND Apache-2.0 AND BSD-2-Clause AND LicenseRef-FastAC"
+# LASlib/inc/lascopc.hpp:73 identifies EPTKeyHasher's method as copied from
+# PDAL. Its body matches Key.hpp in PDAL 2.6.3 (BSD-3-Clause) apart from type
+# spelling and whitespace. The exact source revision is unknown.
+license = "LGPL-2.1-or-later AND Apache-2.0 AND BSD-2-Clause AND LicenseRef-FastAC AND BSD-3-Clause"
 # The headers are those upstream installs (LASlib/src/CMakeLists.txt:67-71,
 # :108) except LASzip/src/endian.hpp, which nothing includes.
 include = [
   "COPYING.txt",
   "LICENSE.txt",
+  "LICENSE.PDAL",
   "README.md",
   "CHANGES.txt",
+  "patches",
   "LASzip/AUTHORS.txt",
   "LASzip/COPYING.txt",
   "LASlib/inc/lascopc.hpp",
