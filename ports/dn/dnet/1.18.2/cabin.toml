@@ -38,6 +38,7 @@ keywords = ["networking", "c"]
 license = "BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-PublicDomain AND LicenseRef-David-Mazieres-arc4random"
 include = [
   "LICENSE",
+  "THANKS",
   "cabin/config.h",
   "include/dnet",
   "include/dnet.h",
