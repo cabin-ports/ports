@@ -44,6 +44,9 @@ version = "3.5.3"
 description = "Allocate and free memory with the mimalloc general-purpose allocator."
 repository = "https://github.com/microsoft/mimalloc"
 keywords = ["memory", "allocator"]
+# The commented tests in src/random.c:214-260 credit RFC 8439. Four tables
+# match the values in sections 2.2.1 and 2.3.2. The notice requirements
+# for these data remain unresolved.
 license = "MIT"
 # bin/ holds prebuilt Windows redirection DLLs and minject, which only the
 # shared library uses.
