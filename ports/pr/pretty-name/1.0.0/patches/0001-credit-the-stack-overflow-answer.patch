@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/NOTICE.CC-BY-SA-3.0
+@@ -0,0 +1,13 @@
++The static_string class, its stream insertion operator and type_name in
++include/pretty-name/pretty_name.hpp adapt Howard Hinnant's Stack Overflow
++answer to "Is it possible to print (the name of) a variable's type in standard C++?"
++https://stackoverflow.com/a/20170989
++https://stackoverflow.com/users/576911/howard-hinnant
++
++The code appears in revision 5 (22 April 2016), licensed under
++Creative Commons Attribution-ShareAlike 3.0 Unported.
++https://stackoverflow.com/revisions/20170989/5
++https://creativecommons.org/licenses/by-sa/3.0/
++
++Rechip uses constexpr and noexcept directly, moves const in the stream
++operator parameter, reformats the code and adds an error for unknown compilers.
