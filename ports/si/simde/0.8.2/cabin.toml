@@ -3,6 +3,11 @@ url = "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.2.tar.gz"
 checksum = "sha256:ed2a3268658f2f2a9b5367628a85ccd4cf9516460ed8604eed369653d49b25fb"
 format = "tar.gz"
 strip-prefix = "simde-0.8.2"
+# Supply the MIT notice for simde/x86/aes.h and simde/simde-aes.h from
+# LICENSE in https://github.com/dhuertas/AES (cited in SIMDe PR 1072)
+# at 3830554f3ec1c5d6b6b14155a6f6b64e0d7de95b. SHA-256
+# cdfc73a74fd2cd4812d39ef47bfc6b3b0cbd375705c02b81e16d4273c07c57be.
+patches = ["patches/0001-include-the-huertas-notice.patch"]
 
 # 0.8.4-rc3 is a pre-release.
 [package]
@@ -31,7 +36,8 @@ license = "MIT AND CC0-1.0"
 # arm/neon/rsqrte.h:66, :110, :207, :264, :373 and :430 and x86/sse.h:3769.
 # x86/aes.h:28-290 and simde-aes.h:38-261 adapt Dani Huertas's MIT-licensed AES
 # code.
-include = ["COPYING", "simde"]
+# arm/neon/cnt.h:94-97 cites WebAssembly/simd PR 379. The terms for its x86 translations remain unresolved.
+include = ["COPYING", "LICENSE.Huertas", "patches", "simde"]
 
 # All of simde/, the headers meson.build:476-552 installs; consumers write
 # <simde/x86/sse2.h>.  Native paths follow the consumer's target, its -m,
