@@ -19,8 +19,10 @@ keywords = ["cpu", "hardware"]
 # the Windows processor group loop; its copyright significance is uncertain.
 # libcpuid/cpuid_main.c:1242 credits Linux's store_cpu_topology() for the ARM
 # topology decoding; its copyright significance is uncertain.
-# libcpuid/rdtsc.c:392 credits Linux's native_calibrate_tsc() for the crystal
-# clock estimate; its copyright significance is uncertain.
+# libcpuid/rdtsc.c:392-400 credits Linux's native_calibrate_tsc(). Its clock
+# comment matches arch/x86/kernel/tsc.c:697-699 in Linux v6.9 (GPL-2.0-only).
+# libcpuid reads saved registers for the estimate. The scope of reuse and
+# applicable terms remain unresolved.
 license = "BSD-2-Clause"
 include = ["AUTHORS", "COPYING", "Readme.md", "libcpuid"]
 
