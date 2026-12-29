@@ -15,6 +15,8 @@ homepage = "https://pqxx.org/libpqxx/"
 repository = "https://github.com/jtv/libpqxx"
 documentation = "https://libpqxx.readthedocs.io/stable/"
 keywords = ["postgresql", "database", "sql", "c++"]
+# src/largeobject.cxx:58-59 identifies two mode values copied from PostgreSQL's
+# libpq-fs.h. Whether its notice applies to those definitions is unresolved.
 license = "BSD-3-Clause"
 include = ["AUTHORS", "COPYING", "README.md", "include/pqxx", "patches", "src"]
 
