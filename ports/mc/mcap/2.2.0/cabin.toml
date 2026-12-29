@@ -3,6 +3,10 @@ url = "https://github.com/foxglove/mcap/archive/refs/tags/releases/cpp/v2.2.0.ta
 checksum = "sha256:68d9b81b1c0454b139d1e7adaa572d415525edc6ee9c57c7bae2dd4eaa4a42b0"
 format = "tar.gz"
 strip-prefix = "mcap-releases-cpp-v2.2.0"
+# Retain LICENSE from ekg/intervaltree at f0c4046514f41072be20da07b69d8a92220c9294
+# (SHA-256 d43d6c476bfd98039cc741bec807e82767df7ae12a95a0dd4b013b4d1b98c86a).
+# The same notice appears in the 2011 license and predates MCAP's 2022 import.
+patches = ["patches/0001-include-the-intervaltree-license.patch"]
 
 [package]
 name = "cabin-ports/mcap"
@@ -10,10 +14,17 @@ version = "2.2.0"
 description = "Record application logs in the MCAP file format."
 repository = "https://github.com/foxglove/mcap"
 keywords = ["logging", "robotics"]
-# intervaltree.hpp is adapted from ekg/intervaltree, which is MIT as well.
+# intervaltree.hpp:1 credits ekg/intervaltree (also MIT) for the adaptation.
+# It links to master without identifying a revision.
 license = "MIT"
-# The archive is the whole monorepo; only the C++ library and its license are kept.
-include = ["LICENSE", "cpp/mcap/LICENSE", "cpp/mcap/include"]
+# Keep the C++ library and its licenses from the monorepo.
+include = [
+  "LICENSE",
+  "LICENSE.intervaltree",
+  "cpp/mcap/LICENSE",
+  "cpp/mcap/include",
+  "patches",
+]
 
 # Lower bounds are the versions cpp/README.md:83-84 lists, which :104 asks to meet or exceed.
 [dependencies]
