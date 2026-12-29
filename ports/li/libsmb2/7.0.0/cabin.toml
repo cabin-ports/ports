@@ -3,6 +3,9 @@ url = "https://github.com/sahlberg/libsmb2/archive/refs/tags/libsmb2-7.0.0.tar.g
 checksum = "sha256:494c238c7b067781d5ceaa89bb588add88d3e6ad3733fb1f65d296ac23fc5590"
 format = "tar.gz"
 strip-prefix = "libsmb2-libsmb2-7.0.0"
+# Retain the notice from FFmpeg n4.3.1 libavformat/network.c:1-19
+# (SHA-256 aedb23beca18783ea6de0cda8adbb7fe0b4d24c7e9538d9da0a3aedea0626064).
+patches = ["patches/0001-include-the-ffmpeg-notice.patch"]
 
 # The headers upstream installs (CMakeLists.txt:349-355), copied to public/
 # so that libsmb2-private.h, portable-endian.h and the other private headers
@@ -43,10 +46,14 @@ keywords = ["smb", "networking"]
 # Security's MD4 licence), lib/md5.[ch] and lib/aes_reference.[ch] (public
 # domain), and include/portable-endian.h (Mathias Panzenböck's public-domain
 # dedication, the terms of cabin-ports/panzi-portable-endian).
+# lib/socket.c:1835-1869 credits FFmpeg for interleave_addrinfo. The tokens
+# match n4.3.1 (LGPL-2.1-or-later). The revision used and any further notice
+# requirements remain unresolved.
 license = "LGPL-2.1-or-later AND MIT AND RSA-MD AND LicenseRef-PublicDomain AND LicenseRef-panzi-portable-endian-public-domain"
 include = [
   "COPYING",
   "LICENCE-LGPL-2.1.txt",
+  "NOTICE.FFmpeg",
   "README",
   "include/asprintf.h",
   "include/libsmb2-private.h",
@@ -124,6 +131,7 @@ include = [
   "lib/timestamps.c",
   "lib/unicode.c",
   "lib/usha.c",
+  "patches",
   "public",
 ]
 # Upstream states no C standard; C11 is the oldest Cabin can request from
