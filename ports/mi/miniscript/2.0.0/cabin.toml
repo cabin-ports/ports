@@ -3,6 +3,9 @@ url = "https://github.com/JoeStrout/miniscript2/archive/refs/tags/v2.0.0.tar.gz"
 checksum = "sha256:d667eedddce940983c2e7a2850c02860d4a1e491d8815c8143e85785f9662a9d"
 format = "tar.gz"
 strip-prefix = "miniscript2-2.0.0"
+# Include the Unicode data notice from https://www.unicode.org/license.txt
+# (SHA-256 e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+patches = ["patches/0001-include-the-unicode-data-notice.patch"]
 
 [package]
 name = "cabin-ports/miniscript"
@@ -10,8 +13,19 @@ version = "2.0.0"
 description = "Embed the MiniScript 2.0 language in C++ applications."
 repository = "https://github.com/JoeStrout/miniscript2"
 keywords = ["scripting", "c++"]
-license = "MIT"
-include = ["LICENSE", "cpp/core", "cpp/miniscript.h", "generated"]
+# cpp/core/unicodeUtil.h:159-173 credits PropList.txt. All twelve White_Space
+# rows match Unicode 5.2.0 and 6.2.0, including the U+180E row absent in 6.3.0.
+# Both files refer to Unicode's terms of use, which list Unicode-3.0 for
+# public data files. The exact release and any earlier terms remain unresolved.
+license = "MIT AND Unicode-3.0"
+include = [
+  "LICENSE",
+  "LICENSE.UNICODE",
+  "patches",
+  "cpp/core",
+  "cpp/miniscript.h",
+  "generated",
+]
 
 # The embedding build of notes/CPP_HOST_UPDATE_GUIDE.md: the sources
 # cpp/CMakeLists.txt compiles into its executable, without the command-line
