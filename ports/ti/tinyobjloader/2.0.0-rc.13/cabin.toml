@@ -3,6 +3,9 @@ url = "https://github.com/tinyobjloader/tinyobjloader/archive/refs/tags/v2.0.0rc
 checksum = "sha256:0feb92b838f8ce4aa6eb0ccc32dff30cb64a891e0ec3bde837fca49c78d44334"
 format = "tar.gz"
 strip-prefix = "tinyobjloader-2.0.0rc13"
+# Credit Johan Råde and Jimbo and describe the changes to the example
+# in https://stackoverflow.com/revisions/6089413/20 (CC BY-SA 3.0).
+patches = ["patches/0001-credit-the-stack-overflow-answer.patch"]
 
 [package]
 name = "cabin-ports/tinyobjloader"
@@ -11,12 +14,20 @@ version = "2.0.0-rc.13"
 description = "Load Wavefront OBJ models in C++."
 repository = "https://github.com/tinyobjloader/tinyobjloader"
 keywords = ["wavefront", "obj", "c++"]
-# tiny_obj_loader.h:765-799 (safeGetline) is the Stack Overflow answer it links
-# (question 6089231), under CC-BY-SA-3.0.  LICENSE adds mapbox/earcut.hpp's ISC.
+# tiny_obj_loader.h:765-799 links question 6089231. Its safeGetline matches
+# answer 6089413 (CC BY-SA 3.0) with the changes in NOTICE.CC-BY-SA-3.0.
+# LICENSE adds mapbox/earcut.hpp's ISC.
 # tiny_obj_loader.h:1438 credits Franklin's pnpoly and :2028 credits Rosetta Code for
 # SplitString; their copyright significance is uncertain.
 license = "MIT AND ISC AND CC-BY-SA-3.0"
-include = ["LICENSE", "mapbox", "tiny_obj_loader.cc", "tiny_obj_loader.h"]
+include = [
+  "LICENSE",
+  "NOTICE.CC-BY-SA-3.0",
+  "mapbox",
+  "patches",
+  "tiny_obj_loader.cc",
+  "tiny_obj_loader.h",
+]
 
 # README.md:13 says the header is written in C++03 and it compiles under
 # -std=c++98 -pedantic-errors, so the interface asks for c++98.  The library
