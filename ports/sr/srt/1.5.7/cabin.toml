@@ -3,6 +3,9 @@ url = "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz"
 checksum = "sha256:017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b"
 format = "tar.gz"
 strip-prefix = "srt-1.5.7"
+# Credit RBerteig and identify the changes to the assertion macros in
+# https://stackoverflow.com/revisions/809465/1 (CC BY-SA 2.5).
+patches = ["patches/0001-credit-the-stack-overflow-answer.patch"]
 # The copy steps lay out the headers upstream installs in include/srt and
 # include/srt/win (CMakeLists.txt:1310-1312), and the version.h step fills in
 # srtcore/version.h.in as configure_file writes it outside AppVeyor and
@@ -53,13 +56,19 @@ keywords = ["streaming", "video", "audio"]
 # atomic_msvc.h.  srtcore/utilities.h:51-53 marks its endian block as copied
 # from panzi's portable_endian.h, public domain; the same terms as
 # cabin-ports/panzi-portable-endian.
-license = "MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND LicenseRef-panzi-portable-endian-public-domain"
+# srtcore/atomic.h:49-61 retains the pre-C++11 fallback from
+# mbitsnbites/atomic. Its three assertion and paste macros match answer
+# 809465 with the changes in NOTICE.CC-BY-SA-2.5. The scope of share-alike
+# alongside the Unlicense remains unresolved.
+license = "MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND LicenseRef-panzi-portable-endian-public-domain AND CC-BY-SA-2.5"
 include = [
   "LICENSE",
+  "NOTICE.CC-BY-SA-2.5",
   "README.md",
   "common",
   "haicrypt",
   "include",
+  "patches",
   "srtcore",
 ]
 # Upstream compiles the library as C++11 when ENABLE_STDCXX_SYNC is on
