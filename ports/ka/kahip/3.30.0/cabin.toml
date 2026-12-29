@@ -29,9 +29,10 @@ version = "3.30.0"
 description = "Divide graphs into balanced partitions with KaHIP."
 repository = "https://github.com/KaHIP/KaHIP"
 keywords = ["graphs", "partitioning"]
-# GPL-3.0-or-later WITH GCC-exception-3.1: lib/tools/std_sort_replica.h, whose
-# header says it gives libstdc++'s std::sort arrangement (:4-7), follows
-# bits/stl_algo.h statement for statement in its sort code (:33-41, :84-151).
+# lib/tools/std_sort_replica.h:4-13 describes matching libstdc++'s sort order.
+# The median function body at :34-40 matches GCC 16.1's bits/stl_algo.h apart
+# from identifier prefixes and spacing. The source revision and applicability
+# of the GCC terms remain unresolved.
 license = "MIT AND GPL-3.0-or-later WITH GCC-exception-3.1"
 include = [
   "LICENSE",
