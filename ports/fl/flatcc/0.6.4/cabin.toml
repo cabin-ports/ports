@@ -3,6 +3,11 @@ url = "https://github.com/dvidelabs/flatcc/archive/refs/tags/v0.6.4.tar.gz"
 checksum = "sha256:463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580"
 format = "tar.gz"
 strip-prefix = "flatcc-0.6.4"
+# Retain LICENSE from google/double-conversion at v2.0.1
+# (SHA-256 4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca)
+# and the separate copyright from src/strtod.cc:1. The conditions and
+# disclaimer in that header match LICENSE.
+patches = ["patches/0001-include-the-double-conversion-notices.patch"]
 
 [package]
 name = "cabin-ports/flatcc"
@@ -11,10 +16,15 @@ description = "Use the C runtime for FlatBuffers data."
 repository = "https://github.com/dvidelabs/flatcc"
 keywords = ["flatbuffers", "c"]
 # include/flatcc/flatcc_identifier.h:130 credits http://stackoverflow.com/a/12996028 for the hash finaliser; its copyright significance is uncertain.
+# include/flatcc/portable/grisu3_parse.h:17-24,94-95 credits Google
+# Double Conversion for part of strtod (BSD-3-Clause). The exact revision
+# is unknown. The same notices appear in v2.0.1, v3.0.0 and v3.4.0.
 license = "Apache-2.0 AND MIT AND BSD-3-Clause AND Zlib"
 include = [
   "LICENSE",
+  "LICENSE.double-conversion",
   "NOTICE",
+  "NOTICE.strtod",
   "include/flatcc/flatcc.h",
   "include/flatcc/flatcc_accessors.h",
   "include/flatcc/flatcc_alloc.h",
@@ -38,6 +48,7 @@ include = [
   "include/flatcc/flatcc_version.h",
   "include/flatcc/portable",
   "include/flatcc/reflection",
+  "patches",
   "src/runtime",
 ]
 
