@@ -6,6 +6,14 @@ url = "https://github.com/capstone-engine/capstone/archive/refs/tags/5.0.9.tar.g
 checksum = "sha256:0619da31af08152600af95c481527ef6d756c0a8404fca7544a4fdf6dfc2c0f9"
 format = "tar.gz"
 strip-prefix = "capstone-5.0.9"
+# Include the ARM notice named in LICENSE_LLVM.TXT and mark the alias
+# types adapted to C from llvm/include/llvm/MC/MCInstPrinter.h in
+# arch/AArch64/AArch64BaseInfo.h. The notices come from llvm/llvm-project.
+# llvmorg-7.0.0 llvm/lib/Target/ARM/LICENSE.TXT
+# sha256:28cbd5f6dac844fc3d94e879dba83c3ca87328ece8e0d388284f8cec6a042a97
+# llvmorg-11.0.0 llvm/LICENSE.TXT
+# sha256:8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee
+patches = ["patches/0001-include-the-arm-and-llvm-notices.patch"]
 
 # arch/TriCore/TriCoreInstPrinter.c includes <platform.h>, which
 # upstream's CMake finds as include/platform.h, an older copy of
@@ -22,13 +30,16 @@ version = "5.0.9"
 description = "Decode machine instructions with the Capstone disassembly library."
 repository = "https://github.com/capstone-engine/capstone"
 keywords = ["assembly"]
-# LICENSE_LLVM.TXT lists a separate ARM notice at llvm/lib/Target/ARM/LICENSE.TXT.
-# The archive lacks that file. Its scope for this backend remains unresolved.
-license = "BSD-3-Clause AND NCSA AND MIT"
+# The alias types in AArch64BaseInfo.h appear in LLVM 11 under the
+# Apache license with the LLVM exception. LLVM 7 lacks those types.
+license = "BSD-3-Clause AND NCSA AND MIT AND (Apache-2.0 WITH LLVM-exception)"
 include = [
   "CREDITS.TXT",
   "LICENSE.TXT",
   "LICENSE_LLVM.TXT",
+  "patches",
+  "LICENSE.ARM",
+  "LICENSE.LLVM-11",
   "arch",
   "include/capstone",
   "private-include",
