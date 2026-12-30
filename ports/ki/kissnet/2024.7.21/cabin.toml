@@ -9,7 +9,13 @@ strip-prefix = "kissnet-d37730a8fbe71a3cb6537190fe3f53eea4070602"
 # Keep LICENSE from rxi/dyad at 915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac
 # (SHA-256 504727cc20e477470296b326f3dd57c3ee2ef9dddb42d334c62e85a78c2c36ca)
 # for the Windows inet_ntop credited in kissnet.hpp:145.
-patches = ["patches/0001-include-the-dyad-license.patch"]
+patches = [
+  "patches/0001-include-the-dyad-license.patch",
+  # NOTICE.WSAStartup credits the five messages from Microsoft's
+  # WSAStartup documentation (MicrosoftDocs/sdk-api at 07512580,
+  # sdk-api-src/content/winsock/nf-winsock-wsastartup.md, CC BY 4.0).
+  "patches/0002-credit-the-winsock-messages.patch",
+]
 
 [package]
 name = "cabin-ports/kissnet"
@@ -17,10 +23,17 @@ version = "2024.7.21"
 description = "Use sockets across platforms through a header-only C++17 interface."
 repository = "https://github.com/Ybalrid/kissnet"
 keywords = ["sockets", "networking"]
-# kissnet.hpp:209-230 uses five WSAStartup error descriptions from MSDN,
-# adding the requested version to one. The terms for this text are unresolved.
-license = "MIT"
-include = ["CONTRIBUTORS.md", "LICENSE", "LICENSE.dyad", "kissnet.hpp", "patches"]
+# CC-BY-4.0 covers the WSAStartup error descriptions in kissnet.hpp.
+# NOTICE.WSAStartup identifies the change to WSAVERNOTSUPPORTED.
+license = "MIT AND CC-BY-4.0"
+include = [
+  "CONTRIBUTORS.md",
+  "LICENSE",
+  "LICENSE.dyad",
+  "NOTICE.WSAStartup",
+  "kissnet.hpp",
+  "patches",
+]
 
 # The INTERFACE target kissnet (CMakeLists.txt:19-24) with C++17 as it states.
 # KISSNET_NO_EXCEP, KISSNET_USE_OPENSSL (TLS; needs OpenSSL linked by the
