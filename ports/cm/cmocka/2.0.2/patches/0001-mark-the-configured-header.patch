@@ -1,0 +1,4 @@
+--- a/public/cmocka_version.h
++++ b/public/cmocka_version.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the cmocka version. */

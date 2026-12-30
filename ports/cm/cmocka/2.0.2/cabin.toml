@@ -3,6 +3,8 @@ url = "https://gitlab.com/cmocka/cmocka/-/archive/cmocka-2.0.2/cmocka-cmocka-2.0
 checksum = "sha256:bba20112c8293d938b24dd1ca701389a9cf0f2143e8f8e8365e55359637cd2a9"
 format = "tar.gz"
 strip-prefix = "cmocka-cmocka-2.0.2"
+# 0001 marks the configured header (Apache-2.0 section 4(b)).
+patches = ["patches/0001-mark-the-configured-header.patch"]
 
 # The three headers upstream installs (include/CMakeLists.txt:7-14),
 # copied to public/ so that cmocka_private.h, which sits beside them in
@@ -30,7 +32,7 @@ description = "Write C unit tests with mock objects."
 repository = "https://gitlab.com/cmocka/cmocka"
 keywords = ["testing", "mock", "c"]
 license = "Apache-2.0"
-include = ["AUTHORS", "LICENSE", "include", "public", "src"]
+include = ["AUTHORS", "LICENSE", "include", "patches", "public", "src"]
 # Upstream builds C99 (src/CMakeLists.txt:52-55); C11 is the oldest
 # standard Cabin can lower for MSVC.
 c-standard = "c11"
