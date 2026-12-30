@@ -9,7 +9,16 @@ strip-prefix = "capnproto-1.5.0"
 # panaseleus/stack_unwinding at 91fbf828976071aa2008332639d1d503b9e601c2.
 # LICENSE_1_0.txt is https://www.boost.org/LICENSE_1_0.txt
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-stack-unwinding-notice.patch"]
+# Patch 0002 supplies LICENSE.protobuf from protobuf v37.1, LICENSE
+# (sha256:6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d).
+# For the libc++ adaptation in hash.c++, include the pre-2019 terms
+# from llvm/llvm-project at llvmorg-7.0.0 and the contributors they name.
+# libcxx/LICENSE.TXT  sha256:c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8
+# libcxx/CREDITS.TXT sha256:20c25563258c0e4c7dde6aa0c55ab74dfaf5f2bae4fbc3372ec92127a3e7f2ff
+patches = [
+  "patches/0001-add-the-stack-unwinding-notice.patch",
+  "patches/0002-retain-the-protobuf-and-libcxx-notices.patch",
+]
 
 [package]
 name = "cabin-ports/capnproto"
@@ -23,10 +32,11 @@ cxx-standard = "c++17"
 interface-cxx-standard = "c++14"
 # Within c++/src/kj, async-io-win32.c++:66-183 carries the socketpair BSD
 # notice. string.c++:253-574 identifies Google's Protocol Buffers code as
-# BSD. The applicable Protocol Buffers notice remains unconfirmed.
+# BSD. LICENSE.protobuf gives the three-clause notice.
 # encoding.c++:692 credits libb64 and compat/http.c++:41-58 credits Steve Reid
 # for SHA-1. Both passages identify their source as public domain.
-# hash.c++:28 credits libc++ for Murmur2. Its revision and terms are unresolved.
+# hash.c++:28 credits libc++ for Murmur2 without naming a revision.
+# LICENSE.libcxx offers MIT or NCSA. MIT already applies to this package.
 # exception.c++:1229,1271 credits Evgeny Panasyuk's stack_unwinding (BSL-1.0)
 # for the pre-C++17 exception count. The exact import revision is unknown.
 license = "MIT AND BSD-3-Clause AND BSL-1.0 AND LicenseRef-PublicDomain"
@@ -35,6 +45,9 @@ include = [
   "LICENSE",
   "LICENSE_1_0.txt",
   "NOTICE.stack_unwinding",
+  "CREDITS.TXT",
+  "LICENSE.libcxx",
+  "LICENSE.protobuf",
   "c++/src/kj",
   "c++/src/capnp",
   "patches",
