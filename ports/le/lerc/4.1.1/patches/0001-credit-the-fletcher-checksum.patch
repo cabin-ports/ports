@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.Fletcher
+@@ -0,0 +1,9 @@
++The checksum in src/LercLib/Lerc2.cpp adapts “Fletcher's checksum”
++by Wikipedia contributors.
++https://en.wikipedia.org/wiki/Fletcher%27s_checksum
++
++Lucian Plesea changed the calculation to use bytes in place of
++16-bit words.
++
++Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
++https://creativecommons.org/licenses/by-sa/3.0/

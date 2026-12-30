@@ -5,6 +5,9 @@ url = "https://github.com/Esri/lerc/archive/refs/tags/v4.1.1.tar.gz"
 checksum = "sha256:fe2860e10635166cd9f2144e429ec6b870d471e9957f5812ba2da0973770b022"
 format = "tar.gz"
 strip-prefix = "lerc-4.1.1"
+# NOTICE.Fletcher credits the Wikipedia article and the adaptation
+# named in src/LercLib/Lerc2.cpp:1000-1001 and gives the CC BY-SA 3.0 URL.
+patches = ["patches/0001-credit-the-fletcher-checksum.patch"]
 
 [package]
 name = "cabin-ports/lerc"
@@ -16,6 +19,8 @@ license = "Apache-2.0 AND CC-BY-SA-3.0"
 include = [
   "LICENSE",
   "NOTICE",
+  "NOTICE.Fletcher",
+  "patches",
   "src/LercLib",
 ]
 # Upstream builds C++17; Lerc_c_api.h is C99 and Lerc_types.h C++11.
@@ -24,9 +29,8 @@ interface-c-standard = "c99"
 interface-cxx-standard = "c++11"
 
 # LICENSE is Apache-2.0, and NOTICE records Esri's patent grant.
-# CC-BY-SA-3.0 records this port's attribution for the Fletcher checksum.
-# src/LercLib/Lerc2.cpp:1000-1001 credits Wikipedia and Lucian Plesea's
-# changes but names no revision. The applicable terms remain unresolved.
+# CC-BY-SA-3.0 records the attribution for the Fletcher checksum.
+# Upstream names the article and Lucian Plesea's changes but no revision.
 #
 # 4.2.0 and 4.3.0 add input size, overflow and decoder bounds checks that
 # this version lacks.
