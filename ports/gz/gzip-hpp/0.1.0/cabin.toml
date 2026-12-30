@@ -3,6 +3,8 @@ url = "https://github.com/mapbox/gzip-hpp/archive/refs/tags/v0.1.0.tar.gz"
 checksum = "sha256:7ce3908cd13f186987820be97083fc5e62a7c6df0877af44b334a92e868eff06"
 format = "tar.gz"
 strip-prefix = "gzip-hpp-0.1.0"
+# NOTICE.zlib quotes the notice in madler/zlib v1.3.1, zlib.h:4-23.
+patches = ["patches/0001-credit-the-zlib-manual.patch"]
 
 [package]
 name = "cabin-ports/gzip-hpp"
@@ -10,8 +12,10 @@ version = "0.1.0"
 description = "Compress and decompress gzip data in C++."
 repository = "https://github.com/mapbox/gzip-hpp"
 keywords = ["gzip", "compression"]
-license = "BSD-2-Clause"
-include = ["LICENSE.md", "include"]
+# The window_bits comments in compress.hpp and decompress.hpp quote
+# the zlib manual for deflateInit2 (Zlib, NOTICE.zlib).
+license = "BSD-2-Clause AND Zlib"
+include = ["LICENSE.md", "NOTICE.zlib", "include", "patches"]
 
 [dependencies]
 "cabin-ports/zlib" = "^1.3"
