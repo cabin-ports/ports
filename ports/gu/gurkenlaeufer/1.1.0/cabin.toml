@@ -3,6 +3,9 @@ url = "https://github.com/paulelsner/gurkenlaeufer/archive/refs/tags/v1.1.0.tar.
 checksum = "sha256:0781b873d45522c05645504c2b03165754d21359b8eef6bde30fb133d1179260"
 format = "tar.gz"
 strip-prefix = "gurkenlaeufer-1.1.0"
+# Credit split and trim from https://stackoverflow.com/a/236803 and
+# https://stackoverflow.com/a/17976541.
+patches = ["patches/0001-credit-the-string-helpers.patch"]
 
 [package]
 name = "cabin-ports/gurkenlaeufer"
@@ -10,12 +13,10 @@ version = "1.1.0"
 description = "Run behavior tests in the style of Cucumber."
 repository = "https://github.com/paulelsner/gurkenlaeufer"
 keywords = ["testing", "bdd"]
-include = ["LICENSE", "include"]
+include = ["LICENSE", "NOTICE.StackOverflow", "include", "patches"]
 interface-cxx-standard = "c++11"
-# ParserCommon.h:11 credits Stack Overflow answer 236803 for split and
-# ParserCommon.h:36 credits answer 17976541 for trim; their copyright
-# significance is uncertain.
-license = "MIT"
+# The split and trim helpers in ParserCommon.h adapt CC BY-SA 3.0 code.
+license = "MIT AND CC-BY-SA-3.0"
 
 # Upstream's CMakeLists.txt:9 and README.md state C++11.  Only GTestRunner.h
 # needs GoogleTest, which a consumer using it adds as its own dependency (built
