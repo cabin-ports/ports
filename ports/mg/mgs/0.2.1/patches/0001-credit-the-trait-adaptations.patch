@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/NOTICE.traits
+@@ -0,0 +1,21 @@
++Detection and swap traits in include/mgs/meta
++
++cppreference.com contributors, “std::experimental::is_detected”
++https://en.cppreference.com/w/cpp/experimental/is_detected
++
++In detected.hpp, mgs puts the detector and aliases in mgs::meta,
++uses its own void_t and defines nonesuch in the same header.
++
++T.C., Stack Overflow answer of 2014-11-04 to
++“What is a proper way to implement is_swappable to test for the Swappable concept?”
++https://stackoverflow.com/a/26745591
++T.C. builds on jrok's answer of the same date to this question.
++https://stackoverflow.com/a/26744937
++
++In concepts/swappable.hpp, mgs uses its detection traits and a
++completeness check for non-array types. It generates the fallback
++test for calling std::swap with the macro in detail/can_call_std.hpp.
++
++These adaptations remain under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/

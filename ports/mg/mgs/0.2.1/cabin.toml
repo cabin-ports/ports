@@ -5,6 +5,9 @@ url = "https://github.com/theodelrieu/mgs/releases/download/v0.2.1/mgs.zip"
 checksum = "sha256:da4a74d1cdaeb6c32c2097bcbebe21ba912ad84176a89014ac8232885d76bcc7"
 format = "zip"
 strip-prefix = "mgs"
+# Credit cppreference's is_detected example and Stack Overflow
+# answer 26745591, which builds on answer 26744937 (CC BY-SA 3.0).
+patches = ["patches/0001-credit-the-trait-adaptations.patch"]
 
 [package]
 name = "cabin-ports/mgs"
@@ -12,13 +15,12 @@ version = "0.2.1"
 description = "Encode and decode data in C++ with codecs such as Base32hex."
 repository = "https://github.com/theodelrieu/mgs"
 keywords = ["encoding", "base32"]
-# include/mgs/meta/concepts/swappable.hpp:16 and meta/detail/can_call_std.hpp:5 credit
-# stackoverflow.com/a/26745591 for an is_swappable idiom, meta/detected.hpp:7 credits
-# cppreference for is_detected, and concepts/input_iterator.hpp:13 and
-# common_reference_with.hpp:12 credit it for concept emulation; their copyright
-# significance is uncertain.
-license = "BSL-1.0"
-include = ["LICENSE", "include"]
+# NOTICE.traits covers the detector in meta/detected.hpp and the
+# swap check in meta/concepts/swappable.hpp (CC-BY-SA-3.0).
+# The other cppreference links in concepts/input_iterator.hpp and
+# common_reference_with.hpp describe the concepts being emulated.
+license = "BSL-1.0 AND CC-BY-SA-3.0"
+include = ["LICENSE", "NOTICE.traits", "include", "patches"]
 
 # interface-cxx-standard: README.md:4 ("mgs is a C++14 codec library").
 [target.mgs]
