@@ -13,9 +13,15 @@ strip-prefix = "cmark-gfm-0.29.0.gfm.14"
 # identical to icu4c/source/data/unidata/CaseFolding.txt in unicode-org/icu
 # at 409ddcd4596f13863e7c9ec20f48f2fc0021fffc. The notice quotes
 # icu4c/LICENSE, lines 1-33.
+# NOTICE.WHATWG reproduces the copyright and BSD terms from whatwg/html
+# 2a1c38ff159196f3039b6578c56355bd6ed11400, LICENSE:1-2,329-354 (SHA-256
+# 594771abd645734c5728e993f4629f79f883c7147220b76d6e18558b930c81d2).
+# Credit the snprintf fallback from https://stackoverflow.com/a/8712996.
 patches = [
   "patches/0001-add-the-export-header.patch",
   "patches/0002-add-unicode-notice.patch",
+  "patches/0003-add-the-whatwg-notice.patch",
+  "patches/0004-credit-the-snprintf-fallback.patch",
 ]
 
 # Upstream installs cmark-gfm.h, cmark-gfm-extension_api.h, cmark-gfm_export.h,
@@ -61,16 +67,18 @@ keywords = ["markdown", "gfm", "c"]
 # and utf8 parts.  Unicode-DFS-2016: src/case_fold_switch.inc, generated from
 # data/CaseFolding.txt (Unicode 9.0.0, 2016), whose header names the Unicode
 # terms of use.
-# src/config.h.in:34-35 credits Valentin Milea's Stack Overflow answer for the
-# snprintf fallback for MSVC before 2015; its copyright significance is uncertain.
-# extensions/table.c quotes the GitHub Flavored Markdown spec 0.29
-# (CC-BY-SA-4.0, https://github.github.com/gfm/). The scope of the
-# attribution in COPYING for this excerpt remains unresolved.
-# The terms for the HTML entity data in src/entities.inc remain unresolved.
-license = "BSD-2-Clause AND MIT AND Unicode-DFS-2016 AND CC-BY-SA-4.0"
+# The MSVC snprintf fallback in src/config.h.in and src/config.h adapts
+# CC BY-SA 3.0 code. The GitHub Flavored Markdown passage quoted in
+# extensions/table.c matches upstream's test/spec.txt (CC BY-SA 4.0,
+# credited in COPYING). See https://github.github.com/gfm/.
+# The character references in src/entities.inc match the entries ending in
+# a semicolon in WHATWG's entities.json (BSD-3-Clause for use in code).
+license = "BSD-2-Clause AND MIT AND Unicode-DFS-2016 AND CC-BY-SA-4.0 AND CC-BY-SA-3.0 AND BSD-3-Clause"
 include = [
   "COPYING",
   "LICENSE.Unicode-DFS-2016",
+  "NOTICE.WHATWG",
+  "NOTICE.StackOverflow",
   "data/CaseFolding.txt",
   "extensions",
   "include",

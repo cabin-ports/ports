@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,9 @@
++"snprintf and Visual Studio 2010"
++Stack Overflow answer by Valentin Milea.
++https://stackoverflow.com/users/211387
++https://stackoverflow.com/a/8712996
++https://stackoverflow.com/revisions/8712996/5
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In src/config.h.in and src/config.h, cmark-gfm adds the stdio.h and
++stdarg.h includes and uses CMARK_INLINE for both fallback functions.
