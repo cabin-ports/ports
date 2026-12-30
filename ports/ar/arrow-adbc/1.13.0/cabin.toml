@@ -8,7 +8,12 @@ strip-prefix = "apache-arrow-adbc-25"
 # For the UTF-8 decoder in c/vendor/toml++/toml.hpp, include both
 # copyright lines and the MIT grant from Bjoern Hoehrmann's decoder
 # page at https://bjoern.hoehrmann.de/utf-8/decoder/dfa/.
-patches = ["patches/0001-add-utf8-decoder-license.patch"]
+# 0002 credits the musl check from https://stackoverflow.com/a/78062291
+# and the earlier answer it builds on, https://stackoverflow.com/a/70211227.
+patches = [
+  "patches/0001-add-utf8-decoder-license.patch",
+  "patches/0002-credit-the-musl-check.patch",
+]
 
 [package]
 name = "cabin-ports/arrow-adbc"
@@ -16,15 +21,14 @@ version = "1.13.0"
 description = "Connect databases to Apache Arrow through ADBC drivers."
 repository = "https://github.com/apache/arrow-adbc"
 keywords = ["arrow", "database", "adbc"]
-# c/driver_manager/adbc_driver_manager.cc:170 credits Stack Overflow question
-# 58177815 for the musl check, :462-466 credit Go's filepath.SplitList for the
-# Windows path-list split, and adbc_driver_manager_driver_loading.cc:810
-# credits Stack Overflow question 1878001 for the lib-prefix test; their
-# copyright significance is uncertain.
-license = "Apache-2.0 AND MIT"
+# The driver manager adapts a CC BY-SA 4.0 musl check. Its Windows path
+# splitter follows the algorithm of Go's filepath.SplitList in C++, and
+# the lib-prefix test uses std::string::rfind at position zero.
+license = "Apache-2.0 AND MIT AND CC-BY-SA-4.0"
 include = [
   "LICENSE.txt",
   "NOTICE.txt",
+  "NOTICE.StackOverflow",
   "LICENSE.utf8-dfa-revised",
   "c/driver_manager/adbc_driver_manager.cc",
   "c/driver_manager/adbc_driver_manager_api.cc",
