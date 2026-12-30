@@ -45,7 +45,37 @@ keywords = ["messaging", "networking"]
 # src/supplemental/websocket/sha1.c is Paul E. Jones' SHA-1 code, as
 # modified by upstream, under his Freeware Public License.
 license = "MIT AND LicenseRef-Paul-E-Jones-FPL"
-include = ["LICENSE.txt", "include", "patches", "src"]
+# Omit src/supplemental/websocket/sha1_test.c. It uses test vectors
+# from RFC 3174 without the RFC's notice. Upstream CMake registers the
+# test separately. The library uses sha1.c and sha1.h.
+include = [
+  "LICENSE.txt",
+  "include",
+  "patches",
+  "src/CMakeLists.txt",
+  "src/core",
+  "src/nng.c",
+  "src/nng_legacy.c",
+  "src/platform",
+  "src/sp",
+  "src/supplemental/CMakeLists.txt",
+  "src/supplemental/README.adoc",
+  "src/supplemental/http",
+  "src/supplemental/tls",
+  "src/supplemental/websocket/CMakeLists.txt",
+  "src/supplemental/websocket/base64.c",
+  "src/supplemental/websocket/base64.h",
+  "src/supplemental/websocket/base64_test.c",
+  "src/supplemental/websocket/sha1.c",
+  "src/supplemental/websocket/sha1.h",
+  "src/supplemental/websocket/stub.c",
+  "src/supplemental/websocket/websocket.c",
+  "src/supplemental/websocket/websocket.h",
+  "src/supplemental/websocket/websocket_test.c",
+  "src/supplemental/websocket/wssfile_test.c",
+  "src/testing",
+  "src/tools",
+]
 
 # The static libnng of upstream's default CMake build: every protocol, the
 # inproc, ipc, tcp, socket, udp and ws transports, and the HTTP and
