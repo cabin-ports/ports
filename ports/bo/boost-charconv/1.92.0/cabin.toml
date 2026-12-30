@@ -12,7 +12,19 @@ repository = "https://github.com/boostorg/charconv"
 keywords = ["conversion", "boost"]
 license = "BSL-1.0"
 # Dragonbox offers BSL-1.0 as an alternative to Apache-2.0 with the LLVM exception.
-# Terms for the testbase and RapidJSON values in test/from_chars_float.cpp:585-644 are unresolved.
+# Keep the quadmath probes and the upstream credits. The testbase and
+# RapidJSON values and the float-distance helper are only in upstream tests.
+include = [
+  "CMakeLists.txt",
+  "LICENSE",
+  "README.md",
+  "config",
+  "doc/charconv/acknowledgments.adoc",
+  "doc/charconv/copyright.adoc",
+  "doc/charconv/sources.adoc",
+  "include",
+  "src",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
