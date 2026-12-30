@@ -48,6 +48,11 @@ strip-prefix = "tinyexr-3.4.0"
 patches = [
   "patches/0001-map-msvc-bitscan-to-builtin-ctz-clz.patch",
   "patches/0002-include-third-party-notices.patch",
+  # Patch 0003 marks the fpnge adaptation in src/exr_simd_x86.c and
+  # includes the Intel notice for float_to_half_full in tinyexr.h.
+  # NOTICE.ISPC quotes LICENSE.txt:1-29 in ispc/ispc at
+  # 10c5ba140cabe2d87fe338738ea99effd6f5d356, as in stdlib.ispc.
+  "patches/0003-credit-ispc-and-mark-the-fpnge-adaptation.patch",
 ]
 
 # The private zstd wrapper header goes next to its includer, so deps/zstd
@@ -68,9 +73,10 @@ keywords = ["openexr", "images"]
 # The bundled deps/zstd/tinyexr_zstd.c retains a FARSH table (MIT)
 # and HighwayHash excerpts (Apache-2.0) in a disabled section.
 # NOTICE identifies the miniz and Moffat and Katajainen code in fpng
-# as public domain. The terms for the modified ISPC reference in
-# tinyexr.h and the change notice for src/exr_simd_x86.c remain open.
-license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND Unlicense AND MIT AND LicenseRef-PublicDomain"
+# as public domain. The ISPC conversion (BSD-3-Clause) in tinyexr.h
+# follows Fabian Giesen's float_to_half_full adaptation (CC0-1.0).
+# https://gist.github.com/rygorous/2156668
+license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND Unlicense AND MIT AND LicenseRef-PublicDomain AND CC0-1.0"
 include = [
   "LICENSE",
   "LICENSE.OpenJPH",
@@ -78,6 +84,7 @@ include = [
   "LICENSE.highwayhash",
   "NOTICE",
   "NOTICE.highwayhash",
+  "NOTICE.ISPC",
   "deps/zstd",
   "exr_reader.hh",
   "include",
