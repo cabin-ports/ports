@@ -5,6 +5,9 @@ url = "https://github.com/Maratyszcza/FXdiv/archive/63058eff77e11aa15bf531df5dd3
 checksum = "sha256:ec74d882a0a47cfd9c0f95bc4fae9901a4ade802a96a3b76e02671bb7340a4c5"
 format = "tar.gz"
 strip-prefix = "FXdiv-63058eff77e11aa15bf531df5dd34395ec3017c8"
+# LICENSE.Hackers-Delight quotes the code permission from the first
+# paragraph of the 2015-12-09 capture of permissions.htm linked there.
+patches = ["patches/0001-include-the-code-permission.patch"]
 
 [package]
 name = "cabin-ports/fxdiv"
@@ -13,10 +16,10 @@ description = "Use fixed-point multiplication for repeated integer division by t
 repository = "https://github.com/Maratyszcza/FXdiv"
 keywords = ["arithmetic"]
 license = "MIT AND LicenseRef-Hackers-Delight"
-# LicenseRef-Hackers-Delight refers to the website's terms for its code.
-# include/fxdiv.h:139,230 cites Algorithm 2, while :281 credits code. Whether
-# the website terms for nlz2 and divlu2 apply here remains unresolved.
-include = ["LICENSE", "include"]
+# include/fxdiv.h:139,230 cites Algorithm 2, while line 281 credits
+# code without naming a particular edition. LICENSE.Hackers-Delight
+# gives the website's terms for its code (LicenseRef-Hackers-Delight).
+include = ["LICENSE", "LICENSE.Hackers-Delight", "include", "patches"]
 
 # The INTERFACE target fxdiv (CMakeLists.txt:45-51) with its default
 # FXDIV_USE_INLINE_ASSEMBLY=0.  C needs C99 (<stdint.h>, inline, mixed
