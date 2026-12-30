@@ -1,0 +1,27 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,24 @@
++cppcodec adapts code from two Stack Overflow answers.
++
++"How to call a templated function if it exists, and something else
++otherwise?"
++Answer by Johannes Schaub - litb, September 6, 2009.
++https://stackoverflow.com/users/34509/johannes-schaub-litb
++https://stackoverflow.com/a/1386390
++
++cppcodec/data/access.hpp adapts the fallback overloads and sizeof test
++to choose between put_uint8 and a call to push_back with a char.
++
++The cited revision of the answer is licensed under CC BY-SA 2.5.
++https://creativecommons.org/licenses/by-sa/2.5/
++
++"Populate An Array Using Constexpr at Compile-time"
++Answer by Xeo, November 9, 2012.
++https://stackoverflow.com/users/500104/xeo
++https://stackoverflow.com/a/13315884
++
++cppcodec/detail/stream_codec.hpp generates four indices per recursion
++step and uses the sequence to build an alphabet lookup table.
++
++The cited revision of the answer is licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
