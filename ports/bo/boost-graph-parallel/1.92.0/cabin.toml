@@ -21,7 +21,22 @@ description = "Work with the parallel Boost Graph Library interface."
 repository = "https://github.com/boostorg/graph_parallel"
 keywords = ["graphs", "parallel", "boost"]
 license = "BSL-1.0"
-# Terms for the Apple color profile in five figures used by doc/overview.rst remain unresolved.
+# Only the manual uses the five figures with embedded color profiles.
+include = [
+  ".gitattributes",
+  ".github",
+  "CMakeLists.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-graph-parallel",
+  "build.jam",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "patches",
+  "src",
+  "test",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
