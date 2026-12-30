@@ -11,6 +11,11 @@ strip-prefix = "stb-31c1ad37456438565541f4919958214b6e762fb4"
 patches = [
   "patches/0001-use-typeof-in-strict-c.patch",
   "patches/0002-add-old-bsd-license-for-superfasthash-code.patch",
+  # Patch 0003 includes the README from jpeg-6b and describes the
+  # changes to the inverse transform in both JPEG decoders.
+  # The README is from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+  # (SHA-256 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+  "patches/0003-include-the-ijg-notices.patch",
 ]
 
 [package]
@@ -31,9 +36,10 @@ keywords = ["images", "graphics"]
 # Terms for the matching comments at lines 3521, 3531 and 3549 remain unclear.
 # stb_vorbis.c:1945-2012 imports the inverse dB table from the Vorbis I
 # specification, section 10.1 (LicenseRef-Vorbis-Spec).
-# The applicable IJG release for the jidctint adaptations in stb_image.h:2429
-# and deprecated/stb_image.c:1230 remains unresolved.
-license = "(MIT OR Unlicense) AND LicenseRef-stbhw AND LicenseRef-PublicDomain AND LicenseRef-Paul-Hsieh-OLD-BSD AND LicenseRef-Vorbis-Spec"
+# Both stb_image.h:2429 and deprecated/stb_image.c:1230 adapt IJG's
+# jidctint.c. Neither names a release. The arithmetic matches jpeg-6b
+# and earlier releases.
+license = "(MIT OR Unlicense) AND LicenseRef-stbhw AND LicenseRef-PublicDomain AND LicenseRef-Paul-Hsieh-OLD-BSD AND LicenseRef-Vorbis-Spec AND IJG"
 # The libraries, deprecated/ (still part of the API: stb_image_resize2.h
 # points to its stb_image_resize.h) and the licenses.  tests/ and data/
 # hold files that no grant covers (a packed Windows binary, renders of
@@ -42,6 +48,8 @@ license = "(MIT OR Unlicense) AND LicenseRef-stbhw AND LicenseRef-PublicDomain A
 include = [
   "LICENSE",
   "LICENSE.superfasthash",
+  "NOTICE.IJG",
+  "README.IJG-6b",
   "README.md",
   "deprecated",
   "patches",
