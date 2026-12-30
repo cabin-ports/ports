@@ -3,6 +3,8 @@ url = "https://github.com/lemire/fast_double_parser/archive/refs/tags/v0.8.1.tar
 checksum = "sha256:685c1b7b9383f5fcd96264467bb2efa0c9995d7e8afb66ed9c84663466c3cefd"
 format = "tar.gz"
 strip-prefix = "fast_double_parser-0.8.1"
+# Credit the wide multiply from https://stackoverflow.com/a/51587262.
+patches = ["patches/0001-credit-the-wide-multiply.patch"]
 
 [package]
 name = "cabin-ports/fast-double-parser"
@@ -10,8 +12,17 @@ version = "0.8.1"
 description = "Parse decimal text into double-precision floating-point numbers."
 repository = "https://github.com/lemire/fast_double_parser"
 keywords = ["parsing", "floating-point"]
-license = "Apache-2.0 OR BSL-1.0"
-include = ["LICENSE", "LICENSE.BSL", "README.md", "include"]
+# README.md gives the choice of Apache-2.0 or BSL-1.0 and credits Michael
+# Eisel. Emulate64x64to128 in fast_double_parser.h adapts CC BY-SA 4.0 code.
+license = "(Apache-2.0 OR BSL-1.0) AND CC-BY-SA-4.0"
+include = [
+  "LICENSE",
+  "LICENSE.BSL",
+  "NOTICE.StackOverflow",
+  "README.md",
+  "include",
+  "patches",
+]
 
 # On Cygwin, MinGW and Solaris the strtod fallback reads through a
 # std::stringstream and does not reliably reject an overflowing value.
@@ -21,9 +32,6 @@ include = ["LICENSE", "LICENSE.BSL", "README.md", "include"]
 # The header defines WARN_UNUSED, FASTFLOAT_SMALLEST_POWER,
 # FASTFLOAT_LARGEST_POWER and the FAST_DOUBLE_PARSER_* macros in every
 # consumer, and really_inline and unlikely unless already defined.
-#
-# Licence: Apache-2.0 OR BSL-1.0, as README.md states along with its
-# attribution to Michael Eisel (:181-186); both licence texts are included.
 [target.fast_double_parser]
 type = "header-only"
 include-dirs = ["include"]

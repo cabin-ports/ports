@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,9 @@
++"Getting the high part of 64 bit integer multiplication"
++Stack Overflow answer by catid.
++https://stackoverflow.com/users/9298163
++https://stackoverflow.com/a/51587262
++https://stackoverflow.com/revisions/51587262/2
++CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
++
++In include/fast_double_parser.h, Emulate64x64to128 uses really_inline,
++reformats the signature and omits the diagram and overflow proof.
