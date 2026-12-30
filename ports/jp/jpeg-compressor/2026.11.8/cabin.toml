@@ -14,6 +14,11 @@ strip-prefix = "jpeg-compressor-92cb85398975de03581a57a2e61a9d4f54b37703"
 patches = [
   "patches/0001-remove-malloc-h.patch",
   "patches/0002-carry-the-apache-license.patch",
+  # Patch 0003 includes the README from jpeg-6b and describes
+  # the changes to the forward transform in jpge.cpp.
+  # The README is from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+  # (SHA-256 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+  "patches/0003-include-the-ijg-notices.patch",
 ]
 
 [package]
@@ -26,12 +31,15 @@ keywords = ["images", "jpeg"]
 # user's choice (jpge.cpp:5-20, jpgd.cpp:4-19, README.md:70).  jpgd_idct.h is
 # Intel's (jpgd_idct.h:1-13).
 # IJG: jpge.cpp's forward DCT is derived from the Independent JPEG Group's
-# jfdctint.c (jpge.cpp:132). The version and applicable IJG notice are unresolved.
+# jfdctint.c (jpge.cpp:132). Upstream names no release. The arithmetic
+# matches the form in jpeg-6b.
 license = "(LicenseRef-PublicDomain OR Apache-2.0) AND IJG AND LicenseRef-Intel-IDCT-2009"
 # Not ported: the jpge example program (tga2jpg.cpp, timer.*) and its
 # stb_image headers, the CMake and Visual Studio files.
 include = [
   "LICENSE.Apache-2.0",
+  "NOTICE.IJG",
+  "README.IJG-6b",
   "README.md",
   "jpge.cpp",
   "jpge.h",
