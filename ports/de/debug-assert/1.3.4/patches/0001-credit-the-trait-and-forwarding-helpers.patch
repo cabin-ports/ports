@@ -1,0 +1,22 @@
+--- /dev/null
++++ b/NOTICE.helpers
+@@ -0,0 +1,19 @@
++Helpers in debug_assert.hpp
++
++cppreference.com contributors, “std::remove_reference”
++https://en.cppreference.com/w/cpp/types/remove_reference
++
++debug_assert uses alias declarations for type in the primary template
++and both specializations, in its own detail namespace.
++
++Walter, Stack Overflow answer of 2014-12-16 to
++“The implementation of std::forward”
++https://stackoverflow.com/a/27501759
++
++Walter credits libc++ for the two forward overloads. debug_assert uses
++its own remove_reference and omits inline, noexcept and the assertion
++in the second overload.
++
++These adaptations remain under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
