@@ -1,7 +1,9 @@
 --- /dev/null
 +++ b/NOTICE.IETF
-@@ -0,0 +1,21 @@
-+The comments in src/lib/util/ares_uri.c quote the URI grammar in RFC 3986.
+@@ -0,0 +1,23 @@
++In src/lib/util/ares_uri.c, lines 46-53 and 59-61 quote the URI grammar
++from RFC 3986. Lines 54-58 quote two sentences from section 3.2.1 on
++handling passwords in the userinfo field.
 +
 +RFC 3986, Uniform Resource Identifier (URI): Generic Syntax
 +T. Berners-Lee, R. Fielding and L. Masinter, January 2005
