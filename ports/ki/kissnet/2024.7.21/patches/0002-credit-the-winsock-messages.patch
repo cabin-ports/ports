@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.WSAStartup
+@@ -0,0 +1,11 @@
++Windows Sockets error descriptions in kissnet.hpp
++
++Microsoft, “WSAStartup function (winsock.h)”, Return value
++https://learn.microsoft.com/en-us/windows/win32/api/winsock/nf-winsock-wsastartup#return-value
++
++kissnet uses the descriptions for WSASYSNOTREADY, WSAVERNOTSUPPORTED,
++WSAEINPROGRESS, WSAEPROCLIM and WSAEFAULT. It inserts the requested
++version (2.2) into the WSAVERNOTSUPPORTED message and adjusts spacing.
++
++Creative Commons Attribution 4.0 International
++https://creativecommons.org/licenses/by/4.0/
