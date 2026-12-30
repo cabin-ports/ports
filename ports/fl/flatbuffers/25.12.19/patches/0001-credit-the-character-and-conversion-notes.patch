@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,10 @@
++Unsigned conversion comment in include/flatbuffers/util.h
++
++cppreference.com contributors, “std::strtoul”
++https://en.cppreference.com/w/cpp/string/byte/strtoul
++
++FlatBuffers excerpts the explanation of a leading minus sign and
++reflows it as a comment beside the unsigned conversion check.
++The adapted text remains under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
