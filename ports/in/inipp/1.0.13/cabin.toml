@@ -3,6 +3,9 @@ url = "https://github.com/mcmtroffaes/inipp/archive/refs/tags/1.0.13.tar.gz"
 checksum = "sha256:656c5d82db48f4da8ed70482839ad0da95ea1d576a3c890c272e9b9e0fb89571"
 format = "tar.gz"
 strip-prefix = "inipp-1.0.13"
+# Credit the trim and replace functions in inipp.h from
+# https://stackoverflow.com/a/217605 and https://stackoverflow.com/a/3418285.
+patches = ["patches/0001-credit-the-string-helpers.patch"]
 
 [package]
 name = "cabin-ports/inipp"
@@ -10,13 +13,13 @@ version = "1.0.13"
 description = "Parse and generate INI configuration files in C++."
 repository = "https://github.com/mcmtroffaes/inipp"
 keywords = ["ini", "configuration"]
-license = "MIT"
-include = ["LICENSE.txt", "inipp/inipp.h"]
+# The trim and replace functions adapt CC BY-SA 3.0 examples.
+license = "MIT AND CC-BY-SA-3.0"
+include = ["LICENSE.txt", "NOTICE.StackOverflow", "inipp/inipp.h", "patches"]
 
 # Upstream's header-only inipp::inipp target exposes inipp/, so consumers
 # write #include "inipp.h".  Not ported: its example, tests, NuGet packaging,
-# and CI files.  The Stack Overflow credits in inipp.h cover a few lines of
-# common idiom and carry no separate notice.
+# and CI files.
 [target.inipp]
 type = "header-only"
 include-dirs = ["inipp"]
