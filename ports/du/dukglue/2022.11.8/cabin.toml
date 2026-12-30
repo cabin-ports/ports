@@ -5,6 +5,11 @@ url = "https://github.com/Aloshi/dukglue/archive/c3ec2a463a03a4fa34715aa75273537
 checksum = "sha256:c9a4e4f79a371aad4e6d6b3733aa9cf02b00d59e4d46aeb81f40678caf252c81"
 format = "tar.gz"
 strip-prefix = "dukglue-c3ec2a463a03a4fa34715aa75273537d39900edb"
+# LICENSE.LuaState copies AdUki/LuaState's LICENSE at
+# d1eb4916b8bff7edbb0d89aa643f80a3b87befea
+# (SHA-256 a3e960f90b6b50d3644811a66e0bd39ec5875e3587b8385d04a9ef55038d3a99).
+# Mark the changes to the helpers from include/Traits.h (Apache-2.0).
+patches = ["patches/0001-credit-the-luastate-tuple-helpers.patch"]
 
 [package]
 name = "cabin-ports/dukglue"
@@ -12,10 +17,11 @@ version = "2022.11.8"
 description = "Connect C++ code to the embedded Duktape JavaScript engine."
 repository = "https://github.com/Aloshi/dukglue"
 keywords = ["javascript", "bindings", "c++"]
-# include/dukglue/detail_traits.h:11-12 credits LuaState for the index_tuple
-# and apply helpers; its copyright significance is uncertain.
-license = "MIT"
-include = ["LICENSE.md", "include"]
+# In include/dukglue/detail_traits.h, the index_tuple, indexes_builder
+# and std::function application helpers come from LuaState
+# (Apache-2.0, Simon Mikuda). See LICENSE.LuaState.
+license = "MIT AND Apache-2.0"
+include = ["LICENSE.LuaState", "LICENSE.md", "include", "patches"]
 
 [dependencies]
 "cabin-ports/duktape" = "=2.7.0"
