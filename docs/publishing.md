@@ -1,74 +1,65 @@
 # Publishing
 
-Only `main` publishes, through the **Publish** workflow (`.github/workflows/publish.yml`), and
-only to `https://registry.cabinpkg.com`.  A run elsewhere, or on another ref, publishes nothing.
-It uploads only versions that have a `package.sha256` ([Source distribution](#source-distribution)),
-in two modes:
+The **Publish** workflow (`.github/workflows/publish.yml`) uploads Foundation Ports from
+`cabin-ports/ports` on `main` to `https://registry.cabinpkg.com`.  It can upload only versions
+with a reviewed [source archive](#source-distribution).
 
-- **`all`** (a manual dispatch; the default): every such version, with changed bytes respun as
-  [packaging revisions](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions).  This is
-  the deliberate full publish and the only way to correct a published version, which is immutable.
-- **`new`** (a push to `main` that changes `ports/`, or a manual dispatch): only those the registry
-  does not hold, never a packaging revision
-  ([Automatic publishing](#automatic-publishing)).
+| Mode | Trigger | What the registry accepts |
+| --- | --- | --- |
+| `all` (default) | Manual dispatch | First uploads, [packaging revisions](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions) and retries of rejected revisions |
+| [`new`](#automatic-publishing) | Manual dispatch or a push to `main` that changes `ports/` | First uploads only |
 
-Neither mode runs unless the repository variable `PORTS_PUBLISH_ENABLED` is exactly `true`
-([Enabling and disabling](#enabling-and-disabling)), and merging a pull request publishes nothing
-until automatic publishing is switched on as well.
+**Both modes consider the whole catalog on dispatch.**  Before enabling publishing,
+dispatching or rerunning Publish, check the [settings](#enabling-and-disabling), pending runs
+and the [selection](#eligibility) against the versions authorized for upload.  Stop if the
+selection includes a version on hold.  Only the operator may take these actions.
 
 ## Source distribution
 
-Foundation ports are distributed as [source packages](maintaining.md#source-packages): the
-registry holds each version's complete sources, and building one downloads nothing from upstream.
-Only a version whose directory holds a `package.sha256` is uploaded, and only as the archive that
-file names, which the maintainers reviewed
-([Source review](../CONTRIBUTING.md#source-review)).
+The registry stores each published version as a [source package](maintaining.md#source-packages).
+Consumers can build it without fetching upstream sources.  The version's `package.sha256`
+identifies the exact archive a maintainer approved after
+[source review](../CONTRIBUTING.md#source-review).
 
 ## Execution boundaries
 
-- **Credential boundary.**  The `build` job installs the pinned `cabin` without any credential.
-  The `sources` job, which holds none either, builds `prepare-source`, downloads the pinned
-  upstream archives, and makes the source packages from them; it runs nothing of theirs.
-  Only the `prepare` and `prepare-macos` jobs build ports and run their consumer tests, with no
-  OIDC token and no permission to push: on Linux and on macOS, `cabin publish --dry-run` verifies
-  what the run would upload, against the registry it would upload to, and `prepare` keeps its
-  [verification record](https://cabinpkg.com/docs/package-format/#verification-records).  A build
-  is where a port's build script runs, and a test is upstream's code, so no other job does
-  either.  Only the `publish` job may request the run's OIDC token for a publish.  It runs just
-  that `cabin` and the workflow scripts under `.github/scripts/`, builds nothing, and runs no
-  port code: `cabin publish --verified` stages the source packages again and uploads a version
-  only when the record is its own run's, names the same commit, and lists the version with exactly
-  the archive, metadata, and consumer tests it has just staged, read against the same registry.
-  `check-sources.sh` first requires the record to name exactly the versions the run selected, each
-  with the archive the commit's `package.sha256` names, so none of `sources`, `prepare`, and
-  `prepare-macos` can change a byte of an upload.  Otherwise it uploads nothing and fails.  Nothing
-  the two verifying jobs write is trusted.  The record can stop an upload and cannot change a byte
-  of one; it shows that the verification passed only as far as those two jobs are trusted, whose
-  tests could have written it, and `sources`, which hands them the tests.  `publish` restores no
-  cache.  It extracts the record by its fixed name into a directory of its own, and takes `cabin`,
-  the list of versions, and the source packages by the ids of the artifacts `build` and `sources`
-  uploaded.  Another artifact can take a name, never an id.  The record keeps its name because its
-  id would be `prepare`'s to give.  (The `exchange-check` probe below also requests the token, but
-  runs only `curl`.)  No job may push.
-  What `cabin` prints about a port can hold a line the runner reads as a workflow command.  Such
-  a line can annotate or mask the log, or fail the run; it reaches no token and changes no
-  upload, because no step that runs `cabin` has an `id`, so nothing reads an output of one, and
-  the runner refuses the commands that set an environment variable or the path.
+- **Build and test.**  The `build` job installs the pinned `cabin`.  The `sources` job builds
+  `prepare-source` and packages the pinned upstream sources without running their code.
+  Only `prepare` (Linux) and `prepare-macos` build ports and run their consumer tests.  Both use
+  `cabin publish --dry-run` against the target registry.  None of these jobs receives publishing
+  credentials.  No job has permission to push.
+- **Credentials.**  Only `publish` and the curl-only [exchange probe](#trusted-publishing)
+  can request an OIDC token.  The upload job builds nothing, restores no cache and runs only
+  the pinned `cabin` and the workflow scripts in `.github/scripts/`.  It takes the binary,
+  selection and source packages by the artifact IDs from `build` and `sources`.  A different
+  artifact can claim the same name but cannot claim the same ID.
+- **Verification.**  The upload job extracts the Linux
+  [verification record](https://cabinpkg.com/docs/package-format/#verification-records)
+  into a separate directory by a fixed name so `prepare` cannot choose an artifact ID.
+  `check-sources.sh` requires the record to cover the whole selection and match each
+  `package.sha256`.  `cabin publish --verified` stages the packages again and checks the run,
+  commit, registry, archive, metadata and consumer tests against the record before upload.
+  A mismatch stops the upload.  The record cannot change the bytes uploaded.  Its value as
+  evidence of passing tests still depends on the jobs that supply and run them, since the
+  tests themselves could write the record.
+- **Workflow output.**  A line printed by `cabin` can look like a workflow command and
+  annotate or mask the log or fail the run.  No step that runs `cabin` has an `id` from which
+  another step reads outputs.  The runner rejects commands to set the environment or path,
+  so these lines cannot direct an upload or reach a token.
+
 - **Registry readiness.**  The `await-deploy` job runs Cabin's own `cargo workflow-await-deploy`
   guard from the pinned commit and waits until the registry has deployed a Cabin commit that
   contains it, so the client never sends metadata the running registry does not accept.
 - **Uploads.**  Each mode verifies what it uploads, then uploads it with one `cabin publish`,
   which exchanges the run's OIDC token for its own short-lived token confined to the
-  `cabin-ports` scope, renews it when the upload outlasts it, and revokes it on exit.  `all`
-  verifies every version it uploads and passes `--new-revision` on every upload, so a merged
-  change to a port's bytes publishes as a new packaging revision, while re-publishing
-  byte-identical bytes is a
-  no-op: a rerun over an unchanged tree changes nothing.  `new` passes `--skip-existing`
-  ([Automatic publishing](#automatic-publishing)).
-- **Ordering.**  Upload jobs of both modes are serialized and queued, never cancelled.  An `all`
-  run whose commit is no longer `main`'s head when its upload starts fails instead of publishing
-  an intermediate state; dispatch again on the new head.  A commit landing during the upload
-  itself is not detected; the next dispatch's upload supersedes what that run published.
+  `cabin-ports` scope, renews it if needed and attempts to revoke it on exit.  `new` passes
+  `--skip-existing`.  `all` passes `--new-revision` so a correction leaves the original
+  archive intact.  Even with identical bytes, `all` can return a rejected revision to
+  pending verification and publish versions missed by an earlier run.
+- **Ordering.**  One queue serializes uploads in both modes without cancelling pending jobs.
+  An `all` run fails if its commit is no longer the head of `main` at the freshness check.
+  Review the new selection before dispatching again.  Changes during the upload can require
+  another `all` dispatch to correct the published bytes.
 
 ## Trusted publishing
 
@@ -79,83 +70,78 @@ immediately revokes a token, proving that binding end to end while publishing no
 
 ## Automatic publishing
 
-A `new` run uploads the **first publication** of versions.  `cabin publish --skip-existing` asks
-the registry to admit a version only while it holds no revision of it, and reports each version
-it holds, in any verification state, as skipped, without naming that state
-([Publish](https://cabinpkg.com/docs/remote-registry/#publish)).  So a `new` run never revives a
-rejected version and never adds a packaging revision, and the registry is the only record of what
-was published: a run needs no state of its own, and running it again is always safe.
-
-A push to `main` that changes `ports/` starts a `new` run for the versions it changed and what
-they depend on (`.github/scripts/select-ports.sh`, `publish`); its commit must have passed the
-merge queue's `required` check.  A dispatched `new` run takes every version, so it uploads whatever
-no push run did: the versions merged while publishing was off, or those of a run that failed.
+Every `new` run needs a successful `required` check on its exact commit.  At upload,
+[`cabin publish --skip-existing`](https://cabinpkg.com/docs/remote-registry/#publish)
+skips any version the registry already holds, even a rejected one.  A skip tells you nothing
+about its verification state.  Only `all` can add a packaging revision.
 
 ### Eligibility
 
-A version in the catalog that has a `package.sha256` and passes validation is eligible for
-publication.  A version removed from the catalog is never uploaded.
+For a push, `.github/scripts/select-ports.sh` in `publish` mode starts with changed versions
+still in the tree.  It adds every version of each dependency, transitively, then keeps only
+versions with a `package.sha256`.  **Even a change to a version without a checksum can select
+a dependency for upload.**  A removal alone selects nothing with a known comparison base.
+Without a base, including on a dispatch, the script considers every version with a checksum.
 
-What a version depends on is verified with it and uploaded with it, unless the registry holds it:
-a run reads nothing from the registry, which during the private alpha serves no read to `prepare`
-and `prepare-macos`, which hold no token.  So a version whose dependency has no `package.sha256`
-fails the run, as it fails CI before.  A version the registry holds is skipped, whatever its port
-now makes, so a correction ships only as an `all` dispatch; until then a dependent is verified
-against the corrected package while consumers resolve the registry's.
+Preparation has no registry read access during the private alpha.  It verifies dependencies
+from the selection, even when the registry already holds them.  Verification fails if no
+selected version satisfies a required dependency.  If a corrected dependency has yet to ship
+via `all`, the dependent can pass against that correction while consumers still get the older
+package.
 
 ### Failures
 
-A run that fails or is cancelled may have uploaded some of its versions, and one upload may have
-landed with its response lost.  Rerun it: under `--skip-existing` the registry answers each
-version it already holds as a no-op or a skip, and an upload it released before the archive
-arrived is taken again, so a rerun uploads exactly what is missing.  Rerunning only the `publish`
-job reuses the run's tools, source packages, and record, which are kept one day; after that,
-dispatch `new`.
+A failed or cancelled upload may have succeeded for some versions, even if a response was
+lost.  Check the run and any available receipts before retrying.  A `new` retry
+skips versions already held and can reclaim an upload the registry released before the
+archive arrived.
 
-When GitHub has no macOS runner free, `prepare-macos` ends as cancelled after about 15 minutes and
-nothing is uploaded.  Rerun the failed jobs until it gets one.  `publish` has to start within a day
-of the run's start, while the run's files are kept; after that, dispatch again.
-
-A port that does not build, or whose consumer tests fail, on Linux or on macOS, fails that job, and
-the run uploads nothing.  Once the port is fixed or removed from the catalog, dispatch `new` for the
-run's other versions.
+- If only `publish` failed, rerunning that job reuses the tools, packages and record.  The
+  artifacts last one day.  After they expire, a fresh `new` dispatch can include other versions.
+- If no macOS runner is available, `prepare-macos` can be cancelled after about 15 minutes.
+  No upload starts.  An authorized retry needs a runner in time for `publish` to start while
+  the artifacts are available.
+- A build or consumer test failure on Linux or macOS stops the whole upload.  Fix or remove
+  the affected port through review, then check the new selection before a fresh dispatch.
 
 ### Freshness
 
-A `new` run uploads its own commit.  Right before uploading, it leaves out each version whose
-directory `main` has since changed, with a warning: the push run of that change uploads it, unless
-the change removed it.  When that run uploads nothing, because publishing was off for it or it
-failed, dispatch `new`.  Other changes to `main` never stop it.  This is a last check, not a
-transaction with later merges: a version uploaded while `main` changes it keeps the earlier bytes,
-which only an `all` dispatch corrects.
+Just before a `new` upload, `fresh-ports.sh` compares each selected directory with `main`.
+It warns and omits any version changed or removed since the run's commit.  Other changes
+leave the selection intact.  Check the later push run for a missed upload.  If it failed
+or publishing was off, an authorized `new` dispatch can pick up the missing version.
+A change after the check can still leave the earlier bytes in the registry.  Only `all`
+can correct them.
 
 ### Dependents and verification
 
-The registry accepts a dependent before what it requires is verified, but a consumer resolves it
-only once all of that is.
-Verification is the cabinpkg/cabin **Registry Verify** workflow's, which runs every 5 minutes;
-nothing here renders or waits for a verdict.
+The registry can accept a package before its dependencies are verified.  Consumers can
+resolve it only after verification of the package and its dependencies.  The
+**Registry Verify** workflow in `cabinpkg/cabin` runs every five minutes.  Publish does not wait for
+its verdict.
 
 ### Enabling and disabling
 
-Every upload, dispatched or pushed, requires `PORTS_PUBLISH_ENABLED` to be exactly `true`: while
-it is not, a dispatch fails before anything is built, a push run stops in its `gate` job, and the
-`publish` job checks it again right before uploading.  It stays unset until the maintainer
-authorizes publishing.  Push runs also need
-`PORTS_AUTO_PUBLISH` to be exactly `true`: unset, empty, or `false` starts no job, and any other
-value, such as `TRUE`, starts only the `gate` job, which stops before anything is built.
+Keep publishing off until a maintainer authorizes it.  Changing the repository variables
+requires admin access.  Both `gate` and `publish` check the exact lowercase value `true`.
 
-- **Enable**, only then: set `PORTS_PUBLISH_ENABLED` to `true`, dispatch `new` to upload what
-  merged while it was off, and set `PORTS_AUTO_PUBLISH` to `true` for push runs (repository
-  variables; needs admin).  Once both are on, a merged version with a `package.sha256` publishes.
-- **Disable**: set `PORTS_PUBLISH_ENABLED`, or `PORTS_AUTO_PUBLISH` for push runs alone, to
-  anything else or delete it.  A run whose `publish` job has not started then uploads nothing; a
-  push run is not retried, so dispatch `new` after enabling again.  A `publish` job reads the
-  variables as they were when it started, so a started one finishes unless the run is cancelled,
-  and everything a stopped run uploaded stays in the registry.  Turning either off never retracts
-  an accepted package.
+- `PORTS_PUBLISH_ENABLED` controls every upload.  With any other value, a publishing
+  dispatch fails before building and a push that reaches `gate` stops there.
+- `PORTS_AUTO_PUBLISH` is also required for pushes.  Unset, empty or `false` starts no job.
+  GitHub compares strings without regard to case, so `TRUE` starts `gate` but fails its
+  exact check.
+
+For manual uploads only, **first ensure `PORTS_AUTO_PUBLISH` is off**.  Restoring
+`PORTS_PUBLISH_ENABLED` to `true` also re-enables push uploads if both are `true`.
+Review what merged while publishing was off before authorizing a catch-up `new` dispatch.
+Set `PORTS_AUTO_PUBLISH` to `true` only when automatic first uploads are authorized.
+
+To stop all uploads, unset `PORTS_PUBLISH_ENABLED` or change its value.  To stop pushes only,
+do the same for `PORTS_AUTO_PUBLISH`.  The `publish` job reads the variables at job start.
+A running job can finish unless cancelled.  Disabling publishing never retracts an upload
+or schedules a retry.
 
 ### Registry wipe
 
-Nothing here wipes, yanks, or recreates the catalog by itself.  The registry is the only
-publication state, so after a wipe a `new` dispatch uploads every version again.
+The workflow never wipes, yanks or restores packages on its own.  The registry is the only
+record of prior uploads.  After a wipe, a `new` dispatch can publish the entire eligible catalog.
