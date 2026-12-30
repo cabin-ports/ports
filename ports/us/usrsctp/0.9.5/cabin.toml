@@ -3,6 +3,9 @@ url = "https://github.com/sctplab/usrsctp/archive/refs/tags/0.9.5.0.tar.gz"
 checksum = "sha256:260107caf318650a57a8caa593550e39bca6943e93f970c80d6c17e59d62cd92"
 format = "tar.gz"
 strip-prefix = "usrsctp-0.9.5.0"
+# Patch 0001 pairs the copyright in usrsctplib/netinet/sctp_crc32.c:85
+# with the three-clause text from https://opensource.org/license/bsd-3-clause
+patches = ["patches/0001-include-the-intel-crc-notice.patch"]
 
 # The one header upstream installs (usrsctplib/CMakeLists.txt:192);
 # usrsctplib/ also holds the private headers, so it is not the consumer
@@ -22,9 +25,10 @@ keywords = ["sctp", "networking"]
 # user_recv_thread.[ch], user_socket.c, user_uma.h and
 # netinet/sctp_{ss_functions,userspace}.c.  DOC: the condition variables of
 # netinet/sctp_userspace.c:242-405, after ACE's.
-# usrsctplib/netinet/sctp_crc32.c:84-94 cites a BSD license for Intel's tables. Whether the Cisco terms at lines 1-33 cover them remains unresolved.
+# For the CRC tables, usrsctplib/netinet/sctp_crc32.c:84-94 cites the
+# BSD license. NOTICE.Intel includes all three conditions.
 license = "BSD-3-Clause AND BSD-2-Clause AND DOC"
-include = ["LICENSE.md", "include", "usrsctplib"]
+include = ["LICENSE.md", "NOTICE.Intel", "include", "patches", "usrsctplib"]
 # Upstream builds C99 (CMakeLists.txt:196); C11 is the oldest standard Cabin
 # can lower for MSVC.
 c-standard = "c11"
