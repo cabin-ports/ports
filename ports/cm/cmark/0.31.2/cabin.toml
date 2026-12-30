@@ -12,9 +12,13 @@ strip-prefix = "cmark-0.31.2"
 # Patch 0002 supplies LICENSE.Unicode-3.0 for the Unicode 17 data
 # from https://www.unicode.org/license.txt (SHA-256
 # e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# NOTICE.WHATWG reproduces the copyright and BSD terms from whatwg/html
+# 2a1c38ff159196f3039b6578c56355bd6ed11400, LICENSE:1-2,329-354 (SHA-256
+# 594771abd645734c5728e993f4629f79f883c7147220b76d6e18558b930c81d2).
 patches = [
   "patches/0001-add-the-export-header.patch",
   "patches/0002-add-unicode-license.patch",
+  "patches/0003-add-the-whatwg-notice.patch",
 ]
 
 # Upstream installs cmark.h, cmark_export.h and cmark_version.h flat into
@@ -40,11 +44,13 @@ keywords = ["markdown", "c"]
 # COPYING: BSD-2-Clause for cmark, MIT for the houdini, buffer.[ch]/chunk.h
 # and utf8 parts.  Unicode-3.0: src/case_fold.inc, generated from
 # data/CaseFolding.txt, whose header names the Unicode terms of use.
-# The terms for the HTML entity data in src/entities.inc remain unresolved.
-license = "BSD-2-Clause AND MIT AND Unicode-3.0"
+# The character references in src/entities.inc match the entries ending in
+# a semicolon in WHATWG's entities.json (BSD-3-Clause for use in code).
+license = "BSD-2-Clause AND MIT AND Unicode-3.0 AND BSD-3-Clause"
 include = [
   "COPYING",
   "LICENSE.Unicode-3.0",
+  "NOTICE.WHATWG",
   "README.md",
   "data/CaseFolding.txt",
   "include",
