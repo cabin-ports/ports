@@ -25,10 +25,11 @@ patches = [
 # formatter simdjson adapted from nlohmann/json in simdjson #1168, and
 # include/simdjson/internal/jeaiii.h, after jeaiii/itoa's jeaiii_to_text.h.
 # BSD-3-Clause: simdjson credits the UTF-8 validator in src/fallback.cpp
-# (:450-511) as Apache-licensed Fuchsia code. The corresponding Fuchsia
-# source above points to the BSD terms in zircon/system/LICENSE. The
-# validator also appears in include/simdjson/compile_time_json-inl.h
-# (:417-507).
+# (:450-511) as Apache-licensed Fuchsia code. At Fuchsia revision
+# 5e6cb0938491, zircon/system/ulib/fidl/validate_string.cc names a
+# BSD-style license. zircon/LICENSE directs system files to
+# zircon/system/LICENSE. The validator also appears in
+# include/simdjson/compile_time_json-inl.h (:417-507).
 # tools/vendor_fast_float.sh:45 renames the holder in the vendored
 # include/simdjson/internal/fast_float.h's notices (:46, :74); fast_float
 # v8.2.10's own fast_float.h reads "Copyright (c) 2021 The fast_float
