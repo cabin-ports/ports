@@ -26,9 +26,14 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 # along with this program; if not, see <http://www.gnu.org/licenses/>.
 # Patch 0003 retains section 23 of https://www.rfc-editor.org/rfc/rfc3530.txt
 # (SHA-256 9be32b8ebb01d259cc2db474424177451c61020d9eda42c71d33891091249c10).
+# Patch 0004 uses the code notice from section 4(c) of the IETF Trust
+# Legal Provisions in effect when RFC 5531 appeared in May 2009
+# (https://trustee.ietf.org/wp-content/uploads/IETF-TLP-2.pdf, pp. 3-4,
+# SHA-256 eeb3cedfb968c497e22c0fd9010205b432e0ed3896bd460a1ea792762aa8473b).
 patches = [
   "patches/0002-skip-max_align_t-under-msvc.patch",
   "patches/0003-include-the-rfc-3530-statement.patch",
+  "patches/0004-include-the-rfc-5531-notice.patch",
 ]
 
 # Upstream installs include/nfsc and the seven protocol headers into
@@ -86,14 +91,16 @@ keywords = ["nfs", "filesystem"]
 # 1998-2002 Internet Society credit from RFC 3530 section 18. Section 23
 # carries the separate 2003 statement. Its scope for the generated files
 # remains unresolved.
-# include/nfsc/libnfs-zdr.h:25-28 identifies modified RPC definitions copied
-# from RFC 5531. The applicable terms and notices remain unresolved.
-license = "LGPL-2.1-or-later AND BSD-2-Clause-Views AND MIT AND LicenseRef-Internet-Society-RFC3530"
+# include/nfsc/libnfs-zdr.h:25-28 identifies RPC definitions adapted from
+# RFC 5531. The IETF Trust's 2009 code notice in NOTICE.RFC5531 includes
+# the non-endorsement condition (BSD-3-Clause).
+license = "LGPL-2.1-or-later AND BSD-2-Clause-Views AND BSD-3-Clause AND MIT AND LicenseRef-Internet-Society-RFC3530"
 include = [
   "COPYING",
   "LICENCE-BSD.txt",
   "LICENCE-LGPL-2.1.txt",
   "NOTICE.RFC3530",
+  "NOTICE.RFC5531",
   "include",
   "lib",
   "mount",
