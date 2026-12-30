@@ -3,6 +3,9 @@ url = "https://github.com/badaix/aixlog/archive/refs/tags/v1.5.0.tar.gz"
 checksum = "sha256:c32b2b2e7ed2632fab53aba01f731fce1e7b150fe7d08bccdafc250e5cb836a8"
 format = "tar.gz"
 strip-prefix = "aixlog-1.5.0"
+# Credit the macro dispatch and stream buffer in aixlog.hpp from
+# https://stackoverflow.com/a/28074198 and https://stackoverflow.com/a/4457138.
+patches = ["patches/0001-credit-the-logging-helpers.patch"]
 
 [package]
 name = "cabin-ports/aixlog"
@@ -10,8 +13,10 @@ version = "1.5.0"
 description = "Add logging to C++ applications with a single header."
 repository = "https://github.com/badaix/aixlog"
 keywords = ["logging", "c++"]
-license = "MIT"
-include = ["LICENSE", "include"]
+# The stream buffer follows the CC BY-SA 2.5 answer and the Windows
+# logging macros adapt code from the CC BY-SA 3.0 answer.
+license = "MIT AND CC-BY-SA-2.5 AND CC-BY-SA-3.0"
+include = ["LICENSE", "NOTICE.StackOverflow", "include", "patches"]
 
 # Header-only, as upstream installs it; consumers write `#include <aixlog.hpp>`.
 # Not ported: the example program and its build and CI scripts.
