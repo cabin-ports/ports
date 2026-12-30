@@ -5,7 +5,12 @@ format = "tar.gz"
 strip-prefix = "ReactivePlusPlus-2.2.4"
 # Attribute the documentation excerpts credited in Readme.md. Each page
 # listed in NOTICE.ReactiveX gives the CC BY 3.0 terms for its prose.
-patches = ["patches/0001-credit-reactivex-documentation.patch"]
+# NOTICE.StackOverflow credits Piotr Skotnicki's answer on filtering
+# duplicate types (https://stackoverflow.com/a/57528226).
+patches = [
+  "patches/0001-credit-reactivex-documentation.patch",
+  "patches/0002-credit-the-type-filter.patch",
+]
 
 [package]
 name = "cabin-ports/reactiveplusplus"
@@ -14,8 +19,16 @@ description = "Build reactive programs in C++20."
 repository = "https://github.com/AlexInLog/ReactivePlusPlus"
 keywords = ["reactive", "c++"]
 # CC BY 3.0 covers the ReactiveX text in the documentation comments.
-license = "BSL-1.0 AND CC-BY-3.0"
-include = ["LICENSE", "NOTICE.ReactiveX", "Readme.md", "patches", "src/rpp/rpp"]
+# The unique_variant type filter in utils.hpp adapts a CC BY-SA 4.0 answer.
+license = "BSL-1.0 AND CC-BY-3.0 AND CC-BY-SA-4.0"
+include = [
+  "LICENSE",
+  "NOTICE.ReactiveX",
+  "NOTICE.StackOverflow",
+  "Readme.md",
+  "patches",
+  "src/rpp/rpp",
+]
 
 # The rpp core (upstream's RPP::rpp), header-only; consumers include
 # <rpp/rpp.hpp>.  C++20 is upstream's floor (Readme.md).  pthread for the

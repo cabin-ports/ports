@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,11 @@
++The unique_variant_t specializations and unique_variant alias in
++src/rpp/rpp/utils/utils.hpp adapt the answer to "How to filter duplicate
++types from tuple C++" by Piotr Skotnicki, August 16, 2019.
++https://stackoverflow.com/users/3953764/piotr-skotnicki
++https://stackoverflow.com/a/57528226
++
++ReactivePlusPlus filters types for std::variant instead of std::tuple
++and uses a constrained specialization to skip a repeated type.
++
++The answer is licensed under CC BY-SA 4.0.
++https://creativecommons.org/licenses/by-sa/4.0/
