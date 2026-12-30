@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,12 @@
++"snprintf and Visual Studio 2010"
++Stack Overflow answer by Valentin Milea, with edits by Michaelangel007
++and nwellnhof.
++https://stackoverflow.com/users/211387
++https://stackoverflow.com/a/8712996
++https://stackoverflow.com/revisions/8712996/6
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In src/phreeqcpp/Phreeqc.h, IPhreeqc keeps the two fallback functions,
++adds parentheses to the MSVC version test, includes stdarg.h and disables
++warning C4793 around the functions. The same block adds an isnan fallback
++for MSVC through Visual Studio 2012.
