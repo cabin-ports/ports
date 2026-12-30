@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,12 @@
++The type registration code in include/visit_struct/visit_struct_intrusive.hpp
++adapts "C++ type registration at compile time trick", an answer by
++Roman Perepelitsa, February 7, 2014.
++https://stackoverflow.com/users/1095235/roman-perepelitsa
++https://stackoverflow.com/a/21626087
++
++visit_struct uses TypeList, Append and Rank to register structure fields.
++It adds helpers for indexing the list and adapts the registration macros
++for use inside a structure definition.
++
++The answer is licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
