@@ -6,7 +6,12 @@ strip-prefix = "hash2-boost-1.92.0"
 # Retain the Boost.Unordered notices and credit the cppreference excerpt
 # in blake2.hpp, sha2.hpp and xxh3.hpp. example/compile_time_2.cpp:17-39
 # contains the full Boost Software License in adjacent string literals.
-patches = ["patches/0001-credit-unordered-and-cppreference.patch"]
+# Patch 0002 includes the notice from RFC 1321, Appendix A.3 (md5c.c)
+# for the steps in include/boost/hash2/md5.hpp:124-190 (RSA-MD).
+patches = [
+  "patches/0001-credit-unordered-and-cppreference.patch",
+  "patches/0002-include-the-rsa-md5-notice.patch",
+]
 
 [package]
 name = "cabin-ports/boost-hash2"
@@ -16,10 +21,10 @@ repository = "https://github.com/boostorg/hash2"
 keywords = ["hashing", "boost"]
 # LicenseRef-cppreference-2023 records the site's CC BY-SA 3.0 and
 # unversioned GFDL statement for the matching text in revision 147456.
-# The exact donor revision and applicable notice requirements remain open.
-license = "BSL-1.0 AND LicenseRef-cppreference-2023"
-# Omit six optional tests with external samples or excerpts whose terms
-# remain unresolved, plus their Jamfile and CMake entry point. The B2
+# NOTICE.Unordered gives the source, changes and license details.
+license = "BSL-1.0 AND LicenseRef-cppreference-2023 AND RSA-MD"
+# Omit six optional tests without terms for their external samples
+# or excerpts, plus their Jamfile and CMake entry point. The B2
 # aggregate target "all" refers to those tests. All 36 library headers
 # and the Cabin consumer test are unchanged.
 include = [
@@ -30,6 +35,7 @@ include = [
   ".gitignore",
   ".travis.yml",
   "CMakeLists.txt",
+  "NOTICE.RSA-MD5",
   "NOTICE.Unordered",
   "README.md",
   "appveyor.yml",
