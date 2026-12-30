@@ -3,6 +3,8 @@ url = "https://github.com/artem-ogre/CDT/archive/refs/tags/2.1.0.tar.gz"
 checksum = "sha256:4b17289c589fbaf3a961f250809f55a9e6ceccc627fbc36ded3a151c81fa7d43"
 format = "tar.gz"
 strip-prefix = "CDT-2.1.0"
+# Mark CDT's changes to the libc++ code (CDT/LICENSE-LLVM.txt, section 4(b)).
+patches = ["patches/0001-mark-the-libcxx-adaptation.patch"]
 
 [package]
 name = "cabin-ports/cdt"
@@ -14,8 +16,8 @@ license = "MPL-2.0 AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception"
 # CDT/LICENSE (MPL-2.0) covers the library; CDT/include/predicates.h is
 # BSD-3-Clause (CDT/LICENSE-predicates.txt) and portable_nth_element.hpp is
 # Apache-2.0 WITH LLVM-exception (CDT/LICENSE-LLVM.txt).
-# CDT names its libc++ source. Whether it identifies its wrapper and
-# Boost fallback clearly enough under CDT/LICENSE-LLVM.txt:101-102 is open.
+# CDT wraps the libc++ code in its own namespace and uses Boost type
+# traits when CDT_CXX11_IS_SUPPORTED is absent.
 # docs/README.md retains the contributor list and attribution template.
 include = [
   "CDT/LICENSE",
@@ -25,6 +27,7 @@ include = [
   "CDT/include",
   "LICENSE",
   "docs/README.md",
+  "patches",
 ]
 
 # Header-only, upstream's default mode, with the headers at the include root
