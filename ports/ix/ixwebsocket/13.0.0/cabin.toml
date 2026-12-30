@@ -6,7 +6,14 @@ strip-prefix = "IXWebSocket-13.0.0"
 # From chriskohlhoff/asio at asio-1-20-0, retain asio/LICENSE_1_0.txt
 # (SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566)
 # and the notice in asio/include/asio/detail/impl/socket_ops.ipp:5-8.
-patches = ["patches/0001-include-the-asio-notices.patch"]
+patches = [
+  "patches/0001-include-the-asio-notices.patch",
+  # LICENSE.sole copies LICENSE from r-lyeh-archived/sole at
+  # 95612e5cda1accc0369a51edfe0f32bfb4bee2a0
+  # (SHA-256 059245b249db46d46b25a159431c3f5d88c445dfc75cc3254c969362510ae9bd).
+  # NOTICE.sole retains the separate credit in sole.hpp and names the change.
+  "patches/0002-credit-the-sole-uuid-adaptation.patch",
+]
 
 # The copy step fills in ixwebsocket/IXWebSocketCodecConfig.h, which CMake
 # configures from IXWebSocketCodecConfig.h.in (CMakeLists.txt:314-321),
@@ -24,15 +31,17 @@ repository = "https://github.com/machinezone/IXWebSocket"
 keywords = ["websocket", "networking"]
 # IXNetSystem.cpp:557 credits Asio for network_to_host_short (BSL-1.0).
 # The type spelling and Windows condition differ from Asio's socket_ops.ipp.
-# The exact revision is unknown.
+# IXUuid.cpp adapts sole's uuid4 (Zlib). See NOTICE.sole and LICENSE.sole.
+# Neither adaptation names an exact revision.
 license = "BSD-3-Clause AND MIT AND Zlib AND BSL-1.0"
-# List files to omit only IXSocketMbedTLS.cpp, unused with TLS off.
-# The terms for the code it credits to rottor12/WsClientLib and
-# mbedTLS's mini_client.c remain unresolved.
+# Omit IXSocketMbedTLS.cpp and its third-party code. This build leaves
+# TLS off and does not compile that source.
 include = [
+  "LICENSE.sole",
   "LICENSE.txt",
   "LICENSE_1_0.txt",
   "NOTICE.asio",
+  "NOTICE.sole",
   "ixwebsocket/IXBase64.h",
   "ixwebsocket/IXBench.cpp",
   "ixwebsocket/IXBench.h",
