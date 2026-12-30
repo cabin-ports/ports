@@ -5,6 +5,8 @@ url = "https://github.com/phreeqc-dev/iphreeqc/releases/download/v3.9.0/iphreeqc
 checksum = "sha256:d1878aa8dad2bbba0971fbbeb630be140bbfd908d572b91115427a5f91c1f809"
 format = "tar.gz"
 strip-prefix = "iphreeqc-3.9.0-17591"
+# Credit the MSVC fallback from https://stackoverflow.com/a/8712996.
+patches = ["patches/0001-credit-the-snprintf-fallback.patch"]
 
 [package]
 name = "cabin-ports/iphreeqc"
@@ -17,14 +19,20 @@ keywords = ["geochemistry", "modeling"]
 # nvector, nvector_serial, sundialsmath and sundialstypes).  CC-BY-SA-3.0: the
 # Stack Overflow code in src/phreeqcpp/Phreeqc.h's c99_vsnprintf and
 # c99_snprintf (:2139-2161), which only MSVC older than 19.0 compiles.
-# Phreeqc.h cites Stack Overflow question 2915672. The answer, attribution
-# and terms remain uncertain. How to provide the USGS acknowledgment
-# and access to the original distribution is also unresolved.
+# cabin-ports selected unmodified files from the U.S. Geological Survey
+# (USGS) distribution and added this manifest and NOTICE.StackOverflow.
+# Get the original distribution from
+# https://github.com/phreeqc-dev/iphreeqc/releases/download/v3.9.0/iphreeqc-3.9.0-17591.tar.gz
+# SHA-256 d1878aa8dad2bbba0971fbbeb630be140bbfd908d572b91115427a5f91c1f809
+# Upstream's doc/README credits S.R. Charlton and D.L. Parkhurst for the
+# IPhreeqc modules and D.L. Parkhurst and C.A.J. Appelo for PHREEQC.
 # PBasic.cpp and PBasic.h state the separate p2c 1.20 runtime permission
 # (LicenseRef-p2c-runtime).
 license = "LicenseRef-USGS-PHREEQC-User-Rights-Notice AND BSD-3-Clause AND CC-BY-SA-3.0 AND LicenseRef-p2c-runtime"
 include = [
   "doc/NOTICE",
+  "NOTICE.StackOverflow",
+  "patches",
   "src/CSelectedOutput.cpp",
   "src/CSelectedOutput.hxx",
   "src/CVar.hxx",
