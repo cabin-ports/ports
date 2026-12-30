@@ -3,15 +3,21 @@ url = "https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.6.2.tar.gz"
 checksum = "sha256:c6ea6b2e5608b3ea8617999bd5f47420c71b2ebdb8dc4767c1034d1da5785711"
 format = "tar.gz"
 strip-prefix = "CLI11-2.6.2"
+# Credit the examples adapted in TypeTools.hpp and the StringTools headers
+# from https://stackoverflow.com/a/22759544, https://stackoverflow.com/a/236803
+# and https://stackoverflow.com/a/29892589.
+patches = ["patches/0001-credit-the-string-and-stream-helpers.patch"]
+
 [package]
 name = "cabin-ports/cli11"
 version = "2.6.2"
 description = "Parse command line options in C++11 applications."
 repository = "https://github.com/CLIUtils/CLI11"
 keywords = ["cli", "c++"]
-license = "BSD-3-Clause"
+# The streamability, split and trim helpers adapt CC BY-SA 3.0 examples.
+license = "BSD-3-Clause AND CC-BY-SA-3.0"
 # The headers the target needs; tests/module_test holds files under MIT.
-include = ["LICENSE", "README.md", "include"]
+include = ["LICENSE", "NOTICE.StackOverflow", "README.md", "include", "patches"]
 
 # CLI11 is consumed in its upstream-default header-only form:
 # consumers include <CLI/CLI.hpp>, which pulls the impl/ headers
