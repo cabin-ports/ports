@@ -6,8 +6,9 @@ strip-prefix = "ctpg-1.3.7"
 # Clang 23 rejects every constexpr parser ("read of dereferenced
 # one-past-the-end pointer", ctpg.hpp:2442); patch 0001 reads that grammar
 # symbol only on the non-reduction path.
-# MIT License notice of include/ctpg/ctpg.hpp, whose lines 0001 carries (the License's condition
-# that copies include it):
+# MIT License notice of include/ctpg/ctpg.hpp, whose lines 0001 carries,
+# and of the readme and test examples that tests/main.cc follows
+# (the License's condition that copies include it):
 # Copyright (c) 2021 peter-winter
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
