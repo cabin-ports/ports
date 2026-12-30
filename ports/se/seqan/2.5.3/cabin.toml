@@ -8,7 +8,13 @@ strip-prefix = "seqan-library-2.5.3"
 # and notices from boost/{rational.hpp,math/common_factor_rt.hpp,operators.hpp},
 # the zlib.h notice from zlib 1.1.4 and attribution from Stack Overflow
 # answers 15166623 and 1581007 and their revision histories.
-patches = ["patches/0001-carry-the-referenced-notices.patch"]
+patches = [
+  "patches/0001-carry-the-referenced-notices.patch",
+  # Compare answers 15166623 (revisions 2–4) and 1581007 (revisions 3–4)
+  # and zlib 1.1.4's zutil.h. Mark the adaptations in the existing
+  # notice and the altered zlib header.
+  "patches/0002-identify-the-adaptations.patch",
+]
 
 [package]
 name = "cabin-ports/seqan"
@@ -27,9 +33,9 @@ keywords = ["sequences", "c++"]
 # Overflow answer 15166623. The rounding helper in
 # graph_msa/graph_align_tcoffee_guidetree.h credits Java code on question
 # 202302. Answer 1581007 matches the helper's signature and carried
-# CC-BY-SA-2.5 when the credit appeared in 2012. The precise sources,
-# adaptation and sharing obligations for both answers, and the zlib
-# edition and alteration notice for stream/iostream_zutil.h remain open.
+# CC-BY-SA-2.5 when the credit appeared in 2012. NOTICE.StackOverflow
+# describes both adaptations. See LICENSE.zlib for the notice
+# covering the altered zutil.h in stream/iostream_zutil.h.
 # blast/blast_statistics.h credits public-domain material from NCBI.
 license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-2.5 AND CC-BY-SA-3.0 AND LicenseRef-Boost-pre-BSL AND LicenseRef-PublicDomain AND LicenseRef-qsufsort AND MIT AND Zlib"
 include = [

@@ -1,0 +1,18 @@
+--- a/include/seqan/stream/iostream_zutil.h
++++ b/include/seqan/stream/iostream_zutil.h
+@@ -0,0 +1,1 @@
++/* Altered zlib zutil.h with a new guard and the zlib.h include disabled. Marked by cabin-ports on 2026-12-30. */
+--- a/NOTICE.StackOverflow
++++ b/NOTICE.StackOverflow
+@@ -14,0 +15,11 @@
++
++SeqAn renamed the distribution and its members to BetaDistribution,
++aGamma and bGamma, added setParam and documented the use of two gamma
++distributions. The adaptation of answer 15166623 (revisions 2 to 4)
++remains under CC BY-SA 3.0.
++
++SeqAn ported the Java helper to C++, renamed it _roundToSignificantFigures,
++used C++ math functions and cast the rounded result to long. The adaptation
++of answer 1581007 (revisions 3 and 4) remains under CC BY-SA 2.5.
++
++The rest of each file retains its BSD terms.
