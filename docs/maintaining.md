@@ -9,26 +9,20 @@ The ports were imported from `cabinpkg/cabin`'s `ports/` at commit
 
 ## Cabin revision
 
-`cabin publish` verifies and publishes the ports, from **one pinned commit** of `cabinpkg/cabin`:
-`.github/cabin-rev` holds its full id, every workflow installs the `cabin` binary from that
-commit, and no script looks for `cabin` on `PATH`.  Staging, the rebuild from a recipe, the
-consumer tests, and the registry client therefore come from a single Cabin revision; only
-`tools/prepare-source` pins its own ([Source packages](#source-packages)).  CI fails
-unless the file holds one commit that is on `cabinpkg/cabin`'s `main`.  The workflows build that
-`cabin` with the Rust toolchain their `setup-rust-toolchain` steps name in `toolchain`, which
-moves by hand.
+The workflows install `cabin` from the full commit ID in `.github/cabin-rev`.  No script
+looks for `cabin` on `PATH`.  Staging, recipe rebuilds, consumer tests and the registry client
+use that same revision.  [Source preparation](#source-packages) has its own pin.  The Rust
+toolchain is also updated by hand in the workflows' `setup-rust-toolchain` steps.
 
-To move the pin, in one pull request:
+Keep each Cabin pin update separate from port changes.
 
-1. Pick a commit on `cabinpkg/cabin`'s `main` (never an unmerged branch) and write its full id to
-   `.github/cabin-rev`.
-2. Run the [checks](../CONTRIBUTING.md#checks) with a `cabin` installed from the new commit.
-
-Nothing else moves the pin: it never follows Cabin's `main`, and Cabin's own CI verifies no
-catalog, so the pull request's CI - which verifies every port on each platform it checks with
-`cabin` installed from the new commit - is the merge gate that checks that commit against every
-port.  Merge it once that CI and review pass; merging re-publishes nothing (see
-[Publishing](publishing.md)).
+1. Write the full ID of one commit on `cabinpkg/cabin`'s `main` to `.github/cabin-rev`.
+   CI checks that the commit is on `main`.  The pin never follows a branch automatically.
+2. Install `cabin` from that commit and run the [checks](../CONTRIBUTING.md#checks).
+3. Open a separate pull request.  Wait for review and Ports CI before merging through the
+   queue.  The change selects the entire catalog on each platform the pull request checks.
+   Cabin's own CI does not verify the catalog.  A pin change alone does not trigger
+   [publishing](publishing.md).
 
 Publishing waits for a registry deploy that contains the pinned commit
 ([Execution boundaries](publishing.md#execution-boundaries)), so a pin that a deployed registry
@@ -36,38 +30,35 @@ does not yet serve cannot publish.
 
 ## CI
 
-`ci.yml` runs on pull requests, in the merge queue, and daily on `main`.  Its `select` job checks
-the Cabin pin and the layout of `ports/` and decides, once for every platform, which ports the run
-verifies (below); its `check-linux`, `check-macos`, and `check-windows` jobs each install the pinned
-`cabin` and verify those ports (the [checks](../CONTRIBUTING.md#checks)) on their platform, and are
-skipped when there are none; and its `lint` job runs `shellcheck` and `shfmt -d -i 2` over
-`.github/scripts/`, `actionlint` over the workflows, `.github/scripts/check-inline-runs.sh`, which
-flags inline control flow in the workflows' `run:` steps (AGENTS.md, "GitHub Actions
-maintainability"), `gh actions-lock --verify`, and `cargo fmt`, `clippy`, and `test` on
-`tools/prepare-source`.  CI's verification is selective (below), except in the scheduled run.
+`ci.yml` runs on pull requests, in the merge queue and daily on `main`.
 
-While GitHub's hosted macOS runners are
-[short of capacity](https://github.com/orgs/community/discussions/211885), only the scheduled run
-has `check-macos`, and `required` does not need it: a pull request, one that moves the macOS image
-included, merges without a check on macOS.  A port still has to build there: one that does not
-surfaces at the next scheduled run, and the publish workflow, which verifies on macOS what it
-uploads, does not publish it.  A `check-macos` that ends as cancelled after about 15 minutes got no
-runner and says nothing about the ports: rerun the failed jobs.
+- `select` checks the Cabin pin and port layout, then makes one
+  [selection](#selective-verification) for all platforms.
+- `check-linux` and `check-windows` install the pinned `cabin` and run the
+  [checks](../CONTRIBUTING.md#checks) when the selection is nonempty.
+- `check-macos` runs only on the daily schedule while hosted macOS runners are
+  [short of capacity](https://github.com/orgs/community/discussions/211885).  Even a change
+  to the macOS image can merge without a macOS run.  Ports still have to work there.
+  Publishing requires macOS verification.  If the job is cancelled after about 15 minutes
+  without getting a runner, rerun the failed CI jobs.  No port ran in that job.
+- `lint` runs `shellcheck` and `shfmt -d -i 2` on `.github/scripts/`, `actionlint` on workflows,
+  `.github/scripts/check-inline-runs.sh` for inline control flow (AGENTS.md, "GitHub Actions
+  maintainability"), `gh actions-lock --verify` and Cargo's `fmt`, `clippy` and `test` on
+  `tools/prepare-source`.
 
-The scheduled run verifies every port on `main`, fetching every upstream archive from its host, so
-it shows what no commit records, an archive gone upstream or an image change that breaks a port,
-before an unrelated change meets it.  GitHub notifies a failure of it only to whoever last changed
-the schedule; the run list on `main` shows it to everyone else.  CI restores no Actions cache:
-GitHub scopes a cache to a branch, not to the job that saved it, so any job on `main` that runs port
-code could write an entry that every pull request and merge group would extract before verifying
-anything.
+`required` is the only required CI check.  It requires `lint` and `select` to succeed.
+The Linux and Windows jobs must also succeed unless `select` found no work and they were
+skipped.
+Any failure or cancellation in those four jobs fails the check.  Separate platform jobs expose
+cancellations that a single matrix result can hide, including a cancellation before a runner
+picked up a job.  Rerunning failed jobs keeps the successful results.  Check the macOS job
+separately because `required` does not depend on it.
 
-Its `required` job is the only required check and is green only when every job it needs
-succeeded: it judges each by its `needs` result, so a failed or cancelled job fails the check, and
-so does a skipped one unless `select` succeeded and found nothing to verify.  The platforms are
-separate jobs rather than one matrix because a matrix has a single `needs` result for all its legs,
-and that result has not shown a leg that was cancelled before any runner picked it up.  Re-running
-only the failed jobs can still turn the check green: the new attempt keeps the jobs that succeeded.
+The daily run selects the whole catalog and fetches archives from upstream.  Check the run list
+on `main` for missing archives and runner image regressions.  GitHub sends failure notifications
+only to the person who last changed the schedule.  CI restores no Actions cache because any job
+on `main` running port code could write a branch cache later read by pull requests and merge
+groups.
 
 Each `lint` step runs locally exactly as `ci.yml` writes it, in the directory it names or else the
 repository root, given `shellcheck`, Go, and the Rust toolchain the job installs: `go run` fetches
@@ -213,15 +204,17 @@ So a selective run proves only its printed selection, and an existing port broke
 images surfaces at the next scheduled run.  Like every run, it tests default features only, and what
 the selected ports' consumer packages request.
 
-A merge group also leaves out what its pull request's own run already verified on every platform.
-Most often `main` moved only in other ports since, and verifying the same bytes again would cost the
-queue a runner on every platform.  The title of a pull request's run ends with the merge commit it
-tested, and `.github/scripts/untested-ports.sh` runs the selection a second time from that commit: a
-port that is not in both selections either equals its version on `main` or equals what passed, its
-dependencies included.  A pin, workflow, or script that changed on `main` since that commit puts
-every port in the second selection, so nothing is left out.
-The run counts only if all of it passed for the pull request's current head and its base was on
-`main`; a run of a pull request stacked on another branch did not verify that branch.  When the
-script finds no such run, it warns, and the group verifies its whole selection.  The run may be days
-old, so a runner image or an upstream archive that changed in between surfaces, as for every port
-already on `main`, at the next scheduled run.
+A merge group can reuse checks from the pull request.  The run title ends with the test
+merge commit.  `.github/scripts/untested-ports.sh` looks for a successful run of the current
+head, fetches that merge and checks that its first parent is an ancestor of the group head.
+A stacked branch can meet that condition before its base reaches `main`.  The pull request
+tested its own changes, so the queue still needs the checks on earlier entries.  If the
+script cannot match the run or verify that ancestry, it warns and keeps the full group
+selection.
+
+For a match, the script selects again from the tested merge commit and verifies the
+intersection of the two selections.  It reuses results only where the port and its build
+inputs are unchanged.  A change to the Cabin pin, a file under `.github/scripts/` or a
+workflow since the tested merge selects every port in the second pass, so the group
+rechecks its full selection.  Reusing an older run cannot detect a later runner or upstream
+change.  The daily run checks those inputs again.
