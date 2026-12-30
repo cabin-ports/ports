@@ -34,6 +34,8 @@ strip-prefix = "libudfread-1.2.0"
 # <http://www.gnu.org/licenses/>.
 patches = [
   "patches/0002-define-ssize-t-on-msvc.patch",
+  # 0003 marks the configured header (LGPL-2.1 section 2(b)).
+  "patches/0003-mark-the-configured-header.patch",
 ]
 
 [[package.upstream.copy]]

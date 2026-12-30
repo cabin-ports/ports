@@ -1,0 +1,4 @@
+--- a/include/udfread/udfread-version.h
++++ b/include/udfread/udfread-version.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the libudfread version. */
