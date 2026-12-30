@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/NOTICE.Ooura
+@@ -0,0 +1,13 @@
++Takuya Ooura's FFT package
++https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html
++
++Copyright Takuya OOURA, 1996-2001
++
++You may use, copy, modify and distribute this code for any purpose
++(include commercial use) and without fee. Please refer to this
++package when you modify this code.
++
++aubio lists its changes to fft8g.c at the top of src/spectral/ooura_fft8g.c.
++
++On 2026-12-30, cabin-ports repackaged selected files from aubio 0.4.9
++with a Cabin manifest, forwarding headers under include/aubio and this notice.

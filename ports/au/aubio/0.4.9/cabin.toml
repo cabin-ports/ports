@@ -6,7 +6,13 @@ strip-prefix = "aubio-0.4.9"
 # Upstream installs src/**/*.h but aubio_priv.h and config.h under
 # include/aubio/ (src/wscript_build:49-52) and documents #include <aubio/aubio.h>
 # (src/aubio.h:148-155); patch 0001 adds a forwarder there for each of them.
-patches = ["patches/0001-add-aubio-include-forwarders.patch"]
+patches = [
+  "patches/0001-add-aubio-include-forwarders.patch",
+  # NOTICE.Ooura quotes the License section on Takuya Ooura's FFT page
+  # https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html
+  # and records the packaging changes.
+  "patches/0002-include-the-fft-notice.patch",
+]
 
 [package]
 name = "cabin-ports/aubio"
@@ -14,14 +20,11 @@ version = "0.4.9"
 description = "Detect musical events in audio signals."
 repository = "https://github.com/aubio/aubio"
 keywords = ["music", "audio"]
-# LicenseRef-Ooura: src/spectral/ooura_fft8g.c, from Takuya Ooura's FFT package.
-# The page linked in src/spectral/fft.h:26 refers to distributing code.
-# Ooura's readme refers to distributing the original package. Coverage of
-# aubio's adaptation and the FFT documentation remains unresolved.
-# It is unclear whether GPL section 5 requires a dated notice for the
-# added manifest and forwarding headers.
+# LicenseRef-Ooura covers src/spectral/ooura_fft8g.c. NOTICE.Ooura gives
+# the terms for modified code from the page linked in src/spectral/fft.h
+# and identifies the additions to this distribution of aubio.
 license = "GPL-3.0-or-later AND LicenseRef-Ooura"
-include = ["AUTHORS", "COPYING", "README.md", "include", "patches", "src"]
+include = ["AUTHORS", "COPYING", "NOTICE.Ooura", "README.md", "include", "patches", "src"]
 
 # Upstream's waf build compiles every src/**/*.c (src/wscript_build:16) with
 # the src/config.h its default configure writes when no optional library is
