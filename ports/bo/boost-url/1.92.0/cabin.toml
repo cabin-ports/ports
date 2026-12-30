@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/url/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:3fbb82108f02c63481ed62f041ae469872c70e7ac6e1d812e83171e88930ca01"
 format = "tar.gz"
 strip-prefix = "url-boost-1.92.0"
+# NOTICE.IETF includes the Full Copyright Statement from RFC 3986,
+# page 61, for the URI grammar quoted in the public headers.
+patches = ["patches/0001-include-the-uri-grammar-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-url"
@@ -10,12 +13,12 @@ version = "1.92.0"
 description = "Parse URLs in C++ applications."
 repository = "https://github.com/boostorg/url"
 keywords = ["urls", "boost"]
-# The public headers quote or adapt grammar from RFCs 3986, 5234, 6874
-# and 7230. Examples include the annotated IPv6 rule in rfc/ipv6_address_rule.hpp,
-# the ALPHA rule in grammar/alpha_chars.hpp, the zone identifier in
-# rfc/detail/ipv6_addrz_rule.hpp and the request target in grammar/variant_rule.hpp.
-# The applicable terms and notice requirements for these passages remain unresolved.
-license = "BSL-1.0"
+# LicenseRef-IETF-RFC3667-Code records RFC 3667 section 3.3(a)(E)
+# for the RFC 3986 grammar identified in NOTICE.IETF. The short
+# examples of ALPHA, IPv6addrz and request-target in grammar/alpha_chars.hpp,
+# rfc/detail/ipv6_addrz_rule.hpp and grammar/variant_rule.hpp come from
+# RFCs 5234, 6874 and 7230 respectively.
+license = "BSL-1.0 AND LicenseRef-IETF-RFC3667-Code"
 # `include` leaves out doc/, example/ and test/, which nothing here builds:
 # doc/lib/cpp-reference.js adapts node-lazystream (MIT), example/suffix_list
 # holds Mozilla's public suffix list (MPL-2.0), and test/unit/compat/ada.cpp
@@ -28,6 +31,7 @@ include = [
   ".gitignore",
   "CMakeLists.txt",
   "LICENSE_1_0.txt",
+  "NOTICE.IETF",
   "README.adoc",
   "build.jam",
   "cmake",
@@ -35,6 +39,7 @@ include = [
   "include",
   "index.html",
   "meta",
+  "patches",
   "src",
 ]
 
