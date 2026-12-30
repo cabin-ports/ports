@@ -6,7 +6,13 @@ strip-prefix = "libcbor-0.14.0"
 # LICENSE.utf8-dfa supplies the original 2008-2009 notice from
 # https://bjoern.hoehrmann.de/utf-8/decoder/dfa/ for unicode.c
 # (SHA-256 1da87af8d463ae6d68c65aab46c7574e338fec745b98ab0cc80c7480c062a7cb).
-patches = ["patches/0001-add-the-utf8-decoder-notice.patch"]
+patches = [
+  "patches/0001-add-the-utf8-decoder-notice.patch",
+  # LICENSE.IETF-Code is the BSD text in section 4.c of
+  # https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
+  # with the year of RFC 7049. NOTICE.RFC7049 identifies the adaptations.
+  "patches/0002-include-the-rfc-7049-notice.patch",
+]
 
 # The two headers CMake generates, from the copies upstream keeps under
 # examples/bazel: the default static library's values.  They keep restrict
@@ -25,20 +31,26 @@ version = "0.14.0"
 description = "Parse and generate CBOR data in C."
 repository = "https://github.com/PJK/libcbor"
 keywords = ["cbor", "serialization"]
-license = "MIT AND BSD-3-Clause"
+license = "MIT AND LicenseRef-IETF-TLP-4.0-Code"
 # MIT (LICENSE.md).  Code from elsewhere:
 # - src/cbor/internal/unicode.c:11-95: Bjoern Hoehrmann's UTF-8 decoder, its
 #   table, and a code point count after his example, Copyright (c) 2008-2009
 #   Bjoern Hoehrmann, MIT.
-# - BSD-3-Clause is provisional. The earlier attribution of the half-precision
-#   decoder in src/cbor/internal/loaders.c names RFC 7049, Appendix D
-#   (Copyright (c) 2013 IETF Trust and the persons identified as authors
-#   of the code). The file cites RFC 8949. The source, applicable terms
-#   and placement of the IETF notice remain unresolved.
-# - src/cbor/common.h links the debug macros to Stack Overflow question
-#   1644868. The extent of reuse of Jonathan Leffler's answer 1644898
-#   and the applicable CC BY-SA version and attribution remain unresolved.
-include = ["LICENSE.md", "LICENSE.utf8-dfa", "patches", "src"]
+# - The half-precision decoder in src/cbor/internal/loaders.c cites RFC
+#   8949. The earlier implementation at bebfbf0c2 cites RFC 7049, Appendix D.
+#   NOTICE.RFC7049 identifies the changes. LICENSE.IETF-Code gives the
+#   terms for the code (IETF Trust Legal Provisions 4.0, section 4.c).
+# - The debug macro in src/cbor/common.h links to Stack Overflow question
+#   1644868 and uses the same do-while pattern as Jonathan Leffler's
+#   answer 1644898.
+include = [
+  "LICENSE.IETF-Code",
+  "LICENSE.md",
+  "LICENSE.utf8-dfa",
+  "NOTICE.RFC7049",
+  "patches",
+  "src",
+]
 # Upstream builds as C23 where the compiler accepts C's [[nodiscard]], else
 # as C99, or MSVC's default; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"
