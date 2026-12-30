@@ -6,7 +6,12 @@ strip-prefix = "ecos-2.0.10"
 # AMD and LDL refer to the LGPL. The patch supplies the GNU text
 # from COPYING.LIB in https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz
 # (SHA-256 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551).
-patches = ["patches/0001-supply-the-lgpl-text.patch"]
+# Patch 0002 cites external/amd/README.txt:1-3,30-62 and
+# external/ldl/README.txt:1,35-67 for users of both libraries.
+patches = [
+  "patches/0001-supply-the-lgpl-text.patch",
+  "patches/0002-cite-the-suitesparse-components.patch",
+]
 
 [package]
 name = "cabin-ports/ecos"
@@ -17,13 +22,14 @@ keywords = ["optimization", "math"]
 # GPL-3.0-or-later: COPYING and the headers of src/, include/ and ecos_bb/.
 # The README.txt files in external/amd and external/ldl state
 # LGPL-2.1-or-later and additional conditions for user documentation.
-# How to meet those conditions for this package remains open.
+# NOTICE.SuiteSparse gives the citations those conditions require.
 # external/SuiteSparse_config/SuiteSparse_config.h:33-35 states that
 # no licensing restrictions apply to that file or its directory.
 license = "GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-SuiteSparse-config"
 include = [
   "COPYING",
   "COPYING.LGPL-2.1",
+  "NOTICE.SuiteSparse",
   "ecos_bb",
   "external",
   "include",
