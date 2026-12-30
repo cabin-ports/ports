@@ -7,9 +7,17 @@ strip-prefix = "libtomcrypt-1.18.2"
 # with -DENCRYPT_ONLY into aes_enc.o, which holds the encrypt-only
 # rijndael_enc_desc and aes_enc_desc (makefile.unix:222-223,
 # makefile.msvc:205-206).  A Cabin target compiles each source once, so
-# the patch adds src/ciphers/aes/aes_enc.c, which defines ENCRYPT_ONLY
+# patch 0001 adds src/ciphers/aes/aes_enc.c, which defines ENCRYPT_ONLY
 # and includes aes.c.
-patches = ["patches/0001-add-the-encrypt-only-aes-source.patch"]
+# Patch 0002 includes the MIT notice for the altered RIPEMD sources
+# from the header of Antoon Bosselaers' rmd160.c at
+# https://homes.esat.kuleuven.be/~bosselae/ripemd160/ps/AB-9601/rmd160.c
+# and the RSA-MD notice for src/hashes/md4.c from Appendix A.3 of
+# https://www.rfc-editor.org/rfc/rfc1320.
+patches = [
+  "patches/0001-add-the-encrypt-only-aes-source.patch",
+  "patches/0002-include-the-ripemd-and-md4-notices.patch",
+]
 
 [package]
 name = "cabin-ports/libtomcrypt"
@@ -17,11 +25,16 @@ version = "1.18.2"
 description = "Use a collection of cryptographic primitives in C."
 repository = "https://github.com/libtom/libtomcrypt"
 keywords = ["cryptography", "c"]
-# LICENSE offers a public domain declaration and the WTFPL. The selected
-# src/ciphers/multi2.c:12 says it is not public domain. Whether the WTFPL
-# covers that file remains unresolved.
-license = "WTFPL AND (CC0-1.0 OR OpenSSL OR Apache-2.0)"
-include = ["LICENSE", "patches", "src"]
+# LICENSE offers the WTFPL as an alternative to its public domain
+# declaration. src/ciphers/multi2.c:12 expressly disclaims public domain.
+license = "WTFPL AND (CC0-1.0 OR OpenSSL OR Apache-2.0) AND MIT AND RSA-MD"
+include = [
+  "LICENSE",
+  "NOTICE.RSA-MD4",
+  "NOTICE.ripemd",
+  "patches",
+  "src",
+]
 
 [dependencies]
 "cabin-ports/libtommath" = "^1.3"
