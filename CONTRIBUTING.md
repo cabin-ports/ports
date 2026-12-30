@@ -259,16 +259,16 @@ A port's license information is a best effort that relies on upstream's own stat
 not legal advice, and no review certifies it: a port does not promise that its `license` is
 complete or that the package's terms suit a consumer's product.  Consumers assess their own use.
 Whoever contributes a port, a patch, or a build script answers for what they submit and for having
-the right to submit it, and the maintainers answer for what they publish.
+the right to submit it.  Before publication, maintainers [review the sources](#source-review)
+for permission to redistribute them and for the texts and notices that must accompany them.
 
 - **Rely on what upstream declares.**  A port's terms come from upstream's license and notice
   files, the headers of the files the package includes, and the third-party terms upstream
   documents: a vendored directory's license file, a README or NOTICE section, a header that
-  names another project's license.  Reading those is the whole inquiry.  Accepting a port does
-  not take searching for copies upstream does not credit, reconstructing who wrote what,
-  comparing the sources with books or other codebases, or tracing a credited snippet to its
-  original post.  A credit that names a source without stating its terms adds no term by
-  itself.  Investigate specific concerns during [source review](#source-review).
+  names another project's license.  When upstream identifies material copied or adapted from a
+  named source, check the lines concerned and that source's terms.  A credit for an idea or an
+  algorithm alone adds no term.  Routine review does not require searching for uncredited copies,
+  reconstructing authorship or comparing unrelated codebases.
 - **Keep what upstream ships.**  The package keeps upstream's license and notice files; when
   `[package] include` narrows the package's files, keep those files among them.
   Never edit an upstream file to move or tidy its license information, and never remove a
@@ -276,8 +276,7 @@ the right to submit it, and the maintainers answer for what they publish.
   file whose license makes changed files say so (such as Apache-2.0, the GPL family, Zlib, and
   Creative Commons BY) adds that statement, with the date of the change, to the file as one
   comment line.
-- **Add only the texts a copy requires.**  A gap in upstream's notices does not prevent catalog
-  acceptance.  Before adding `package.sha256`, check which license texts and notices must accompany
+- **Add only the texts a copy requires.**  Check which license texts and notices must accompany
   a copy of the packaged files.  If upstream ships a required text, keep it in the package.  If
   upstream omits it, add that text in a separate file with a patch.  Leave upstream's files intact.
   If the port uses `[package] include`, cover both the new file and the patch itself in that list.
@@ -309,23 +308,35 @@ the right to submit it, and the maintainers answer for what they publish.
   header that contradicts `LICENSE`, code upstream says it copied from a named project known to
   be under other terms, a rights holder's report - gets one disposition in the pull request
   that meets it: a term in `license` where the evidence at hand supports one; no change where
-  that evidence settles the concern; otherwise one `cabin.toml` comment line that states the
-  fact and that it is unresolved, or the maintainers' decision under the next rule.  Keep apart
+  that evidence settles the concern, or a decision under the next rule.  Keep apart
   what upstream states, what a comparison found, and what is unresolved.  Write no conclusion
   of law into a manifest: not that code is or is not copyrightable, and not that a use is
   permitted.  A resemblance nobody has substantiated is not a licensing fact: it adds no term
   and keeps no version out.  Size alone never shows that a copy is permitted, and no code is
   relabeled to keep a version in the catalog.
-- **Exclude only for a real problem.**  Never claim a permission that no source grants.
-  Substantial code whose source grants no permission to use or redistribute it, or a verified
-  incompatibility between the licenses of code that must ship together, keeps the version out of
-  the catalog when the package's builds on targets Cabin supports compile it: every user who
-  ships what they build then passes it on ([Published versions](#published-versions)).  Adding or
-  removing a notice resolves neither, and a gap in upstream's notices alone excludes nothing.
-  Material that such builds do not compile - comments, or a fallback for platforms Cabin does not
-  support - excludes nothing from the catalog unless the recipe itself carries it; the
-  [source review](#source-review) decides whether a package may hold it.  The version's
-  `cabin.toml` names any setting with which a consumer could still compile it.
+- **Resolve doubts about redistribution before acceptance.**  Check what Git distributes,
+  including tests, patches, context and removed lines, separately from what the prepared source
+  package contains.  Both checks cover files even when no build compiles them.  Investigate
+  concrete concerns such as unclear permission to redistribute, contradictory declarations,
+  incompatible terms or a required notice that cannot be supplied.  A license family alone
+  gives no grounds for exclusion.
+
+  Prefer a straightforward fix, such as supplying a missing notice.  Omit a file with
+  `[package] include` only after verifying that no supported build or test needs it.
+  Check the result in the actual archive and retest the affected consumers.
+
+  If a concrete obstacle or doubt about redistribution remains after a focused check,
+  decline the port or [remove it](#published-versions) in full.  A publication hold or
+  deletion of `package.sha256` alone is insufficient.  The maintainers decide removals
+  and any exception for particular versions.
+
+  For a widely used port with an unresolved question about the package, the maintainers may
+  decide individually to keep its recipe only if the files in Git can be redistributed with
+  all required notices.  Record the open point in `cabin.toml`.  The exception requires the
+  affected version to have no `package.sha256`.
+  If it or a version that requires it already has one, stop publication and refer both
+  to the maintainers before proceeding ([Eligibility](docs/publishing.md#eligibility)).
+  Keep the package unpublished until the concern is resolved and the sources pass review.
 
 ### Source review
 
@@ -334,22 +345,17 @@ Check that each file has stated permission for redistribution and that the packa
 required license text and notice.  Compare the original and
 [prepared manifests](docs/maintaining.md#source-packages) for any lost notices.
 If a required file was left out, list it in `[package] include`.  If upstream omitted a required
-text, follow [Licenses and notices](#licenses-and-notices).  Leave out a file that must not be
-distributed if no build needs it.
+text, follow [Licenses and notices](#licenses-and-notices).
 
 Rely on the license upstream declares by default.  References, inspiration, independent
-implementations of published algorithms and credits alone do not block publication.  If upstream
-identifies copied or adapted material and there is a concrete concern about its terms, examine
-that material and the terms its source states.  For example, the source may reserve all rights or
-specify different terms.  This requires neither exhaustive provenance research nor confirmation
-from upstream for every credit.  Where redistribution is permitted and the package can meet the
-terms, declare them in `license` and supply any required notices.
+implementations of published algorithms and credits alone do not block publication.  Where
+redistribution is permitted and the package can meet the terms, declare them in `license` and
+supply any required notices.
 
-Keep the version unpublished while any material question about permission or a required notice
-remains open, including contradictory declarations or terms the package cannot meet.  Record the
-reason in `cabin.toml`.  A comment describing an unresolved fact alone does not decide whether
-it is material.  If the archive bytes change, repeat the review before recording the new checksum
-reported by CI.
+Keep the version unpublished while a material question about permission or a required notice
+remains open.  Apply [Licenses and notices](#licenses-and-notices) to decide whether the port
+can stay in the catalog.  If the archive bytes change, repeat the review before recording the
+new checksum reported by CI.
 
 ## Consumer tests
 
@@ -460,9 +466,8 @@ selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
   mergeable.
 - What the registry gets of the catalog is under
   [Eligibility](docs/publishing.md#eligibility).  Upstream bugs and
-  vulnerabilities short of a concrete critical security risk, quality concerns, gaps in
-  upstream's notices, and open questions keep no version out: investigate, decide, and fix
-  packaging problems as above.  Only a
+  vulnerabilities short of a concrete critical security risk, quality concerns and open technical
+  questions keep no version out.  Investigate and fix packaging problems as above.  Only a
   blocker packaging cannot resolve - a concrete critical security risk, a failure to produce a
   valid package, or a problem under [Licenses and notices](#licenses-and-notices) - keeps a
   version out of the catalog ([Published versions](#published-versions)), and the pull request
@@ -480,9 +485,12 @@ merging it publishes nothing by itself, since only a full `all` publish uploads 
 Retiring a specific *version* of a foundation port removes `ports/<prefix>/<name>/<version>/`;
 retiring an entire port removes the whole `ports/<prefix>/<name>/` directory.
 
-A version found to have a blocker ([Pull requests](#pull-requests)) after it entered the catalog is
-removed the same way, together with the versions that require it.  Only the maintainers decide such
-a removal; a pull request that finds a restriction states the evidence and waits for their decision.
+When a blocker arises after acceptance ([Pull requests](#pull-requests)), remove the affected
+versions and any versions that require them.  For a redistribution problem or unresolved
+doubt, remove the entire port unless the maintainers decide otherwise under
+[Licenses and notices](#licenses-and-notices).  Check for compatible alternatives and remove
+dependents first or together with their prerequisites.  State the evidence and wait for the
+maintainers' removal decision.  Report any affected published revision separately.
 
 ### Restoring the SlickQuant ports
 
