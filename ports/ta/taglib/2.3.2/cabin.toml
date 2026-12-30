@@ -12,6 +12,8 @@ strip-prefix = "taglib-2.3.2"
 # steps, so patch 0002 adds a forwarder for each there.
 patches = [
   "patches/0002-add-include-taglib-forwarders.patch",
+  # 0003 marks the configured header (LGPL-2.1 section 2(b)).
+  "patches/0003-mark-the-configured-header.patch",
 ]
 
 [[package.upstream.copy]]
