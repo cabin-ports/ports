@@ -3,6 +3,10 @@ url = "https://github.com/intel/tinycbor/archive/refs/tags/v7.1.tar.gz"
 checksum = "sha256:08c0a4c0a983000806f3d8c1599ec07995789ae49e9a23034db4cbfccc81c2e5"
 format = "tar.gz"
 strip-prefix = "tinycbor-7.1"
+# LICENSE.IETF-Code is the BSD text in section 4.c of
+# https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
+# with the year of RFC 7049. NOTICE.RFC7049 identifies the adaptations.
+patches = ["patches/0001-include-the-rfc-7049-notice.patch"]
 
 # Upstream installs cbor.h and the two generated headers to include/tinycbor
 # (CMakeLists.txt:187-192); the copies reproduce that layout so that both
@@ -38,12 +42,19 @@ version = "7.1.0"
 description = "Work with data in the Concise Binary Object Representation format."
 repository = "https://github.com/intel/tinycbor"
 keywords = ["cbor", "serialization"]
-# src/cborinternal_p.h:118-128 adapts RFC 7049, Appendix D, Figure 3
-# (IETF Trust Legal Provisions 4.0, section 4). Notice placement and
-# the terms for the Appendix C pseudocode adapted in src/cborencoder.c:372-379
-# remain unresolved.
+# NOTICE.RFC7049 identifies the Appendix D decoder in src/cborinternal_p.h
+# and the Appendix C pseudocode adapted in src/cborencoder.c. LICENSE.IETF-Code
+# gives the terms for the code (IETF Trust Legal Provisions 4.0, section 4.c).
 license = "MIT AND LicenseRef-IETF-TLP-4.0-Code"
-include = ["LICENSE", "README", "include", "src"]
+include = [
+  "LICENSE",
+  "LICENSE.IETF-Code",
+  "NOTICE.RFC7049",
+  "README",
+  "include",
+  "patches",
+  "src",
+]
 
 # The library as upstream's CMake default builds it (CMakeLists.txt:49-78):
 # floating point and the CBOR-to-JSON converter on, freestanding off.  Not
