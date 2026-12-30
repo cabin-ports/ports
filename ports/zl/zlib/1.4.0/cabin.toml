@@ -4,6 +4,10 @@ checksum = "sha256:02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad
 format = "tar.gz"
 strip-prefix = "zlib-1.4"
 
+# Repackaged by the Cabin project (https://github.com/cabin-ports/ports).
+# Cabin selected files from the zlib 1.4 release, kept them unchanged and
+# added this manifest. No endorsement by the zlib authors is implied.
+# Provided "as is", without warranty of any kind. See LICENSE for terms.
 [package]
 name = "cabin-ports/zlib"
 version = "1.4.0"
