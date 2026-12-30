@@ -1,0 +1,4 @@
+--- a/src/nanoarrow/nanoarrow_config.h
++++ b/src/nanoarrow/nanoarrow_config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the version and leave the namespace unset. */
