@@ -43,6 +43,12 @@ keywords = ["atomics", "concurrency"]
 # from the Boehm-Demers-Weiser collector, which keep its notice
 # (Boehm-GC); the gpl library's atomic_ops_stack.c and atomic_ops_malloc.c
 # are under the GPL version 2 or later, which COPYING carries.
+# AO_test_and_set_full in src/atomic_ops/sysdeps/gcc/cris.h adapts
+# LinuxThreads' sysdeps/cris/pt-machine.h by Hans-Peter Nilsson (glibc
+# ChangeLog, 2001-04-08). Both bdwgc 6.4 and the original libatomic_ops
+# header record his permission to include the code.
+# https://github.com/bdwgc/bdwgc/blob/gc6_4/include/private/gc_locks.h
+# https://github.com/bdwgc/libatomic_ops/blob/1dc2fb35335ad4fad0eaf3555bf078aed0ab88e6/src/atomic_ops/sysdeps/gcc/cris.h
 license = "MIT AND Boehm-GC AND GPL-2.0-or-later"
 include = ["AUTHORS", "COPYING", "LICENSE", "patches", "src"]
 
