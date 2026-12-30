@@ -1,0 +1,4 @@
+--- a/include/geos/version.h
++++ b/include/geos/version.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the GEOS and JTS versions. */
