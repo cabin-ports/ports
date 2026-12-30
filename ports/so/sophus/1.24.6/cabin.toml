@@ -3,6 +3,8 @@ url = "https://github.com/strasdat/Sophus/archive/refs/tags/1.24.6.tar.gz"
 checksum = "sha256:3f3098bdac2c74d42a921dbfb0e5e4b23601739e35a1c1236c2807c399da960c"
 format = "tar.gz"
 strip-prefix = "Sophus-1.24.6"
+# Credit the stream check from https://stackoverflow.com/a/22759544.
+patches = ["patches/0001-credit-the-stream-check.patch"]
 
 [package]
 name = "cabin-ports/sophus"
@@ -10,13 +12,16 @@ version = "1.24.6"
 description = "Work with 2D and 3D Lie groups in computer vision and robotics applications."
 repository = "https://github.com/strasdat/Sophus"
 keywords = ["geometry", "robotics", "c++"]
-license = "MIT"
+# IsStreamable in sophus/common.hpp adapts a CC BY-SA 3.0 example.
+license = "MIT AND CC-BY-SA-3.0"
 # The headers upstream installs; sophus/test_macros.hpp, which it does not,
 # is left out with the tests, examples, sympy generators and Python bindings
 # (the only users of fmt).  ceres_manifold.hpp ships, as upstream installs
 # it, but includes <ceres/manifold.h>, and Ceres is not a port.
 include = [
   "LICENSE.txt",
+  "NOTICE.StackOverflow",
+  "patches",
   "sophus/average.hpp",
   "sophus/cartesian.hpp",
   "sophus/ceres_manifold.hpp",
