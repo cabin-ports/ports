@@ -6,6 +6,10 @@ foundation port makes an existing C/C++ library that does not yet ship its own `
 available through Cabin: it pins the library's upstream source archive and describes how Cabin
 builds it.  The Cabin registry holds the published ports as `cabin-ports/<name>` packages.
 
+Foundation ports help bootstrap the Cabin ecosystem.  We verify each package when we publish it.
+We make no commitment to maintain it, update it to new upstream versions, or keep it compatible
+with future toolchains.
+
 ## Using foundation ports
 
 You depend on a foundation port the way you depend on any registry package, by its scoped name:
