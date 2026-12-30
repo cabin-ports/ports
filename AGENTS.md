@@ -46,11 +46,14 @@ summaries, lists of settings or ports, or script source into prose.
   license terms upstream states.
   Do not assume that a successful default-feature consumer test validates
   non-default features or unsupported configurations.
-- Accept by default.  Never keep a version out of the catalog for an
-  ordinary upstream bug, a gap in upstream's notices, or an open
-  question; CONTRIBUTING.md ("Upstream fidelity", "Licenses and
-  notices", and "Pull requests") gives the rules and the grounds for
-  declining a version.
+- Accept ports by default on technical grounds. Ordinary upstream bugs
+  and open technical questions do not exclude a port. If a redistribution
+  problem or concrete doubt remains after a focused check and any
+  straightforward fix, keep the whole port out unless the maintainers
+  grant an exception under the rules for widely used ports or versions.
+  Follow CONTRIBUTING.md ("Upstream fidelity", "Licenses and notices"
+  and "Pull requests"), including the separate checks for Git and the
+  source package.
 - A port in the catalog is a recipe: the manifest and its declared
   patches, from which Cabin rebuilds the package out of the pinned
   upstream archive.  The registry distributes the rebuilt package, and
@@ -64,14 +67,11 @@ summaries, lists of settings or ports, or script source into prose.
   files, and has no term for code the package does not contain.
 - Take a port's license terms from what upstream declares: its
   license and notice files, the headers of the files the package
-  includes, and the third-party terms it documents.  That is the whole
-  inquiry a port needs: accepting one takes no search for uncredited
-  copies, no comparison with books or other codebases, and no tracing
-  of a credited snippet to its origin, so do none of these as routine,
-  and do not present `license` as a legal clearance.  The source
-  review before a `package.sha256` relies on the same declarations and
-  looks further only at a concrete concern, such as material that
-  upstream says it copied from a source under other terms.  Never drop a
+  includes, and the third-party terms it documents. When upstream
+  identifies material copied or adapted from a named source, check
+  the lines concerned and that source's terms. Do not routinely
+  search for uncredited copies or compare unrelated codebases.
+  Never present `license` as a legal clearance. Never drop a
   term upstream documents for a component just to shorten the
   expression to the top-level license.  A known, concrete concern gets
   one recorded disposition that keeps apart what upstream states, what
