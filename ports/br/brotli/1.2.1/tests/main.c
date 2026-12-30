@@ -10,18 +10,22 @@ static int fail(const char *what) {
   return 1;
 }
 
-/* tests/testdata/ukkonooa.compressed from the upstream archive. */
-static const uint8_t kUkkonooa[] = {
-    0x1b, 0x76, 0x00, 0x00, 0x14, 0x4a, 0xac, 0x9b, 0x7a, 0xbd, 0xe1, 0x97,
-    0x9d, 0x7f, 0x8e, 0xc2, 0x82, 0x36, 0x0e, 0x9c, 0xe0, 0x90, 0x03, 0xf7,
-    0x8b, 0x9e, 0x38, 0xe6, 0xb6, 0x00, 0xab, 0xc3, 0xca, 0xa0, 0xc2, 0xda,
-    0x66, 0x36, 0xdc, 0xcd, 0x80, 0x8d, 0x2e, 0x21, 0xd7, 0x6e, 0xe3, 0xea,
-    0x4c, 0xb8, 0xf0, 0xd2, 0xb8, 0xc7, 0xc2, 0x70, 0x4d, 0x3a, 0xf0, 0x69,
-    0x7e, 0xa1, 0xb8, 0x45, 0x73, 0xab, 0xc4, 0x57, 0x1e,
+/* Fixed reference streams encoded with Brotli 1.2.0 at quality 11,
+   window 22 and BROTLI_MODE_TEXT, without the terminating NUL. */
+static const uint8_t kReference[] = {
+    0x1b, 0x76, 0x00, 0xf8, 0x1d, 0x07, 0x6e, 0xac, 0xd8, 0xa6, 0x61, 0x26,
+    0x7d, 0xa8, 0x40, 0xc6, 0xdc, 0xd8, 0x7e, 0x6b, 0x37, 0x40, 0x25, 0xa4,
+    0x6c, 0x09, 0x13, 0x43, 0x14, 0x4f, 0x8b, 0x19, 0xd4, 0x27, 0x38, 0x10,
+    0xbe, 0x3e, 0x4e, 0xb8, 0x5b, 0xb5, 0xbe, 0xbd, 0xa6, 0x47, 0xfc, 0x39,
+    0xf3, 0x18, 0x56, 0x80, 0x52, 0x31, 0x48, 0xd9, 0xa4, 0x66, 0xd6, 0xc0,
+    0x8b, 0x6c, 0xcb, 0x09, 0x0b, 0x69, 0xfc, 0xb6, 0x01,
 };
-static const char kUkkonooaText[] =
-    "ukko nooa, ukko nooa oli kunnon mies, kun han meni saunaan, "
-    "pisti laukun naulaan, ukko nooa, ukko nooa oli kunnon mies.";
+static const char kReferenceText[] =
+    "cab-235: 35, 43, 51, 59\n"
+    "cab-236: 70, 85, 00, 15\n"
+    "cab-237: 05, 27, 49, 71\n"
+    "cab-238: 40, 69, 98, 27\n"
+    "cab-239: 75, 11, 47, 83";
 
 #define SAMPLE 100000
 
@@ -30,17 +34,17 @@ int main(void) {
   static uint8_t compressed[SAMPLE];
   static uint8_t output[SAMPLE + 1];
   uint8_t small[256];
-  const uint8_t empty_stream = 0x06; /* tests/testdata/empty.compressed */
+  const uint8_t empty_stream = 0x06;
   size_t small_size = sizeof small;
   size_t compressed_size = sizeof compressed;
   size_t output_size = sizeof output;
   uint32_t seed = 12345;
   size_t i;
 
-  if (BrotliDecoderDecompress(sizeof kUkkonooa, kUkkonooa, &small_size,
+  if (BrotliDecoderDecompress(sizeof kReference, kReference, &small_size,
                               small) != BROTLI_DECODER_RESULT_SUCCESS ||
-      small_size != sizeof kUkkonooaText - 1 ||
-      memcmp(small, kUkkonooaText, small_size) != 0)
+      small_size != sizeof kReferenceText - 1 ||
+      memcmp(small, kReferenceText, small_size) != 0)
     return fail("reference stream");
 
   small_size = sizeof small;
@@ -50,7 +54,7 @@ int main(void) {
     return fail("empty stream");
 
   small_size = sizeof small;
-  if (BrotliDecoderDecompress(sizeof kUkkonooa - 1, kUkkonooa, &small_size,
+  if (BrotliDecoderDecompress(sizeof kReference - 1, kReference, &small_size,
                               small) == BROTLI_DECODER_RESULT_SUCCESS)
     return fail("truncated stream accepted");
 
