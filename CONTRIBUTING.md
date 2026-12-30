@@ -1,33 +1,27 @@
 # Contributing
 
-This guide covers adding a foundation port, correcting one, and the checks a pull request must
-pass.  Cabin's documentation is the specification this guide builds on:
-[Foundation ports](https://cabinpkg.com/docs/foundation-ports/) defines the port contract and
-[`[package.upstream]`](https://cabinpkg.com/docs/manifest/#packageupstream) the provenance table
-every port declares.
+Only maintainers can currently contribute ports, fixes or tooling.  Follow the
+[port contract](https://cabinpkg.com/docs/foundation-ports/) and run the [checks](#checks)
+before opening a pull request.
 
 ## What belongs here
 
-A foundation port adapts an important existing C/C++ library - one that does not yet ship a
-native `cabin.toml` - to Cabin's build model.  The catalog is curated, and foundation ports are:
+This curated catalog adapts important C and C++ libraries to Cabin until they ship a native
+`cabin.toml`.  Consumers use published packages from a registry.  The recipes in Git describe
+how to make those packages.  We do not accept arbitrary submissions or distribute prebuilt
+binaries or compiled artifacts here.  A port should be retired once upstream ships and
+maintains its own `cabin.toml`.
 
-- **not** Cabin's public registry;
-- **not** a submission queue for arbitrary C/C++ libraries;
-- **not** a mechanism for distributing pre-built binaries or compiled artifacts;
-- **not** a place for a build script where a manifest can describe the library - most ports only
-  describe a library whose source layout fits Cabin's target model (a list of sources plus
-  include directories), optionally placing a prebuilt file with a static
-  `[[package.upstream.copy]]` step or correcting one with a declared byte-exact patch.  A port
-  carries a [build script](#build-scripts) only when that model cannot build the library.
-
-A foundation port should be **retired** once its upstream project ships and maintains a native
-`cabin.toml`.
+Start with a manifest that lists the library's sources and include directories.  Place
+prebuilt files with `[[package.upstream.copy]]`.  Use byte-exact patches for corrections
+a copy step cannot express.  See [Upstream fidelity](#upstream-fidelity) for the order of
+these choices and [Build scripts](#build-scripts) for when a script is appropriate.
 
 ## Port layout
 
-Every `ports/<prefix>/<name>/<version>/` directory holds a single `cabin.toml` carrying the
-canonical scoped identity (`cabin-ports/<name>`) and a complete `[package.upstream]` block, plus its
-`patches/` when it declares any, its build script when it has one, and its `tests/` consumer tests:
+Each version has one `cabin.toml`.  It declares the scoped name `cabin-ports/<name>`, the
+version and the complete
+[`[package.upstream]`](https://cabinpkg.com/docs/manifest/#packageupstream) table.
 
 ```
 ports/<prefix>/<name>/<version>/
@@ -44,16 +38,15 @@ groups directories; it is not part of the package identity.  CI fails any other 
 above a version directory, and a manifest that declares another name or version than its directory
 names.
 
-The manifest, the patches, and the build script are the port's
-[recipe](https://cabinpkg.com/docs/artifacts/#recipes), from which its
-[source package](docs/maintaining.md#source-packages) is made: editing them - even a comment in
-`cabin.toml` - can change the published archive.  `tests/` is never published.  Cabin's
-[anatomy of a foundation port](https://cabinpkg.com/docs/foundation-ports/#anatomy-of-a-foundation-port)
+The manifest, declared patches and build script form the
+[recipe](https://cabinpkg.com/docs/artifacts/#recipes).  Editing any of them, even a comment
+in `cabin.toml`, can change the [source package](docs/maintaining.md#source-packages).
+Cabin's [anatomy of a foundation port](https://cabinpkg.com/docs/foundation-ports/#anatomy-of-a-foundation-port)
 lists what the manifest may declare.
 
-`package.sha256` marks a version whose complete sources the maintainers have reviewed for
-distribution ([Source review](#source-review)), and names the archive they reviewed.  CI then also
-verifies the version as a source package, and only such a version is published.
+After [source review](#source-review), `package.sha256` identifies the approved archive.
+CI then verifies the source package as well as the recipe.  Only the approved archive is
+eligible for [distribution](docs/publishing.md#source-distribution).
 
 A `library` target that embodies a well-known native library claims its identity with
 [`links`](https://cabinpkg.com/docs/manifest/#links) (`zlib` claims `"z"`), judged against
@@ -62,19 +55,14 @@ own symbol namespace claims its own identity (`miniz` claims `"miniz"`, not `"z"
 
 ## Upstream sources
 
-Ports reach consumers as published `cabin-ports/*` registry packages
-([Source distribution](docs/publishing.md#source-distribution) describes what they hold); nothing
-here is consumed from a user's manifest directly.
+Pin each upstream archive by URL and SHA-256.  Floating references such as `latest`, branches
+and tags without an integrity check are rejected.
 
-To rebuild a port's sources, Cabin downloads the archive, verifies its pinned checksum, safely
-extracts it, applies the declared `[[package.upstream.copy]]` steps, creates the declared
-`[package.upstream].empty-files`, and then applies the declared `[package.upstream].patches` as
-byte-exact unified diffs.
-
-- Sources must be pinned by URL and SHA-256.  Floating references (`latest`, branches, tag-only
-  without integrity) are rejected.
-- Cabin itself runs no upstream build system: no CMake, Autotools, Meson, Make, or `configure`.
-  Only a port's own [build script](#build-scripts) can run one.
+Cabin downloads the archive, verifies its checksum and safely extracts it.  It applies
+`[[package.upstream.copy]]` steps, creates `[package.upstream].empty-files`, then applies
+`[package.upstream].patches` as byte-exact unified diffs.  Only a port's own
+[build script](#build-scripts) can run an upstream build system such as CMake, Autotools,
+Meson, Make or `configure`.
 
 ### Placing prebuilt files with `[[package.upstream.copy]]`
 
@@ -248,19 +236,15 @@ requires it build only
 
 ## Licenses and notices
 
-A port in the catalog is a recipe, and the registry distributes the package made from it once its
-sources have been reviewed ([Source review](#source-review)).  A port keeps upstream's license
-files and notices intact and declares the package's terms as upstream states them.  It adds a
-license text or notice that upstream's archive lacks only where the package made from it needs one.
-A user who redistributes sources, a vendor directory, or what they build meets the licenses of what
-they redistribute.
+Contributors are responsible for what they submit and must have the right to submit the port,
+patches and build script.  Each publisher must have the rights to what they publish.  Before
+publishing a `cabin-ports` package, maintainers [review its sources](#source-review) for
+redistribution permissions and required license texts and notices.
 
-A port's license information is a best effort that relies on upstream's own statements.  It is
-not legal advice, and no review certifies it: a port does not promise that its `license` is
-complete or that the package's terms suit a consumer's product.  Consumers assess their own use.
-Whoever contributes a port, a patch, or a build script answers for what they submit and for having
-the right to submit it.  Before publication, maintainers [review the sources](#source-review)
-for permission to redistribute them and for the texts and notices that must accompany them.
+A port's `license` describes the terms upstream states as accurately as we can.  No review
+guarantees its accuracy, completeness or suitability for a particular use.  It is not legal
+advice.  Consumers assess their own use and must meet the applicable licenses when they
+redistribute sources, a vendor directory or what they build.
 
 - **Rely on what upstream declares.**  A port's terms come from upstream's license and notice
   files, the headers of the files the package includes, and the third-party terms upstream
@@ -465,23 +449,21 @@ selects, and [CI](docs/maintaining.md#ci) what pull-request CI runs.
 - A pull request merges only once CI passes on every platform it checks
   ([CI](docs/maintaining.md#ci)) and review approves it.  Never weaken a check to make a port
   mergeable.
-- What the registry gets of the catalog is under
-  [Eligibility](docs/publishing.md#eligibility).  Upstream bugs and
-  vulnerabilities short of a concrete critical security risk, quality concerns and open technical
-  questions keep no version out.  Investigate and fix packaging problems as above.  Only a
-  blocker packaging cannot resolve - a concrete critical security risk, a failure to produce a
-  valid package, or a problem under [Licenses and notices](#licenses-and-notices) - keeps a
-  version out of the catalog ([Published versions](#published-versions)), and the pull request
-  that declines or removes it states the evidence, the remediation attempted, and the exact
-  blocking condition.
+- Apply [publication eligibility](docs/publishing.md#eligibility) separately from catalog
+  acceptance.  Ordinary upstream bugs, quality concerns, open technical questions and
+  vulnerabilities short of a concrete critical security risk do not disqualify a version.
+  Investigate and fix packaging problems.  For an otherwise [eligible port](#what-belongs-here),
+  decline or [remove a version](#published-versions) only if packaging cannot resolve a
+  concrete critical security risk, a failure to produce a valid package or a problem under
+  [Licenses and notices](#licenses-and-notices).  A pull request declining or removing a
+  version must state the evidence, the remedy attempted and the exact remaining blocker.
 
 ## Published versions
 
-A published version is immutable, so a correction to a published port ships as a
-[packaging revision](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions) of the same
-upstream version.  Keep such a correction in its own pull request, not folded into unrelated work;
-merging it publishes nothing by itself, since only a full `all` publish uploads packaging revisions
-([Publishing](docs/publishing.md)).
+A published version is immutable.  Submit a correction in its own pull request as a
+[packaging revision](https://cabinpkg.com/docs/foundation-ports/#packaging-revisions) of the
+same upstream version.  Only an `all` dispatch uploads the correction.  A merge can still
+trigger first publication of other eligible versions.  See [Publishing](docs/publishing.md).
 
 Retiring a specific *version* of a foundation port removes `ports/<prefix>/<name>/<version>/`;
 retiring an entire port removes the whole `ports/<prefix>/<name>/` directory.
