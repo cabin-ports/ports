@@ -39,9 +39,12 @@ strip-prefix = "cppcodec-0.2"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 # IN THE SOFTWARE.
+# 0003 credits the overload and index sequence examples from
+# https://stackoverflow.com/a/1386390 and https://stackoverflow.com/a/13315884.
 patches = [
   "patches/0001-parenthesize-numeric-limits-max-and-min.patch",
   "patches/0002-call-padder-from-encode.patch",
+  "patches/0003-credit-the-template-helpers.patch",
 ]
 
 [package]
@@ -51,19 +54,12 @@ version = "0.2.0"
 description = "Encode and decode base64, base32 and hexadecimal data in C++11."
 repository = "https://github.com/tplgy/cppcodec"
 keywords = ["encoding", "base64"]
-# LICENSE and every header carry the MIT terms.  detail/base64.hpp and
-# detail/base32.hpp adapt code from arduino-base64 and libbase32, both MIT,
-# and keep those authors' copyright lines.  data/access.hpp:89-121's
-# fallback namespace and sizeof dispatch are a short adaptation of
-# Johannes Schaub - litb's Stack Overflow answer
-# https://stackoverflow.com/a/1386390 (2009, CC BY-SA 2.5,
-# https://creativecommons.org/licenses/by-sa/2.5/), which the file credits;
-# no CC BY-SA terms ship because its copyright significance is uncertain.
-# detail/stream_codec.hpp:152-181's seq, gen_seq and make_lookup_table are
-# the standard index-sequence idiom, pointing to a Stack Overflow question
-# and a blog post.
-license = "MIT"
-include = ["LICENSE", "cppcodec", "patches"]
+# LICENSE and the headers retain the MIT terms, including the copyright
+# lines from arduino-base64 and libbase32. The fallback dispatch in
+# data/access.hpp adapts a CC BY-SA 2.5 example and the index sequence
+# in detail/stream_codec.hpp adapts a CC BY-SA 3.0 example.
+license = "MIT AND CC-BY-SA-2.5 AND CC-BY-SA-3.0"
+include = ["LICENSE", "NOTICE.StackOverflow", "cppcodec", "patches"]
 
 # Header-only, as upstream installs it: the cppcodec/ headers under the
 # include root (CMakeLists.txt:33-62, 73-76), so consumers write
