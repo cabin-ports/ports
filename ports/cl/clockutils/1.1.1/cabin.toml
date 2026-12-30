@@ -32,6 +32,8 @@ strip-prefix = "clockUtils-1.1.1"
 patches = [
   "patches/0001-include-cstddef-and-thread.patch",
   "patches/0002-include-cstdint.patch",
+  # 0003 marks the configured header (LGPL-2.1 section 2(b)).
+  "patches/0003-mark-the-configured-header.patch",
 ]
 
 # Fills in Config.h as CMake's configure_file @ONLY writes it for the static
