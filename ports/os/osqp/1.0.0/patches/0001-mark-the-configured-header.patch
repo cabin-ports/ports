@@ -1,0 +1,4 @@
+--- a/include/public/osqp_configure.h
++++ b/include/public/osqp_configure.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to set the OSQP build options. */
