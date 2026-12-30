@@ -14,6 +14,10 @@ strip-prefix = "font-chef-1.1.0"
 patches = [
   "patches/0001-add-the-export-header.patch",
   "patches/0002-add-unicode-license.patch",
+  # LICENSE.utf8-dfa quotes the notice and MIT terms from
+  # https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
+  # for the first (400-entry) table.
+  "patches/0003-include-the-utf8-decoder-notice.patch",
 ]
 
 [package]
@@ -26,11 +30,13 @@ keywords = ["fonts", "graphics"]
 # taken from Blocks.txt (include/font-chef/unicode-block.h:18-19; Unicode 12.0,
 # 2019: its newest blocks are Elymaic and Symbols and Pictographs Extended-A,
 # and it has none of Unicode 13.0).  The bundled stb_truetype.h and
-# stb_rect_pack.h are MIT or the Unlicense.
+# stb_rect_pack.h are MIT or the Unlicense. LICENSE.utf8-dfa covers
+# the decoder in third-party/utf8-decode/src/dfa.c (MIT).
 license = "MIT AND Unicode-DFS-2016"
 include = [
   "LICENSE.md",
   "LICENSE.Unicode-DFS-2016",
+  "LICENSE.utf8-dfa",
   "include",
   "patches",
   "src/font-chef",
