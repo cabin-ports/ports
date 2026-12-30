@@ -340,8 +340,8 @@ for permission to redistribute them and for the texts and notices that must acco
 
 ### Source review
 
-Before adding or updating `package.sha256`, a maintainer reviews the findings for every file
-and approves the exact archive for distribution.
+Before adding or updating `package.sha256`, a maintainer reviews the results of the file-by-file
+checks and approves the exact archive for distribution.
 Check that each file has stated permission for redistribution and that the package carries every
 required license text and notice.  Compare the original and
 [prepared manifests](docs/maintaining.md#source-packages) for any lost notices.
