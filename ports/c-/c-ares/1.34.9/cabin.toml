@@ -11,6 +11,9 @@ strip-prefix = "c-ares-1.34.9"
 patches = [
   "patches/0001-include-arpa-nameser.patch",
   "patches/0002-add-apple-public-source-license.patch",
+  # Patch 0003 adds the Full Copyright Statement from RFC 3986, page 61,
+  # for the grammar quoted in src/lib/util/ares_uri.c:46-61.
+  "patches/0003-include-the-uri-grammar-notice.patch",
 ]
 # CMake writes this header; its settings are among the defines below.
 empty-files = ["src/lib/ares_config.h"]
@@ -25,12 +28,14 @@ repository = "https://github.com/c-ares/c-ares"
 keywords = ["dns", "resolver", "async"]
 # ISC: the notices of src/lib/inet_net_pton.c and inet_ntop.c.  BSD-3-Clause:
 # src/lib/ares_sortaddrinfo.c.  APSL-2.0: src/lib/thirdparty/apple/dnsinfo.h,
-# which only macOS builds include.
-license = "MIT AND ISC AND BSD-3-Clause AND APSL-2.0"
+# which only macOS builds include. LicenseRef-IETF-RFC3667-Code records
+# RFC 3667 section 3.3(a)(E) for the URI grammar.
+license = "MIT AND ISC AND BSD-3-Clause AND APSL-2.0 AND LicenseRef-IETF-RFC3667-Code"
 include = [
   "AUTHORS",
   "LICENSE.APSL-2.0",
   "LICENSE.md",
+  "NOTICE.IETF",
   "README.md",
   "RELEASE-NOTES.md",
   "SECURITY.md",

@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/NOTICE.IETF
+@@ -0,0 +1,21 @@
++The comments in src/lib/util/ares_uri.c quote the URI grammar in RFC 3986.
++
++RFC 3986, Uniform Resource Identifier (URI): Generic Syntax
++T. Berners-Lee, R. Fielding and L. Masinter, January 2005
++https://www.rfc-editor.org/rfc/rfc3986
++
++Full Copyright Statement
++
++   Copyright (C) The Internet Society (2005).
++
++   This document is subject to the rights, licenses and restrictions
++   contained in BCP 78, and except as set forth therein, the authors
++   retain all their rights.
++
++   This document and the information contained herein are provided on an
++   "AS IS" basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS
++   OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET
++   ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED,
++   INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE
++   INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED
++   WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
