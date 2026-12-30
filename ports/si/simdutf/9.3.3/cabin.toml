@@ -5,31 +5,33 @@ url = "https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.3.tar.gz"
 checksum = "sha256:441e374e8629bd8469f6d5cde9f0fa17ef3ad158aeb077791606d8aa73b565ef"
 format = "tar.gz"
 strip-prefix = "simdutf-9.3.3"
+# The patch supplies the credit in zircon/system/ulib/fidl/validate_string.cc
+# and the text of zircon/system/LICENSE at Fuchsia revision 5e6cb0938491
+# (license SHA-256
+# a58a347c8fb24d14f6b81dc781f8cc57b46c7fd0584964467650280d894e9b77).
+patches = ["patches/0001-include-fuchsia-validator-notices.patch"]
 
-# "(Apache-2.0 OR MIT) AND BSD-3-Clause": the library is under either of
-# LICENSE-APACHE and LICENSE-MIT, at the user's choice (README.md:3243);
-# include/simdutf/internal/isadetection.h, derived from PyTorch, carries
-# its BSD-3-Clause terms in the file itself (:1-43).  The UTF-8 validators
-# of include/simdutf/scalar/utf8.h (:11-110, :254-380) credit Google
-# Fuchsia code as "Apache Licensed", and validate_with_errors (:117-218)
-# follows the same code uncredited; they are the validator simdjson took
-# from Fuchsia's zircon/system/ulib/fidl/validate_string.cc (Copyright 2020
-# The Fuchsia Authors). Fuchsia's BSD-3-Clause license differs from
-# the Apache credit. The source revision and applicable terms remain
-# unresolved.
 [package]
 name = "cabin-ports/simdutf"
 version = "9.3.3"
 description = "Validate and convert Unicode text in UTF-8, UTF-16 and UTF-32."
 repository = "https://github.com/simdutf/simdutf"
 keywords = ["unicode", "utf-8", "simd"]
+# The library offers Apache-2.0 or MIT (README.md:3243).
+# include/simdutf/internal/isadetection.h carries PyTorch's BSD-3-Clause
+# terms. The validators in include/simdutf/scalar/utf8.h:11-380 follow
+# Fuchsia's validate_string.cc. The header calls the code Apache licensed,
+# but the Fuchsia source names a BSD-style license and zircon/LICENSE
+# directs system files to zircon/system/LICENSE (see LICENSE.Fuchsia).
 license = "(Apache-2.0 OR MIT) AND BSD-3-Clause"
 include = [
   "AUTHORS",
   "CONTRIBUTORS",
   "LICENSE-APACHE",
   "LICENSE-MIT",
+  "LICENSE.Fuchsia",
   "include",
+  "patches",
   "src",
 ]
 
