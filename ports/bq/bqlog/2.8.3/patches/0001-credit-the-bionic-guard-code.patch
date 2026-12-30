@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.bionic
+@@ -0,0 +1,6 @@
++BqLog adapted the cxa_guard section of src/bq_common/platform/no_lib_cpp_impl.cpp
++from Android's bionic libc/bionic/__cxa_guard.cpp.
++
++Copyright (C) 2006 The Android Open Source Project
++
++Apache License, Version 2.0 (see LICENSE.txt).
+--- a/src/bq_common/platform/no_lib_cpp_impl.cpp
++++ b/src/bq_common/platform/no_lib_cpp_impl.cpp
+@@ -0,0 +1,1 @@
++// BqLog adapted bionic's guard functions to use int32_t state. Marked by cabin-ports on 2026-12-30.

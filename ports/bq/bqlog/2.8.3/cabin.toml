@@ -3,6 +3,10 @@ url = "https://github.com/Tencent/BqLog/archive/refs/tags/Release_2.8.3.tar.gz"
 checksum = "sha256:63b2f801f417e4fd21abc891b0c8cb78542d3bb54b09dbeca812400e81f4cd32"
 format = "tar.gz"
 strip-prefix = "BqLog-Release_2.8.3"
+# Preserve the credit and mark the modified file under Apache-2.0,
+# section 4. The copyright line comes from libc/bionic/__cxa_guard.cpp
+# in Android's bionic at android-14.0.0_r1.
+patches = ["patches/0001-credit-the-bionic-guard-code.patch"]
 
 [package]
 name = "cabin-ports/bqlog"
@@ -10,12 +14,11 @@ version = "2.8.3"
 description = "Record application logs with BqLog."
 repository = "https://github.com/Tencent/BqLog"
 keywords = ["logging"]
-# src/bq_common/platform/no_lib_cpp_impl.cpp:118 credits Google's bionic for
-# its __cxa_guard functions, and include/bq_common/types/type_traits.h:149
-# credits MSVC's C++ library for is_function; their copyright significance is
-# uncertain.
+# NOTICE.bionic covers the __cxa_guard functions in no_lib_cpp_impl.cpp.
+# The is_function credit in include/bq_common/types/type_traits.h refers
+# to the test for types that cannot be const-qualified.
 license = "Apache-2.0"
-include = ["LICENSE.txt", "include", "src"]
+include = ["LICENSE.txt", "NOTICE.bionic", "include", "patches", "src"]
 # Upstream builds C++17 (src/CMakeLists.txt:68-74) and states C++11 and later
 # for consumers (README.md:95); it states no C standard for its native C ABI,
 # include/bq_log/misc/bq_log_c_api.h, which compiles as C89 when included as
