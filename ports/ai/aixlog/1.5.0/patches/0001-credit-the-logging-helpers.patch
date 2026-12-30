@@ -1,0 +1,28 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,25 @@
++include/aixlog.hpp adapts code from two Stack Overflow answers.
++
++"Optional Parameters with C++ Macros"
++Answer by Jason Deng, January 21, 2015.
++https://stackoverflow.com/users/4477968/jason-deng
++https://stackoverflow.com/a/28074198
++
++AixLog uses the argument-count macros to select a logging macro on
++Windows and supplies its own severity and tag handling.
++
++The cited revision of the answer is licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
++
++"Redirect C++ std::clog to syslog on Unix"
++Answer by eater, December 16, 2010.
++https://stackoverflow.com/users/532530/eater
++https://stackoverflow.com/a/4457138
++https://stackoverflow.com/posts/4457138/revisions
++AixLog adapted revision 2 (December 17, 2010).
++
++AixLog redirects std::clog through a stream buffer. It filters messages
++and forwards them to configurable sinks, including its syslog sink.
++
++The cited revision of the answer is licensed under CC BY-SA 2.5.
++https://creativecommons.org/licenses/by-sa/2.5/
