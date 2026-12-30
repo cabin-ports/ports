@@ -3,6 +3,11 @@ url = "https://github.com/inie0722/air-ctl/archive/refs/tags/v1.1.2.tar.gz"
 checksum = "sha256:2978eaddaae59402f5baac4858133a3c8b263f3f90ce47bbe5c74ef7b1711dd3"
 format = "tar.gz"
 strip-prefix = "air-ctl-1.1.2"
+# The condition variable credit comes from the header of
+# include/boost/interprocess/sync/windows/condition.hpp in
+# https://github.com/boostorg/interprocess/tree/boost-1.92.0
+# (SHA-256 010591a96191bb4ad2a39b4556bf9ee596abe8057a740397697a923df427ad96).
+patches = ["patches/0001-credit-the-condition-variable.patch"]
 
 [package]
 name = "cabin-ports/air-ctl"
@@ -12,9 +17,10 @@ repository = "https://github.com/inie0722/air-ctl"
 keywords = ["c", "templates"]
 # LicenseRef-PLEASE-LICENSE: the "PLEASE LICENSE" grant (Michael Clark, 2022) in
 # include/CTL/compat/atomic.h, kept in the shipped header.
-# Notices for the Boost.Interprocess code credited in threads_win32.h:169 are unresolved.
+# NOTICE.Boost credits the Windows condition variable implementation in
+# include/CTL/compat/threads_win32.h (BSL-1.0).
 license = "BSL-1.0 AND MIT AND LicenseRef-PLEASE-LICENSE"
-include = ["LICENSE", "README.md", "include", "src"]
+include = ["LICENSE", "NOTICE.Boost", "README.md", "include", "patches", "src"]
 # CMakeLists.txt:4 sets CMAKE_C_STANDARD 17, which CMake compiles as gnu17 on
 # GCC and Clang.  The build is strict C17, and _DEFAULT_SOURCE below exposes
 # the declarations the sources use (PTHREAD_MUTEX_RECURSIVE, alloca).
