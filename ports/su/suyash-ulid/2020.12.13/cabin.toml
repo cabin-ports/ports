@@ -8,7 +8,13 @@ strip-prefix = "ulid-3a46362db2c0f5fece10e59a52bdefbf7eec0877"
 # NOTICE.oklog quotes ulid.go. LICENSE.Apache-2.0 is LICENSE from
 # oklog/ulid at 0774f81f6e44af5ce5e91c8d7d76cf710e889ebb
 # (sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4).
-patches = ["patches/0001-add-the-apache-license-and-notices.patch"]
+patches = [
+  "patches/0001-add-the-apache-license-and-notices.patch",
+  # NOTICE.alizain-ulid copies LICENSE from ulid/javascript, formerly
+  # alizain/ulid, at ae1e5864bf176e3861404161c65817469bfefe9d
+  # (SHA-256 e7e94f2db9f81458817ca8eb7420d63ec607272eb4259b39c420339c76414dfe).
+  "patches/0002-include-the-alizain-notice.patch",
+]
 
 [package]
 name = "cabin-ports/suyash-ulid"
@@ -18,10 +24,13 @@ repository = "https://github.com/suyash/ulid"
 keywords = ["ulid", "c++"]
 # The MarshalTo implementations in src/ulid_uint128.hh and
 # src/ulid_struct.hh credit the Apache-2.0 implementation in oklog/ulid.
+# README.md also identifies this library as a port of alizain/ulid
+# (MIT). NOTICE.alizain-ulid carries its license.
 license = "MIT AND Apache-2.0"
 include = [
   "LICENSE",
   "LICENSE.Apache-2.0",
+  "NOTICE.alizain-ulid",
   "NOTICE.oklog",
   "README.md",
   "patches",
