@@ -49,7 +49,13 @@ strip-prefix = "libimobiledevice-glue-1.0.0"
 # You should have received a copy of the GNU Lesser General Public
 # License along with this library; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
-patches = ["patches/0001-port-to-msvc-and-static-linking.patch"]
+# Patch 0002 adds the notice for the Windows code credited in src/socket.c,
+# from lines 14-28 of
+# https://github.com/steve-o/openpgm/blob/9b81c1877f0a97689347d8ab0cf437a0f59bec6a/openpgm/pgm/getifaddrs.c
+patches = [
+  "patches/0001-port-to-msvc-and-static-linking.patch",
+  "patches/0002-include-openpgm-notice.patch",
+]
 
 [package]
 name = "cabin-ports/libimobiledevice-glue"
@@ -61,7 +67,7 @@ keywords = ["libimobiledevice"]
 # include/endianness.h offers it "or (at your option) any later version".
 # endianness.h has no header, so README.md:96's "LGPL v2.1" governs it.
 license = "LGPL-2.1-or-later AND LGPL-2.1-only"
-include = ["COPYING", "README.md", "include", "patches", "src"]
+include = ["COPYING", "NOTICE.OpenPGM", "README.md", "include", "patches", "src"]
 # Upstream sets no standard, so it builds in the compilers' default GNU
 # dialects.  This port builds in strict C11, and the Linux profile below
 # defines _DEFAULT_SOURCE for the declarations glibc's GNU mode exposes.
