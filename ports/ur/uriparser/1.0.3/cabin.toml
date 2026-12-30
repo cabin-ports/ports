@@ -5,6 +5,9 @@ url = "https://github.com/uriparser/uriparser/releases/download/uriparser-1.0.3/
 checksum = "sha256:b5014a630e61e085787f760c83675a35ef8e719972b05e8f61ff2f48692b15dc"
 format = "tar.gz"
 strip-prefix = "uriparser-1.0.3"
+# NOTICE.IETF includes the Full Copyright Statement from RFC 3986,
+# page 61, for the path grammar quoted in src/UriSetPath.c:82-99.
+patches = ["patches/0001-include-the-uri-grammar-notice.patch"]
 # CMake generates UriConfig.h from src/UriConfig.h.in
 # (CMakeLists.txt:141-183); of the shipped sources only src/UriMemory.c
 # includes it.  The copy step fills the template into src/UriConfig.h
@@ -28,10 +31,18 @@ version = "1.0.3"
 description = "Parse and manipulate URIs according to RFC 3986 in C."
 repository = "https://github.com/uriparser/uriparser"
 keywords = ["uri", "parsing", "c"]
-license = "BSD-3-Clause"
-# COPYING.BSD-3-Clause covers the library; the LGPL-2.1 and Apache-2.0
-# texts cover test/ and fuzz/, which are not shipped (README.md:14-20).
-include = ["COPYING.BSD-3-Clause", "include", "src"]
+license = "BSD-3-Clause AND LicenseRef-IETF-RFC3667-Code"
+# LicenseRef-IETF-RFC3667-Code records RFC 3667 section 3.3(a)(E)
+# for the path grammar. COPYING.BSD-3-Clause covers the library.
+# The LGPL-2.1 and Apache-2.0 texts cover test/ and fuzz/, which
+# are not shipped (README.md:14-20).
+include = [
+  "COPYING.BSD-3-Clause",
+  "NOTICE.IETF",
+  "include",
+  "patches",
+  "src",
+]
 # Upstream builds C99 without GNU extensions (CMakeLists.txt:45-47); C11
 # is the oldest standard Cabin can lower for MSVC.
 c-standard = "c11"
