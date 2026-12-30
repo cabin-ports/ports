@@ -41,7 +41,14 @@ keywords = ["filesystem", "c++"]
 # LICENSE is the MIT text; source/cppfs/3rdparty/basen is MIT as well
 # (Copyright (C) 2012 Andrzej Zawadzki).
 license = "MIT"
-include = ["AUTHORS", "LICENSE", "patches", "source/cppfs"]
+# The Debian copyright file also credits the Computer Graphics Systems Group.
+include = [
+  "AUTHORS",
+  "LICENSE",
+  "deploy/ubuntu-ppa/debian/copyright",
+  "patches",
+  "source/cppfs",
+]
 # Upstream states C++11 (cmake/CompileOptions.cmake:22); cl has no
 # /std:c++11, so the build lowers to C++14.
 cxx-standard = "c++14"
