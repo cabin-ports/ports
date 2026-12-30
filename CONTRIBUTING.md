@@ -102,6 +102,9 @@ release that adds or drops one fails to rebuild until the manifest follows
 A changed value fails nothing: take each one again for a new version, from upstream's build files
 and not from one machine's configured output.
 
+If the license requires a [change notice](#licenses-and-notices), add it with a patch to the
+filled file at `to`.
+
 A filled file is the same on every machine, so never fill in one platform's answer where
 upstream's build probes the platform or the compiler:
 
@@ -256,10 +259,9 @@ redistribute sources, a vendor directory or what they build.
 - **Keep what upstream ships.**  The package keeps upstream's license and notice files; when
   `[package] include` narrows the package's files, keep those files among them.
   Never edit an upstream file to move or tidy its license information, and never remove a
-  copyright line or credit.  One edit stays because licenses require it: a patch that changes a
-  file whose license makes changed files say so (such as Apache-2.0, the GPL family, Zlib, and
-  Creative Commons BY) adds that statement, with the date of the change, to the file as one
-  comment line.
+  copyright line or credit.  When a license requires a change notice (as Apache-2.0, the GPL
+  family, Zlib, and Creative Commons BY do), add a one-line comment to each changed file
+  describing the change and giving its date.
 - **Add only the texts a copy requires.**  Check which license texts and notices must accompany
   a copy of the packaged files.  If upstream ships a required text, keep it in the package.  If
   upstream omits it, add that text in a separate file with a patch.  Leave upstream's files intact.
