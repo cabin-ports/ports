@@ -5,6 +5,8 @@ url = "https://github.com/libharu/libharu/archive/refs/tags/v2.4.6.tar.gz"
 checksum = "sha256:ec8f327520d1d354ce58b5d2af75b64f380cddc522437c169463b39760921348"
 format = "tar.gz"
 strip-prefix = "libharu-2.4.6"
+# 0001 marks the configured header (zlib license condition 2).
+patches = ["patches/0001-mark-the-configured-header.patch"]
 
 # CMake generates include/hpdf_config.h from include/hpdf_config.h.cmake
 # (CMakeLists.txt:72-82) and installs it with the other headers (:134);
@@ -24,7 +26,7 @@ description = "Generate PDF documents with a portable library."
 repository = "https://github.com/libharu/libharu"
 keywords = ["pdf", "documents"]
 license = "Zlib AND LicenseRef-libharu-HPND-sell AND libtiff"
-include = ["LICENSE", "include", "src"]
+include = ["LICENSE", "include", "patches", "src"]
 # Upstream sets no C standard; C11 is the oldest Cabin can lower for
 # MSVC.  The public headers use long long (hpdf_types.h:50-51) and //
 # comments (e.g. hpdf_consts.h:112), so C99 and C++11 are their floor.
