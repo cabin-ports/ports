@@ -3,6 +3,15 @@ url = "https://github.com/mpusz/mp-units/archive/refs/tags/v2.5.0.tar.gz"
 checksum = "sha256:a6bd48bee699f11f0ed5b04b8c5006d15f76e6d898e058db3880554d2e47a400"
 format = "tar.gz"
 strip-prefix = "mp-units-2.5.0"
+# LICENSE.fmt is fmtlib/fmt 8.0.1 LICENSE.rst (SHA-256
+# 825c9324e70f8c839c8ba910543dd4a7daee243b86ef960594c11381a19980b8).
+# NOTICE.range-v3 credits ericniebler/range-v3 0.12.0,
+# include/range/v3/detail/config.hpp:1-12. LICENSE_1_0.txt comes from
+# https://www.boost.org/LICENSE_1_0.txt (SHA-256
+# c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# NOTICE.type_name credits https://stackoverflow.com/a/56766138
+# and describes the changes to that answer.
+patches = ["patches/0001-include-the-helper-notices.patch"]
 
 [package]
 name = "cabin-ports/mp-units"
@@ -10,16 +19,19 @@ version = "2.5.0"
 description = "Represent physical quantities and check their dimensions in C++."
 repository = "https://github.com/mpusz/mp-units"
 keywords = ["units", "math"]
-# MIT WITH fmt-exception: src/core/include/mp-units/bits/fmt.h is based on/copied from fmtlib
-# (Victor Zverovich). The matching fmt revision and notices are
-# unresolved, as are the terms of the range-v3 adaptation in
-# src/core/include/mp-units/bits/hacks.h.
-# src/core/include/mp-units/ext/type_name.h:1 credits Stack Overflow answer 56766138 for
-# type_name<T>(); its copyright significance is uncertain.
-license = "MIT AND MIT WITH fmt-exception"
+# Under src/core/include/mp-units/, bits/fmt.h adapts fmt (MIT WITH
+# fmt-exception), bits/hacks.h adapts range-v3's diagnostic macros
+# (BSL-1.0) and ext/type_name.h adapts the Stack Overflow answer
+# identified in NOTICE.type_name (CC-BY-SA-4.0).
+license = "MIT AND MIT WITH fmt-exception AND BSL-1.0 AND CC-BY-SA-4.0"
 include = [
   "CONTRIBUTORS.md",
   "LICENSE.md",
+  "LICENSE.fmt",
+  "LICENSE_1_0.txt",
+  "NOTICE.range-v3",
+  "NOTICE.type_name",
+  "patches",
   "src/core/include",
   "src/systems/include",
 ]
