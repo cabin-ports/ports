@@ -1,0 +1,20 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,17 @@
++The musl check in c/driver_manager/adbc_driver_manager.cc adapts two
++answers to "How to actually detect musl libc?" on Stack Overflow.
++
++Answer by Lukasz, February 26, 2024.
++https://stackoverflow.com/users/211413/lukasz
++https://stackoverflow.com/a/78062291
++
++Earlier answer by nfries88, December 3, 2021.
++https://stackoverflow.com/users/2658887/nfries88
++https://stackoverflow.com/a/70211227
++
++Lukasz checks whether _GNU_SOURCE was already defined before including
++features.h. Arrow ADBC adapts that check for its driver manager, excludes
++Windows, Apple platforms and FreeBSD, and marks the includes for its linter.
++
++The cited revisions of the answers are licensed under CC BY-SA 4.0.
++https://creativecommons.org/licenses/by-sa/4.0/
