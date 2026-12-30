@@ -1,0 +1,74 @@
+--- /dev/null
++++ b/NOTICE.ReactiveX
+@@ -0,0 +1,71 @@
++ReactiveX (https://reactivex.io/)
++
++Documentation comments in the ReactivePlusPlus headers listed below quote
++and adapt the ReactiveX documentation. Changes include excerpts, wording,
++capitalization, line breaks and ReactivePlusPlus terminology.
++
++The quoted and adapted text remains under the Creative Commons Attribution
++3.0 Unported License (CC BY 3.0), outside the Boost Software License 1.0.
++https://creativecommons.org/licenses/by/3.0/
++
++The documentation is provided as is, without warranties.
++No endorsement by ReactiveX is implied.
++
++Sources and corresponding headers under src/rpp/rpp/
++
++ReactiveX - The Observable Contract
++https://reactivex.io/documentation/contract.html
++observables.hpp
++
++ReactiveX - Operators
++https://reactivex.io/documentation/operators.html
++operators.hpp
++
++ReactiveX - Subject
++https://reactivex.io/documentation/subject.html
++subjects/behavior_subject.hpp, subjects/publish_subject.hpp,
++subjects/replay_subject.hpp
++
++ReactiveX - Buffer operator
++https://reactivex.io/documentation/operators/buffer.html
++operators/buffer.hpp
++
++ReactiveX - Delay operator
++https://reactivex.io/documentation/operators/delay.html
++operators/delay.hpp
++
++ReactiveX - ElementAt operator
++https://reactivex.io/documentation/operators/elementat.html
++operators/element_at.hpp
++
++ReactiveX - Empty, Never, and Throw operators
++https://reactivex.io/documentation/operators/empty-never-throw.html
++sources/empty.hpp, sources/never.hpp, sources/error.hpp
++
++ReactiveX - Filter operator
++https://reactivex.io/documentation/operators/filter.html
++operators/filter.hpp
++
++ReactiveX - FlatMap operator
++https://reactivex.io/documentation/operators/flatmap.html
++operators/flat_map.hpp
++
++ReactiveX - Map operator
++https://reactivex.io/documentation/operators/map.html
++operators/map.hpp
++
++ReactiveX - ObserveOn operator
++https://reactivex.io/documentation/operators/observeon.html
++operators/observe_on.hpp
++
++ReactiveX - Reduce operator
++https://reactivex.io/documentation/operators/reduce.html
++operators/reduce.hpp
++
++ReactiveX - TakeUntil operator
++https://reactivex.io/documentation/operators/takeuntil.html
++operators/take_until.hpp
++
++ReactiveX - Zip operator
++https://reactivex.io/documentation/operators/zip.html
++operators/zip.hpp
