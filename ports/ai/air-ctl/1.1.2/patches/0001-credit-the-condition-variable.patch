@@ -1,0 +1,10 @@
+--- /dev/null
++++ b/NOTICE.Boost
+@@ -0,0 +1,7 @@
++include/CTL/compat/threads_win32.h credits the Windows condition variable
++implementation in Boost.Interprocess. The Boost Software License is in
++LICENSE. The original header reads:
++
++(C) Copyright Ion Gaztanaga 2005-2012. Distributed under the Boost
++Software License, Version 1.0. (See accompanying file
++LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
