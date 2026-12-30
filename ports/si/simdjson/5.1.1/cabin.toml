@@ -11,17 +11,24 @@ strip-prefix = "simdjson-5.1.1"
 # 50be9457e5c9faaba5e60d9c73f8eabe9e0737a2d9c3e58357d856661862c18e),
 # and j-brooke/FracturedJson f12babcdac65, LICENSE (SHA-256
 # d379def51a574571a10ff92e0ed46fb91e2b25a0afc1121019031654ba699425).
-patches = ["patches/0001-add-mit-notices-for-formatting.patch"]
+# Patch 0002 adds the file credit from Fuchsia's
+# zircon/system/ulib/fidl/validate_string.cc:1 and zircon/system/LICENSE
+# at 5e6cb0938491 (license SHA-256
+# a58a347c8fb24d14f6b81dc781f8cc57b46c7fd0584964467650280d894e9b77).
+patches = [
+  "patches/0001-add-mit-notices-for-formatting.patch",
+  "patches/0002-add-fuchsia-validator-notices.patch",
+]
 # BSL-1.0: string-view-lite (include/simdjson/nonstd/string_view.hpp:1-7) and
 # the Dragonbox port in src/to_chars.cpp (:22-26).  MIT: src/to_chars.cpp's
 # append_exponent, format_buffer and to_chars (:1047-1189), the Grisu2 number
 # formatter simdjson adapted from nlohmann/json in simdjson #1168, and
 # include/simdjson/internal/jeaiii.h, after jeaiii/itoa's jeaiii_to_text.h.
-# BSD-3-Clause: src/fallback.cpp's UTF-8 validator (:450-511), credited as
-# Apache-licensed Google Fuchsia code (:450), and its uncredited copy in
-# include/simdjson/compile_time_json-inl.h (:417-507), both after Fuchsia's
-# zircon/system/ulib/fidl/validate_string.cc. The conflict between the
-# Apache and BSD descriptions of this code remains unresolved.
+# BSD-3-Clause: simdjson credits the UTF-8 validator in src/fallback.cpp
+# (:450-511) as Apache-licensed Fuchsia code. The corresponding Fuchsia
+# source above points to the BSD terms in zircon/system/LICENSE. The
+# validator also appears in include/simdjson/compile_time_json-inl.h
+# (:417-507).
 # tools/vendor_fast_float.sh:45 renames the holder in the vendored
 # include/simdjson/internal/fast_float.h's notices (:46, :74); fast_float
 # v8.2.10's own fast_float.h reads "Copyright (c) 2021 The fast_float
@@ -58,6 +65,7 @@ include = [
   "LICENSE-MIT.FracturedJson",
   "LICENSE-MIT.jeaiii-itoa",
   "LICENSE-MIT.nlohmann-json",
+  "LICENSE.Fuchsia",
   "include",
   "patches",
   "src",
