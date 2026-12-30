@@ -5,9 +5,14 @@ format = "tar.gz"
 strip-prefix = "munt-libmt32emu_2_8_6"
 # CMake configures config.h from config.h.in (mt32emu/CMakeLists.txt:321).  The
 # last copy step fills the template in as a default static configure writes
-# it, and the patch adds the mt32emu.h forwarding header that upstream
+# it, and the first patch adds the mt32emu.h forwarding header that upstream
 # installs (CMakeLists.txt:315-319).
-patches = ["patches/0001-add-mt32emu-h.patch"]
+# Mark the generated config.h after the copy. The original config.h.in
+# stays unchanged.
+patches = [
+  "patches/0001-add-mt32emu-h.patch",
+  "patches/0002-mark-the-configured-header.patch",
+]
 
 # Upstream installs these headers (CMakeLists.txt:206-233, 243-252, 315-319); the rest
 # of mt32emu/src is private.

@@ -1,0 +1,4 @@
+--- a/include/mt32emu/config.h
++++ b/include/mt32emu/config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in version, export and runtime check settings. */
