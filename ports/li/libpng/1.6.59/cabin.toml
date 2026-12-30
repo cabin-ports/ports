@@ -8,6 +8,12 @@ patches = ["patches/0001-enable-lsx-filters.patch"]
 [[package.upstream.copy]]
 from = "scripts/pnglibconf.h.prebuilt"
 to = "pnglibconf.h"
+# Repackaged by the Cabin project (https://github.com/cabin-ports/ports).
+# Cabin selected files from libpng 1.6.59, added this manifest and copied
+# scripts/pnglibconf.h.prebuilt to pnglibconf.h. Cabin patched pngpriv.h
+# to detect LSX support and loongarch/filter_lsx_intrinsics.c to enable
+# LSX for that file. No endorsement by the libpng authors is implied.
+# Provided "as is", without warranty of any kind. See LICENSE for terms.
 [package]
 name = "cabin-ports/libpng"
 version = "1.6.59"
