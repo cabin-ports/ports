@@ -12,8 +12,10 @@ repository = "https://github.com/boost-ext/ut"
 keywords = ["testing", "c++"]
 license = "BSL-1.0"
 # ut.hpp cites Stack Overflow answer 76547623 for explicitly_convertible_to.
-# The concept matches apart from spacing. get_ordinal_suffix cites answer
-# 13627586 and uses the same tests, returning only the suffix.
+# The concept matches apart from spacing and checks whether a static_cast
+# is well-formed. get_ordinal_suffix cites answer 13627586 and uses the same
+# last-digit tests but returns only the suffix. The port keeps both credits
+# without adding a license term for the cast requirement or the ordinal rule.
 include = ["LICENSE.md", "include/boost/ut.hpp"]
 
 # boost-ext/ut is not part of Boost and needs none of it; consumers write
