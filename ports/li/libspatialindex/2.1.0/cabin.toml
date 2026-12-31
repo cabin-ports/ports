@@ -15,10 +15,12 @@ description = "Index spatial data with R-trees and related structures."
 repository = "https://github.com/libspatialindex/libspatialindex"
 keywords = ["spatial", "indexing"]
 # COPYING records the move to MIT. src/tools/rand48.cc carries Martin
-# Birgmeier's terms. The sys/cdefs.h copy predates the switch. The block at
-# include/spatialindex/tools/rand48.h:40-56 matches glibc 2.14
-# (LGPL-2.1-or-later) apart from spacing. The exact release and any
-# additional notices remain unresolved.
+# Birgmeier's terms. include/spatialindex/tools/rand48.h:39-56
+# credits sys/cdefs.h. Its macro block appeared in fdc42309 in 2011,
+# before the MIT switch, and matches glibc 2.14 (LGPL-2.1-or-later)
+# apart from spacing. The header names no glibc release. NOTICE.glibc
+# credits the Free Software Foundation and COPYING.LGPL-2.1 supplies
+# the license text.
 license = "MIT AND Martin-Birgmeier AND LGPL-2.1-or-later"
 include = [
   "COPYING",
