@@ -16,9 +16,10 @@ description = "Convert between JSON and user-defined C++ types."
 repository = "https://github.com/werto87/confu_json"
 keywords = ["json", "serialization"]
 include = ["LICENSE.md", "NOTICE.StackOverflow", "README.md", "confu_json", "patches"]
-# confu_json/concept.hxx:20-28 credits Stack Overflow. The is_shared_ptr
-# trait and IsSharedPtr concept match the CC-BY-SA-4.0 answer apart from
-# formatting. The revision used and the scope of those terms remain open.
+# confu_json/concept.hxx:20 credits a Stack Overflow thread. Lines
+# 21-28 match the shared pointer block in revisions 2 and 3 of answer
+# 65752925 apart from formatting. NOTICE.StackOverflow records both
+# contributors, the changes and the CC BY-SA 4.0 terms.
 license = "BSL-1.0 AND CC-BY-SA-4.0"
 
 # Upstream's INTERFACE target (confu_json/CMakeLists.txt:8-31) requires C++20
