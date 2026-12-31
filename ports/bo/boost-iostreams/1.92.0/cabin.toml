@@ -15,9 +15,10 @@ description = "Define C++ streams, buffers and filters."
 repository = "https://github.com/boostorg/iostreams"
 keywords = ["streams", "boost"]
 license = "BSL-1.0"
-# Keep the library and its credits. The tutorial names Boost License 2.0
-# but links to 1.0, and four example filters adapt James Kanze's examples
-# on uncertain terms. The tests vendor other copies of zlib and bzip2.
+# Keep the library, acknowledgments and bibliography. Leave out the
+# tutorial, which names Boost License 2.0 but links to 1.0, and the
+# four filters in example/ that credit James Kanze. The excluded tests
+# vendor their own copies of zlib and bzip2.
 include = [
   "LICENSE",
   "NOTICE.Boost-Optional",
