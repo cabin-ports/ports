@@ -10,8 +10,9 @@ version = "0.9.1"
 description = "Work with drawing data stored in DXF files."
 repository = "https://github.com/coin3d/dime"
 keywords = ["dxf", "cad"]
-# src/entities/Entity.cpp:483-484 credits Autodesk's DXF Parser R10 for
-# dimeEntity::arbitraryAxis; its copyright significance is uncertain.
+# src/entities/Entity.cpp credits code from Autodesk's DXF Parser R10
+# for dimeEntity::arbitraryAxis. It uses dimeVec3f and the DXF algorithm's
+# 1/64 threshold.
 license = "BSD-3-Clause"
 include = ["AUTHORS", "COPYING", "include", "src"]
 
