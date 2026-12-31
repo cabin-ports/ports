@@ -14,9 +14,11 @@ version = "1.92.0"
 description = "Read application settings from command lines and configuration files."
 repository = "https://github.com/boostorg/program_options"
 keywords = ["cli", "configuration", "boost"]
-# src/parsers.cpp:39-43 quotes a Linux manual on when unistd.h
-# declares environ. The comment names no edition and explains the
-# explicit declaration at line 60.
+# src/parsers.cpp:39-43 quotes a Linux manual to explain the explicit
+# declaration of environ at line 60.  The passage matches environ(5)
+# in man-pages 1.39 and 1.70, both marked GPL-2.0-or-later.  The comment
+# names no edition.  Whether the manual's terms apply to this quotation
+# remains unresolved.
 license = "BSL-1.0 AND LicenseRef-Boost-pre-BSL"
 # include/boost/program_options/detail/utf8_codecvt_facet.hpp:1-6 is under
 # Ronald Garcia and Andrew Lumsdaine's 2001 Boost permission notice.
