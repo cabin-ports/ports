@@ -1,0 +1,4 @@
+--- a/cabin/config.h
++++ b/cabin/config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to configure the debugging and ctgrind options. */
