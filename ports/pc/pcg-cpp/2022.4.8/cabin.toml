@@ -38,7 +38,10 @@ version = "2022.4.8"
 description = "Generate pseudorandom numbers with the PCG family of generators in C++."
 repository = "https://github.com/imneme/pcg-cpp"
 keywords = ["random", "pcg"]
-license = "Apache-2.0 OR MIT"
+# LicenseRef-PublicDomain records Sean Eron Anderson's declaration for the
+# Bit Twiddling Hacks code that include/pcg_uint128.hpp:192-206 credits to
+# Eric Cole and Mark Dickinson.
+license = "(Apache-2.0 OR MIT) AND LicenseRef-PublicDomain"
 include = ["LICENSE-APACHE.txt", "LICENSE-MIT.txt", "LICENSE.spdx", "README.md", "include", "patches"]
 
 # Header-only; consumers include <pcg_random.hpp> from the flat include/.
