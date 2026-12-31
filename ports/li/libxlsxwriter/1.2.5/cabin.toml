@@ -3,6 +3,8 @@ url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.g
 checksum = "sha256:41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
 format = "tar.gz"
 strip-prefix = "libxlsxwriter-1.2.5"
+# Patch 0001 adds the attribution and license link for the quotation in src/packager.c.
+patches = ["patches/0001-credit-the-wikipedia-quotation.patch"]
 
 [package]
 name = "cabin-ports/libxlsxwriter"
@@ -18,15 +20,15 @@ keywords = ["xlsx", "spreadsheets"]
 # ships uncompiled. LicenseRef-Peslyak-MD5 covers the public domain
 # declaration for third_party/md5 and the fallback grant if the disclaimer
 # is ineffective (License.txt:185-197).
-# src/packager.c:9-13 credits and links Wikipedia's Open Packaging
-# Conventions article. The quotation matches the opening sentence in
-# revision 1087635491. Upstream names no revision or separate terms.
-# We keep this attributed explanation of the container the module
-# builds without adding a separate license term for the quotation.
-license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT AND LicenseRef-Peslyak-MD5"
+# src/packager.c:9-13 quotes Wikipedia's Open Packaging Conventions.
+# The sentence added in June 2022 matches revision 1087635491,
+# before Wikipedia switched from CC BY-SA 3.0 to 4.0. See NOTICE.Wikipedia.
+license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT AND LicenseRef-Peslyak-MD5 AND CC-BY-SA-3.0"
 include = [
   "License.txt",
+  "NOTICE.Wikipedia",
   "include",
+  "patches",
   "src",
   "third_party/md5/md5.c",
   "third_party/md5/md5.h",

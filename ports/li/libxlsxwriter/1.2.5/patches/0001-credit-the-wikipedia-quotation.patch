@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.Wikipedia
+@@ -0,0 +1,9 @@
++src/packager.c:9-13 quotes the opening sentence of "Open Packaging
++Conventions" by Wikipedia contributors without its links or formatting.
++https://en.wikipedia.org/wiki/Open_Packaging_Conventions
++
++The sentence matches the revision of May 13, 2022.
++https://en.wikipedia.org/w/index.php?title=Open_Packaging_Conventions&oldid=1087635491
++
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
