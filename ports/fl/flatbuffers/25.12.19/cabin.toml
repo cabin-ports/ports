@@ -11,6 +11,9 @@ url = "https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19-2026-02
 checksum = "sha256:ccbce58684691de1e7d51f5e87786266b37d06ab66e9dfe2d0ec106fe50aace0"
 format = "tar.gz"
 strip-prefix = "flatbuffers-25.12.19-2026-02-06-03fffb2"
+# Credit the strtoul passage from cppreference in the unsigned
+# conversion comment in include/flatbuffers/util.h (CC BY-SA 3.0).
+patches = ["patches/0001-credit-the-character-and-conversion-notes.patch"]
 
 [package]
 name = "cabin-ports/flatbuffers"
@@ -18,13 +21,15 @@ version = "25.12.19"
 description = "Serialize data in the FlatBuffers binary format."
 repository = "https://github.com/google/flatbuffers"
 keywords = ["flatbuffers", "serialization"]
-# util.h:67-71 cites and adapts cppreference's isxdigit notes. A comparison
-# also found matching strtoul prose at lines 375-377. The terms and notice
-# requirements for both passages are unresolved.
-license = "Apache-2.0"
+# util.h cites cppreference's isxdigit page in its notes on digit
+# classification. NOTICE.cppreference credits the strtoul excerpt
+# in the unsigned conversion comment (CC-BY-SA-3.0).
+license = "Apache-2.0 AND CC-BY-SA-3.0"
 include = [
   "LICENSE",
+  "NOTICE.cppreference",
   "include/flatbuffers",
+  "patches",
   "src/file_manager.cpp",
   "src/file_name_manager.cpp",
   "src/idl_gen_text.cpp",
