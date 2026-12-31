@@ -15,12 +15,14 @@ keywords = ["audio", "tracker"]
 # BSD-3-Clause: src/mkstemp.c and src/depackers/xfnmatch.c.
 # LicenseRef-PublicDomain: the components docs/CREDITS lists as public domain
 # (MD5, XZ Embedded, stb_vorbis, ptpopen and others).
-# src/loaders/vorbis.c:2017-2084 identifies a table copied from
-# the Vorbis specification. The edition is unclear. The decoder
-# separately offers MIT or the Unlicense.
-# The terms for checks merged from the old PowerPack sources in
-# src/depackers/ppdepack.c:6-18 remain unresolved.
-# src/depackers/lzx.c:125-128 quotes unlzx.c, whose terms are unknown.
+# src/loaders/vorbis.c:2017-2084 credits the Vorbis specification for
+# its 256-entry table without naming an edition. The decoder separately
+# offers MIT or the Unlicense.
+# docs/CREDITS:124-128 lists the Powerpack depacker as public domain and
+# credits Caie, Doering and Matsuoka. src/depackers/ppdepack.c:6-18
+# identifies the checks merged from the old depacker and their sources.
+# src/depackers/lzx.c:125-128 quotes two lines from unlzx.c about the
+# packed date field. Line 28 calls the license of unlzx.c unknown.
 license = "MIT AND 0BSD AND ISC AND BSD-3-Clause AND LicenseRef-PublicDomain AND LicenseRef-Vorbis-Spec"
 include = ["docs/COPYING", "docs/CREDITS", "include", "src"]
 
