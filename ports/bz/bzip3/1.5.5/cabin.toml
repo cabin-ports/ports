@@ -15,9 +15,9 @@ version = "1.5.5"
 description = "Compress data with BZip3 and the Burrows-Wheeler transform."
 repository = "https://github.com/iczelia/bzip3"
 keywords = ["compression", "bzip3"]
-# common.h, libbz3.h and libbz3.c specify LGPLv3 or later. How that
-# relates to "LGPLv3 only" for bzip3 as a whole in README.md:144 remains
-# unresolved. README.md:138 names Apache-2.0 for libsais and the LZP code.
+# include/common.h, include/libbz3.h and src/libbz3.c each specify
+# LGPLv3 or later. README.md:144 says "LGPLv3 only" for the project
+# as a whole. Line 138 names Apache-2.0 for libsais and the LZP code.
 license = "LGPL-3.0-or-later AND Apache-2.0"
 include = [
   "COPYING.GPL-3.0",
