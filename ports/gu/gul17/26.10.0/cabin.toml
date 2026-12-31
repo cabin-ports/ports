@@ -23,9 +23,9 @@ description = "Use common utility functions and types in C++17 programs."
 repository = "https://github.com/gul-cpp/gul17"
 keywords = ["utilities", "c++"]
 # CC-BY-SA-3.0 covers a Stack Overflow answer adapted in expected.h:225-286;
-# span.h is BSL-1.0, expected.h otherwise CC0-1.0.  hexdump.h:144 credits a
-# Stack Overflow answer by epatel for the hexdump layout; its copyright
-# significance is uncertain.
+# span.h is BSL-1.0, expected.h otherwise CC0-1.0. NOTICE.CC-BY-SA-3.0
+# credits orlp's answer 26852703. Separately, hexdump.h:144 names
+# epatel's answer 29865 as inspiration for the hexdump layout.
 license = "MIT AND BSL-1.0 AND CC0-1.0 AND CC-BY-SA-3.0"
 include = [
   "LICENSE.md",
