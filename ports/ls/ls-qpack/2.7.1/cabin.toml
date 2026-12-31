@@ -33,6 +33,10 @@ strip-prefix = "ls-qpack-2.7.1"
 patches = [
   "patches/0001-include-wincompat-queue-h-on-windows.patch",
   "patches/0002-include-sys-types-h-for-ssize-t.patch",
+  # NOTICE.QPACK uses section 4.c of the IETF Trust Legal Provisions 5.0
+  # with the years of drafts 03 and 09.
+  # https://trustee.ietf.org/documents/trust-legal-provisions/
+  "patches/0003-include-the-qpack-draft-notice.patch",
 ]
 
 [package]
@@ -42,10 +46,12 @@ description = "Compress HTTP/3 headers using QPACK."
 repository = "https://github.com/litespeedtech/ls-qpack"
 keywords = ["http3", "qpack"]
 # MIT: LICENSE and the lsqpack.c and lsqpack.h headers.  BSD-3-Clause:
-# wincompat/sys/queue.h, which Windows builds compile.
+# wincompat/sys/queue.h, which Windows builds compile, and the IETF
+# table and pseudocode in lsqpack.c (NOTICE.QPACK).
 license = "MIT AND BSD-3-Clause"
 include = [
   "LICENSE",
+  "NOTICE.QPACK",
   "huff-tables.h",
   "lsqpack.c",
   "lsqpack.h",
