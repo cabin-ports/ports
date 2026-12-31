@@ -20,8 +20,8 @@ version = "0.3.4"
 description = "Serialize C++ data transfer objects to JSON."
 repository = "https://github.com/Stiffstream/json_dto"
 keywords = ["json", "serialization"]
-# dev/json_dto/pub.hpp:82 credits cppreference for the void_t idiom (:83-84);
-# its copyright significance is uncertain.
+# include/json_dto/pub.hpp:82 links cppreference's void_t page just
+# above the make_void template and void_t alias (lines 83-84).
 license = "BSD-3-Clause"
 include = ["LICENSE", "README.md", "include"]
 
