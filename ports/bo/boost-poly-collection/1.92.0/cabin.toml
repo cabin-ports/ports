@@ -12,10 +12,10 @@ patches = [
   "patches/0001-add-the-boost-software-license-text.patch",
   "patches/0002-add-the-libcxx-license.patch",
 ]
-# include/boost/poly_collection/detail/allocator_adaptor.hpp:49 adapts libc++'s
-# std::scoped_allocator_adaptor. LLVM 8.0.1 supplies the legacy MIT or NCSA
-# terms. The allocator's source revision and applicable contributor credits
-# remain unresolved.
+# include/boost/poly_collection/detail/allocator_adaptor.hpp:49-50
+# credits libc++'s std::scoped_allocator_adaptor. LICENSE.libcxx.txt
+# carries LLVM 8.0.1's MIT and NCSA options and copyright notices
+# referring to CREDITS.TXT. The header names no libc++ revision.
 
 [package]
 name = "cabin-ports/boost-poly-collection"
@@ -23,8 +23,8 @@ version = "1.92.0"
 description = "Store polymorphic objects in C++ containers."
 repository = "https://github.com/boostorg/poly_collection"
 keywords = ["containers", "boost"]
-# test/test_algorithm_impl.hpp:221 credits a separate libc++ copy.
-# Its source revision and terms remain unresolved.
+# test/test_algorithm_impl.hpp:218-222 separately credits libc++ for
+# predicate-based is_permutation without naming a revision.
 license = "BSL-1.0 AND (MIT OR NCSA)"
 
 [dependencies]
