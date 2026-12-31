@@ -60,3 +60,6 @@ Each library keeps its upstream license.  A port's `license` is a best-effort de
 of those terms, with no guarantee of accuracy.  Each publisher is responsible for the rights to
 what they publish.  Anyone redistributing sources or builds must meet the applicable
 [licenses and notices](CONTRIBUTING.md#licenses-and-notices).
+
+Lines from upstream files in patches retain the terms described in the port's manifest,
+and [LICENSES/](LICENSES/) contains the GNU GPL, LGPL and AGPL texts for those lines.
