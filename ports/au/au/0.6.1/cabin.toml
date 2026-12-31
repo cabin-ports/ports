@@ -16,8 +16,9 @@ repository = "https://github.com/aurora-opensource/au"
 keywords = ["units", "c++"]
 # Au's commit 217e01ca describes copying and adapting cppreference
 # implementations for C++14. LicenseRef-cppreference-2022 records the
-# site's CC BY-SA 3.0 and unversioned GFDL statement. The source revisions
-# and the scope of those terms for the code remain unresolved.
+# site's CC BY-SA 3.0 and unversioned GFDL statement. NOTICE.cppreference
+# describes the changes and lists comparison revisions. Au does not
+# identify the exact revisions it used.
 license = "Apache-2.0 AND LicenseRef-cppreference-2022"
 # The headers of upstream's CMake target Au::au.  Not ported: testing.hh and
 # chrono_policy_validation.hh, googletest helpers with their own targets.
