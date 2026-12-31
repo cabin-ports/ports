@@ -3,7 +3,8 @@ url = "https://github.com/jmcnamara/libxlsxwriter/archive/refs/tags/v1.2.5.tar.g
 checksum = "sha256:41b7d307d7b579dada6a007b97b0b74d2e3068e1cf3f8b4a7774421873477215"
 format = "tar.gz"
 strip-prefix = "libxlsxwriter-1.2.5"
-# Patch 0001 adds the attribution and license link for the quotation in src/packager.c.
+# Patch 0001 credits Wikipedia's Open Packaging Conventions article
+# (revision 1087635491) and links its CC BY-SA 3.0 terms.
 patches = ["patches/0001-credit-the-wikipedia-quotation.patch"]
 
 [package]
