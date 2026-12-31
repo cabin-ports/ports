@@ -18,9 +18,9 @@ keywords = ["xlsx", "spreadsheets"]
 # ships uncompiled. LicenseRef-Peslyak-MD5 covers the public domain
 # declaration for third_party/md5 and the fallback grant if the disclaimer
 # is ineffective (License.txt:185-197).
-# The sentence credited to Wikipedia at src/packager.c:9-13 matches the
-# opening of Open Packaging Conventions in revision 1087635491. The source
-# revision and applicable terms remain unresolved.
+# src/packager.c:9-13 quotes the opening sentence of Wikipedia's
+# Open Packaging Conventions article and links the article without
+# a revision. The sentence matches revision 1087635491.
 license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT AND LicenseRef-Peslyak-MD5"
 include = [
   "License.txt",
