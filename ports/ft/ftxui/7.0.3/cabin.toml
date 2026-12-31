@@ -20,7 +20,8 @@ keywords = ["terminal", "ui"]
 # Unicode-DFS-2016: src/ftxui/screen/string.cpp names Unicode 13.0.0 for
 # character widths. Its word break link points to the latest data, but
 # the 993 ranges match WordBreakProperty.txt from Unicode 13.0.0.
-# string.cpp:5-10 credits Markus Kuhn's wcwidth.c for its width logic; its copyright significance is uncertain.
+# string.cpp:5-10 credits Markus Kuhn's wcwidth.c for character widths
+# and names the 2007-05-26 version for Unicode 5.0.
 license = "MIT AND WTFPL AND Unicode-DFS-2016"
 include = ["LICENSE", "LICENSE.Unicode-DFS-2016", "include", "patches", "src"]
 
