@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,9 @@
++"How can I detect if a type can be streamed to an std::ostream?"
++Stack Overflow answer by jrok.
++https://stackoverflow.com/users/947836
++https://stackoverflow.com/a/22759544
++https://stackoverflow.com/revisions/22759544/2
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In sophus/common.hpp, IsStreamable specializes the test for std::stringstream,
++removes the stream template parameter, and renames and reformats the class.
