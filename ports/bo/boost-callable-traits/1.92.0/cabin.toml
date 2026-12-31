@@ -10,7 +10,9 @@ version = "1.92.0"
 description = "Inspect and transform callable types at compile time in C++."
 repository = "https://github.com/boostorg/callable_traits"
 keywords = ["types", "templates"]
-# Terms for the P0172R0 and CppCon quotes in doc/callable_traits.qbk remain unresolved.
+# doc/callable_traits.qbk:36 quotes P0172R0 on function types. Lines
+# 42-44 quote Stephan T. Lavavej on pointer-to-member types and link
+# to his CppCon 2015 talk.
 license = "BSL-1.0"
 
 [target.boost_callable_traits]
