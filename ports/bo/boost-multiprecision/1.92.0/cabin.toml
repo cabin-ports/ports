@@ -14,6 +14,9 @@ version = "1.92.0"
 description = "Compute with extended-precision integers and floating-point numbers."
 repository = "https://github.com/boostorg/multiprecision"
 keywords = ["arithmetic", "boost"]
+# cpp_double_fp.hpp credits Victor Shoup's WinNTL 5.3.2 for the division
+# and multiplication algorithms. Whether the adaptations can be
+# redistributed under BSL-1.0 remains unresolved.
 license = "BSL-1.0"
 # `include` leaves out performance/, which nothing here builds:
 # performance/linpack-benchmark.cpp is an f2c translation of netlib's LINPACK
