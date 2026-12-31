@@ -28,6 +28,10 @@ strip-prefix = "mgclient-1.8.0"
 patches = [
   "patches/0001-add-the-static-build-export-header.patch",
   "patches/0002-include-cstdlib.patch",
+  # LICENSE.PostgreSQL copies postgres/postgres COPYRIGHT at
+  # 0616aed243b23e68b5c06ceb3df3e4ec35e731b7 (REL_11_3)
+  # (SHA-256 c4c86d683970b22b9fab53320ee1b3a30ef4e8223122b4fb6be53ea62ecee8b3).
+  "patches/0003-include-the-postgresql-allocator-notice.patch",
 ]
 
 [package]
@@ -36,10 +40,18 @@ version = "1.8.0"
 description = "Connect C programs to a Memgraph database."
 repository = "https://github.com/memgraph/mgclient"
 keywords = ["database", "client"]
-# src/mgallocator.h:37-38 calls the allocator "more or less copied" from libpq's
-# PGResult allocator. The extent of reuse and applicable notice are unresolved.
-license = "Apache-2.0"
-include = ["LICENSE", "include", "mgclient_cpp/include", "patches", "src"]
+# src/mgallocator.h credits libpq's PGresult allocator for the
+# block allocator in src/mgallocator.c (see LICENSE.PostgreSQL).
+# The header names no exact PostgreSQL revision.
+license = "Apache-2.0 AND PostgreSQL"
+include = [
+  "LICENSE",
+  "LICENSE.PostgreSQL",
+  "include",
+  "mgclient_cpp/include",
+  "patches",
+  "src",
+]
 # C11: README.md:124, CMakeLists.txt:87.
 c-standard = "c11"
 interface-c-standard = "c11"
