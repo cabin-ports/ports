@@ -20,9 +20,37 @@ version = "1.92.0"
 description = "Use atomic types with C++11-style operations."
 repository = "https://github.com/boostorg/atomic"
 keywords = ["atomics", "boost"]
-# The terms for the ARM, Intel and MSDN excerpts in the architecture
-# headers and the logo credited in doc/atomic.qbk remain unresolved.
+# The terms for the ARM manual excerpt in core_arch_ops_gcc_arm.hpp and
+# the MSDN and Intel excerpts in core_arch_ops_msvc_x86.hpp remain unresolved.
 license = "BSL-1.0"
+# Keep the documentation and credits but omit doc/logo.png and doc/logo.svg.
+# doc/atomic.qbk credits Adam Wulkiewicz's boost-logos collection, which
+# states no license. Only README.md refers to the PNG. Neither image is
+# needed to build or test the library.
+include = [
+  ".gitattributes",
+  ".github",
+  "CMakeLists.txt",
+  "README.md",
+  "appveyor.yml",
+  "build.jam",
+  "cmake",
+  "config",
+  "doc/.gitignore",
+  "doc/Jamfile.v2",
+  "doc/atomic.qbk",
+  "doc/changelog.qbk",
+  "doc/examples.qbk",
+  "doc/platform.qbk",
+  "include",
+  "index.html",
+  "meta",
+  "src",
+  "test",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-core.txt",
+  "patches",
+]
 
 [dependencies]
 "cabin-ports/boost-align" = "=1.92.0"
