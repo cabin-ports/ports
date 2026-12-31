@@ -50,10 +50,10 @@ version = "0.11.2"
 description = "Call the OSQP quadratic programming solver from C++ using Eigen."
 repository = "https://github.com/gbionics/osqp-eigen"
 keywords = ["optimization", "eigen"]
-# src/Debug.cpp links to answer 8243866, which sets badbit. The class and
-# operator at lines 12-28 match revision 1 of answer 59673391 (CC-BY-SA-4.0)
-# apart from formatting and an unused parameter name. The scope of the
-# share-alike terms remains unresolved.
+# src/Debug.cpp:11 links to answer 8243866, which sets badbit. The
+# class and operator at lines 12-28 match revision 1 of answer 59673391
+# apart from formatting and an unused parameter name. NOTICE.CC-BY-SA-4.0
+# credits Vlad Faust and user5406764 and describes the changes.
 license = "BSD-3-Clause AND CC-BY-SA-4.0"
 include = ["LICENSE", "NOTICE.CC-BY-SA-4.0", "include", "patches", "src"]
 # CMakeLists.txt requires cxx_std_14 for the library and its consumers.
