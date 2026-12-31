@@ -20,8 +20,9 @@ version = "2016.9.30"
 description = "Use threads through a portable C interface."
 repository = "https://github.com/tinycthread/tinycthread"
 keywords = ["threads", "c"]
-# source/tinycthread.c:635 credits a Stack Overflow answer for a one-line
-# CloseHandle call; its copyright significance is uncertain.
+# source/tinycthread.c:635 links cmeerw's Stack Overflow answer
+# 12746081. The Windows branch of thrd_detach calls CloseHandle
+# and maps its result to thrd_success or thrd_error.
 license = "Zlib"
 include = ["README.txt", "source", "patches"]
 # cl accepts no C89 flag; C11 is the oldest standard Cabin can request.
