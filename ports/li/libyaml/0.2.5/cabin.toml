@@ -3,6 +3,8 @@ url = "https://github.com/yaml/libyaml/archive/refs/tags/0.2.5.tar.gz"
 checksum = "sha256:fa240dbf262be053f3898006d502d514936c818e422afdcf33921c63bed9bf2e"
 format = "tar.gz"
 strip-prefix = "libyaml-0.2.5"
+# Patch 0001 adds the copyright statements for the excerpts in src/reader.c.
+patches = ["patches/0001-include-the-rfc-copyright-statements.patch"]
 
 [package]
 name = "cabin-ports/libyaml"
@@ -10,12 +12,11 @@ version = "0.2.5"
 description = "Parse and emit YAML documents in C."
 repository = "https://github.com/yaml/libyaml"
 keywords = ["yaml", "c"]
-# src/reader.c:209-221 credits RFC 3629 for the UTF-8 table in
-# section 3. Lines 306-325 cite RFC 2781 and add bounds to the
-# UTF-16 layout in section 2.1. We keep the cited table and formulas
-# beside the decoders they explain, without adding a separate notice.
-license = "MIT"
-include = ["License", "include", "src"]
+# NOTICE.IETF covers the UTF-8 table from RFC 3629, section 3, at
+# src/reader.c:215-221 and the adapted UTF-16 layout from RFC 2781,
+# section 2.1, at lines 322-325.
+license = "MIT AND LicenseRef-Internet-Society-RFC3629 AND LicenseRef-Internet-Society-RFC2781"
+include = ["License", "NOTICE.IETF", "include", "patches", "src"]
 # Upstream's sources and yaml.h are C89; C11 is the oldest standard
 # Cabin can lower for MSVC.
 c-standard = "c11"
