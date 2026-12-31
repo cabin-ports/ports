@@ -10,8 +10,10 @@ version = "10.3.1"
 description = "Implement asynchronous MQTT communication in C++17."
 repository = "https://github.com/redboltz/async_mqtt"
 keywords = ["mqtt", "async", "c++"]
-# include/async_mqtt/util/utf8validate.hpp:15 credits Markus Kuhn's utf8_check.c
-# for utf8string_check; its copyright significance is uncertain.
+# include/async_mqtt/util/utf8validate.hpp:15 links Markus Kuhn's
+# utf8_check.c as the basis for utf8string_check. The header of
+# utf8_check.c points to Kuhn's Short code license, which lists CC0
+# as an option.
 license = "BSL-1.0"
 include = ["CHANGELOG.adoc", "LICENSE", "README.md", "include"]
 
