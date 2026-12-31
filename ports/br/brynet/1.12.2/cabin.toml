@@ -13,8 +13,9 @@ keywords = ["tcp", "networking"]
 # MIT: LICENSE and net/http/http_parser.h (Joyent's http-parser 2.9.2).
 # LicenseRef-PublicDomain: base/crypto/SHA1.hpp, "100% free public domain" by
 # Dominik Reichl.
-# net/Socket.hpp:167 credits libev and muduo for its EMFILE recovery; its
-# copyright significance is uncertain.
+# include/brynet/net/Socket.hpp:165-174 credits libev and muduo for
+# the EMFILE recovery strategy. Brynet releases its idle descriptor,
+# retries accept and reopens /dev/null.
 license = "MIT AND LicenseRef-PublicDomain"
 include = ["LICENSE", "include"]
 
