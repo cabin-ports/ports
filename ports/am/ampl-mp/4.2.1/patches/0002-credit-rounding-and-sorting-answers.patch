@@ -1,0 +1,29 @@
+--- a/NOTICE.StackOverflow
++++ b/NOTICE.StackOverflow
+@@ -8,3 +8,26 @@
+ AMPL MP uses the material for its FirstArgument template.
+ Creative Commons Attribution-ShareAlike 3.0 Unported
+ https://creativecommons.org/licenses/by-sa/3.0/
++
++AMPL MP spells the type alias first_argument_t and comments out the example.
++
++round_to_digits in include/mp/utils-math.h
++
++Daniel Gehriger, “A C routine to round a float to n significant digits?”
++https://stackoverflow.com/a/13094362
++https://stackoverflow.com/revisions/13094362/5
++
++The 2015 revision includes the zero check suggested by RawBean. AMPL MP
++uses a template for the floating-point type, qualifies the math calls
++with std:: and splits the comment on the zero check over two lines.
++
++Alternative for many duplicates in src/mp/flat/std_constr.cc
++
++alexk7, “What's the most efficient way to erase duplicates and sort a vector?”
++https://stackoverflow.com/a/24477023
++https://stackoverflow.com/revisions/24477023/1
++
++AMPL MP includes five lines from the 2014 answer as a commented alternative.
++
++Both answers are under Creative Commons Attribution-ShareAlike 3.0 Unported.
++https://creativecommons.org/licenses/by-sa/3.0/

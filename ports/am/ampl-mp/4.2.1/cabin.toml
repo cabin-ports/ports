@@ -6,8 +6,13 @@ strip-prefix = "mp-4.2.1"
 # Keep the MIT notice for utils-matrix.h from fylux/TriangularMatrix
 # at c54634c212f2392c7cc7a0ba0edb8bca984f0004, LICENSE, SHA-256
 # e4119676edb872b9280766d372a91d0bd59d32c991aaa02a11e3c96c22272656.
-# Supply the CC BY-SA 3.0 link for the answer credited in utils-templates.h.
-patches = ["patches/0001-add-component-notices.patch"]
+# NOTICE.StackOverflow credits answers 43526890, 13094362 and 24477023.
+# Patch 0002 records the two additional answers at the revisions used
+# for comparison and describes how AMPL MP uses all three.
+patches = [
+  "patches/0001-add-component-notices.patch",
+  "patches/0002-credit-rounding-and-sorting-answers.patch",
+]
 
 [package]
 name = "cabin-ports/ampl-mp"
@@ -16,11 +21,9 @@ description = "Develop solver interfaces for AMPL optimization models."
 repository = "https://github.com/ampl/mp"
 documentation = "https://mp.ampl.com/"
 keywords = ["ampl", "optimization"]
-# include/mp/utils-templates.h credits Stack Overflow answer 43526890
-# (CC BY-SA 3.0) for FirstArgument. The extent of the changes and
-# the scope of share-alike remain unresolved.
-# src/expr-info.cc omits the generator notice. Its application to
-# the generated table remains unresolved.
+# CC BY-SA 3.0 covers the Stack Overflow material in utils-templates.h,
+# utils-math.h and the commented alternative in src/mp/flat/std_constr.cc.
+# The generated table in src/expr-info.cc has no license header.
 # LICENSE.rst, which covers the files without a header, holds Lucent's
 # SMLNJ grant and, from David M. Gay and AMPL Optimization, the same grant
 # without its name clause (LicenseRef-AMPL-SMLNJ-variant), which the AMPL
