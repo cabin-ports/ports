@@ -1,0 +1,4 @@
+--- a/include/hpdf_config.h
++++ b/include/hpdf_config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to configure PNG, zlib and debugging support. */
