@@ -1,0 +1,8 @@
+--- a/include/qdldl_types.h
++++ b/include/qdldl_types.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to set the integer, floating point and Boolean types. */
+--- a/include/qdldl_version.h
++++ b/include/qdldl_version.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the QDLDL version. */
