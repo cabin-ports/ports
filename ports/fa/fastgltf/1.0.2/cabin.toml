@@ -14,8 +14,10 @@ version = "1.0.2"
 description = "Work with glTF 2.0 assets in C++20."
 repository = "https://github.com/spnda/fastgltf"
 keywords = ["gltf", "graphics"]
-# include/fastgltf/math.hpp:995-996 credits euclideanspace.com for the
-# quaternion-from-matrix formula; its copyright significance is uncertain.
+# include/fastgltf/math.hpp:995-1011 identifies euclideanspace.com as
+# the source of the copied matrix-to-quaternion algorithm. It computes
+# the components in glTF order (x, y, z, w) and sets the signs of x, y
+# and z with copysign.
 license = "MIT AND Apache-2.0 WITH LLVM-exception"
 include = ["LICENSE.md", "LICENSE.LLVM", "include", "patches", "src"]
 
