@@ -46,8 +46,9 @@ repository = "https://github.com/microsoft/mimalloc"
 keywords = ["memory", "allocator"]
 # src/random.c:215 credits RFC 8439. The commented tests at lines
 # 217-260 use the numeric inputs and outputs from sections 2.1.1,
-# 2.2.1 and 2.3.2. We keep these values and their citation without
-# adding a separate notice for the test data.
+# 2.2.1 and 2.3.2. RFC 8439 belongs to the IRTF stream. RFC 5743,
+# section 3, describes reuse with suitable attribution unless the
+# RFC excludes derivative works. RFC 8439 states no such exclusion.
 license = "MIT"
 # bin/ holds prebuilt Windows redirection DLLs and minject, which only the
 # shared library uses.
