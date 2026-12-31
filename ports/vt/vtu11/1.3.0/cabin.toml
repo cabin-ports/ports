@@ -13,8 +13,9 @@ version = "1.3.0"
 description = "Write unstructured grids in VTU format from C++."
 repository = "https://github.com/phmkopp/vtu11"
 keywords = ["vtu", "mesh", "c++"]
-# vtu11/impl/utilities_impl.hpp:139 credits cplusplus.com for encodedNumberOfBytes;
-# its copyright significance is uncertain.
+# vtu11/impl/utilities_impl.hpp:139-150 links cplusplus.com thread 51572.
+# encodedNumberOfBytes counts four Base64 characters per group of up
+# to three input bytes and returns zero for an empty input.
 license = "BSD-3-Clause AND MIT"
 include = ["LICENSE", "README.md", "vtu11"]
 
