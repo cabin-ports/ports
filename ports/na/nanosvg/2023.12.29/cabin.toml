@@ -16,7 +16,13 @@ strip-prefix = "nanosvg-93ce879dc4c04a3ef1758428ec80083c38610b1f"
 # LICENSE.bbox uses the byline and MIT declaration from the post linked
 # in nanosvg.h:25 and the text at https://opensource.org/license/mit.
 # The post gives no copyright line.
-patches = ["patches/0001-add-agg-and-bounding-box-notices.patch"]
+# LICENSE.canvg copies MIT-LICENSE.txt from
+# https://github.com/canvg/canvg/blob/8d390c32c68426f2f6ac4f57629a58612b50cd08/MIT-LICENSE.txt
+# sha256:72ab90ebca8410d06f0b6d2d73c8a242b5d96e0fd61325358711af97d3b8ddd5
+patches = [
+  "patches/0001-add-agg-and-bounding-box-notices.patch",
+  "patches/0002-include-the-canvg-notice.patch",
+]
 
 [package]
 name = "cabin-ports/nanosvg"
@@ -32,16 +38,17 @@ license = "Zlib AND LicenseRef-Boost-pre-BSL AND MIT"
 # nsvg__parsePoly, :2255-2582; nsvg__startElement and nsvg__endElement,
 # :2751-2824) ports Maxim Shemanarev's Anti-Grain Geometry svg_viewer example,
 # and nanosvgrast.h's nsvg__flattenCubicBez (:336-372) is a simplified form of
-# AGG's curve4_div subdivision. The exact subdivision version is
-# unresolved. Both carry the same pre-BSL terms in AGG 2.4, recorded as
+# AGG's curve4_div subdivision. Only the parser names AGG 2.4. In that
+# release both sources carry the same pre-BSL terms, recorded as
 # LicenseRef-Boost-pre-BSL.  nsvg__evalBezier and nsvg__curveBounds
 # (:560-615) translate MIT code.  nanosvgrast.h:847-956 and :1118-1204 adapt
 # stb_truetype v0.7's rasterizer, which is public domain and adds no term.
-# The arc conversion nanosvg credits to canvg (nanosvg.h:23, :2136) shares
-# only the SVG 1.1 F.6.5 algorithm with canvg v1.0 and carries no term.
+# nanosvg.h:23,2136 credits canvg for the arc conversion. The vector
+# helpers and the two commented checks at :2211-2212 correspond to
+# canvg.js:1434-1447 in 8d390c3 (MIT). NanoSVG names no revision.
 # Not ported: example/ (its stb_image_write.h serves only the examples) and
 # the CMake and premake files.
-include = ["LICENSE.txt", "LICENSE.AGG", "LICENSE.bbox", "patches", "src"]
+include = ["LICENSE.txt", "LICENSE.AGG", "LICENSE.bbox", "LICENSE.canvg", "patches", "src"]
 
 # Header-only, as README.md describes: one translation unit defines
 # NANOSVG_IMPLEMENTATION before including <nanosvg.h>, and
