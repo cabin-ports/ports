@@ -5,7 +5,7 @@ url = "https://github.com/tiny-dnn/tiny-dnn/archive/c0f576f5cb7b35893f62127cb7ae
 checksum = "sha256:123dabe15b019938e04c7ccdd22c8423ceae091f4bd2fb878f972a2ea031d4b9"
 format = "tar.gz"
 strip-prefix = "tiny-dnn-c0f576f5cb7b35893f62127cb7aec18f77a3bcc5"
-# The patch supplies the following files unchanged from their publishers.
+# Patch 0001 supplies the following files unchanged from their publishers.
 # LICENSE.xtensor is LICENSE from xtensor-stack/xtensor 0.11.3,
 # a4079ce0d048299800216db6bbe5a688a9c06ba3 (SHA-256
 # 7d03b6141423d2ac6adfe93cea8cc9dc08bb0347f2a77b98d3b3aa2309c7b01c).
@@ -18,7 +18,14 @@ strip-prefix = "tiny-dnn-c0f576f5cb7b35893f62127cb7aec18f77a3bcc5"
 # 57074247960a62ef4e85be79ced9e17656390f3c8b1bdd7798a3abc2b391fd9b).
 # LICENSE.Apache-2.0 is https://www.apache.org/licenses/LICENSE-2.0.txt
 # (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
-patches = ["patches/0001-add-component-licenses.patch"]
+# Patch 0002 includes the README from jpeg-6b, describes the IDCT
+# changes and credits the Stack Overflow adaptations.
+# The README is from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+# (SHA-256 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+patches = [
+  "patches/0001-add-component-licenses.patch",
+  "patches/0002-include-ijg-and-stack-overflow-notices.patch",
+]
 
 [package]
 name = "cabin-ports/tiny-dnn"
@@ -30,13 +37,13 @@ keywords = ["deep-learning", "embedded", "c++"]
 # core/kernels/tiny_quantized_matmul_kernel.h is Apache-2.0 (TensorFlow);
 # tiny_dnn/io/caffe/caffe.proto is a copy of the BSD-2-Clause Caffe schema;
 # third_party/stb offers MIT or the Unlicense.
-# core/kernels/avx_kernel_common.h:61,241,255,338 credit Stack Overflow answers
-# for short intrinsic sequences; their copyright significance is uncertain.
-# stb_image.h credits IJG's slow IDCT. The edition and change notice
-# remain unresolved, as do any further notices for the TensorFlow kernel.
+# core/kernels/avx_kernel_common.h and xtensor/xinfo.hpp adapt Stack
+# Overflow answers under CC-BY-SA-3.0. See NOTICE.StackOverflow.
+# stb_image.h adapts IJG's slow IDCT without naming a release. The
+# arithmetic matches jpeg-6b and earlier releases.
 # stb_image.h credits Jean-Marc Lienher for the public-domain GIF loader
 # that stb simplified.
-license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND (MIT OR Unlicense) AND IJG AND LicenseRef-PublicDomain"
+license = "BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND (MIT OR Unlicense) AND IJG AND LicenseRef-PublicDomain AND CC-BY-SA-3.0"
 # include is what upstream installs plus the stb copies image.h includes by
 # relative path; the root cereal/ stays out so it cannot shadow the cereal
 # dependency.
@@ -47,6 +54,9 @@ include = [
   "LICENSE.Caffe",
   "LICENSE.NumPy",
   "LICENSE.xtensor",
+  "NOTICE.IJG",
+  "NOTICE.StackOverflow",
+  "README.IJG-6b",
   "patches",
   "tiny_dnn",
   "third_party/stb",
