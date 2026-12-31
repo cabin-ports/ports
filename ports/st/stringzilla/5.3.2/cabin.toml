@@ -15,9 +15,9 @@ description = "Match, hash and sort strings and compute edit distances."
 repository = "https://github.com/ashvardanian/StringZilla"
 keywords = ["strings", "search", "sorting"]
 # Unicode-3.0: the Unicode data tables in include/stringzilla's utf8_* headers.
-# The project README offers Apache 2.0 or three-clause BSD. LICENSE
-# and CITATION.cff name only Apache 2.0. The applicable BSD notice
-# for the headers remains unresolved.
+# Upstream's root README.md:789 offers Apache 2.0 or three-clause BSD.
+# Its CITATION.cff:5 names Apache 2.0. This package uses the Apache-2.0
+# option and includes its text in LICENSE.
 license = "(Apache-2.0 OR BSD-3-Clause) AND Unicode-3.0"
 include = ["LICENSE", "LICENSE.Unicode-3.0", "include/stringzilla", "patches"]
 
