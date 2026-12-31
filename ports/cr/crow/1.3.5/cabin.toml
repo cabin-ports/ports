@@ -7,7 +7,11 @@ strip-prefix = "Crow-1.3.5"
 # and the copyright in boostorg/uuid boost-1.92.0 at
 # include/boost/uuid/detail/sha1.hpp:4.
 # NOTICE.StackOverflow names the matching answer revisions and changes.
-patches = ["patches/0001-include-source-notices.patch"]
+patches = [
+  "patches/0001-include-source-notices.patch",
+  # NOTICE.zlib quotes the notice in madler/zlib v1.3.1, zlib.h:4-23.
+  "patches/0002-credit-the-zlib-manual.patch",
+]
 
 [package]
 name = "cabin-ports/crow"
@@ -19,8 +23,10 @@ keywords = ["web", "c++"]
 # contains definitions match answers 13073076 (CC BY-SA 3.0) and 2121434
 # (2.5). The S_ISREG fallback in http_response.h:13 matches the cited
 # answer 62371749 (4.0), allowing for comments and whitespace throughout.
-# The revisions, copyright significance and compatibility remain open.
-license = "BSD-3-Clause AND MIT AND ISC AND BSD-2-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-2.5 AND CC-BY-SA-4.0"
+# NOTICE.StackOverflow lists the answer revisions and Crow's changes.
+# The GZIP comment in compression.h quotes the zlib manual for
+# deflateInit2 (Zlib, NOTICE.zlib).
+license = "BSD-3-Clause AND MIT AND ISC AND BSD-2-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-2.5 AND CC-BY-SA-4.0 AND Zlib"
 # BSD-3-Clause (LICENSE).  Code from elsewhere:
 # - http_parser_merged.h and query_string.h: http-parser (MIT) and qs_parse (MIT),
 #   with notices in README.md:113-156.
@@ -34,6 +40,7 @@ include = [
   "LICENSE.nginx",
   "NOTICE.Boost-Uuid",
   "NOTICE.StackOverflow",
+  "NOTICE.zlib",
   "README.md",
   "include",
   "patches",
