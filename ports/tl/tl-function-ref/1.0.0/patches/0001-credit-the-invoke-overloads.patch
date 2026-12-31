@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,9 @@
++"C++11/14 INVOKE workaround"
++Stack Overflow answer by T.C.
++https://stackoverflow.com/users/2756719
++https://stackoverflow.com/a/38288251
++https://stackoverflow.com/revisions/38288251/2
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In include/tl/function_ref.hpp the two overloads are named invoke and
++use local trait aliases, revised constraints and trailing decltype return types.
