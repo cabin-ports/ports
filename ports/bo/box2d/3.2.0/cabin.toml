@@ -12,10 +12,10 @@ version = "3.2.0"
 description = "Simulate two-dimensional game physics."
 repository = "https://github.com/erincatto/box2d"
 keywords = ["physics", "games"]
-# src/math_functions.c:95 credits Stack Overflow question 46210708.
+# src/math_functions.c:95 links Stack Overflow question 46210708.
 # The polynomial and quadrant corrections in b2Atan2 match both
-# revisions of njuffa's answer 46251566 (CC-BY-SA-3.0). The source
-# revision and the scope of the share-alike terms remain unresolved.
+# revisions of njuffa's answer 46251566 (CC BY-SA 3.0). NOTICE.atan2
+# describes the changes, including the separate check for (0, 0).
 license = "MIT AND CC-BY-SA-3.0"
 include = ["LICENSE", "NOTICE.atan2", "include", "patches", "src"]
 # Upstream states C17 (README.md, "Compatibility"); C++11 is the measured
