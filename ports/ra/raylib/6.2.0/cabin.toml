@@ -23,7 +23,16 @@ strip-prefix = "raylib-6.2"
 #     as being the original software.
 #
 #     3. This notice may not be removed or altered from any source distribution.
-patches = ["patches/0001-select-the-x11-platform-of-glfw.patch"]
+# Patch 0002 describes the JPEG decoder changes in NOTICE.IJG and
+# includes jpeg-6b/README from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+# as README.IJG-6b (SHA-256
+# 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+# NOTICE.StackOverflow credits answers 60047308 and 5710131 and
+# describes how the conversions and the OBJ parser use them.
+patches = [
+  "patches/0001-select-the-x11-platform-of-glfw.patch",
+  "patches/0002-include-the-decoder-and-conversion-notices.patch",
+]
 
 [package]
 name = "cabin-ports/raylib"
@@ -40,12 +49,19 @@ keywords = ["game", "graphics", "audio", "opengl"]
 # khrplatform.h inside glad.h.
 # stb_vorbis.c:1945-2012 copies the inverse dB table from the
 # Vorbis I specification, section 10.1 (LicenseRef-Vorbis-Spec).
-# The IJG release behind stb_image.h's jidctint adaptation is unclear.
+# stb_image.h adapts the IJG inverse transform.  Release 6b matches
+# the arithmetic, though the header names no release.
+# HalfToFloat and FloatToHalf in rtextures.c adapt a CC-BY-SA-4.0
+# answer.  The my_atoi parser in tinyobj_loader_c.h adapts a CC-BY-SA-3.0
+# answer.  How ShareAlike applies to the adaptations remains open.
 # The Windows SDK version and terms for the windows.h excerpt in
 # win32_clipboard.h:16-51 remain unresolved.
-license = "Zlib AND MIT AND (Unlicense OR MIT-0) AND WTFPL AND CC0-1.0 AND LicenseRef-PublicDomain AND LicenseRef-Henney-dirent AND LicenseRef-khrplatform AND LicenseRef-Vorbis-Spec"
+license = "Zlib AND MIT AND (Unlicense OR MIT-0) AND WTFPL AND CC0-1.0 AND LicenseRef-PublicDomain AND LicenseRef-Henney-dirent AND LicenseRef-khrplatform AND LicenseRef-Vorbis-Spec AND IJG AND CC-BY-SA-4.0 AND CC-BY-SA-3.0"
 include = [
   "LICENSE",
+  "NOTICE.IJG",
+  "NOTICE.StackOverflow",
+  "README.IJG-6b",
   "README.md",
   "patches",
   "src/config.h",
