@@ -10,8 +10,8 @@ version = "0.2.2"
 description = "Convert audio signals between sample rates."
 repository = "https://github.com/libsndfile/libsamplerate"
 keywords = ["audio", "resampling"]
-# src/common.h:45-47 credits sourcefrog.net for the UNUSED macro; its copyright
-# significance is uncertain.
+# src/common.h:45-55 names sourcefrog.net as inspiration for UNUSED.
+# The GNU C branch adds the unused attribute to a renamed parameter.
 license = "BSD-2-Clause"
 # src/check_asm.sh is GPL-2.0-or-later and unused, so src is listed by file.
 include = ["AUTHORS", "COPYING", "docs/license.md", "include", "src/common.h", "src/fastest_coeffs.h",
