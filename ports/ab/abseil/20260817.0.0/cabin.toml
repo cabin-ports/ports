@@ -49,8 +49,8 @@ license = "Apache-2.0 AND MIT AND BSD-3-Clause AND LicenseRef-PublicDomain"
 # carry public domain statements. The package also includes Murmur3 mixing
 # in absl/hash/internal/city.cc and the rijndael-alg-fst.c tables and round
 # in absl/random/internal/randen_slow.cc.
-# absl/numeric/int128.cc:50-89 credits an adaptation (Stack Overflow 5386377).
-# The CC BY-SA terms for Jerry Coffin's answer remain unresolved here.
+# absl/numeric/int128.cc:50-89 links Stack Overflow question 5386377 for
+# the shift-subtract division algorithm in Jerry Coffin's answer 5387432.
 # absl/base/internal/cycleclock.cc credits a blog and cites FFTW for the
 # PowerPC time-base read in unscaledcycleclock.cc.
 # `include` lists absl/ entry by entry to leave out
