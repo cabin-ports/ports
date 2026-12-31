@@ -10,8 +10,9 @@ version = "1.9.4"
 description = "Pass data between concurrent producers and consumers with C++ ring buffers."
 repository = "https://github.com/max0x7ba/atomic_queue"
 keywords = ["queues", "concurrency", "c++"]
-# The edition and terms of the GCC Basic Asm notes quoted in
-# include/atomic_queue/defs.h:84-86 remain unresolved.
+# include/atomic_queue/defs.h:84-86 links the GCC Basic Asm manual
+# and quotes its notes on the __asm__ spelling and implicit volatility.
+# The link names no edition.
 license = "MIT"
 include = ["CONTRIBUTORS.txt", "LICENSE", "include/atomic_queue"]
 
