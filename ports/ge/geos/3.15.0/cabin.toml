@@ -31,10 +31,10 @@ strip-prefix = "geos-3.15.0"
 patches = [
   "patches/0001-add-the-generated-c-api-header.patch",
   "patches/0002-add-the-bundled-json-notices.patch",
+  # 0003 marks the configured header (LGPL-2.1 section 2(b)).
+  "patches/0003-mark-the-configured-header.patch",
 ]
 
-# Whether the generated version.h needs a separate dated change notice
-# under COPYING section 2(b) remains unresolved.
 [[package.upstream.copy]]
 from = "include/geos/version.h.in"
 to = "include/geos/version.h"
@@ -62,9 +62,11 @@ license = "LGPL-2.1-only AND Apache-2.0 AND MIT AND CC0-1.0 AND BSL-1.0 AND Lice
 #   and static_const helpers come from range-v3 (BSL-1.0). Both RFC 7049
 #   decoders use Appendix D, Figure 3 (IETF Trust Legal Provisions 4.0,
 #   section 4).
-#   Notice placement and the terms of the edited RFC prose, excerpts at
-#   :17252-17255 and :17807-17814 and reuse of Stack Overflow answer
-#   1001328 at :9196-9201 remain unresolved.
+#   LICENSES/ contains the decoder notice. The comments above both decoders
+#   quote the RFC with Figure abbreviated to Fig. The comments at :17252-17255
+#   and :17807-17814 quote the paper and the std::to_chars documentation.
+#   The links to Stack Overflow answers 26745591, 1001328 and 9860911
+#   credit techniques for lookup, byte order and the ObjectType parameter.
 # - src/shape/fractal/HilbertCode.cpp:53-193: rawrunprotected's
 #   hilbert_curves, public domain.
 # - src/operation/valid/MakeValid.cpp and
@@ -72,9 +74,9 @@ license = "LGPL-2.1-only AND Apache-2.0 AND MIT AND CC0-1.0 AND BSL-1.0 AND Lice
 #   rtgeom_geos.c and relicensed to LGPL by its copyright holder (:15-18 of
 #   each); src/algorithm/RobustDeterminant.cpp: Olivier Devillers's code,
 #   allowed under the LGPL by its author (:17-28).
-# - src/util/string.cpp:21-30: endsWith after Stack Overflow answer 874160 by
-#   kdt, CC BY-SA 3.0. The link identifies the technique. Whether the
-#   implementation uses code from that answer remains unclear.
+# - src/util/string.cpp:21-30: endsWith credits the technique in Stack
+#   Overflow answer 874160 by kdt (CC BY-SA 3.0). The conditions and
+#   structure differ from the example.
 include = [
   "AUTHORS",
   "COPYING",
