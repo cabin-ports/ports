@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,21 @@
++"How do I iterate over the words of a string?"
++Stack Overflow answer by Evan Teran and community wiki contributors.
++Revision 14 by 4386427.
++https://stackoverflow.com/users/13430
++https://stackoverflow.com/a/236803
++https://stackoverflow.com/revisions/236803/14
++https://stackoverflow.com/posts/236803/revisions
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In include/gurkenlaeufer/ParserCommon.h the two split overloads are
++inline, reformatted and placed in gurkenlaeufer::detail.
++
++"How can I trim a std::string?"
++Stack Overflow answer by David G.
++https://stackoverflow.com/users/1435420
++https://stackoverflow.com/a/17976541
++https://stackoverflow.com/revisions/17976541/2
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In ParserCommon.h, trim uses the reverse-iterator version without inline
++and passes unsigned char to the whitespace predicates.
