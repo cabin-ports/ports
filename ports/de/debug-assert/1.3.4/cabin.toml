@@ -13,8 +13,12 @@ version = "1.3.4"
 description = "Configure debug assertions in C++11 with the DEBUG_ASSERT macro."
 repository = "https://github.com/foonathan/debug_assert"
 keywords = ["debugging", "assertions"]
-# NOTICE.helpers covers the remove_reference trait and the forward
-# overloads in debug_assert.hpp (CC-BY-SA-3.0).
+# NOTICE.helpers credits cppreference and Walter's Stack Overflow answer
+# (CC-BY-SA-3.0). The answer quotes libc++. In debug_assert.hpp:173-183
+# both forward signatures match N3337 [forward] except for noexcept,
+# and both bodies return the specified cast. Compare libc++ 3.5
+# (MIT OR NCSA, include/type_traits:1609-1625). Its macros, static_assert
+# and diagnostic are absent here.
 license = "Zlib AND CC-BY-SA-3.0"
 include = ["LICENSE", "NOTICE.helpers", "debug_assert.hpp", "patches"]
 

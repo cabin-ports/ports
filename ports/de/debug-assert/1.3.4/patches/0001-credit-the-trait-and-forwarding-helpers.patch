@@ -17,6 +17,6 @@
 +its own remove_reference and omits inline, noexcept and the assertion
 +in the second overload.
 +
-+These adaptations remain under
++License for the cppreference example and Walter's contribution:
 +Creative Commons Attribution-ShareAlike 3.0 Unported
 +https://creativecommons.org/licenses/by-sa/3.0/
