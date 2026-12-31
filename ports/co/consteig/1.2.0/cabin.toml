@@ -25,14 +25,14 @@ version = "1.2.0"
 description = "Calculate eigenvalues at compile time in C++17."
 repository = "https://github.com/MitchellThompkins/consteig"
 keywords = ["linear-algebra", "c++"]
-# The vendored gcem's gcem_limits.hpp and gcem_type_traits.hpp credit libstdc++
-# (GPL-3.0-or-later with the GCC Runtime Library Exception) for short
-# numeric-limits and trait definitions; their copyright significance is uncertain.
+# GCE-Math's gcem_limits.hpp, gcem_type_traits.hpp and gcem_utility.hpp
+# cite libstdc++ (GPL-3.0-or-later with the GCC Runtime Library Exception)
+# for numeric limits, type traits and declval. The floating-point limits
+# in built-in mode use the same compiler macros and builtins.
 # LicenseRef-consteig-Apache-variant identifies the root LICENSE, titled
 # Apache License 2.0. Section 7 uses "but not limited to" for "without limitation"
-# and section 8 uses "exemplary" for "consequential" damages. The effect
-# of these differences is unresolved. Apache-2.0 covers the bundled GCE-Math
-# (include/consteig/optional_dependencies/gcem/LICENSE).
+# and section 8 uses "exemplary" for "consequential" damages. Apache-2.0
+# covers the bundled GCE-Math (include/consteig/optional_dependencies/gcem/LICENSE).
 license = "Apache-2.0 AND LicenseRef-consteig-Apache-variant"
 include = ["LICENSE", "NOTICE", "include", "patches"]
 
