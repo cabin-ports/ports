@@ -14,8 +14,10 @@ keywords = ["bits", "popcount"]
 # popcnt_avx2 is copied from Wojciech Muła's sse-popcount (README.md:131-133),
 # BSD-2-Clause by Muła, whom LICENSE already names.
 license = "BSD-2-Clause"
-# libpopcnt.h:296-300 credits Wikipedia's Hamming weight article for
-# popcnt64_bitwise; its copyright significance is uncertain.
+# libpopcnt.h:296-314 links Wikipedia's Hamming weight article above
+# popcnt64_bitwise, which uses masks and multiplication to count bits.
+# Lines 546-551 cite Daniel Lemire, Nathan Kurz and Wojciech Muła's
+# paper for the AVX2 algorithm. The README cited above stays upstream.
 include = ["LICENSE", "libpopcnt.h"]
 
 # The one header upstream installs (CMakeLists.txt:10); consumers write
