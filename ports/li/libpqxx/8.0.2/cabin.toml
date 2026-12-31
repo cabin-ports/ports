@@ -15,8 +15,9 @@ homepage = "https://pqxx.org/libpqxx/"
 repository = "https://github.com/jtv/libpqxx"
 documentation = "https://libpqxx.readthedocs.io/stable/"
 keywords = ["postgresql", "database", "sql", "c++"]
-# src/largeobject.cxx:58-59 identifies two mode values copied from PostgreSQL's
-# libpq-fs.h. Whether its notice applies to those definitions is unresolved.
+# src/largeobject.cxx:58-62 credits PostgreSQL's libpq-fs.h for the
+# INV_WRITE and INV_READ mode bits. To avoid including that header,
+# libpqxx declares both macro values as constexpr integers.
 license = "BSD-3-Clause"
 include = ["AUTHORS", "COPYING", "README.md", "include/pqxx", "patches", "src"]
 
