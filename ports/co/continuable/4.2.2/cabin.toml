@@ -14,10 +14,11 @@ version = "4.2.2"
 description = "Chain asynchronous C++ operations with promises and continuations."
 repository = "https://github.com/Naios/continuable"
 keywords = ["async", "c++"]
-# include/continuable/detail/features.hpp:89-124 adapts parts of the
-# coroutine detection from Boost.Asio (BSL-1.0). The MSVC and GCC checks
-# share conditions with Boost 1.76.0 and 1.78.0. The exact version used
-# and the scope of the adaptation remain open.
+# include/continuable/detail/features.hpp:89-124 credits Boost.Asio
+# (BSL-1.0) for parts of its coroutine detection and notes added
+# support for experimental coroutines. The MSVC and GCC checks share
+# conditions with Boost 1.76.0 and 1.78.0. The header names no release.
+# NOTICE.Asio credits Christopher M. Kohlhoff.
 license = "MIT AND BSL-1.0"
 include = [
   "LICENSE.txt",
