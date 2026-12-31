@@ -10,7 +10,9 @@ version = "1.0.0"
 description = "Generate a command-line interface from a C++ function signature."
 repository = "https://github.com/kongaskristjan/fire-hpp"
 keywords = ["cli"]
-# fire.hpp:1356 credits Stack Overflow q/5134523 for the one-line EXPAND(x) macro; its copyright significance is uncertain.
+# include/fire-hpp/fire.hpp:1356 links Stack Overflow question 5134523
+# for an MSVC workaround. The extraction macros wrap their calls in
+# EXPAND(x), which expands to its argument.
 license = "BSL-1.0"
 include = ["LICENCE", "README.md", "include"]
 
