@@ -11,23 +11,22 @@ description = "Clip polygons using the Clipper2 geometry library."
 repository = "https://github.com/AngusJohnson/Clipper2"
 keywords = ["polygons", "geometry"]
 license = "BSL-1.0"
-# LICENSE carries the library's BSL-1.0 terms.  Two pieces are by GitHub
-# user alexisnaveros, who posted them in the upstream repository for
-# inclusion: the MSVC x64 fmin, fmax and nearbyint macros
-# (CPP/Clipper2Lib/src/clipper.engine.cpp:14-22), copied from
+# LICENSE carries the library's BSL-1.0 terms. GitHub user alexisnaveros
+# posted two pieces in the upstream repository. The MSVC x64 fmin, fmax
+# and nearbyint macros
+# (CPP/Clipper2Lib/src/clipper.engine.cpp:14-22) come from
 # https://github.com/AngusJohnson/Clipper2/discussions/334#discussioncomment-4248602,
-# which says "you might want to add that to Clipper2"; and the
+# which says "you might want to add that to Clipper2". The
 # GetLineIntersectPt that only CLIPPER2_HI_PRECISION compiles
-# (CPP/Clipper2Lib/include/clipper2/clipper.core.h:891-948), adapted from
+# (CPP/Clipper2Lib/include/clipper2/clipper.core.h:891-948) adapts code from
 # https://github.com/AngusJohnson/Clipper2/issues/317#issuecomment-1314023253.
-# Both were contributed to upstream's repository, which carries BSL-1.0, and
-# no other term is declared for them.  GetAngle
+# The project lists no separate terms for these pieces. GetAngle
 # (CPP/Clipper2Lib/src/clipper.triangulation.cpp:163-173) credits Stack
 # Overflow answer https://stackoverflow.com/a/3487062 by valdo, whose
 # revision 4 (2012-11-12, CC BY-SA 3.0) added the method it follows, atan2
-# of the cross and dot products of two vector differences.  Whether that
-# license applies is unresolved, and no term is declared for it.  The other
-# Stack Overflow links name a standard idiom (clipper.core.h:664), an
+# of the cross and dot products of two vector differences. GetAngle
+# computes the products from scalar coordinates with double precision.
+# The other Stack Overflow links name a standard idiom (clipper.core.h:664), an
 # explanation without code (clipper.offset.cpp:66) and Angus Johnson's own
 # merge sort, which he placed in the public domain
 # (clipper.engine.cpp:2400); the Wikipedia and MathWorld links name
