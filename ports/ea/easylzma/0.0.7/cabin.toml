@@ -29,12 +29,12 @@ version = "0.0.7"
 description = "Compress and decompress LZMA data from C."
 repository = "https://github.com/lloyd/easylzma"
 keywords = ["compression", "lzma"]
-# README: the wrapper is public domain; the LZMA SDK 4.63 files in
-# src/pavlov say "Public domain" in their headers.  src/lzma_header.c:29-79
-# matches the three lzmadec_header_* functions in LZMA Utils 4.32.7
-# src/liblzmadec/main.c:199-247 (LGPL-2.1-or-later) with changes to
-# types and return codes. The exact source revision and the scope of
-# the wrapper's public-domain statement remain open.
+# The README calls the wrapper public domain. The LZMA SDK 4.63 files
+# in src/pavlov also say "Public domain" in their headers.
+# src/lzma_header.c:29-79 matches the three lzmadec_header_* functions
+# in LZMA Utils 4.32.7 src/liblzmadec/main.c:199-247 with changes to
+# integer types and return codes. NOTICE.lzmadec dates the changes and
+# preserves the decoder's LGPL-2.1-or-later notice.
 license = "LicenseRef-PublicDomain AND LGPL-2.1-or-later"
 include = ["COPYING.LESSER", "NOTICE.lzmadec", "README", "include", "patches", "src"]
 
