@@ -12,9 +12,10 @@ version = "2023.11.3"
 description = "Multiply matrices using low-precision arithmetic."
 repository = "https://github.com/google/gemmlowp"
 keywords = ["matrix", "linear-algebra"]
-# fixedpoint/fixedpoint_sse.h:161,170 and fixedpoint/fixedpoint_avx.h:164,307
-# credit Intel's arm_neon_sse.h for mask selection and the AVX half-sum.
-# The source revision and applicable terms remain unresolved.
+# The SSE and AVX fixed-point headers credit Intel's arm_neon_sse.h for
+# mask selection, rounded half-sums and saturating multiplication.
+# fixedpoint_wasmsimd.h credits the same header for the idea of averaging
+# unsigned values. None of the three specifies the Intel revision.
 license = "Apache-2.0"
 include = [
   "AUTHORS",
