@@ -28,8 +28,9 @@ keywords = ["machine-learning"]
 # LICENSE is Apache-2.0; the bundled moodycamel queue is BSD-2-Clause
 # (include/dmlc/concurrentqueue.h:8-28) and its semaphore Zlib
 # (blockingconcurrentqueue.h:45-65).
-# include/dmlc/concurrentqueue.h:3384 credits a preshing.com post for the
-# implicit-producer hash lookup; its copyright significance is uncertain.
+# include/dmlc/concurrentqueue.h credits code and the algorithm from
+# Jeff Preshing's hash table article. The implicit-producer lookup probes
+# successive tables and caches an older entry in the current table.
 license = "Apache-2.0 AND BSD-2-Clause AND Zlib"
 include = ["LICENSE", "include", "patches", "src"]
 
