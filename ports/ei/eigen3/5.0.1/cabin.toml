@@ -6,7 +6,16 @@ strip-prefix = "eigen-5.0.1"
 # Patch 0001 restores Julien Pommier's notice from lines 11-30 of
 # http://gruntthepeon.free.fr/ssemath/sse_mathfun.h (2013-03-17, SHA-256
 # 32b6e7ce6bb5e4dd7a5daa1a76a88b33bab17bfb4a4634ba987c9488f6183250).
-patches = ["patches/0001-add-the-sse-mathfun-zlib-license.patch"]
+# Patch 0002 supplies SuperLU's license from
+# https://portal.nersc.gov/project/sparse/superlu/License.txt (SHA-256
+# 22940fbef47c81bb8e37e7224f305b19ad752f475b9cffd587af03d15a4b2729).
+# Patch 0003 quotes the code permission from the first paragraph of
+# the 2015-12-09 capture of permissions.htm linked in LICENSE.Hackers-Delight.
+patches = [
+    "patches/0001-add-the-sse-mathfun-zlib-license.patch",
+    "patches/0002-add-the-superlu-license.patch",
+    "patches/0003-include-the-code-permission.patch",
+]
 
 [package]
 name = "cabin-ports/eigen3"
@@ -20,12 +29,16 @@ keywords = ["linear-algebra", "math"]
 # Eigen/src/LU/arch/InverseSize4.h:19-32.  Boehm-GC is the Xerox notice of
 # the SuperLU-derived files in SparseLU/ and SparseCore/SparseColEtree.h.
 # BSD-3-Clause also covers those files, under SuperLU's own licence (LBNL).
-# LicenseRef-Hackers-Delight: the Hacker's Delight website's terms for the
-# book's magic() routine, which
-# unsupported/Eigen/CXX11/src/Tensor/TensorIntDiv.h:215-245 reproduces.  Zlib:
+# LicenseRef-Hackers-Delight: the website's terms for code and algorithms.
+# unsupported/Eigen/CXX11/src/Tensor/TensorIntDiv.h:213-245 cites section 10
+# for calcMagic, which follows the book's magic() routine. Zlib:
 # Eigen adapts the log, exp, sin and cos code in Julien Pommier's
 # sse_mathfun.h. Under Eigen/src/Core/arch, Default/GenericPacketMathFunctions.h
 # and MathFunctions.h in ZVector, MSA, SSE, AVX, LSX and AltiVec credit him.
+# In Eigen/src, Core/arch/AltiVec/PacketMath.h:1690 cites an Apple
+# alignment example and SparseCore/SparseCompressedBase.h:354 adapts
+# the std::sort multiple ranges post on artificial-mind.net. The terms
+# for redistributing both adaptations remain unresolved.
 license = "MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND Minpack AND Boehm-GC AND Zlib AND LicenseRef-COLAMD-2.3 AND LicenseRef-Fabian-Giesen-2016 AND LicenseRef-Intel-Matrix-Library-2001 AND LicenseRef-Hackers-Delight"
 # The header directories upstream's CMake installs into include/eigen3,
 # plus the license files; the rest of the archive (tests, benchmarks,
@@ -39,6 +52,8 @@ include = [
     "COPYING.README",
     "Eigen",
     "LICENSE",
+    "LICENSE.Hackers-Delight",
+    "LICENSE.SuperLU",
     "LICENSE.sse_mathfun",
     "patches",
     "signature_of_eigen3_matrix_library",
