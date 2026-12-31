@@ -14,10 +14,10 @@ repository = "https://github.com/erincatto/box3d"
 keywords = ["physics", "games"]
 # Unlicense: src/verstable.h's string hash is wyhash (verstable.h:558-559),
 # which its author released under the Unlicense.
-# src/math_functions.c:169 credits Stack Overflow question 46210708.
+# src/math_functions.c:169 links Stack Overflow question 46210708.
 # The polynomial and quadrant corrections in b3Atan2 match both
-# revisions of njuffa's answer 46251566 (CC-BY-SA-3.0). The source
-# revision and the scope of the share-alike terms remain unresolved.
+# revisions of njuffa's answer 46251566 (CC BY-SA 3.0). NOTICE.atan2
+# describes the changes, including the separate check for (0, 0).
 license = "MIT AND Unlicense AND CC-BY-SA-3.0"
 include = ["LICENSE", "NOTICE.atan2", "include", "patches", "src"]
 # Upstream states C17 (README.md, "System"); C++11 is the measured floor of
