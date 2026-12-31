@@ -19,6 +19,9 @@ keywords = ["http", "c", "c++"]
 # passages at 10830-10845 match RFC 4918 sections 9.1 and 9.3, with an
 # omission and a local MKCOL note. Both comments label them 9.1.
 # src/handle_form.inl:657-662 quotes RFC 2046 section 5.1.1.
+# The OPENSSL_free definition at 1777 is inside the quotation. We keep
+# these cited explanations beside the code they describe without
+# adding separate license terms or notices for them.
 license = "MIT AND Zlib AND LicenseRef-PublicDomain"
 # src/third_party (Lua, Duktape, SQLite) and src/main.c, the server
 # executable, are left out; USE_LUA and USE_DUKTAPE need them.
