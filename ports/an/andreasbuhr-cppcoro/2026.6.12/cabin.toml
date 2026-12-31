@@ -11,7 +11,9 @@ version = "2026.6.12"
 description = "Use the cppcoro coroutine library with C++ compilers."
 repository = "https://github.com/andreasbuhr/cppcoro"
 keywords = ["coroutines", "c++"]
-# lib/spin_wait.cpp:48 credits .NET System.SpinWait for its spin strategy; its copyright significance is uncertain.
+# In the Windows branch, lib/spin_wait.cpp:48 credits .NET
+# System.SpinWait for the strategy of spinning before yielding.
+# The C++ implementation uses Windows calls including SleepEx.
 license = "MIT"
 include = ["LICENSE.txt", "include", "lib"]
 
