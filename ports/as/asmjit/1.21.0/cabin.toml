@@ -15,11 +15,13 @@ description = "Generate machine code from C++ at runtime."
 repository = "https://github.com/asmjit/asmjit"
 keywords = ["jit", "assembly", "c++"]
 license = "Zlib"
-# asmjit/support/support.h:1653 names PDCLib as the basis for qsort.
-# This port credits Raymond Gardner, Paul Edwards and Martin Baute for it
-# and Julienne Walker's jsw_rbtree for arenatree.h:171-351 and 377-397.
-# The terms of both adaptations remain unresolved, including whether the
-# PDCLib repository's CC0-1.0 declaration covers this version.
+# asmjit/support/support.h:1653 describes the sort as a C++ rewrite
+# based on PDCLib. PDCLib's functions/stdlib/qsort.c at 38b588d2
+# credits Raymond Gardner, Paul Edwards and Martin Baute and describes
+# the code as public domain. PDCLib also ships COPYING.CC0.
+# This port credits Julienne Walker's jsw_rbtree for the tree code
+# in asmjit/support/arenatree.h:171-351,377-397. Neither header names
+# a donor revision.
 # Not ported: asmjit-testing/ (tests and benchmarks), db/ and tools/ (the
 # generators of the committed instruction tables) and the CMake package
 # files.
