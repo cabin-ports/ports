@@ -1,0 +1,23 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,10 @@
++Comparison comments in include/fixed_containers/optional_reference.hpp
++
++cppreference.com contributors, “std::optional comparison operators”
++https://en.cppreference.com/w/cpp/utility/optional/operator_cmp
++
++fixed-containers reformats the comparison descriptions as comments
++and names OptionalReference in the comparison with nullopt.
++The adapted text remains under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
+--- a/NOTICE.type_name
++++ b/NOTICE.type_name
+@@ -9,0 +10,7 @@
++
++The answer was posted on 2019-06-26. It refers to Howard Hinnant's
++approach at https://stackoverflow.com/a/20170989.
++
++fixed-containers adjusts the compiler-specific prefixes for its
++namespace and uses const string views and substr to extract the name.
++The adapted code remains under CC BY-SA 4.0.

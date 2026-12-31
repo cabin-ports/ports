@@ -12,7 +12,12 @@ strip-prefix = "fixed-containers-76110158e904c83eca4c4a5f1dc36629be4d706e"
 # 9b582ba0f900297a22a18590a4552a49ea807dfc74a3ca2294706e9e9e85d48e
 # NOTICE.type_name credits the adaptation identified in type_name.hpp
 # using https://stackoverflow.com/a/56766138 and its revision history.
-patches = ["patches/0001-include-bitset-and-type-name-notices.patch"]
+patches = [
+  "patches/0001-include-bitset-and-type-name-notices.patch",
+  # Credit cppreference's comparison descriptions and complete
+  # NOTICE.type_name with the changes to answer 56766138 (CC BY-SA 4.0).
+  "patches/0002-complete-the-comparison-and-type-credits.patch",
+]
 
 [package]
 name = "cabin-ports/fixed-containers"
@@ -20,13 +25,16 @@ version = "2026.9.24"
 description = "Use fixed-capacity C++20 containers defined in headers."
 repository = "https://github.com/teslamotors/fixed-containers"
 keywords = ["containers", "c++"]
-# type_name.hpp states CC BY-SA 3.0, but answer 56766138 lists 4.0. The applicable version is unresolved.
-# The terms for the cppreference excerpt in optional_reference.hpp remain unresolved.
-license = "MIT AND Apache-2.0 WITH LLVM-exception AND Unlicense AND CC-BY-SA-3.0"
+# NOTICE.cppreference covers the comparison comments in
+# optional_reference.hpp (CC-BY-SA-3.0). The type_name.hpp header
+# cites 3.0, but all revisions of the answer it adapts list 4.0.
+# NOTICE.type_name records both references and the changes.
+license = "MIT AND Apache-2.0 WITH LLVM-exception AND Unlicense AND CC-BY-SA-3.0 AND CC-BY-SA-4.0"
 include = [
   "LICENSE",
   "LICENSE.bitset",
   "NOTICE.bitset",
+  "NOTICE.cppreference",
   "NOTICE.type_name",
   "README.md",
   "include",
