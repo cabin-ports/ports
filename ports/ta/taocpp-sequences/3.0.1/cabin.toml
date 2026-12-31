@@ -10,8 +10,9 @@ version = "3.0.1"
 description = "Generate and manipulate integer sequences and variadic templates in C++."
 repository = "https://github.com/taocpp/sequences"
 keywords = ["templates", "sequences"]
-# include/tao/seq/at_index.hpp:29 credits talesofcpp.fusionfenix.com/post-22 for its
-# indexed-type fallback; its copyright significance is uncertain.
+# include/tao/seq/at_index.hpp:29 credits talesofcpp.fusionfenix.com/post-22
+# for the indexed inheritance technique. This fallback implements at_index
+# when TAO_SEQ_TYPE_PACK_ELEMENT is undefined.
 license = "MIT"
 include = ["LICENSE", "include"]
 
