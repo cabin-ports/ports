@@ -10,9 +10,9 @@ version = "1.7.5"
 description = "Establish UDP connections with the ICE protocol."
 repository = "https://github.com/paullouisageneau/libjuice"
 keywords = ["udp", "networking"]
-# src/turn.c:32-41 reproduces the channel table from RFC 8656. Other RFC
-# excerpts include shortened passages from RFCs 8445 and 8863 in src/agent.c.
-# The applicable terms and required notices remain unresolved.
+# src/turn.c:32-41 reproduces the channel table from RFC 8656.
+# Other RFC excerpts include the shortened passages in src/agent.c
+# at 1523-1526 (RFC 8445) and 2614-2618 (RFC 8863).
 license = "MPL-2.0 AND LicenseRef-PublicDomain"
 include = ["LICENSE", "include", "src"]
 # Upstream states C11 (CMakeLists.txt:20).
