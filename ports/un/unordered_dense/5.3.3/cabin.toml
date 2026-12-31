@@ -11,9 +11,9 @@ version = "5.3.3"
 description = "Store keys and values in dense hash maps and sets for C++17."
 repository = "https://github.com/martinus/unordered_dense"
 keywords = ["hashing", "containers", "c++"]
-# include/ankerl/unordered_dense.h:82 credits Boost for the
-# ANKERL_UNORDERED_DENSE_PREFETCH macro; its copyright significance is
-# uncertain.
+# include/ankerl/unordered_dense.h:82 credits Boost for the prefetch
+# macro. ANKERL_UNORDERED_DENSE_PREFETCH selects __builtin_prefetch,
+# _mm_prefetch or __prefetch and falls back to a void cast.
 license = "MIT"
 # Not ported: the optional C++20 module, src/ankerl.unordered_dense.cpp.
 include = ["LICENSE", "include"]
