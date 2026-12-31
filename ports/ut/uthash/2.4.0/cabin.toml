@@ -24,11 +24,12 @@ keywords = ["hashing", "containers", "c"]
 # Simon Tatham's listsort.c (MIT, see LICENSE.listsort).
 # HASH_SFH (src/uthash.h:688-742) uses Paul Hsieh's SuperFastHash
 # (2004-2008, https://www.azillionmonkeys.com/qed/hash.html).
-# The package takes his old-style BSD option for the raw code
-# (LICENSE.superfasthash).  His weblicense.html distinguishes
-# comments in the exposition from raw source.
-# The three matching comments in HASH_SFH (lines 708, 717 and 735)
-# label the main loop, end cases and final mixing step.
+# We use Hsieh's old-style BSD option for raw code only
+# (LICENSE.superfasthash).  His weblicense.html puts comments under
+# separate exposition terms.  We keep the three step labels as
+# quotations from his listing.  Line 688 credits Hsieh, and each
+# label sits beside the operation it explains in the main loop
+# (708), end cases (717) or final mixing step (735).
 # uthash.h credits the SAX, FNV, OAT and JEN variants to Julienne
 # Walker's hashing tutorial.  Walker placed the tutorials in the
 # public domain unless marked otherwise (jsw_license.aspx, 2015).
