@@ -15,8 +15,9 @@ description = "Schedule lightweight threads in user space."
 repository = "https://github.com/boostorg/fiber"
 keywords = ["fibers", "concurrency", "boost"]
 license = "BSL-1.0"
-# Keep all platform and NUMA sources and the acknowledgments. The optional
-# Skynet benchmark and the manual's UML database have unclear reuse terms.
+# Keep all platform and NUMA sources and the acknowledgments. The
+# library uses neither the Skynet benchmarks under performance/ nor
+# the manual's UML database at doc/uml/fiber.vpp. Both stay out.
 include = [
   "doc/acknowledgements.qbk",
   "doc/html/fiber/acknowledgements.html",
