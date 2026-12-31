@@ -22,10 +22,9 @@ keywords = ["hashing"]
 # xxhash.h takes the XXH3 table from FARSH (MIT), adapts PowerPC
 # vector helpers from HighwayHash and quotes its commentary (Apache-2.0).
 license = "BSD-2-Clause AND MIT AND Apache-2.0"
-# Match upstream's CMake install without DISPATCH. The unbuilt
-# xxh_x86dispatch.c quotes external documentation and includes a
-# CPUID routine whose terms are unresolved. The package omits that
-# source and its header, so it cannot be used to build the optional
+# Match upstream's CMake install without DISPATCH. The package omits
+# xxh_x86dispatch.c, which quotes external documentation and cites OSDev
+# for a CPUID routine, and its header. This rules out building the optional
 # x86 dispatcher by hand. Compile-time vector selection is unchanged.
 # Leave out cli/ and most of tests/ (GPL) and the GitHub starter
 # workflow, which lacks its MIT notice.
