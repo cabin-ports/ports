@@ -13,9 +13,9 @@ version = "2.2.0"
 description = "Use C++11 sequence containers such as double-ended vectors."
 repository = "https://github.com/slavenf/sfl-library"
 keywords = ["containers", "c++"]
-# include/sfl/detail/math/is_prime.hpp:36 links the answer. Its example
-# matches the five functions in is_prime_impl with the changes listed in
-# NOTICE.CC-BY-SA-3.0. The scope of share-alike remains unresolved.
+# include/sfl/detail/math/is_prime.hpp:36 credits Casey's Stack Overflow
+# answer 18306693. The five is_prime_impl functions match the example
+# in revision 9 with the changes listed in NOTICE.CC-BY-SA-3.0.
 license = "Zlib AND CC-BY-SA-3.0"
 include = ["LICENSE.txt", "include", "NOTICE.CC-BY-SA-3.0", "patches"]
 
