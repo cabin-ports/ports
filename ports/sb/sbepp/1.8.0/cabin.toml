@@ -18,10 +18,11 @@ description = "Use the Simple Binary Encoding protocol in C++."
 repository = "https://github.com/OleksandrKvl/sbepp"
 keywords = ["sbe", "serialization", "c++"]
 # sbepp.hpp:407 takes the intrinsic detection from Boost.Endian (BSL-1.0).
-# The is_base_of_tmp helper at :4985 matches the alternative added to
-# the linked answer in 2018 (CC BY-SA 4.0), with the changes described in
-# NOTICE.CC-BY-SA-4.0. The scope of share-alike and the extent of reuse
-# from cppreference for the endian fallback at :348 remain unresolved.
+# At :4985 the is_base_of_tmp helper adapts the Visual Studio alternative
+# rmawatson added to Jarod42's Stack Overflow answer 34672753 in 2018
+# (CC BY-SA 4.0). NOTICE.CC-BY-SA-4.0 describes the changes.
+# Line 348 links cppreference's endian page above the fallback enum,
+# which sets the native value using Windows or byte order macros.
 license = "MIT AND BSL-1.0 AND CC-BY-SA-4.0"
 include = [
   "LICENSE.md",
