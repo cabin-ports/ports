@@ -17,8 +17,8 @@ repository = "https://github.com/fktn-k/fkYAML"
 keywords = ["yaml", "serialization"]
 # include/fkYAML/node.hpp:2108-2112 credits boost::hash_combine.
 # The expression matches the generic implementation in hash.hpp:313
-# apart from spacing, a parameter name and unsigned suffixes. The
-# original revision and the significance of the match remain open.
+# apart from spacing, a parameter name and unsigned suffixes. node.hpp
+# names no revision. NOTICE.boost credits Daniel James.
 license = "MIT AND BSL-1.0"
 include = [
   "LICENSE.txt",
