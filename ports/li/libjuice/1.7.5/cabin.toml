@@ -3,6 +3,10 @@ url = "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v1.7.5.tar
 checksum = "sha256:a0cdc9069613d4dfdc54f829ad11ebd23fedf345bc43727fbcd2f5439f2425bd"
 format = "tar.gz"
 strip-prefix = "libjuice-1.7.5"
+# NOTICE.IETF gives the notice for Table 2 of RFC 8656 from section 4.c
+# of https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf with
+# the RFC's year, and credits the RFCs quoted in src/.
+patches = ["patches/0001-add-the-ietf-notice.patch"]
 
 [package]
 name = "cabin-ports/libjuice"
@@ -10,11 +14,11 @@ version = "1.7.5"
 description = "Establish UDP connections with the ICE protocol."
 repository = "https://github.com/paullouisageneau/libjuice"
 keywords = ["udp", "networking"]
-# src/turn.c:32-41 reproduces the channel table from RFC 8656. Other RFC
-# excerpts include shortened passages from RFCs 8445 and 8863 in src/agent.c.
-# The applicable terms and required notices remain unresolved.
-license = "MPL-2.0 AND LicenseRef-PublicDomain"
-include = ["LICENSE", "include", "src"]
+# LicenseRef-IETF-TLP-4.0-Code covers the channel table in src/turn.c:32-41.
+# NOTICE.IETF credits the header diagrams and quoted comments separately,
+# including the shortened passages from RFCs 8445 and 8863 in src/agent.c.
+license = "MPL-2.0 AND LicenseRef-PublicDomain AND LicenseRef-IETF-TLP-4.0-Code"
+include = ["LICENSE", "NOTICE.IETF", "include", "patches", "src"]
 # Upstream states C11 (CMakeLists.txt:20).
 c-standard = "c11"
 # Upstream states no C standard; c99 is the measured floor of juice.h (c89 fails:
