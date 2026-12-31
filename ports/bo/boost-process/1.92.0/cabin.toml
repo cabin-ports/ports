@@ -21,8 +21,9 @@ description = "Start and manage child processes across platforms."
 repository = "https://github.com/boostorg/process"
 keywords = ["process", "boost"]
 # CC-BY-4.0: phnt's NT structure layouts in proc_info.hpp.
-# v1/detail/config.hpp credits a Linux specification. The source and
-# terms of the VFORK and SIGTIMEDWAIT tests remain unresolved.
+# v1/detail/config.hpp:69-76 credits a Linux specification without
+# naming an edition. It tests _XOPEN_SOURCE, _XOPEN_SOURCE_EXTENDED
+# and _POSIX_C_SOURCE for vfork, and _POSIX_C_SOURCE for sigtimedwait.
 license = "BSL-1.0 AND CC-BY-4.0"
 
 [dependencies]
