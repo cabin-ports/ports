@@ -3,6 +3,8 @@ url = "https://github.com/radarsat1/liblo/releases/download/0.36/liblo-0.36.tar.
 checksum = "sha256:c08d14832e8dcf8f06840405824a4f9611a0cb3daed0198946326c740941c8b6"
 format = "tar.gz"
 strip-prefix = "liblo-0.36"
+# 0001 marks the configured headers (LGPL-2.1 section 2(b)).
+patches = ["patches/0001-mark-the-configured-headers.patch"]
 # Upstream tags this release 0.36.
 # Copy steps fill the templates CMake configures as its non-MSVC build does
 # with threads on.
@@ -51,7 +53,7 @@ keywords = ["osc", "audio"]
 # src/server.c:115-141 identifies the gai_strerrorA fallback as copied from
 # the Win32 SDK. The SDK version and redistribution terms are unresolved.
 license = "LGPL-2.1-or-later"
-include = ["AUTHORS", "COPYING", "README", "lo", "src"]
+include = ["AUTHORS", "COPYING", "README", "lo", "patches", "src"]
 # CMakeLists.txt:38 and :331 state C11 and C++11, the former for a target
 # that is never set.  The headers need C99 (inline, stdint.h, compound
 # literals in lo_osc_types.h).

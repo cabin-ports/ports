@@ -1,0 +1,12 @@
+--- a/lo/lo.h
++++ b/lo/lo.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to include the server thread header. */
+--- a/lo/lo_endian.h
++++ b/lo/lo_endian.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to configure byte order detection. */
+--- a/src/config.h
++++ b/src/config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the version, platform and thread settings. */
