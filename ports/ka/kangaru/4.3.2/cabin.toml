@@ -24,8 +24,9 @@ description = "Manage object dependencies with an inversion of control container
 repository = "https://github.com/gracicot/kangaru"
 keywords = ["dependency-injection"]
 # detail/hash.hpp:14 and type_id.hpp:72 credit TheLartians/StaticTypeInfo
-# (MIT) for the FNV-1a hash and the type-name slicing; their copyright
-# significance is uncertain.
+# (MIT) for the FNV-1a hash and type-name extraction. LICENSE.StaticTypeInfo
+# credits Lars Melchior. The hash header also cites ruby0x1/hash_fnv1a.h
+# (public domain) as inspiration.
 license = "MIT"
 # Not ported: the tests, examples, benchmarks, docs and packaging.
 include = ["LICENSE", "LICENSE.StaticTypeInfo", "README.md", "include", "patches"]
