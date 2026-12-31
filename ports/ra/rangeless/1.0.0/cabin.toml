@@ -6,8 +6,9 @@ strip-prefix = "rangeless-a6ea959a6034991e46dc3fc9ff0920f6abc928b8"
 
 # Untagged: 1.0.0 is fn_VERSION_MAJOR/MINOR in CMakeLists.txt; the pinned
 # commit is upstream's master HEAD.
-# include/fn.hpp:253 credits stackoverflow.com/questions/34419045 for the overload
-# priority tags; its copyright significance is uncertain.
+# include/fn.hpp:252-260 links Stack Overflow question 34419045
+# for overload priority. Four empty structs form an inheritance
+# chain. resolve_overload is an alias for pr_highest.
 [package]
 name = "cabin-ports/rangeless"
 version = "1.0.0"
