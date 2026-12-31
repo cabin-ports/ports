@@ -4,6 +4,16 @@ checksum = "sha256:d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244
 format = "tar.gz"
 strip-prefix = "re2-2026-12-08"
 
+# The tables use Unicode 15.1.0 data (re2/unicode.py:16,231,257,282).
+# Patch 0001 adds LICENSE.Unicode-3.0 from https://www.unicode.org/license.txt
+# (sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96).
+# Lucent requires its notice in supporting documentation. Patch 0002
+# copies the text from util/utf.h:2-12 into NOTICE.libutf.
+patches = [
+  "patches/0001-add-unicode-license.patch",
+  "patches/0002-add-libutf-notice.patch",
+]
+
 # Upstream's version is a date (2026-12-08); Cabin versions are SemVer.
 [package]
 name = "cabin-ports/re2"
@@ -13,12 +23,15 @@ repository = "https://github.com/google/re2"
 documentation = "https://github.com/google/re2/wiki"
 keywords = ["regex", "regular-expressions", "text"]
 # LICENSE, and Lucent's notice at the top of util/rune.cc and util/utf.h.
-license = "BSD-3-Clause AND LicenseRef-libutf-Lucent"
+license = "BSD-3-Clause AND LicenseRef-libutf-Lucent AND Unicode-3.0"
 include = [
   "CONTRIBUTING.md",
   "LICENSE",
+  "LICENSE.Unicode-3.0",
+  "NOTICE.libutf",
   "README.md",
   "SECURITY.md",
+  "patches",
   "re2/bitmap256.cc",
   "re2/bitmap256.h",
   "re2/bitstate.cc",
