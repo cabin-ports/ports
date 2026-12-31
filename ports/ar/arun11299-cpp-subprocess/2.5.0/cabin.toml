@@ -18,7 +18,9 @@ repository = "https://github.com/arun11299/cpp-subprocess"
 keywords = ["process", "c++"]
 # cpp-subprocess/subprocess.hpp:1614 and :2030 credit subprocess.py. The
 # ECHILD and single-pipe comments adapt Python 2.7 wording (PSF-2.0).
-# The exact revision and the scope beyond those comments are unresolved.
+# The header names no revision. NOTICE.python credits Peter Astrand
+# and lists the wording and line break changes to both comments.
+# LICENSE.python carries the license text.
 license = "MIT AND PSF-2.0"
 include = [
   "LICENSE.MIT",
