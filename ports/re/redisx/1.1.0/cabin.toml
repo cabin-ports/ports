@@ -17,7 +17,10 @@ version = "1.1.0"
 description = "Connect to Redis and Valkey from C or C++."
 repository = "https://github.com/Sigmyne/redisx"
 keywords = ["redis", "valkey", "c", "c++"]
-# src/redisx-tls.c:104 credits OpenSSL's apps/dhparam.c for rSetDHParamsFromFile; its copyright significance is uncertain.
+# src/redisx-tls.c:104 credits OpenSSL's apps/dhparam.c as the basis
+# for rSetDHParamsFromFile and links to master. The function calls
+# OpenSSL's public API and handles errors itself. The package includes
+# this source with TLS disabled.
 license = "Unlicense"
 include = ["LICENSE", "include/redisx.h", "src"]
 # README.md:59 states C99; C11 is the oldest Cabin can lower for MSVC.
