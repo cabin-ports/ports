@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,10 @@
++almostEqual in edl/edl.h
++
++cppreference.com contributors, “std::numeric_limits<T>::epsilon”
++https://en.cppreference.com/w/cpp/types/numeric_limits/epsilon
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++Compared with the almost_equal example in revision 108742, enGits
++renames the function, uses typename for the template parameter, returns
++bool without the non-integer restriction and defaults ulp to 1000.
