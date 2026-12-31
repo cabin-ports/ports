@@ -14,8 +14,10 @@ version = "2024.2.1"
 description = "Access private class members from C++ tests using macros."
 repository = "https://github.com/martong/access_private"
 keywords = ["testing"]
-# README.md:80-83 links CWG issue 2118 and quotes one sentence
-# about friend injection before describing the friend function get().
+# Upstream's LICENSE states MIT. README.md:80-83 links CWG issue 2118
+# to explain the friend function get(). Its blockquote combines the
+# issue title with the position in the May 2015 meeting note. We keep
+# the attributed summary and its link without listing a separate term.
 license = "MIT"
 include = ["LICENSE", "README.md", "include"]
 
