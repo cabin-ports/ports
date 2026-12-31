@@ -15,8 +15,9 @@ repository = "https://github.com/JoeStrout/miniscript2"
 keywords = ["scripting", "c++"]
 # cpp/core/unicodeUtil.h:159-173 credits PropList.txt. All twelve White_Space
 # rows match Unicode 5.2.0 and 6.2.0, including the U+180E row absent in 6.3.0.
-# Both files refer to Unicode's terms of use, which list Unicode-3.0 for
-# public data files. The exact release and any earlier terms remain unresolved.
+# The link names no version. The PropList.txt files for 5.2.0 and
+# 6.2.0 refer to Unicode's terms of use. The package separately
+# includes Unicode License v3 in LICENSE.UNICODE.
 license = "MIT AND Unicode-3.0"
 include = [
   "LICENSE",
