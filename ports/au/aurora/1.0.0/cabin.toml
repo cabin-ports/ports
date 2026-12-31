@@ -12,8 +12,9 @@ version = "1.0.0"
 description = "Use C++ utilities for dynamic dispatch, named tuples and optional types."
 repository = "https://github.com/Bromeon/Aurora"
 keywords = ["types", "c++"]
-# include/Aurora/Tools/Hash.hpp:66 credits Boost.Functional/Hash for the
-# hashCombine formula; its copyright significance is uncertain.
+# In hashCombine, include/Aurora/Tools/Hash.hpp:66-67 credits
+# Boost.Functional/Hash for the expression combining the seed
+# with hashValue(object).
 license = "Zlib"
 include = ["License.txt", "ReadMe.md", "include"]
 
