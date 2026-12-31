@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,11 @@
++"snprintf and Visual Studio 2010"
++Stack Overflow answer by Valentin Milea.
++https://stackoverflow.com/users/211387
++https://stackoverflow.com/a/8712996
++https://stackoverflow.com/revisions/8712996/5
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++JsonCpp adapts the fallback in src/lib_json/json_value.cpp and
++include/json/config.h. It adds the msvc_pre1900_ prefix, makes the helper
++static, exports the wrapper with JSON_API, uses a const count there and
++defines jsoncpp_snprintf.

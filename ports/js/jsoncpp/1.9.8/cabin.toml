@@ -3,6 +3,8 @@ url = "https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/1.9.8.ta
 checksum = "sha256:51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904"
 format = "tar.gz"
 strip-prefix = "jsoncpp-1.9.8"
+# Credit the snprintf fallback from https://stackoverflow.com/a/8712996.
+patches = ["patches/0001-credit-the-snprintf-fallback.patch"]
 
 # LICENSE dedicates the code to the public domain where that is
 # recognized and licenses it under the MIT License elsewhere.
@@ -12,12 +14,20 @@ version = "1.9.8"
 description = "Read and write JSON documents in C++."
 repository = "https://github.com/open-source-parsers/jsoncpp"
 keywords = ["json", "c++"]
-license = "MIT"
+# The fallback for MSVC before 2015 adapts a CC BY-SA 3.0 example.
+license = "MIT AND CC-BY-SA-3.0"
 # Only upstream's top-level CMake build calls the two PreventIn*.cmake
 # checks. Omit them from this port. They match ITK's checks, one with
 # local edits, and lack the accompanying ITK notices.
-# Terms for the MSVC snprintf fallback in src/lib_json/json_value.cpp:21-41 remain unresolved.
-include = ["AUTHORS", "LICENSE", "include/CMakeLists.txt", "include/json", "src/lib_json"]
+include = [
+  "AUTHORS",
+  "LICENSE",
+  "NOTICE.StackOverflow",
+  "include/CMakeLists.txt",
+  "include/json",
+  "src/lib_json",
+  "patches",
+]
 
 # The static library upstream's CMake builds (src/lib_json/CMakeLists.txt:
 # 43-49, 137-169).  Not reproduced: HAVE_MEMSET_S (CMakeLists.txt:92-96),
