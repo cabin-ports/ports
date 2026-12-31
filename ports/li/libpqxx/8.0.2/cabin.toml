@@ -15,9 +15,11 @@ homepage = "https://pqxx.org/libpqxx/"
 repository = "https://github.com/jtv/libpqxx"
 documentation = "https://libpqxx.readthedocs.io/stable/"
 keywords = ["postgresql", "database", "sql", "c++"]
-# src/largeobject.cxx:58-62 credits PostgreSQL's libpq-fs.h for the
-# INV_WRITE and INV_READ mode bits. To avoid including that header,
-# libpqxx declares both macro values as constexpr integers.
+# src/largeobject.cxx:58-62 credits PostgreSQL's libpq-fs.h for
+# INV_WRITE (0x00020000) and INV_READ (0x00040000). The constexpr
+# integers supply the mode bits that lo_open expects at line 303.
+# The port keeps these API values and their credit without adding
+# a separate PostgreSQL notice for them.
 license = "BSD-3-Clause"
 include = ["AUTHORS", "COPYING", "README.md", "include/pqxx", "patches", "src"]
 
