@@ -1,0 +1,29 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,26 @@
++inipp/inipp.h adapts code from two Stack Overflow answers.
++
++"How can I trim a std::string?"
++Answer by Evan Teran, October 20, 2008.
++https://stackoverflow.com/users/13430/evan-teran
++https://stackoverflow.com/a/217605
++https://stackoverflow.com/posts/217605/revisions
++Revisions 6 (July 9, 2016) and 8 (July 7, 2017) cover the original
++implementation and the later lambda version.
++
++inipp makes ltrim and rtrim work with different character types and uses
++the caller's locale to identify whitespace.
++
++"Replace part of a string with another string"
++Answer by Michael Mrozek, August 5, 2010.
++https://stackoverflow.com/users/309308/michael-mrozek
++https://stackoverflow.com/a/3418285
++https://stackoverflow.com/posts/3418285/revisions
++The replacement loop appears in revisions 5 (July 31, 2012) and 6
++(August 28, 2013).
++
++inipp adapts the loop for replacing all occurrences to different character
++types and reports whether it made a replacement.
++
++The cited revisions of the answers are licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
