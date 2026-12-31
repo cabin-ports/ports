@@ -14,9 +14,10 @@ description = "Check C++ program output against approved results."
 repository = "https://github.com/approvals/ApprovalTests.cpp"
 documentation = "https://approvaltestscpp.readthedocs.io/en/latest/"
 keywords = ["testing", "c++"]
-# Stack Overflow lists CC-BY-SA-3.0 for the revision quoted in
-# ClipboardReporter.cpp:33-42. How share-alike applies to the rest of
-# the file remains unresolved.
+# ClipboardReporter.cpp:33-42 quotes revision 7 of lhunath's Stack
+# Overflow answer 750466. Stack Overflow lists CC BY-SA 3.0 for that
+# revision. NOTICE.ClipboardReporter credits the editors and describes
+# how the excerpt was reformatted.
 license = "Apache-2.0 AND CC-BY-SA-3.0"
 # The test-framework integrations are headers the consumer selects with a
 # macro (APPROVALS_CATCH2_V3, APPROVALS_GOOGLETEST, ...) and builds against
