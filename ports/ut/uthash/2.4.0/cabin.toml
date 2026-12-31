@@ -27,7 +27,8 @@ keywords = ["hashing", "containers", "c"]
 # The package takes his old-style BSD option for the raw code
 # (LICENSE.superfasthash).  His weblicense.html distinguishes
 # comments in the exposition from raw source.
-# The terms for the three matching comments at lines 708, 717 and 735 remain unresolved.
+# The three matching comments in HASH_SFH (lines 708, 717 and 735)
+# label the main loop, end cases and final mixing step.
 # uthash.h credits the SAX, FNV, OAT and JEN variants to Julienne
 # Walker's hashing tutorial.  Walker placed the tutorials in the
 # public domain unless marked otherwise (jsw_license.aspx, 2015).
