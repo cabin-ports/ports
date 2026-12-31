@@ -42,13 +42,15 @@ version = "1.0.4"
 description = "Generate UUIDs from C++11 applications."
 repository = "https://github.com/r-lyeh-archived/sole"
 keywords = ["uuid", "c++"]
-# sole.hpp:7 credits Poco, Philip O'Toole and Dmitri Bouianov. The Windows
-# adapter lookup (492-537) shares code with Environment_WIN32.cpp (BSL-1.0).
-# get_time() and uuid1() (469-487, 682-715) match code in cppuuid's uuid.cpp
-# that predates its 2017 MIT notice. The exact source revisions are unknown.
-# The clock_gettime shim (455-462) matches revision 1 of Bouianov's answer
-# (CC-BY-SA-3.0) apart from inline and spacing. The scope of those terms
-# remains unresolved.
+# sole.hpp:7-8 credits Poco, Philip O'Toole, Dmitri Bouianov and anonymous
+# sources. In the patched header, the Windows adapter lookup (501-547)
+# shares code with Environment_WIN32.cpp (BSL-1.0). get_time() and
+# uuid1() (478-497, 691-726) share code with cppuuid's uuid.cpp that
+# predates its 2017 MIT notice. The exact Poco and cppuuid revisions
+# are unknown. Line 692 credits uuid.py for the epoch.
+# The clock_gettime shim (464-471) matches revision 1 of Bouianov's
+# Stack Overflow answer 9781275 (CC-BY-SA-3.0) apart from inline and
+# spacing. NOTICE.clock_gettime identifies the changed guards.
 license = "Zlib AND BSL-1.0 AND MIT AND CC-BY-SA-3.0"
 include = [
   "LICENSE",
