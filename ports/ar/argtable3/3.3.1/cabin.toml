@@ -18,8 +18,8 @@ repository = "https://github.com/argtable/argtable3"
 keywords = ["cli", "c"]
 # src/arg_hashtable.c:43-75 retains Christopher Clark's 2002 BSD notice.
 # A 2010 mirror of his C library (davidar/c-hashtable 89aac49a) already
-# has the logic and Java 1.4 credit now in enhanced_hash (lines 89-100).
-# The exact C and Java sources and any additional terms remain unresolved.
+# has the four mixing steps and Java 1.4 credit in enhanced_hash
+# (lines 89-100). The file names no exact source revisions.
 license = "BSD-3-Clause AND BSD-2-Clause AND ISC AND TCL AND Zlib"
 include = ["LICENSE", "README.md", "include", "src"]
 # Upstream's library (CMakeLists.txt:124-139, src/CMakeLists.txt): the 15
