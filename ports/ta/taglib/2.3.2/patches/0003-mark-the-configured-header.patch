@@ -1,0 +1,4 @@
+--- a/include/taglib/taglib_config.h
++++ b/include/taglib/taglib_config.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to select the supported audio formats. */
