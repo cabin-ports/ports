@@ -9,9 +9,16 @@ strip-prefix = "cpr-1.15.1"
 # only macro the sources use, empty.
 # 0002 attributes the paragraph in include/cpr/cookies.h to RFC 6265,
 # section 4.1.1, following IETF Trust Legal Provisions 4.0, section 3.c.iii.
+# 0003 credits the tuple expansion in include/cpr/api.h from
+# https://stackoverflow.com/a/19060157.
+# 0004 supplies the curl notice for comments drawn from the libcurl manual.
+# Use COPYING from https://github.com/curl/curl/blob/curl-8_24_0/COPYING.
+# SHA-256 82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681
 patches = [
   "patches/0001-add-the-static-build-export-header.patch",
   "patches/0002-add-the-rfc-6265-notice.patch",
+  "patches/0003-credit-the-tuple-helpers.patch",
+  "patches/0004-add-the-curl-notice.patch",
 ]
 
 [[package.upstream.copy]]
@@ -27,17 +34,15 @@ homepage = "https://docs.libcpr.dev/"
 repository = "https://github.com/libcpr/cpr"
 documentation = "https://docs.libcpr.dev/"
 keywords = ["http", "curl", "requests", "c++"]
-# include/cpr/api.h:55 and :61 name Stack Overflow answer 19060157 (CC BY-SA
-# 3.0) as the idea of two functions.  A comparison found similar code; whether
-# its terms apply to them is unresolved.
-# cpr/ssl_ctx.cpp and include/cpr/{ssl_ctx,redirect}.h cite and share
-# wording with the libcurl option documentation. Which notices apply
-# to those passages remains unresolved.
+# The tuple helpers in api.h adapt a CC BY-SA 3.0 example. NOTICE.curl
+# identifies the comments that use text from the libcurl documentation.
 # LicenseRef-IETF-TLP-4.0 covers the RFC 6265 excerpt in cookies.h.
-license = "MIT AND LicenseRef-IETF-TLP-4.0"
+license = "MIT AND CC-BY-SA-3.0 AND curl AND LicenseRef-IETF-TLP-4.0"
 include = [
   "IETF-NOTICE.txt",
   "LICENSE",
+  "NOTICE.StackOverflow",
+  "NOTICE.curl",
   "README.md",
   "cpr",
   "include/cpr",

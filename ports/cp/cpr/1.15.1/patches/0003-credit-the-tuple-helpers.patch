@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,13 @@
++include/cpr/api.h adapts code from a Stack Overflow answer.
++
++"How do I expand a tuple into variadic template function's arguments?"
++Answer by PeterSom, September 27, 2013.
++https://stackoverflow.com/users/779373/petersom
++https://stackoverflow.com/a/19060157
++
++PeterSom describes the answer as adapted from the C++14 draft. cpr
++renamed the functions, passes a Session reference and calls set_option
++instead of invoking a function supplied by the caller.
++
++The answer is licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
