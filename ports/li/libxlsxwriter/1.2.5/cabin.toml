@@ -18,9 +18,11 @@ keywords = ["xlsx", "spreadsheets"]
 # ships uncompiled. LicenseRef-Peslyak-MD5 covers the public domain
 # declaration for third_party/md5 and the fallback grant if the disclaimer
 # is ineffective (License.txt:185-197).
-# src/packager.c:9-13 quotes the opening sentence of Wikipedia's
-# Open Packaging Conventions article and links the article without
-# a revision. The sentence matches revision 1087635491.
+# src/packager.c:9-13 credits and links Wikipedia's Open Packaging
+# Conventions article. The quotation matches the opening sentence in
+# revision 1087635491. Upstream names no revision or separate terms.
+# We keep this attributed explanation of the container the module
+# builds without adding a separate license term for the quotation.
 license = "BSD-2-Clause AND BSD-3-Clause AND Zlib AND MPL-2.0 AND MIT AND LicenseRef-Peslyak-MD5"
 include = [
   "License.txt",
