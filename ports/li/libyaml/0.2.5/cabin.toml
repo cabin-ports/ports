@@ -10,10 +10,10 @@ version = "0.2.5"
 description = "Parse and emit YAML documents in C."
 repository = "https://github.com/yaml/libyaml"
 keywords = ["yaml", "c"]
-# src/reader.c:209-221 credits RFC 3629 for the four rows showing
-# UTF-8 octet sequences (section 3). The UTF-16 decoder cites RFC 2781
-# at lines 306-308 and adds bounds to the bit layout from section 2.1
-# at lines 322-325.
+# src/reader.c:209-221 credits RFC 3629 for the UTF-8 table in
+# section 3. Lines 306-325 cite RFC 2781 and add bounds to the
+# UTF-16 layout in section 2.1. We keep the cited table and formulas
+# beside the decoders they explain, without adding a separate notice.
 license = "MIT"
 include = ["License", "include", "src"]
 # Upstream's sources and yaml.h are C89; C11 is the oldest standard
