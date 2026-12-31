@@ -38,9 +38,10 @@ keywords = ["animation", "graphics"]
 # json.hpp credits range-v3 (BSL-1.0) and includes Hedley v15 (CC0-1.0,
 # with an MIT header here). Its half-precision decoders use RFC 7049,
 # Appendix D, Figure 3 (IETF Trust Legal Provisions 4.0, section 4).
-# Change notices for Hedley and Abseil and placement of the RFC notice
-# remain open, as do the terms for the edited RFC prose, the quotations at
-# lines 17252-17255 and 17807-17814 and use of answer 1001328.
+# LICENSES/json-helpers.txt describes the Abseil adaptations. The two
+# excerpts from RFC 7049 shorten "Figure" to "Fig." The header also
+# quotes Loitsch's paper and the cppreference entry for to_chars. It credits
+# Stack Overflow answer 1001328 for the byte-order check.
 license = "MIT AND Zlib AND BSL-1.0 AND Apache-2.0 AND CC0-1.0 AND LicenseRef-IETF-TLP-4.0-Code"
 include = [
   "AUTHORS.md",
