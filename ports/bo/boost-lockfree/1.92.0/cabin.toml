@@ -10,6 +10,8 @@ version = "1.92.0"
 description = "Use lock-free data structures in concurrent C++ programs."
 repository = "https://github.com/boostorg/lockfree"
 keywords = ["concurrency", "containers"]
+# detail/tagged_ptr_ptrcompression.hpp credits Cory Nelson's code
+# without identifying the work or its terms.
 license = "BSL-1.0"
 
 [dependencies]
