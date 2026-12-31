@@ -10,8 +10,9 @@ version = "1.2.0"
 description = "Read and write zlib-compressed data through standard C++ streams."
 repository = "https://github.com/mateidavid/zstr"
 keywords = ["zlib", "compression"]
-# src/strict_fstream.hpp:50-53 credits a Stack Overflow answer for its strerror
-# wrapper; its copyright significance is uncertain.
+# src/strict_fstream.hpp:50-53 cites Bastien Léonard's Stack Overflow
+# answer 901316 for the strerror wrapper. The wrapper uses strerror_s
+# on Windows and handles both XSI and GNU forms of strerror_r.
 license = "MIT"
 include = ["LICENSE", "README.org", "src"]
 
