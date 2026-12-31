@@ -57,9 +57,9 @@ keywords = ["streaming", "video", "audio"]
 # from panzi's portable_endian.h, public domain; the same terms as
 # cabin-ports/panzi-portable-endian.
 # srtcore/atomic.h:49-61 retains the pre-C++11 fallback from
-# mbitsnbites/atomic. Its three assertion and paste macros match answer
-# 809465 with the changes in NOTICE.CC-BY-SA-2.5. The scope of share-alike
-# alongside the Unlicense remains unresolved.
+# mbitsnbites/atomic. Its three assertion and paste macros adapt
+# revision 1 of RBerteig's Stack Overflow answer 809465.
+# NOTICE.CC-BY-SA-2.5 credits the source and describes the changes.
 license = "MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND LicenseRef-panzi-portable-endian-public-domain AND CC-BY-SA-2.5"
 include = [
   "LICENSE",
