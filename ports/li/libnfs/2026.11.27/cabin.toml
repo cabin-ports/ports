@@ -30,10 +30,17 @@ strip-prefix = "libnfs-7306d5f9b8d3f3e7841628453132386812ca0ef3"
 # Legal Provisions in effect when RFC 5531 appeared in May 2009
 # (https://trustee.ietf.org/wp-content/uploads/IETF-TLP-2.pdf, pp. 3-4,
 # SHA-256 eeb3cedfb968c497e22c0fd9010205b432e0ed3896bd460a1ea792762aa8473b).
+# Patches 0005 and 0006 retain the notices at the start of the XDR code in
+# https://www.rfc-editor.org/rfc/rfc5662.txt
+# (SHA-256 4aad9353b73e3904875aa2f7834c0a294cdb505609daebd92b7f5b441e32f7c7)
+# and https://www.rfc-editor.org/rfc/rfc7863.txt
+# (SHA-256 585a39637d442fd3ea92ff74f105076b173ec6b9d7175b8addb0dd25c9c23fa9).
 patches = [
   "patches/0002-skip-max_align_t-under-msvc.patch",
   "patches/0003-include-the-rfc-3530-statement.patch",
   "patches/0004-include-the-rfc-5531-notice.patch",
+  "patches/0005-include-the-rfc-5662-notice.patch",
+  "patches/0006-include-the-rfc-7863-notice.patch",
 ]
 
 # Upstream installs include/nfsc and the seven protocol headers into
@@ -87,10 +94,9 @@ keywords = ["nfs", "filesystem"]
 # COPYING puts lib and include under LGPL-2.1-or-later and the generated
 # */libnfs-raw-<protocol>.[ch] under the simplified BSD licence, whose text
 # in LICENCE-BSD.txt and the files is BSD-2-Clause-Views; the win32 files are
-# MIT.  nfs4/nfs4.x and the generated libnfs-raw-nfs4.c and .h retain the
-# 1998-2002 Internet Society credit from RFC 3530 section 18. Section 23
-# carries the separate 2003 statement. Its scope for the generated files
-# remains unresolved.
+# MIT.  nfs4/nfs4.x and the generated libnfs-raw-nfs4.c and .h adapt
+# XDR definitions from RFC 3530 (section 23 in NOTICE.RFC3530) and
+# RFC 5662 and RFC 7863 (both BSD-3-Clause).
 # include/nfsc/libnfs-zdr.h:25-28 identifies RPC definitions adapted from
 # RFC 5531. The IETF Trust's 2009 code notice in NOTICE.RFC5531 includes
 # the non-endorsement condition (BSD-3-Clause).
@@ -101,6 +107,8 @@ include = [
   "LICENCE-LGPL-2.1.txt",
   "NOTICE.RFC3530",
   "NOTICE.RFC5531",
+  "NOTICE.RFC5662",
+  "NOTICE.RFC7863",
   "include",
   "lib",
   "mount",
