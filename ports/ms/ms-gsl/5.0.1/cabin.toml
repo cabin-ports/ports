@@ -10,10 +10,11 @@ version = "5.0.1"
 description = "Use types and functions that support the C++ Core Guidelines."
 repository = "https://github.com/microsoft/GSL"
 keywords = ["guidelines", "c++"]
-# pointers:55-61 credits cppfront for value_or_reference_return_t.
-# cppfront stated CC-BY-NC-ND-4.0 when GSL added the alias in 2022 and
-# Apache-2.0 WITH LLVM-exception when GSL changed its threshold in 2025.
-# Which terms apply to the alias remains unresolved.
+# include/gsl/pointers:55-61 marks the alias value_or_reference_return_t
+# as copied from cppfront's F.16 implementation without naming a revision.
+# In 2025 GSL changed the size test from < to <= and kept the trivial
+# copy construction check. cppfront used CC-BY-NC-ND-4.0 at 935758f3
+# in 2022 and Apache-2.0 WITH LLVM-exception at 7efa4905 in 2025.
 license = "MIT"
 # include/gsl is what upstream installs (CMakeLists.txt); include/
 # itself also holds a CMakeLists.txt.
