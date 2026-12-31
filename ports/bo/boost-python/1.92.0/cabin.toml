@@ -20,10 +20,11 @@ version = "1.92.0"
 description = "Connect C++ libraries with Python code."
 repository = "https://github.com/boostorg/python"
 keywords = ["python", "bindings", "boost"]
-# include/boost/python/detail/python22_fixed.h identifies both Python
-# 2.2 and 2.2.1 and lists the changes to Python.h. The Python excerpts
-# in src/object/class.cpp, src/object/function.cpp and src/object_protocol.cpp
-# name no release. The terms for those excerpts remain unresolved.
+# include/boost/python/detail/python22_fixed.h lists its changes to
+# Python.h from Python 2.2 and 2.2.1. LICENSE.Python-2.2 and
+# LICENSE.Python-2.2.1 carry those releases' terms. The credits in
+# src/object/class.cpp:51-76, src/object/function.cpp:625 and
+# src/object_protocol.cpp:98 name Python without specifying a release.
 license = "BSL-1.0 AND Python-2.0.1"
 # `include` lists the tree without doc/, whose files carry terms of their
 # own or none: doc/article.rst reserves all rights.  It leaves out build/,
