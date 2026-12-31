@@ -13,8 +13,9 @@ patches = ["patches/0001-add-the-unicode-license.patch"]
 # packs data derived from the Unicode Character Database and IdnaMappingTable.txt
 # (scripts/idna_table.py:24, scripts/derived_table.py:55), under the Unicode
 # License v3. The term follows from the data's origin.
-# src/normalization.cpp:9-10 credits uni-algo for the Hangul composition
-# constants; their copyright significance is uncertain.
+# src/normalization.cpp:9-20 links uni-algo for the Hangul composition
+# constants. The code lists the Unicode starting points and counts
+# and multiplies the counts to get the number of combinations.
 [package]
 name = "cabin-ports/ada-idna"
 version = "0.8.0"
