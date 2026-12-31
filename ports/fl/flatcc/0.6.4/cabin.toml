@@ -15,7 +15,10 @@ version = "0.6.4"
 description = "Use the C runtime for FlatBuffers data."
 repository = "https://github.com/dvidelabs/flatcc"
 keywords = ["flatbuffers", "c"]
-# include/flatcc/flatcc_identifier.h:130 credits http://stackoverflow.com/a/12996028 for the hash finaliser; its copyright significance is uncertain.
+# include/flatcc/flatcc_identifier.h:130 links Stack Overflow answer
+# 12996028 by Thomas Mueller. The hash finalizer applies a shift and
+# XOR before each of two multiplications by 0x45d9f3b and once more
+# after the second multiplication.
 # include/flatcc/portable/grisu3_parse.h:17-24,94-95 credits Google
 # Double Conversion for part of strtod (BSD-3-Clause). The exact revision
 # is unknown. The same notices appear in v2.0.1, v3.0.0 and v3.4.0.
