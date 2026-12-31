@@ -35,6 +35,8 @@ patches = ["patches/0001-add-the-notices-for-the-doctest-header.patch"]
 # "permit all developers to freely use the code in their own
 # applications".  doctest.h cites the article's URL in place of the
 # function's credit line, "Written by Jack Handy".
+# Whether the permission to use the code in applications also covers
+# redistributing wildcmp in a source header remains unresolved.
 # isDebuggerActive on macOS (:6312-6337) comes through Catch (Catch2's
 # catch_debugger.cpp), "taken directly from" Apple's Technical Q&A
 # QA1361 (Copyright 2004 Apple Computer, Inc.), whose site Terms of Use
