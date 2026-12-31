@@ -3,7 +3,8 @@ url = "https://github.com/yaml/libyaml/archive/refs/tags/0.2.5.tar.gz"
 checksum = "sha256:fa240dbf262be053f3898006d502d514936c818e422afdcf33921c63bed9bf2e"
 format = "tar.gz"
 strip-prefix = "libyaml-0.2.5"
-# Patch 0001 adds the copyright statements for the excerpts in src/reader.c.
+# Patch 0001 copies the Full Copyright Statements from RFC 3629,
+# section 18, and RFC 2781 into NOTICE.IETF.
 patches = ["patches/0001-include-the-rfc-copyright-statements.patch"]
 
 [package]
