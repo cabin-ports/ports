@@ -34,9 +34,11 @@ strip-prefix = "enGitsDataLib-1.0.1"
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+# Patch 0003 credits the example from cppreference.com cited in edl/edl.h.
 patches = [
   "patches/0001-use-cabin-ports-doctest.patch",
   "patches/0002-detect-big-endian.patch",
+  "patches/0003-credit-the-epsilon-example.patch",
 ]
 
 [package]
@@ -45,12 +47,13 @@ version = "1.0.1"
 description = "Work with geometric data and interpolation in C++."
 repository = "https://github.com/enGits/enGitsDataLib"
 keywords = ["geometry", "interpolation"]
-# edl/edl.h:186-187 credits cppreference's numeric_limits/epsilon example for
-# almostEqual; its copyright significance is uncertain.
-license = "MIT"
+# almostEqual in edl/edl.h adapts the cppreference epsilon example
+# under CC BY-SA 3.0. NOTICE.cppreference describes the changes.
+license = "MIT AND CC-BY-SA-3.0"
 include = [
   "LICENSE",
   "LICENSES",
+  "NOTICE.cppreference",
   "README.md",
   "edl/amr.h",
   "edl/bmap.h",
