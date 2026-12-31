@@ -14,10 +14,10 @@ version = "12.1.0"
 description = "Connect Ethereum clients to virtual machines through a common binary interface."
 repository = "https://github.com/ipsilon/evmc"
 keywords = ["ethereum", "vm", "abi"]
-# include/evmc/filter_iterator.hpp:11-15 credits LLVM libc for isspace.
-# EVMC moves the unsigned conversion into the expression. The same test
-# appears in LLVM 13.0.1 and 14.0.4 under the LLVM exception. EVMC
-# names no revision. The significance of the match remains open.
+# include/evmc/filter_iterator.hpp:11-15 credits LLVM libc for isspace
+# and moves the unsigned conversion into the expression. LLVM 13.0.1
+# and 14.0.4 use the same test. EVMC names no revision. LICENSE.LLVM
+# includes the LLVM exceptions.
 license = "Apache-2.0 AND (Apache-2.0 WITH LLVM-exception)"
 include = ["AUTHORS.md", "LICENSE", "LICENSE.LLVM", "include", "lib", "patches"]
 # Upstream asks for C99 (lib/CMakeLists.txt:7, README.md:24); C11 is the
