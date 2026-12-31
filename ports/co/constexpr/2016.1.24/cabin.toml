@@ -43,8 +43,9 @@ version = "2016.1.24"
 description = "Evaluate mathematical functions in C++11 constant expressions."
 repository = "https://github.com/elbeno/constexpr"
 keywords = ["math", "constexpr"]
-# cx_counter.h:5 credits b.atch.se (constexpr counter) and cx_pcg32.h:7 credits PCG32 for what they
-# adapt; their copyright significance is uncertain.
+# cx_counter.h:5-9 credits b.atch.se for the counter technique.
+# cx_pcg32.h:7-9 credits Melissa O'Neill's PCG32 generator and
+# identifies cx_counter.h as the basis for its constexpr counter.
 license = "MIT"
 include = ["LICENSE", "README.md", "patches", "src/include"]
 
