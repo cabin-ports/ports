@@ -12,8 +12,9 @@ version = "2019.6.17"
 description = "Decode low dynamic range ASTC textures in software."
 repository = "https://github.com/google/astc-codec"
 keywords = ["astc", "textures"]
-# src/base/utils.h:35-50 adapts ABSL_ASSERT. Whether the package also
-# needs Abseil's 2017 copyright notice remains unresolved.
+# src/base/utils.h:35-50 credits ABSL_ASSERT for its C++11 constexpr
+# assertion macro. Abseil's macros.h (8f117240) credits the Abseil
+# Authors in 2017 and uses the same conditional expression under NDEBUG.
 license = "Apache-2.0"
 include = ["LICENSE", "include", "src"]
 
