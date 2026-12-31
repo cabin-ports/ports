@@ -13,7 +13,8 @@ version = "2021.4.16"
 description = "Record structured C++ log messages in binary form."
 repository = "https://github.com/morganstanley/binlog"
 keywords = ["logging", "binary", "c++"]
-# Terms for the [temp.res]/8 quote in mserialize/detail/type_traits.hpp:26 remain unresolved.
+# include/mserialize/detail/type_traits.hpp:25-28 quotes part of
+# [temp.res]/8 to explain using always_false in a static_assert.
 license = "Apache-2.0 AND BSL-1.0"
 include = ["LICENSE", "NOTICE", "include"]
 
