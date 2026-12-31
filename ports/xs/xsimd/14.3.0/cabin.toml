@@ -28,11 +28,12 @@ license = "BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND MIT AN
 # NumScale's Boost.SIMD (BSL-1.0), Stack Overflow answers (CC-BY-SA-3.0 and
 # CC-BY-SA-4.0), sse2neon (MIT), fast-bitset-from-bool-array
 # (BSD-3-Clause) and Sun's fdlibm (SunPro, below).
-# The Wikipedia revisions and the scope of share-alike for the
-# excerpts and adaptations remain unresolved.
-# arch/xsimd_sse2.hpp:447-455 credits samyvilar/vect. Its repository
-# has no license at d0cbf333 (vect_128.h:789-797, _mm_srai_epi64).
-# The terms remain unresolved.
+# NOTICE.CC-BY-SA credits four Stack Overflow answers and two Wikipedia
+# articles. The links in config/xsimd_cpu_features_x86.hpp do not
+# identify Wikipedia revisions.
+# arch/xsimd_sse2.hpp:449 credits samyvilar/vect. The return expression
+# at 450-454 matches vect_128.h:790-796 at d0cbf333 apart from formatting,
+# argument names and a timing comment. That tree has no license file.
 # The division at arch/xsimd_neon.hpp:1166 shares with Ne10's
 # NE10_divc.neon.c only the reciprocal-refinement steps; the averages of
 # arch/xsimd_scalar.hpp:166-173 and
