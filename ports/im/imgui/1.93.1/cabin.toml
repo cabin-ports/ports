@@ -3,6 +3,9 @@ url = "https://github.com/ocornut/imgui/archive/refs/tags/v1.93.1.tar.gz"
 checksum = "sha256:ab054563b427b32d3096a1bd975813d355aaabecfeb537f13cfda9d1dedfe2af"
 format = "tar.gz"
 strip-prefix = "imgui-1.93.1"
+# LICENSE.khrplatform reproduces the notice from
+# https://github.com/KhronosGroup/EGL-Registry/blob/f636b23410dd4db5055dffbe499f4754013759d5/api/KHR/khrplatform.h#L4-L25
+patches = ["patches/0001-include-the-khronos-platform-notice.patch"]
 
 [package]
 name = "cabin-ports/imgui"
@@ -15,16 +18,19 @@ keywords = ["gui", "imgui", "tools", "graphics", "games"]
 # CC-BY-4.0: the Japanese character table (imgui_draw.cpp:6560).  Unlicense:
 # backends/imgui_impl_opengl3_loader.h.  Public domain, as upstream states:
 # the decompression code from stb.h (imgui_draw.cpp:7785).
-# The OpenGL loader adapts KHR/khrplatform.h. The applicable notice is unresolved.
-# misc/freetype/imgui_freetype.cpp names CeCILL-C for code from the rsvg-port.c
-# demo but links the FreeType engine license. The demo revision and notices
-# remain unresolved. No library here enables the LunaSVG code.
+# The OpenGL loader's platform types come from the gl3w_stripped template,
+# which adapts KHR/khrplatform.h.  LICENSE.khrplatform carries its notice.
+# misc/freetype/imgui_freetype.cpp names CeCILL-C for the rsvg-port.c demo
+# but links the FreeType license.  The demo headers in ft2demos 2.13.1 and
+# 2.13.2 refer to FreeType's terms.  The terms for the imported revision
+# remain unresolved.  No library here enables the LunaSVG code.
 # The Simplified Chinese table (imgui_draw.cpp:6485) cites Wiktionary.
-# A comparison with revision 9239490 (2025) found the same 2,500 characters
-# and a CC-BY-SA-4.0 footer. The terms for the 2018 contribution remain
-# unresolved.
-license = "MIT AND CC-BY-4.0 AND Unlicense AND CECILL-C AND LicenseRef-PublicDomain"
+# The same 2,500 characters appear in a 2016 list and in revision 9239490
+# (2025).  The latter's CC-BY-SA-4.0 footer leaves the terms for the 2018
+# contribution unresolved.
+license = "MIT AND CC-BY-4.0 AND Unlicense AND CECILL-C AND LicenseRef-PublicDomain AND LicenseRef-khrplatform"
 include = [
+  "LICENSE.khrplatform",
   "LICENSE.txt",
   "backends/imgui_impl_dx10.cpp",
   "backends/imgui_impl_dx10.h",
@@ -74,6 +80,7 @@ include = [
   "misc/cpp/imgui_stdlib.h",
   "misc/freetype/imgui_freetype.cpp",
   "misc/freetype/imgui_freetype.h",
+  "patches",
 ]
 
 # Upstream has no build system: a project compiles the sources with the
