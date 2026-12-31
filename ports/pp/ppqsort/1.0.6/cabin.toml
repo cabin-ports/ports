@@ -17,8 +17,9 @@ keywords = ["sorting", "parallel"]
 # README.md calls pdqsort an inspiration.
 # Under include/ppqsort, mainloop.h:26-48 matches all twelve pdqsort
 # swaps with renamed thresholds and partition.h:52-83 closely follows
-# partition_right. Retain Zlib for those sections. Their precise origin
-# and the significance of the matches remain unresolved.
+# partition_right. NOTICE.pdqsort credits Orson Peters, gives the Zlib
+# terms and describes the changes to both sections. The code does
+# not identify the pdqsort revision.
 license = "MIT AND Zlib"
 include = ["LICENSE", "README.md", "include", "NOTICE.pdqsort", "patches"]
 
