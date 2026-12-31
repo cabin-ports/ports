@@ -11,8 +11,9 @@ description = "Write C++ unit tests without preprocessor macros."
 repository = "https://github.com/boost-ext/ut"
 keywords = ["testing", "c++"]
 license = "BSL-1.0"
-# ut.hpp:500 and :2616 credit Stack Overflow answers for explicitly_convertible_to
-# and get_ordinal_suffix. The terms for those passages remain unresolved.
+# ut.hpp cites Stack Overflow answer 76547623 for explicitly_convertible_to.
+# The concept matches apart from spacing. get_ordinal_suffix cites answer
+# 13627586 and uses the same tests, returning only the suffix.
 include = ["LICENSE.md", "include/boost/ut.hpp"]
 
 # boost-ext/ut is not part of Boost and needs none of it; consumers write
