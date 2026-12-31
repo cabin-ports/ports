@@ -32,8 +32,11 @@ keywords = ["networking", "openigtlink"]
 # The ITK-derived files cite ITKCopyright.txt. Some also cite ITK's
 # VTKCopyright.txt, whose 1993-2002 notice requires marking modified source
 # (LicenseRef-VTK-2002). The socket files and igtlMultiThreader cite
-# Kitware's separate Copyright.txt. Exact donor revisions and any further
-# markings remain open.
+# Kitware's separate Copyright.txt. The igtlMacro, igtlFastMutexLock,
+# igtlSocket and igtlMultiThreader headers identify OpenIGTLink above
+# the original credits. The first two retain ITK revision tags 4248
+# and 3460 respectively. The notices use ITK 3.20.0 and VTK 5.6.1
+# as reference releases.
 # The Boost macro and documentation credited in Source/igtlMacro.h:78-85
 # appear in ITK's itkMacro.h at 812b0e8e (2002). The matching macro in
 # Boost 1.28.0 carries the earlier Boost.org notice (LicenseRef-Boost-pre-BSL).
