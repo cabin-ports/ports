@@ -25,9 +25,11 @@ keywords = ["json", "c++"]
 # include/nlohmann/thirdparty/hedley/hedley.hpp:10 says MIT.
 # detail/input/binary_reader.hpp:855,2412 credits RFC 7049 for the two
 # half-precision decoders (IETF Trust Legal Provisions 4.0, section 4).
-# The notice placement and the terms for the edited RFC prose remain unresolved.
-# The extent of reuse of Stack Overflow answer 1001328 at :54-59 is unclear.
-# Terms for excerpts in detail/conversions/to_chars.hpp:345-348,900-907 are open.
+# LICENSES/IETF-TLP-4.0-Code.txt carries the decoder notice. Both comments
+# quote Appendix D, abbreviating "Figure" to "Fig." The byte-order test at
+# lines 54-59 credits Andrew Hare's Stack Overflow answer 1001328.
+# detail/conversions/to_chars.hpp:345-348,900-907 quotes Loitsch's paper
+# and the cppreference documentation for std::to_chars.
 license = "MIT AND Apache-2.0 AND CC0-1.0 AND BSL-1.0 AND LicenseRef-IETF-TLP-4.0-Code"
 # Omit the tests and documentation with separate third-party terms.
 include = [
