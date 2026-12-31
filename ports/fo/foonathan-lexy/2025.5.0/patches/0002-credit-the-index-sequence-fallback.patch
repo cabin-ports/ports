@@ -1,0 +1,17 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,14 @@
++"Implementation C++14 make_integer_sequence"
++Stack Overflow answer by Tony Delroy (community wiki).
++https://stackoverflow.com/users/410767
++https://stackoverflow.com/a/32223343
++https://stackoverflow.com/revisions/32223343/4
++Based on the answer by Xeo to the same question.
++https://stackoverflow.com/users/500104
++https://stackoverflow.com/a/17426611
++https://stackoverflow.com/revisions/17426611/1
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In include/lexy/_detail/integer_sequence.hpp, lexy renames the helpers,
++uses its own index_sequence and type aliases, and places the implementation
++behind compiler-specific builtins.
