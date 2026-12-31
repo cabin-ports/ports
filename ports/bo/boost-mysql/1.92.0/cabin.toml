@@ -17,12 +17,13 @@ version = "1.92.0"
 description = "Connect to MySQL using a client built on Boost.Asio."
 repository = "https://github.com/boostorg/mysql"
 keywords = ["mysql", "database", "boost"]
-# format_sql.ipp credits fmt for the argument index (MIT WITH fmt-exception)
-# and the adapted grammar. Five rules match fmt's Format String Syntax,
-# which fmt's README places under the PSF license. The exact donor revision
-# and scope of that license for the adapted comment remain unresolved.
-# Keep the error and collation generators and available inputs for provenance.
-# Terms for data from MySQL and MariaDB remain open.
+# format_sql.ipp:276 credits fmt for argument indexing (MIT WITH
+# fmt-exception). Lines 386-395 adapt the grammar from fmt. Five rules
+# match Format String Syntax in fmt 10.2.1, whose README places the
+# documentation under PSF terms. NOTICE.python describes the changes.
+# LICENSE.fmt and LICENSE.python carry the two license texts.
+# Keep the error and collation generators and tools/error_codes.csv.
+# The headers pair MySQL and MariaDB names with numeric codes.
 license = "BSL-1.0 AND MIT WITH fmt-exception AND PSF-2.0"
 # file_headers.py reads .codecov.yml and .drone.star unconditionally.
 # Leave out the CI runners, the install test copied in part from Boost.CI
