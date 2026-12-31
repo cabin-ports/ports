@@ -10,10 +10,11 @@ version = "4.0.0"
 description = "Write unit tests and mock dependencies in C and C++."
 repository = "https://github.com/cpputest/cpputest"
 keywords = ["testing", "c", "c++"]
-# In f8d000b8 the "taken from gcc" comment preceded conversion and string
-# wrappers matching CppUTest's Gcc backend. With those wrappers gone,
-# src/Platforms/VisualCpp/UtestPlatform.cpp:118 now precedes VisualCppVSNprintf.
-# Its retry loop differs from the Gcc version. Its precise source remains open.
+# In f8d000b8 the "taken from gcc" comment preceded conversion and
+# string wrappers matching CppUTest's Gcc backend. With those wrappers
+# gone, the comment at src/Platforms/VisualCpp/UtestPlatform.cpp:118
+# precedes VisualCppVSNprintf. It retries when _VSNPRINTF returns -1.
+# src/Platforms/Gcc/UtestPlatform.cpp:236 uses vsnprintf directly.
 license = "BSD-3-Clause"
 include = [
   "AUTHORS",
