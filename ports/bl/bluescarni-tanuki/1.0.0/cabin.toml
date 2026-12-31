@@ -23,10 +23,11 @@ version = "1.0.0"
 description = "Build type-erased interfaces in C++20."
 repository = "https://github.com/bluescarni/tanuki"
 keywords = ["type-erasure", "c++"]
-# BSL-1.0 records Boost.Serialization's terms for the export macros that
-# tanuki.hpp:2179-2180 names as its source. The extent of reuse in the
-# tracking specialization at lines 2163-2177 and compatibility with MPL-2.0
-# remain unresolved.
+# BSL-1.0 records the terms of the Boost.Serialization export macros
+# that tanuki.hpp reimplements at lines 2179-2252.
+# NOTICE.Boost-Serialization credits Robert Ramey and David Abrahams.
+# Lines 2163-2177 of tanuki.hpp specialize Boost's tracking_level to
+# disable address tracking for value semantics.
 license = "MPL-2.0 AND BSL-1.0"
 include = [
   "COPYING",
