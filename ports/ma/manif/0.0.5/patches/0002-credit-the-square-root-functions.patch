@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,10 @@
++"In C++11 is sqrt defined as constexpr?"
++Stack Overflow answer by Alex Shtoff.
++https://stackoverflow.com/users/532057
++https://stackoverflow.com/a/34134071
++https://stackoverflow.com/revisions/34134071/1
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In include/manif/constants.h, manif makes the two square-root functions
++templates, uses T for constants and limits, places both in manif::internal,
++renames the wrapper csqrt and reformats its documentation.
