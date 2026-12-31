@@ -10,8 +10,10 @@ version = "13.2.4"
 description = "Build MQTT clients and servers with C++14 and Boost.Asio."
 repository = "https://github.com/redboltz/mqtt_cpp"
 keywords = ["mqtt", "networking"]
-# include/mqtt/utf8encoded_strings.hpp:48 credits Markus Kuhn's utf8_check.c for
-# the UTF-8 validator; its copyright significance is uncertain.
+# include/mqtt/utf8encoded_strings.hpp:48 links Markus Kuhn's
+# utf8_check.c for the MQTT_USE_STR_CHECK branch of validate_contents.
+# The header of utf8_check.c points to Kuhn's Short code license,
+# which lists CC0 as an option.
 license = "BSL-1.0"
 include = [
   "LICENSE_1_0.txt",
