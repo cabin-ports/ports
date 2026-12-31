@@ -3,6 +3,9 @@ url = "https://github.com/taocpp/PEGTL/archive/refs/tags/3.2.8.tar.gz"
 checksum = "sha256:319e8238daebc3a163f60c88c78922a8012772076fdd64a8dafaf5619cd64773"
 format = "tar.gz"
 strip-prefix = "PEGTL-3.2.8"
+# NOTICE.Lua quotes the MIT terms from https://www.lua.org/license.html.
+# Section 3.1 of the Lua 5.4 manual includes the long-bracket description.
+patches = ["patches/0001-credit-the-lua-manual-excerpt.patch"]
 
 [package]
 name = "cabin-ports/pegtl"
@@ -10,14 +13,13 @@ version = "3.2.8"
 description = "Define parsers with parsing expression grammars and C++ templates."
 repository = "https://github.com/taocpp/PEGTL"
 keywords = ["parsing", "grammar"]
-# contrib/raw_string.hpp quotes the Lua manual. The edition and matching
-# notice remain unresolved. The same directory credits Ford's PEG grammar
-# and describes translations of RFCs 7230, 3986 and 3987. The terms for
-# each grammar remain unresolved.
+# contrib/raw_string.hpp quotes the Lua manual without naming an
+# edition (MIT, NOTICE.Lua). The other headers implement Ford's PEG
+# grammar and the formats in RFCs 7230, 3986 and 3987.
 license = "MIT"
 # The headers and the MIT license they all refer to; doc/ and src/ (tests
 # and examples) are not needed.
-include = ["LICENSE", "include"]
+include = ["LICENSE", "NOTICE.Lua", "include", "patches"]
 
 # Upstream's CMake target is header-only with include/ public and requires
 # C++17 (CMakeLists.txt:41-50); PEGTL has no C API.
