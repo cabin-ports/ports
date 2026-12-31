@@ -10,8 +10,9 @@ version = "0.7.3"
 description = "Observe C++ objects held by smart pointers without sharing ownership."
 repository = "https://github.com/cschreib/observable_unique_ptr"
 keywords = ["smart-pointers", "c++"]
-# include/oup/observable_unique_ptr.hpp:77 credits a Stack Overflow answer for floor_log2/ceil_log2;
-# its copyright significance is uncertain.
+# include/oup/observable_unique_ptr.hpp:77 links Henrik's Stack Overflow
+# answer 23782939. For x greater than 1, floor_log2 calls itself with
+# x shifted right by one and ceil_log2 adds one to floor_log2(x - 1).
 license = "MIT"
 include = ["LICENSE", "include"]
 
