@@ -1,0 +1,37 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,34 @@
++CLI11 adapts code from three Stack Overflow answers.
++
++"How can I detect if a type can be streamed to an std::ostream?"
++Answer by jrok, March 31, 2014.
++https://stackoverflow.com/users/947836/jrok
++https://stackoverflow.com/a/22759544
++
++include/CLI/TypeTools.hpp adapts the streamability test. CLI11 changes
++the template parameters, supplies a default stream type and also checks
++whether input from a stream is supported.
++
++"How do I iterate over the words of a string?"
++Answer by Evan Teran and other contributors, October 25, 2008.
++https://stackoverflow.com/users/13430/evan-teran
++https://stackoverflow.com/a/236803
++https://stackoverflow.com/posts/236803/revisions
++Revision 17 (February 28, 2017) was current when CLI11 added split.
++
++CLI11 declares split in include/CLI/StringTools.hpp and implements it in
++include/CLI/impl/StringTools_inl.hpp. It builds the vector directly and
++returns one empty element for an empty string.
++
++"Trim whitespace from a String"
++Answer by g-217, April 27, 2015.
++https://stackoverflow.com/users/4373992/g-217
++https://stackoverflow.com/a/29892589
++
++include/CLI/StringTools.hpp defines trim and declares ltrim and rtrim.
++include/CLI/impl/StringTools_inl.hpp implements the latter two. CLI11
++uses the current locale for whitespace and adds overloads for trimming
++a specified set of characters.
++
++The cited revisions of the answers are licensed under CC BY-SA 3.0.
++https://creativecommons.org/licenses/by-sa/3.0/
