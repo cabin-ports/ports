@@ -43,9 +43,10 @@ repository = "https://gitlab.xiph.org/xiph/opus"
 keywords = ["audio", "opus"]
 license = "BSD-3-Clause AND BSD-2-Clause"
 # In addition to the terms in COPYING, the comparator uses KISS FFT
-# from celt/mini_kfft.c. The pstdint.h edition and notice
-# for the stdint test in include/opus_types.h:44-58 and its public copy
-# remain unresolved.
+# from celt/mini_kfft.c. Both copies of opus_types.h say the stdint.h
+# test was taken from Paul Hsieh's pstdint.h. They name no edition.
+# The notices in versions 0.1.5 and 0.1.11 differ, so we cannot
+# identify the notice that accompanied the test.
 include = [
   "AUTHORS",
   "COPYING",
