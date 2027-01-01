@@ -1,0 +1,8 @@
+--- a/include/check.h
++++ b/include/check.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the version, fork and Subunit settings. */
+--- a/include/check_stdint.h
++++ b/include/check_stdint.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to configure the standard integer header for Check. */
