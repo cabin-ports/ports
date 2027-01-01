@@ -6,7 +6,17 @@ strip-prefix = "restinio-0.7.10"
 # For path2regex.hpp, include LICENSE from pillarjs/path-to-regexp
 # at e97122de4189f8596b81a3b19d9f338474cf1a45, SHA-256
 # 4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.
-patches = ["patches/0001-include-the-route-parser-license.patch"]
+patches = [
+  "patches/0001-include-the-route-parser-license.patch",
+  # NOTICE.zlib reproduces the zlib.h notice from madler/zlib v1.3.1
+  # (lines 4-23) for the manual excerpts in transforms/zlib.hpp.
+  "patches/0002-include-the-zlib-manual-notice.patch",
+  # NOTICE.IETF includes the Full Copyright Statement of RFC 3986,
+  # page 61, for the URI grammar (RFC 3667 section 3.3(a)(E)) and
+  # the IETF Trust Legal Provisions 4.0 section 4.c code notice
+  # for the grammar in RFCs 5987, 7231, 7233 and 7235.
+  "patches/0003-credit-the-uri-and-http-grammars.patch",
+]
 
 [package]
 name = "cabin-ports/restinio"
@@ -14,14 +24,15 @@ version = "0.7.10"
 description = "Embed an HTTP and WebSocket server in a C++17 application."
 repository = "https://github.com/Stiffstream/restinio"
 keywords = ["http", "websocket", "c++"]
-# path2regex/path2regex.hpp is adopted from pillarjs/path-to-regexp (MIT).
-license = "BSD-3-Clause AND MIT"
-# The header names the project without pinning the adapted revision.
-# The scope of LICENSE.zlib for the manual excerpt in
-# dev/restinio/transforms/zlib.hpp remains unresolved.
+# path2regex/path2regex.hpp adapts pillarjs/path-to-regexp (MIT)
+# without naming a revision. NOTICE.zlib covers the zlib manual
+# excerpts in dev/restinio/transforms/zlib.hpp (Zlib).
+license = "BSD-3-Clause AND MIT AND Zlib AND LicenseRef-IETF-RFC3667-Code AND LicenseRef-IETF-TLP-4.0-Code"
 include = [
   "LICENSE",
   "LICENSE.path-to-regexp",
+  "NOTICE.IETF",
+  "NOTICE.zlib",
   "dev/restinio",
   "patches",
 ]
