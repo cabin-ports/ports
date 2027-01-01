@@ -1,0 +1,43 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,40 @@
++"How to get the error message from the error code returned by GetLastError()?"
++Stack Overflow answer by Jamin Grey.
++https://stackoverflow.com/users/1177073
++https://stackoverflow.com/a/17387176
++https://stackoverflow.com/revisions/17387176/3
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In src/dynamic_load_windows.cpp, OpenTracing made GetLastErrorAsString
++static and reformatted it.
++
++"Simple JSON string escape for C++?"
++Stack Overflow answer by vog.
++https://stackoverflow.com/users/19163
++https://stackoverflow.com/a/33799784
++https://stackoverflow.com/revisions/33799784/7
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In mocktracer/src/json.cpp, WriteEscapedString writes quoted string_view
++data to an output stream. It uses a range loop, raw strings, static_cast
++and the general control-character escape for form feed.
++
++"How do I convert between big-endian and little-endian values in C++?"
++Stack Overflow answer by Alexandre C.
++https://stackoverflow.com/users/373025
++https://stackoverflow.com/a/4956493
++https://stackoverflow.com/revisions/4956493/2
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In mocktracer/src/utility.cpp, the matching template is renamed SwapEndian,
++given internal linkage and reformatted.
++
++"Detecting endianness programmatically in a C++ program"
++Stack Overflow answer by David Cournapeau.
++https://stackoverflow.com/users/11465
++https://stackoverflow.com/a/1001373
++https://stackoverflow.com/revisions/1001373/3
++CC BY-SA 2.5  https://creativecommons.org/licenses/by-sa/2.5/
++
++In mocktracer/src/utility.cpp, IsBigEndian renames the function, adds
++static, changes the return type to bool and uses an empty parameter list.

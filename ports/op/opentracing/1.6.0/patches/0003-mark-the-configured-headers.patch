@@ -1,0 +1,8 @@
+--- a/include/opentracing/version.h
++++ b/include/opentracing/version.h
+@@ -0,0 +1,1 @@
++/* On 2026-12-30 Cabin filled in the version and ABI numbers. */
+--- a/include/opentracing/config.h
++++ b/include/opentracing/config.h
+@@ -0,0 +1,1 @@
++/* On 2026-12-30 Cabin enabled dynamic loading. */
