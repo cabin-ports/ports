@@ -1,0 +1,81 @@
+--- /dev/null
++++ b/NOTICE.IETF
+@@ -0,0 +1,78 @@
++The comments in three files under dev/restinio/ quote and annotate
++the URI grammar in RFC 3986.
++
++    helpers/http_field_parsers/host.hpp
++    uri_helpers.hpp
++    utils/percent_encoding.hpp
++
++RFC 3986, Uniform Resource Identifier (URI): Generic Syntax
++T. Berners-Lee, R. Fielding and L. Masinter, January 2005
++https://www.rfc-editor.org/rfc/rfc3986
++
++Full Copyright Statement
++
++   Copyright (C) The Internet Society (2005).
++
++   This document is subject to the rights, licenses and restrictions
++   contained in BCP 78, and except as set forth therein, the authors
++   retain all their rights.
++
++   This document and the information contained herein are provided on an
++   "AS IS" basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS
++   OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET
++   ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED,
++   INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE
++   INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED
++   WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
++
++The comments under dev/restinio/helpers/http_field_parsers/ also quote
++and adapt grammar from these documents.
++
++content-disposition.hpp
++    RFC 5987, Character Set and Language Encoding for Hypertext Transfer
++    Protocol (HTTP) Header Field Parameters, J. Reschke, 2010
++    https://www.rfc-editor.org/rfc/rfc5987
++
++accept.hpp and media-type.hpp
++    RFC 7231, Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content
++    R. Fielding and J. Reschke, editors, 2014
++    https://www.rfc-editor.org/rfc/rfc7231
++
++range.hpp
++    RFC 7233, Hypertext Transfer Protocol (HTTP/1.1): Range Requests
++    R. Fielding, Y. Lafon and J. Reschke, editors, 2014
++    https://www.rfc-editor.org/rfc/rfc7233
++
++authorization.hpp
++    RFC 7235, Hypertext Transfer Protocol (HTTP/1.1): Authentication
++    R. Fielding and J. Reschke, editors, 2014
++    https://www.rfc-editor.org/rfc/rfc7235
++
++Copyright (c) 2010, 2014 IETF Trust and the persons identified as authors of the
++code. All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are met:
++
++• Redistributions of source code must retain the above copyright notice,
++  this list of conditions and the following disclaimer.
++
++• Redistributions in binary form must reproduce the above copyright notice,
++  this list of conditions and the following disclaimer in the documentation
++  and/or other materials provided with the distribution.
++
++• Neither the name of Internet Society, IETF or IETF Trust, nor the names of
++  specific contributors, may be used to endorse or promote products derived
++  from this software without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS”
++AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
++LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
++POSSIBILITY OF SUCH DAMAGE.
