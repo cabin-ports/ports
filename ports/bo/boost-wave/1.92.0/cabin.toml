@@ -6,14 +6,7 @@ strip-prefix = "wave-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-#
-# The mcpp V2.5 test in t_6_070.cpp refers to a license at the end of the
-# file, but the text is missing. Patch 0002 includes the notice from the
-# adjacent mcpp V2.5 test in t_6_069.cpp.
-patches = [
-  "patches/0001-add-the-boost-software-license-text.patch",
-  "patches/0002-include-the-mcpp-notice-for-test-6-070.patch",
-]
+patches = ["patches/0001-add-the-boost-software-license-text.patch"]
 
 [package]
 name = "cabin-ports/boost-wave"
@@ -21,9 +14,10 @@ version = "1.92.0"
 description = "Read C99 and C++ preprocessor output through iterators."
 repository = "https://github.com/boostorg/wave"
 keywords = ["preprocessor", "boost"]
-license = "BSL-1.0 AND BSD-2-Clause"
-# 126 files in test/testwave/testfiles carry Kiyoshi Matsui's mcpp notice.
-# Terms for tests taken from the C++ standard, WG14 N1911, a C++ proposal and a tweet remain unresolved.
+license = "BSL-1.0"
+# Omit the upstream test suite, including its drivers, Jamfiles and
+# BSD-2-Clause mcpp fixtures. The Boost.Build all target needs test/.
+# Cabin builds the library and runs its own consumer test.
 # `include` leaves out doc/, which nothing here builds: doc/theme/uc.gif is clip
 # art of unknown origin.
 include = [
@@ -43,10 +37,8 @@ include = [
   "meta",
   "samples",
   "src",
-  "test",
   "tool",
   "LICENSE_1_0.txt",
-  "NOTICE.mcpp.txt",
   "patches",
 ]
 
