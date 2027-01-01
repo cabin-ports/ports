@@ -3,9 +3,18 @@ url = "https://github.com/baresip/re/archive/refs/tags/v4.13.0.tar.gz"
 checksum = "sha256:3e62b66cb833f22561ec3351647efb3c488766978d72f56de1039a7e5ddf70a9"
 format = "tar.gz"
 strip-prefix = "re-4.13.0"
-# The patch adds FFmpeg/FFmpeg n2.1's COPYING.LGPLv2.1, SHA-256
+# Patch 0001 adds FFmpeg/FFmpeg n2.1's COPYING.LGPLv2.1, SHA-256
 # b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe
-patches = ["patches/0001-add-the-lgpl-text.patch"]
+# Patch 0002 adds NOTICE.FFmpeg with the header of FFmpeg/FFmpeg n2.1
+# libavformat/avc.c for the adapted scan in src/h264/nal.c and marks
+# the change there.
+# src/rtp/source.c adapts the sequence checks, packet loss and jitter
+# calculations in RFC 3550, Appendix A. NOTICE.RFC3550 quotes the Full
+# Copyright Statement from https://www.rfc-editor.org/rfc/rfc3550.
+patches = [
+  "patches/0001-add-the-lgpl-text.patch",
+  "patches/0002-credit-the-start-code-scan-and-rtp-checks.patch",
+]
 
 [package]
 name = "cabin-ports/baresip-libre"
@@ -15,11 +24,21 @@ repository = "https://github.com/baresip/re"
 keywords = ["async", "communications"]
 # src/crc32/crc32.c retains Gary S. Brown's unrestricted-use grant
 # for the code and tables, including when the build uses zlib.
-# The LGPL term is for the FFmpeg scan in src/h264/nal.c:153-204.
-# The exact source, attribution and change dates remain unresolved.
-# The terms for the RFC 7714 quotation in src/srtp/srtcp.c:252-256 are unresolved.
-license = "BSD-3-Clause AND LGPL-2.1-or-later AND LicenseRef-Gary-S-Brown"
-include = ["COPYING.LGPLv2.1", "LICENSE", "include", "patches", "rem", "src"]
+# The LGPL term covers the FFmpeg scan in src/h264/nal.c. The source
+# identifies FFmpeg without naming a revision or date of adaptation.
+# src/srtp/srtcp.c quotes RFC 7714 section 9 on authentication and
+# optional encryption of SRTCP packets.
+license = "BSD-3-Clause AND LGPL-2.1-or-later AND LicenseRef-Gary-S-Brown AND LicenseRef-Internet-Society-RFC3550"
+include = [
+  "COPYING.LGPLv2.1",
+  "LICENSE",
+  "NOTICE.FFmpeg",
+  "NOTICE.RFC3550",
+  "include",
+  "patches",
+  "rem",
+  "src",
+]
 
 [dependencies]
 "cabin-ports/openssl" = "=4.1.0"
