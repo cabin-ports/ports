@@ -6,7 +6,15 @@ strip-prefix = "opentracing-cpp-1.6.0"
 # The bundled variant/recursive_wrapper.hpp refers to this license.
 # LICENSE_1_0.txt is https://www.boost.org/LICENSE_1_0.txt (SHA-256
 # c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-license.patch"]
+# Credit the examples for Windows errors, JSON escapes and byte order from
+# https://stackoverflow.com/a/17387176, https://stackoverflow.com/a/33799784,
+# https://stackoverflow.com/a/4956493 and https://stackoverflow.com/a/1001373.
+# Mark the resulting headers after filling the version and build settings.
+patches = [
+  "patches/0001-add-the-boost-license.patch",
+  "patches/0002-credit-the-windows-and-mock-tracer-helpers.patch",
+  "patches/0003-mark-the-configured-headers.patch",
+]
 
 [[package.upstream.copy]]
 from = "version.h.in"
@@ -27,19 +35,18 @@ version = "1.6.0"
 description = "Instrument C++ programs with the OpenTracing API."
 repository = "https://github.com/opentracing/opentracing-cpp"
 keywords = ["tracing", "c++"]
-# src/dynamic_load_windows.cpp:12-31 (GetLastErrorAsString) and
-# mocktracer/src/json.cpp (WriteEscapedString) credit or follow
-# https://stackoverflow.com/a/17387176 and https://stackoverflow.com/a/33799784
-# (CC BY-SA 3.0). Their attribution remains unresolved.
-# mocktracer/src/utility.cpp:10 and :30, include/opentracing/util.h:44, the GCC
-# macro at src/dynamic_load_unix.cpp:28 and the table at
-# mocktracer/src/base64.cpp:20 credit outside sources; their copyright
-# significance is uncertain.
-license = "Apache-2.0 AND MIT AND BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0"
+# GetLastErrorAsString, WriteEscapedString and SwapEndian adapt CC BY-SA 3.0
+# examples. The SwapEndian template matches answer 4956493, though utility.cpp
+# links to 105339. IsBigEndian in the same file follows a CC BY-SA 2.5 example.
+# Other credits identify a method (clock conversion in util.h), a GCC
+# version test in dynamic_load_unix.cpp and the reverse Base64 alphabet
+# in mocktracer/src/base64.cpp, where every non-alphabet byte maps to 64.
+license = "Apache-2.0 AND MIT AND BSD-3-Clause AND BSL-1.0 AND CC-BY-SA-3.0 AND CC-BY-SA-2.5"
 include = [
   "LICENSE_1_0.txt",
   "LICENSE",
   "AUTHORS",
+  "NOTICE.StackOverflow",
   "include",
   "src",
   "mocktracer/LICENSE.apache",
