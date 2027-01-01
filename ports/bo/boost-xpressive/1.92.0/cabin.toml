@@ -6,10 +6,11 @@ strip-prefix = "xpressive-boost-1.92.0"
 # Patch 0001 adds LICENSE_1_0.txt, the license text that the sources name and this
 # archive lacks, from boostorg/boost at tag boost-1.92.0
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-# Patch 0002 adds the Boost.Regex 1.92.0 notices for the Windows guard in
-# xpressive_fwd.hpp, the cases in test/regress.txt and the Concepts chapter.
-# It quotes include/boost/regex/config.hpp:3-8, test/regress/test_tricky_cases.cpp:3-8
-# and doc/concepts.qbk:2-5 from Regex, respectively.
+# Patch 0002 adds Boost.Regex 1.92.0 notices for the Windows guard
+# in xpressive_fwd.hpp and the cases in test/regress.txt. It quotes
+# include/boost/regex/config.hpp:3-8 and test/regress/test_tricky_cases.cpp:3-8.
+# It also carries the credit from Regex doc/concepts.qbk:2-5 for the
+# upstream Concepts chapter, which this package omits.
 patches = [
   "patches/0001-add-the-boost-software-license-text.patch",
   "patches/0002-add-boost-regex-notices.patch",
@@ -22,8 +23,51 @@ description = "Express regular expressions as strings or C++ expressions."
 repository = "https://github.com/boostorg/xpressive"
 keywords = ["regex", "boost"]
 license = "BSL-1.0"
-# Terms for the N1429 adaptation in doc/concepts.qbk:330-331 remain unresolved.
-# Terms for the RegxLib patterns in perf/ remain unresolved. B2 builds perf in the all target.
+# Omit perf/ with its RegxLib patterns and doc/concepts.qbk, which
+# adapts N1429. The Boost.Build all target needs perf/. Rebuilding
+# the upstream manual needs the benchmark results and the chapter.
+# Cabin builds neither the benchmarks nor the manual.
+include = [
+  ".gitattributes",
+  ".github",
+  ".travis.yml",
+  "BOOST_REGEX_NOTICE.txt",
+  "CMakeLists.txt",
+  "LICENSE_1_0.txt",
+  "build.jam",
+  "doc/Jamfile.v2",
+  "doc/acknowledgements.qbk",
+  "doc/actions.qbk",
+  "doc/dynamic_regexes.qbk",
+  "doc/examples.qbk",
+  "doc/grammars.qbk",
+  "doc/history.qbk",
+  "doc/installation.qbk",
+  "doc/introduction.qbk",
+  "doc/matching.qbk",
+  "doc/named_captures.qbk",
+  "doc/nyi.qbk",
+  "doc/perf.qbk",
+  "doc/preface.qbk",
+  "doc/quick_start.qbk",
+  "doc/regexpp_diffs.qbk",
+  "doc/results.qbk",
+  "doc/static_regexes.qbk",
+  "doc/substitutions.qbk",
+  "doc/symbols.qbk",
+  "doc/tips_n_tricks.qbk",
+  "doc/tokenization.qbk",
+  "doc/tracking_ptr.qbk",
+  "doc/traits.qbk",
+  "doc/xpressive.qbk",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "patches",
+  "test",
+  "tools",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
