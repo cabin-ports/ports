@@ -3,6 +3,13 @@ url = "https://github.com/SFML/SFML/archive/refs/tags/3.0.2.tar.gz"
 checksum = "sha256:0034e05f95509e5d3fb81b1625713e06da7b068f210288ce3fd67106f8f46995"
 format = "tar.gz"
 strip-prefix = "SFML-3.0.2"
+# The patch includes the Apache 2.0 license for the Vulkan headers and
+# EGL fragment, the README from jpeg-6b and a note on the IDCT changes.
+# The README is from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+# (SHA-256 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+# The license is from https://www.apache.org/licenses/LICENSE-2.0.txt
+# (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = ["patches/0001-include-component-notices.patch"]
 
 [package]
 name = "cabin-ports/sfml"
@@ -16,7 +23,11 @@ keywords = ["window", "graphics", "audio", "network", "game"]
 # of MIT and the Unlicense; miniaudio, of the Unlicense and MIT-0; minimp3,
 # CC0-1.0; vulkan and part of glad/egl.h, Apache-2.0; and the notice of
 # khrplatform.h in glad's headers.
-license = "Zlib AND (MIT OR Unlicense) AND (Unlicense OR MIT-0) AND CC0-1.0 AND Apache-2.0 AND LicenseRef-khrplatform"
+# The JPEG decoder in stb_image.h adapts IJG's jidctint.c. The header
+# names no release. The arithmetic matches jpeg-6b and earlier releases.
+# Public domain credits include Tonic's pink noise in miniaudio.h
+# and Jon Olick's JPEG writer in stb_image_write.h.
+license = "Zlib AND (MIT OR Unlicense) AND (Unlicense OR MIT-0) AND CC0-1.0 AND Apache-2.0 AND LicenseRef-khrplatform AND IJG AND LicenseRef-PublicDomain"
 include = [
   "extlibs/headers/glad",
   "extlibs/headers/miniaudio",
@@ -25,6 +36,10 @@ include = [
   "extlibs/headers/vulkan",
   "include",
   "license.md",
+  "patches",
+  "LICENSE-Apache-2.0.txt",
+  "NOTICE.IJG",
+  "README.IJG-6b",
   "readme.md",
   "src",
 ]
