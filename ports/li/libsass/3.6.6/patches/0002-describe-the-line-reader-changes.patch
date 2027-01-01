@@ -1,0 +1,7 @@
+--- a/NOTICE.StackOverflow
++++ b/NOTICE.StackOverflow
+@@ -6,0 +7,4 @@
++
++The community wiki version includes Jimbo's sentry edit.
++https://stackoverflow.com/revisions/6089413/20
++LibSass gives safeGetline internal linkage with static and changes indentation.
