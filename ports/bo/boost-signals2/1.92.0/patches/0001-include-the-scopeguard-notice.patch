@@ -1,0 +1,30 @@
+--- /dev/null
++++ b/NOTICE.ScopeGuard
+@@ -0,0 +1,27 @@
++include/boost/signals2/detail/scope_guard.hpp
++
++Boost.Signals2 credits ScopeGuard.h from Andrei Alexandrescu and
++Petru Marginean, “Generic<Programming>: Change the Way You Write
++Exception-Safe Code - Forever”, C/C++ Users Journal, December 2000.
++
++The header describes changes to formatting and naming. It drops
++RefHolder and ByRef in favor of Boost.Ref, removes the static make_guard
++and make_obj_guard functions and makes some constructors public.
++
++The edition of ScopeGuard.h used by Boost.Signals2 is unknown.
++The following notice is from include/loki/ScopeGuard.h in Loki
++at commit 1fcc65643fd898eeeaebb38884778fbbd41def50.
++
++////////////////////////////////////////////////////////////////////////////////
++// The Loki Library
++// Copyright (c) 2000 Andrei Alexandrescu
++// Copyright (c) 2000 Petru Marginean
++// Copyright (c) 2005 Joshua Lehrer
++//
++// Permission to use, copy, modify, distribute and sell this software for any 
++//     purpose is hereby granted without fee, provided that the above copyright 
++//     notice appear in all copies and that both that copyright notice and this 
++//     permission notice appear in supporting documentation.
++// The author makes no representations about the 
++//     suitability of this software for any purpose. It is provided "as is" 
++//     without express or implied warranty.

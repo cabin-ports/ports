@@ -3,6 +3,10 @@ url = "https://github.com/boostorg/signals2/archive/refs/tags/boost-1.92.0.tar.g
 checksum = "sha256:af117b4fbcee44537d97c91d21fa88737b00e30a4b3e29483f28bd2f98b70fc1"
 format = "tar.gz"
 strip-prefix = "signals2-boost-1.92.0"
+# Patch 0001 copies the notice from include/loki/ScopeGuard.h:1-13 in
+# snaewe/loki-lib at 1fcc65643fd898eeeaebb38884778fbbd41def50.
+# The header in Boost.Signals2 does not identify the edition it used.
+patches = ["patches/0001-include-the-scopeguard-notice.patch"]
 
 [package]
 name = "cabin-ports/boost-signals2"
@@ -10,9 +14,31 @@ version = "1.92.0"
 description = "Connect signals to callbacks through thread-safe slots."
 repository = "https://github.com/boostorg/signals2"
 keywords = ["signals", "boost"]
-# Terms for the original ScopeGuard.h credited in detail/scope_guard.hpp:27-46
-# remain unresolved.
-license = "BSL-1.0"
+# LicenseRef-ScopeGuard identifies the Loki notice in NOTICE.ScopeGuard
+# for the adaptation in detail/scope_guard.hpp. The exact edition of
+# ScopeGuard.h used upstream is unknown.
+license = "BSL-1.0 AND LicenseRef-ScopeGuard"
+include = [
+  ".codecov.yml",
+  ".drone",
+  ".drone.star",
+  ".gitattributes",
+  ".github",
+  ".travis.yml",
+  "CMakeLists.txt",
+  "LICENSE",
+  "NOTICE.ScopeGuard",
+  "README.md",
+  "appveyor.yml",
+  "build.jam",
+  "doc",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "patches",
+  "test",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
