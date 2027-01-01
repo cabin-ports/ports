@@ -5,7 +5,15 @@ format = "tar.gz"
 strip-prefix = "usrsctp-0.9.5.0"
 # Patch 0001 pairs the copyright in usrsctplib/netinet/sctp_crc32.c:85
 # with the three-clause text from https://opensource.org/license/bsd-3-clause
-patches = ["patches/0001-include-the-intel-crc-notice.patch"]
+# Patch 0002 includes the H-TCP record from FreeBSD commit
+# b7a446b8b7d1c6442b086a0e3dd329413e0ef87d (sys/netinet/sctp_cc_functions.h)
+# and notices from FreeBSD 8.0 sys/kern/{uipc_mbuf2,kern_mbuf,kern_subr}.c,
+# sys/i386/include/atomic.h, lib/libc/net/sctp_sys_calls.c,
+# sys/netinet6/in6.c and FreeBSD 7.0 sys/vm/uma_int.h.
+patches = [
+  "patches/0001-include-the-intel-crc-notice.patch",
+  "patches/0002-include-the-freebsd-and-htcp-notices.patch",
+]
 
 # The one header upstream installs (usrsctplib/CMakeLists.txt:192);
 # usrsctplib/ also holds the private headers, so it is not the consumer
@@ -28,7 +36,15 @@ keywords = ["sctp", "networking"]
 # For the CRC tables, usrsctplib/netinet/sctp_crc32.c:84-94 cites the
 # BSD license. NOTICE.Intel includes all three conditions.
 license = "BSD-3-Clause AND BSD-2-Clause AND DOC"
-include = ["LICENSE.md", "NOTICE.Intel", "include", "patches", "usrsctplib"]
+include = [
+  "LICENSE.md",
+  "NOTICE.FreeBSD",
+  "NOTICE.HTCP",
+  "NOTICE.Intel",
+  "include",
+  "patches",
+  "usrsctplib",
+]
 # Upstream builds C99 (CMakeLists.txt:196); C11 is the oldest standard Cabin
 # can lower for MSVC.
 c-standard = "c11"
