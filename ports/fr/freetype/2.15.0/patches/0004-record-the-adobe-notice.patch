@@ -1,0 +1,6 @@
+--- a/docs/CABIN-CHANGES.txt
++++ b/docs/CABIN-CHANGES.txt
+@@ -19,2 +19,2 @@
+ The port adds cabin.toml, LICENSE_1_0.txt for dlg, docs/NOTICE.OpenGroup
+-for the PCF driver and this document.
++for the PCF driver, NOTICE.Adobe for the glyph data and this document.

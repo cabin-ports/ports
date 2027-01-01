@@ -12,9 +12,15 @@ strip-prefix = "freetype-2.15.0"
 # supporting notice from src/pcf/pcfutil.c:3-23 and the dlg license
 # from https://www.boost.org/LICENSE_1_0.txt (SHA-256
 # c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
+# 0003 pairs the copyright in adobe-type-tools/agl-aglfn's glyphlist.txt
+# and zapfdingbats.txt with that project's unmodified LICENSE.md
+# (SHA-256 58147d341e7a34aa2196862395a34d2fd95716c41d5ed26efb59ab0e12f92089).
+# 0004 lists NOTICE.Adobe in the change record added by 0002.
 patches = [
   "patches/0001-detect-apple-hvf.patch",
   "patches/0002-add-freetype-notices.patch",
+  "patches/0003-include-the-adobe-glyph-notice.patch",
+  "patches/0004-record-the-adobe-notice.patch",
 ]
 
 [package]
@@ -26,15 +32,17 @@ keywords = ["fonts", "graphics"]
 license = "(FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND BSL-1.0 AND MIT AND MIT-Modern-Variant AND MIT-open-group AND Zlib AND bcrypt-Solar-Designer"
 # LICENSE.TXT offers the FreeType License (docs/FTL.TXT) or the GPLv2
 # (docs/GPLv2.TXT).
-# BSL-1.0 covers the dlg headers and source. The Adobe glyph data in
-# src/tools/glnames.py and src/psnames/pstables.h and the gnulib intprops.h
-# condition in include/freetype/internal/compiler-macros.h:112-121 have
-# unresolved source revisions and notice requirements.
-# The explicit source list omits five unused maintenance files,
-# including two callers of tools with unresolved credits.
+# BSL-1.0 covers the dlg headers and source. NOTICE.Adobe covers the
+# glyph data in src/tools/glnames.py and the generated table in
+# src/psnames/pstables.h. The gnulib credit in
+# include/freetype/internal/compiler-macros.h:112-121 refers to the
+# compiler version tests for typeof.
+# The explicit source list omits the five unused maintenance files
+# named in docs/CABIN-CHANGES.txt.
 include = [
   "LICENSE.TXT",
   "LICENSE_1_0.txt",
+  "NOTICE.Adobe",
   "builds/unix/ftsystem.c",
   "builds/windows/ftdebug.c",
   "builds/windows/ftsystem.c",
