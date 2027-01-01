@@ -3,6 +3,8 @@ url = "https://github.com/uber/h3/archive/refs/tags/v4.6.0.tar.gz"
 checksum = "sha256:071be536307b9d6c84e3c024ed9aa4b35f8af5a1eff7f1238c04831fa4a77e68"
 format = "tar.gz"
 strip-prefix = "h3-4.6.0"
+# 0001 marks the configured header (Apache-2.0 section 4(b)).
+patches = ["patches/0001-mark-the-configured-header.patch"]
 
 # The copy step fills in h3api.h at its installed path (consumers write
 # #include <h3/h3api.h>) as CMake's configure_file would: the three version
@@ -19,12 +21,12 @@ version = "4.6.0"
 description = "Index geographic locations on a hierarchy of hexagonal grids."
 repository = "https://github.com/uber/h3"
 keywords = ["geospatial", "indexing"]
-# src/h3lib/lib/polygon.c:236 credits jeffreythompson.org for lineCrossesLine
-# and mathExtensions.c:23 credits StackOverflow for _ipow; their copyright
-# significance is uncertain.
+# src/h3lib/lib/polygon.c credits jeffreythompson.org for the line intersection
+# formula in lineCrossesLine. In the same directory, mathExtensions.c credits
+# Stack Overflow for exponentiation by squaring in _ipow.
 # h3Assert.h reproduces the SQLite blessing for its adapted assertions.
 license = "Apache-2.0 AND blessing"
-include = ["LICENSE", "NOTICE", "include", "src/h3lib"]
+include = ["LICENSE", "NOTICE", "include", "patches", "src/h3lib"]
 # Upstream's CMake build (CMakeLists.txt:385) requires C99 of consumers and
 # sets no implementation standard; C11 is the oldest Cabin can lower for MSVC.
 c-standard = "c11"

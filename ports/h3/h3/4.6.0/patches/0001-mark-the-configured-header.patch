@@ -1,0 +1,4 @@
+--- a/include/h3/h3api.h
++++ b/include/h3/h3api.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the H3 version. */
