@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,8 @@
++Jarod42 — Stack Overflow answer to “How to concatenate a const char* in compile time”
++https://stackoverflow.com/a/20973438
++https://stackoverflow.com/revisions/20973438/1
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++In include/cereal/types/tuple.hpp, cereal adapted the character array to
++prefix tuple_element, changed its size and initialization, and moved c_str
++to tuple_element_name.
++The adapted code remains under CC BY-SA 3.0.
+--- a/include/cereal/external/base64.hpp
++++ b/include/cereal/external/base64.hpp
+@@ -0,0 +1,1 @@
++// cereal changed the namespace, header guard and GCC diagnostics. Marked by cabin-ports on 2026-12-30.
