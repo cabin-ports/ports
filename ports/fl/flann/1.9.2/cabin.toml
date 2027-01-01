@@ -6,7 +6,17 @@ strip-prefix = "flann-1.9.2"
 # Patch 0001 supplies LICENSE_1_0.txt as referenced by any.h,
 # from https://www.boost.org/LICENSE_1_0.txt
 # (sha256:c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566).
-patches = ["patches/0001-add-the-boost-software-license-text.patch"]
+# Patch 0002 copies lines 1-41 of the following files in
+# https://github.com/opencv/opencv/tree/3ac48de18300514fffb7ec404130449617208f53/modules/features2d
+# into NOTICE.OpenCV-brief and NOTICE.OpenCV-features2d, respectively.
+# src/brief.cpp
+# sha256:68ebc86968b9883f711cc0f8bfd2eab10208e83702e60e477212863a435e467d
+# include/opencv2/features2d/features2d.hpp
+# sha256:37bad30a26fa41a955d6c0403700a19452ae88e9318c8221bcf42aace0a4508d
+patches = [
+  "patches/0001-add-the-boost-software-license-text.patch",
+  "patches/0002-include-the-opencv-notices.patch",
+]
 
 # The 1.9.2 release tag, as conan-center-index packages it.  vcpkg's pin,
 # master f9caaf6, adds CUDA and CMake changes; outside CUDA it differs only
@@ -24,9 +34,17 @@ keywords = ["search", "nearest-neighbor"]
 # COPYING states BSD-3-Clause. algorithms/center_chooser.h and
 # util/serialization.h have no license header. The other sources state
 # BSD-2-Clause except for util/any.h, which states BSL-1.0.
+# algorithms/dist.h:468 credits OpenCV's brief.cpp. HammingLUT and
+# HammingPopcnt share code with brief.cpp in OpenCV 3ac48de. HammingLUT
+# also shares comments with features2d.hpp. Both OpenCV files state
+# BSD-3-Clause with different years for Willow Garage. FLANN names no
+# revision.
 # In 2015 serialization.h credited LZ4's blockStreaming_doubleBuffer.c,
 # which names Takayuki Matsuoka. LZ4 marked its examples GPL-v2 in 2016.
-# Whether those terms apply here remains unresolved.
+# SaveArchive and LoadArchive in util/serialization.h:379,553 credit
+# the example as their starting point. FLANN uses the LZ4 streaming API
+# with its own headers. SaveArchive records the first compressed size
+# in first_block_size and prefixes later blocks with their sizes.
 license = "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0"
 # The CPU library's sources and headers.  Not shipped: the CUDA index
 # (algorithms/kdtree_cuda_*, util/cuda/, and util/cutil_math.h, which is
@@ -36,6 +54,8 @@ license = "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0"
 include = [
   "COPYING",
   "LICENSE_1_0.txt",
+  "NOTICE.OpenCV-brief",
+  "NOTICE.OpenCV-features2d",
   "patches",
   "src/cpp/flann/algorithms/all_indices.h",
   "src/cpp/flann/algorithms/autotuned_index.h",
