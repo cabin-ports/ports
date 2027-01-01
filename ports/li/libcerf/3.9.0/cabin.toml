@@ -51,8 +51,9 @@ version = "3.9.0"
 description = "Evaluate complex error functions and related special functions."
 repository = "https://jugit.fz-juelich.de/mlz/lib/cerf"
 keywords = ["math", "numerics"]
-# lib/defs.h:91 credits newos's sh4 frexp.c for frexp2; its copyright
-# significance is uncertain.
+# lib/defs.h credits NewOS's SH4 frexp.c for frexp2. The fast path
+# assumes positive finite inputs and uses shifts and masks to read and
+# reset the binary64 exponent field.
 license = "MIT"
 include = ["CHANGELOG", "LICENSE", "README.md", "include", "lib"]
 # CMakeLists.txt:41 and :45-46 state C11 and C++20.
