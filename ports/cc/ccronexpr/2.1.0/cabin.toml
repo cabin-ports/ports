@@ -10,8 +10,10 @@ version = "2.1.0"
 description = "Parse cron expressions and compute the next scheduled time in C."
 repository = "https://github.com/exander77/supertinycron"
 keywords = ["cron", "scheduling"]
-# ccronexpr.c:93 credits adobe/chromium for the Android timegm fallback; its
-# copyright significance is uncertain.
+# ccronexpr.c:92-98 links adobe/chromium's os_compat_android.cc
+# (cfe5bf0b). The UTC branch guarded by defined(ANDROID) and
+# !defined(__LP64__) calls timegm64 and returns -1 for results
+# outside the time_t range.
 license = "Apache-2.0"
 include = ["LICENSE.txt", "ccronexpr.c", "ccronexpr.h"]
 
