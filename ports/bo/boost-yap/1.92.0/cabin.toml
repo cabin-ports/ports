@@ -3,9 +3,9 @@ url = "https://github.com/boostorg/yap/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:e86071098a06fa2faea1549aba5a77617c52adc50be2e5adae24dddc7243e183"
 format = "tar.gz"
 strip-prefix = "yap-boost-1.92.0"
-# doc/examples.qbk credits Boost.Proto. Eleven examples share code with
-# Proto examples. The patch adds their common notice from Boost.Proto
-# 1.92.0, example/calc1.cpp:2-4.
+# doc/examples.qbk credits Boost.Proto. The patch adds the common
+# notice for the retained Proto examples from Boost.Proto 1.92.0,
+# example/calc1.cpp:2-4.
 patches = ["patches/0001-add-boost-proto-notice.patch"]
 
 [package]
@@ -15,7 +15,48 @@ description = "Build expression templates using C++14 or later."
 repository = "https://github.com/boostorg/yap"
 keywords = ["expressions", "boost"]
 license = "BSL-1.0 AND MIT"
-# Proto credits PETE in mixed, tarray, vec3 and vector. Further notices remain unresolved.
+# Omit the mixed, tarray, vec3 and vector examples, whose Proto
+# counterparts credit PETE, and the CMake list for all examples.
+# The upstream manual needs the four examples. Standalone CMake
+# needs -DYAP_BUILD_EXAMPLE=OFF here, which also skips perf/.
+include = [
+  ".clang-format",
+  ".drone",
+  ".drone.star",
+  ".gitattributes",
+  ".github",
+  ".travis.yml",
+  "CMakeLists.txt",
+  "LICENSE_1_0.txt",
+  "NOTICE.boost-proto.txt",
+  "README.md",
+  "appveyor.yml",
+  "build.jam",
+  "cmake",
+  "doc",
+  "example/autodiff_example.cpp",
+  "example/autodiff_library",
+  "example/calc1.cpp",
+  "example/calc2a.cpp",
+  "example/calc2b.cpp",
+  "example/calc3.cpp",
+  "example/future_group.cpp",
+  "example/hello_world.cpp",
+  "example/hello_world_redux.cpp",
+  "example/lazy_vector.cpp",
+  "example/let.cpp",
+  "example/map_assign.cpp",
+  "example/minimal.cpp",
+  "example/pipable_algorithms.cpp",
+  "example/self_evaluation.cpp",
+  "example/transform_terminals.cpp",
+  "include",
+  "index.html",
+  "meta",
+  "patches",
+  "perf",
+  "test",
+]
 
 [dependencies]
 "cabin-ports/boost-hana" = "=1.92.0"
