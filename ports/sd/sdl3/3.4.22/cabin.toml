@@ -3,6 +3,23 @@ url = "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3
 checksum = "sha256:60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
 format = "tar.gz"
 strip-prefix = "SDL3-3.4.22"
+patches = [
+  # For the Khronos headers, https://www.apache.org/licenses/LICENSE-2.0.txt
+  # (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+  "patches/0001-include-the-apache-license.patch",
+  # For GetDefaultStride in SDL_camera_mediafoundation.c, LICENSE-CODE from
+  # MicrosoftDocs/win32 at 6f7f173ccecd0cdfe9efe7f1e4b5a7ccaad3d404
+  # (SHA-256 91f7258203fd43ba6d6f7f72b644eaedee9e3430f035c053beb6f34052f045e2).
+  "patches/0002-include-the-microsoft-code-license.patch",
+  # Describe the changes to the inverse transform in src/video/stb_image.h
+  # and include the README from https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+  # (SHA-256 4cf9c190f184019b61c36bcc49d4a24ffeb2a838c6f1690d6c4db14cfb2d0478).
+  "patches/0003-include-the-ijg-notices.patch",
+  # The notices in src/video/x11/xsettings-client.c and .h (lines 2-20)
+  # and wayland-protocols/text-input-unstable-v3.xml (lines 5-29) must
+  # also appear in supporting documentation.
+  "patches/0004-include-the-window-system-notices.patch",
+]
 
 # build.c does what upstream's CMakeLists.txt does on Linux: it finds the
 # development files of the optional libraries, writes SDL_build_config.h, and
@@ -29,11 +46,30 @@ keywords = ["window", "graphics", "audio", "gamepad", "game"]
 # stb_image.h's of two; the Unlicense (miniz.h); HPND-sell-variant
 # (xsettings-client.c, text-input-unstable-v3.xml); CC0-1.0 (SDL_strtokr.c);
 # and public domain (such as SDL_murmur3.c and SDL_malloc.c).
-license = "Zlib AND MIT AND Apache-2.0 AND BSD-3-Clause AND SunPro AND (GPL-3.0-only OR BSD-3-Clause OR HIDAPI) AND (MIT OR Unlicense) AND Unlicense AND HPND-sell-variant AND CC0-1.0 AND LicenseRef-PublicDomain"
+# LicenseRef-khrplatform covers the Khronos Materials notice in
+# khrplatform.h, SDL_opengles2_khrplatform.h, SDL_egl.h and
+# SDL_opengl_glext.h. SDL_hidapi.h retains Alan Ott's HIDAPI terms.
+# The JPEG decoder in src/video/stb_image.h adapts IJG's inverse transform.
+# libsdl-org/SDL#11591 and #11598 record permission for the Logitech
+# port under Zlib. Whether it covers every contribution remains open.
+# Redistribution questions also remain for the Linux keyboard code,
+# Wine's dfDIJoystick2, bgolus's palette shader and the adaptation of
+# John Cook's fraction algorithm in SDL_utils.c.
+# SDL_blit_slow.c:385 calls the float conversion public domain and
+# links to Stack Overflow question 76799117. The code matches answer
+# 76816560 in its NaN handling, which differs from the BSD version.
+# Permission to redistribute the newer conversion remains unresolved.
+license = "Zlib AND MIT AND Apache-2.0 AND BSD-3-Clause AND SunPro AND HIDAPI AND IJG AND LicenseRef-khrplatform AND Unlicense AND HPND-sell-variant AND CC0-1.0 AND LicenseRef-PublicDomain"
 include = [
   "CREDITS.md",
   "include",
+  "LICENSE.Apache-2.0",
+  "LICENSE.Microsoft",
   "LICENSE.txt",
+  "NOTICE.IJG",
+  "NOTICE.Windowing",
+  "patches",
+  "README.IJG-6b",
   "README.md",
   "src/atomic",
   "src/audio",
