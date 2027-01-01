@@ -15,6 +15,9 @@ strip-prefix = "libmodbus-3.2.0"
 # SPDX-License-Identifier: LGPL-2.1-or-later
 patches = [
   "patches/0002-declare-the-static-library-api-on-msvc.patch",
+  # NOTICE.strlcpy quotes the ISC notice in OpenBSD's lib/libc/string/strlcpy.c
+  # at 328f1f07242028b5b73191fde3c55ec0652eb60e, lines 4-16.
+  "patches/0003-credit-the-openbsd-strlcpy-fallback.patch",
 ]
 # The sources include <config.h>, which configure generates and
 # src/Makefile.am:5 also force-includes.  The empty config.h under cabin/,
@@ -46,10 +49,18 @@ version = "3.2.0"
 description = "Exchange data with devices using the Modbus protocol."
 repository = "https://github.com/stephane/libmodbus"
 keywords = ["modbus", "industrial"]
-# src/modbus.c:2333-2335 credits Todd C. Miller for the strlcpy it compiles
-# where the C library has none; its copyright significance is uncertain.
-license = "LGPL-2.1-or-later"
-include = ["AUTHORS", "COPYING.LESSER", "cabin/config.h", "include", "patches", "src"]
+# When HAVE_STRLCPY is undefined, src/modbus.c builds Todd C. Miller's
+# strlcpy (ISC). See NOTICE.strlcpy.
+license = "LGPL-2.1-or-later AND ISC"
+include = [
+  "AUTHORS",
+  "COPYING.LESSER",
+  "NOTICE.strlcpy",
+  "cabin/config.h",
+  "include",
+  "patches",
+  "src",
+]
 
 # libmodbus.la as src/Makefile.am builds it, with the RTU and TCP backends.
 # Consumers write <modbus.h>, as libmodbus.pc's -I${includedir}/modbus
