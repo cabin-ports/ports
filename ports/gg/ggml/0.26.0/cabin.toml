@@ -10,7 +10,12 @@ strip-prefix = "ggml-0.26.0"
 # openvinotoolkit/openvino 2025.4.0. The import revision is unspecified.
 # LICENSE.Apache-2.0 is https://www.apache.org/licenses/LICENSE-2.0.txt
 # (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
-patches = ["patches/0001-add-the-openvino-notices.patch"]
+patches = [
+  "patches/0001-add-the-openvino-notices.patch",
+  # NOTICE.Arm quotes the MIT terms in ARM-software/optimized-routines
+  # v23.01, LICENSE lines 5-26, and the credit in math/v_expf.c.
+  "patches/0002-credit-the-arm-vector-routines.patch",
+]
 # src/ggml.c:4 includes ggml-version.h, which CMake configures from
 # src/ggml-version.h.in (src/CMakeLists.txt:216).  The copy step fills it
 # as CMake writes it from this archive, which is no git checkout, so the
@@ -29,13 +34,16 @@ keywords = ["tensors", "ml"]
 # LICENSE is MIT; the MIT code the sources credit to others, the YaRN rope
 # in src/ggml-cpu/ops.cpp and include/ggml-sycl.h, keeps its copyright line.
 # In src/ggml-cpu/vec.h, exp_ps_sve comes from OpenVINO (Apache-2.0).
-# The source revision and terms of the five adaptations credited to Arm
-# at lines 1148-1379 remain unresolved.
+# Five vector exponential routines credit Arm without naming a
+# revision. The SVE overload shares nine constants with them.
+# NOTICE.Arm gives the MIT terms from Arm's choice of MIT or
+# Apache-2.0 WITH LLVM-exception.
 license = "MIT AND Apache-2.0"
 include = [
   "AUTHORS",
   "LICENSE",
   "LICENSE.Apache-2.0",
+  "NOTICE.Arm",
   "NOTICE.OpenVINO",
   "include",
   "patches",
