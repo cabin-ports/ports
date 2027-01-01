@@ -9,7 +9,15 @@ strip-prefix = "libcoap-4.3.5b"
 # HAVE_* macros that upstream's checks find.  On Windows, COAP_THREAD_SAFE is
 # off, as upstream's MSVC CI builds it (.github/workflows/main.yml:204), so
 # the library takes no locks there.
-patches = ["patches/0001-add-coap-config-h-and-coap-defines-h.patch"]
+# Patch 0002 copies the notice from Simon Tatham's listsort.c at
+# https://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.c
+# without the comment markers. Patch 0003 adds Paul Hsieh's notice
+# from https://www.azillionmonkeys.com/qed/license-oldbsd.html.
+patches = [
+  "patches/0001-add-coap-config-h-and-coap-defines-h.patch",
+  "patches/0002-add-mit-license-for-listsort-code.patch",
+  "patches/0003-add-old-bsd-license-for-superfasthash-code.patch",
+]
 
 [package]
 name = "cabin-ports/libcoap"
@@ -20,15 +28,32 @@ repository = "https://github.com/obgm/libcoap"
 keywords = ["coap", "networking"]
 # COPYING and LICENSE are BSD-2-Clause; BSD-3-Clause is SICS, RISE AB's OSCORE
 # code (src/oscore, include/oscore); BSD-1-Clause is uthash and utlist
-# (include/coap3/coap_uthash_internal.h, coap_utlist_internal.h);
+# (include/coap3/coap_uthash_internal.h, coap_utlist_internal.h).
 # LicenseRef-RFC3174-ISOC is the Internet Society's 2001 Full Copyright
 # Statement on RFC 3174's SHA-1 code in src/coap_sha1.c and
 # include/coap3/coap_sha1_internal.h.
-license = "BSD-2-Clause AND BSD-3-Clause AND BSD-1-Clause AND LicenseRef-RFC3174-ISOC"
+# In include/coap3, coap_uthash_internal.h:885 and
+# coap_utlist_internal.h:106 credit Simon Tatham's mergesort.
+# LICENSE.listsort gives the MIT notice from his listsort.c.
+# coap_uthash_internal.h:687 credits Paul Hsieh. HASH_SFH at line
+# 698 follows his SuperFastHash listing. The port uses his old-style
+# BSD option for the raw code only (LICENSE.superfasthash).
+# Hsieh's weblicense.html puts comments under his exposition terms.
+# His hash.html also offers the listing under LGPL-2.1, which this
+# package does not use. The step labels at lines 707, 716 and
+# 734 match his listing. On 2026-12-31 the maintainers reviewed
+# and kept these three labels for this version with the credit at
+# line 687.
+# coap_uthash_internal.h credits the SAX, FNV, OAT and JEN variants
+# to Julienne Walker's hashing tutorial. Walker placed the tutorials
+# in the public domain unless marked otherwise (jsw_license.aspx, 2015).
+license = "BSD-2-Clause AND BSD-3-Clause AND BSD-1-Clause AND LicenseRef-RFC3174-ISOC AND MIT AND LicenseRef-Paul-Hsieh-OLD-BSD AND LicenseRef-PublicDomain"
 include = [
   "AUTHORS",
   "COPYING",
   "LICENSE",
+  "LICENSE.listsort",
+  "LICENSE.superfasthash",
   "cabin",
   "include",
   "patches",
