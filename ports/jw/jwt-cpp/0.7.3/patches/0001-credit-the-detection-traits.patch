@@ -1,0 +1,26 @@
+--- /dev/null
++++ b/NOTICE.traits
+@@ -0,0 +1,23 @@
++Detection traits in include/jwt-cpp/jwt.h
++
++cppreference.com contributors, “std::void_t” and “std::experimental::is_detected”
++https://en.cppreference.com/w/cpp/types/void_t
++https://en.cppreference.com/w/cpp/experimental/is_detected
++
++jwt-cpp supplies fallbacks under feature checks, declares the type member of
++make_void with using instead of typedef and names the Boolean result value.
++These adaptations remain under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
++
++aniliitb10, Stack Overflow answer of 2018-12-29 to
++“How to write a trait which checks whether a type is iterable”
++https://stackoverflow.com/a/53967057
++https://stackoverflow.com/revisions/53967057/1
++
++The answer builds on the void_t example linked above. In is_iterable,
++jwt-cpp uses its own void_t and adds checks for constant iteration
++with cbegin and cend or with begin and end on a const type.
++The adapted trait remains under
++Creative Commons Attribution-ShareAlike 4.0 International
++https://creativecommons.org/licenses/by-sa/4.0/

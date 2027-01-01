@@ -3,6 +3,9 @@ url = "https://github.com/Thalhammer/jwt-cpp/archive/refs/tags/v0.7.3.tar.gz"
 checksum = "sha256:d24f49f05e18f283935f511af0f62f73a042d512123a1865a8ce929f56a52735"
 format = "tar.gz"
 strip-prefix = "jwt-cpp-0.7.3"
+# Credit cppreference's void_t and is_detected pages (CC BY-SA 3.0)
+# and Stack Overflow answer 53967057 (CC BY-SA 4.0).
+patches = ["patches/0001-credit-the-detection-traits.patch"]
 
 [package]
 name = "cabin-ports/jwt-cpp"
@@ -10,11 +13,11 @@ version = "0.7.3"
 description = "Create and validate JSON Web Tokens in C++."
 repository = "https://github.com/Thalhammer/jwt-cpp"
 keywords = ["jwt", "json"]
-# include/jwt-cpp/jwt.h:2322 and :2345 credit cppreference, and :2431 a Stack
-# Overflow answer, for short standard idioms; their copyright significance is
-# uncertain.
-license = "MIT AND BSD-2-Clause"
-include = ["LICENSE", "README.md", "include"]
+# NOTICE.traits covers the void_t and is_detected fallbacks
+# (CC-BY-SA-3.0) and the is_iterable adaptation (CC-BY-SA-4.0)
+# in include/jwt-cpp/jwt.h.
+license = "MIT AND BSD-2-Clause AND CC-BY-SA-3.0 AND CC-BY-SA-4.0"
+include = ["LICENSE", "NOTICE.traits", "README.md", "include", "patches"]
 
 [dependencies]
 "cabin-ports/openssl" = "=4.1.0"
