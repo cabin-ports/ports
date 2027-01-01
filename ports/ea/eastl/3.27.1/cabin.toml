@@ -12,8 +12,9 @@ version = "3.27.1"
 description = "Use C++ containers, iterators and algorithms from the EA Standard Template Library."
 repository = "https://github.com/electronicarts/EASTL"
 keywords = ["containers", "algorithms", "c++"]
-# include/EASTL/type_traits.h:542 credits Walter Brown for the is_function
-# implementation; its copyright significance is uncertain.
+# include/EASTL/type_traits.h:542-553 tentatively credits Walter Brown
+# at CppCon 2019 for the is_function technique. The test excludes
+# references and requires is_const<const T>::value to be false.
 license = "BSD-3-Clause AND HPND-sell-variant AND MIT"
 include = ["3RDPARTYLICENSES.TXT", "LICENSE", "include", "source"]
 
