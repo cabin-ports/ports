@@ -1,0 +1,15 @@
+--- /dev/null
++++ b/NOTICE.cppreference
+@@ -0,0 +1,12 @@
++Comparison helpers in include/gsl-lite/gsl-lite.hpp
++
++cppreference.com contributors, “std::equal” and “std::lexicographical_compare”
++https://en.cppreference.com/w/cpp/algorithm/equal
++https://en.cppreference.com/w/cpp/algorithm/lexicographical_compare
++
++gsl-lite uses the iterator loops in its detail namespace under its
++span feature checks. It reformats the comparisons and writes the page's
++void cast in lexicographical_compare as static_cast< void >.
++The adapted code remains under
++Creative Commons Attribution-ShareAlike 3.0 Unported
++https://creativecommons.org/licenses/by-sa/3.0/
