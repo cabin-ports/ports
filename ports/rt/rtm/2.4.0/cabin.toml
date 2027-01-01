@@ -12,9 +12,12 @@ repository = "https://github.com/nfrechette/rtm"
 keywords = ["math", "graphics"]
 license = "MIT"
 include = ["LICENSE", "includes"]
-# impl/exp_log_common.h credits its exp and log approximations to the
-# Cephes Math Library (:45) and uses Cephes's range reduction and
-# coefficients; their copyright significance is uncertain.
+# includes/rtm/impl/exp_log_common.h:45 credits Stephen L. Moshier's
+# Cephes Math Library. RTM uses powers of two to reduce the range
+# for exp and log. The 28 approximation coefficients at lines 78-126
+# match those in Netlib's expf.c, logf.c, exp.c and log.c. Based on
+# Moshier's statement at https://netlib.org/cephes/readme, we retain
+# the credit without adding a separate license term.
 
 # Realtime Math is header-only: upstream's CMake builds only its tests and
 # tools, and conan-center-index installs includes/ as the include root, so
