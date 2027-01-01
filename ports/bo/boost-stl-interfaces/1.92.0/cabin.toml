@@ -11,7 +11,31 @@ description = "Implement STL-style iterators and views using C++14 templates."
 repository = "https://github.com/boostorg/stl_interfaces"
 keywords = ["iterators", "boost"]
 license = "BSL-1.0"
-# Terms for the C++17 requirements table in doc/tutorial.qbk:561-676 remain unresolved.
+# Keep the manual's credits but omit the tutorial, which adapts part
+# of the C++17 container requirements tables. Rebuilding the manual
+# requires the upstream tutorial. Cabin does not build the manual.
+include = [
+  ".drone",
+  ".drone.star",
+  ".github",
+  "CMakeLists.txt",
+  "LICENSE_1_0.txt",
+  "README.md",
+  "build.jam",
+  "cmake",
+  "doc/CMakeLists.txt",
+  "doc/Jamfile.v2",
+  "doc/examples.qbk",
+  "doc/intro.qbk",
+  "doc/rationale.qbk",
+  "doc/stl_interfaces.idx",
+  "doc/stl_interfaces.qbk",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "test",
+]
 
 [dependencies]
 "cabin-ports/boost-assert" = "=1.92.0"
