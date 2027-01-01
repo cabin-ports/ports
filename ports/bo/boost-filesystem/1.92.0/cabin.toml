@@ -14,9 +14,12 @@ version = "1.92.0"
 description = "Inspect and manipulate files and paths from C++."
 repository = "https://github.com/boostorg/filesystem"
 keywords = ["filesystem", "boost"]
-# src/path.cpp:35-50 cites the Apple documentation and mailing-list
-# excerpts it quotes. Footnote 4 in doc/reference.html repeats the
-# sentence from Apple's documentation.
+# Keep the three quotations in src/path.cpp:35-50. They cite Apple's
+# documentation and the unix-porting and applescript-users posts to
+# explain why Boost uses UTF-8 for paths. Footnote 4 in doc/reference.html
+# repeats Apple's sentence to explain the OS X locale. Boost states no
+# separate terms for these quotations. We add no license term and infer
+# no grant from the citations.
 license = "BSL-1.0"
 # Keep the contributor credits in the design notes and release history.
 # Omit the long mailing-list excerpts in doc/do_list.html and
