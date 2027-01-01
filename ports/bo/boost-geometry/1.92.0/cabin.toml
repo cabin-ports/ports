@@ -6,9 +6,14 @@ strip-prefix = "geometry-boost-1.92.0"
 # Patch 0001 adds the GeographicLib 1.49 MIT license for the Karney formulas
 # and series expansion
 # (sha256:edc9241a9e81d2bb2bcd6d7317134c527926286aa2ae0627368a14a3b972c6f3).
-# It also includes the credits from Boost.GIL 1.92.0 test/Jamfile for the
-# rule in test/headers/Jamfile.
-patches = ["patches/0001-include-the-geographiclib-and-gil-notices.patch"]
+# The same patch carries Boost.GIL 1.92.0 test/Jamfile credits for the
+# rule in upstream's test/headers/Jamfile, even though we omit that file.
+# Patch 0002 adds the EPSG dataset terms for the coordinate reference
+# system tables in epsg.hpp and epsg_traits.hpp.
+patches = [
+  "patches/0001-include-the-geographiclib-and-gil-notices.patch",
+  "patches/0002-include-the-epsg-terms.patch",
+]
 
 [package]
 name = "cabin-ports/boost-geometry"
@@ -18,13 +23,13 @@ repository = "https://github.com/boostorg/geometry"
 keywords = ["geometry", "boost"]
 # The original PROJ notice in srs/projections/proj/isea.hpp describes
 # Nathan Wagner's code as public domain and retains the MIT grant.
-license = "BSL-1.0 AND MIT AND LicenseRef-PublicDomain"
-# Terms for the Apple profile in nine buffer test images, the RealEstate3D
-# cities, the World Borders buffer cases and the GeodTest fixtures in
-# test/formulas remain unresolved.
-# `include` leaves out doc/, which nothing here builds: its logo font
-# doc/other/logo/DENMARK.TTF (Altsys Fontographer, 1992) has no notice or
-# stated terms.
+license = "BSL-1.0 AND MIT AND LicenseRef-PublicDomain AND LicenseRef-IOGP-EPSG"
+# Keep the upstream acknowledgments without the manual's logo font.
+# Omit example/ and the top-level test suite with their city and
+# border data, GeodTest cases and buffer images with color profiles.
+# Keep the two test headers used by index/test/. The Boost.Build
+# all target needs the full suites. Without test/CMakeLists.txt,
+# upstream CMake skips both the top-level and index tests.
 include = [
   ".circleci",
   ".gitattributes",
@@ -36,16 +41,18 @@ include = [
   "LICENSE_1_0.txt",
   "LICENSE.GeographicLib-1.49.txt",
   "NOTICE.boost-gil.txt",
+  "NOTICE.EPSG",
   "README.md",
   "build.jam",
-  "example",
+  "doc/acknowledgments.qbk",
   "include",
   "index",
   "index.html",
   "meta",
   "patches",
   "sublibs",
-  "test",
+  "test/geometry_test_common.hpp",
+  "test/string_from_type.hpp",
 ]
 
 [dependencies]
