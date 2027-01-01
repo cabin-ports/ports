@@ -32,10 +32,17 @@
 +   BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION
 +   HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF
 +   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
---- a/src/h264/nal.c
-+++ b/src/h264/nal.c
-@@ -153,1 +153,22 @@
-+/* On 2026-12-30 cabin-ports added this FFmpeg notice for the start-code scan adapted by libre. */
+--- /dev/null
++++ b/NOTICE.FFmpeg
+@@ -0,0 +1,28 @@
++h264_find_startcode_int and h264_find_startcode in src/h264/nal.c adapt
++ff_avc_find_startcode_internal and ff_avc_find_startcode from FFmpeg's
++libavformat/avc.c. libre renames them, uses size_t for the alignment,
++casts through void * and omits the commented-out byte-order alternatives.
++
++libre's comment says the code was copied from the FFmpeg source and names
++no revision. The following notice is from libavformat/avc.c in FFmpeg n2.1.
++
 +/*
 + * AVC helper functions for muxers
 + * Copyright (c) 2006 Baptiste Coudurier <baptiste.coudurier@smartjog.com>
@@ -56,4 +63,8 @@
 + * License along with FFmpeg; if not, write to the Free Software
 + * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
 + */
+--- a/src/h264/nal.c
++++ b/src/h264/nal.c
+@@ -153,1 +153,2 @@
++/* libre adapted FFmpeg's start-code scan with its own names and casts. Marked by cabin-ports on 2027-01-01. */
  /*

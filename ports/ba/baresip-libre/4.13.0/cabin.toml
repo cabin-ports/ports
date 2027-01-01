@@ -5,8 +5,9 @@ format = "tar.gz"
 strip-prefix = "re-4.13.0"
 # Patch 0001 adds FFmpeg/FFmpeg n2.1's COPYING.LGPLv2.1, SHA-256
 # b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe
-# Patch 0002 quotes the header of FFmpeg/FFmpeg n2.1 libavformat/avc.c
-# above the adapted scan in src/h264/nal.c and marks the change.
+# Patch 0002 adds NOTICE.FFmpeg with the header of FFmpeg/FFmpeg n2.1
+# libavformat/avc.c for the adapted scan in src/h264/nal.c and marks
+# the change there.
 # src/rtp/source.c adapts the sequence checks, packet loss and jitter
 # calculations in RFC 3550, Appendix A. NOTICE.RFC3550 quotes the Full
 # Copyright Statement from https://www.rfc-editor.org/rfc/rfc3550.
@@ -31,6 +32,7 @@ license = "BSD-3-Clause AND LGPL-2.1-or-later AND LicenseRef-Gary-S-Brown AND Li
 include = [
   "COPYING.LGPLv2.1",
   "LICENSE",
+  "NOTICE.FFmpeg",
   "NOTICE.RFC3550",
   "include",
   "patches",
