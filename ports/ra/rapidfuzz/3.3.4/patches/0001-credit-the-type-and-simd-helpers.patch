@@ -1,0 +1,43 @@
+--- /dev/null
++++ b/NOTICE.StackOverflow
+@@ -0,0 +1,40 @@
++"Function checking if an integer type can fit a value of possibly different
++(integer) type"
++Stack Overflow answer by Antonio.
++https://stackoverflow.com/users/2436175
++https://stackoverflow.com/a/17251989
++https://stackoverflow.com/revisions/17251989/4
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In rapidfuzz/details/CharSet.hpp, CanTypeFitValue qualifies numeric_limits
++with std and changes formatting.
++
++"check if type can be explicitly converted"
++Stack Overflow answer by Mike Kinghan.
++https://stackoverflow.com/users/1362568
++https://stackoverflow.com/a/16944130
++https://stackoverflow.com/revisions/16944130/2
++CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
++
++In rapidfuzz/details/type_traits.hpp, is_explicitly_convertible adds an
++unused-parameter comment and changes formatting.
++
++"Reproduce _mm256_sllv_epi16 and _mm256_sllv_epi8 in AVX2"
++Stack Overflow answer by wim.
++https://stackoverflow.com/users/2439725
++https://stackoverflow.com/a/51807800
++https://stackoverflow.com/revisions/51807800/4
++CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
++
++In rapidfuzz/details/simd_avx2.hpp, the 8-bit sllv uses native_simd,
++noexcept, a mask cast, char(-128) and count_, and reflows the comments.
++
++"Reproduce _mm256_sllv_epi16 and _mm256_sllv_epi8 in AVX2"
++Stack Overflow answer by Nyan.
++https://stackoverflow.com/users/8825208
++https://stackoverflow.com/a/51805592
++https://stackoverflow.com/revisions/51805592/7
++CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
++
++In the same header, the 16-bit sllv uses native_simd, noexcept, a mask
++cast and uppercase hex digits, with formatting changes.

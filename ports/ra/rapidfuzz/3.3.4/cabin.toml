@@ -3,6 +3,17 @@ url = "https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v3.3.4.tar.g
 checksum = "sha256:a0dd2ef361cac165e12076696e7c7e8d069a2908abd9599ad4bd190de33f9881"
 format = "tar.gz"
 strip-prefix = "rapidfuzz-cpp-3.3.4"
+# Credit the type helpers from https://stackoverflow.com/a/17251989 and
+# https://stackoverflow.com/a/16944130, and the AVX2 variable shifts from
+# https://stackoverflow.com/a/51807800 and https://stackoverflow.com/a/51805592.
+# NOTICE.SIMD credits the Vector Class Library comparisons (Apache-2.0),
+# the SSE2 population count (CC BY-SA 3.0) and the AVX2 paper (CC BY 4.0).
+# LICENSE.Apache-2.0 is https://www.apache.org/licenses/LICENSE-2.0.txt
+# (sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+patches = [
+  "patches/0001-credit-the-type-and-simd-helpers.patch",
+  "patches/0002-credit-the-simd-adaptations.patch",
+]
 
 [package]
 name = "cabin-ports/rapidfuzz"
@@ -10,11 +21,17 @@ version = "3.3.4"
 description = "Compare strings with Levenshtein distance and fuzzy matching in C++."
 repository = "https://github.com/rapidfuzz/rapidfuzz-cpp"
 keywords = ["strings", "levenshtein", "c++"]
-# rapidfuzz/details/CharSet.hpp:16, type_traits.hpp:30 and simd_avx2.hpp:600,
-# :623 credit Stack Overflow answers for snippets of a few lines each; their
-# copyright significance is uncertain.
-license = "MIT"
-include = ["LICENSE", "rapidfuzz"]
+# The examples in CharSet.hpp and type_traits.hpp are under CC BY-SA 3.0.
+# The 8-bit and 16-bit sllv overloads in simd_avx2.hpp adapt CC BY-SA 4.0 examples.
+license = "MIT AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND Apache-2.0 AND CC-BY-4.0"
+include = [
+  "LICENSE",
+  "NOTICE.StackOverflow",
+  "LICENSE.Apache-2.0",
+  "NOTICE.SIMD",
+  "rapidfuzz",
+  "patches",
+]
 
 # Upstream's minimum is C++11 (CMakeLists.txt:53).
 [target.rapidfuzz]
