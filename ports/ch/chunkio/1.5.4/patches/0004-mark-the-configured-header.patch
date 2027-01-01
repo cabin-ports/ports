@@ -1,0 +1,4 @@
+--- a/include/chunkio/cio_version.h
++++ b/include/chunkio/cio_version.h
+@@ -0,0 +1,1 @@
++/* Modified by Cabin on 2026-12-30 to fill in the Chunk I/O version. */

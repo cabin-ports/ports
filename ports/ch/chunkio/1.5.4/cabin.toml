@@ -39,6 +39,8 @@ patches = [
   # Credit Stack Overflow answer 27808574, revision 1. ChunkIO's 2018
   # import predates the edits under CC-BY-SA-4.0.
   "patches/0003-credit-the-recursive-directory-code.patch",
+  # 0004 marks the configured header (Apache-2.0 section 4(b)).
+  "patches/0004-mark-the-configured-header.patch",
 ]
 
 [[package.upstream.copy]]
@@ -56,9 +58,9 @@ version = "1.5.4"
 description = "Manage chunks of data on disk and load them into memory."
 repository = "https://github.com/fluent/chunkio"
 keywords = ["storage", "io"]
-# src/cio_utils.c:38-97 adapts a CC-BY-SA-3.0 answer for the non-MSVC
-# implementation of cio_utils_recursive_delete. The scope of those terms
-# alongside the Apache-2.0 file header remains open.
+# src/cio_utils.c has an Apache-2.0 header. Its non-MSVC implementation of
+# cio_utils_recursive_delete adapts a CC-BY-SA-3.0 example. NOTICE.StackOverflow
+# credits the answer and describes the changes.
 license = "Apache-2.0 AND CC-BY-SA-3.0"
 # Not ported: the cio tool (tools/), the tests, and CMake's shared-library
 # and CIO_BACKEND_FILESYSTEM=Off options.  src/cio_sha1.c and
