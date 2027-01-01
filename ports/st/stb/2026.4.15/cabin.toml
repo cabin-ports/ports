@@ -32,10 +32,12 @@ keywords = ["images", "graphics"]
 # For stb_hash_fast and stb_hash_number in deprecated/stb.h:3511-3569,
 # the package takes the old-style BSD option for Paul Hsieh's raw code
 # (2004-2008, https://www.azillionmonkeys.com/qed/hash.html).
-# His weblicense.html puts comments under separate exposition terms.
-# We keep three step labels as quotations from his listing. Line 3511
-# credits Hsieh, and the labels describe the adjacent main loop
-# (3521), end cases (3531) and final mixing step (3549).
+# Hsieh's weblicense.html puts comments under his exposition terms.
+# His hash.html also offers the listing under LGPL-2.1, which this
+# package does not use. The step labels at lines 3521, 3531 and
+# 3549 match his listing. On 2026-12-31 the maintainers reviewed
+# and kept these three labels for this version with the credit at
+# line 3511.
 # stb_vorbis.c:1945-2012 imports the inverse dB table from the Vorbis I
 # specification, section 10.1 (LicenseRef-Vorbis-Spec).
 # Both stb_image.h:2429 and deprecated/stb_image.c:1230 adapt IJG's
