@@ -10,8 +10,26 @@ version = "1.92.0"
 description = "Inspect and transform callable types at compile time in C++."
 repository = "https://github.com/boostorg/callable_traits"
 keywords = ["types", "templates"]
-# Terms for the P0172R0 and CppCon quotes in doc/callable_traits.qbk remain unresolved.
 license = "BSL-1.0"
+# Leave out doc/callable_traits.qbk because the terms for its P0172R0
+# and CppCon quotations are unclear. Only the upstream documentation
+# build uses that file. The header-only target and tests do not.
+include = [
+  ".gitattributes",
+  ".github",
+  "CMakeLists.txt",
+  "LICENSE.md",
+  "README.md",
+  "doc/Jamfile.v2",
+  "doc/boost.xml",
+  "doc/hideous_template.snippet.cpp",
+  "example",
+  "include",
+  "index.html",
+  "meta",
+  "scripts",
+  "test",
+]
 
 [target.boost_callable_traits]
 type = "header-only"
