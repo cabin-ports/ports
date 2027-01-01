@@ -26,10 +26,11 @@ description = "Parse and generate JSON in C++ using either a DOM or SAX events."
 repository = "https://github.com/Tencent/rapidjson"
 keywords = ["json", "dom", "sax", "c++"]
 license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
-# license.txt covers RapidJSON (MIT) and the bundled msinttypes headers
-# (BSD-3-Clause). The JSON License applies only to the omitted bin/jsonchecker.
-# The terms of the MSVC.NET div.c adaptation in msinttypes/inttypes.h:283-304
-# remain unresolved.
+# license.txt covers RapidJSON (MIT) and msinttypes/stdint.h (BSD-3-Clause).
+# The JSON License applies only to the omitted bin/jsonchecker.
+# Omit msinttypes/inttypes.h. It names Microsoft's div.c without
+# specifying that code's terms. The port does not support including
+# that path directly or the pre-2013 MSVC fallback (_MSC_VER < 1800).
 # Under include/rapidjson, rapidjson.h and internal/meta.h adapt Boost 1.42.0
 # headers (BSL-1.0), including the Silicon Graphics notice in detail/endian.hpp
 # (HPND-sell-variant). NOTICE.Boost identifies the four headers and credits.
@@ -38,7 +39,30 @@ license = "MIT AND BSD-3-Clause AND BSL-1.0 AND HPND-sell-variant"
 # Florian Loitsch and Russ Cox. The numeric conversions also use V8 code
 # (BSD-3-Clause) in the four headers listed in NOTICE.double-conversion.
 include = [
-  "include",
+  "include/rapidjson/allocators.h",
+  "include/rapidjson/cursorstreamwrapper.h",
+  "include/rapidjson/document.h",
+  "include/rapidjson/encodedstream.h",
+  "include/rapidjson/encodings.h",
+  "include/rapidjson/error",
+  "include/rapidjson/filereadstream.h",
+  "include/rapidjson/filewritestream.h",
+  "include/rapidjson/fwd.h",
+  "include/rapidjson/internal",
+  "include/rapidjson/istreamwrapper.h",
+  "include/rapidjson/memorybuffer.h",
+  "include/rapidjson/memorystream.h",
+  "include/rapidjson/msinttypes/stdint.h",
+  "include/rapidjson/ostreamwrapper.h",
+  "include/rapidjson/pointer.h",
+  "include/rapidjson/prettywriter.h",
+  "include/rapidjson/rapidjson.h",
+  "include/rapidjson/reader.h",
+  "include/rapidjson/schema.h",
+  "include/rapidjson/stream.h",
+  "include/rapidjson/stringbuffer.h",
+  "include/rapidjson/uri.h",
+  "include/rapidjson/writer.h",
   "license.txt",
   "LICENSE.Boost",
   "LICENSE.double-conversion-1.1.5",
