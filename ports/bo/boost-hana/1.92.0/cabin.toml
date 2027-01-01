@@ -10,6 +10,8 @@ version = "1.92.0"
 description = "Manipulate heterogeneous data with C++ metaprogramming algorithms."
 repository = "https://github.com/boostorg/hana"
 keywords = ["metaprogramming", "boost"]
+# cartesian_product.hpp credits an adaptation from github.com/alexk7/hel.
+# Permission to redistribute the adapted code remains unresolved.
 license = "BSL-1.0 AND CC-BY-SA-3.0"
 # This port records CC-BY-SA-3.0 for the cppreference adaptations credited in
 # test/detail/algorithm.cpp:12-16. The exact terms and the affected functions
