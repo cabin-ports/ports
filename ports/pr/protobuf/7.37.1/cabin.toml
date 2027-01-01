@@ -3,6 +3,12 @@ url = "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/proto
 checksum = "sha256:860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61"
 format = "tar.gz"
 strip-prefix = "protobuf-37.1"
+# Mark the Abseil adaptations in upb/hash/common.c and upb/port/def.inc.
+# For the credits in NOTICE.Abseil, see absl/hash/internal/low_level_hash.cc
+# and absl/base/macros.h. LICENSE.Apache-2.0 is LICENSE from
+# abseil/abseil-cpp at 20240722.0, SHA-256
+# c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747
+patches = ["patches/0001-credit-the-abseil-adaptations.patch"]
 
 # Upstream installs these three beside the schemas of src/google/protobuf.
 [[package.upstream.copy]]
@@ -26,10 +32,14 @@ homepage = "https://protobuf.dev/"
 repository = "https://github.com/protocolbuffers/protobuf"
 documentation = "https://protobuf.dev/reference/cpp/"
 keywords = ["protobuf", "serialization", "code-generation", "rpc"]
-license = "BSD-3-Clause"
+license = "BSD-3-Clause AND Apache-2.0"
 include = [
   "LICENSE",
+  "LICENSE.Apache-2.0",
+  "NOTICE.Abseil",
   "README.md",
+  # The upstream patches directory also holds unrelated Bazel patches for v25.
+  "patches/0001-credit-the-abseil-adaptations.patch",
   "src/google",
   "upb",
   "upb_generator",
