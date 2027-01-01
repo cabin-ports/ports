@@ -3,6 +3,9 @@ url = "https://github.com/boostorg/beast/archive/refs/tags/boost-1.92.0.tar.gz"
 checksum = "sha256:de6f1308125438d238d7d53d2b9be8eddc11db17977baf87e2a2e7fc1dd9ea29"
 format = "tar.gz"
 strip-prefix = "beast-boost-1.92.0"
+# NOTICE.IETF gives the code notice from section 4.c of the IETF Trust
+# Legal Provisions 4.0 for the RFC 7230 grammar in the HTTP headers.
+patches = ["patches/0001-credit-the-http-message-grammar.patch"]
 
 [package]
 name = "cabin-ports/boost-beast"
@@ -12,33 +15,16 @@ repository = "https://github.com/boostorg/beast"
 keywords = ["http", "websocket", "boost"]
 # Zlib: boost/beast/zlib/, a derivative of zlib.  LicenseRef-Nyffenegger-base64:
 # Rene Nyffenegger's base64 code in core/detail/base64.ipp.
-# The crawl example builds urls_large_data.cpp with data from Alexa.
-# Nine SSL examples include example/common/root_certificates.hpp.
-# Terms for both collections and the README banner (doc/images/readme2.png)
-# remain unresolved.
-license = "BSL-1.0 AND Zlib AND LicenseRef-Nyffenegger-base64"
-# `include` leaves out test/, which nothing here builds:
-# test/bench/parser/nodejs-parser is under the MIT license.
+license = "BSL-1.0 AND Zlib AND LicenseRef-Nyffenegger-base64 AND LicenseRef-IETF-TLP-4.0-Code"
+# The header-only library needs neither the examples' URL and certificate
+# data nor the README banner. Keep the credits in the introduction.
 include = [
-  ".codecov.yml",
-  ".drone",
-  ".drone.star",
-  ".gitattributes",
-  ".github",
-  ".gitignore",
-  "CHANGELOG.md",
-  "CMakeLists.txt",
-  "CONTRIBUTING.md",
   "LICENSE_1_0.txt",
+  "NOTICE.IETF",
   "README.md",
-  "build.jam",
-  "cmake",
-  "doc",
-  "example",
+  "doc/qbk/01_intro/_intro.qbk",
   "include",
-  "index.html",
-  "meta",
-  "tools",
+  "patches",
 ]
 
 [dependencies]
