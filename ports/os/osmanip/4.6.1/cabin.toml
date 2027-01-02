@@ -3,6 +3,10 @@ url = "https://github.com/JustWhit3/osmanip/archive/refs/tags/v4.6.1.tar.gz"
 checksum = "sha256:5454cb0caced1fb9af90666001f2874786a33e6830024cb41c99a5b4ab966f1c"
 format = "tar.gz"
 strip-prefix = "osmanip-4.6.1"
+# The cursor and erase commands in src/utility/strings.cpp have
+# descriptions adapted from Wikipedia's "ANSI escape code".
+# NOTICE.ANSI credits the contributors and links to CC BY-SA 3.0.
+patches = ["patches/0001-credit-the-ansi-descriptions.patch"]
 
 [package]
 name = "cabin-ports/osmanip"
@@ -10,8 +14,8 @@ version = "4.6.1"
 description = "Format terminal output using ANSI escape sequences."
 repository = "https://github.com/JustWhit3/osmanip"
 keywords = ["terminal", "formatting"]
-license = "MIT"
-include = ["LICENSE", "include", "src"]
+license = "MIT AND CC-BY-SA-3.0"
+include = ["LICENSE", "NOTICE.ANSI", "include", "patches", "src"]
 
 # Calls to osm::trim_string(std::string&) from strings.hpp fail to link
 # because strings.cpp defines only osm::trim_string(const std::string&).
