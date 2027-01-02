@@ -20,6 +20,9 @@ license = "BSD-3-Clause"
 include = [
   "LICENSE",
   "NOTICE",
+  "docs/source/contributors.rst",
+  "docs/source/defs.rst",
+  "docs/source/license.rst",
   "include/zfp.h",
   "include/zfp.hpp",
   "include/zfp/array.h",
