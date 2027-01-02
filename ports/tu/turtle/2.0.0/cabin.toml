@@ -11,7 +11,7 @@ description = "Mock C++ objects in tests using Boost."
 repository = "https://github.com/mat007/turtle"
 keywords = ["testing", "mocking", "boost", "c++"]
 license = "BSL-1.0"
-include = ["LICENSE_1_0.txt", "include"]
+include = ["LICENSE_1_0.txt", "doc/acknowledgements.qbk", "include"]
 
 [dependencies]
 "cabin-ports/boost-algorithm" = "=1.92.0"
