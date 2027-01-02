@@ -42,7 +42,7 @@ jobs:
       # actionlint does not know publish.yml's `concurrency.queue`.
       - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -ignore 'unexpected key "queue" for "concurrency" section'
       - run: .github/scripts/check-inline-runs.sh
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: "1.100.1"
           components: clippy, rustfmt
@@ -87,7 +87,7 @@ jobs:
         run: .github/scripts/cabin-rev.sh --on-main
       # No caches: a pull request's saves are restorable only by that
       # pull request, so they almost never hit and only evict others.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: "1.100.1"
           cache: false
@@ -146,7 +146,7 @@ jobs:
           artifact-ids: ${{ needs.select.outputs.selected }}
           path: ${{ runner.temp }}
       # No caches, as in `select`.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: "1.100.1"
           cache: false
@@ -212,7 +212,7 @@ jobs:
       # Open MPI, and Microsoft MPI on Windows, with the `mpiexec` a
       # probe starts its processes with.
       - name: Install MPI
-        uses: mpi4py/setup-mpi@v1.4.5
+        uses: mpi4py/setup-mpi@v1.4.6
         with:
           mpi: ${{ runner.os == 'Windows' && 'msmpi' || 'openmpi' }}
 
