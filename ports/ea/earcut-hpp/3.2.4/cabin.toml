@@ -3,6 +3,10 @@ url = "https://github.com/mapbox/earcut.hpp/archive/refs/tags/v3.2.4.tar.gz"
 checksum = "sha256:70c00e90811950b2c3d973ecfd46010680b946f7952306ffa2785c0368fe2db0"
 format = "tar.gz"
 strip-prefix = "earcut.hpp-3.2.4"
+# The refinement in include/mapbox/earcut.hpp comes from mapbox/earcut
+# v3.2.4. Keep that release's LICENSE as LICENSE.earcut (SHA-256
+# 0b348fff56384b43dbb37593906904e56d0f9deb51eae590d4dc6d427fbf1808).
+patches = ["patches/0001-add-the-earcut-license.patch"]
 
 [package]
 name = "cabin-ports/earcut-hpp"
@@ -11,7 +15,7 @@ description = "Triangulate polygons in C++ using the Earcut algorithm."
 repository = "https://github.com/mapbox/earcut.hpp"
 keywords = ["geometry", "triangulation"]
 license = "ISC"
-include = ["LICENSE", "include"]
+include = ["LICENSE", "LICENSE.earcut", "include", "patches"]
 
 # Upstream's earcut_hpp INTERFACE target and install layout
 # (CMakeLists.txt:19-25, :182-187): consumers write <mapbox/earcut.hpp>.
