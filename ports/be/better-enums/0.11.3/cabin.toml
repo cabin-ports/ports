@@ -11,10 +11,10 @@ description = "Reflect on enum values at compile time in C++."
 repository = "https://github.com/aantron/better-enums"
 keywords = ["enums", "reflection", "c++"]
 license = "BSD-2-Clause"
-include = ["LICENSE.md", "enum.h"]
+include = ["LICENSE.md", "doc/CONTRIBUTORS", "enum.h"]
 
 # Not ported: the optional extra/better-enums/n4428.h demo, the generator
-# script/make_macros.py, and the tests, examples and docs.
+# script/make_macros.py, and the tests, examples and remaining docs.
 [target.better-enums]
 type = "header-only"
 include-dirs = ["."]
