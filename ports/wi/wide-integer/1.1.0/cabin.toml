@@ -3,6 +3,11 @@ url = "https://github.com/ckormanyos/wide-integer/archive/refs/tags/v1.01.tar.gz
 checksum = "sha256:d295c92a6c70b89f8901f31bcc3f0e8128b5ff5e60e549f4063196b0b3bc9603"
 format = "tar.gz"
 strip-prefix = "wide-integer-1.01"
+# math/wide_integer/uintwide_t.h:6497-6498 and :6994-6997 credit
+# adaptations from Boost.Multiprecision. The November 2018 header
+# linked to Boost 1.68. Keep the shared notice from boostorg/multiprecision
+# at boost-1.68.0, include/boost/multiprecision/{cpp_int/misc,miller_rabin}.hpp:2-3.
+patches = ["patches/0001-include-the-boost-multiprecision-notice.patch"]
 
 # Upstream numbers the release "Version 1.01" (tag v1.01) and declares no X.Y.Z, so 1.01 maps to 1.1.0.
 [package]
@@ -13,7 +18,7 @@ repository = "https://github.com/ckormanyos/wide-integer"
 keywords = ["integers", "math", "c++"]
 license = "BSL-1.0"
 # boost/ is left out: its Boost.Multiprecision backend would need a dependency every consumer then pulls in.
-include = ["LICENSE_1_0.txt", "README.md", "math"]
+include = ["LICENSE_1_0.txt", "NOTICE.boost", "README.md", "math", "patches"]
 
 # interface-cxx-standard follows README.md:64 and :73 (C++14).
 [target.wide-integer]
