@@ -7,12 +7,12 @@ publish = false
 # Moves by hand, apart from .github/cabin-rev: a source package's
 # `package.sha256` shows whether a move changes its bytes.
 [dependencies]
-cabin-artifact = { package = "cabinpkg-artifact", git = "https://github.com/cabinpkg/cabin", rev = "5889f976a366cf2a0cb86def66569a73efca8173" }
+cabin-artifact = { package = "cabinpkg-artifact", git = "https://github.com/cabinpkg/cabin", rev = "6a60a24aa968168badfe81b8b17879da4f67a664" }
 toml_edit = "0.25"
 
 [dev-dependencies]
-cabin-core = { package = "cabinpkg-core", git = "https://github.com/cabinpkg/cabin", rev = "5889f976a366cf2a0cb86def66569a73efca8173" }
-cabin-package = { package = "cabinpkg-package", git = "https://github.com/cabinpkg/cabin", rev = "5889f976a366cf2a0cb86def66569a73efca8173" }
+cabin-core = { package = "cabinpkg-core", git = "https://github.com/cabinpkg/cabin", rev = "6a60a24aa968168badfe81b8b17879da4f67a664" }
+cabin-package = { package = "cabinpkg-package", git = "https://github.com/cabinpkg/cabin", rev = "6a60a24aa968168badfe81b8b17879da4f67a664" }
 tempfile = "3"
 
 [workspace]
