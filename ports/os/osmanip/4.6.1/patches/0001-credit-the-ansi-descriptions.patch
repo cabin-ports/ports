@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/NOTICE.ANSI
+@@ -0,0 +1,10 @@
++The comments in src/utility/strings.cpp describing cursor movement
++and the erase commands (CSI J and CSI K) adapt “ANSI escape code”
++by Wikipedia contributors.
++https://en.wikipedia.org/wiki/ANSI_escape_code
++
++osmanip reformatted and shortened the descriptions in the CSI table
++and combined the cases for erasing the display with parameters 2 and 3.
++
++Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
++https://creativecommons.org/licenses/by-sa/3.0/
