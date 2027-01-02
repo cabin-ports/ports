@@ -13,6 +13,7 @@ keywords = ["cli", "c++"]
 license = "MIT"
 # The headers upstream installs (include/tclap/Makefile.am).
 include = [
+  "AUTHORS",
   "COPYING",
   "include/tclap/Arg.h",
   "include/tclap/ArgException.h",
