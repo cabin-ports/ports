@@ -12,7 +12,7 @@ description = "Compute differences between sequences with C++ templates."
 repository = "https://github.com/cubicdaiya/dtl"
 keywords = ["diff"]
 license = "BSD-3-Clause"
-include = ["COPYING", "dtl"]
+include = ["CONTRIBUTORS", "COPYING", "dtl"]
 
 # The headers under dtl/, included as "dtl/dtl.hpp" as upstream's README and
 # tests do.
